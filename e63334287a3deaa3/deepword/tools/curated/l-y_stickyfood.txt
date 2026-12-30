@@ -35,6 +35,7 @@ orange chicken
 cheese
 frosting
 --- 30
+Chocolate spread
 
 [gem]
 baklava
@@ -44,3 +45,14 @@ sticky toffee pudding
 dates
 natto
 gulab jamun
+
+[add]
+Figs|fig|dried figs
+Chocolate spread
+Jelly babies
+Parkin
+Malt loaf
+Marmite
+Lemon curd
+candy|sweets
+rice krispies treats|rice krispie cake

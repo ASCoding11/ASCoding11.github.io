@@ -45,3 +45,10 @@ Bee-eater
 Echidna
 Aye-aye
 Tarsier
+
+[add]
+Blackbird
+Hornbill
+Starling
+Sparrow
+Ladybug|ladybird

@@ -169,6 +169,14 @@ mara: Good.
 
 # --- 2:40, across the street
 == sandwich story
+! They wait outside the tower until it is time.
+  > Esperan afuera de la torre hasta que sea la hora.
+{?fire} ! Fenn has sent eleven guards to a fire that isn't there.
+  > Fenn mandó a once guardias a un incendio que no existe.
+{?block} ! The whole block has come to keep the guards busy.
+  > Vino toda la cuadra a mantener ocupados a los guardias.
+{?form} ! Stroud got a form that tells him to stand down, and he obeys it.
+  > A Stroud le llegó un formulario que le ordena retirarse, y obedece.
 nell: Cheese. Cheese. Jonah, yours is cheese.
   > Queso. Queso. Jonah, el tuyo es de queso.
 [wait 1.4]
@@ -298,6 +306,10 @@ jonah (whisper): I'm being a CLOUD.
   > Estoy siendo una NUBE.
 
 == four story
+! Hale is waiting at the door with coffee. He won't call anyone. He wants to see it open.
+  > Hale espera junto a la puerta con café. No va a llamar a nadie. Quiere verla abierta.
+! Both locks must be held until it opens. Everyone he tried it with let go.
+  > Hay que sostener las dos cerraduras hasta que abra. Todos los que probó soltaron.
 hale: Two coffees. I did say.
   > Dos cafés. Se los dije.
 [wait 1.4]
@@ -330,6 +342,8 @@ hale: With whom?
 hale: So it is.
   > Es cierto.
 == four2 story
+! At ten past four you both turn your lock. Whatever comes through the door, hold on.
+  > A las cuatro y diez cada quien gira su cerradura. Entre lo que entre por la puerta, no sueltes.
 [wait 0.8]
 jonah: Three minutes past. Do you have the key?
   > Cuatro y tres. ¿Tienes la llave?
@@ -494,6 +508,10 @@ jonah: Not across the middle this time. Desk first. We let them come to us.
 
 # --- the street, and the bridge
 == street story
+! Marlow stops them and finds the papers with Hale's name on. He is on his way to the airport.
+  > Marlow los detiene y encuentra los papeles con el nombre de Hale. Él va camino al aeropuerto.
+! She only has one car, so she goes after him.
+  > Solo tiene un auto, así que va tras él.
 marlow: Hands where I can... what's this?
   > Las manos donde... ¿qué es esto?
 mara: Forty pieces of paper. With his name on.
@@ -525,6 +543,8 @@ mara: ... Go around again.
 
 # --- the next day
 == tin story
+! It is over. Marlow brings Walter's tin back to the diner.
+  > Se acabó. Marlow devuelve la lata de Walter a la cafetería.
 marlow: One of everything. And this is yours.
   > Uno de cada cosa. Y esto es de ustedes.
 [wait 1.2]

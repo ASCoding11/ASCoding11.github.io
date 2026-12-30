@@ -22,6 +22,7 @@
   const HOME = new V3(0, 900, -3000), ALT = 950, NAMES = ['Heron One', 'Heron Two', 'Heron Three', 'Heron Four'];
   let field = null;
   IW.on('bombsAway', p => { const M = IW.mission; if (M.def && M.def.id === 'longreach' && p.tag === 'heron') M.flags.dropped = (M.flags.dropped || 0) + 1; });
+  const home = () => IW.units.byTag('heron').filter(h => h.alive && !h.falling).length;
   IW.missions.register({
     id: 'longreach', num: 3, title: 'Long Reach', kind: 'Bomber escort', mood: 'noon',
     sky: { sun: [36, 128, '#fff2dc', 2.8], clouds: { cover: 0.5, type: 0.92, base: 1200, top: 3900, seed: 19, cirrus: 0.4 } },   // an afternoon of towering cloud
@@ -34,10 +35,11 @@
     ],
     loadout: { bombs: 0, rockets: 8 },
     medals: [
-      { text: 'All four Herons come home', ok: () => IW.units.byTag('heron').filter(h => h.alive).length === 4 },
+      { text: 'Three of the four Herons come home', ok: () => home() >= 3 },
       { text: 'Shoot down 6 fighters yourself', ok: s => s.kills >= 6 },
       { text: 'Sink the supply ship too', ok: (s, M) => M.isDone('supply') }
     ],
+    verdict: () => { const n = home(); return { say: n === 4 ? 'All four Herons came home.' : n === 1 ? 'Only one of the four Herons came home.' : '{n} of the four Herons came home.', vars: { n } }; },
     // a Heron whose target is already burning picks another and goes round again, or closes its doors if nothing is left
     step(M) {
       for (const h of IW.units.byTag('heron')) {
@@ -69,7 +71,7 @@
         for (let i = 0; i < 4; i++) {
           if (M.killed.has('h' + i)) continue;
           const row = Math.ceil(i / 2), s = i === 0 ? 0 : (i % 2 ? 1 : -1), p = at.clone().addScaledVector(side, s * row * 85).addScaledVector(dir, -row * 75); p.y += row * 14;
-          const h = U.spawnPlane({ kind: 'heron', role: 'bomber', team: 'blue', pos: p, dir, target: tgt(i), alt: ALT, tag: 'heron', uid: 'h' + i, name: NAMES[i], hpK: 1.85, tough: 0.4 });
+          const h = U.spawnPlane({ kind: 'heron', role: 'bomber', team: 'blue', pos: p, dir, target: tgt(i), alt: ALT, tag: 'heron', uid: 'h' + i, name: NAMES[i], hpK: 1.85, tough: M.diff > 1 ? 0.4 : 0.25 });
           h.exit = HOME;
           if (state === 'hold') { h.role = 'drone'; h.home = new V3(0, 0, -400); h.ring = 1500 + row * 90; h.droneSpeed = 95; h.alt = 700 + row * 14; }
           if (state === 'out') { h.payload = 0; h.st = 'egress'; h.stT = 20; }

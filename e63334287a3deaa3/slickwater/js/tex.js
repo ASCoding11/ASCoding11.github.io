@@ -23,10 +23,4 @@
     bx.fillStyle = gr; bx.fillRect(0, 0, 64, 64);
     TEX.blob = tex(bc, false);
   };
-
-  // a dithered dissolve for whatever is between a and b metres from the camera (needs vViewPosition): the thin things
-  // a third-person camera ends up among (pergola beams, railings, lamp posts; maptex.js)
-  RP.NEAR_FADE_GLSL = function (a, b) {
-    return '{ float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if (ign > smoothstep(' + a.toFixed(2) + ', ' + b.toFixed(2) + ', length(vViewPosition))) discard; }';
-  };
 })();

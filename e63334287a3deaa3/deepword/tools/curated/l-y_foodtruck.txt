@@ -35,6 +35,9 @@ philly cheesesteak
 coffee
 ramen
 --- 30
+Hog roast
+Bao buns
+boba
 
 [gem]
 arepa
@@ -42,3 +45,29 @@ banh mi
 birria tacos
 elote
 lobster roll
+
+[drop]
+cream cheese
+milk powder
+agglomerated food powder
+arrabbiata sauce
+coconut milk powder
+instant sauce
+powdered cheese
+powdered eggs
+sugar mice
+wenzhou pig powder
+worcestershire sauce
+yak butter
+frozen vegetable
+frozen noodles
+
+[add]
+Hog roast
+Bao buns|bao
+kebab|doner kebab
+bacon sandwich|bacon butty|bacon roll
+cotton candy|candy floss
+hot dogs|sausage in a bun
+toasted sandwich|toasties|toastie
+boba|bubble tea

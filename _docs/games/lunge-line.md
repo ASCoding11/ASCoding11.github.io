@@ -115,9 +115,8 @@ it sees the opponent's sword height `react` ticks late, and the four levels diff
 **Easy** (the default for new players) is a clumsy beginner: 34-tick reactions, long pauses (`idle`), a visible stop
 before each strike (`tele`), often the wrong height (`match`, `wrongH`), sometimes walks onto a held blade
 (`blunder`), slow to chase a runner (`chase`), slow to turn (`face`), and never parries, disarms, throws or dodges a
-throw; **Normal** is about the old Easy, with a short `tele` and the odd pause; **Hard** and **Expert** are the old
-Normal and Hard. The level is saved as `lungeline:bot`; an older `lungeline:diff` maps easy to Normal, normal to
-Normal and hard to Expert, and a saved tournament list without `lungeline:tourv` is mapped the same way. Tuned
+throw; **Normal** has a short `tele` and the odd pause; **Expert** is the old Hard. Normal and Hard make plans (below). The level is saved as `lungeline:bot`; an older `lungeline:diff` maps easy to Normal, normal to
+Normal and hard to Expert, and a saved tournament list without `lungeline:tourv` is mapped the same way. First tuned
 against a scripted novice human (walks at the bot, sees it 15 ticks late, picks its height at random half the time,
 attacks every 40 to 90 ticks in reach, never rolls, kicks or dive-kicks; the bot's pathing, without those moves,
 gets it round the arena): over 200 matches on 3 long stages the novice beat Easy 198 times (99 %, median match 145
@@ -134,6 +133,26 @@ Bots break a long standoff with matched blades by switching height every couple 
 for 6 s, keep running as the runner when the other is right behind them, attack a turned back, and settle a tie over
 a dropped sword by punching or shuffling closer. Before a change to the bots, play old against new headlessly over a
 couple of hundred matches; single results swing a lot.
+
+**Bots that plan** (December 2026, offline only; online duels have no bot): **Normal** (`plans: 1`) and **Hard**
+(`plans: 2`) know the other fencer only as they were `react` ticks ago, carried forward from that late speed. They hit
+back at a missed strike (`punish`), guard against one (`parryO`), choose after a kill between running and fighting
+(`seize`), set up strikes (`setup`), and when unarmed and cornered for 3 s rush in and punch. Only Hard feints and
+learns what you do most (`habit`). **Easy** and **Expert** have `plans: 0` and must play tick for tick as before:
+they read the other's height late but where they are live. The choices are the pure functions in `BOTC`, and
+`tests/bots-check.js` (`node`, 44 checks) guards all of this. Easy must never get harder.
+Old against new, scripted players, 200 to 400 matches a row (wins of the player, median match):
+
+| | before | after |
+|---|---|---|
+| novice v Normal | 38 %, 335 s | 37.5 %, 229 s |
+| ordinary v Normal | 86 %, 207 s | 86.5 %, 149 s |
+| novice v Hard | 2 %, 96 s | 6 %, 83 s |
+| ordinary v Hard | 14 %, 135 s | 25 %, 108 s |
+
+Normal's shorter matches are under the limit set beforehand (75 % of the old length); Arjun was shown this and
+said to go on. Each level still beats the one below: Normal beats Easy 97 %, Hard beats Normal 92 %, Expert beats Hard 95.5 %.
+Upgrading Expert was tried and dropped: no setting both beat the old Expert and stayed fair to ordinary players.
 
 **Drawing:** the canvas is 180 game pixels high and up to 320 wide (the camera's whole 640-px window; narrower on
 upright phones, which show the part of the window nearest the focus that keeps your own fencer at least 100 px from
@@ -199,7 +218,11 @@ paint burst, "runs" banner and the stats) and the win (the drop into the pit) ar
 inputs for that tick are in, with the victim drawn where they stood meanwhile, which the 8-tick hit-freeze mostly
 covers. Kills, wins and stats come only from settled ticks, so both players always agree; if the checksums ever
 differ the guest reloads the host's snapshot and replays. Watchers play both input logs a few ticks behind from the
-host's latest snapshot. The other player is drawn from the simulation, not from position updates, so `netsmooth.js`
+host's latest snapshot, and are let go when either fencer's page calls the match off (`fx` `<id>|q`) or no inputs come for 35
+seconds. **Lost signal:** the match stands still and waits half a minute while either fencer has no connection
+(`foeAway`, `Net.linked`); if both are here and no inputs come for 9 seconds, it's over, and `fx` says so to the others.
+After a gap of more than a second both pages go on from the tick they stopped at, at the normal speed (`skew`). The
+other player is drawn from the simulation, not from position updates, so `netsmooth.js`
 isn't used; small corrections after a rewind glide out over a few frames. A background tab keeps stepping on a 250
 ms timer.
 
@@ -217,10 +240,16 @@ matches can be decided instantly with the same simulation, up to 6 minutes of pl
 side of the line the fight is on), Quick match and rooms. Keys are rebindable in two sets in the Controls panel
 (`keybinds.js`, saved as `keybinds:lunge-line`): Player 1 WASD, F jump (or Space), G attack; Player 2 arrows, K jump
 (or Numpad 1), L attack (or Numpad 2); playing alone, both sets work at once (move with WASD or the arrows, jump
-with F, Space or K, attack with G or L: a key for each on either hand); P or Esc pauses, M mutes. Touch screens get
+with F, Space or K, attack with G or L: a key for each on either hand); P or Esc pauses, M mutes. Closing How to play ("Got it", P or Esc)
+starts the duel again, unless the pause panel is under it (`closeHelp`). Touch screens get
 left/right on one side and sword up, sword down (hold it to crouch), jump and attack on the other (under the picture
 upright, beside it sideways), hidden once the match is over; local 2P and the tournament's two-person matches need a
-keyboard. Music and sound are chip voices made in the page (pulse waves, triangle and a shift-register noise): a pad
+keyboard or two gamepads. Controllers go through [controls.js](../site/controls.md) (`PAD`): `pollPads` turns each player's own (`PAD.seat`)
+into the same bits as the keys, the shared script does the menus, `pracMoves` names its buttons, and pulling one out pauses. `onePhone()` says when there is only the screen to play on (touch, no mouse, no key pressed
+yet, fewer than two gamepads) and sets `body.phone`: Local 2 players then stays on the menu and says why, a new
+tournament starts with one person and three bots, a list with two people (a saved one too, which is left as it was)
+says so under the names and isn't drawn, and the pause panel and How to play list the touch buttons instead of the
+keys. A phone held sideways shows the five ways to play first, under a small logo. Music and sound are chip voices made in the page (pulse waves, triangle and a shift-register noise): a pad
 arpeggio and bass always, a duel layer that rises as the two close in, a run layer (drums and an arpeggio lead)
 while someone has a clear run, and a bright line in the last two stages. Menus use the Silkscreen and Pixelify Sans
 fonts from Google Fonts (falling back to monospace) and square, hard-shadowed panels; the logo is drawn with the
@@ -243,3 +272,5 @@ see them if they have the Locker's files. A test hook (`window.__ll`) exists onl
 It has Spanish: its words and a Spanish How to play are in `lunge-line/es.js` (lang.js), with a Language switch on
 the menu and the pause screen; the big pixel-font words on the duel canvas (WINS, STAGE 2 OF 5, NEXT GAME) and the
 arena names stay English, because the pixel font has no accented letters.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the view doesn't shake and the full-screen flashes on hits, parries and wins are off (the touched fencer still turns white, so a hit is still clear) (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

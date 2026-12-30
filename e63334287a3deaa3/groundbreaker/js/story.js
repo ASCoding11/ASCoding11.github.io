@@ -7,9 +7,9 @@
 (function () {
   'use strict';
   var cur = null, q = [], times = {}; GB.talking = false; GB.LINES = GB.LINES || {};
-  GB.WHO = { ines: ['Ines', '#ff8a6e'], mari: ['Marisol', '#a6dcae'], mari2: ['Mainstay', '#a6dcae'], olu: ['Olu', '#ffd45e'], dot: ['Dot', '#8fd3e8'], hush: ['Hush', '#d9c2f5'], ruth: ['Captain Adeyemi', '#ffb27a'], tally: ['The Tally', '#fff4dc'], radio: ['Radio', '#c9d6da'], man: ['Man', '#e8dcc6'], salas: ['Mr. Salas', '#e8dcc6'], woman: ['Woman', '#e8dcc6'], kid: ['Boy', '#e8dcc6'], girl: ['Girl', '#e8dcc6'] };
+  GB.WHO = { rafa: ['Rafa', '#ff8a6e'], mari: ['Marisol', '#a6dcae'], mari2: ['Mainstay', '#a6dcae'], olu: ['Olu', '#ffd45e'], dot: ['Dot', '#8fd3e8'], hush: ['Hush', '#d9c2f5'], ruth: ['Captain Adeyemi', '#ffb27a'], tally: ['The Tally', '#fff4dc'], radio: ['Radio', '#c9d6da'], man: ['Man', '#e8dcc6'], salas: ['Mr. Salas', '#e8dcc6'], woman: ['Woman', '#e8dcc6'], kid: ['Boy', '#e8dcc6'], girl: ['Girl', '#e8dcc6'] };
   GB.say = function (id, o) {
-    o = o || {}; var l = GB.LINES[id], h = { id: id, done: false, o: o }; if (!l) { console.warn('no line ' + id); h.done = true; return h; }
+    o = o || {}; var l = GB.LINES[id], h = { id: id, done: false, o: o }; if (!l) { console.warn('no line ' + id); h.done = true; return h; } if (GB.G.skipping) { h.done = true; return h; }
     if (o.once && times[id] || o.gap && times[id] && GB.G.time - times[id] < o.gap || o.soft && (cur || q.length)) { h.done = true; return h; } times[id] = GB.G.time || .001; if (o.now) GB.hush(); q.push(h); if (!cur) next(); return h;
   };
   GB.hush = function () { if (cur) { if (cur.clip) cur.clip.stop(); cur.done = true; cur = null; } q.forEach(function (h) { h.done = true; }); q = []; GB.talking = false; GB.speaker = null; if (GB.Hud && GB.Hud.sub) GB.Hud.sub(null); };

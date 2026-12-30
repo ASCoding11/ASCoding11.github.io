@@ -33,6 +33,8 @@ Egan Bernal
 Alex Pereira
 Charles Oliveira
 Gabriel Bortoleto
+David Ortiz
+--- 30
 
 [gem]
 Emerson Fittipaldi
@@ -43,3 +45,30 @@ Gabriela Sabatini
 Yulimar Rojas
 Hélio Castroneves
 Nairo Quintana
+
+[drop]
+2022 abierto mexicano telcel
+oscar de la hoya
+tristan da silva
+mia st john
+jose miguel delgado
+cristina pirv
+jose manuel monsalve
+jesus magdaleno
+alex de minaur
+ondrej nepela
+carla esparza
+carlos bezos
+kenny florian
+yutaka niida
+yuki satoshi
+
+[add]
+Javier Sotomayor|Sotomayor
+Teofilo Stevenson
+Roberto Clemente|Clemente
+David Ortiz|Big Papi
+Sammy Sosa
+Pedro Martinez
+Felix Sanchez
+Ivan Pedroso

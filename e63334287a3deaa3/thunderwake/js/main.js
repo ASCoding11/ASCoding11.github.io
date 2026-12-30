@@ -31,10 +31,12 @@
   function tick(real) {
     var L = G.level, In = TW.In; if (In.take('pause')) TW.emit('pauseKey'); if (TW.Menu && TW.Menu.frame) TW.Menu.frame(real); if (!L || !G.running) { In.clearEdges(); return; }
     // slow motion eases back by itself; a hitstop all but stops the world for a few frames
-    var sc = 1; if (G.paused) sc = 0; else { if (G.slowT > 0) { G.slowT -= real; var u = M.sat(G.slowT / Math.min(.35, G.slowD)); sc = M.lerp(1, G.slowK, M.smooth(u)); } if (G.hit > 0) { G.hit -= real; sc *= .04; } } G.scale = sc;
-    var dt = real * sc; if (TW.Build && TW.Build.cur && !G.paused) TW.Build.frame(real); if (!G.paused) { TW.Cam.turn(In.look); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; }
+    var sc = 1, still = G.paused || G.slide && G.slide.hold; if (still) sc = 0; else { if (G.slowT > 0) { G.slowT -= real; var u = M.sat(G.slowT / Math.min(.35, G.slowD)); sc = M.lerp(1, G.slowK, M.smooth(u)); } if (G.hit > 0) { G.hit -= real; sc *= .04; } } G.scale = sc;
+    var dt = real * sc; if (TW.Build && TW.Build.cur && !G.paused) TW.Build.frame(real); if (!still) { TW.Cam.turn(In.look); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; if (G.slide) rush(); }
     draw(acc / STEP, dt, real);
   }
+  // the rest of a skipped scene, behind its slide: as many steps as fit in a frame
+  function rush() { var n = 0, t0 = performance.now(); while (G.skipping && G.slide && n++ < 40 && performance.now() - t0 < 12) { step(STEP); if (G.level.draw) G.level.draw(STEP, STEP); TW.In.clearEdges(); } }   // (a chapter moves its own things in draw: the hammer's flight, the wave)
   function step(dt) {
     var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { l.filter(gone).forEach(function (a) { if (a.dispose) a.dispose(); }); G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
     TW.Combat.step(dt); if (TW.Foes) { TW.Foes.stepLoose(dt); TW.Foes.stepSpikes(dt); } if (TW.Rag) { TW.Rag.keep(); TW.Rag.update(dt); } stepScripts(dt); if (TW.Kit.jobs) TW.Kit.jobs(dt); if (L.step) L.step(dt);
@@ -42,7 +44,7 @@
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
     var L = G.level, P = G.player, l = G.actors, i; if (TW.Rag) TW.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real);
-    TW.Chars.rank(real); if (P) { TW.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (TW.Front) TW.Front.step(dt); if (TW.Water) TW.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); TW.FX.update(dt, real); if (TW.storyFrame) TW.storyFrame(G.paused ? 0 : real); if (TW.Audio) TW.Audio.frame(real); if (TW.Hud) TW.Hud.frame(real, dt); R.draw(real);
+    TW.Chars.rank(real); if (P) { TW.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (TW.Front) TW.Front.step(dt); if (TW.Water) TW.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); TW.FX.update(dt, real); if (TW.storyFrame) TW.storyFrame(G.paused ? 0 : real); if (TW.Speech) TW.Speech.frame(G.paused ? 0 : real); if (TW.Audio) TW.Audio.frame(real); if (TW.Hud) TW.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { TW.In.update(1 / 60); tick(1 / 60); } };
   H.go = function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }; H.halt = function () { cancelAnimationFrame(raf); raf = 0; };
@@ -64,6 +66,6 @@
   H.pause = function (on) { G.paused = on; if (!on) { TW.In.reset(); TW.In.lock(); } TW.emit('pause', on); };
   // the picture to black and back (0..1 over seconds of real time). A fade another one takes over from counts as done: whoever waits on it goes on
   TW.noFade = function () { var el = document.getElementById('fade'); if (H._fade) { H._fade(); H._fade = null; H.fadeH.done = true; } H.fadeV = 0; if (el) el.style.opacity = 0; };
-  TW.fade = function (to, dur) { var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) { H._fade(); H.fadeH.done = true; } H.fadeH = f; H._fade = TW.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
+  TW.fade = function (to, dur) { if (G.skipping) dur = .01; var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) { H._fade(); H.fadeH.done = true; } H.fadeH = f; H._fade = TW.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
   var d0 = R.draw; R.draw = function (dt) { TW.emit('drawn', dt); d0(dt); };
 })();

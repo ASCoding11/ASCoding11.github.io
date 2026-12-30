@@ -35,6 +35,39 @@ Prep cook
 Butcher
 Customer service
 --- 30
+Bartender
+Security guard
+Assistant manager
+General manager
+Kitchen manager
+Shift manager
+Crew member
+Grill cook
+Health inspector
+Cake decorator
+Executive chef
+Restaurant owner
+Pizza delivery driver
+Order taker
+Taco maker
+Burger maker
+Donut maker
+Food taster
+Assistant cook
+Restaurant supervisor
+Sommelier
+Private chef
+Salad maker
+Soup maker
+Coffee maker
+Smoothie maker
+Vegetable cutter
+Meat cutter
+Packer
+Lunch lady
+Food truck driver
+Pasta maker
+Dough maker
 
 [lure]
 Valet
@@ -51,3 +84,495 @@ Soda jerk
 Hibachi chef
 Short-order cook
 Garde manger
+
+
+[add]
+Bartender|bar server|bar attendant|barman|barmaid|bar maid|bar tender|beer pourer|bar keeper|barkeep
+Busser|bus person
+Sommelier|wine steward|wine waiter|wine taster|wine expert|sommelier wine
+Pastry assistant
+Executive sous chef
+Junior sous chef
+Demi chef de partie
+Commis waiter
+Pot washer|pots
+Steward
+Head steward
+Captain
+Back waiter
+Front waiter
+Barback
+Mixologist
+Head bartender
+Bar manager
+Beverage manager
+Beverage director
+Cocktail server
+Cocktail waitress
+Wine director
+Cellar master
+Cicerone|beer sommelier
+Tea sommelier
+Water sommelier
+Cheese monger|cheesemonger
+Fromager
+Poissonnier|fish chef
+Rôtisseur|rotisseur|rotisserie chef
+Grillardin
+Friturier|fry chef
+Entremetier|vegetable chef
+Potager
+Légumier|legumier
+Tournant|roundsman|swing cook|chef de tournant|relief cook
+Boulanger
+Confiseur|confectioner
+Glacier|ice cream chef
+Décorateur|decorateur
+Boucher
+Chef de rang
+Maître d'hôtel|maitre d hotel
+Commis de rang
+Aboyeur|caller
+Communard|staff meal cook
+Plongeur
+Écailler|ecailler|oyster shucker|shucker
+Raw bar cook
+Tempura chef
+Wok chef|wok cook
+Tandoor chef|tandoori chef
+Dim sum chef
+Pho cook|pho chef
+Taquero
+Tortilla maker
+Pupusa maker
+Crepe maker
+Waffle maker
+Pancake cook|pancake chef|pancake maker|pancake flipper
+Omelet cook|omelette station cook|omelet chef|omelette maker|omelet maker
+Egg cook
+Carving station chef
+Saute cook|saute chef
+Roast cook
+Banquet chef|banquet cook
+Catering chef|catering cook
+Corporate chef
+Research chef
+Test kitchen cook|test kitchen chef
+Recipe developer|recipe writer
+Menu developer
+Culinary director
+Chef instructor
+Culinary student
+Apprentice chef|apprentice cook|apprentice
+Stage|stagiaire|kitchen intern|intern
+Externship cook
+Cook trainee
+Expo|expeditor
+Pass chef
+Kitchen supervisor
+Kitchen lead
+Back of house manager|back of house
+Front of house manager|front of house
+Dining room manager
+Service manager
+Assistant general manager
+District manager
+Regional manager
+Area manager
+Operations manager
+Food and beverage manager|f and b manager
+Food and beverage director
+Restaurant supervisor|supervisor|cashier supervisor
+Team leader
+Crew member|crew|staff|kitchen staff|kitchen worker|kitchen crew|worker|employee|restaurant worker
+Crew trainer
+Team member
+Fast food cook
+Drive thru cashier
+Window attendant
+Lobby attendant
+Dining room attendant
+Porter
+Utility worker
+Food delivery rider|delivery rider
+Doordash driver
+Uber eats driver
+Curbside attendant
+Takeout specialist|to go specialist|takeout|to go server|to go|takeaway
+Reservations manager
+Event coordinator
+Private dining manager
+Sales manager
+Marketing manager
+Social media manager
+Payroll clerk
+Inventory clerk|inventory
+Stock clerk|stock boy|stocker
+Receiver
+Storeroom clerk
+Salad bar attendant
+Buffet attendant
+Carver chef
+Room service attendant
+Room service waiter|room service
+Bar porter
+Bouncer
+Doorman
+Coat checker
+Entertainer
+Violinist
+Mariachi
+Magician
+Balloon artist
+Face painter
+Karaoke host
+Trivia host
+DJ
+Coffee roaster
+Latte artist
+Tea master
+Boba barista
+Gelato maker
+Candy maker
+Chocolate maker
+Bread maker|bread baker
+Bagel maker
+Pretzel maker|pretzel baker
+Doughnut fryer
+Cupcake baker
+Cookie baker
+Pie maker
+Pizza tosser
+Pizza delivery boy
+Deli clerk
+Deli slicer
+Meat carver
+Chef owner
+Celebrity chef
+Chef consultant
+Restaurant consultant
+Food safety manager
+Menu writer
+Server trainer
+Line lead
+Galley cook
+Ship's cook|ships cook
+Camp cook
+Chuckwagon cook
+Mess cook
+Army cook
+School cook
+Cafeteria worker
+Lunch line server
+Hospital cook
+Prison cook
+Fishmonger
+Butcher's apprentice|butchers apprentice
+Charcutier
+Cheese maker
+Brewer
+Brewmaster
+Tea lady
+Hawker
+Street food cook
+Food truck cook
+Kebab cook|kebab maker
+Shawarma maker|shawarma cook
+Gyro maker
+Falafel maker
+Curry chef
+Naan maker
+Roti maker
+Satay cook
+Noodle puller
+Hand pulled noodle chef
+Dumpling folder
+Bao maker
+Teppanyaki cook
+Robata chef
+Yakitori chef
+Kaiseki chef
+Okonomiyaki chef
+Izakaya cook
+Tapas chef
+Paella cook
+Asador
+Parrillero
+Churrasqueiro
+Gaucho server
+Fish cutter
+Fish filleter
+Ice carver
+Sugar artist
+Plating chef|plater|food plater
+Garnish cook|garnisher
+Maintenance worker|maintenance|repairman|handyman|maintenance man
+Assistant cook|cooks assistant|chefs assistant|chef assistant
+Assistant baker|bakers assistant
+Assistant pastry chef
+Head baker
+Executive pastry chef|head pastry chef
+Pastry sous chef
+Bakery manager
+Bakery clerk
+Cake designer
+Wedding cake baker
+Proofer
+Oven tender
+Pizza oven operator
+Wood fired oven cook
+Tandoor operator
+Steak chef
+Steakhouse cook
+Seafood chef
+Vegan chef
+Vegetarian chef
+Plant based chef
+Kosher supervisor|mashgiach
+Halal butcher
+Kosher butcher
+Line server
+Cafeteria cashier
+Cafeteria manager
+Dining hall worker
+Lunch aide
+Food service worker
+Food service manager
+Food service director
+Dietary aide
+Dietary cook
+Diet cook
+Hospital food server
+Tray line worker
+Tray passer
+Cafe manager|coffee shop manager
+Cafe owner
+Cafe worker
+Barista trainer
+Head barista
+Shift supervisor
+Opening manager
+Closing manager
+Night manager
+Bar supervisor
+Lounge manager
+Pub landlord|publican
+Innkeeper
+Tavern keeper
+Saloon keeper
+Beer tender
+Wine server
+Sake sommelier
+Sundae maker
+Creamery worker
+Funnel cake maker
+Churro maker
+Corn dog maker
+Hot dog cook
+Burger cook|burger chef
+Chicken cook|chicken fryer
+Wing cook
+Rib cook
+Chili cook
+Stock cook
+Breakfast chef
+Brunch cook
+Diner cook
+Diner waitress
+Truck stop waitress
+Sous vide cook
+Molecular gastronomist
+Food artist
+Fruit carver
+Vegetable carver
+Sushi apprentice
+Ramen apprentice
+Pasta chef
+Fresh pasta maker
+Gnocchi maker
+Risotto cook
+Larder chef
+Cold kitchen chef
+Hot kitchen chef
+Pastry kitchen cook
+Bakery assistant
+Glass polisher|glass washer
+Silverware roller
+Silverware polisher
+Floor runner
+Senior waiter
+Junior waiter|trainee waiter
+Tea waiter
+Room service server
+Concession worker
+Concession stand worker
+Snack bar attendant
+Bottle server|bottle girl
+VIP host
+Restaurant host|restaurant hostess
+Head host
+Host manager
+Guest relations manager
+Guest services
+Mystery diner|secret shopper
+Chef de partie trainee
+Kitchen apprentice
+Culinary intern
+Kitchen trainee
+Kitchen steward
+Executive steward
+Chief steward
+Food buyer|purchasing agent|produce buyer|buyer
+Wine buyer
+Inventory manager
+Delivery dispatcher
+Delivery coordinator
+Delivery manager
+Drive thru manager
+Drive thru order taker
+Lobby host
+Dining room host
+Custodian
+Night porter
+Pot scrubber
+Head dishwasher
+Cook supervisor
+Banquet captain
+Banquet bartender
+Banquet houseman|banquet setup crew
+Event server
+Event bartender
+Catering server
+Catering driver
+Catering assistant
+Catering coordinator
+Wedding caterer
+Mobile bartender
+Food truck chef
+Street vendor
+Taco truck cook
+Ice cream truck driver
+Food cart vendor
+Hot dog cart vendor
+Kiosk worker
+Food court worker
+Airline caterer
+Train chef|railway chef
+Cruise ship chef
+Cruise ship waiter
+Yacht chef
+Chalet chef
+Camp chef
+Ski lodge cook
+Resort chef
+Hotel chef
+Hotel banquet chef
+Casino chef
+Country club chef
+Golf club chef
+White House chef
+Royal chef
+Military cook
+Navy cook
+Field cook
+Prison kitchen worker
+School lunch cook
+School cafeteria manager
+Nursing home cook
+Daycare cook
+Church cook
+Soup kitchen volunteer
+Food critic|restaurant critic|critic|reviewer
+Breakfast cook|morning cook
+Janitor|kitchen janitor|kitchen cleaner|night cleaner|floor sweeper|sweeper|mopper|floor cleaner|person who mops
+Short-order cook|short order chef
+Smoothie maker|smoothie artist|smoothie barista|milkshake maker|shake maker
+Juice maker|juice barista|juice bar attendant|juicer
+Ice cream scooper|ice cream server|scooper|gelato server|frozen custard server|frozen yogurt server|soft serve operator
+Sushi chef|sushi itamae|itamae|sushi roller|sushi maker|sushi guy
+Pastry chef|dessert chef|pastry baker|pastry cook|chef patissier|pastry maker|dessert maker
+Busboy|waiters assistant|table busser|server assistant|bus girl|bus tables|bussing tables|busser boy|bus staff|busgirl
+Waiter|waiting tables|table server|wait staff|person who takes orders|wating|waiters|waitor
+Head waiter|head server|lead server|head waitress
+Food runner|plate runner|kitchen runner|dish runner
+Dishwasher|dishwasher operator|dish machine operator|dishroom attendant|dish cleaner|dishes|washing dishes|dish pig|dish washer guy
+Prep cook|prep chef|prep worker|prep|food prep|food preparer|food prepper|food preparation
+Grill cook|grill chef|grill operator|grill|grill man|grillman|grill guy
+Fry cook|fryer operator|fry station worker|fryer|fries guy|fry guy|french fry maker|fry maker|deep fryer
+Cake decorator|pastry decorator
+Pantry cook|pantry chef
+Pizza chef|pizza cook
+Packer|takeout packer|bagger
+Owner|boss|the boss
+Delivery driver|delivery|food delivery|delivery man|deliveryman|delivery guy
+Pizza delivery driver|pizza delivery|pizza deliverer|pizza delivery man
+Drive-thru worker|drive through worker|drive through|drive thru person
+Salad maker|salad chef
+Food taster|taster|taste tester
+Health inspector|inspector
+Caterer|catering
+Nutritionist|dietician|nutrition
+Security guard|security
+Valet|valet parker|valet driver|car parker
+Coat check attendant|hat check girl|coat check person
+Musician|band|live band|live music
+Menu designer|menu maker
+Hiring manager|hr|human resources|recruiter
+Table wiper|table cleaner|cleaning tables
+Barbecue pitmaster|bbq pitmaster|smoker|smoke master|barbecue chef|bbq chef|bbq cook|pit master
+Soup maker|broth maker|soup chef
+Sous chef|sous|sue chef|su chef|soux chef|sues chef|second chef
+Lunch lady|dinner lady
+Event planner|party planner
+Drink maker|drinks
+Drinks waiter|drink server
+Carhop|roller skater|car hop|roller skating waitress
+Host|hostess stand|seater|host stand|person who seats you|hosting
+Phone order taker|phone operator|phone person
+Reservationist|receptionist
+Order taker|order|taking orders
+Cook|cooking|person who cooks|cooker
+Vegetable cutter|chopper|onion cutter
+Donut maker|doughnut maker|doughnut baker
+Burger maker|hamburger maker|burger guy|krabby patty maker
+Food vendor|vendor
+Cashier|cash register|person at the register|register|cashier person
+Manager|management|managing
+Culinary instructor|culinary teacher
+Greeter|door greeter
+Barista|coffee barista|barrista|coffee guy
+Taco maker|taco guy
+Singer
+Sign spinner
+Cake baker|cake maker
+Tamale maker
+Knife sharpener
+Food photographer
+Water server|water boy|water filler|water girl|water pourer
+Tea maker
+Master chef
+Bathroom attendant|restroom cleaner
+Cigar sommelier
+Chef|shef|chfe
+Host|hsot
+Cashier|cashear
+Owner|oner
+
+[drop]
+truck driver
+dessert chef
+cooks assistant
+waiters assistant
+dishwasher operator
+prep chef
+cashier supervisor
+pastry decorator
+pastry cook
+pastry baker
+chef patissier
+rotisserie chef
+pantry chef
+pizza cook
+pretzel baker
+bread baker
+takeout packer

@@ -23,7 +23,7 @@ run({
       const t = __RP__, RP = t.RP, G = RP.G, SL = RP.Searchlight, P = G.player, o = { cold: 0 }, U = SL.U.value; put(-165, 11, 24);
       const fly = n => { let was = !!(RP.Heli.h && RP.Heli.h.burst); for (let i = 0; i < n; i++) { if (RP.Alert.level < 4) RP.Alert.set(4); t.step(1); const h = RP.Heli.h, on = !!(h && h.burst); if (on && !was) { o.shots = (o.shots || 0) + 1; if (!SL.held) o.cold++; } was = on; } };
       RP.Alert.set(4); RP.Heli.wait = 99; o.before = [SL.held, U[3]]; for (let i = 0; i < 40 && !(RP.Heli.h && RP.Heli.h.state === 'orbit' && SL.held); i++) fly(60); o.found = [!!RP.Heli.h, SL.held, U[3]];
-      RP.AI.squad.pos.set(0, 0, 0); fly(90); o.told = RP.AI.squad.pos.distanceTo(P.pos); o.lit = 0; for (let i = 0; i < 12; i++) { fly(60); if (SL.lit()) o.lit++; } o.fired = o.shots || 0;
+      RP.AI.squad.pos.set(0, 0, 0); fly(90); o.told = RP.AI.squad.pos.distanceTo(P.pos); o.lit = 0; for (let i = 0; i < 40; i++) { fly(60); if (SL.lit()) o.lit++; } o.fired = o.shots || 0;
       // indoors: under a roof
       put(-178, 24, 25); fly(200); o.lost = !SL.held; const n = o.shots || 0; fly(600); o.kept = [(o.shots || 0) - n, SL.held];
       // it breaks off
@@ -31,7 +31,7 @@ run({
       return o;
     });
     ok(r.before[1] === 0, 'no light before it comes', r.before); ok(r.found[0] && r.found[1] && r.found[2] === 1, 'it finds you standing on the lawn', r.found); ok(r.told < 2, 'and the guards on the ground hear where', r.told);
-    ok(r.lit >= 8, 'and holds you in it', r.lit); ok(r.fired > 0 && r.cold === 0, 'its gunner fires at somebody in the light, and at nobody else', [r.fired, r.cold]);
+    ok(r.lit >= 26, 'and holds you in it most of the time (it goes round you, and the trees by the wall are in its way for a few seconds)', r.lit); ok(r.fired > 0 && r.cold === 0, 'its gunner fires at somebody in the light, and at nobody else', [r.fired, r.cold]);
     ok(r.lost && r.kept[0] === 0 && !r.kept[1], 'indoors it has lost you, and its gun is quiet', [r.lost, r.kept]); ok(r.off[0] === 'out' && r.off[1] === 0 && r.gone === 0, 'the light goes out when it leaves', [r.off, r.gone]);
     await p.evaluate(`(${ALONE})('piazza')`);
     const d = await p.evaluate(() => { const t = __RP__, RP = t.RP, U = RP.Searchlight.U.value; let lamp = 0, shots = 0, was = 0; put(0, 14, 4); RP.Alert.set(4); RP.Heli.wait = 99; for (let i = 0; i < 1800; i++) { if (RP.Alert.level < 4) RP.Alert.set(4); t.step(1); if (U[3]) lamp++; const h = RP.Heli.h; if (h && h.burst && !was) shots++; was = h && h.burst; } return [lamp, shots]; });

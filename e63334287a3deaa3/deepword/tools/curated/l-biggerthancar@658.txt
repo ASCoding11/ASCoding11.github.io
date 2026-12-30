@@ -1,0 +1,9 @@
+prompt: 658 | Name an animal bigger than a car
+
+[drop]
+cow
+gorilla
+komodo dragon
+pygmy hippo
+giant tortoise
+okapi

@@ -334,6 +334,723 @@ Fortune cookie|fortune cookies
 Wafers|wafer|wafer biscuits|pink wafers
 Halva|halvah|halwa
 Poffertjes
+Spaghetti bolognese
+Ramen
+Pho
+Laksa
+Spaghetti carbonara
+Cacio e pepe
+Ravioli
+Tortellini
+Cannelloni
+Baked ziti
+Stuffed shells
+Penne alla vodka
+Pasta salad
+Spaghetti squash
+BBQ ribs|barbecue ribs
+Buffalo wings
+Hot wings
+Honey garlic wings
+Chicken nuggets with sauce
+Chicken parm|chicken parmesan
+Meatball sub
+Philly cheesesteak|cheesesteak
+Italian beef sandwich
+Cuban sandwich
+Muffuletta
+Torta
+Club sandwich
+Patty melt
+Tuna melt
+Monte Cristo
+Croque monsieur
+Croque madame
+Breakfast sandwich
+Egg McMuffin
+Taco salad
+Street tacos
+Tamale pie
+Chili dog
+Corn dog
+Loaded fries
+Curly fries
+French fries with ketchup
+Animal style fries
+Gravy and chips
+Dip
+Guacamole
+Salsa
+Hummus
+Spinach dip
+Seven layer dip
+Bean dip
+French onion dip
+Buffalo chicken dip
+Fondue pot
+Chocolate fondue
+Bacon cheeseburger
+Juicy Lucy
+Slider
+Veggie burger
+Brisket
+Barbecue
+Burnt ends
+Loose meat sandwich
+Shawarma
+Doner kebab
+Falafel wrap
+Pita
+Souvlaki
+New York pizza
+Stuffed crust pizza
+Pizza rolls
+Pizza bagels
+Crab legs
+Low country boil
+Steamed crab
+Blue crab
+Snow crab
+Dungeness crab
+Whole lobster
+Mussels
+Clams
+Oysters
+Steamers
+Moules frites
+Paella
+Jambalaya
+Etouffee
+Lobster bisque
+Tomato soup
+Gazpacho
+Miso soup
+Hot and sour soup
+Wonton soup
+Soup dumplings|xiao long bao
+Dumplings
+Bao buns
+Pork buns
+Pierogi
+Empanada
+Pasty
+Sausage roll
+Meat pie
+Pie floater
+Pork pie
+Chicken pot pie
+Shepherd's pie
+Cottage pie
+Stew
+Beef stew
+Goulash
+Vindaloo
+Korma
+Dal
+Biryani
+Saag paneer
+Chana masala
+Rogan josh
+Naan and curry
+Roti
+Dosa
+Idli sambar
+Thali
+Dahi puri
+Bhaji
+Kati roll
+Chole bhature
+Rajma chawal
+Haleem
+Nihari
+Mole
+Pozole
+Menudo
+Ceviche
+Fish and chips
+Baked beans
+Beans on toast
+Spaghetti on toast
+Cheese on toast
+Welsh rarebit
+Chip butty
+Fried egg
+Runny egg|runny eggs
+Dippy egg
+Hollandaise
+Pancakes
+Pancakes with syrup
+Waffles
+Dutch baby
+Crepes with Nutella
+Blintzes
+Cereal
+Cereal with milk
+Oatmeal
+Fruit loops
+Jelly donut|jam doughnut
+Cream filled donut
+Bear claw
+Flaky pastry
+Vol au vent
+Paris Brest
+Beignets
+Doughnut holes|donut holes
+Sufganiyot
+Berliner
+Krapfen
+Black forest cake
+Birthday cake
+Cake with frosting
+Frosting
+Buttercream
+Whipped cream cake
+Cheesecake
+Key lime pie
+Lemon meringue pie
+Mud pie
+Pecan pie
+Cherry pie
+Apple pie
+Blueberry pie
+Pumpkin pie
+Custard
+Creme brulee
+Flan
+Panna cotta
+Eton mess
+Pavlova
+Meringue
+Bread pudding
+Rice pudding
+Banana pudding
+Chocolate pudding
+Jelly and ice cream
+Ice cream cone
+Banana split
+Dipped cone
+Sorbet
+Magnum
+Drumstick ice cream
+Klondike bar
+Fudge
+Caramel
+Caramel apple
+Salt water taffy
+Sour candy
+Sour Patch Kids
+Sherbet
+Powdered candy
+Candy cane
+Rock candy
+Blow pop
+Melted chocolate
+Warm cookies
+Cookie dough
+Chocolate cake
+Peanut butter
+Peanut butter cups
+Reese's
+Kit Kat
+Snickers
+Twix
+Mars bar
+Milky Way
+Caramilk
+Chocolate eggs
+Easter eggs
+Kinder Surprise
+Ferrero Rocher
+Crunchie
+Twirl
+Wispa
+Flake bar
+Malteasers|Maltesers
+M&Ms
+Cheetos
+Cheese puffs
+Doritos
+Wotsits
+Quavers
+Cheez-Its
+Goldfish crackers
+Powdered donettes
+Pork rinds
+Popcorn with butter
+Caramel corn
+Cracker Jack
+Puppy chow
+Trail mix
+Sunflower seeds
+Peanuts in the shell
+Peanuts
+Pistachio nuts
+Chestnuts
+Walnuts
+Pecans
+Crab
+Langoustines
+Scampi
+Calamari
+Octopus
+Squid
+Chicken thighs
+Turkey
+Roast turkey
+Duck
+Peking duck
+Lamb chops
+Pork chops
+Prime rib
+Bone marrow
+Osso buco
+Lamb shank
+Pig trotters
+Chicken feet
+Wings
+Grilled corn
+Corn in a cup
+Cherry tomatoes
+Cherries
+Kiwi
+Pineapple
+Grapes
+Pomelo
+Kumquat
+Strawberries
+Blackberries
+Blueberries
+Figs
+Overripe banana
+Juicy pear
+Honeydew
+Mangosteen
+Guava
+Starfruit
+Feijoa
+Sapodilla
+Loquat
+Gooseberries
+Juicy fruit
+Fruit salad
+Fruit cup
+Yogurt parfait
+Parfait
+Brie
+Camembert
+Baked brie
+Burrata
+String cheese
+Cheese sauce
+Cheese whiz
+Spray cheese
+Cream cheese
+Lox and bagel
+Toast with jam
+Toast with butter
+Crumbly toast
+Melba toast
+Crispbread
+Ryvita
+Rice crackers
+Digestive biscuits
+Custard creams
+Jammie Dodgers
+Wagon Wheels
+Tunnock's Teacake
+Jaffa Cakes
+Biscotti
+Pretzels
+Soft pretzel
+Salted pretzel
+Bread with crust
+French bread
+Ciabatta
+Focaccia
+Pita chips
+Breadsticks
+Croutons
+Stuffing
+Gravy
+Bangers and mash
+Toad in the hole
+Yorkshire pudding
+Roast dinner|Sunday roast
+Fish pie
+Lasagne
+Moussaka
+Kunefe
+Tulumba
+Basbousa
+Om ali
+Gajar ka halwa
+Falooda
+Rabri
+Kheer
+Mango lassi
+Mango sticky rice
+Onigiri
+Bibimbap
+Korean barbecue
+Bulgogi
+Japchae
+Kimchi stew
+Okonomiyaki
+Takoyaki
+Taiyaki
+Katsu curry
+Tonkatsu
+Tempura
+Poke bowl
+Hot pot soup
+Sukiyaki
+Mapo tofu
+Kung pao chicken
+General Tso's chicken
+Sweet and sour chicken
+Orange chicken
+Spare ribs Chinese
+Char siu
+Crab rangoon
+Sesame balls
+Tangyuan
+Zongzi
+Satay
+Nasi goreng
+Rendang
+Roti canai
+Murtabak
+Hainanese chicken rice
+Chilli prawns
+Pepper crab
+Curry laksa
+Tom yum
+Green curry
+Massaman curry
+Som tam|papaya salad
+Pho bo
+Bun cha
+Fresh spring rolls
+Summer rolls
+Lumpia
+Adobo
+Sisig
+Balut
+Lechon
+Kare kare
+Puto
+Bibingka
+Turon
+Ube
+Arepas
+Pupusas
+Tortas ahogadas
+Pambazo
+Gorditas
+Sopes
+Tlayuda
+Huaraches
+Flautas
+Taquitos
+Carnitas
+Barbacoa
+Al pastor
+Elote en vaso
+Churros with chocolate
+Arroz con leche
+Alfajores
+Dulce de leche
+Brigadeiro
+Pastel
+Coxinha
+Acaraje
+Feijoada
+Choripan
+Lomo saltado
+Anticuchos
+Picarones
+Jerk chicken
+Curry goat
+Roti wrap
+Ackee and saltfish
+Patties|Jamaican patty
+Fried plantains
+Plantain chips
+Fufu
+Egusi soup
+Suya
+Peri peri chicken
+Bobotie
+Bunny chow curry
+Boerewors roll
+Koeksisters
+Malva pudding
+Melktert
+Couscous
+Tagine
+Shakshouka
+Ful medames
+Koshari
+Mansaf
+Kabsa
+Maqluba
+Manakish
+Fattoush
+Tabbouleh
+Baba ganoush
+Labneh
+Muhammara
+Currywurst
+Spaetzle
+Kaesespaetzle
+Pretzel with mustard
+Goulash soup
+Langos
+Chimney cake
+Pancakes with jam
+Palacinke
+Blini
+Pelmeni
+Shchi
+Syrniki
+Vareniki
+Kolache
+Stroopwafel
+Bitterballen
+Oliebollen
+Frikandel
+Kibbeling
+Herring sandwich
+Smorrebrod
+Kanelbulle
+Semla
+Princess cake
+Waffle with cream
+Belgian waffle
+Liege waffle
+Speculoos spread
+Biscoff spread
+Fries with mayo
+Frites
+Croquettes
+Patatas bravas
+Churros con chocolate
+Tortilla espanola
+Gazpacho soup
+Salmorejo
+Pan con tomate
+Bocadillo
+Bruschetta with tomato
+Caprese salad
+Arancini
+Supplì
+Panzerotti
+Piadina
+Gnocchi
+Tiramisu cake
+Zabaglione
+Affogato
+Granita
+Semifreddo
+Cassata
+Zuppa inglese
+Struffoli
+Pastiera
+Cornetto
+Maritozzo
+Bomba
+Napoleon cake
+Tarte tatin
+Clafoutis
+Madeleines
+Financiers
+Choux pastry
+Religieuse
+Croissant aux amandes
+Galette des rois
+Buckwheat crepe
+Galette
+Soupe a l'oignon
+Bouillabaisse
+Cassoulet
+Coq au vin
+Boeuf bourguignon
+Escargots
+Moules marinieres
+Frog legs
+Quiche
+Raspberry tart
+Fruit tart
+Treacle tart
+Bakewell tart
+Jam tart
+Christmas pudding
+Jam roly poly
+Sticky toffee
+Steak and kidney pie
+Scotch egg
+Haggis
+Cullen skink
+Cranachan
+Clootie dumpling
+Rocky road
+Millionaire's shortbread
+Flapjack
+Swiss roll
+Battenberg
+Carrot cake
+Funfetti cake
+Angel food cake
+Pound cake
+Bundt cake
+Upside down cake
+Pineapple upside down cake
+Strawberry shortcake
+Cobbler
+Peach cobbler
+Fruit crisp
+Apple crisp
+Blackberry crumble
+Banana bread
+Zucchini bread
+Pumpkin bread
+Pecan sticky buns
+Twinkies
+Ding Dongs
+Ho Hos
+Hostess cupcakes
+Zebra cakes
+Moon pie
+Oatmeal cream pie
+Cosmic brownies
+Little Debbie cakes
+Snack cakes
+Hot pocket
+Uncrustables
+Lunchables
+Choco taco
+Choc top
+Golden Gaytime
+Paddle pop
+Weis bar
+Pavlova cake
+Neenish tart
+Caramel slice
+Tim Tam
+Tim Tam slam
+Anzac biscuits
+Meat pie with sauce
+Sausage sizzle
+Snag in bread
+Dagwood dog
+Hot chips
+Potato cakes
+Hokey pokey ice cream
+Poutine with gravy
+Nanaimo bars
+Butter tarts
+Beaver tails|beavertails
+Smoked meat sandwich
+Donair
+Wedge salad
+Cobb salad
+Chef salad
+Greek salad
+Potato salad
+Macaroni salad
+Ambrosia salad
+Jello salad
+Taco bowl
+Burrito bowl
+Rice bowl
+Grain bowl
+Buddha bowl
+Ice cream with sprinkles
+Cookies and cream
+Rocky road ice cream
+Mint chip
+Neapolitan
+Melting ice cream
+Ice cream on a hot day
+Drippy ice cream
+Hot fudge
+Butterscotch
+Chocolate sauce
+Caramel sauce
+Peeps
+Mallomars
+Krispy Kreme
+Dunkin donuts
+Glazed doughnut
+Maple bar
+Long john
+Cruller
+Fritter
+Apple fritter
+Cronut
+Sticky toffee pudding with custard
+Saucy pasta
+Pasta with tomato sauce
+Ravioli in a can
+Chef Boyardee
+Chili con carne
+Cincinnati chili
+Chili mac
+Frito pie in a bag
+Nacho fries
+Crunchwrap
+Gordita crunch
+Mexican pizza
+Chalupa
+Doritos Locos taco
+Big Mac sauce
+Barbecue sauce|BBQ sauce
+Buffalo sauce
+Blue cheese dressing
+Thousand island
+Au jus
+Sweet chili sauce
+Pesto
+Alfredo sauce
+Melted cheese
+Cheese pull
+Stringy cheese
+Fried cheese
+Cheese curds
+Fried pickles
+Onion rings
+Blooming onion
+Jalapeno poppers
+Potato skins
+Twice baked potato
+Hash browns
+Tater tots
+Totchos
+Fried rice
+Rice and beans
+Red beans and rice
+Dirty rice
+Gumbo soup
+Muffuletta sandwich
+King cake
+Pralines
+Bananas Foster
+Cherries jubilee
+Baked Alaska
+Ice cream cookie sandwich
+Raw oysters
+Uni|sea urchin
+Fish eggs|roe
+Matzo ball soup
+Latkes
+Rugelach
+Hamantaschen
+Babka
+Black and white cookie
+Knish
+Pastrami sandwich
+Corned beef sandwich
+Bagel and lox
 
 [drop]
 

@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the Wardrobe while it is not public (see README) -->
 <script src="/e63334287a3deaa3/gameshop.js" data-game="coil" data-name="Slither Snake" data-items="cl-color cl-animal cl-design cl-object cl-head cl-trail cl-burst" data-locker="#wardrobeBtn" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Slither Snake's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -40,7 +42,7 @@
 html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ink)}
 body{font-family:var(--f-u);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-#app{position:fixed;inset:0;overflow:hidden;background:var(--night)}
+#app{position:fixed;inset:0;overflow:hidden;background:var(--night);--nl:max(0px,calc(env(safe-area-inset-left,0px) - 12px));--nr:max(0px,calc(env(safe-area-inset-right,0px) - 12px))}   /* --nl, --nr: how much further in things sit beside the notch */
 #view{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 button{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
@@ -49,7 +51,7 @@ button:disabled{opacity:.5;cursor:default}
 /* HUD */
 #hud{position:absolute;inset:0;pointer-events:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#lb{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:212px;padding:10px 12px 8px}
+#lb{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + var(--nr));width:212px;padding:10px 12px 8px}
 #lb h4{margin:0 0 6px;font:600 13px var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 #lb ol{list-style:none;margin:0;padding:0;font:700 14px/1.55 var(--f-u)}
 #lb li{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
@@ -58,14 +60,14 @@ button:disabled{opacity:.5;cursor:default}
 #lb li .sc{font-variant-numeric:tabular-nums;color:var(--ink-2)}
 #lb li.me .nm,#lb li.me .sc{color:var(--mint)}
 #lb li.gap{height:6px}
-#stats{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 14px;display:flex;gap:18px;align-items:flex-end}
+#stats{position:absolute;left:calc(12px + var(--nl));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 14px;display:flex;gap:18px;align-items:flex-end}
 #stats .big{font:700 34px/1 var(--f-d);color:var(--mint);font-variant-numeric:tabular-nums}
 #stats small{display:block;font:700 11px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
 #stats .mid{font:700 18px/1 var(--f-d);font-variant-numeric:tabular-nums}
-#mini{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(10,15,32,.7);border:1px solid var(--line)}
-#tag{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;padding:7px 12px;font:700 13px var(--f-u);color:var(--ink-2);max-width:calc(100% - 260px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini{position:absolute;right:calc(12px + var(--nr));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(10,15,32,.7);border:1px solid var(--line)}
+#tag{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + var(--nl));padding:7px 12px;font:700 13px var(--f-u);color:var(--ink-2);max-width:calc(100% - 260px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tag b{color:var(--ink);font-weight:800}
-#feed{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#feed{position:absolute;top:calc(56px + env(safe-area-inset-top,0px));left:calc(12px + var(--nl));display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 #feed div{font:700 13px var(--f-u);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 9px;color:var(--ink-2);animation:fin .25s ease-out}
 #feed div b{color:var(--ink)}
 #feed div.mine{border-color:rgba(63,240,182,.5)}
@@ -73,16 +75,19 @@ button:disabled{opacity:.5;cursor:default}
 #toast{position:absolute;left:50%;top:calc(18% + env(safe-area-inset-top,0px));transform:translateX(-50%);font:700 clamp(20px,3.4vw,30px) var(--f-d);color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 18px rgba(255,216,74,.4);white-space:nowrap;pointer-events:none;transition:opacity .3s}
 #hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:700 14px var(--f-u);color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 14px;white-space:nowrap;max-width:calc(100% - 330px);overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
 #hint:empty{display:none}
-#boostBtn{position:absolute;right:158px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,95,162,.78);font:700 15px var(--f-d);letter-spacing:.06em;pointer-events:auto;touch-action:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#boostBtn{position:absolute;right:calc(158px + var(--nr));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,95,162,.78);font:700 15px var(--f-d);letter-spacing:.06em;pointer-events:auto;touch-action:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pad #boostBtn,.pad #pauseBtn{display:none}   /* a controller is in use: a finger brings them back */
 #boostBtn.on{background:rgba(255,95,162,1);transform:scale(.95)}
-#mute{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:236px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 16px var(--f-d);color:var(--ink-2)}
+#mute{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(236px + var(--nr));width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 16px var(--f-d);color:var(--ink-2)}
 #mute.off{color:var(--ink-3);text-decoration:line-through}
+#pauseBtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(236px + var(--nr));width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:700 14px var(--f-d);color:var(--ink-2);pointer-events:auto;touch-action:none}
 
 /* overlays */
 .overlay{position:absolute;inset:0;display:flex;overflow:auto}
 .menu{background:linear-gradient(90deg,rgba(6,9,18,.94) 0%,rgba(6,9,18,.84) 38%,rgba(6,9,18,.2) 72%,transparent 100%);align-items:flex-start}
 .center{background:rgba(6,9,18,.62);align-items:center;justify-content:center}
 .inner{width:min(470px,100%);padding:clamp(20px,4.5vh,48px) clamp(18px,4vw,48px);margin:auto 0}
+.menu .inner{padding-left:max(clamp(18px,4vw,48px),env(safe-area-inset-left,0px))}
 .center .inner{background:var(--panel-2);border:1px solid var(--line);border-radius:20px;margin:auto;width:min(440px,calc(100% - 28px));box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .kicker{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;white-space:nowrap;font:700 12px var(--f-u);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .kicker b{color:var(--pink)}
@@ -145,9 +150,9 @@ details.how[open] summary::before{content:'– '}
   #lb{width:160px;padding:8px 10px 6px}
   #lb ol{font-size:12px}
   #lb li:nth-child(n+6):not(.me):not(.gap){display:none}
-  #mute{right:182px}
+  #mute{right:calc(182px + var(--nr))}
   #mini{width:96px;height:96px}
-  #boostBtn{right:118px;width:76px;height:76px}
+  #boostBtn{right:calc(118px + var(--nr));width:76px;height:76px}
   #stats{padding:8px 10px;gap:10px}
   #stats .big{font-size:26px}
   #tag{max-width:calc(100% - 240px)}
@@ -157,6 +162,24 @@ details.how[open] summary::before{content:'– '}
 @media (max-height:480px){
   #lb li:nth-child(n+6):not(.me):not(.gap){display:none}
   #hint{display:none}
+}
+/* touch screens (#app.touch, see setTouch): a pause button over the sound button, the touch hint, and only the rows of How to play that a phone can use */
+.touch #mute{top:calc(62px + env(safe-area-inset-top,0px));width:44px;height:44px}
+.touch #feed{top:calc(64px + env(safe-area-inset-top,0px))}
+.touch #hint{display:block;white-space:normal;text-align:center;border-radius:16px;max-width:calc(100% - 500px)}
+.touch #hint:empty,.tch,.touch .keys .pc{display:none}
+.touch .keys .tch{display:block}
+@media (max-width:760px){
+  .touch #pauseBtn{right:calc(182px + var(--nr))}
+  .touch #tag{white-space:normal;overflow-wrap:anywhere;max-width:calc(100% - 252px);line-height:1.25;padding:6px 10px}
+  .touch #feed{max-width:calc(100% - 252px)}
+  .touch #hint{max-width:calc(100% - 408px)}
+}
+@media (max-width:760px) and (orientation:portrait){.touch #hint{bottom:calc(116px + env(safe-area-inset-bottom,0px));max-width:none;width:max-content} .touch #feed{top:calc(78px + env(safe-area-inset-top,0px))}}
+@media (max-width:760px),(max-height:480px){.touch #keysPause,.touch #keysRow{display:none}}
+@media (max-height:480px){   /* a phone held sideways: the whole result fits, with its buttons */
+  .touch #end .inner{padding:14px 20px} .touch #end .endtitle{font-size:28px}
+  .touch #end .grid4{grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px} .touch #end .grid4 div{padding:7px 10px} .touch #end .grid4 b{font-size:21px}
 }
 
 /* Side rails: two tall ads beside the game on wide screens (1180px+). The game area shrinks to sit
@@ -193,6 +216,7 @@ details.how[open] summary::before{content:'– '}
     <div id="hint"></div>
     <div id="toast" data-noi18n></div>
     <button id="boostBtn" type="button" hidden>BOOST</button>
+    <button id="pauseBtn" type="button" aria-label="Pause" title="Pause" hidden>❚❚</button>
   </div>
   <button id="mute" type="button" aria-label="Sound on" title="Sound (M)" hidden>♪</button>
 
@@ -244,14 +268,14 @@ details.how[open] summary::before{content:'– '}
         <details class="how">
           <summary>How to play</summary>
           <dl class="keys">
-            <dt>MOUSE</dt><dd>Your snake follows the pointer</dd>
-            <dt>CLICK / <span data-kb="boost" data-kb-short data-kb-case="upper">SPACE</span></dt><dd>Hold to boost (costs length)</dd>
-            <dt data-kb="left right" data-kb-sep=" · " data-kb-join=" / " data-kb-case="upper">A / D · ← →</dt><dd>Steer with the keyboard</dd>
+            <dt class="pc">MOUSE</dt><dd class="pc">Your snake follows the pointer</dd>
+            <dt class="pc">CLICK / <span data-kb="boost" data-kb-short data-kb-case="upper">SPACE</span></dt><dd class="pc">Hold to boost (costs length)</dd>
+            <dt class="pc" data-kb="left right" data-kb-sep=" · " data-kb-join=" / " data-kb-case="upper">A / D · ← →</dt><dd class="pc">Steer with the keyboard</dd>
             <dt>TOUCH</dt><dd>Drag to steer, hold Boost to speed up</dd>
-            <dt>ESC</dt><dd>Pause, invite link</dd>
-            <dt data-kb="mute" data-kb-case="upper">M</dt><dd>Sound on / off</dd>
+            <dt class="pc">ESC</dt><dt class="tch">❚❚</dt><dd>Pause, invite link</dd>
+            <dt class="pc" data-kb="mute" data-kb-case="upper">M</dt><dd class="pc">Sound on / off</dd>
           </dl>
-          <div class="row" style="margin-top:12px"><button class="ghost" id="keysMenu" type="button">Change keys</button></div>
+          <div class="row" id="keysRow" style="margin-top:12px"><button class="ghost" id="keysMenu" type="button">Change keys</button></div>
           <p class="msg">Run your head into another snake's body and you're out. Get a snake to run into yours and its whole length spills out as food. Stay inside the red ring.</p>
         </details>
       </div>
@@ -265,6 +289,7 @@ details.how[open] summary::before{content:'– '}
     <div class="inner">
       <div class="kicker"><span><b>❚❚</b> Paused</span><span id="pauseRoom"></span></div>
       <p class="lede" id="pauseMsg"></p>
+      <div data-pad-list hidden></div>
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost" id="keysPause" type="button">Controls</button><button class="ghost" id="leave" type="button">Leave</button></div>
       <p class="msg" id="inviteMsg"></p>
       <div style="margin-top:12px" data-lang-toggle></div>
@@ -290,6 +315,7 @@ details.how[open] summary::before{content:'– '}
 </div>
 
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -646,9 +672,10 @@ function pruneEats(){for(const k of eatMap.keys()){const i=k%4096,e=Math.floor(k
 //  Sound (Web Audio, generated)
 // =====================================================================
 let AC=null,master=null,muted=!!store.get('muted',false),lastEat=0;
+const LOUD=matchMedia('(pointer:coarse)').matches?1.5:.8;   // a phone speaker is small and there is no volume slider here
 function initAudio(){
   if(AC)return;
-  try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.8;master.connect(AC.destination)}catch(e){AC=null}
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:LOUD;master.connect(AC.destination)}catch(e){AC=null}
 }
 function tone(f,dur,type,vol,f2,delay){
   if(!AC||muted)return;
@@ -667,7 +694,7 @@ function sfx(k,v){
   else if(k==='crash'){tone(220,.2,'triangle',.04,80)}
   else if(k==='spawn'){tone(330,.12,'sine',.06,660);tone(660,.14,'sine',.05,990,.08)}
 }
-function setMuted(m){muted=m;store.set('muted',m);if(master)master.gain.value=m?0:.8;$('mute').classList.toggle('off',m);$('mute').setAttribute('aria-label',m?'Sound off':'Sound on')}
+function setMuted(m){muted=m;store.set('muted',m);if(master)master.gain.value=m?0:LOUD;$('mute').classList.toggle('off',m);$('mute').setAttribute('aria-label',m?'Sound off':'Sound on')}
 
 // =====================================================================
 //  Spawning and dying
@@ -686,9 +713,9 @@ function sid(){return online&&Net.uid?Net.uid.replace(/[^a-zA-Z0-9]/g,'').slice(
 function spawnPlayer(){
   const p=safeSpot();spawnSeq++;
   if(player)snakes.delete(player.id);
-  player=newSnake({id:online?Net.uid:'me',name:myName||(online?'Guest':'You'),skin:mySkin,x:p.x,y:p.y,h:p.h,score:START,local:true,sp:spawnSeq,look:myLook});
+  player=newSnake({id:online?Net.uid:'me',name:myName||(online?'Guest':LT('You')),skin:mySkin,x:p.x,y:p.y,h:p.h,score:START,local:true,sp:spawnSeq,look:myLook});
   layPath(player);buildSegs(player);snakes.set(player.id,player);
-  run={t0:clock,peak:START,best:99,kills:0};
+  run={t0:clock,peak:START,best:99,kills:0,was:pb};
   cam.follow=player;state='playing';
   sfx('spawn');
   if(online)Net.publish(true);
@@ -725,10 +752,18 @@ function killLocal(s,killer){
   else{if(near)sfx('crash');if(s.bot)setTimeout(()=>{if(bots.includes(s)){removeBot(s);if(wantBots()>bots.length)spawnBot(s.brain)}},rand(1500,4000))}
 }
 function gotKill(name){run.kills++;sfx('kill');toast(LT('You cut off {n}!',{n:name}));if(window.BackRoomStats)BackRoomStats.add('kills',1)}
+// the longest this run has been, in whole pieces, kept if it beats your best
+function keepBest(){
+  pb=Math.max(pb,+store.get('best',0)||0);   // another tab may have saved a better one
+  run.peak=Math.max(run.peak,player.peak);const peak=Math.floor(run.peak);if(peak>pb){pb=peak;store.set('best',pb)}
+  return peak;
+}
+// a snake you leave before it crashes (Leave, the tab hidden, the page closed) keeps a new best too
+function keepEarly(){if(state==='playing'&&run&&player&&Math.max(run.peak,player.peak)>START)keepBest()}
 function onPlayerDied(killer){
   const len=Math.floor(player.score);
   state='dead';$('hint').textContent='';
-  run.peak=Math.max(run.peak,player.peak);const peak=Math.floor(run.peak),newPb=peak>pb;if(newPb){pb=peak;store.set('best',pb)}
+  const peak=keepBest(),newPb=peak>run.was&&peak>=pb;
   setTimeout(()=>{
     if(state!=='dead')return;
     $('endTitle').innerHTML=killer?esc(LT('Cut off by'))+' <span data-noi18n></span>':esc(LT('Out of bounds'));
@@ -784,6 +819,7 @@ const input={ax:0,ay:0,aim:null,boost:false,keys:0,kb:false};
 function moveLocal(s,dt){
   if(s===player){
     if(input.keys){s.th=s.h+input.keys*1.2;input.kb=true}
+    else if(input.kb)s.th=s.h;              // let go of the turn keys: straight on, not back to where the pointer happens to be
     else if(input.aim!=null)s.th=input.aim;
     s.boostWant=input.boost;
   }
@@ -1093,7 +1129,7 @@ function addFeed(killer,victim){
   const f=$('feed');f.prepend(el);while(f.children.length>4)f.lastChild.remove();
   setTimeout(()=>el.remove(),5000);
 }
-function showHud(){$('hud').hidden=false;$('mute').hidden=false;$('boostBtn').hidden=!touchUI}
+function showHud(){$('hud').hidden=false;$('mute').hidden=false;$('boostBtn').hidden=$('pauseBtn').hidden=!touchUI}
 
 // =====================================================================
 //  Online (Firebase Realtime Database)
@@ -1109,7 +1145,7 @@ function decBody(str){const a=[];if(typeof str!=='string')return a;for(let i=0;i
 const safeTxt=s=>cleanName(s).replace(/[,;|:]/g,'')||'Snake';
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,joinT:0,j:0,seen:new Set(),pubTimer:0,
-  others:new Map(),amHost:false,hostT:0,q:{l:[],x:[],dr:[]},flushT:0,lastBots:0,
+  others:new Map(),evs:new Map(),amHost:false,hostT:0,q:{l:[],x:[],dr:[]},flushT:0,lastBots:0,
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -1130,7 +1166,9 @@ const Net={
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
     this.ready=true;
   },
-  humans(){let n=0;const t=this.now();for(const v of this.others.values())if(t-v.ts<8000)n++;return n},
+  // ok, heard, asOf: tell a page that lost its own signal from others who left (NetRelay.keepUp in netrelay.js fills them in on every join)
+  ok:Infinity,heard(){},asOf(){return this.now()},
+  humans(){let n=0;const t=this.asOf();for(const v of this.others.values())if(t-v.ts<8000)n++;return n},
   stateOf(){
     const p=player,alive=!!(p&&p.alive);
     const o={n:myName||'Guest',c:SKINS[mySkin].c[0],x:p?Math.round(p.x):0,z:p?Math.round(p.y):0,h:p?Math.round(p.h*1000)/1000:0,ts:Math.round(this.now()),
@@ -1156,15 +1194,16 @@ const Net={
     const roomRef=this.db.ref('rooms/'+room);
     this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.hostT=1.5;
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),me:roomRef.child('players/'+this.uid)};
-    this.j=this.now();online=true;mode='online';
-    try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
-    catch(e){online=false;this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/cl-… the same way they allow Rumble Karts rooms.')}
+    this.j=this.now();if(NetRelay.keepUp)NetRelay.keepUp(this);online=true;mode='online';
+    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.stateOf(),MAX_HUMANS,this.now()):this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
+    catch(e){online=false;this.refs=null;throw new Error(e.full?'That room is full ('+MAX_HUMANS+' players). Try another code.':e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/cl-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
-    this.joinT=this.now();
+    this.joinT=this.now();this.fullT=-1e9;
     const r=this.refs;
     const up=s=>{if(s.key===this.uid)return;onPlayerNode(s.key,s.val())};
     r.players.on('child_added',up);r.players.on('child_changed',up);
     r.players.on('child_removed',s=>{dropOwner(s.key)});
+    this.evs.clear();r.events.on('child_added',s=>this.evs.set(s.key,performance.now()));r.events.on('child_removed',s=>this.evs.delete(s.key));
     r.events.on('child_added',s=>{const e=s.val();if(!e||typeof e.t!=='number'||e.t<this.joinT-1500||e.by===this.uid||this.seen.has(s.key))return;this.seen.add(s.key);if(this.seen.size>3000)this.seen.delete(this.seen.values().next().value);handleEvent(e)});
     clearInterval(this.pubTimer);
     this.pubTimer=setInterval(()=>this.publish(),SEND_MS);
@@ -1174,19 +1213,28 @@ const Net={
     if(!online||!this.refs)return;
     // 10 a second while anything changes (a live snake always does); when nothing has (dead, or in the menu with the
     // room open), a heartbeat a second keeps the node fresh. Others drop a snake they haven't heard from for 9 s.
+    // Cut off for so long that someone else runs the computer's snakes now: come back as the newest here, so it stays that way.
+    if(this.others.size&&this.now()-this.ok>8000&&this.j<=this.ok){this.j=this.now();this.elect()}
     const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v),t=performance.now();
     if(!force&&key===this.lastKey&&t-this.lastSent<1000)return;
     this.lastKey=key;this.lastSent=t;
-    this.refs.me.set(s).catch(()=>{});
+    // The bodies are most of it, and only for somebody who hasn't watched the snake come past (everyone else draws it from
+    // the path its head took): twice a second, and whenever a snake is new, dies or changes. In between, only what moves.
+    const who=[s.n,s.sk,s.d,s.sp,s.lk,this.amHost,s.bh&&s.bh.split('|').map(b=>b.slice(0,b.indexOf(','))).join()].join('/');
+    let w;if(force||who!==this.fullWho||t-this.fullT>=500){this.fullWho=who;this.fullT=t;w=this.refs.me.set(s)}
+    else{const o=Object.assign({},s);delete o.s;delete o.bs;w=this.refs.me.update(o)}
+    w.then(()=>this.heard(s.ts)).catch(()=>{});
   },
   tick(dt){
     this.flushT-=dt;if(this.flushT<=0){this.flushT=.2;this.flush()}
     this.hostT-=dt;if(this.hostT<=0){this.hostT=1;this.elect();
-      const t=performance.now();for(const s of [...snakes.values()])if(s.remote&&t-s.seen>9000)snakes.delete(s.id)}
+      const t=performance.now();for(const s of [...snakes.values()])if(s.remote&&t-s.seen>9000)snakes.delete(s.id);
+      // whoever sends an event takes it away again after 5 s; the last ones of somebody who has left are still here
+      if(this.amHost){let n=0;for(const [k,at] of this.evs)if(t-at>20000&&n++<20){this.evs.delete(k);this.refs.events.child(k).remove().catch(()=>{})}}}
   },
   // The player who has been in the room longest runs the bots.
   elect(){
-    const t=this.now();let best=this.uid,bj=this.j;
+    const t=this.asOf();let best=this.uid,bj=this.j;
     for(const [k,v] of this.others){if(t-v.ts>8000)continue;if(v.j<bj||(v.j===bj&&k<best)){best=k;bj=v.j}}
     const was=this.amHost;this.amHost=best===this.uid;
     if(was&&!this.amHost){for(const b of bots.slice())removeBot(b)}
@@ -1221,7 +1269,8 @@ function remoteUpsert(id,o,owner){
   s.look=o.lk||null;
   if(o.d){if(s.alive&&s.n)dying.push({sx:s.sx.slice(0,s.n),sy:s.sy.slice(0,s.n),n:s.n,r:s.r,skin:s.skin,lk:s.look,t:0});s.alive=false;s.seen=performance.now();return}
   if(o.sp!==s.sp||!s.alive){
-    if(!s.alive&&o.sp<=s.deadSp)return;
+    // reported dead, but its own page still plays it 2.5 s later: the report was wrong
+    if(!s.alive&&o.sp<=s.deadSp&&!(o.ts>s.deadT+2500))return;
     s.sp=o.sp;s.alive=true;s.snaps.length=0;s.px.length=0;s.py.length=0;s.coarse=null;s.coarseStr='';s.x=o.x;s.y=o.y;s.born=clock;
   }
   if(s.lag.note(o.ts,Net.now())){s.snaps.push({t:o.ts,x:o.x,y:o.y,h:o.h});if(s.snaps.length>14)s.snaps.shift()}
@@ -1261,10 +1310,10 @@ function handleEvent(e){
     if(typeof e.x==='string')for(const k of e.x.split(';').slice(0,400))extra.delete(k);
     if(typeof e.dr==='string')for(const t of e.dr.split(';').slice(0,100)){const f=t.split(',');if(f.length===5)addExtra(f[0],+f[1],+f[2],clamp(+f[3]||1,.1,50),SKINS[clamp(f[4]|0,0,SKINS.length-1)].c[0],14000)}
   }else if(e.type==='die'){
-    const s=snakes.get(e.v);
+    const s=snakes.get(e.v);if(s&&!s.local&&s.owner&&e.by!==s.owner)return;   // only the page that plays a snake says it died
     if(s&&!s.local){
       if(s.alive){dying.push({sx:s.sx.slice(0,s.n),sy:s.sy.slice(0,s.n),n:s.n,r:s.r,skin:s.skin,lk:s.look,t:0});if(player&&player.alive&&Math.hypot(s.x-player.x,s.y-player.y)<900)sfx('crash')}
-      s.alive=false;s.deadSp=s.sp;
+      s.alive=false;s.deadSp=s.sp;s.deadT=Net.now();
     }
     const pat=SKINS[clamp(e.sk|0,0,SKINS.length-1)].c,v=clamp(+e.pv||1,.1,200);
     if(typeof e.p==='string'&&typeof e.pk==='string')e.p.split(';').slice(0,200).forEach((t,j)=>{const f=t.split(',');addExtra(e.pk+'.'+j,+f[0],+f[1],v,pat[j%pat.length],32000)});
@@ -1274,7 +1323,8 @@ function handleEvent(e){
     addFeed(killer,victim);
   }
 }
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  if(t&&t!==was&&touchUI&&!$('menu').hidden&&m.getBoundingClientRect().bottom>innerHeight-60)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it can be below the screen, and the button looked dead
 // A party launch (party.js, Play together) opens a room named p + 6 characters from party.js's own alphabet. Those
 // rooms are for the party's people only: the host runs no bots there.
 function isPartyRoom(r){return /^p[a-hjkmnp-z2-9]{6}$/.test(sanitizeRoom(r))}
@@ -1290,13 +1340,13 @@ function beginOnline(){
   clearWorld(strHash(Net.room));
   mode='online';
   saveProfile();hideMenus();showHud();spawnPlayer();
-  hint('Steer with the pointer · hold click or '+KB.short('boost')+' to boost');
+  hint(padHint()||(touchUI?TOUCH_HINT:'Steer with the pointer · hold click or '+KB.short('boost')+' to boost'));
 }
 async function joinPrivate(){
   initAudio();
-  const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
+  const typed=sanitizeRoom($('room').value),code=typed||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
-  try{Net.leave();await Net.joinRoom('cl-'+code,false);beginOnline();setMsg('')}
+  try{Net.leave();await Net.joinRoom('cl-'+code,false);beginOnline();setMsg('');if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1)}
   catch(err){Net.leave();setupAttract();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }
@@ -1337,8 +1387,10 @@ function showAd(id){
 function hideMenus(){$('menu').hidden=true;$('pause').hidden=true;$('end').hidden=true;paused=false}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName);store.set('skin',mySkin)}
 let hintTimer=0;
+const TOUCH_HINT='Drag to steer · hold Boost to speed up';
 function hint(t){$('hint').textContent=t;$('hint').style.opacity=1;clearTimeout(hintTimer);hintTimer=setTimeout(()=>{$('hint').style.opacity=0},6000)}
 function setupAttract(){
+  keepEarly();
   online=false;mode='attract';state='menu';paused=false;
   clearWorld((Math.random()*4294967296)>>>0);
   for(let i=0;i<16;i++)spawnBot(DIFFS.normal);
@@ -1353,7 +1405,7 @@ function startPractice(){
   clearWorld((Math.random()*4294967296)>>>0);
   const d=DIFFS[diffKey];for(let i=0;i<d.bots;i++)spawnBot(d);
   hideMenus();showHud();spawnPlayer();
-  hint('Steer with the pointer · hold click or '+KB.short('boost')+' to boost · Esc to pause');
+  hint(padHint()||(touchUI?TOUCH_HINT:'Steer with the pointer · hold click or '+KB.short('boost')+' to boost · Esc to pause'));
 }
 function again(){
   $('end').hidden=true;
@@ -1365,6 +1417,11 @@ function toMenu(){
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   setupAttract();
 }
+// before stats.js sends the best as the page goes, hence the capture
+addEventListener('pagehide',keepEarly,true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keepEarly()},true);
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&mode==='practice'&&!paused)openPause()});
 function openPause(){
   if(state==='menu'||!$('end').hidden)return;
   paused=mode==='practice';
@@ -1396,21 +1453,39 @@ $('diffSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-
 // =====================================================================
 //  Input
 // =====================================================================
-let touchUI=matchMedia('(pointer:coarse)').matches,steerId=null;
+let touchUI=matchMedia('(pointer:coarse)').matches;
+const fingers=[];   // on the arena, newest last: that one steers, and when it lifts the one before it goes on
+function setTouch(){touchUI=true;$('app').classList.add('touch')}
+if(touchUI)setTouch();
 function headScreen(){return player?[(player.x-cam.x)*cam.z+W/2,(player.y-cam.y)*cam.z+H/2]:[W/2,H/2]}
 function aimAt(cx,cy){const r=cv.getBoundingClientRect(),[hx,hy]=headScreen();const a=Math.atan2(cy-r.top-hy,cx-r.left-hx);input.aim=a;aimA=a;input.kb=false}
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===steerId)aimAt(e.clientX,e.clientY)});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerId===fingers[fingers.length-1])aimAt(e.clientX,e.clientY)});
 cv.addEventListener('pointerdown',e=>{
   initAudio();
   if(e.pointerType==='mouse'){aimAt(e.clientX,e.clientY);if(state==='playing'&&e.button===0)input.boost=true}
-  else{touchUI=true;$('boostBtn').hidden=$('hud').hidden;steerId=e.pointerId;aimAt(e.clientX,e.clientY);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
+  else{setTouch();$('boostBtn').hidden=$('pauseBtn').hidden=$('hud').hidden;fingers.push(e.pointerId);aimAt(e.clientX,e.clientY);try{cv.setPointerCapture(e.pointerId)}catch(_){}}
 });
-addEventListener('pointerup',e=>{if(e.pointerType==='mouse')input.boost=false;if(e.pointerId===steerId)steerId=null});
-addEventListener('blur',()=>{input.boost=false;input.keys=0});
+for(const ev of ['pointerup','pointercancel'])addEventListener(ev,e=>{if(e.pointerType==='mouse')input.boost=false;const i=fingers.indexOf(e.pointerId);if(i>=0)fingers.splice(i,1)});
+Controls.letGo(()=>{input.boost=false;held.clear();keyTurn()});
+addEventListener('blur',()=>{if(mode==='practice'&&state==='playing'&&!paused)openPause()});
+// controllers (../controls.js), read at the top of every frame
+const PAD=Controls.pad({
+  playing:()=>(state==='playing'||state==='dead')&&$('pause').hidden&&$('end').hidden,
+  move(x,y){if(x||y){input.aim=aimA=Math.atan2(y,x);input.kb=false}},
+  buttons:{a:'boost',rt:'boost',lt:'boost',rb:'boost',left:'left',right:'right'},
+  press(k,on){if(k==='boost')input.boost=on;else{if(on)held.add(k[0]);else held.delete(k[0]);keyTurn()}},
+  labels:{move:'Steer',boost:'Boost',left:'Turn left',right:'Turn right'},
+  pause:openPause,resume:closePause,back(){if($('end').hidden)return false;toMenu()},
+  first:'#resume,#again,#quick',change(on){if(on)initAudio()}
+});
+function padHint(){return PAD.on?LT('Steer with the left stick · hold {k} to boost',{k:PAD.name('a')}):''}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 const bb=$('boostBtn');
 bb.addEventListener('pointerdown',e=>{e.preventDefault();input.boost=true;bb.classList.add('on');try{bb.setPointerCapture(e.pointerId)}catch(_){}});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])bb.addEventListener(ev,()=>{input.boost=false;bb.classList.remove('on')});
+// The pause button is Esc for touch screens. On pointerdown, like Boost: a phone sends no click while the other thumb steers.
+$('pauseBtn').addEventListener('pointerdown',e=>{e.preventDefault();openPause()});
+$('pauseBtn').onclick=openPause;
 // Keys can be changed in the Controls panel (../keybinds.js); saved in this browser as keybinds:coil.
 const KB=Keybinds.create({
   game:'coil',
@@ -1455,7 +1530,7 @@ $('toMenu').onclick=toMenu;
 $('mute').onclick=()=>setMuted(!muted);
 $('copyInvite').addEventListener('click',()=>{
   const url=location.origin+'/#'+Net.room,m=$('inviteMsg');
-  const done=ok=>{m.textContent=ok?'Invite link copied. Your friends open it and enter the code to join.':url};
+  const done=ok=>{m.textContent=ok?'Invite link copied. Your friends open it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 });
 $('name').addEventListener('change',saveProfile);
@@ -1465,7 +1540,7 @@ $('name').addEventListener('change',saveProfile);
 // =====================================================================
 let last=performance.now(),lastFrame=performance.now();
 function frame(t){
-  lastFrame=performance.now();const raw=Math.max(0,(t-last)/1000);last=t;
+  PAD.poll();lastFrame=performance.now();const raw=Math.max(0,(t-last)/1000);last=t;
   const dt=Math.min(.05,raw);
   try{
     if(!paused){
@@ -1532,7 +1607,7 @@ function wrSync(){
 addEventListener('DOMContentLoaded',()=>{wrSync();if(CAPTAINS)CAPTAINS.onChange(wrSync)});
 
 // For automated tests only (Playwright sets navigator.webdriver): a way to reach the arena from outside.
-if(navigator.webdriver)window.__coil={snakes,bots,cam,Net,get mode(){return mode},kill:s=>killLocal(s,null),get player(){return player},
+if(navigator.webdriver)window.__coil={snakes,bots,cam,Net,input,fingers,get mode(){return mode},kill:s=>killLocal(s,null),get player(){return player},
   get WR(){return WR},lookOf,wardrobeOn,get myLook(){return myLook},setLook(v){store.set('look',v);wrSync()},startPractice,get ctx(){return ctx},Net};
 
 // boot

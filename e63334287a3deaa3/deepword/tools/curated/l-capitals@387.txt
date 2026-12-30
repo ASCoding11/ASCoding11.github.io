@@ -26,13 +26,6 @@ colombo
 asuncion
 astana
 
-[lure]
-# Antananarivo is the list's own lure: the long "clever" A pays 30 here.
-
-[deep]
-# Nothing to write: Aden, Abidjan, Cotonou, Avarua, Alofi, Adamstown, Charlotte Amalie and Cockburn Town are deep
-# because no said line names them, like the gems.
-
 [gem]
 # Turkmenistan, Eritrea, Samoa, Andorra, Guinea, Saint Lucia, Moldova and the newest capital in the world.
 ashgabat
@@ -44,8 +37,12 @@ castries
 chisinau
 ciudad de la paz
 
-[add]
-
 [drop]
 # Let through only by "City of San Marino".
 san marino
+hanoi
+kuala lumpur
+singapore
+kabul
+havana
+kuwait city

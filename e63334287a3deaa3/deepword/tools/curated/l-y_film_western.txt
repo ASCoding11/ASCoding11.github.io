@@ -33,6 +33,9 @@ The Shootist
 Calamity Jane
 Shane
 Rio Bravo
+Django Unchained
+--- 30
+No Country for Old Men
 
 [gem]
 Cat Ballou
@@ -40,3 +43,16 @@ The Man Who Shot Liberty Valance
 Support Your Local Sheriff!
 Hidalgo
 Westworld
+
+[add]
+Django Unchained|Django
+The Hateful Eight
+The Revenant
+Blazing Saddles
+The Wild Bunch
+3:10 to Yuma
+Brokeback Mountain
+No Country for Old Men
+The Quick and the Dead
+High Plains Drifter
+Butch Cassidy and the Sundance Kid|Butch Cassidy

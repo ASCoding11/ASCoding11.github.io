@@ -35,6 +35,7 @@ mango
 apples
 chocolate
 --- 30
+Yeast
 
 [gem]
 mustard
@@ -45,3 +46,10 @@ celery
 red meat
 garlic
 latex fruits
+
+[add]
+Molluscs|mollusks
+Yeast
+Fructose
+sulfites|Sulphites
+red meat|Meat

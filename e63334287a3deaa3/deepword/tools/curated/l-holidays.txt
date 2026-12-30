@@ -161,8 +161,6 @@ towel day
 st lucia day
 galentines day
 
-[deep]
-
 [add]
 eid al fitr|eid ul fitr
 bakri eid
@@ -552,6 +550,12 @@ International Dot Day|dot day
 100th day of school|hundredth day of school|100 days of school
 Read Across America Day|dr seuss day|dr seuss's birthday
 World Smile Day celebration|smile day
+summer solstice|solstice
+Sports day
+Wedding day
+INSET day|training day
+Snow day
+D-Day|d day
 
 [drop]
 # The data's "recurring event" class brings in things that come round every year but are not holidays or festivals:

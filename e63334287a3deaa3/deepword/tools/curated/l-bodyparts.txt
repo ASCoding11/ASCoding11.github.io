@@ -145,8 +145,6 @@ solar plexus
 tear duct
 septum
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 hip bone|hip bones|coxa|os coxae|coxal bone|innominate bone
@@ -232,7 +230,7 @@ instep|top of the foot|bridge of the foot
 uvula|uvala|dangly thing in the throat
 chin|chins
 # ---- head and face
-Face|the face
+Face|the face|fase
 Crown|crown of the head|top of the head|pate|top of head
 Nape|nape of the neck|back of the neck|scruff|scruff of the neck
 Hairline|hair line
@@ -245,7 +243,7 @@ Lens|eye lens|lens of the eye
 White of the eye|sclera|whites of the eyes|white of your eye
 Optic nerve
 Bridge of the nose|bridge of nose
-Septum|nasal septum
+Septum|nasal septum|ceptum
 Sinuses|sinus|sinus cavity
 Eardrum|ear drum|tympanic membrane|drum|tympanum
 Ear canal|ear hole
@@ -257,8 +255,8 @@ Taste buds|taste bud|tastebuds
 Jowls|jowl
 Voice box|larynx|voicebox
 Vocal cords|vocal chords|vocal cord|vocal folds
-Windpipe|trachea|wind pipe
-Esophagus|oesophagus|food pipe|esophogus
+Windpipe|trachea|wind pipe|trakea|trakia
+Esophagus|oesophagus|food pipe|esophogus|esofagus|esophegus|isophagus
 Epiglottis
 Adenoids|adenoid
 Salivary glands|salivary gland|saliva glands
@@ -267,11 +265,11 @@ Birthmark|birth mark
 Body hair|arm hair|leg hair|chest hair|nose hair
 # ---- trunk
 Sternum|breastbone|breast bone
-Small of the back|lower back|small of your back
+Small of the back|lower back|small of your back|small of back
 Flank|side|flanks|sides
 Groin
 Pelvis|pelvic bone|pelvic girdle|pelvic area
-Tailbone|coccyx|tail bone
+Tailbone|coccyx|tail bone|talebone
 Solar plexus
 Loin|loins
 Diaphragm|diaphram
@@ -294,7 +292,7 @@ Fingerprint|fingerprints|finger print
 Back of the hand|back of hand
 Lunula|half moon|nail moon
 Nail bed|nailbed
-Humerus|upper arm bone
+Humerus|upper arm bone|humorous
 Radius
 Ulna
 Carpals|wrist bones|carpal bones
@@ -303,10 +301,10 @@ Phalanges|finger bones|toe bones|phalanx
 Back of the knee|kneepit|knee pit|hollow of the knee|popliteal fossa
 Quads|quadriceps|quad|quadricep|thigh muscle|thigh muscles
 Hip flexors|hip flexor
-Femur|thigh bone|thighbone
+Femur|thigh bone|thighbone|femer|femure|thibone|thybone|feemer
 Tibia|shin bone|shinbone
 Fibula|calf bone
-Toenail|toe nail|toenails|toe nails
+Toenail|toe nail|toenails|toe nails|tonail
 Little toe|pinky toe|baby toe|pinkie toe|small toe
 Ball of the foot|ball of foot|balls of the feet
 Meniscus
@@ -323,7 +321,7 @@ Ovaries|ovary
 Prostate|prostate gland
 Colon
 Rectum
-Veins|vein|jugular|jugular vein
+Veins|vein|jugular|jugular vein|vain|vane|vien
 Arteries|artery|aorta
 Blood vessels|blood vessel|capillaries|capillary
 Nerves|nerve
@@ -348,7 +346,7 @@ Spinal disc|disc|disk|spinal disk|discs
 Sacrum
 Maxilla|upper jaw
 Metacarpals|hand bones
-Metatarsals|foot bones
+Metatarsals|foot bones|feet bones
 Tarsals|ankle bones|ankle bone
 Stapes|stirrup bone
 Hyoid|hyoid bone
@@ -374,8 +372,8 @@ Calcaneus|heel bone
 Talus
 Scaphoid
 Ilium
-Ischium|sit bones|sit bone|sitting bones
-Malleus|hammer bone
+Ischium|sit bones|sit bone|sitting bones|sitz bones|sitz bone
+Malleus|hammer bone|hammer
 Incus|anvil bone
 Xiphoid process|xiphoid
 # ---- more organs and brain
@@ -463,7 +461,7 @@ Ossicles|ear bones|ear ossicles
 Corner of the eye|inner corner of the eye|canthus|eye corner
 Helix|ear rim|rim of the ear
 Tip of the nose|nose tip
-Tip of the tongue|tongue tip
+Tip of the tongue|tongue tip|tip of tongue
 # ---- named muscles, vessels, nerves, brain parts, tissues and body systems; more outside parts
 Biceps femoris
 Semitendinosus
@@ -504,7 +502,7 @@ Extensor carpi ulnaris
 Palmaris longus
 Flexor digitorum
 Extensor digitorum
-Thenar eminence|thenar muscles
+Thenar eminence|thenar muscles|thenar
 Hypothenar eminence
 Lumbricals
 Interossei
@@ -686,7 +684,7 @@ Floating ribs
 True ribs
 False ribs
 Costal cartilage
-Trapezoid bone
+Trapezoid bone|trapezoid
 Metacarpophalangeal joints
 Interphalangeal joints
 Distal phalanges
@@ -720,7 +718,7 @@ Adipose tissue|body fat|fat
 Subcutaneous fat
 Visceral fat
 Muscle fibers
-Tissue
+Tissue|tishu
 Cells|cell
 Organs
 Hypodermis
@@ -868,7 +866,7 @@ Seminal vesicles
 Vas deferens
 Ovarian follicles
 Endometrium
-Ova|egg cells|ovum
+Ova|egg cells|ovum|eggs
 Umbilical cord
 Amniotic sac
 Upper lip hair
@@ -1862,7 +1860,378 @@ Tip of the chin
 Point of the hip|hip point
 Space between the toes|between the toes
 Space between the shoulder blades|between the shoulder blades
-
-[drop]
-
-[show]
+Tarsus|tarsal bones
+Tarsal plate
+Temporal fossa
+Temporal muscle
+Tendon of the heel
+Thoracic nerves
+Thoracic diaphragm
+Thymus gland
+Tibialis
+Toe knuckle
+Trochanter
+Trochlear notch
+Tubercle
+Tuberosity
+T-zone|t zone
+Tooth crown
+Temporal gyrus
+Tibiotalar joint
+Talocrural joint
+Talonavicular joint
+Tarsometatarsal joint
+Terminal ileum
+Thumb muscle
+Thumbprint
+Tip of the finger
+Toe muscles
+Toe tendons
+Tuber cinereum
+Tonsil of the cerebellum
+Tarsal tunnel
+Thoracic outlet
+Third molar
+Taste pore
+Tongue root
+Base of the tongue
+Tonsillar pillars
+Thoracic vertebra
+Tibial tubercle
+Tunica albuginea
+Tongue frenulum
+Taste receptors
+Thoracic cage
+Thoracic wall
+Tegmental area
+Temporal pole
+Thick skin
+Thin skin
+Tactile corpuscles
+Taste cells
+Tympanic duct
+Tenon's capsule|tenons capsule
+Tectospinal tract
+Thoracic lymph nodes
+Torus tubarius
+Transverse foramen
+Transverse ligament
+Trapezoid ligament
+Triangular fibrocartilage
+Triquetral bone
+Tuberculum sellae
+Tooth bud
+Toe nail bed
+Twelfth rib
+Tenth rib
+Thumb webbing
+Temple bone
+Tibialis posterior tendon
+Talar dome
+Tarsal sinus|sinus tarsi
+Tendon of the biceps
+Thymocytes
+Tuft of the finger
+Shank
+Skin pores
+Sacral vertebrae
+Sciatic notch
+Shaft of the femur
+Sigmoid notch
+Skull cap|skullcap
+Spinal vertebrae
+Spleen capsule
+Squamous cells
+Straight sinus
+Stratum spinosum
+Stratum granulosum
+Stratum lucidum
+Striated muscle
+Suprarenal gland
+Suture
+Sweat duct
+Synovial joint
+Shoulder bone
+Skin tag
+Stomach pit|pit of the stomach
+Sublingual caruncle
+Sustentaculum
+Swallowing muscles
+Synaptic vesicles
+Sacral nerves
+Sagittal sinus
+Scala tympani
+Scala vestibuli
+Scalp muscles
+Scapular muscles
+Sclerotic coat
+Second molar
+Semilunar cartilage
+Sensory nerves
+Serous fluid
+Short ribs
+Shoulder tendons
+Sinus node
+Skin flap
+Small finger
+Soft tissue
+Space of Disse
+Spinal ganglion
+Spinal meninges
+Splenic pulp
+Stomach fundus
+Stratified epithelium
+Stretch receptors
+Submandibular duct
+Submental area
+Supraspinous fossa
+Synovium
+Eye white
+Eyeteeth|eye tooth|eyetooth
+Ear tube
+Extensor muscles
+External ear
+Elbow bone
+Enteric nerves
+Eye socket bone
+Fat cells
+Flesh
+Foot sole
+Forefoot
+Fat pad
+Fifth finger
+First toe
+Flexor muscles
+Foot pad
+Frenum
+Frontal cortex
+Frown lines
+Fundus of the stomach
+Fat layer
+Fibrous joints
+Fingerbone
+Flank muscles
+Foramen
+Foregut
+Fossa
+Fovea centralis
+Frontal eminence
+Frontal gyrus
+Fundus of the eye
+Hair strand
+Helix of the ear
+Head hair
+Heart ventricle
+Hind brain
+Haunch
+Hand joints
+Hand webbing
+Hangnail
+Head of the femur
+Heart septum
+Hepatic lobule
+Hilus
+Hip abductors
+Hip adductors
+Humeral shaft
+Hypogastrium
+Hypothenar muscles
+Heart atrium
+Hollow of the back
+Talocalcaneal joint
+Temporal vein
+Temporomandibular disc
+Thenar space
+Thigh crease
+Thoracic spinal cord
+Thoracic nerve roots
+Thoracoacromial artery
+Thumb nail
+Tibial collateral ligament
+Tibialis anterior muscle
+Tibiofemoral joint
+Toe flexors
+Toe extensors
+Trabecula
+Tracheal mucosa
+Transverse abdominal muscle
+Transverse mesocolon
+Transverse tarsal joint
+Triangular bone
+Triangular ligament
+Triceps tendon
+Trochlear groove
+Tubal tonsil
+Tympanic plate
+Tympanic ring
+Tegmen tympani
+Temporal line
+Thoracic inlet
+Tibial shaft
+Tibial plafond
+Talar neck
+Talus bone
+Tarsal canal
+Taenia coli
+Terminal hair
+Tunica vasculosa
+Sacral spine
+Sacroiliac ligament
+Sagittal crest
+Salivary duct
+Scaphoid bone
+Scapular notch
+Sciatic foramen
+Second finger
+Sella
+Semicircular duct
+Septal wall
+Shoulder capsule
+Shoulder ligaments
+Sinus of Valsalva
+Skull base
+Skull vault
+Small bowel
+Sphenoid fontanelle
+Sphenopalatine ganglion
+Spinal artery
+Spinal ligaments
+Spinal muscles
+Spinal root
+Spiral ganglion
+Squamous epithelium
+Stapedius muscle
+Stellate ganglion
+Sternal body
+Sternocostal joint
+Subacromial bursa
+Submandibular lymph nodes
+Subscapular fossa
+Superior orbital fissure
+Supraorbital margin
+Suprapatellar bursa
+Synovial capsule
+Synovial bursa
+Sartorius muscle
+Soleus muscle
+Spinal bones
+Sole muscles
+Elbow ligaments
+Elbow tendon
+Ear lobule
+Ear tip
+Efferent nerves
+Enamel rods
+Endocrine pancreas
+Endoneurium
+Enteric glial cells
+Ependyma
+Epicondyle
+Epidural fat
+Epigastrium
+Epineurium
+Episcleral layer
+Erector muscles
+Esophageal lining
+Ethmoid labyrinth
+Exocrine pancreas
+External auditory canal
+External iliac vein
+External oblique muscle
+Extraocular muscles
+Eye lens capsule
+Eye orbit
+Eyebrow muscles
+Eyelid glands
+Facial skin
+False pelvis
+Femoral canal
+Femoral triangle
+Femoral shaft
+Femur head
+Fibrous capsule
+Fibular nerve
+Fibular collateral ligament
+Fifth toe
+Finger flexors
+Finger extensors
+Finger knuckle
+First molar
+First rib
+Follicular cells
+Foot ligaments
+Foot tendons
+Forearm flexors
+Forearm extensors
+Forehead muscle
+Frontal suture
+Frontal fontanelle
+Funiculus
+Fusiform muscle
+Hair papilla
+Hand ligaments
+Hand tendons
+Heel fat pad
+Helicotrema
+Hepatic lobes
+Hepatic artery proper
+Hepatopancreatic ampulla
+Hilar lymph nodes
+Hip abductor muscles
+Hip bursa
+Hip capsule
+Hip ligaments
+Humeral epicondyle
+Humeral neck
+Hyothyroid membrane
+Hypogastric plexus
+Hypopharynx
+Hypophyseal fossa
+Scar
+Wart
+Zits
+Flab
+Umbo
+Ilia
+Tootsies|tootsie
+Tiptoes|tippy toes|tip toes
+Tuchus|tuckus|tookus
+Top teeth|top row of teeth
+tummy|tum tum
+thigh|thy|thies
+Schnozz|schnoz|shnoz|snoz|snoot|schnozzle
+Spinal fluid
+Superficial fascia
+Subcutaneous tissue
+Stretch marks|stretch mark
+sole|sole of foot|sole of your foot|soal
+spine|spine bone
+stomach|stomick|stumick|stomic
+Hiney|heinie
+Fringe
+elbow|elbo
+heel|heal
+heart|hart
+head|hed|haed
+nose|noze
+foot|fut
+knee|nee|kne
+neck|nek|nekc
+hair|hiar
+eyes|eys
+ears|eers
+palm|paum|pawm
+calf|caff
+tongue|tung
+teeth|teth
+thumb|thum
+thigh|thi|thie
+throat|throte
+tonsils|tonsles
+tummy|tumy|tummie
+skull|skul
+eyebrow|ibrow|eyebrough
+eyelash|ilash
+eyelid|ilid
+forearm|fourarm
+freckle|freckal

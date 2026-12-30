@@ -9,10 +9,11 @@
   // away from her for long: she's not a bicycle
   function mind(mm, dt) { var d = mm.cars.duchess; if (!d || K.in(d) || K.off(d) < 45) { mm.left = 0; return; } mm.left = (mm.left || 0) + dt; if (mm.left > 6) K.bark('away'); }
   // a retry puts you back in her, whole, where the step begins
-  function back(mm, at) { mm.left = 0; if (!mm.retry) return; var d = lady(mm); K.put(d, K.curb(at)); K.paint(d, mm.washed ? GREEN : DUST); K.sit(d); }
+  function back(mm, at) { mm.left = 0; if (!mm.retry) return; var d = lady(mm); K.put(d, K.curb(at, at.yaw)); K.paint(d, mm.washed ? GREEN : DUST); K.sit(d); }
 
   // the way he wrote down, a goal at a time (Broadway only goes downtown, and South Street brings you back)
   var HALL = { x: 813, z: 5215, r: 16 }, SOUTH = { x: 1470, z: 5768, r: 16 }, SLIP = { x: 1970, z: 5043, r: 16 };
+  var NEAR = { x: 992, z: 4711, yaw: -0.079 };   // (650 m short of City Hall: the drive down there from the car wash is left out)
   var DOLORES = { x: 799, y: 0, z: 5420 }, CARMINE = { x: 1523, y: 0, z: 5654 }, hoots = 0; RP.on('horn', function () { hoots++; });
 
   // ------------------------------------------------------------------ who drives along: each behind the one before, by the way the Duchess went
@@ -43,8 +44,8 @@
   var GUESTS = ['nym13', 'nyf12', 'nym24', 'nyf05', 'nym16', 'nyf10'];   // (fetched on the way there: the opening shouldn't wait for them)
   function leg(o) {
     return { id: o.id, sights: o.sights, text: o.text, sub: o.sub, at: function () { return K.at(o.at); }, checkpoint: true,
-      enter: function (mm) { if (RP.Chars && RP.Chars.need) RP.Chars.need.apply(RP.Chars, GUESTS).catch(function () {}); if (mm.retry) mm.washed = true; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; K.patrol(false); if (mm.retry) o.line.forEach(function (id) { join(mm, id); }); },     // (they have lost her: from here on it's a drive with your father's list, and a dent in a taxi doesn't end it)
-      check: function (mm, dt) { mind(mm, dt); along(mm, dt); if (K.in(mm.cars.duchess) && K.heat() === 0 && mm.t > mm.chat) o.talk(mm, dt); return o.done ? o.done(mm, dt) : K.in(mm.cars.duchess) && K.near(o.at, 24); }, fail: wreck };
+      enter: function (mm) { if (RP.Chars && RP.Chars.need) RP.Chars.need.apply(RP.Chars, GUESTS).catch(function () {}); if (mm.retry) mm.washed = true; mm.hop = mm.retry ? 2 : 0; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; K.patrol(false); if (mm.retry) o.line.forEach(function (id) { join(mm, id); }); },     // (they have lost her: from here on it's a drive with your father's list, and a dent in a taxi doesn't end it)
+      check: function (mm, dt) { mind(mm, dt); along(mm, dt); if (o.hop && !K.hop(mm, mm.cars.duchess, o.from, o.at, function () { mm.chat = mm.t + 2; })) return false; if (K.in(mm.cars.duchess) && K.heat() === 0 && mm.t > mm.chat) o.talk(mm, dt); return o.done ? o.done(mm, dt) : K.in(mm.cars.duchess) && K.near(o.at, 24); }, fail: wreck };
   }
   // after so many quiet seconds somebody else turns up behind you, and it's talked about
   function comes(mm, dt, wait, id, scene) { if (mm.cars[id]) return true; mm.still = T.busy() ? 0 : (mm.still || 0) + dt; if (mm.still > wait && K.speed() > 4) { mm.still = 0; join(mm, id); K.once(mm, scene || id); } return false; }
@@ -81,8 +82,8 @@
     steps: [
       { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'Go! The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
         enter: function (mm) {
-          K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; bare(false); K.lock(false); K.bark('gate'); }; mm.go = go; bare(true);
-          K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; bare(false); RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
+          K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; bare(false); K.lock(false); RP.emit('scene', 'engine'); K.bark('gate'); }; mm.go = go; bare(true);
+          K.say(mm, 'open', { do: { go: go, who: T.card, show: function () { mm.shown = true; bare(false); RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
         },
         check: function (mm) { if (!mm.free && mm.shown && RP.In && RP.In.move && RP.In.move.y > 0.5) { T.hush(); mm.go(); } return mm.free && (K.to(CAR) > 60 || K.near(GATE, 8)); } },
 
@@ -112,8 +113,8 @@
           if (mm.washing || K.heat() > 0) return false; K.unmark(mm, 'wash'); if (!mm.washed) K.say(mm, 'lost'); return true;
         }, fail: wreck },
 
-      leg({ id: 'hall', sights: false, text: 'Drive the way Walter wrote down', sub: { keys: 'First past City Hall. It says to honk: {horn}.', pad: 'First past City Hall. It says to honk: {horn}.', touch: 'First past City Hall. It says to honk.' }, at: HALL, from: WASH, line: [],
-        talk: function (mm, dt) { K.once(mm, 'plan'); if (comes(mm, dt, 7, 'cab')) K.fill(mm, dt, 9, mm.said.clock ? 'hands' : mm.said.streets ? 'clock' : 'streets'); },
+      leg({ id: 'hall', sights: false, text: 'Drive the way Walter wrote down', sub: { keys: 'First past City Hall. It says to honk: {horn}.', pad: 'First past City Hall. It says to honk: {horn}.', touch: 'First past City Hall. It says to honk.' }, at: HALL, from: NEAR, hop: true, line: [],
+        talk: function (mm, dt) { K.once(mm, 'plan'); if (comes(mm, dt, 3, 'cab')) K.fill(mm, dt, 4, 'streets'); },
         done: function (mm, dt) {
           var d = mm.cars.duchess; if (!K.in(d)) return false; if (K.near(HALL, 130) && hoots) mm.hooted = true; if (!K.near(HALL, 26) && !(mm.by && !K.near(HALL, 60))) return false; mm.by = true;
           if (!mm.hooted && K.near(HALL, 60)) { if (!mm.byT) K.tip('Honk. It is on his list'); mm.byT = (mm.byT || 0) + dt; if (mm.byT < 15) return false; }     // (yours to do, on a phone and a pad as well. Jonah does it only for those who wait, or drive on)
@@ -121,7 +122,7 @@
         } }),
 
       leg({ id: 'south', sights: false, text: 'Down Broadway, then left to the Seaport', sub: 'Past the Woolworth Building. Hats off. Not too fast: you are being followed, nicely.', at: SOUTH, from: HALL, line: ['cab'],
-        talk: function (mm, dt) { join(mm, 'ice', DOLORES); K.once(mm, 'hat'); if (mm.said.ice) comes(mm, dt, 8, 'pete'); } }),
+        talk: function (mm, dt) { join(mm, 'ice', DOLORES); K.once(mm, 'hat'); if (mm.said.ice && comes(mm, dt, 5, 'pete')) K.fill(mm, dt, 5, !mm.begun.clock ? 'clock' : !mm.begun.streets ? 'streets' : 'hands'); } }),
 
       leg({ id: 'river', sights: false, text: 'Up South Street', sub: 'Under the raised road, with the windows down.', at: SLIP, from: SOUTH, line: ['cab', 'ice'],
         talk: function (mm, dt) { join(mm, 'ice'); join(mm, 'fish', CARMINE); if (mm.said.fish) K.fill(mm, dt, 5, mm.said.eat ? 'shut' : mm.said.loan ? 'eat' : 'loan'); if (mm.said.shut && !T.busy()) bye(mm); } }),
@@ -138,7 +139,7 @@
     ],
     medals: [
       { id: 'presentable', text: 'Presentable: the Duchess hardly dented', test: function (mm) { return mm.hp >= 85; } },
-      { id: 'late', text: 'Late, but not that late: under 8:30', test: function (mm) { return mm.t < 510; } },
+      { id: 'late', text: 'Late, but not that late: under 7:00', test: function (mm) { return mm.t < 420; } },
       { id: 'scenic', text: 'Never seen by City Patrol after the first report', test: function (mm) { return !mm.touched; } },
       { id: 'line', text: 'Nobody left behind: never lost the others', test: function (mm) { return !mm.strays && !!mm.line; } }
     ]

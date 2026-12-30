@@ -106,7 +106,9 @@ SS.Mesher=Mesher;
 
 // ---------------------------------------------------------------- pictures
 const cache={};
-function pic(w,h,draw,o){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);o=o||{};if(!o.raw)t.encoding=T.sRGBEncoding;if(!o.clamp)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=o.an||4;return t}
+// A canvas only notes what is drawn and paints it when it is read: ink makes it paint now, not all at once later.
+const ink=q=>q.getImageData(0,0,1,1);
+function pic(w,h,draw,o){const c=document.createElement('canvas'),q=c.getContext('2d');c.width=w;c.height=h;draw(q,w,h);ink(q);const t=new T.CanvasTexture(c);o=o||{};if(!o.raw)t.encoding=T.sRGBEncoding;if(!o.clamp)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=o.an||4;return t}
 // Facades: 16 × 16 windows, each kind with its day picture, a mask of the glass (what reflects the sky) and which windows
 // are lit after dark. Walls are near white, so each building's own colour shows.
 const FACES={
@@ -115,7 +117,7 @@ const FACES={
   apt:{cell:[4.4,3.1],wall:'#ebe7e0',lit:.4,win(g,x,y,s,r){g(x+4*s,y+7*s,10*s,17*s);g(x+18*s,y+7*s,10*s,17*s)}},
   euro:{cell:[3.5,3.6],wall:'#f3ebdd',lit:.42,win(g,x,y,s,r){g(x+10*s,y+6*s,12*s,20*s)}}
 };
-function face(kind,sz,night){
+function* face(kind,sz,night){
   const key=kind+sz+(night?'n':'d');if(cache[key])return cache[key];
   const F=FACES[kind],s=sz/512,r=MK.rand(hash(kind)),W=32*s,out={};
   const tone=[];for(let i=0;i<256;i++)tone.push(r());
@@ -129,8 +131,8 @@ function face(kind,sz,night){
         if(kind!=='glass'&&q>.6){g.fillStyle='rgba(240,232,214,.42)';g.fillRect(a,b,c,d*(.25+q*.35))}},x,y,s,q);
       if(kind==='glass'){g.fillStyle='rgba(20,34,50,.35)';g.fillRect(x,y+26*s,W,5*s)}
       if(kind==='office'){g.fillStyle='rgba(235,232,225,.9)';g.fillRect(x+15*s,y+7*s,2*s,15*s)}}
-  },{an:4});
-  out.spec=pic(sz/2,sz/2,(g)=>{g.scale(.5,.5);g.fillStyle='#000';g.fillRect(0,0,sz,sz);g.fillStyle=kind==='glass'?'#fff':'#8a8a8a';for(let j=0;j<16;j++)for(let i=0;i<16;i++)F.win((a,b,c,d)=>g.fillRect(a,b,c,d),i*W,j*W,s,0)},{raw:1,an:1});
+  },{an:4});yield;
+  out.spec=pic(sz/2,sz/2,(g)=>{g.scale(.5,.5);g.fillStyle='#000';g.fillRect(0,0,sz,sz);g.fillStyle=kind==='glass'?'#fff':'#8a8a8a';for(let j=0;j<16;j++)for(let i=0;i<16;i++)F.win((a,b,c,d)=>g.fillRect(a,b,c,d),i*W,j*W,s,0)},{raw:1,an:1});yield;
   if(night)out.lit=pic(sz,sz,(g)=>{
     g.fillStyle='#000';g.fillRect(0,0,sz,sz);
     for(let j=0;j<16;j++){const row=r(),whole=kind==='office'||kind==='glass'?row<.22:false,dark=row>.86;
@@ -193,12 +195,12 @@ function noise2(seed){
 // how far ../autores.js has had to lower the picture on this computer: 1 not at all, .5 as far as it goes. A slow computer
 // gets the phones' lighter scenery the next time a circuit is built, and half the trees at once.
 const scaleNow=()=>window.AutoRes?window.AutoRes.scale:1;
-SS.build=function(o){
+SS.build=function*(o){
   const trk=o.track,D=o.def,site=SS.places[D.id]||SS.places.other,touch=!!o.touch||scaleNow()<=.7,g=o.group,rnd=MK.rand(hash(D.id)+77),ren=o.renderer;
   const N=trk.N,ds=trk.ds,posAt=o.posAt,pick=a=>a[Math.floor(rnd()*a.length)],rr=(a,b)=>a+(b-a)*rnd();
   const night=!!D.night,lit=night?1:D.tod==='dusk'||site.dusk?.7:0,dens=touch?.5:1;
   const [bx0,bx1,bz0,bz1]=trk.box,cx=(bx0+bx1)/2,cz=(bz0+bz1)/2,span=Math.max(bx1-bx0,bz1-bz0),RR=span/2+2600;
-  const nz=noise2(hash(D.id)),made=[],L0=300;
+  const nz=noise2(hash(D.id)),made=o.made,L0=300;   // made: pictures to free with the circuit, also when it is given up half built
 
   // --- the road, as a lookup: which samples are near a point
   const CS=40,cells=new Map(),ck=(i,j)=>i*4096+j;
@@ -220,6 +222,7 @@ SS.build=function(o){
     for(let st=s*1.35;a[a.length-1]<c+RR;st*=1.2)a.push(Math.min(c+RR,a[a.length-1]+st));for(let st=s*1.35;a[0]>c-RR;st*=1.2)a.unshift(Math.max(c-RR,a[0]-st));return a};
   const gx=axis(bx0,bx1,cx),gz=axis(bz0,bz1,cz),nx=gx.length,ng=gz.length,fd=new Float32Array(nx*ng),fi=new Uint8Array(nx*ng),fn=new Uint16Array(nx*ng),fh=new Float32Array(nx*ng),fw=new Float32Array(nx*ng);
   for(let j=0;j<ng;j++){
+    if(j%4===3)yield;
     const z=gz[j],xs=[];for(let i=0,k=N-1;i<N;k=i++){const a=trk.Z[i],b=trk.Z[k];if((a>z)!==(b>z))xs.push((trk.X[k]-trk.X[i])*(z-a)/(b-a)+trk.X[i])}
     xs.sort((a,b)=>a-b);
     for(let i=0;i<nx;i++){const x=gx[i],q=j*nx+i;let c=0;while(c<xs.length&&xs[c]<x)c++;fi[q]=c&1;
@@ -234,9 +237,9 @@ SS.build=function(o){
     if(site.rise)h=Math.max(h,site.rise(x,z,d,nz,trk.box)||0);return h};
   const cellMax=(touch?46:31)*1.42;
   const wetAt=site.water?(x,z,d,ins,ni)=>site.water({x,z,d,ins:!!ins,dx:x-trk.X[ni],dz:z-trk.Z[ni],cx,cz,bx0,bx1,bz0,bz1,n:nz,b:bearing(x,z)}):null;
-  for(let j=0;j<ng;j++)for(let i=0;i<nx;i++){const q=j*nx+i,x=gx[i],z=gz[j],d=fd[q];
+  for(let j=0;j<ng;j++){if(j%16===15)yield;for(let i=0;i<nx;i++){const q=j*nx+i,x=gx[i],z=gz[j],d=fd[q];
     fw[q]=wetAt?wetAt(x,z,d,fi[q],fn[q]):-999;
-    let h=d<trk.wall+cellMax+(fi[q]?16:4)?0:hill(x,z,d);if(fw[q]>-70)h*=clamp(-fw[q]/70,0,1);fh[q]=h>.8?h:-3}
+    let h=d<trk.wall+cellMax+(fi[q]?16:4)?0:hill(x,z,d);if(fw[q]>-70)h*=clamp(-fw[q]/70,0,1);fh[q]=h>.8?h:-3}}
   const cellOf=(a,v)=>{let lo=0,hi=a.length-2;while(lo<hi){const m=(lo+hi+1)>>1;if(a[m]<=v)lo=m;else hi=m-1}return lo};
   const sample=(A,x,z)=>{const i=cellOf(gx,x),j=cellOf(gz,z),u=clamp((x-gx[i])/(gx[i+1]-gx[i]),0,1),v=clamp((z-gz[j])/(gz[j+1]-gz[j]),0,1),q=j*nx+i;
     return u+v<=1?A[q]+(A[q+1]-A[q])*u+(A[q+nx]-A[q])*v:A[q+nx+1]+(A[q+nx]-A[q+nx+1])*(1-u)+(A[q+1]-A[q+nx+1])*(1-v)};
@@ -295,7 +298,7 @@ SS.build=function(o){
   const fits=(x,z,w,d,a,m,dry)=>wet(x,z)<(dry==null?-14:dry)&&rectOff(x,z,w,d,a,m)&&row(x,z,w*.94,d*.94,a,free);
   // a district on a street grid. at, r: [across, deep], n: at most, h: [edge, centre], st: facades, col: colours, p: how fast it
   // falls away from the middle, gap: street width, rot: turn of the grid, size: [min, max] footprint
-  K.city=o=>{
+  K.city=function*(o){
     if(!o.at)return;const rot=o.rot==null?Math.atan2(cx-o.at[0],cz-o.at[1]):o.rot,ca=Math.cos(rot),sa=Math.sin(rot),[sx,sz]=o.size||[20,36],P=sz+(o.gap||13),cols=(o.col||['#d9dfe5','#b9c6d2','#e6ddcf','#a8b7c4','#cfc6b8']).map(C),tile=o.tile&&o.tile.map(C),R=o.r||[300,200],list=[];
     for(let i=-Math.floor(R[0]/P);i<=R[0]/P;i++)for(let j=-Math.floor(R[1]/P);j<=R[1]/P;j++){const e=Math.hypot(i*P/R[0],j*P/R[1]);if(e<1.02)list.push([i,j,e])}
     list.sort((a,b)=>a[2]-b[2]);let n=0;const max=(o.n||160)*(touch?.75:1);
@@ -304,36 +307,36 @@ SS.build=function(o){
       const k=Math.pow(Math.max(0,1-e),o.p||1.2),h=lerp(o.h[0],o.h[1]*1.25,k)*(rnd()<.16?1.25:.55+rnd()*.5);
       if(Math.abs(x-cx)>RR*.96||Math.abs(z-cz)>RR*.96||!fits(x,z,w,d,rot,6))continue;
       const st=pick(o.st||['glass','office','apt']);
-      K.block(x,z,w,d,Math.max(7,h),rot+(rnd()<.12?.3:0),st,dim(pick(st==='glass'&&!o.tint?tints:cols),.86+rnd()*.24),{tile:tile&&h<26?pick(tile):null});n++}
+      K.block(x,z,w,d,Math.max(7,h),rot+(rnd()<.12?.3:0),st,dim(pick(st==='glass'&&!o.tint?tints:cols),.86+rnd()*.24),{tile:tile&&h<26?pick(tile):null});if(++n%12===0)yield}
     return n};
   // what the driver sees at the end of each long straight (the start straight is K.ahead's): the landmarks in site.views, one
   // each in turn, longest straight first, with a small district (site.vista) round them. Then the same districts in the
   // roomiest empty spots inside the lap (site.fill of them).
-  K.views=()=>{
+  K.views=function*(){
     const V=site.views||[],st=[],q=i=>((i%N)+N)%N,near=v=>v?(v.homes?K.homes:K.city):null;let a=0;while(a<N&&Math.abs(trk.K[a])<1/700)a++;
     for(let i=a,n=0;i<=a+N;i++){if(i<a+N&&Math.abs(trk.K[q(i)])<1/700){n++;continue}if(n*ds>170){const e=q(i-1),p=posAt(e*ds,0);if(!(e*ds<L0||e*ds>trk.L-60||(e-n)*ds<0))st.push({p,l:n*ds})}n=0}
     st.sort((m,n)=>n.l-m.l);let c=0;
-    K.sights=[];for(const {p,l} of st.slice(0,touch?6:9)){
+    K.sights=[];for(const {p,l} of st.slice(0,touch?6:9)){yield;
       const v=V.length?V[c%V.length]:null,ux=Math.cos(p.h),uz=Math.sin(p.h),m=v&&SS.marks[v[0]],r=m?(v[1]&&v[1].r||m.r)*((v[1]&&v[1].s)||1)*(m.h>=140&&m.h!==150?1.25:1):30;let at=null;
       const look=(t0,t1,r,sea)=>{for(let t=t0;t<t1&&!at;t+=12)for(const o of [0,22,-22,48,-48]){const x=p.x+ux*t-uz*o,z=p.z+uz*t+ux*o;if(offRoad(x,z,r+4)&&free(x,z,r)&&(sea?wet(x,z)>r*.8:wet(x,z)<-r*.5)){at=[x,z];break}}};
       look(50,440,r);if(!at&&site.water){   // only water that way: a tower on an island of its own
         look(120,520,46,1);if(at){K.sights.push([Math.round(l),'island']);S.turn(at[0],-.4,at[1],[[52,0],[48,1.6],[40,2.4]],22,C(site.shore||'#b9b2a4'),{ao:1});K.put(site.isle||'sail',at,{wet:1,s:.85,r:36,y:2,face:Math.atan2(p.x-at[0],p.z-at[1])});for(let i=0;i<9;i++){const a=i/9*TAU;K.tree('palm',at[0]+Math.cos(a)*42,at[1]+Math.sin(a)*42,1.1)}continue}}
       look(440,1300,r);
       K.sights.push([Math.round(l),v&&v[0],at&&Math.round(Math.hypot(at[0]-p.x,at[1]-p.z))]);if(!at)continue;if(v){const w=K.put(v[0],at,Object.assign({},v[1],{face:Math.atan2(p.x-at[0],p.z-at[1])}));if(w)c++}
-      const d=site.vista;if(d)near(d)(Object.assign({r:[210,130],n:30,p:.7},d,{at:[at[0]+ux*(r+60),at[1]+uz*(r+60)],rot:-p.h}))}
-    for(let k=0;k<(site.fill==null?3:site.fill);k++){const p=K.room(),d=site.vista;if(!p||p[2]<46||!d)break;const e=Math.min(230,p[2]*.8);near(d)(Object.assign({p:.5},d,{at:p,r:[e,e],n:Math.min(30,Math.round(e/6))}));take(p[0],p[1],p[2]*.4)}};
+      const d=site.vista;yield;if(d)yield* near(d)(Object.assign({r:[210,130],n:30,p:.7},d,{at:[at[0]+ux*(r+60),at[1]+uz*(r+60)],rot:-p.h}))}
+    for(let k=0;k<(site.fill==null?3:site.fill);k++){const p=K.room(),d=site.vista;if(!p||p[2]<46||!d)break;const e=Math.min(230,p[2]*.8);yield* near(d)(Object.assign({p:.5},d,{at:p,r:[e,e],n:Math.min(30,Math.round(e/6))}));take(p[0],p[1],p[2]*.4)}};
   // smaller districts all the way round, d metres out, so there is a skyline from every part of the lap
-  K.ring=o=>{for(let b=o.from||0;b<(o.to||360);b+=o.step||30)K.city(Object.assign({r:[230,120],n:34,p:.8},o,{at:K.at(b+(rnd()-.5)*8,o.d+(rnd()-.5)*110),h:[o.h[0],o.h[1]*(.6+rnd()*.6)],from:0,to:0}))};
+  K.ring=function*(o){for(let b=o.from||0;b<(o.to||360);b+=o.step||30)yield* K.city(Object.assign({r:[230,120],n:34,p:.8},o,{at:K.at(b+(rnd()-.5)*8,o.d+(rnd()-.5)*110),h:[o.h[0],o.h[1]*(.6+rnd()*.6)],from:0,to:0}))};
   // rows of buildings along the road itself, facing it, wherever there is room between the barrier and anything else
   // from / to: part of the lap; h: [low, high]; gap: metres behind the barrier; skip: how often a plot stays empty (a view out)
-  K.street=o=>{
+  K.street=function*(o){
     const cols=o.col.map(C),tile=o.tile&&o.tile.map(C),aw=['#c8382e','#1f5f8a','#e0a42c','#2e7d55','#f1ece0'].map(C),L=trk.L;let n=0;
     for(const side of o.side?[o.side]:[-1,1])for(let s=(o.from||0)*L;s<(o.to||1)*L;){
       const w=rr(...(o.w||[15,27])),d=rr(12,19),i=Math.round((s+w/2)/ds)%N,W=side>0?trk.WP[i]:trk.WN[i],p=posAt(s+w/2,side*(W+(o.gap||8)+d/2)),a=-p.h+(side>0?PI:0);s+=w+1.2;
       if(rnd()<(o.skip||.1)){s+=rr(8,30);continue}
       if(!fits(p.x,p.z,w,d,a,(o.gap||8)*.7,-26))continue;
       const h=rr(o.h[0],o.h[1])*(rnd()<.12?1.5:1),col=dim(pick(cols),.9+rnd()*.2);
-      K.block(p.x,p.z,w,d,h,a,pick(o.st),col,{tile:tile?pick(tile):null,plain:h<70});n++;
+      K.block(p.x,p.z,w,d,h,a,pick(o.st),col,{tile:tile?pick(tile):null,plain:h<70});if(++n%8===0)yield;
       const sa=Math.sin(a),ca=Math.cos(a),f=d/2,F0=(X,Z)=>[p.x+X*ca+Z*sa,p.z+Z*ca-X*sa];
       {const q=F0(0,f+.1);S.box(q[0],0,q[1],w*.94,3.5,.35,C('#22282f'),{a,ao:1});   // shop windows
         const m=Math.max(2,Math.round(w/4.2)),pw=w*.9/m;for(let k=0;k<m;k++){const X0=(k-m/2)*pw+.25,X1=X0+pw-.5,P0=F0(X0,f+.32),P1=F0(X1,f+.32),c=lit?C(pick(['#ffd9a0','#ffe9c8','#ffc27a','#bfe0ff','#ffd0b0'])):C('#6f8ea6'),gl=lit&&rnd()>.18?lit*(.2+rnd()*.5):0;
@@ -343,14 +346,14 @@ SS.build=function(o){
         const nb=Math.floor(H/1.7);for(let k=0;k<nb;k++)S.box(q[0],y+k*1.7+.2,q[1],1.5,1.15,.9,k%3===2?C('#fff2d0'):c,{a,ao:1,gl:.7*lit});for(const e of [-1,1]){const r=F0((q[0]-p.x)*ca-(q[1]-p.z)*sa+e*1.15,f+.6);S.box(r[0],y-.4,r[1],.22,H+.8,.8,c,{a,ao:1,gl:.9*lit})}}}
     return n};
   // small houses with pitched roofs, scattered over a patch of land (hillside towns, villages)
-  K.homes=o=>{
+  K.homes=function*(o){
     const wall=o.wall.map(C),roof=o.roof.map(C),R=o.r,sz=o.size||[8,13];let c=0;
     for(let t=0;t<o.n*5&&c<o.n*(touch?.7:1);t++){const a=rnd()*TAU,q=Math.sqrt(rnd()),x=o.at[0]+Math.cos(a)*q*R[0],z=o.at[1]+Math.sin(a)*q*R[1],w=rr(...sz),d=w*rr(.62,.85),h=rr(...(o.h||[4,7])),y0=hAt(x,z);
       if(o.up&&y0<o.up)continue;const e=6,gxh=hAt(x+e,z)-hAt(x-e,z),gzh=hAt(x,z+e)-hAt(x,z-e),turn=Math.hypot(gxh,gzh)>.6?Math.atan2(-gxh,-gzh):o.a==null?rnd()*PI:o.a+(rnd()-.5)*.3;
       if(!fits(x,z,w,d,turn,5))continue;const y=y0>0?y0-5:0,H=h+(y0-y),cw=dim(pick(wall),.88+rnd()*.2);
       if(o.flat)(o.st?F[o.st]:S).box(x,y,z,w,H,d,cw,{a:turn,top:pick(roof)});else{(o.st?F[o.st]:F.euro).box(x,y,z,w,H,d,cw,{a:turn,open:1});S.house(x,y,z,w,H,d,d*(o.pitch||.42),cw,dim(pick(roof),.85+rnd()*.3),{a:turn,hip:o.hip&&rnd()<.6,noWalls:!!o.hip,eave:.6})}
       if(!o.flat&&!o.hip)S.house(x,y+H-.02,z,w,.02,d,d*(o.pitch||.42),cw,dim(pick(roof),.9),{a:turn,eave:0});
-      take(x,z,Math.max(w,d)*.55);shadeRect(x,z,w,d,turn,h+2);c++}
+      take(x,z,Math.max(w,d)*.55);shadeRect(x,z,w,d,turn,h+2);if(++c%12===0)yield}
     return c};
 
   // --- trees: one shape per kind, drawn many times
@@ -375,10 +378,10 @@ SS.build=function(o){
   const woods=[],wood={},FAR={oak:'oakFar',pine:'fir',fir:'firFar',palm:'palmFar',cypress:'cypressFar',stone:'stoneFar',bush:'bushFar'},near=touch?45:62;
   K.tree=(k,x,z,s,tint)=>{const far=dAt(x,z);if(FAR[k]&&far>near)k=FAR[k];if(k==='fir'&&far>200)k='firFar';(wood[k]||(wood[k]=[])).push([x,z,s,tint||[1,1,1]]);if(dAt(x,z)<330)shadeDisc(x,z,2.6*s,(k.startsWith('palm')?8:5)*s,.8)};
   // a wood: n trees of these kinds between near and far metres from the barrier side, in clumps (thick 0..1), on dry open ground
-  K.forest=o=>{
+  K.forest=function*(o){
     const kinds=o.kinds,near=o.near==null?9:o.near,far=o.far||900,th=o.thick==null?.5:o.thick,sc=o.sc||170,n=o.n*(touch?.42:1);let c=0;
     for(let t=0;t<n*7&&c<n;t++){
-      let x,z;if(rnd()<(o.edge==null?.5:o.edge)){const i=Math.floor(rnd()*N),sd=rnd()<.5?-1:1,l=sd*((sd>0?trk.WP[i]:trk.WN[i])+near+Math.pow(rnd(),1.6)*150);x=trk.X[i]+trk.NX[i]*l;z=trk.Z[i]+trk.NZ[i]*l}
+      if(t%200===199)yield;let x,z;if(rnd()<(o.edge==null?.5:o.edge)){const i=Math.floor(rnd()*N),sd=rnd()<.5?-1:1,l=sd*((sd>0?trk.WP[i]:trk.WN[i])+near+Math.pow(rnd(),1.6)*150);x=trk.X[i]+trk.NX[i]*l;z=trk.Z[i]+trk.NZ[i]*l}
       else{x=rr(bx0-far,bx1+far);z=rr(bz0-far,bz1+far)}
       if(o.in&&!o.in(x,z))continue;if(nz.fbm(x/sc+40,z/sc,2)<1-th*1.05+(rnd()-.5)*.1)continue;
       const h=hAt(x,z);if(o.max&&h>o.max)continue;if(!offRoad(x,z,near)||wet(x,z)>-6||!free(x,z,2.6))continue;
@@ -403,54 +406,58 @@ SS.build=function(o){
       const sx=(r-l)/((gx[Math.min(nx-1,i+1)]-gx[Math.max(0,i-1)])||1),sz=(w-u)/((gz[Math.min(ng-1,j+1)]-gz[Math.max(0,j-1)])||1),k=1/Math.hypot(sx,1,sz),st=1-k,t=nz.fbm(gx[i]/210,gz[j]/210,3);
       let c=mix(cLow,cMid,clamp(t*1.5-.25+h/(pal.fade||400),0,1));c=mix(c,cRock,smooth(pal.steep||.1,(pal.steep||.1)*2.6,st+(t-.5)*.06));if(snow)c=mix(c,cTop,smooth(snow*.82,snow*1.25,h+(t-.5)*snow*.5)*(1-smooth(.34,.62,st)*.75));
       c=dim(c,1.05+t*.5);return (id[q]=M.v(gx[i],h,gz[j],-sx*k,k,-sz*k,c,0,gx[i]/130,gz[j]/130))};
-    for(let j=0;j<ng-1;j++)for(let i=0;i<nx-1;i++){const q=j*nx+i,a=fh[q],b=fh[q+1],c=fh[q+nx],d=fh[q+nx+1];
-      if(a>0||b>0||c>0){M.tri(V(i,j),V(i,j+1),V(i+1,j))}if(b>0||c>0||d>0){M.tri(V(i+1,j),V(i,j+1),V(i+1,j+1))}}
+    for(let j=0;j<ng-1;j++){if(j%8===7)yield;for(let i=0;i<nx-1;i++){const q=j*nx+i,a=fh[q],b=fh[q+1],c=fh[q+nx],d=fh[q+nx+1];
+      if(a>0||b>0||c>0){M.tri(V(i,j),V(i,j+1),V(i+1,j))}if(b>0||c>0||d>0){M.tri(V(i+1,j),V(i,j+1),V(i+1,j+1))}}}
+    yield;
     if(M.tris){const m=new T.Mesh(M.geo(),keep('land',()=>plainMat({map:grain()})));g.add(m);K.terrain=m}
   }
-  const cut=(lim,y,col)=>{const M=Mesher(X,null,rnd),up=(p)=>M.v(p[0],y,p[1],0,1,0,col,0);
+  const cut=function*(lim,y,col){const M=Mesher(X,null,rnd),up=(p)=>M.v(p[0],y,p[1],0,1,0,col,0);
     const clip=(t)=>{const o=[];for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3],u=a[2]-lim,v=b[2]-lim;if(u>0)o.push(a);if((u>0)!==(v>0)){const f=u/(u-v);o.push([lerp(a[0],b[0],f),lerp(a[1],b[1],f)])}}for(let k=2;k<o.length;k++)M.tri(up(o[0]),up(o[k-1]),up(o[k]))};
-    for(let j=0;j<ng-1;j++)for(let i=0;i<nx-1;i++){const q=j*nx+i,p=(a,b)=>[gx[i+a],gz[j+b],fw[q+a+b*nx]],a=p(0,0),b=p(1,0),c=p(0,1),d=p(1,1);if(a[2]<=lim&&b[2]<=lim&&c[2]<=lim&&d[2]<=lim)continue;clip([a,c,b]);clip([b,c,d])}
+    for(let j=0;j<ng-1;j++){if(j%6===5)yield;for(let i=0;i<nx-1;i++){const q=j*nx+i,p=(a,b)=>[gx[i+a],gz[j+b],fw[q+a+b*nx]],a=p(0,0),b=p(1,0),c=p(0,1),d=p(1,1);if(a[2]<=lim&&b[2]<=lim&&c[2]<=lim&&d[2]<=lim)continue;clip([a,c,b]);clip([b,c,d])}}
     return M};
   let water=null;
   if(site.water){
-    const M=cut(-(site.beach||7),.012,C(site.shore||'#b9b2a4'));
+    const M=yield* cut(-(site.beach||7),.012,C(site.shore||'#b9b2a4'));
     if(M.tris){const m=new T.Mesh(M.geo(),mats.plain);g.add(m)}
-    const W=cut(0,.03,[1,1,1]);
+    yield;const W=yield* cut(0,.03,[1,1,1]);
     if(W.tris){const l=Math.hypot(...D.sun)||1,m=keep('water',()=>new T.ShaderMaterial({uniforms:T.UniformsUtils.merge([T.UniformsLib.fog,{uT:{value:0},far:{value:0},deep:{value:new T.Color()},sunD:{value:new T.Vector3()},sunC:{value:new T.Color()},mid:{value:new T.Vector3()},env:{value:null},rip:{value:null}}]),vertexShader:WATER.v,fragmentShader:WATER.f,fog:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4})),u=m.uniforms;
-      u.rip.value=ripples();u.far.value=site.skyR||span/2+700;u.deep.value.set(site.deep||'#1f5f86');u.sunD.value.set(D.sun[0]/l,D.sun[1]/l,D.sun[2]/l);u.sunC.value.set(night?'#1c2230':D.sunCol);u.mid.value.set(cx,4,cz);
+      yield;u.rip.value=ripples();yield;u.far.value=site.skyR||span/2+700;u.deep.value.set(site.deep||'#1f5f86');u.sunD.value.set(D.sun[0]/l,D.sun[1]/l,D.sun[2]/l);u.sunC.value.set(night?'#1c2230':D.sunCol);u.mid.value.set(cx,4,cz);
       water=new T.Mesh(W.geo(),m);water.visible=false;g.add(water)}
   }
   // a picture of everything round a point, for reflections. It is stored as it looks on screen, so no shader is built twice.
-  const bake=(size,y)=>{const rt=new T.WebGLCubeRenderTarget(size,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});rt.texture.encoding=T.sRGBEncoding;
-    const cam=new T.CubeCamera(3,8000,rt);cam.position.set(cx,y,cz);const own=g.parent===o.scene;if(!own)o.scene.add(g);const sp=o.sky.position.clone();o.sky.position.set(cx,0,cz);g.updateMatrixWorld(true);cam.updateMatrixWorld(true);cam.update(ren,o.scene);o.sky.position.copy(sp);if(!own)o.scene.remove(g);made.push(rt);return rt.texture};
-  if(env)env.tex=bake(128,60);
-  for(const k in FACES){const m=mats[k]=keep(k+(lit?'n':'d')+(env?1:0),()=>faceMat(k,face(k,fsz,lit>0),lit>0,!!env));
-    if(night)m.color.setRGB(.34,.37,.46);else if(lit)m.color.setRGB(.8,.78,.82);if(lit)m.emissiveIntensity=night?1.1:.7;if(env){m.envMap=env.tex;m.reflectivity=k==='glass'?.25:.1}else if(!lit)m.color.setRGB(1.2,1.2,1.2)}
+  // One face at a time, with a rest after each.
+  const bake=function*(size,y){const rt=new T.WebGLCubeRenderTarget(size,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});rt.texture.encoding=T.sRGBEncoding;made.push(rt);
+    const cam=new T.CubeCamera(3,8000,rt);cam.position.set(cx,y,cz);cam.updateMatrixWorld(true);o.sky.position.set(cx,0,cz);
+    for(let f=0;f<6;f++){rt.texture.generateMipmaps=f===5;ren.setRenderTarget(rt,f);ren.render(o.scene,cam.children[f]);ren.setRenderTarget(null);yield}
+    return rt.texture};
+  if(env)env.tex=yield* bake(128,60);
+  for(const k in FACES){const id=k+(lit?'n':'d')+(env?1:0);if(!kept[id]){const f=yield* face(k,fsz,lit>0);keep(id,()=>faceMat(k,f,lit>0,!!env))}
+    const m=mats[k]=kept[id];if(night)m.color.setRGB(.34,.37,.46);else if(lit)m.color.setRGB(.8,.78,.82);if(lit)m.emissiveIntensity=night?1.1:.7;if(env){m.envMap=env.tex;m.reflectivity=k==='glass'?.25:.1}else if(!lit)m.color.setRGB(1.2,1.2,1.2)}
 
   // --- beside the road: pits, stands, signs
-  trackside(K,o,{take,row,fits,offRoad,rectOff,mats,ticks,night,lit,touch,site,rnd,rr});
+  yield* trackside(K,o,{take,row,fits,offRoad,rectOff,mats,ticks,night,lit,touch,site,rnd,rr});
 
   // --- the place itself
-  K.views();site.make(K);home();
+  yield* K.views();yield* site.make(K);home();
 
   // --- into the scene
-  const sq=span+1500,put=(M,mat)=>{if(!M.tris)return;for(const q of M.pieces(cx-sq/2,cz-sq/2,sq)){const m=new T.Mesh(q,mat);m.matrixAutoUpdate=false;m.updateMatrix();g.add(m)}};
-  put(S,mats.plain);for(const k in F)put(F[k],mats[k]);
+  const sq=span+1500,put=function*(M,mat){yield;if(!M.tris)return;for(const q of M.pieces(cx-sq/2,cz-sq/2,sq)){const m=new T.Mesh(q,mat);m.matrixAutoUpdate=false;m.updateMatrix();g.add(m)}};
+  yield* put(S,mats.plain);for(const k in F)yield* put(F[k],mats[k]);
   {
     const names=[D.s.toUpperCase(),D.s.toUpperCase(),'SLIPSTREAM','APEX','LIGHTS OUT','FULL THROTTLE','BRAKE LATE','PIT LANE'],cs=[['#c8102e','#ffffff'],['#f4f5f7','#12203c'],['#0d1b3d','#ffffff'],['#11161f','#3fd2ff'],['#c8102e','#ffffff'],['#ffd21f','#15161a'],['#f4f5f7','#c8102e'],['#12203c','#ffd21f']];
     const t=pic(1024,512,(c,w,h)=>{for(let i=0;i<8;i++){const x=(i%2)*512,y=(i>>1)*128,[b,f]=cs[i];c.fillStyle=b;c.fillRect(x,y,512,128);c.fillStyle='rgba(0,0,0,.14)';c.beginPath();c.moveTo(x+400,y);c.lineTo(x+512,y);c.lineTo(x+512,y+128);c.lineTo(x+330,y+128);c.fill();c.fillStyle=f;let s=78;do{c.font='900 italic '+s+'px Titillium Web, Arial, sans-serif';s-=4}while(c.measureText(names[i]).width>460&&s>24);c.textAlign='center';c.textBaseline='middle';c.fillText(names[i],x+256,y+68)}},{an:8,clamp:1});
-    put(signs,new T.MeshLambertMaterial(Object.assign({map:t},lit?{emissive:0xffffff,emissiveMap:t,emissiveIntensity:.55*lit}:{})));
+    yield* put(signs,new T.MeshLambertMaterial(Object.assign({map:t},lit?{emissive:0xffffff,emissiveMap:t,emissiveIntensity:.55*lit}:{})));
   }
   {const M4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),p=new T.Vector3(),s=new T.Vector3(),col=new T.Color();let total=0;
-    for(const k in wood){const L=wood[k];const M=Mesher({x:0,y:0,z:0,c:1,s:0,k:1},null,rnd);TREE[k](M);const one=M.geo(),n=L.length>500?3:L.length>120?2:1,bin=[];
+    for(const k in wood){yield;const L=wood[k];const M=Mesher({x:0,y:0,z:0,c:1,s:0,k:1},null,rnd);TREE[k](M);const one=M.geo(),n=L.length>500?3:L.length>120?2:1,bin=[];
       for(const t of L){const b=clamp(Math.floor((t[0]-cx+sq/2)/sq*n),0,n-1)+n*clamp(Math.floor((t[1]-cz+sq/2)/sq*n),0,n-1);(bin[b]||(bin[b]=[])).push(t)}
       for(const B of bin){if(!B)continue;for(let i=B.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1)),t=B[i];B[i]=B[j];B[j]=t}const h=new T.BufferGeometry();for(const a in one.attributes)h.setAttribute(a,one.attributes[a]);h.setIndex(one.index);h.boundingSphere=around(B,t=>[t[0],hAt(t[0],t[1])+6,t[1]]);h.boundingSphere.radius+=30;
         const im=new T.InstancedMesh(h,mats.plain,B.length);im.frustumCulled=true;woods.push([im,B.length]);
         B.forEach(([x,z,r,t],i)=>{M4.compose(p.set(x,hAt(x,z)-.15,z),q.setFromEuler(e.set((rnd()-.5)*.08,rnd()*TAU,(rnd()-.5)*.08)),s.set(r*(.9+rnd()*.2),r,r*(.9+rnd()*.2)));im.setMatrixAt(i,M4);im.setColorAt(i,col.setRGB(t[0],t[1],t[2]))});g.add(im)}
       total+=L.length}
     K.trees=total}
-  overlay(K,g,{shadows,sd,night,touch,bx0,bx1,bz0,bz1,made,clear:o.clear,lamps:o.lamps});
-  if(water){water.material.uniforms.env.value=bake(touch?256:512,9);water.visible=true;ticks.push((dt,t)=>{water.material.uniforms.uT.value=t})}
+  yield* overlay(K,g,{shadows,sd,night,touch,bx0,bx1,bz0,bz1,made,clear:o.clear,lamps:o.lamps});
+  if(water){water.material.uniforms.env.value=yield* bake(touch?256:512,9);water.visible=true;ticks.push((dt,t)=>{water.material.uniforms.uT.value=t})}
 
   let time=0,check=0,thin=false;
   return {
@@ -465,7 +472,7 @@ function C2(r,g,b){return new T.Color(r,g,b)}
 
 // One see-through layer over the ground and the road: every shadow of the place painted in one picture, or, at night, the
 // pools of light under the masts.
-function overlay(K,g,e){
+function* overlay(K,g,e){
   const pad=300,x0=e.bx0-pad,x1=e.bx1+pad,z0=e.bz0-pad,z1=e.bz1+pad,w=x1-x0,d=z1-z0,big=e.touch?1024:2048,W=w>=d*.7?big:big/2,H=d>=w*.7?big:big/2,sx=W/w,sz=H/d,c=document.createElement('canvas');c.width=W;c.height=H;
   const q=c.getContext('2d');q.fillStyle='#000';q.fillRect(0,0,W,H);q.setTransform(sx,0,0,sz,-x0*sx,-z0*sz);
   if(e.night){
@@ -473,7 +480,7 @@ function overlay(K,g,e){
     for(const [x,z] of e.lamps||[]){const r=30,k=q.createRadialGradient(x,z,0,x,z,r);k.addColorStop(0,'rgba(255,255,255,.5)');k.addColorStop(.45,'rgba(255,255,255,.2)');k.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=k;q.fillRect(x-r,z-r,r*2,r*2)}
   }else{
     const [ux,uz]=e.sd;q.fillStyle='rgb(122,122,122)';q.strokeStyle='rgb(122,122,122)';
-    for(const s of e.shadows){
+    let c=0;for(const s of e.shadows){if(++c%60===0){ink(q);yield}
       const h=Math.min(s[s[0]?4:6],170),X=ux*h,Z=uz*h;q.beginPath();
       if(s[0]){const [,x,z,r,hh,k]=s;q.lineCap='round';q.lineWidth=r*2;q.globalAlpha=k;if(k<1){q.ellipse(x+X,z+Z,r*1.15,r*1.15,0,0,TAU);q.fill();q.lineWidth=.7*r/2.6;q.moveTo(x,z);q.lineTo(x+X,z+Z);q.stroke()}else{q.moveTo(x,z);q.lineTo(x+X+.01,z+Z);q.stroke()}q.globalAlpha=1}
       else{const [,x,z,bw,bd,a]=s,ca=Math.cos(a),sa=Math.sin(a),P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const A=i*(bw/2+.8),B=j*(bd/2+.8);return [x+A*ca+B*sa,z+B*ca-A*sa]}),all=P.concat(P.map(p=>[p[0]+X,p[1]+Z]));
@@ -481,7 +488,7 @@ function overlay(K,g,e){
         hull.forEach((p,i)=>i?q.lineTo(p[0],p[1]):q.moveTo(p[0],p[1]));q.closePath();q.fill()}
     }
   }
-  const t=new T.CanvasTexture(c);t.anisotropy=2;e.made.push(t);
+  ink(q);yield;const t=new T.CanvasTexture(c);t.anisotropy=2;e.made.push(t);
   // only the squares with something painted in them are drawn: laying it over all the ground would cost a layer of the whole screen
   const n=48,k=4,sm=document.createElement('canvas');sm.width=sm.height=n*k;const qs=sm.getContext('2d',{willReadFrequently:true});qs.imageSmoothingQuality='high';qs.drawImage(c,0,0,n*k,n*k);
   const px=qs.getImageData(0,0,n*k,n*k).data,geo=new T.PlaneGeometry(w,d,n,n).rotateX(-PI/2),old=geo.index.array,ix=[];
@@ -492,7 +499,7 @@ function overlay(K,g,e){
 }
 
 // Pits, grandstands full of fans, footbridges, big screens and boards, in the same few meshes as the buildings.
-function trackside(K,o,e){
+function* trackside(K,o,e){
   const {S,F,X,signs,trk,posAt,C,rr,lit,touch}=K,{take,row,rectOff}=e,rnd=K.rnd,seats=[],inSide=o.inSide,L=trk.L,ds=trk.ds,N=trk.N;
   const home=()=>{X.x=X.y=X.z=X.s=0;X.c=X.k=1},wAt=(s,sd)=>{const i=((Math.round(s/ds)%N)+N)%N;return sd>0?trk.WP[i]:trk.WN[i]};
   const steel=C('#c9ced4'),dark=C('#23272e'),deck=C('#aab0b8'),white=C('#eef1f4'),tcols=o.teams.map(t=>C(t.c));
@@ -517,7 +524,7 @@ function trackside(K,o,e){
     home();return true};
   // the main straight: two tiers across from the pits
   const seatA=C(e.site.seats||'#2f63c9'),seatB=C(e.site.seats2||'#d8393a');
-  for(const [a,b] of [[-175,-35],[30,170]])for(let s=a;s<b;s+=20)stand(s+10,-inSide,true,seatA);
+  for(const [a,b] of [[-175,-35],[30,170]])for(let s=a;s<b;s+=20){stand(s+10,-inSide,true,seatA);yield}
   {// pits: a garage a team, glass above, a roof that hangs over, a control tower with the circuit's name
     const pb=posAt(-60,inSide*(wAt(-60,inSide)+9)),mid=posAt(-60,inSide*(wAt(-60,inSide)+16));
     if(rectOff(mid.x,mid.z,150,13,-pb.h,3)&&K.wet(mid.x,mid.z)<-12){
@@ -532,20 +539,20 @@ function trackside(K,o,e){
   // stands on the outside of the slowest corners, a screen and boards near them
   const slow=trk.turns.map(i=>({i,v:trk.VT[i],k:trk.K[i]})).sort((a,b)=>a.v-b.v),used=[];
   for(const t of slow){if(used.length>=(e.site.corners||(touch?4:6)))break;const s=t.i*ds;if(used.some(u=>Math.abs(((u-s)%L+L*1.5)%L-L/2)<240)||Math.min(s,L-s)<260)continue;const sd=t.k>0?-1:1;let n=0;
-    for(const k of [-50,-30,-10,10,30])if(stand(s+k,sd,false,used.length%2?seatA:seatB))n++;if(n)used.push(s);
+    for(const k of [-50,-30,-10,10,30]){if(stand(s+k,sd,false,used.length%2?seatA:seatB))n++;yield}if(n)used.push(s);
     for(const [k,side,h] of [[66,sd,5],[-84,-sd,4.2]]){const w=wAt(s+k,side),p=posAt(s+k,side*(w+6));if(!rectOff(p.x,p.z,14,2,-p.h,2.4)||!K.free(p.x,p.z,6)||K.wet(p.x,p.z)>-8)continue;take(p.x,p.z,5);
       X.x=p.x;X.z=p.z;const a=-p.h+(side>0?PI:0)+(side>0?.5:-.5);X.c=Math.cos(a);X.s=Math.sin(a);   // turned a little toward the cars coming at it
       if(k>0){S.box(0,2.6,-.5,13,7.4,1,dark,{ao:1});for(const x of [-4,4])S.beam([x,0,-.5],[x,3,-.5],.5,dark);S.box(0,3.1,.02,12.2,6.4,.1,C('#0d2b52'),{ao:1,gl:.9});sign(2+used.length%6,[-6,4.6,.12],[6,4.6,.12],[6,7.8,.12],[-6,7.8,.12],0,0,1)}
       else{for(const x of [-3.5,3.5])S.beam([x,0,-.2],[x,h,-.2],.3,steel);sign(3+(used.length*2)%5,[-5,h-2.4,0],[5,h-2.4,0],[5,h+.1,0],[-5,h+.1,0],0,0,1)}home()}}
   // footbridges over the road
-  if(!e.site.noBridges)for(const f of [.27,.52,.78]){let P=f*L;
+  if(!e.site.noBridges)for(const f of [.27,.52,.78]){let P=f*L;yield;
     for(let k=0;k<14;k++,P+=24){const wp=wAt(P,1)+2.2,wn=wAt(P,-1)+2.2,a=posAt(P,wp),b=posAt(P,-wn),i=Math.round(P/ds)%N;if(Math.abs(trk.K[i])>1/500||!K.offRoad(a.x,a.z,1.4)||!K.offRoad(b.x,b.z,1.4)||!K.free(a.x,a.z,2)||!K.free(b.x,b.z,2)||K.wet(a.x,a.z)>-3||K.wet(b.x,b.z)>-3)continue;
       const c=posAt(P,0);X.x=c.x;X.z=c.z;X.c=Math.cos(-c.h);X.s=Math.sin(-c.h);const y=8.4;
       for(const [z,s] of [[wp,1],[-wn,-1]]){S.box(0,0,z+s*.6,3.4,y+2.6,1.8,dark);take(c.x,c.z,1)}
       const m=(wp-wn)/2,w=wp+wn;S.box(0,y,m,3,.5,w,steel,{ao:1});for(const x of [-1.5,1.5]){S.beam([x,y+2.6,-wn],[x,y+2.6,wp],.28,steel);const n=Math.round(w/4.5);for(let j=0;j<n;j++)S.beam([x,j%2?y+.4:y+2.6,-wn+j*w/n],[x,j%2?y+2.6:y+.4,-wn+(j+1)*w/n],.16,steel)}
       S.box(0,y+2.7,m,3.6,.2,w,white,{ao:1});for(const s of [-1,1]){const x=s*1.75;sign(s>0?2:0,[x,y+.1,m+s*7],[x,y+.1,m-s*7],[x,y+2.9,m-s*7],[x,y+2.9,m+s*7],s,0,0);if(lit)S.box(x,y-.15,m,.2,.2,w*.8,C('#ffffff'),{ao:1,gl:2})}
       take(a.x,a.z,2.5);take(b.x,b.z,2.5);K.shadeRect(c.x,c.z,3.6,w,-c.h,9);home();break}}
-  if(seats.length){const cap=touch?1500:4600,keep=seats.length>cap?seats.filter(()=>rnd()<cap/seats.length):seats,crowd=MK.crowd(keep,{far:true,rand:rnd,shirts:['#d6332f','#e9e4da','#2f63c9','#f2b91d','#2a9d8f','#e76f51','#f4f1ea','#1d2b4a','#ff7a1a'],more:{color:e.night?C2(.42,.44,.52):lit?C2(.8,.74,.72):C2(.92,.92,.92)}});
+  yield;if(seats.length){const cap=touch?1500:4600,keep=seats.length>cap?seats.filter(()=>rnd()<cap/seats.length):seats,crowd=MK.crowd(keep,{far:true,rand:rnd,shirts:['#d6332f','#e9e4da','#2f63c9','#f2b91d','#2a9d8f','#e76f51','#f4f1ea','#1d2b4a','#ff7a1a'],more:{color:e.night?C2(.42,.44,.52):lit?C2(.8,.74,.72):C2(.92,.92,.92)}});
     if(crowd.mesh.material.map)crowd.mesh.material.map.shared=true;K.add(crowd.mesh);let c=0;K.tick(dt=>{c-=dt;if(c<0){c=4+rnd()*9;crowd.cheer(.25+rnd()*.5)}crowd.tick(dt)})}
 }
 })();

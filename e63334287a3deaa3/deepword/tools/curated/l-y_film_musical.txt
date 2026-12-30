@@ -35,11 +35,21 @@ Willy Wonka & the Chocolate Factory
 Tangled
 Wonka
 --- 30
+Chicago
+Chitty Chitty Bang Bang
+Oliver!
+The Rocky Horror Picture Show
 
 [gem]
-Oliver!
 Singin' in the Rain
 Bugsy Malone
 The Umbrellas of Cherbourg
 Tick, Tick... Boom!
 Guys and Dolls
+
+[add]
+Joseph and the Amazing Technicolor Dreamcoat|joseph
+Chicago
+Rocketman
+The Rocky Horror Picture Show
+Sweeney Todd

@@ -60,7 +60,8 @@ in the page's language with `T()` and marked `data-noi18n`, so they never flash 
 - **Leaderboard:** stats.js's Leaderboard button is put in a hidden `#lbHold` (`data-board-in` on its script tag),
   and the trophy in the top bar presses it, so nothing sits on the board or the number pad (before this, stats.js's
   button went at the end of `<main>` and, in the side-by-side layout, pushed most of the board off the screen). The
-  trophy only shows once stats.js has made its button.
+  trophy only shows once stats.js has made its button. The same row, with the Ranked | Unranked switch, shows at
+  the end of Statistics and goes back when it closes.
 - **Pause, finishing a line, finishing the puzzle:** the clock pill (or P) pauses: the numbers are hidden, the clock
   stops and the board shows Paused and Resume. Filling a row, column or box so it holds nine different numbers sends
   a quick wash of colour along it from the cell just filled (`celebrate()`; an inset shadow, so the picked cell
@@ -70,7 +71,10 @@ in the page's language with `T()` and marked `data-noi18n`, so they never flash 
   Unlimited or New puzzle; when all three daily puzzles are done it counts down to the next ones. Statistics no
   longer opens by itself after a daily puzzle. With reduced motion there is no wash or wave. The hint card opens
   under the board on an upright screen (scrolling, with Got it kept in view) and at the foot of the side column on a
-  wide one, so it never covers the board.
+  wide one, so it never covers the board. On a phone held upright (`pointer:coarse`) Got it sits beside
+  the card's heading, so a one-step reason fits without scrolling. On a phone on its side the finish card is made
+  smaller so the column stays as tall as the board; at 320 px of height or less it drops its third button (Unlimited is
+  also in the switch above).
 - **Looks:** `locker.js` (see `pagelooks.js`) draws themes, number fonts and win effects (`PageWin()`, half a second
   after the last number, so the page's own wave is seen too). A theme sets the page's own colour names (`--ground`,
   `--cell`, `--mine`…) in a sheet of its own and paints the backdrop; it is shown whatever Light or Dark is set to

@@ -38,9 +38,10 @@
   var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0, IDS = 64, SC = RP.Scans;
   // def(name, picture, roughness, metalness, options). flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window
   // pictures), 8 a road (its lines, wheel tracks, patches and dust are drawn by the shader: u = metres from the middle / 4),
-  // 16 washing (it moves in the wind: v = metres below the line it hangs on), 64 cloth overhead (it and washing melt away
+  // 16 washing (it moves in the wind: v = metres below the line it hangs on), 256 thin cloth: the sun shines through it, 64 cloth overhead (it and washing melt away
   // round the camera and in front of the player), 32 the open ground itself on something built
-  // (uvs in metres of the map; red = metres from its trodden edge / 4). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
+  // (uvs in metres of the map; red = metres from its trodden edge / 4), 128 the water in a fountain's basin (it ripples, and
+  // mirrors the walls round it rather than the low sky behind them). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
   // wall takes more than a floor people walk on). macro: how much the tone drifts over tens of metres. scan: the photographed surface, um: how many metres one unit of
   // this material's uvs covers (the builders give uvs in metres / uvs), mean: its average colour (linear; [1, 1, 1] when
   // it only adds grain to a picture), turn: the scan a quarter round, sn: how strong its normals are, wear: how much weathered plaster comes through
@@ -63,18 +64,19 @@
   def('asphalt', 'white', 0.9, 0, { scan: 'asphalt', um: 4, mean: [0.105, 0.099, 0.091], macro: 1, ns: 0, sn: 2, dirt: 0.22 });
   def('roof', 'white', 0.85, 0, { scan: 'coppi', um: 1.25, mean: [0.31, 0.14, 0.08], macro: 0.9, ns: 0, sn: 1.1, dirt: 0.3 });
   def('majolica', 'majolica', 0.2, 0.05, { ns: 0.4 });
-  def('wood', 'white', 0.75, 0, { scan: 'planks', um: 1, mean: [0.42, 0.29, 0.18], ns: 0, sn: 2.5 });
+  def('wood', 'white', 0.75, 0, { scan: 'planks', um: 1, mean: [0.42, 0.29, 0.18], ns: 0, sn: 2.5 });   // (its boards stand upright on a wall)
+  def('board', 'white', 0.75, 0, { scan: 'planks', um: 1, turn: true, mean: [0.42, 0.29, 0.18], ns: 0, sn: 2.5 });   // (the same lying down: slats, rails and beams longer than they are high)
   def('paint', 'white', 0.55, 0, { ns: 0 });
   def('metal', 'white', 0.35, 0.85, { ns: 0, thin: true });
   def('glass', 'white', 0.05, 0.5, { ns: 0, tint: '#3a4c58', cls: 'flat' });
   def('dark', 'white', 1, 0, { ns: 0, tint: '#16120f', cls: 'flat' });
   def('fabric', 'white', 0.9, 0, { ns: 0, dbl: true });
-  def('washing', 'white', 0.94, 0, { ns: 0, dirt: 0, macro: 0, dbl: true, flags: 16 });
+  def('washing', 'white', 0.94, 0, { ns: 0, dirt: 0, macro: 0, dbl: true, flags: 272 });
   def('lamp', 'white', 1, 0, { ns: 0, emis: 5.5, tint: new T.Color(1, 0.78, 0.44), cls: 'flat' });
   def('gold', 'white', 0.3, 1, { ns: 0, tint: '#c9a24a' });
   def('rail', 'rail', 0.5, 0.5, { flags: 1, ns: 0, cls: 'veil', dbl: true, thin: true });
   def('sign', 'signs', 0.6, 0, { ns: 0, cls: 'flat' });
-  def('awning', 'awning', 0.9, 0, { ns: 0, dbl: true, flags: 64 });
+  def('awning', 'awning', 0.9, 0, { ns: 0, dbl: true, flags: 320 });
   def('hedge', 'white', 0.95, 0, { ns: 0, flags: 64 });   // the dark inside of a hedge: gone where its leaves are
   def('rock', 'white', 0.95, 0, { scan: 'rock', um: 2, mean: [0.36, 0.335, 0.29], macro: 1, ns: 0, sn: 1.2, dirt: 0.3 });
   def('concrete', 'white', 0.9, 0, { scan: 'concrete', um: 3, mean: [0.36, 0.345, 0.315], macro: 1, ns: 0, sn: 2.2, dirt: 0.3 });
@@ -93,7 +95,7 @@
   def('art', 'art', 0.5, 0, { ns: 0.3 });
   def('books', 'books', 0.7, 0, { ns: 0.35 });
   def('leaf', 'white', 0.55, 0, { ns: 0, dbl: true });
-  def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat' });
+  def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat', flags: 128 });
   def('bark', 'white', 0.95, 0, { scan: 'bark', um: 1, mean: [0.60, 0.56, 0.50], ns: 0, sn: 1.4, thin: true });
   def('flags', 'white', 0.75, 0, { scan: 'flags', um: 3, mean: [0.35, 0.33, 0.29], macro: 0.9, ns: 0, sn: 2.2, dirt: 0.16 });
   def('clay', 'white', 0.85, 0, { scan: 'plaster', um: 1, mean: [1, 1, 1], ns: 0, sn: 1.5 });   // terracotta pots (the colour comes with the vertices)
@@ -103,6 +105,8 @@
   def('earth', 'white', 0.96, 0, { scan: 'scree', um: 1.7, mean: [0.150, 0.108, 0.075], macro: 0.5, ns: 0, sn: 1.6, dirt: 0 });   // the beds of trees in paving
   def('road', 'white', 0.92, 0, { scan: 'asphalt', um: 4, mean: [0.168, 0.160, 0.147], macro: 0.8, ns: 0, sn: 1.5, dirt: 0.34, flags: 8 });
   def('roadsign', 'roadsigns', 0.4, 0, { ns: 0 });
+  def('canvas', 'white', 0.92, 0, { ns: 0, dbl: true, flags: 320 });   // sailcloth, its colours with the vertices: parasols
+  def('stick', 'white', 0.6, 0, { ns: 0, flags: 64 });   // what holds it open
 
   // ------------------------------------------------------------------ painting helpers
   function canvas(n) { var c = document.createElement('canvas'); c.width = c.height = n; return c; }
@@ -461,9 +465,9 @@
     // scan (rgb), its roughness multiplier
     var defs = new Float32Array(IDS * 4 * 4);
     function row(d, r, a, b, c, e) { var o = (r * IDS + d.id) * 4; defs[o] = a; defs[o + 1] = b; defs[o + 2] = c; defs[o + 3] = e; }
-    for (k in DEF) {
+    for (k in DEF) {   // (Low mirrors nothing: there bare gold and looking-glass would be black)
       d = DEF[k];
-      row(d, 0, d.layer, d.rough, d.metal, d.emis); row(d, 1, d.flags + (d.thin ? 4 : 0), d.ns, d.macro, d.dirt);
+      row(d, 0, d.layer, d.rough, ndata || d.metal < 1 ? d.metal : 0.2, d.emis); row(d, 1, d.flags + (d.thin ? 4 : 0), d.ns, d.macro, d.dirt);
       row(d, 2, d.scan, d.suv, d.sn, d.wear); row(d, 3, d.gain[0], d.gain[1], d.gain[2], d.rk);
     }
     var tDef = new T.DataTexture(defs, IDS, 4, T.RGBAFormat, T.FloatType);
@@ -538,7 +542,7 @@
           'vCol = aCol.rgb * aCol.rgb; vUvm = uv; vWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = mat3(modelMatrix) * normal;'
         ].join('\n'));
       sh.fragmentShader = [
-        'uniform highp sampler2DArray tArr; uniform float uGlow; uniform float uVeil; uniform vec4 uFoc;',
+        'uniform highp sampler2DArray tArr; uniform float uGlow; uniform float uVeil; uniform vec4 uFoc; uniform float uWind;',
         '#ifdef TOWN_NORMALS', 'uniform highp sampler2DArray tArrN;', '#endif',
         SC.glsl(),
         'flat varying vec4 vD0; flat varying vec4 vD1; flat varying vec4 vD2; flat varying vec4 vD3;',
@@ -606,6 +610,15 @@
           'vec3 tGw = diffuseColor.rgb * tEmis * uGlow; if (tEmis > 0.0) { float tOn = min(1.0, uGlow * 1.6); diffuseColor.rgb = mix(vec3(0.24, 0.25, 0.24), diffuseColor.rgb * 0.6, tOn); tRough = mix(0.12, 0.5, tOn); }'
         ].join('\n'))
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = tRough;')
+        // cloth with the sun behind it glows in its own colour, deeper than from the front. Its own shadow would always lie on it, so the town's
+        // map is asked a little way towards the sun
+        .replace('#include <lights_fragment_begin>', [
+          '#include <lights_fragment_begin>',
+          '#if NUM_DIR_LIGHTS > 0 && defined( USE_FOG )',
+          'if ((tFl & 256) != 0) { float cN = -dot(geometryNormal, directionalLights[0].direction); if (cN > 0.0) { vec3 cP = cameraPosition + vFogDir + vec3(uSunMap[0].x, 1.0, uSunMap[0].y) * (0.5 * uSunMap[3].x);',
+          '  reflectedLight.directDiffuse += directionalLights[0].color * BRDF_Lambert(material.diffuseColor * mix(vec3(1.0), diffuseColor.rgb, 0.5)) * (0.5 * cN * sunMap(cP, 1.0, 1.0)); } }',
+          '#endif'
+        ].join('\n'))
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = tMetal;')
         .replace('#include <normal_fragment_maps>', [
           '#include <normal_fragment_maps>',
@@ -618,11 +631,20 @@
           '  float tDet = max(dot(tT, tT), dot(tBt, tBt)); float tSl = tDet == 0.0 ? 0.0 : inversesqrt(tDet);',
           '  normal = normalize(tT * (tNn.x * tSl) + tBt * (tNn.y * tSl) + normal);',
           '}',
+          '#endif',
+          'if ((tFl & 128) != 0) { vec2 wP = vWP.xz, wA = vec2(9.1, 4.3), wB = vec2(-6.2, 11.7), wC = vec2(15.3, -10.9), wD = vec2(-3.1, -5.7);',   // (four small waves crossing)
+          '  vec2 wG = (wA * 0.0042 * cos(dot(wP, wA) + uWind * 4.1) + wB * 0.0034 * cos(dot(wP, wB) - uWind * 5.3) + wC * 0.0022 * cos(dot(wP, wC) + uWind * 6.7) + wD * 0.005 * cos(dot(wP, wD) - uWind * 3.2)) * (1.0 - smoothstep(12.0, 34.0, length(vViewPosition)));',
+          '  normal = normalize((viewMatrix * vec4(-wG.x, 1.0, -wG.y, 0.0)).xyz); }'
+        ].join('\n'))
+        .replace('#include <lights_fragment_maps>', [
+          '#include <lights_fragment_maps>',
+          '#if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )',
+          'if ((tFl & 128) != 0) radiance = mix(iblIrradiance * vec3(0.13, 0.12, 0.1), radiance, smoothstep(0.22, 0.75, inverseTransformDirection(reflect(-geometryViewDir, geometryNormal), viewMatrix).y));',
           '#endif'
         ].join('\n'))
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += tGw;');
     };
-    town.customProgramCacheKey = function () { return 'town11' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
+    town.customProgramCacheKey = function () { return 'town13' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
     return town;
     }
     // the town's shadows: a depth material that cuts out what the town shader cuts out (railings)

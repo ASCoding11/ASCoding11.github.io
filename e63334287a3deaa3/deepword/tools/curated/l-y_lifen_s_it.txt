@@ -51,3 +51,13 @@ Medici
 Fibonacci
 Vespucci
 Prada
+
+[add]
+Martinelli
+Conte
+Soprano
+Ferragamo
+Berlusconi
+Del Piero
+Buffon
+Di Canio

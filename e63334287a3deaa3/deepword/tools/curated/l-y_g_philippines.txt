@@ -32,3 +32,12 @@ Dumaguete
 El Nido
 Tacloban
 Sagada
+
+[add]
+Legazpi City|legazpi
+Tagum City|tagum
+Paranaque City|paranaque
+Marikina City|marikina
+Lipa City|lipa
+Tagbilaran City|tagbilaran
+Cabanatuan City|cabanatuan

@@ -453,7 +453,7 @@ Gulliver's Land|gullivers land
 Gulliver's World
 Gulliver's Kingdom
 Diggerland
-Camelot Theme Park
+Camelot Theme Park|camelot
 American Adventure
 Frontierland Morecambe
 Pleasureland Southport
@@ -1581,3 +1581,6 @@ Fantasy Kingdom Bangladesh
 Shishu Park Dhaka
 Leisure World Sri Lanka
 Fun Park Kathmandu
+West Midlands Safari Park
+Sundown Adventureland
+Blackpool Pleasure Beach|pleasure beach

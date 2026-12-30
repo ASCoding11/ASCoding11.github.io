@@ -39,6 +39,9 @@ is in danger, and tumble away when snipped.
   can't be cut by a rival or by its owner; a white ring round the creature runs out with it. In someone's first
   three rounds against bots it lasts 9. Simulated careless beginners mostly died by crossing their own ribbon, not
   from bots, which is why it covers that too.
+  Bots know about their own ring (December 2026): they don't run home from a rival while it will outlast the way back
+  (`calm` in `think`). Before, they did that about 45 times in a 3-minute round, now about 15, and their first patch
+  is bigger. It makes them look smarter, not play stronger: mixed with the old ones they win their even share.
 - **Pace** (`PACES`, `S.pace`, December 2026): speed (184 units a second, was 152), turning (same circle, and the
   end of a turn eases out), bot reactions and boldness, waits and how near a rival people start are one set, so
   change them together. 11 bots offline instead of 9. Pace 0 is the old set and stays: every page says the fastest
@@ -99,6 +102,7 @@ is in danger, and tumble away when snipped.
 - **Saved in this browser:** `turf:name`, `turf:look` (creature, ribbon, colour), `turf:stats` (rounds, snips, wins,
   best and biggest loop, total cells; the unlocks in `NEED` are worked out from these, so there is no separate list
   of what is owned), `turf:mode`, `turf:shape`, `turf:level`, `turf:muted`, `turf:shake`, `turf:tips`, `turf:room`.
+  A number in `turf:stats` that can't be read counts as 0 as the game opens, and the rest stays.
   Leaderboards: `best` (most land at once in Endless, %), `kos` (snips), `wins`. Nothing is sold in it. While
   `TURF_PREVIEW` is true, Change look has an Unlock everything switch for testers (`turf:testall`; it never touches
   `turf:stats`, and it goes when the game opens).

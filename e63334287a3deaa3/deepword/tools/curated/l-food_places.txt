@@ -764,7 +764,7 @@ Ribera del Duero
 Mosel
 Hochheim
 Tequila
-Bourbon County
+Bourbon County|bourbon
 Pilsen|plzen
 Ceske Budejovice|budweis
 Dortmund
@@ -1670,3 +1670,4 @@ Montserrat
 Ailsa Craig
 Vesuvius
 Batavia
+Waldorf|Waldorf Astoria

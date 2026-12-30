@@ -256,8 +256,12 @@
     if (v.isChar && v.act.type === 'guard' && (cl.kind === 'melee' || cl.kind === 'bite') && frontOf(v, cl.ax, cl.az)) return 'block';
     return 'hit';
   };
+  // A blow between two contenders, landed or stopped, on every page that hears of it: neither is just sitting there
+  // (match.js: crows). An animal counts for the one it goes for.
+  C.fought = function (v, aid) { const a = HK.Match.byId(aid), now = HK.now(); if (!v || !v.isChar || !a || a === v) return; v.foughtT = now; if (a.isChar) a.foughtT = now; };
   // Decide what a contact does to v (who must be simulated here), apply it, and say what happened.
   C.resolve = function (v, cl) {
+    if (v.alive) C.fought(v, cl.aid);
     if (!v.alive) return 'none';
     if (v.isAnimal) { v.flashK = 1; HK.AI.hurtAnimal(v, cl); HK.emit('fx', 'hit', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz); return 'hit'; }
     const a = v.act;

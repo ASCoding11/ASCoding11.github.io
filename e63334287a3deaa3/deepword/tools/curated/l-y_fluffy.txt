@@ -35,6 +35,7 @@ Samoyed
 Snow leopard
 Arctic fox
 --- 30
+Puppy
 
 [gem]
 Musk ox
@@ -45,3 +46,8 @@ Maine Coon
 Persian cat
 Pallas's cat
 Chow Chow
+
+[add]
+Puppy|puppies
+Lion cub
+Seal pup

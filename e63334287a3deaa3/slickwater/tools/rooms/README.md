@@ -1,6 +1,6 @@
 # Rooms
 
-Every room of Grand Burglary is written as a Python script, lit here, once, by following light about (embree), and packed as `assets/rooms/<id>.bin`. The game only shows the result, so a room with thirty lamps costs no more than one with none.
+Every room of Grand Burglary is written as a Python script, lit here, once, by following light about (embree), and packed as `assets/rooms/<id>.bin`. The game only shows the result, so a room with thirty lamps costs no more than one with none. `packs.py` reads and writes that file for every tool here: most of what is in it lies turned round, which loses nothing and packs far smaller (all 53: 70 MB, not 115), and `undo` in `js/rooms.js` turns it back. Change one with the other, and raise `VERSION` in `js/rooms.js` when files change.
 
     python3.13 -m venv v && . v/bin/activate && pip install bpy embreex trimesh shapely mapbox_earcut numpy pillow
     export ROOMS=/tmp/rooms                          # a work folder outside the repo: downloads, thinned models, fonts
@@ -18,14 +18,24 @@ Every room of Grand Burglary is written as a Python script, lit here, once, by f
 | `stuff.py` | what many rooms have: doors, light fittings, benches, racks, books, pipes, dirt, signs |
 | `rooms/<id>.py` | one room: `make()` returns a `Room` |
 | `bake.py` | light and packing; the format is in its docstring |
+| `drawn.py` | what is drawn on a picture by hand (the names behind the clock) |
+| `repaint.py` | draws a room's own pictures (signs, posters, labels) again and swaps the ones you name in its pack, without lighting it again: `ROOMS=... python3 tools/rooms/repaint.py auction.i9`; `--look` shows which differ first. Needs what `bake.py` needs, less the props. One go for each room: the rest of its sheet is packed again every time |
+| `unprop.py` | takes the things of others (chairs, cans, plants ...) back out of the finished packs into `$ROOMS/props/`, so a room that has some can be lit again without fetching them: `ROOMS=... python3 tools/rooms/unprop.py precinct records` before `bake.py` |
+| `surfs.py` | the surfaces. Relief of a shiny, nearly smooth one (chrome, steel, paint, marble ...) is kept without loss by its `relief()`: packed the usual way, all that is left of it is the packing's own blocks, and chrome looks tiled. Relief is only made at 512 and 256, the sizes `js/rooms.js` asks for; the older `s_*.1024.nr.webp` still there are the scans' only copy with their real grain, and `smooth.py` made the 512 and 256 of ten of them again from it |
+| `smooth.py` | the relief of a shiny floor or panel again from its 1024 picture, without the packing's blocks: `python3 tools/rooms/smooth.py herring marble` (done for herring, terrazzo, enamel, laminate, cherry, planks, marble, rusty, smoothfloor, lino) |
+| `even.py` | takes the blotches (the lighting's own noise) out of the light map: along narrow faces such as window frames and shelf ends, and across wide faces that carry them, leaving shadows and edges alone. `bake.py` calls its `even()` before it packs; `python3 tools/rooms/even.py diner` does the same to a room that is already packed. Once for each room, never twice: the picture is packed again every time. `--look` only prints the numbers |
 
-The room's own frame: the origin is on the floor in the middle of its street front, z goes in, **x runs to the left** as you walk in. Lamps are in two groups, A (open, awake) and B (shut, asleep), and daylight is a third; `js/rooms.js` mixes them. The fonts (all Open Font Licence, from github.com/google/fonts) go in `$ROOMS/fonts/<Name>.ttf`: AbrilFatface AlfaSlabOne Anton ArchivoBlack BebasNeue Caveat CourierPrime Limelight Lobster Monoton Oswald Pacifico PermanentMarker PlayfairDisplay RobotoCondensed SpecialElite.
+The room's own frame: the origin is on the floor in the middle of its street front, z goes in, **x runs to the left** as you walk in. Lamps are in two groups, A (open, awake) and B (shut, asleep), and daylight is a third; `js/rooms.js` mixes them. The fonts (all Open Font Licence, from github.com/google/fonts) go in `$ROOMS/fonts/<Name>.ttf`: AbrilFatface AlfaSlabOne Anton ArchivoBlack BebasNeue Caveat CourierPrime Limelight Lobster Monoton Oswald Pacifico PermanentMarker PlayfairDisplay RobotoCondensed SpecialElite. CourierPrime is the Bold (700), the others the regular one (400).
 
 To find a front for a room: the wall must be at least as wide as the hole and stand on the ground, and the building behind it deep enough. The hole's top is the building's ground floor height (`gh`, less 0.15), its sides best on the shop bays (n = floor(L / 6.2 + .5) of them).
+
+**Pictures have the size in their name.** `js/squeeze.js` lays each sheet in a stack of sheets of just that size and gives up on any other; a room with such a sheet doesn't come in at all (the museum and the cathedral on High, until 27 December 2026). `tests/list-check.js` looks at every file.
 
 Look at it: `PAGE=rooms.html node tests/shot.js "room=garage&q=medium&reach=60" /tmp/a_ "in:0,1.6,1,0,-5"` (the room's own metres and degrees; `a`, `b`: the lamps, `open=street,roll0`). Check it: `node tests/rooms-check.js garage`.
 
 **Two streets.** `R.side(x, z, yaw, w, h)` opens a second front (the corner shop's side street); `yaw` as the way you'd walk in there. Everything after `R.shell` can use both.
+**Signs of use** (`dress.py`): what makes a room look worked in, all made here: door mats, notice boards, pigeonholes, typewriters, paper stacks, hats, umbrella stands, fans, blinds, bottles, a laundry basket on wheels, and `heap`, clothes dropped in a pile. `shell` in `corner.py` takes `skirt` and `crown` (height, colour) for boards along the floor and the ceiling.
+
 **Things to sell** (`goods.py`): `row` fills a shelf, `gondola` a double shelf with its ends, `cooler` lit glass doors, `fruitbox` a heaped crate; brands are made up in its table `P`.
 
 ## Robbing one

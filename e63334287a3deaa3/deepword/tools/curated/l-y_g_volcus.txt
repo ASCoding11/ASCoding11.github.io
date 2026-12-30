@@ -28,11 +28,321 @@ Glacier Peak
 Long Valley Caldera
 Mount Jefferson
 Newberry
+Mammoth Mountain
+Kohala
+Mount Katmai
+Craters of the Moon
+Novarupta
 
 [gem]
-Novarupta
 Capulin
 Valles Caldera
 Augustine
 Pavlof
 Punchbowl Crater
+
+
+[add]
+Mount Mazama|mazama
+North Sister
+Middle Sister
+Diamond Peak
+Mount Bailey
+Maiden Peak
+Mount Scott
+Hayrick Butte
+Hoodoo Butte
+Sand Mountain
+Nash Crater
+Little Belknap
+Collier Cone
+Black Crater
+Four-in-One Cone
+Yapoah Crater
+Olallie Butte
+Sisi Butte
+Tumalo Mountain
+Ball Butte
+Cayuse Crater
+Le Conte Crater
+Wuksi Butte
+Davis Lake volcanic field
+Pelican Butte
+Brown Mountain
+Aspen Butte
+Union Peak
+Howlock Mountain
+Cowhorn Mountain
+Tipsoo Peak
+Red Cone
+Timber Crater
+Bald Crater
+West Crater
+Lemei Rock
+Big Lava Bed
+Tumac Mountain
+Sherman Crater
+Boring Lava Field|boring volcanic field
+Larch Mountain
+Mount Sylvania
+Powell Butte
+Rocky Butte
+Mount Talbert
+Brokeoff Mountain|mount tehama brokeoff
+Prospect Peak
+Mount Harkness
+Raker Peak
+Reading Peak
+Shastina
+Glass Mountain
+Little Glass Mountain
+Mammoth Crater
+Schonchin Butte
+Lava Beds
+Panum Crater
+Black Point
+Paoha Island
+Negit Island
+Inyo Craters
+Coso Volcanic Field|coso
+Big Pine Volcanic Field
+Lavic Lake Volcano
+Cima Volcanic Field
+Salton Buttes
+Obsidian Butte
+Red Hill
+Mullet Island
+Rock Hill
+Mount Saint Helena|mount st helena
+Morro Rock
+Bishop Peak
+Nine Sisters
+Pinnacles
+Lunar Crater
+Lunar Crater Volcanic Field
+Easy Chair Crater
+Fortification Hill
+Lathrop Wells
+Crater Flat
+Ice Springs
+Tabernacle Hill
+Veyo Volcano|veyo
+Snow Canyon
+Humphreys Peak
+Merriam Crater
+Colton Crater
+O'Leary Peak
+Kendrick Peak
+Sitgreaves Mountain
+Bill Williams Mountain
+Elden Mountain|mount elden
+Red Mountain
+Strawberry Crater
+Uinkaret Volcanic Field|uinkaret
+Vulcan's Throne|vulcans throne
+Mount Trumbull
+San Carlos Volcanic Field
+Springerville Volcanic Field
+Hopi Buttes
+San Francisco Volcanic Field
+Shiprock
+Zuni-Bandera Volcanic Field
+Bandera Crater
+El Malpais
+Carrizozo Malpais
+Little Black Peak
+Kilbourne Hole
+Hunts Hole
+Aden Crater
+Potrillo Volcanic Field
+Raton-Clayton Volcanic Field
+Sierra Grande
+Rabbit Ear Mountain
+Albuquerque Volcanoes
+Cabezon Peak
+Jemez Mountains
+Big Southern Butte
+Hell's Half Acre
+Wapi Lava Field
+Kings Bowl
+Island Park Caldera
+Henry's Fork Caldera
+Cedar Butte
+East Butte
+Middle Butte
+China Hat
+Kilauea Iki
+Puu Waawaa|pu'u wa'awa'a
+Hanauma Bay
+Molokini
+Puu Ohia|tantalus
+Round Top
+Salt Lake Crater|aliamanu crater
+Mauna Iki
+Lanai
+West Molokai
+Penguin Bank
+Nihoa
+Waialeale|mount waialeale
+Puu Kukui
+Tutuila
+Vailulu'u Seamount|vailuluu
+Anatahan
+Pagan
+Agrihan|agrigan island|agrigan
+Asuncion
+Maug
+Farallon de Pajaros|uracas
+Guguan
+Alamagan
+Sarigan
+Mount Torbert
+Mount Gerdine
+Crater Peak
+Black Peak
+Kupreanof
+Fisher Caldera
+Atka
+Mount Cerberus
+Segula
+Mount Drum
+Mount Sanford
+Capital Mountain
+Ingakslugwat Hills
+Nunivak Island
+Saint Paul Island
+Imuruk Lake Volcanic Field
+Espenberg Maars|devil mountain lakes
+Kookooligit Mountains
+Togiak Volcanic Field
+Ukinrek Maars
+Gas Rocks
+Behm Canal
+Duncan Canal
+Mount Kejulik
+Axial Seamount
+Pilot Knob
+Uvalde Volcanic Field
+Mount Veniaminof
+Mount Aniakchak|aniakchak caldera
+Wrangell Volcanic Field
+Pu'u Puai|puu puai
+Kapoho Crater
+Rabbit Island|manana island
+Ulupau Crater
+Little Hebe
+Wizard Island
+Crater Rock
+Ulupau Head
+The Husband
+The Wife
+Paulina Peak
+Big Obsidian Flow
+Jordan Craters
+Four Craters Lava Field
+Crooked River Caldera
+Burney Mountain
+Hat Creek
+Sugarloaf Peak
+Obsidian Dome
+Golden Trout Creek Volcanic Field
+Dish Hill
+Pauahi Crater
+Keanakakoi Crater
+Heiheiahulu
+Napau Crater
+Makaopuhi Crater
+Alae Crater
+Hiiaka Crater
+Puhimau Crater
+Puu Poliahu
+Makalapa Crater
+Puu Olai
+Kauhako Crater
+Palawai Basin
+Kilohana Crater
+Lehua Island
+Kaula
+Chuginadak
+Akun
+Kruzof Island
+Ruby Mountain
+Agassiz Peak
+Redondo Peak
+Ute Mountain
+San Antonio Mountain
+Lucero Volcanic Field
+McCartys Flow
+Inferno Cone
+Big Cinder Butte
+Huckleberry Ridge Caldera
+Esmeralda Bank
+Zealandia Bank
+Ruby Seamount
+Mole Hill
+Trimble Knob
+Mount Rainier|tahoma
+Mount Adams|pahto
+Mount St. Helens|loowit
+Augustine|augustine volcano|mount saint augustine|mount augustine|mt augustine
+Makushin|makushin volcano
+Great Sitkin|great sitkin volcano
+Loihi|kamaehuakanaloa seamount
+Newberry|newberry volcano
+East Molokai|east molokai volcano
+Koolau|koolau range
+Yellowstone|yellowstone plateau volcanic field|yellow stone
+Mokuaweoweo|mokuaweoweo caldera
+Mauna Loa|mona loa|manua loa|mauna lao|mount mauna loa
+Mauna Kea|mona kea|manua kea
+Mount St. Helens|mt helens|mount helens|helens|mount saint helen|mt st helen
+Medicine Lake Volcano|medicine lake
+Clear Lake Volcanic Field|clear lake
+Kilauea|kilawea|kilauea volcano|kiluea|kilaueah
+Mount Rainier|ranier|mount ranier|mt ranier|mount ranear
+Loihi|loihi seamount
+Augustine|mt st augustine
+Little Sitkin
+Double Glacier|double glacier volcano
+Kagamil|kagamil island
+Pogromni
+Mount Recheschnoi|recheschnoi
+McDermitt Caldera|mcdermitt
+Jornada del Muerto Volcano
+Capulin|capulin volcano|capulin volcano national monument
+Newberry|newberry caldera|newberry crater
+Ahyi|ahyi seamount
+West Maui|west maui volcano
+Waianae|waianae range
+Cold Bay Volcano|frosty peak volcano
+Mount St. Helens|mt saint helen
+Kilauea|killawaya
+Yellowstone|yellowstone national park
+Mount Hood|mount hud|mt hud|hood mountain
+Mount Shasta|shasta mountain
+Diamond Head|diamond head crater
+Lassen Peak|lassen volcano|lassen volcanic
+Mount Adams|adams mountain
+Sunset Crater|sunset crater volcano
+Three Sisters|3 sisters
+Mount Bachelor|bachelor butte|bachelor mountain
+Glacier Peak|mount glacier|glacier|glacier mountain
+Long Valley Caldera|long valley|long valley crater
+Mount Jefferson|mt jefferson|jefferson|mt jeferson
+Newberry|newbury
+Kohala|cohala
+Mount Katmai|katmai volcano
+Craters of the Moon|craters of moon|moon crater|craters of the moon national monument
+
+[drop]
+augustine volcano
+makushin volcano
+great sitkin volcano
+kamaehuakanaloa seamount
+newberry volcano
+east molokai volcano
+koolau range
+yellowstone plateau volcanic field
+agrigan island
+niland geyser
+volcan evermakk

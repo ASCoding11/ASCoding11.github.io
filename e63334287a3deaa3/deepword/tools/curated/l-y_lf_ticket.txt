@@ -35,6 +35,7 @@ Aquarium
 Parking
 Comedy show
 --- 30
+Show
 
 [lure]
 Ferry
@@ -55,3 +56,23 @@ The Hogwarts Express
 Space flight
 The World's Fair
 Hot air balloon ride
+
+[add]
+Pantomime|panto
+Show|shows
+Castle
+London Eye
+Disco|school disco
+National Trust property|national trust
+Stately home
+Movie|cinema|the cinema
+Soccer game|football match|football
+Subway|tube|the tube|underground
+Tennis match|tennis
+Horse race|horse racing
+Art show|exhibition
+Ferry|car ferry
+Cricket match|cricket
+Boxing match|boxing
+Carnival rides|rides
+Concert|gig

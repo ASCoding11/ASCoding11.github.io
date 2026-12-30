@@ -1391,3 +1391,4 @@ Same side castling
 Opposite side castling
 Hook
 Open lines
+Counter

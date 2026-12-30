@@ -35,3 +35,7 @@ Dahlonega
 Tybee Island
 Plains
 Social Circle
+
+[drop]
+bibb city historic district
+ridge historic district

@@ -33,6 +33,13 @@ Pride & Prejudice
 Skyfall
 The King's Speech
 Christopher Robin
+Love Actually
+--- 30
+Bridget Jones's Diary
+Kingsman: The Secret Service
+Trainspotting
+Hot Fuzz
+Shaun of the Dead
 
 [gem]
 Bend It Like Beckham
@@ -41,3 +48,23 @@ My Fair Lady
 Millions
 The Railway Children
 Gregory's Girl
+
+[add]
+Kingsman: The Secret Service|kingsman
+The Full Monty|full monty
+Trainspotting
+Hot Fuzz
+Shaun of the Dead
+Lock, Stock and Two Smoking Barrels|lock stock
+Snatch
+28 Days Later
+The Lavender Hill Mob
+Kes
+Last Night in Soho
+V for Vendetta
+Children of Men
+Kidulthood
+The Gentlemen
+Saltburn
+The Holiday
+Bridget Jones's Diary|bridget jones

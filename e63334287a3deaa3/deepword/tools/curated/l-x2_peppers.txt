@@ -195,7 +195,7 @@ Bhavnagari
 Achari mirch
 Lavangi mirchi
 Kanthari chili
-Naga chili
+Naga chili|naga|naga pepper|naga chilli
 Ghost chili
 Bhut jolokia chili
 Bird eye
@@ -444,7 +444,7 @@ Mini sweet pepper
 Chili flakes
 Crushed red pepper
 Ground cayenne
-Chili powder
+Chili powder|chilli powder
 Pimenton
 Smoked paprika
 Hot paprika
@@ -786,7 +786,7 @@ Nam phrik pao|Thai chili jam
 Nam jim
 Prik nam pla
 Sriracha mayo
-Sweet chili
+Sweet chili|sweet chilli
 Doubanjiang|chili bean paste
 Toban djan
 XO sauce
@@ -1391,3 +1391,5 @@ Indian green chili
 Green finger chili
 Pepper mash
 Tabasco mash
+Chili crisp|chilli oil
+Kashmiri chili|kashmiri chilli

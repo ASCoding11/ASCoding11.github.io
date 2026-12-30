@@ -31,10 +31,10 @@
 
   // The broad phase: 8 m cells, 32 by 32 of them to a block of 256 m (a tile of the city), blocks made when something stands in
   // them. A lookup is two array reads, and an empty part of the city costs nothing.
-  var BLK = new Array(4096);
+  var BLK = new Array(4096), empty = [];   // (empty: the lists of cells nothing stands in any more, for the next cell that needs one. Left where they were they became a hundred thousand on a tour of the city)
   function block(gx, gz) { var i = gx >> 5, j = gz >> 5; return i < -24 || i > 39 || j < -32 || j > 31 ? -1 : (j + 32) * 64 + i + 24; }
   function cellList(gx, gz) { var k = block(gx, gz), b = k < 0 ? undefined : BLK[k]; return b ? b[((gz & 31) << 5) | (gx & 31)] : undefined; }
-  function cellMake(gx, gz) { var k = block(gx, gz); if (k < 0) return null; var b = BLK[k] || (BLK[k] = new Array(1024).fill(undefined)), i = ((gz & 31) << 5) | (gx & 31); return b[i] || (b[i] = []); }
+  function cellMake(gx, gz) { var k = block(gx, gz); if (k < 0) return null; var b = BLK[k] || (BLK[k] = new Array(1024).fill(undefined)), i = ((gz & 31) << 5) | (gx & 31); return b[i] || (b[i] = empty.pop() || []); }
   W.reset = function (bounds) {
     W.boxes = []; W.bounds = bounds;   // {x0, z0, x1, z1}
     BLK = new Array(4096);
@@ -66,7 +66,7 @@
     }
   }
   function lift(b) {
-    for (var gx = b._gx0; gx <= b._gx1; gx++) for (var gz = b._gz0; gz <= b._gz1; gz++) { var l = cellList(gx, gz), i = l ? l.indexOf(b) : -1; if (i >= 0) { l[i] = l[l.length - 1]; l.pop(); } }
+    for (var gx = b._gx0; gx <= b._gx1; gx++) for (var gz = b._gz0; gz <= b._gz1; gz++) { var l = cellList(gx, gz), i = l ? l.indexOf(b) : -1; if (i >= 0) { l[i] = l[l.length - 1]; l.pop(); if (!l.length) { BLK[block(gx, gz)][((gz & 31) << 5) | (gx & 31)] = undefined; if (empty.length < 500) empty.push(l); } } }
   }
   // (the old way to move a box: W.grid['gx,gz'] reads and writes a cell's list. New code: W.shift)
   W.grid = new Proxy({}, {
@@ -258,7 +258,7 @@
   // ------------------------------------------------------------------ ray casts
   // W.ray(ox,oy,oz, dx,dy,dz (unit), maxT, opts) -> {t, x,y,z, nx,ny,nz, mat, box, terrain, water} or null
   // opts.skip(box) -> true to ignore a box; opts.noWater
-  var _hit = {};
+  var _hit = {}, _nl0 = [0, 0, 0], _nlUp = [0, 1, 0];   // (_hit and its nl are used again by the next box: take what you need out at once)
   function rayBox(b, ox, oy, oz, dx, dy, dz, maxT) {
     // into the box's frame (rotation about Y only)
     var px = ox - b.x, pz = oz - b.z;
@@ -266,10 +266,11 @@
     var ldx = dx * b.c - dz * b.s, ldz = dx * b.s + dz * b.c;
     var cy = (b.y0 + b.y1) / 2, hy = (b.y1 - b.y0) / 2, ly = oy - cy;
     var t0 = 0, t1 = maxT, n = 0, sgn = 0;
-    var o = [lx, ly, lz], d = [ldx, dy, ldz], h = [b.hx, hy, b.hz];
+    // (a few thousand times a frame: no lists, they were a tenth of all the memory a frame uses up)
     for (var a = 0; a < 3; a++) {
-      if (Math.abs(d[a]) < 1e-9) { if (o[a] < -h[a] || o[a] > h[a]) return null; continue; }
-      var inv = 1 / d[a], ta = (-h[a] - o[a]) * inv, tb = (h[a] - o[a]) * inv, s = -1;
+      var o = a === 0 ? lx : a === 1 ? ly : lz, d = a === 0 ? ldx : a === 1 ? dy : ldz, h = a === 0 ? b.hx : a === 1 ? hy : b.hz;
+      if (Math.abs(d) < 1e-9) { if (o < -h || o > h) return null; continue; }
+      var inv = 1 / d, ta = (-h - o) * inv, tb = (h - o) * inv, s = -1;
       if (ta > tb) { var tt = ta; ta = tb; tb = tt; s = 1; }
       if (ta > t0) { t0 = ta; n = a; sgn = s; }
       if (tb < t1) t1 = tb;
@@ -281,19 +282,19 @@
         for (var pk = 1, pa = t0, pt = 0; pk <= 12 && !pt; pk++) { var pb = t0 + (t1 - t0) * pk / 12; if (oy + dy * pb <= topAt(b, lz + ldz * pb)) pt = pb; else pa = pb; }
         if (!pt) return null;
         for (pk = 0; pk < 4; pk++) { pb = (pa + pt) / 2; if (oy + dy * pb <= topAt(b, lz + ldz * pb)) pt = pb; else pa = pb; }
-        _hit.t = pt; _hit.nl = [0, 1, 0]; return _hit;
+        _hit.t = pt; _hit.nl = _nlUp; return _hit;
       }
     } else if (b.ramp) {
       // sloped top: step along the hit span and find where the ray goes under the slope
       var tEnter = t0, steps = 12;
       for (var k = 0; k <= steps; k++) {
         var tt2 = tEnter + (t1 - tEnter) * k / steps, yy = oy + dy * tt2, zz = lz + ldz * tt2;
-        if (yy <= topAt(b, zz)) { _hit.t = tt2; _hit.nl = [0, 1, 0]; return _hit; }
+        if (yy <= topAt(b, zz)) { _hit.t = tt2; _hit.nl = _nlUp; return _hit; }
       }
       return null;
     }
     _hit.t = t0;
-    var nl = [0, 0, 0]; nl[n] = sgn; _hit.nl = nl;
+    _nl0[0] = _nl0[1] = _nl0[2] = 0; _nl0[n] = sgn; _hit.nl = _nl0;
     return _hit;
   }
   W.ray = function (ox, oy, oz, dx, dy, dz, maxT, opts) {
@@ -395,20 +396,20 @@
   }
   function stand(N, c, b, top) { if (top > N.h[c] && ((b.deck || b.ramp) ? top <= N.y + 2.6 : top <= N.h[c] + 0.45)) { N.h[c] = top; N.ramp[c] = b.ramp ? b.uid : 0; N.ok[c] = 1; } N.boxy[c] = 1; }
   function stop(N, c, b, top) { N.boxy[c] = 1; if (top > N.h[c] + 0.45 && b.y0 < N.h[c] + 1.7) N.ok[c] = 0; }
-  function navBoxes(N) {
-    var l = W.near(N.x0 + NN / 2, N.z0 + NN / 2, NN / 2, _nl), f = [], i, b;
+  function* navBoxes(N) {      // (stops every millisecond and a half; what is put up meanwhile comes with the next one, W.navStale)
+    var l = W.near(N.x0 + NN / 2, N.z0 + NN / 2, NN / 2, _nl).slice(0, W.nearN), f = [], i, b, end = performance.now() + 1.5;
     for (i = 0; i < l.length; i++) { b = l[i]; if (b.nocol || b.live) continue; if (b.deck || b.ramp || b.y1 - b.y0 < 0.6 || b.y1 < 1) f.push(b); }
-    f.sort(function (p, q) { return p.y1 - q.y1; }); for (i = 0; i < f.length; i++) cellsUnder(N, f[i], 0, stand);
-    for (i = 0; i < l.length; i++) { b = l[i]; if (!b.nocol && !b.live) cellsUnder(N, b, 0.5, stop); }
+    f.sort(function (p, q) { return p.y1 - q.y1; }); for (i = 0; i < f.length; i++) { cellsUnder(N, f[i], 0, stand); if (!(i & 7) && performance.now() > end) { yield 0; end = performance.now() + 1.5; } }
+    for (i = 0; i < l.length; i++) { b = l[i]; if (!b.nocol && !b.live) cellsUnder(N, b, 0.5, stop); if (!(i & 7) && performance.now() > end) { yield 0; end = performance.now() + 1.5; } }
     N.edge.fill(0); N.warmI = 0; N.v = ++NAVV;
   }
   // all at once (loading, a jump to another place); `y`: the level to stand on
-  W.buildNav = function (x, z, y) { var N = making || spare || navNew(); making = null; N.x0 = Math.floor(x) - NN / 2; N.z0 = Math.floor(z) - NN / 2; N.y = y || 0; navBase(N, 0, NN); navBoxes(N); spare = W.nav; W.nav = N; };
+  W.buildNav = function (x, z, y) { var N = making || spare || navNew(); making = null; N.x0 = Math.floor(x) - NN / 2; N.z0 = Math.floor(z) - NN / 2; N.y = y || 0; navBase(N, 0, NN); for (var g = navBoxes(N); !g.next().done; ); spare = W.nav; W.nav = N; };
   // every frame: a bit at a time
   W.navStale = false;   // set it when something that stands still has changed (a door, a barrier)
   W.navFocus = function (x, z, y) {
     var N = W.nav; if (!N) { W.buildNav(x, z, y); return; }
-    if (making) { N = making; var r = N.row; if (r < NN) { navBase(N, r, Math.min(NN, r + 42)); N.row = r + 42; } else { navBoxes(N); making = null; spare = W.nav; W.nav = N; } return; }
+    if (making) { N = making; if (N.row < NN) { for (var end = performance.now() + 1.5; N.row < NN && performance.now() < end; N.row += 4) navBase(N, N.row, Math.min(NN, N.row + 4)); N.go = null; } else { if (!N.go) N.go = navBoxes(N); if (N.go.next().done) { N.go = making = null; spare = W.nav; W.nav = N; } } return; }
     if (!W.navStale && Math.abs(x - N.x0 - NN / 2) < 30 && Math.abs(z - N.z0 - NN / 2) < 30 && Math.abs(y - N.y) < 1.4) return;
     W.navStale = false; making = spare || navNew(); spare = null; making.x0 = Math.floor(x) - NN / 2; making.z0 = Math.floor(z) - NN / 2; making.y = y; making.row = 0;
   };

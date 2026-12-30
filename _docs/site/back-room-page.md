@@ -15,7 +15,10 @@ the Leaderboards right after it, and the home page's `reveal()` copies this firs
 everything the games need is inside it). The last thing in the `<header>` is the Turkey Week switch
 (`data-turkey-switch`, filled in by `events.js` and shown only during the event; see `events.js` below): the one
 switch for every game's Thanksgiving look. The page reads, top to bottom: What's new, Playing now, Party, Online,
-then the games (playingnow.js puts its panel right above the Party panel).
+then the games (playingnow.js puts its panel right above the Party panel). Because the games are a few
+screens down, the header has a **Jump to the games ↓** button (December 2026) that scrolls to the game types bar
+(`.gs-nav`); its handler is inline on the button, so the home page's copy of the header has it too, and its Spanish
+is in `es.js`.
 
 **The partner banner:** under the What's new strip is one full-width partner banner (Flux Preformance), drawn by
 news.js (see its paragraph below for how to change it or switch it off). **The look** is the home page's:
@@ -49,7 +52,7 @@ open Online list made that column screens long and left the games side empty.
 `social.js`, `news.js` and `seasons.js` with `?v=<date>` on the end (and `tabs.js`, and `kit.css`, which games.css
 imports and the phone and Daily Puzzles pages link, with the same tag; layout.js fetches `tabs.js` itself in the
 home page's copy, with its tag written in layout.js). A second change on the same day adds a letter
-(`?v=20261210b`). ascoding11.com tells browsers to keep CSS and JavaScript for 4 hours (a Cloudflare setting, not
+(`?v=20261225a`). ascoding11.com tells browsers to keep CSS and JavaScript for 4 hours (a Cloudflare setting, not
 something in this repo) while pages are fetched fresh every time, so a change to the page and its CSS together can
 show the new page with the old CSS. When you change one of those files together with the page's markup, change its
 `?v=` in all three places.
@@ -105,6 +108,14 @@ tab (`.gs-ask.gs-ask-sm`, in the section's colour) asks "Miss a puzzle we took a
 us button (`data-feedback-open="Puzzles: "`, which starts the suggestion box with that text; see `feedback.js`).
 There is no big Daily Puzzles card any more: the line above the covers (`.pz-h`) has today's progress
 (`#dailyToday`) and a link to the Daily Puzzles page (`daily/`), which has every listed daily puzzle and the streak.
+**The page rests under an open game (December 2026):** a game opened from here runs in a layer over the page and shares
+its thread, so anything still moving underneath takes time from every game. `openGame` on the home page and
+`ownOverlay` in party.js put `game-open` on `<html>` while the layer is up, and a rule in `games.css` pauses every
+animation in the page's header, sections, main and footer (toasts and dialogs added straight to `<body>` still move);
+the phone page does the same with `body.playing`. seasons.js stops its snow by itself. An endless animation on this page
+should only change `transform` or `opacity`: the Online dot's ring (`gc-live`) used to animate its shadow, which kept
+the browser restyling and repainting the cards 60 times a second, about a sixth of the main thread under every game.
+
 The puzzle covers aren't game cards, so Edit layout's sizes leave them alone. Each section is a
 `<section class="gs gs-<name>">` (`gs-cars`, `gs-shooters`, `gs-parkour`, `gs-partygames`, `gs-puzzles`,
 `gs-arcade`; not `gs-party`, because layout.js names a section's block after its class and `party` is the Party

@@ -166,7 +166,7 @@
     if (melee && g.type === 'elite' && Math.random() < 0.3 && !g.stagger && RP.G.player.counterT <= 0) { g.dodgeT = 0.4; g.actor.move('dodge'); return; }
     g.hp -= amt; g.sup = Math.min(160, (g.sup || 0) + 100); g.hurtT = RP.G.time;
     if (mine && !g.out) { alertGuard(g, from.pos, true); share(g); }
-    if (dir) g.actor.flinch(-dir.x, -dir.z, Math.min(1.2, amt / 30));
+    if (dir) g.actor.flinch(-dir.x, -dir.z, Math.min(1.2, amt / 30), info.part || region, info.point);
     if (g.hp <= 0) { kill(g, info); return; }
     // what it does to him depends on where it lands and from which side
     var fwd = dir ? dir.x * Math.sin(g.yaw) + dir.z * Math.cos(g.yaw) : 0, near = info && info.weapon && info.weapon.pellets && from && from.pos.distanceTo(g.pos) < 5;
@@ -301,7 +301,7 @@
     return { dx: d > 1e-3 ? dx / d : 0, dz: d > 1e-3 ? dz / d : 0, d: Math.hypot(x - g.pos.x, z - g.pos.z) };
   }
   function moveBody(e, dx, dz, speed, dt, faceMove) {
-    e.speed = M.approach(e.speed, speed, speed > e.speed ? 7 : 10, dt);
+    e.want = speed; e.speed = M.approach(e.speed, speed, speed > e.speed ? 7 : 10, dt);
     // separation from others nearby, firm once they touch; and someone standing in the way is walked round (passing
     // them on the side they are not on, so two people meeting head-on step the same way and pass) instead of into
     var sx = 0, sz = 0, side = 0;
@@ -500,17 +500,24 @@
     if (g.searchT <= 0 || mv.d < 1.5 && g.searchT < 3 && g.aware < 0.2) { g.state = g.patrol ? 'patrol' : 'idle'; g.aware = 0; g.path = null; if (Math.random() < 0.7) say(g, 'calm'); }
     g.searchT -= dt * 0.3;
   }
-  // you are gone: first where you were last seen, then behind the cars and corners round there
+  // the others of his side who look for you too, and fn of each: stops at the first that says yes
+  function mates(g, fn) { return RP.G.guards.some(function (o) { return o !== g && o.alive && !o.ko && o.state === 'search' && o.ty.side === g.ty.side && fn(o); }); }
+  function near2(a, b) { return !!a && Math.hypot(a.x - b.x, a.z - b.z) < 2.5; }
+  // is one of them already looking there?
+  function lookedFor(g, x, z, r) { return mates(g, function (o) { return o.searchPt && Math.hypot(o.searchPt.x - x, o.searchPt.z - z) < r; }); }
+  // is one of them, about to choose too, nearer to where you were last seen? Then he goes there
+  function nearer(g, c) { var d = Math.hypot(g.pos.x - c.x, g.pos.z - c.z); return mates(g, function (o) { return !o.lookedAt && !o.searchPt && near2(o.lastSeen, c) && Math.hypot(o.pos.x - c.x, o.pos.z - c.z) < d; }); }
+  // you are gone: the nearest goes where you were last seen (if he never gets there, another does), the others behind the cars and corners round there, each to a place of his own
   function search(g, dt) {
     g.actor._up = 'aimIdle'; g.crouch = 0;
     if (!g.searchPt || g.searchPtT <= 0 || g.stuckT > 1.5) {
-      var c = g.lastSeen || g.pos, pt = null, L, k; if (!g.lookedAt) { g.lookedAt = true; pt = { x: c.x, z: c.z }; }
-      else { L = W.coverNear(c.x, c.z, 12 + 4 * Math.min(4, g.looks = (g.looks || 0) + 1), _cl); if (L.length) pt = { x: (k = L[Math.floor(Math.random() * L.length)]).x, z: k.z }; }
-      if (!pt) pt = { x: g.pos.x + (Math.random() - 0.5) * 12, z: g.pos.z + (Math.random() - 0.5) * 12 };
+      var c = g.lastSeen || g.pos, pt = null, L, k; g.first = !g.lookedAt && !lookedFor(g, c.x, c.z, 2.5) && !nearer(g, c); if (g.first) { g.lookedAt = true; pt = { x: c.x, z: c.z }; }
+      if (!pt) { L = W.coverNear(c.x, c.z, 12 + 4 * Math.min(4, g.looks = (g.looks || 0) + 1), _cl).filter(function (q) { return !lookedFor(g, q.x, q.z, 3.5); }); if (L.length) { k = L[Math.floor(Math.random() * L.length)]; var k2 = L[Math.floor(Math.random() * L.length)]; if (Math.hypot(k2.x - g.pos.x, k2.z - g.pos.z) < Math.hypot(k.x - g.pos.x, k.z - g.pos.z)) k = k2; pt = { x: k.x, z: k.z }; } }
+      for (k = 0; !pt || k < 6 && lookedFor(g, pt.x, pt.z, 3.5); k++) pt = { x: g.pos.x + (Math.random() - 0.5) * 12, z: g.pos.z + (Math.random() - 0.5) * 12 };
       g.searchPt = pt; g.searchPtT = 4 + Math.random() * 3 + Math.hypot(pt.x - g.pos.x, pt.z - g.pos.z) * 0.9; g.stuckT = 0; g.path = null; g.searchAll = (g.searchAll || 0) + 1;
     }
     g.searchPtT -= dt; var mv = goTo(g, g.searchPt.x, g.searchPt.z, dt);
-    if (mv.d > 1.2) moveBody(g, mv.dx, mv.dz, TU.walk * 1.35, dt, true); else { g.speed = M.approach(g.speed, 0, 8, dt); g.searchPtT -= dt * 2.5; g.yaw += dt * 0.9; }
+    if (mv.d > 1.2) moveBody(g, mv.dx, mv.dz, TU.walk * 1.35, dt, true); else { if (g.first) { g.first = false; mates(g, function (o) { if (near2(o.lastSeen, g.searchPt)) o.lookedAt = true; }); } g.speed = M.approach(g.speed, 0, 8, dt); g.searchPtT -= dt * 2.5; g.yaw += dt * 0.9; }
     if (RP.Alert.level === 0 && g.searchAll > 3) { g.state = g.patrol ? 'patrol' : 'idle'; g.aware = 0; g.path = null; g.lookedAt = false; g.searchAll = g.looks = 0; g.searchPt = null; say(g, 'calm'); }
   }
   var OW = { x: 0, z: 0 };
@@ -525,7 +532,7 @@
       if (g.reloadT <= 0) { g.reloadT = g.reloadT0 = (d.rtype === 'shell' ? 2.6 : d.reload) * 1.3; say(g, 'reload', g.ty.walk, 'coverme'); RP.Audio.mech('magOut', g.pos); }
       g.reloadT -= dt; g.actor.reloadU = g.reloadT > 0 ? 1 - g.reloadT / g.reloadT0 : -1; if (g.reloadT <= 0) { g.mag = d.mag; RP.Audio.mech('magIn', g.pos); }
     }
-    if (dP < 1.6 && g.meleeCd <= 0 && !(g.windup > 0)) { g.meleeCd = 1.6; g.windup = 0.38; g.actor.move('gunWhip', { speed: 0.22 / 0.38 }); g.blow = 16; }   // too close to shoot
+    if (dP < 1.6 && g.meleeCd <= 0 && !(g.windup > 0)) { g.meleeCd = 1.6; g.windup = 0.38; g.actor.move('gunWhip', { speed: 0.22 / 0.38 }); g.blow = 16; g.low = false; }   // too close to shoot
     if (strike(g, p, dt)) return;
     if (g.sup >= 40 && !g.ty.walk) { if (g.duckT <= 0 && g.atCover && Math.random() < 0.3) say(g, 'pinned'); g.duckT = Math.max(g.duckT, 1.6 + Math.random()); }
     // held down behind the same thing for five seconds: he makes a run for it (or whoever keeps firing at a wall wins nothing and loses nothing, for ever). The last of them comes round your side
@@ -589,7 +596,7 @@
   // a blow on its way: he is committed, and you have this long to see it coming
   function strike(g, p, dt) {
     if (!(g.windup > 0)) return false; g.windup -= dt; faceTo(g, p.pos, dt, 7); g.speed = M.approach(g.speed, 0, 8, dt);
-    if (g.windup <= 0 && g.pos.distanceTo(p.pos) < (g.def.melee && g.def.reach || 1.2) + 0.7) RP.Combat.melee(g, (g.def.melee && g.def.reach || 1.2) + 0.5, 90, g.blow * RP.diff().aggr, { knock: g.def.knock || 1.2 });
+    if (g.windup <= 0 && g.pos.distanceTo(p.pos) < (g.def.melee && g.def.reach || 1.2) + 0.7) RP.Combat.melee(g, (g.def.melee && g.def.reach || 1.2) + 0.5, 90, g.blow * RP.diff().aggr, { knock: g.def.knock || 1.2, part: g.low ? 'torso' : 'head' });
     return true;
   }
   // with fists or a bat: two come at you, the rest stand round and wait for their turn
@@ -604,7 +611,7 @@
     if (dP > stop + 0.15 || !g.sees) { var mv = goTo(g, kp.x, kp.z, dt); moveBody(g, mv.dx, mv.dz, (dP > 6 ? 5 : g.hot ? 2.8 : 1.4) * (g.limpT > 0 ? 0.55 : 1), dt, dP > 6); g.running = dP > 6; if (dP <= 6) faceTo(g, p.pos, dt, 9); }
     else {
       faceTo(g, p.pos, dt, 9);
-      if (g.hot && g.meleeCd <= 0 && !p.down) { var mvn = g.def.unarmed || !g.def.move ? ['jab', 'cross', 'hook', 'kick'][Math.floor(Math.random() * 4)] : g.def.move, def = RP.Chars.MOVES[mvn], hit = def && def.hit ? def.hit[0] : 0.25; g.windup = g.def.unarmed ? 0.42 : 0.6; g.blow = g.def.unarmed ? 10 : g.def.dmg * 0.45; g.meleeCd = 1.3 + Math.random() * 0.9; g.actor.move(mvn, { speed: hit / g.windup }); }
+      if (g.hot && g.meleeCd <= 0 && !p.down) { var mvn = g.def.unarmed || !g.def.move ? ['jab', 'cross', 'hook', 'kick'][Math.floor(Math.random() * 4)] : g.def.move, def = RP.Chars.MOVES[mvn], hit = def && def.hit ? def.hit[0] : 0.25; g.windup = g.def.unarmed ? 0.42 : 0.6; g.blow = g.def.unarmed ? 10 : g.def.dmg * 0.45; g.meleeCd = 1.3 + Math.random() * 0.9; g.low = mvn === 'hook' || mvn === 'kick'; g.actor.move(mvn, { speed: hit / g.windup }); }
       else { var s = (g.uid % 2 ? 1 : -1), sx = (p.pos.x - g.pos.x) / dP, sz = (p.pos.z - g.pos.z) / dP, bk = dP < stop - 0.5 ? 0.9 : 0; moveBody(g, -sz * s - sx * bk, sx * s - sz * bk, g.hot ? 0.5 : 1, dt, false); }
     }
   }
@@ -702,7 +709,7 @@
       a.setUpper(up, 0.25);
       var up2 = g.state === 'combat' && !g.running, low = g.crouch && g.speed < 0.3;
       a.setIdle(g.out === 'yield' ? (RP.Anim.clips.handsUp ? 'handsUp' : 'cower') : low ? 'hide' : g.asleep && RP.Anim.clips.sleep ? 'sleep' : null);
-      a.drive({ speed: g.speed, dir: rel, strafe: up2 ? 1 : 0, ready: up2 ? 1 : 0, stealth: g.crouch || 0, sprint: g.out === 'run' ? 1 : 0, turnRate: 0 });
+      a.drive({ speed: g.speed, dir: rel, strafe: up2 ? 1 : 0, ready: up2 ? 1 : 0, stealth: g.crouch || 0, sprint: g.out === 'run' ? 1 : 0, turnRate: 0, goal: g.want || 0 });
       if (g.fol && g.fol.on && up !== 'aimIdle' && up !== 'aimPistol') { a.setAim(0.08, 0); a.weaponAim = 0; a.weaponPitch = 0; }   // (on the stairs he looks where he goes, not up at you)
       else if (g.state === 'combat' && g.lastSeen) {
         var e = g.actor.chest(_m), t = RP.G.player.actor.chest(_d), dy = t.y - e.y, dh = Math.hypot(t.x - e.x, t.z - e.z);
@@ -714,7 +721,7 @@
       var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
       a.root.visible = RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
       a.setIdle(c.state === 'cower' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
-      a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
+      a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0, goal: c.want || 0 });
       a.update(dt);
     });
   };

@@ -618,7 +618,7 @@ Pretzel sticks
 Cheese straws
 Cheese cubes
 Cheese on sticks
-Pineapple and cheese
+Pineapple and cheese|cheese and pineapple
 Cocktail sticks
 Chipolatas
 Hot dog buns
@@ -1462,7 +1462,6 @@ Butter on the nose
 Red envelopes|hongbao
 Debut
 18 roses
-Breakfast in bed
 Decorated chair
 Birthday train
 Gobstoppers|jawbreakers
@@ -1684,6 +1683,7 @@ Ukulele
 Experience day
 Concert tickets
 Gaming chair
+tears|crying child
 
 [drop]
 # Spellings that are moved to the answer they mean (the [add] lines above take them in).

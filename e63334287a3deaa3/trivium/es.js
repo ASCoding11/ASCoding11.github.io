@@ -27,6 +27,7 @@ window.BackRoomLang && BackRoomLang.add({
   'New York City': 'Nueva York', 'Science': 'Ciencia', 'Movies & TV': 'Cine y TV', 'Space': 'Espacio', 'Sports & Games': 'Deportes y juegos', 'Tech & Inventions': 'Tecnología e inventos',
   'Basketball': 'Básquetbol', 'Thanksgiving': 'Acción de Gracias', 'United States': 'Estados Unidos', 'Words & Language': 'Palabras e idioma',
   // solo
+  'Paused': 'En pausa', 'The clock has stopped. The question stays covered until you carry on.': 'El reloj está detenido. La pregunta queda tapada hasta que sigas.', 'P to pause.': 'P para pausar.',
   '‹ Quit': '‹ Salir', 'Daily': 'Diario', 'Question {a} of {b}': 'Pregunta {a} de {b}', '{n} right': '{n} correctas', '🔥 {n} in a row': '🔥 {n} seguidas', '{n} in a row': '{n} seguidas',
   '{n} in a row.': '{n} seguidas.', '+{n} streak bonus': '+{n} por racha', 'Right!': '¡Correcto!', "Time's up.": 'Se acabó el tiempo.', 'Not quite.': 'No es esa.', 'The answer is {a}.': 'La respuesta es {a}.',
   'The fact': 'El dato', 'Next ›': 'Siguiente ›', 'See results ›': 'Ver resultados ›', 'Keys: 1–4 or A–D to answer, Enter for the next question.': 'Teclas: 1–4 o A–D para responder, Enter para la siguiente pregunta.',
@@ -44,7 +45,7 @@ window.BackRoomLang && BackRoomLang.add({
   '{n} question played': '{n} pregunta jugada', '{n} questions played': '{n} preguntas jugadas', 'Open Trivium and join with the code': 'Abre Trivium y entra con el código',
   'Copy invite link': 'Copiar enlace de invitación', 'QR code to join': 'Código QR para entrar', '{n} player in': 'Hay {n} jugador', '{n} players in': 'Hay {n} jugadores', 'Waiting for players…': 'Esperando jugadores…',
   "You're in, {n}.": 'Ya estás adentro, {n}.', 'Waiting for the host to start. {n} player here.': 'Esperando a que empiece el organizador. Hay {n} jugador.', 'Waiting for the host to start. {n} players here.': 'Esperando a que empiece el organizador. Hay {n} jugadores.',
-  'Locked in {k}. Waiting for the reveal…': 'Elegiste {k}. Esperando la revelación…', '{a} of {b} answered': 'Respondieron {a} de {b}', 'Not this time': 'Esta vez no', 'No answer': 'Sin respuesta',
+  'Locked in {k}. Waiting for the reveal…': 'Elegiste {k}. Esperando la revelación…', '{a} of {b} answered': 'Respondieron {a} de {b}', "Waiting for the host's screen. The answer comes as soon as it's back.": 'Esperando la pantalla del organizador. La respuesta llega apenas vuelva.', 'Right, but after time': 'Correcta, pero fuera de tiempo', 'Not this time': 'Esta vez no', 'No answer': 'Sin respuesta',
   'Fastest right answer in the room.': 'La respuesta correcta más rápida de la sala.', "You're {r} of {n} with {p} points.": 'Estás {r} de {n} con {p} puntos.', '{a} of {b} got it right': '{a} de {b} acertaron',
   'fastest: {n} in {t} s': 'el más rápido: {n} en {t} s', 'next in {n} s': 'la siguiente en {n} s', '{p} pts · {r} right': '{p} pts · {r} correctas', 'You finished {r} of {n}.': 'Terminaste {r} de {n}.',
   '+{n} more': '+{n} más', 'No players yet.': 'Todavía no hay jugadores.', 'Waiting for the host…': 'Esperando al organizador…', '1st': '1.º',

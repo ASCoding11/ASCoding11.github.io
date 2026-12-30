@@ -218,6 +218,10 @@ dov: We've been observed!
   > ¡Nos observaron!
 
 == end story
+! Dov found a form. Hale has insured one room, on floor 94 of his tower, for nothing.
+  > Dov encontró un formulario. Hale aseguró un cuarto, en el piso 94 de su torre, por nada.
+! You only do that when you don't want anyone to come and look.
+  > Eso solo se hace cuando no quieres que nadie venga a ver.
 dov: That's a lovely big black swan.
   > Qué cisne negro tan bonito y tan grande.
 jonah: That's a ship, Dov.

@@ -11,6 +11,10 @@
  * for good, and the house stays when a new camp starts. With the zip line up, the foot of the ladder takes you up to the
  * lookout and down the wire to the sawmill.
  *
+ * ONCE MORE. When the last piece is up the house is made over, a piece a day (D.HOUSE.over): the same pieces in the same order, each by a
+ * job it did not have the first time and in the wood or the paint it is given now. Such a piece adds more than the first time, pays some
+ * minutes of income at once and hangs a lantern in the tree. Pieces are counted on: number 22 is the first one, made over.
+ *
  * WHEN. Three new pieces a day at first, then two, then one (D.HOUSE.day), so the last ones are something to look forward
  * to. They wait: three days away are up to nine pieces to come back to, so nothing is ever lost, and there is no streak and no
  * countdown. A clock turned back gives nothing twice.
@@ -29,13 +33,13 @@
 (function (root) {
   'use strict';
   var D = root.HW && root.HW.DATA || (typeof require === 'function' ? require('./data.js') : null);
-  var H = D.HOUSE, ALL = H.parts.length, HARD = 6, BLOW = 0.32, UP = 0.7, FALL = 0.35, SPEED = 14;
+  var H = D.HOUSE, R = H.parts.length, ALL = R * 2, HARD = 6, BLOW = 0.32, UP = 0.7, FALL = 0.35, SPEED = 14;
   var KIND = { log: 'log', wood: 'log', plank: 'plank', furn: 'furn' };   // what each job wants carried (nail and paint: nothing)
 
   function whole(v, max) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0; }
 
   function House(core, Daily) {
-    var api = { all: ALL }, look = 0, ham = 0, wait = 0, dip = 0, no = false;
+    var api = { all: ALL, first: R }, look = 0, ham = 0, wait = 0, dip = 0, no = false;
     var L = Math.hypot(H.land[0] - H.top[0], H.land[2] - H.top[2]), SLIDE = L / SPEED;
     function st() { return core.S.th; }
     function dist(P, q) { return Math.hypot(P.x - q[0], P.z - q[1]); }
@@ -53,7 +57,7 @@
       return best;
     }
     api.pace = pace; api.woods = inReach;
-    function job(s) { return s.j || H.parts[s.n][2]; }
+    function job(s) { return s.j || H.parts[s.n < R ? s.n : (s.n + H.over.shift) % R][2]; }
     // how many a piece takes: things to carry, nails or spots to paint
     function size(s) {
       var j = job(s), cap = core.stackCap();
@@ -64,14 +68,17 @@
     function pickWood(s) { var all = inReach(), l = all.filter(function (sp) { return sp !== s.w[s.n - 1]; }); if (!l.length) l = all; return l[(s.n * 7) % l.length]; }
     api.open = function () { return core.areaOpen('hills'); };
     api.built = function () { var s = st(); return s ? s.n : 0; };
-    api.mult = function () { return 1 + H.per * api.built(); };
-    api.has = function (id) { for (var i = 0; i < api.built(); i++) if (H.parts[i][0] === id) return true; return false; };
+    api.mult = function () { var n = api.built(); return 1 + H.per * Math.min(n, R) + H.over.per * Math.max(0, n - R); };
+    api.over = function () { return Math.max(0, api.built() - R); };   // how many are made over
+    // what each piece is made of now, in the order of D.HOUSE.parts
+    api.look = function () { var s = st(), w = s ? s.w : []; return w.slice(0, R).map(function (x, i) { return w[R + i] || x; }); };
+    api.has = function (id) { for (var i = 0; i < Math.min(R, api.built()); i++) if (H.parts[i][0] === id) return true; return false; };
     // the piece being built now: { id, name, n (which one), job, k (the kind of thing to carry, '' if none), sp (the one wood it
     // asks for, or the paint chosen), got, of, nail (how many nails or dabs so far; -1 while there is something to carry) }
     api.now = function () {
       var s = st(); if (!s || !api.open() || s.n >= Math.min(s.o, ALL)) return null;
-      var p = H.parts[s.n], j = job(s), k = KIND[j] || '';
-      return { id: p[0], name: p[1], n: s.n, job: j, k: k, sp: j === 'wood' ? s.sp || pickWood(s) : j === 'paint' ? s.c || '' : '', got: k ? s.g : s.h, of: s.of || size(s), nail: k ? -1 : s.h };
+      var p = H.parts[s.n % R], j = job(s), k = KIND[j] || '';
+      return { id: p[0], name: p[1], n: s.n, over: s.n >= R, job: j, k: k, sp: j === 'wood' ? s.sp || pickWood(s) : j === 'paint' ? s.c || '' : '', got: k ? s.g : s.h, of: s.of || size(s), nail: k ? -1 : s.h };
     };
     // the four paints to choose from: a different four for each painted piece; [] once one is chosen (or nothing to paint)
     api.pots = function () {
@@ -101,7 +108,8 @@
       var best = '', n = 0; D.WOODS.forEach(function (w) { if ((s.m[w] || 0) >= Math.max(1, n)) { n = s.m[w]; best = w; } });
       if (!best) best = job(s) === 'paint' && s.c || s.w[s.n - 1] || D.WOODS[0];
       s.w.push(best); s.n++; s.g = s.of = s.h = 0; s.m = {}; s.j = s.sp = s.c = ''; ham = 0;
-      core.ev.push({ e: 'house', part: H.parts[s.n - 1][0], name: H.parts[s.n - 1][1], n: s.n, sp: best, left: api.left(), all: s.n >= ALL });
+      var p = H.parts[(s.n - 1) % R], over = s.n > R;
+      core.ev.push({ e: 'house', part: p[0], name: p[1], n: s.n, sp: best, left: api.left(), over: over, all: s.n % R === 0, cash: over ? core.grant(core.cashFor(H.over.sec), 'house') : 0 });
     }
     // how many new pieces `days` days bring to a player who has had `o`
     function fresh(o, days) { var n = o; while (days-- > 0 && n < ALL) for (var i = 0; i < H.day.length; i++) if (n < H.day[i][0]) { n = Math.min(ALL, n + H.day[i][1]); break; } return n - o; }
@@ -109,7 +117,7 @@
       if (!api.open()) return;
       var s = st(), day = Daily.day(core.jobs.now()), more;
       if (!s) { core.S.th = { d: day, o: core.S.prestiges > 0 ? H.day[0][1] : H.first, n: 0, w: [], g: 0, of: 0, m: {}, h: 0, r: core.S.prestiges, j: '', sp: '', c: '' }; core.ev.push({ e: 'houseNew' }); return; }
-      if (day > s.d) { more = fresh(s.o, day - s.d); s.d = day; if (more > 0) { s.o += more; core.ev.push({ e: 'houseDay', n: api.left() }); } }
+      if (day > s.d) { more = fresh(s.o, day - s.d); s.d = day; if (more > 0) { s.o += more; core.ev.push({ e: 'houseDay', n: api.left(), over: s.n >= R, first: s.n >= R && s.o - more <= R }); } }
       // begun as two hundred logs and five nails, before the jobs were different: it stays logs, but no more than a piece takes now
       if (s.of && !s.j) { s.j = 'log'; s.h = 0; s.of = Math.min(s.of, size(s)); if (s.g >= s.of) { done(s); return; } }
       if (s.of && KIND[s.j] && s.r !== core.S.prestiges) {

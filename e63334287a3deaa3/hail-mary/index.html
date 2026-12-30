@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hail Mary</title>
@@ -56,6 +57,13 @@ button:disabled{opacity:.5;cursor:default}
 #hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:500 15px var(--f-ui);letter-spacing:.03em;color:var(--ink);background:var(--panel);padding:4px 12px;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
 #hint:empty{display:none}
 #mute{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;pointer-events:auto;background:var(--panel);border:2px solid var(--line);width:38px;height:38px;cursor:pointer;font:12px var(--f-px)}
+/* touch screens have no Escape key: this opens the pause screen */
+#tPause{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:44px;height:44px;padding:0;pointer-events:auto;background:var(--panel);border:2px solid var(--line);cursor:pointer;touch-action:none}
+#tPause::before{content:"";position:absolute;left:calc(50% - 7px);top:calc(50% - 8px);width:5px;height:16px;background:var(--amber);box-shadow:9px 0 0 var(--amber)}
+@media (pointer:coarse){#tPause{display:block}}
+/* narrow screens: the scoreboard and the button share the top row */
+@media (pointer:coarse) and (max-width:640px){#board .nm{max-width:7ch}}
+@media (max-width:360px){#tPause{left:calc(6px + env(safe-area-inset-left,0px));width:36px}}
 #touch{position:absolute;right:14px;bottom:calc(54px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;pointer-events:auto}
 #touch button{width:76px;height:76px;border-radius:50%;border:3px solid #000;background:rgba(255,201,53,.85);color:#1a1300;font:10px var(--f-px);box-shadow:0 4px 0 #000;touch-action:none}
 #touch button.alt{background:rgba(105,184,255,.85)}
@@ -211,6 +219,7 @@ details.ctrl[open] .keys{margin-top:10px}
     <div id="dd">1ST &amp; 10 · OWN 25</div>
     <div id="status" hidden></div>
     <div id="hint"></div>
+    <button id="tPause" type="button" aria-label="Pause"></button>
     <div id="touch" hidden><button id="tB" type="button">DIVE</button><button id="tA" class="alt" type="button">JUKE</button></div>
   </div>
   <button id="mute" type="button" aria-label="Sound on" title="Sound (M)" hidden>♪</button>
@@ -1733,7 +1742,7 @@ function hudTick(){
   if(showT){const carry=/steer/.test(h);$('tB').textContent='DIVE';$('tA').textContent=carry?'JUKE':'SWITCH'}
   if(mode==='online'){
     let st='';
-    if(!Net.oppUid)st=Net.quick?'Waiting for your opponent to load in…':'Waiting for an opponent · room '+Net.room+' · Esc for the invite link';
+    if(!Net.oppUid)st=Net.quick?'Waiting for your opponent to load in…':'Waiting for an opponent · room '+Net.room+(coarse?' · ❚❚ for the invite link':' · Esc for the invite link');
     else if(stage==='call'&&callSide==='def'&&myCall!=null)st='';
     setStatus(st);
   }
@@ -1798,6 +1807,8 @@ function pauseGame(){
   $('pauseMsg').textContent=mode==='online'?'The game keeps going while this is open.':'The band is playing. Take your time.';
 }
 function resumeGame(){paused=false;$('pause').hidden=true;last=performance.now()}
+// Escape, and the pause button on touch screens
+function escPressed(){if(!$('pause').hidden)resumeGame();else if($('end').hidden)pauseGame();if(mode==='online'&&!G&&Net.queueRef){toMenu()}}
 
 /* ---------- networking (Firebase Realtime Database) ---------- */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
@@ -2092,7 +2103,7 @@ addEventListener('keydown',e=>{
   if(e.target&&e.target.tagName==='INPUT')return;
   if(mode==='attract')return;
   initAudio();
-  if(e.code==='Escape'){if(!$('pause').hidden)resumeGame();else if($('end').hidden)pauseGame();if(mode==='online'&&!G&&Net.queueRef){toMenu()}return}
+  if(e.code==='Escape'){escPressed();return}
   const c=e.code;
   if(KB.is('mute',c)){setMute(!muted);return}
   if(paused)return;
@@ -2116,6 +2127,7 @@ $('keysPause').addEventListener('click',()=>KB.open());
 addEventListener('keyup',e=>keys.delete(e.code));
 addEventListener('blur',()=>{keys.clear();ptr.down=false;ptr.aim=false});
 const touchBtn=(id,fn)=>{$(id).addEventListener('pointerdown',e=>{e.preventDefault();initAudio();fn()})};
+touchBtn('tPause',escPressed);
 touchBtn('tB',()=>{edge.act++});
 touchBtn('tA',()=>{if($('tA').textContent==='JUKE')edge.juke++;else edge.sw++});
 
@@ -2145,7 +2157,7 @@ $('leave').addEventListener('click',toMenu);
 $('mute').addEventListener('click',()=>{initAudio();setMute(!muted)});
 $('copyInvite').addEventListener('click',()=>{
   const url=location.origin+'/#'+Net.room,m=$('inviteMsg');
-  const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};
+  const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it to join.':url};
   try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}
 });
 addEventListener('pagehide',()=>Net.leave());

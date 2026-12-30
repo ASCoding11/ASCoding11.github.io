@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  const { clamp, lerp, smooth } = window.DR; let AC = null, out = null, eng = null, near = null, tyre = null, scrape = null, wind = null, turbo = null, vol = 0.8, mute = false, noiseB = null, live = false;
+  const { clamp, lerp, smooth } = window.DR; let AC = null, out = null, eng = null, near = null, tyre = null, scrape = null, wind = null, turbo, roar, tow = null, vol = 0.8, mute = false, noiseB = null, live = false;
 
   function noise() { const n = AC.sampleRate * 2, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); let p = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; p = p * 0.2 + w * 0.8; d[i] = p; } return b; }
   const gain = (v, to) => { const g = AC.createGain(); g.gain.value = v; g.connect(to); return g; };
@@ -26,6 +26,8 @@
       tyre = { g: gain(0, out) }; { const hp = filt('highpass', 380, 0.4, tyre.g); tyre.f1 = filt('bandpass', 820, 7, hp); tyre.f2 = filt('bandpass', 1240, 9, hp); tyre.f3 = filt('bandpass', 430, 1.0, tyre.g); const a = gain(2.4, tyre.f1), b = gain(1.7, tyre.f2), c = gain(0.5, tyre.f3); loop(a); loop(b); loop(c); tyre.o = AC.createOscillator(); tyre.o.type = 'sawtooth'; tyre.og = gain(0, tyre.f1); tyre.o.connect(tyre.og); tyre.o.start(); }
       scrape = { g: gain(0, out) }; { const f = filt('bandpass', 2300, 0.8, scrape.g); scrape.f = f; loop(f); }
       wind = { g: gain(0, out) }; { const f = filt('lowpass', 500, 0.5, wind.g); wind.f = f; loop(f); }
+      roar = { g: gain(0, out) }; { const f = filt('lowpass', 1100, 1.2, roar.g), b = filt('bandpass', 180, 0.8, roar.g); roar.f = f; loop(f); loop(b); }
+      tow = { g: gain(0, out) }; { const f = filt('bandpass', 1400, 1.6, tow.g); loop(f); }
       turbo = { g: gain(0, out), o: AC.createOscillator() }; turbo.o.type = 'sine'; turbo.o.connect(turbo.g); turbo.o.start(); },
     set(v, m) { vol = v; mute = m; if (out) { out.gain.setTargetAtTime(m ? 0 : v, AC.currentTime, 0.03); if (!m && AC.state === 'suspended') AC.resume(); } },
     // every frame while driving: c is the car, soft the surface (0 tarmac, 1 ice, 0.5 wet), n the loudest other car {rpm, cyl, d, slide}
@@ -34,7 +36,10 @@
       scrape.g.gain.setTargetAtTime(sl * soft * 0.34 + c.off * 0.12 * clamp(c.v / 12, 0, 1), t, 0.05); scrape.f.frequency.setTargetAtTime(soft > 0.8 ? 1500 + 900 * sl : 2900, t, 0.1); wind.g.gain.setTargetAtTime(0.16 * smooth(10, 50, c.v), t, 0.1); wind.f.frequency.setTargetAtTime(300 + c.v * 16, t, 0.1);
       turbo.g.gain.setTargetAtTime(sp.lag ? 0.022 * c.boost * c.boost : 0, t, 0.05); turbo.o.frequency.setTargetAtTime(2600 + 5200 * c.boost, t, 0.06); if (c.blow) { c.blow = 0; S.hiss(0.22, 5200, 0.24); }
       if (n) { const g = 0.18 * smooth(70, 6, n.d); setEngine(near, n.cyl, n.rpm, 0.7, g); } else near.g.gain.setTargetAtTime(0, t, 0.1); },
-    quiet() { if (!AC || !live) return; live = false; const t = AC.currentTime; for (const x of [eng, near, tyre, scrape, wind, turbo]) x.g.gain.setTargetAtTime(0, t, 0.06); },
+    // boost has two parts: the kick as it lights, then a roar for as long as it burns, cut short when you let go
+    boost(k) { if (!(k > 0)) { S.hiss(0.16, 2600, 0.16, 1.2); return; } S.tone(150, 0.34, 0.5 * k, 'sine', 38); S.tone(90, 0.5, 0.22 * k, 'sawtooth', 320); S.hiss(0.5 * k, 700, 0.28, 0.5); S.hiss(0.22 * k, 3400, 0.5, 1.5, 0.04); },
+    roar(on, v, draft) { if (!AC || !roar) return; const t = AC.currentTime; roar.g.gain.setTargetAtTime(on ? 0.34 : 0, t, on ? 0.05 : 0.03); roar.f.frequency.setTargetAtTime(700 + (v || 0) * 18, t, 0.08); tow.g.gain.setTargetAtTime(!on && draft > 0.3 ? 0.11 * Math.min(1, draft) : 0, t, 0.15); },
+    quiet() { if (!AC || !live) return; live = false; const t = AC.currentTime; for (const x of [eng, near, tyre, scrape, wind, turbo, roar, tow]) x.g.gain.setTargetAtTime(0, t, 0.06); },
     tone(f, d, v, type, to, at) { if (!AC || mute) return; const t = AC.currentTime + (at || 0), o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0004, t + d); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + 0.03); },
     hiss(v, f, d, q, at) { if (!AC || mute) return; const t = AC.currentTime + (at || 0), s = AC.createBufferSource(), g = AC.createGain(), b = AC.createBiquadFilter(); s.buffer = noiseB; b.type = 'bandpass'; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(f * 0.4, t + d); b.Q.value = q || 0.8; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0005, t + d); s.connect(b); b.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + d + 0.05); },
     ui() { S.tone(520, 0.06, 0.07, 'triangle', 700); }, buy() { [523, 659, 784, 1046].forEach((f, i) => S.tone(f, 0.22, 0.09, 'triangle', 0, i * 0.06)); S.hiss(0.05, 6000, 0.2, 1, 0.1); }, no() { S.tone(190, 0.16, 0.10, 'square', 130); },

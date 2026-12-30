@@ -35,6 +35,9 @@ banana bread
 milk
 biscuits
 --- 30
+Tiger bread
+Crumpets
+Rocky road
 
 [gem]
 kouign amann
@@ -42,3 +45,15 @@ conchas
 palmier
 challah
 canele
+
+[add]
+Tiger bread
+Bloomer
+Crumpets
+Sausage and bean melt
+Malt loaf
+Tiffin
+Rocky road
+bread|loaf
+pizza|pizza slice
+rolls|bread rolls|baps|cob|cobs

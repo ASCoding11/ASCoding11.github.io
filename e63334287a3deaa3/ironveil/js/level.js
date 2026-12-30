@@ -5,17 +5,21 @@
   'use strict';
   const MO = window.MO, L = MO.level = {}, PR = MO.props;
 
-  L.build = (def) => {
-    const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys;
+  L.build = (def) => { for (const f of L.steps(def)) f(); };
+  /* the same in pieces, to be run in this order: the campaign's menu is up while its world is built (main.js), and the page can answer between two of them */
+  L.steps = (def) => { const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys; return [() => {
     P.reset(); PR.lights.length = 0; PR.dry.length = 0; PR.fires.length = 0; PR.scorch.length = 0; PR.burning.length = 0; PR.wear.length = 0; PR.craters.length = 0; PR.seed(def.seed || 6644);
     MO.ground.build(def.paint, def.flow, def.sea);
+  }, () => {
     L.def = def; L.posts = []; L.gates = []; L.targets = [];
     MO.lightBoxes = R.Q.name === 'low';      // (see lightBox in geo.js)
     PR.winter = !!MO.mood.snow;      // a winter map: broadleaf trees bare (props.js)
     def.build(b, L, MO.rng((def.seed || 6644) + 33));
     PR.backdrop(b, def.backdrop || 118, def.backdropSkip);      // backdropSkip(x, z): no far hills there (the sea)
     MO.lightBoxes = false;
+  }, () => {
     L.meshes = b.build(S, { chunk: 40 });
+  }, () => {
     P.add(b.colliders);
     // the world's edge: you cannot leave the map
     const E = def.edge || 70;
@@ -24,12 +28,12 @@
     for (const t of L.targets) { const k = PR.target[t.kind](t); t.group = k.group; t.k = k; k.group.position.set(t.x, t.y0 || 0, t.z); k.group.rotation.y = t.ry || 0; S.add(k.group);
       t.box = { minX: t.x - k.r, maxX: t.x + k.r, minY: 0, maxY: k.h, minZ: t.z - k.r, maxZ: t.z + k.r, tag: 'metal' }; if (k.r > 0) P.add([t.box]); t.my = t.my || k.my || 2.3; }
     if (def.after) def.after(L, S);
-    P.buildNav(); P.via = def.via || null;
+    P.buildNav();
     // practical lights: a small fixed pool of point lights that moves to the lamps nearest the player, so the cost
     // per pixel stays the same however many lamps the map has (fewer on low quality)
     L.lights = []; L.lightN = R.Q.name === 'low' ? 4 : R.Q.name === 'medium' ? 6 : 8; L.lightT = -9;
     for (let i = 0; i < L.lightN; i++) { const l = new THREE.PointLight(0xffffff, 0, 10, 2); l.layers.enableAll(); l.userData = { src: null, ph: Math.random() * 9 }; S.add(l); L.lights.push(l); }
-    grass(S, def.reeds);
+    grass(S, def.reeds, b.banks);
     // what the weathering layer needs (tex.js): the roofed boxes, where no rain or snow falls, shrunk a little so a wall's
     // outer face stays out in the weather, up to their ceiling (y); and the burnt places that blacken what is round them
     const sh = MO.shared, dry = PR.dry, sc = PR.scorch; sh.uDryN.value = Math.min(16, dry.length); sh.uScN.value = Math.min(8, sc.length);
@@ -42,13 +46,14 @@
     MO.wear.paint(PR.wear);
     if (MO.mood.snow && MO.ground.snowField) MO.ground.snowField(def, L, P.boxes);
     if (MO.weather) MO.weather.init(def);      // snow, ash, the fires of the wrecks (weather.js)
-  };
+  }]; };
 
   /* grass: thin blades in tufts wherever the mask says grass, as one mesh, each a clump leaning outward, dark at the root and paler to the tip. They
      lean in gusts (vertex shader). A mission with water can give reeds(x, z) (0 to 1): beds of tall straw-coloured reeds in
-     the same mesh, along the banks, with a few bulrushes standing over them. Its numbers are its own, so how many blades a
+     the same mesh, along the banks, with a few bulrushes standing over them. A hedge's earth bank (PR.hedge in props.js) is
+     overgrown with long grass on each side somebody can stand on. Its numbers are its own, so how many blades a
      tuft has can differ by quality. */
-  function grass(S, reeds) {
+  function grass(S, reeds, banks) {
     const rnd = MO.rng(99), low = MO.R.Q.name === 'low', ng = low ? 14000 : 34000, nr = reeds ? (low ? 1000 : 2100) : 0, B = low ? 3 : MO.R.Q.name === 'high' ? 6 : 5, T9 = B * 9, T6 = B * 6;
     const P = new Float32Array(ng * T9), N = new Float32Array(ng * T9), U = new Float32Array(ng * T6), C = new Float32Array(ng * T9); let k = 0;
     const tuft = (x, z, tall, w0, lean, spread, cr, cg, cb) => {
@@ -76,6 +81,12 @@
         for (const e of [0, 1.57]) { strip(q, bx, bz, a, h, 0.005, 0.02, e, [1.2 * c, 1.1 * c, 0.6 * c]); const cx = Math.cos(a + e) * 0.012, cz = Math.sin(a + e) * 0.012, y0 = h * 0.86 - hd, y1 = h * 0.86, dx = Math.cos(a) * 0.015 * h, dz = Math.sin(a) * 0.015 * h, uu = 0.74;
           for (const v of [[-1, y0], [1, y0], [1, y1], [-1, y0], [1, y1], [-1, y1]]) { q.p.push(bx + dx + cx * v[0], v[1], bz + dz + cz * v[0]); q.n.push(0, 1, 0); q.u.push(0, uu); q.c.push(0.75, 0.42, 0.24); } } }
     }
+    (banks || []).forEach((h, i) => { const r2 = MO.rng(4100 + i * 37), nb = Math.ceil(h.len * (low ? 4 : 5) * (winter ? 0.45 : 1));
+      for (let j = 0; j < nb * 2; j++) { const side = j & 1 ? 1 : -1, al = (r2() - 0.5) * (h.len + 0.4), u = r2(), th = u * u * 1.1 - 0.4, out = 1 + r2() * r2() * 0.35, tall = (0.35 + r2() * 0.45) * (winter ? 0.8 : 1), c = 0.8 + r2() * 0.8, dry = r2();
+        const o = h.at(al, side * 1.75 / h.w, 0.1, 1); if (!MO.phys.walkable(o[0], o[2])) continue;
+        const v = h.at(al, side * Math.cos(th), Math.sin(th), th < 0 ? out : 1); if (th < 0 && MO.ground.at(v[0], v[2]).grass < 0.4) continue;
+        for (let e = low ? 2 : B - 2; e--;) { const f = h.a + (side < 0 ? 3.1416 : 0) + (r2() - 0.5) * 3.6, rr = r2() * 0.09;      // a tuft: a few blades falling away from the hedge
+          strip(at(v[0], v[2]), v[0] + Math.cos(f) * rr, v[2] + Math.sin(f) * rr, f, tall * (0.6 + r2() * 0.55), (low ? 0.024 : 0.021) * (0.7 + r2() * 0.6), 0.25 + r2() * 0.8, 1.57 + (r2() - 0.5), winter ? [1.1 * c, 0.92 * c, 0.55 * c] : [(0.6 + 0.4 * dry) * c, 0.85 * c, 0.32 * c], v[1] - 0.04); } } });
     const m = new THREE.MeshStandardMaterial({ color: winter ? new THREE.Color(0.17, 0.135, 0.075) : new THREE.Color(0.05, 0.065, 0.03), roughness: 0.8, metalness: 0, vertexColors: true, side: THREE.DoubleSide });
     MO.patchStd(m, { wet: 0, macro: 0.8, key: 'blade', snow: 0, grime: 0, dust: 0.35, uniforms: { uTime: MO.shared.uTime }, vpars: 'uniform float uTime;', fend: 'reflectedLight.indirectSpecular *= 0.35;',
       vbegin: 'float gw = sin(uTime * 1.3 + position.x * 0.21 + position.z * 0.17) * 0.6 + sin(uTime * 3.1 + position.x * 1.3) * 0.4; transformed.x += uv.y * (0.05 + 0.09 * gw); transformed.z += uv.y * 0.05 * gw;' });
@@ -87,6 +98,7 @@
       m.onBeforeCompile = (sh, r) => { ob(sh, r); const f = sh.fragmentShader;
         if (f.indexOf(a) > 0 && f.indexOf(e) > f.indexOf(a)) sh.fragmentShader = f.replace(a, 'vec3 bS0 = reflectedLight.directSpecular;\n' + a).replace(e, 'reflectedLight.directSpecular = bS0 + (reflectedLight.directSpecular - bS0) * 0.2;\n' + e); }; }
     L.grass = new THREE.Group(); L.grass.matrixAutoUpdate = false; S.add(L.grass);
+    if (!reeds) MO.on('reflect', (on) => { L.grass.visible = !on; });      // (short grass is left out of the puddles' mirror; the reeds along a river are not)
     for (const key in cells) { const q = cells[key], ts = q.t, n = ts.length * T9, p = new Float32Array(n + q.p.length), nn = new Float32Array(p.length), u = new Float32Array(p.length / 3 * 2), c = new Float32Array(p.length);
       ts.forEach((t, i) => { p.set(P.subarray(t * T9, t * T9 + T9), i * T9); nn.set(N.subarray(t * T9, t * T9 + T9), i * T9); u.set(U.subarray(t * T6, t * T6 + T6), i * T6); c.set(C.subarray(t * T9, t * T9 + T9), i * T9); });
       p.set(q.p, n); nn.set(q.n, n); u.set(q.u, n / 3 * 2); c.set(q.c, n);

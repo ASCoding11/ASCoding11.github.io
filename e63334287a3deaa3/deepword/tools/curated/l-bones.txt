@@ -78,8 +78,6 @@ xiphoid process
 lunate
 cuneiform
 
-[deep]
-
 [add]
 Coccyx
 Clavicle
@@ -169,9 +167,37 @@ ossicles|ear bones|ear bone|auditory ossicles|ear ossicles|middle ear bones|ossi
 wormian bones|wormian bone|sutural bones|sutural bone
 # ---- bones the list was missing
 # The top plate of the breastbone, where the collarbones meet it.
-Manubrium|manubrium of the sternum|manubrium sterni
+Manubrium|manubrium of the sternum|manubrium sterni|manubrim|manubreum
 # The little bean-shaped sesamoid behind the knee that only some people have.
-Fabella
+Fabella|flabella|fabela
+skull|skul|skulls
+jaw|mandibal|chin bone|chinbone
+tarsals|tarsle|tarsles
+triquetrum|triquitrum|triquetrium|triquatrum
+trapezium|trapizium|trapezeum
+trapezoid|trapizoid|trapazoid
+capitate|capatate|capitat
+ethmoid|ethnoid|ethmoyde
+lacrimal|lacrymal|lacrimel|lachrimal
+palatine|palentine|palatin|palatene
+Wormian bones|wormian|wormians
+malleus|mallius|mallous
+incus|inkus|incas
+stapes|stapies|stapez|stape
+hyoid|hyiod|hyode
+Ossicles|ossicals|osicles
+ribs|12th rib|11th rib|1st rib
+Inferior nasal concha|nasal turbinate
+lunate|lunat|lunite
+hamate|hammate|hamat
+pisiform|piziform|piciform
+sphenoid|spenoid|sphynoid
+vomer|vomar|vomor
+cuneiform|cunieform|cuniaform
+Xiphoid process|xiphoid proces|zyphoid process|zyphoid
+humerus|humourus|umerus
+collarbone|kollarbone
+kneecap|neecap|nee cap
 
 [drop]
 # The same bone under a second name: dropped, and the name given to the bone as a spelling above.

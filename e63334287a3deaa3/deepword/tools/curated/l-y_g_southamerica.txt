@@ -44,3 +44,7 @@ Kaieteur Falls
 Mount Roraima
 Colca Canyon
 Lencois Maranhenses
+
+[add]
+Falkland Islands|falklands
+Salar de Uyuni|uyuni salt flats

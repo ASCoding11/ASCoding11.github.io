@@ -216,7 +216,7 @@ def make():
     neon(R, 'FISH', -9.6, 4.35, ZB, PI, .62, '#ff5a48', light=1.2); exitsign(R, -2 * P, 3.0, .34, 0); exitsign(R, 2 * P, 3.0, .34, 0); camera(R, 'cam0', B, 4.0, 13.6, -PI / 2 - .7)
     for x in (-12.4, -9.4, -4.0, -1.35, 1.35, 4.0, 8.6, 11.6): 
         for z in (6.0,) + ((2.2, 10.7) if abs(x) in (12.4, 9.4, 4.0, 11.6, 8.6) else (10.7,)): pendant(R, x, C, z, 2.05, .24, GREEN, 3.4, '#ffe2b8', angle=72)
-    for i in range(6): strip(R, -11.2 + i * 3.1, C, 13.4, 0, 1.2, 7, drop=1.9)
+    for i in range(6): strip(R, -11.2 + i * 3.1, C, 13.4, 0, 1.2, 9, drop=.95)   # above the letters of the sign behind, seen from anywhere on the floor
     for x in (-8, 0, 8): strip(R, x, C, 8.4, 0, .6, 3, group='B', drop=1.2)
     footdirt(R, (A, .3), (A, ZB)); footdirt(R, (B, ZB), (B, .3))
     for n, x, z, y in (('clerk', 4.5, 12.7, PI), ('counter', 4.4, 10.4, 0), ('till', 4.4, 12.7, PI), ('tips', 3.85, 10.4, 0), ('lobster', 2.4, 7.75, PI), ('bar', B - 2.5, 5.8, PI / 2), ('gate', -2 * P, -1.7, 0), ('gate2', -2 * P - 1.4, -2.1, 0), ('stall', -.6, 9.3, -PI / 2), ('stall2', .9, 9.0, -PI / 2), ('bench', 8.95, 9.4, PI / 2), ('bench2', 8.95, 11.0, PI), ('door', -2 * P, 1.6, 0), ('door2', 2 * P, 1.6, 0), ('outside', -2 * P, -1.5, 0), ('retry', -2 * P, -2.6, 0), ('box', 13.3, 17.2, 0), ('fruit', -10.9, 8.1, PI), ('chef', B - .85, 5.6, -PI / 2)): R.point(n, x, 0, z, y, kind='stand')

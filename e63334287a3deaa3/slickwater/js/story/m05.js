@@ -48,7 +48,7 @@
         },
         check: function (mm) { if (mm.set && !mm.plan) { mm.set = false; K.say(mm, 'choose', { do: DO, then: function () { mm.set = true; } }); } if (!mm.set) return false; K.lock(false); return true; } },
 
-      { id: 'errand', text: 'Get what you need', at: function () { var p = K.now.plan || 'loud', c = K.curb(ERRAND[p]); return { x: c.x, z: c.z, r: 9 }; }, checkpoint: true,
+      { id: 'errand', text: 'Get what you need', sub: function (mm) { return { loud: 'A steel bar on the front of the van', clever: 'A suit nobody will question', quiet: 'A long rope' }[mm.plan || mem().plan || 'loud']; }, at: function () { var p = K.now.plan || 'loud', c = K.curb(ERRAND[p]); return { x: c.x, z: c.z, r: 9 }; }, checkpoint: true,
         enter: function (mm) {
           if (!mm.plan) mm.plan = mem().plan || 'loud'; var p = mm.plan; K.be(p === 'quiet' ? 'mara' : 'jonah'); K.sit(van(mm)); T.as[p === 'quiet' ? 'jonah' : 'mara'] = mm.cars.van;
           var s = K.spot('shop.' + p, ERRAND[p], 3, 4.5), name = { loud: 'weld', clever: 'suit', quiet: 'rope' }[p]; if (p === 'loud') K.person(mm, 'someone', K.spot('shop.weld', ERRAND[p], 4, 5.5)); if (p === 'clever') K.person(mm, 'seller', K.spot('shop.tailor', ERRAND[p], 4, 5.5));

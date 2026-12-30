@@ -19,11 +19,11 @@ const u8 = a => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 const meshes = [], nodes = [], info = [];
 for (const m of man.meshes) {
   const n = m.n, pos = at(m.at.pos, n * 3, Float32Array), nrm = at(m.at.nrm, n * 3, Float32Array), uv = at(m.at.uv, n * 2, Float32Array), mat = at(m.at.mat, n * 4, Float32Array), jnt = at(m.at.jnt, n * 4, Uint32Array), wgt = at(m.at.wgt, n * 4, Float32Array), idx = at(m.at.idx, m.tris * 3, Uint32Array);
-  const lists = [idx];
+  const lists = [idx], shut = idx.subarray(0, (m.tris - (m.inside || 0)) * 3);          // (far away nobody sees into a mouth)
   if (m.name === 'Body') {
     // simplify on position, normal and texture position together, so seams and lapels hold
     const attr = new Float32Array(n * 6); for (let i = 0; i < n; i++) { attr.set(nrm.subarray(i * 3, i * 3 + 3), i * 6); attr[i * 6 + 3] = uv[i * 2]; attr[i * 6 + 4] = uv[i * 2 + 1]; attr[i * 6 + 5] = mat[i * 4]; }
-    for (const [t, e] of LODS) { const [r] = S.simplifyWithAttributes(idx, pos, 3, attr, 6, [0.35, 0.35, 0.35, 1.2, 1.2, 0.2], null, Math.floor(idx.length * t / 3) * 3, e, ['Prune']); lists.push(new Uint32Array(r)); }
+    for (const [t, e] of LODS) { const [r] = S.simplifyWithAttributes(shut, pos, 3, attr, 6, [0.35, 0.35, 0.35, 1.2, 1.2, 0.2], null, Math.floor(shut.length * t / 3) * 3, e, ['Prune']); lists.push(new Uint32Array(r)); }
   }
   const [remap, uniq] = E.reorderMesh(lists[0], true, true); let next = uniq;
   for (let k = 1; k < lists.length; k++) { const l = lists[k]; for (let i = 0; i < l.length; i++) { if (remap[l[i]] === 0xffffffff) remap[l[i]] = next++; l[i] = remap[l[i]]; } }
@@ -44,10 +44,10 @@ for (const m of man.meshes) {
   };
   lists.forEach((l, k) => { const I = new Uint16Array(l); if (k) { const c = new Uint32Array(l); } meshes.push({ name: k ? 'LOD' + k : m.name, primitives: [{ attributes: at2, indices: A(view(u8(I), I.length, 2, 'TRIANGLES', null, 34963), 5123, 'SCALAR', I.length), material: m.name === 'Hair' ? 1 : 0 }] }); info.push(meshes.at(-1).name + ' ' + l.length / 3); });
 }
-const ibm = new Float32Array(67 * 16); man.joints.forEach((j, i) => ibm.set(j.ibm, i * 16)); const bv0 = push(ibm); views.push({ buffer: 0, byteOffset: bv0, byteLength: ibm.byteLength }); acc.push({ bufferView: views.length - 1, componentType: 5126, count: 67, type: 'MAT4' }); const ibmA = acc.length - 1;
+const NJ = man.joints.length, ibm = new Float32Array(NJ * 16); man.joints.forEach((j, i) => ibm.set(j.ibm, i * 16)); const bv0 = push(ibm); views.push({ buffer: 0, byteOffset: bv0, byteLength: ibm.byteLength }); acc.push({ bufferView: views.length - 1, componentType: 5126, count: NJ, type: 'MAT4' }); const ibmA = acc.length - 1;
 const images = ['color', 'normal'].map(f => { const b = fs.readFileSync(`${dir}/${f}.webp`); const o = push(b); views.push({ buffer: 0, byteOffset: o, byteLength: b.length }); return { bufferView: views.length - 1, mimeType: 'image/webp', name: f }; });
 man.joints.forEach((j, i) => { const n = { name: j.name, translation: j.t, rotation: j.q }; const c = man.joints.map((k, q) => k.parent === i ? q : -1).filter(q => q >= 0); if (c.length) n.children = c; nodes.push(n); });
-const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes } });
+const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes, blink: man.blink } });
 while (len % 4) { chunks.push(Buffer.alloc(1)); len++; }
 const hair = meshes.some(m => m.name === 'Hair');
 const js = { asset: { version: '2.0', generator: 'Stormrig tools/people (from Microsoft Rocketbox, MIT)', copyright: 'Avatar (c) 2020 Microsoft, MIT License' }, scene: 0, scenes: [{ nodes: [nodes.length - 1] }], nodes, meshes,

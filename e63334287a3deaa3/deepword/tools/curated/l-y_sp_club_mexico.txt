@@ -34,3 +34,205 @@ Lobos BUAP
 Dorados de Sinaloa
 Leones Negros
 Saprissa
+
+[add]
+Perez Zeledon|municipal perez zeledon|ad municipal perez zeledon
+Santos de Guapiles|santos guapiles
+Puntarenas FC|puntarenas
+Sporting San Jose|sporting fc
+Municipal Grecia|grecia
+AD Guanacasteca|guanacasteca
+Municipal Liberia|liberia
+AD San Carlos|san carlos
+Limon FC|limon
+AD Jicaral|jicaral
+Belen FC|belen
+Universidad de Costa Rica
+AD Carmelita|carmelita
+Uruguay de Coronado
+AD Ramonense|ramonense
+Brujas FC
+Barrio Mexico
+AD Desamparados
+Municipal Turrialba
+Cobán Imperial|coban imperial|coban
+Deportivo Malacateco|malacateco
+Deportivo Mixco|mixco
+Deportivo Guastatoya|guastatoya
+Achuapa
+Deportivo Zacapa|zacapa
+Deportivo Marquense|marquense
+Deportivo Siquinala|siquinala
+CSD Suchitepequez|suchitepequez
+Deportivo Iztapa|iztapa
+Deportivo Sanarate|sanarate
+Deportivo Petapa|petapa
+Universidad SC|universidad san carlos
+Aurora FC|aurora
+Deportivo Xinabajul|xinabajul
+Deportivo Jalapa
+Juventud Pinulteca
+Deportivo Mictlan|mictlan
+Sacachispas
+Deportivo Coatepeque|coatepeque
+CDS Vida|vida
+Platense
+CD Victoria|victoria
+Real Sociedad de Tocoa|real sociedad tocoa
+Honduras Progreso
+Lobos UPNFM|upnfm
+Juticalpa FC|juticalpa
+Genesis FC
+Olancho FC
+UNAH|universidad nacional autonoma de honduras
+Parrillas One
+Social Sula
+Atletico Choloma
+CD Savio
+Isidro Metapan|metapan
+Luis Angel Firpo|firpo
+Santa Tecla FC|santa tecla
+Municipal Limeno|limeno
+Once Deportivo
+CD Jocoro|jocoro
+AD Chalatenango|chalatenango
+Atletico Marte
+CD Dragon|dragon
+Juventud Independiente
+CD Sonsonate|sonsonate
+CD Pasaquina|pasaquina
+CD Universidad de El Salvador|ues
+Audaz
+Fuerte San Francisco
+Inter FA
+Walter Ferretti
+Juventus Managua
+Real Madriz
+Chinandega FC
+Deportivo Ocotal|ocotal
+UNAN Managua
+Deportivo Las Sabanas|las sabanas
+America Managua
+HYH Export Sebaco
+ART Municipal Jalapa|municipal jalapa
+Matagalpa FC
+CAI|club atletico independiente|cai la chorrera|independiente|independiente de la chorrera
+Alianza FC Panama
+Sporting San Miguelito|san miguelito
+Costa del Este FC|costa del este
+CD Universitario|universitario
+Herrera FC
+Veraguas United
+Chorrillo FC
+Atletico Chiriqui
+Potros del Este
+Santa Gema FC
+Verdes FC|verdes
+Belmopan Bandits|belmopan
+Police United
+Altitude FC
+Wagiya FC
+Belize Defence Force FC|bdf fc
+San Pedro Pirates
+Placencia Assassins
+Juventus Belize
+San Felipe Barcelona
+Estudiantes Tecos|tecos|tecos uag
+Zacatepec|club atletico zacatepec
+Club Marte|marte
+Club Asturias|asturias
+Moctezuma de Orizaba
+Atletico Espanol
+Atletico Potosino
+Cobras de Ciudad Juarez|cobras
+Angeles de Puebla
+Petroleros de Salamanca
+Real Sociedad de Zacatecas
+Potros UAEM
+Altamira FC
+Atletico Reynosa
+Gavilanes de Matamoros
+Cafetaleros de Chiapas|cafetaleros de tapachula|cafetaleros|tapachula
+Sporting Canamy
+Inter Playa del Carmen
+Coyotes de Tlaxcala
+Tigrillos
+Real San Luis
+Pachuca Juniors
+Atletico Ensenada
+tijuana|xolos|xolos de tijuana|club tijuana
+celaya|toros de celaya|club celaya
+queretaro|gallos blancos
+Piratas de Veracruz|piratas
+Guadalupe FC|guadalupe
+CD UMECIT|umecit
+Club América|las aguilas|aguilas del america|el america|aguilas de america
+Chivas|cd guadalajara|club deportivo guadalajara|chivas rayadas|rebano sagrado|chivas de guadalajara
+Cruz Azul|la maquina|cruz asul
+Pumas|pumas de la unam
+Pachuca|cf pachuca|tuzos|los tuzos|tuzos del pachuca|pachucha
+Monterrey|club de futbol monterrey|rayados de monterrey
+Toluca|deportivo toluca|diablos rojos|los diablos rojos|los diablos
+León|club leon|esmeraldas|la fiera
+Santos Laguna|club santos
+Puebla|la franja|camoteros
+Atlas|zorros|los zorros
+Necaxa|los rayos|club necaxa
+Tijuana|xoloitzcuintles
+Querétaro|gallos
+Atlético San Luis|atletico de san luis|at san luis
+Lobos BUAP|lobos de la buap
+Veracruz|tiburones rojos de veracruz|tiburones|tiburones rojos|club deportivo tiburones rojos de veracruz
+Irapuato|atletico irapuato|club irapuato
+Morelia|atletico morelia|monarcas|monarcas morelia
+Tampico Madero|jaiba brava|la jaiba brava
+Jaguares de Chiapas|chiapas|jaguares
+Alebrijes de Oaxaca|alebrijes|oaxaca
+Venados|merida|venados de merida
+Correcaminos UAT|correcaminos
+Cimarrones de Sonora|cimarrones|sonora
+Dorados de Sinaloa|dorados|sinaloa
+Leones Negros|udeg|u de g|leones negros udeg
+Mineros de Zacatecas|mineros|zacatecas
+Cancún FC|cancun
+Celaya|atletico celaya
+C.F. La Piedad|la piedad|reboceros de la piedad
+Colibríes de Morelos|colibries
+Coras de Tepic|coras|coras tepic|tepic
+CF Durango|durango|alacranes de durango|alacranes
+Unión de Curtidores|curtidores
+Racing F.C. Porto Palmeiras|racing de veracruz
+Atlético La Paz|la paz
+Alajuelense|la liga
+Herediano|heredia
+Comunicaciones|cremas|los cremas
+Municipal|csd municipal
+Managua FC|managua
+Marathón|marathon honduras
+Chivas|shivas|las chivas
+Pumas|los pumas
+Tigres|uanl|los tigres
+Monterrey|monteray
+Toluca|tuloca
+Santos Laguna|laguna
+León|leone
+Atlas|atlas guadalajara
+Necaxa|nexaca|rayos
+Puebla|club puebla
+Tijuana|tijuana xolos|tiajuna
+Atlético San Luis|san luis potosi
+Juárez|bravos de juarez|bravos juarez
+
+[drop]
+big four
+cd guadalajara
+cf pachuca
+club de futbol monterrey
+deportivo toluca
+atletico de san luis
+lobos de la buap
+tiburones rojos de veracruz
+atletico irapuato
+atletico morelia
+jaiba brava
+chiapas

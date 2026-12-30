@@ -7,7 +7,7 @@
   const MO = window.MO, P = MO.phys = {};
   const CELL = 4, HALF = 104, GN = Math.ceil(HALF * 2 / CELL);
   let boxes = [], grid = [];
-  P.reset = () => { boxes = P.boxes = []; grid = new Array(GN * GN); P.nav = null; P.via = null; };
+  P.reset = () => { boxes = P.boxes = []; grid = new Array(GN * GN); P.nav = null; };
   const ci = (v) => MO.clamp(Math.floor((v + HALF) / CELL), 0, GN - 1);
   /* (x, z) in a turned box's own frame (LP.x across it, LP.z along it); to turn back: x = ox + oc * lx + os * lz,
      z = oz - os * lx + oc * lz */
@@ -112,7 +112,7 @@
   // ---- path grid: 1 m cells, 8-way A*, then straight-line shortcuts
   const NS = 1, NH = 96, NN = NH * 2 / NS;
   P.buildNav = () => {
-    const nav = P.nav = new Uint8Array(NN * NN);
+    const nav = P.nav = new Uint8Array(NN * NN); area = null;
     for (const b of boxes) { if (b.maxY < 0.45 || b.minY > 1.7 || b.dead) continue; const r = 0.42;
       const i0 = Math.max(0, Math.floor((b.minX - r + NH) / NS)), i1 = Math.min(NN - 1, Math.floor((b.maxX + r + NH) / NS)), j0 = Math.max(0, Math.floor((b.minZ - r + NH) / NS)), j1 = Math.min(NN - 1, Math.floor((b.maxZ + r + NH) / NS));
       if (b.ob) {      /* a turned box: the cells whose centres are within r of it in its own frame; a thin one counts at least
@@ -131,6 +131,15 @@
       if (wz + 2 * r < NS * 1.02 && wx >= NS) { const j = nc((b.minZ + b.maxZ) / 2); for (let i = i0; i <= i1; i++) { const cx = (i + 0.5) * NS - NH; if (cx > b.minX - r && cx < b.maxX + r) nav[j * NN + i] = 1; } } }
   };
   const nc = (v) => MO.clamp(Math.floor((v + NH) / NS), 0, NN - 1);
+  /* which cells hang together: every free cell gets the number of its own area, once for each grid (about a millisecond, at the first route asked for). The
+     search only crosses a corner when both cells beside it are free, so what it can reach is what four-way steps reach, and two places with
+     different numbers have no way between them. Until 25 December 2026 the search found that out by filling the map, 9000 cells at a time
+     and again through every crossing the level named: 5 to 28 ms, and with you in such a place somebody asked in every picture. */
+  let area = null; const heap = new Int32Array(NN * NN);
+  function areas() { const nav = P.nav; area = new Uint16Array(NN * NN); let k = 0;
+    for (let q = 0; q < NN * NN; q++) { if (nav[q] || area[q]) continue; k++; let n = 0; heap[n++] = q; area[q] = k;
+      while (n) { const c = heap[--n], i = c % NN; if (i > 0 && !nav[c - 1] && !area[c - 1]) { area[c - 1] = k; heap[n++] = c - 1; } if (i < NN - 1 && !nav[c + 1] && !area[c + 1]) { area[c + 1] = k; heap[n++] = c + 1; }
+        if (c >= NN && !nav[c - NN] && !area[c - NN]) { area[c - NN] = k; heap[n++] = c - NN; } if (c < NN * (NN - 1) && !nav[c + NN] && !area[c + NN]) { area[c + NN] = k; heap[n++] = c + NN; } } } }
   P.walkable = (x, z) => P.nav && !P.nav[nc(z) * NN + nc(x)];
   /* the free cell to start or end a path from when (x, z) is in a blocked one (a man pressed against a wall): the one
      nearest the real position in the first ring that has any, so a path never starts on the far side of a thin wall */
@@ -151,32 +160,32 @@
   const gs = new Float32Array(NN * NN), came = new Int32Array(NN * NN), state = new Uint8Array(NN * NN);
   /* the open list: a binary heap kept in two fixed arrays (cost, cell), so a search makes no garbage. A soldier asks for a
      path about once a second, and an array per entry used to add up to megabytes a second in a big fight. */
+  const far = new Float64Array(NN * NN); for (let j = 0; j < NN; j++) for (let i = 0; i < NN; i++) far[j * NN + i] = Math.hypot(i, j);      // how far it still is, by cells across and down
   const HCAP = NN * NN * 2, hF = new Float32Array(HCAP), hN = new Int32Array(HCAP); let hLen = 0;
   function push(n, f) { if (hLen >= HCAP) return; let c = hLen++; hF[c] = f; hN[c] = n;
     while (c > 0) { const p = (c - 1) >> 1; if (hF[p] <= f) break; hF[c] = hF[p]; hN[c] = hN[p]; c = p; } hF[c] = f; hN[c] = n; }
   function pop() { const top = hN[0]; hLen--; if (hLen > 0) { const f = hF[hLen], n = hN[hLen]; let c = 0;
       for (;;) { const l = c * 2 + 1, r = l + 1; if (l >= hLen) break; const m = r < hLen && hF[r] < hF[l] ? r : l; if (hF[m] >= f) break; hF[c] = hF[m]; hN[c] = hN[m]; c = m; } hF[c] = f; hN[c] = n; }
     return top; }
-  /* path from a to b as [{x, z}, ...] (without the start), or null. The search gives up after 9000 cells; when a
-     map has a long way round (a river with one bridge) the level names the crossing in P.via ([[x, z], ...]) and a
-     failed search is tried again in two halves through the nearest of those points. */
+  /* path from a to b as [{x, z}, ...] (without the start), or null when there is no way (areas() above says so at once).
+     Until 25 December 2026 a search gave up after 9000 cells and was tried again in two halves through the nearest of
+     the level's P.via points. Round the trenches of the battery both could fail: 7 routes in 100 there came back as
+     "no way" after 8 to 20 ms, and the soldier who asked stood still. Now a search goes on until it is there. */
   P.path = (ax, az, bx, bz) => {
-    const p = search(ax, az, bx, bz); if (p || !P.via) return p;
-    const vs = P.via.slice().sort((u, v) => (Math.hypot(u[0] - ax, u[1] - az) + Math.hypot(u[0] - bx, u[1] - bz)) - (Math.hypot(v[0] - ax, v[1] - az) + Math.hypot(v[0] - bx, v[1] - bz)));
-    for (const v of vs) { const p1 = search(ax, az, v[0], v[1]); if (!p1) continue; const p2 = search(v[0], v[1], bx, bz); if (p2) return p1.concat(p2); }
-    return null;
+    if (!P.nav) return null; if (!area) areas(); { const s = nearestFree(nc(ax), nc(az), ax, az), g = nearestFree(nc(bx), nc(bz), bx, bz); if (s < 0 || g < 0 || area[s] !== area[g]) return null; }      // no way there: said at once
+    return search(ax, az, bx, bz);
   };
   function search(ax, az, bx, bz) {
     const nav = P.nav; if (!nav) return null;
     const s = nearestFree(nc(ax), nc(az), ax, az), g = nearestFree(nc(bx), nc(bz), bx, bz); if (s < 0 || g < 0) return null;
     state.fill(0); hLen = 0; const gi = g % NN, gj = (g / NN) | 0;
-    gs[s] = 0; came[s] = -1; state[s] = 1; push(s, 0); let found = false, steps = 0;
-    while (hLen && steps++ < 9000) {
+    gs[s] = 0; came[s] = -1; state[s] = 1; push(s, 0); let found = false;
+    while (hLen) {
       const n = pop(); if (state[n] === 2) continue; state[n] = 2; if (n === g) { found = true; break; }
       const i = n % NN, j = (n / NN) | 0;
       for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= NN || b >= NN) continue; const m = b * NN + a;
         if (nav[m] || state[m] === 2) continue; if (di && dj && (nav[j * NN + a] || nav[b * NN + i])) continue;
-        const c = gs[n] + (di && dj ? 1.414 : 1); if (state[m] === 1 && c >= gs[m]) continue; gs[m] = c; came[m] = n; state[m] = 1; push(m, c + Math.hypot(a - gi, b - gj)); }
+        const c = gs[n] + (di && dj ? 1.414 : 1); if (state[m] === 1 && c >= gs[m]) continue; gs[m] = c; came[m] = n; state[m] = 1; push(m, c + far[Math.abs(b - gj) * NN + Math.abs(a - gi)]); }
     }
     if (!found) return null;
     const raw = []; for (let n = g; n !== -1 && n !== s; n = came[n]) raw.push({ x: (n % NN + 0.5) * NS - NH, z: (((n / NN) | 0) + 0.5) * NS - NH });

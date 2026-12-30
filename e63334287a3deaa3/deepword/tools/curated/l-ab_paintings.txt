@@ -302,7 +302,7 @@ Peter Getting Out of Nick's Pool|peter getting out of nicks pool
 Garrowby Hill|garrowby hill hockney
 Hollywood Africans|hollywood africans basquiat
 Untitled (Skull)|untitled skull|basquiat skull
-Girl with Balloon|girl with a balloon|banksy balloon girl|love is in the bin
+Girl with Balloon|girl with a balloon|banksy balloon girl|love is in the bin|balloon girl
 Red Fuji|fine wind clear morning|south wind clear sky
 Sudden Shower over Shin-Ohashi|sudden shower over shin ohashi bridge
 Along the River During the Qingming Festival|qingming scroll|along the river during qingming festival
@@ -716,7 +716,7 @@ House of the Hanged Man
 Mardi Gras
 Café Terrace at Night
 The Night Café
-Vincent's Chair
+Vincent's Chair|van gogh's chair
 Gauguin's Chair
 The Yellow House
 Twelve Sunflowers in a Vase
@@ -2262,6 +2262,9 @@ A Friend in Need
 His Station and Four Aces
 Waterloo
 Edmond de Belamy
+The Singing Butler
+Chinese Girl|green lady
+A Sunday Afternoon on the Island of La Grande Jatte|sunday afternoon
 
 [drop]
 # Not school-safe.

@@ -2,13 +2,12 @@ list: mena
 # Curated answers for the list "mena" (bank file l-mena.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   361 | Name a country in the Middle East or North Africa
-# A closed set of 22: the Middle East in its usual sense (Egypt and Turkey to Iran, the Arabian Peninsula, Cyprus)
-# and North Africa as the UN draws it (Morocco, Algeria, Tunisia, Libya, Egypt, Sudan). Nineteen are on the said
-# list; the three that people rarely think of here are the gems.
-# Left out on purpose: Afghanistan and Pakistan (South and Central Asia; only the loose "Greater Middle East"
-# takes them in), Dubai and Abu Dhabi (emirates of the UAE, not countries), Western Sahara (a disputed territory),
-# Mauritania, Djibouti and Somalia (West and East Africa on most maps), Armenia, Azerbaijan and Georgia (the
-# Caucasus), Malta, Kurdistan.
+# A closed set of 27: the Middle East in its usual sense (Egypt and Turkey to Iran, the Arabian Peninsula, Cyprus),
+# North Africa as the UN draws it (Morocco, Algeria, Tunisia, Libya, Egypt, Sudan, Western Sahara), and the four
+# that the wider MENA lists take in (Afghanistan, Mauritania, Djibouti, Somalia). Twenty are on the said list; three
+# that people rarely think of here are the gems.
+# Left out on purpose: Pakistan (South Asia; only the loose "Greater Middle East" takes it in), Dubai and Abu Dhabi
+# (emirates of the UAE, not countries), Armenia, Azerbaijan and Georgia (the Caucasus), Malta, Kurdistan.
 # Then: node tools/curate.js check mena
 
 [said]
@@ -34,9 +33,7 @@ yemen
 algeria
 tunisia
 oman
-
-[lure]
-# None: on a set this small the clever picks (Qatar, Oman, Yemen) sit where they really fall on the said list.
+Afghanistan
 
 [gem]
 # Cyprus is in Western Asia, off the coast of Syria and Lebanon; Sudan is North Africa on the UN's map; Bahrain is
@@ -44,8 +41,6 @@ oman
 cyprus
 sudan
 bahrain
-
-[deep]
 
 [add]
 # Other names people type: the old name of Iran, the spelling of Iraq used in most other languages, the formal
@@ -78,7 +73,11 @@ tunisia|tunisie
 kuwait|koweit|state of kuwait
 qatar|state of qatar
 yemen|republic of yemen
-
-[drop]
-
-[show]
+Afghanistan|afganistan|afghanastan|afganastan
+Somalia|somolia|somallia
+iraq|irac
+kuwait|kuwate|quwait
+egypt|egpt
+iraq|iraqu
+united arab emirates|united arab emerits
+kuwait|cuwait

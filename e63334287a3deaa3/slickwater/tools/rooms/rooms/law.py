@@ -2,6 +2,7 @@
 the reception, a meeting room behind glass, Mr. Cole's own office, the library. 'lunch-rush' (js/story/m02.js) finds its places here as law.<name>."""
 from kit import *; from stuff import *; from grand import *; from art import hang, urn
 from front import *; from cloth import hanger, jacket, HANG
+from dress import umbrellas, newspaper, fedora, bell, flowers, portrait
 X0, X1 = -5.25, 5.25; H = 5.85; C0 = 4.3; UP = 4.6; C1 = 2.9; TOP = UP + C1; ZB = 11.0; ZE = 20.6; ZS = 17.3; XS = -2.2; ZF = 5.4; XC = -.7; LX = .6
 WAL = '#382a20'; WL2 = '#55402f'; MAR = '#cfc7b4'; DK = '#2f2f2a'; NAV = '#2b3a4a'
 def stiles(R, a, b, y=0, holes=(), h=1.95):   # the panelling's own frame: a rail at the floor and under the cap, a stile every step, the panels lying back between them
@@ -28,6 +29,40 @@ def bookwall(R, x, z, yaw, L, h=2.4, seed=1):   # law reports, floor to picture 
 def edesk(R, x, z, yaw, w=1.9, big=False):   # leather top, pedestals, brass
     with R.frame(x, 0, z, yaw):
         R.box(0, .74, 0, w, .05, .95, 'walnut', WL2, bevel=.012); R.box(0, .79, 0, w - .3, .004, .65, 'leather', '#1b2c21', bevel=0); [R.box(s * (w / 2 - .27), 0, 0, .46, .74, .84, 'walnut', WAL, bevel=.01) for s in (-1, 1)]; R.box(0, .2, .35, w - .9, .54, .03, 'walnut', WAL, bevel=0); [R.lathe([(.014, 0), (.014, .012), (0, .018)], s * (w / 2 - .27), .22 + i * .2, -.425, 'brass', '#c9a050', 6) for s in (-1, 1) for i in range(3)]; R.solid(0, 0, 0, w, .8, .95, 0, 'wood', cover=True); desk_lamp(R, -w / 2 + .3, .79, .2, .8)
+def pier(R, x, z, yaw, h, w=.5):   # a flat stone pier on the lobby wall, fluted, bronze at its foot and head, a stepped lamp of milk glass on it
+    with R.frame(x, 0, z, yaw):
+        R.box(0, 0, .085, w + .1, .3, .17, 'marble', '#23231f', bevel=.012); R.box(0, .3, .075, w + .05, .05, .15, 'brass', BRONZE, bevel=.008); R.box(0, .35, .05, w, h - .62, .1, 'marble', '#bdb39c', bevel=.01)
+        for i in range(5): R.box((i - 2) * w / 5.4, .42, .11, w / 11, h - .82, .035, 'marble', '#c9bfa8', bevel=.012)
+        for y, a, d in ((h - .3, .03, .15), (h - .22, .09, .19), (h - .13, .16, .24)): R.box(0, y, d / 2, w + a, .075, d, 'brass', BRONZE, bevel=.01)
+        for k, (a, d) in enumerate(((.2, .2), (.15, .235), (.1, .265))): R.box(0, 2.1 - k * .05, .1 + d / 4, a, .5 + k * .1, d / 2, 'paint', '#fff0d2', bevel=.008, glow=1.15)
+        R.box(0, 2.0 - .1, .19, .24, .09, .15, 'brass', BRONZE, bevel=.012); R.box(0, 2.68, .16, .24, .03, .12, 'brass', BRONZE, bevel=.008)
+        for t in (-1, 1): R.spot((0, 2.35 + t * .42, .34), (0, t, .25), 3.2, '#ffdfae', 110, .9, r=.06)
+def sunclock(R, x, y, z, yaw, r=.36):   # bronze rays round a pale dial: twenty to four, as it has been for a while
+    with R.frame(x, y, z, yaw):
+        for i in range(32):
+            a = 2 * PI * i / 32; q = r * (1.95 if i % 4 == 0 else 1.62 if i % 2 == 0 else 1.4); w = .022 if i % 2 else .034; c, s_ = math.cos(a), math.sin(a); P = lambda u, v, k: (c * u - s_ * v, s_ * u + c * v, k)
+            R.quad(P(r * .9, -w, .03), P(q, -w * .25, .012), P(q, w * .25, .012), P(r * .9, w, .03), 'brass', '#a5803f')
+        with R.upright(0, True): R.lathe([(0, .05), (r * .9, .05), (r * .92, .062), (r, .058), (r * 1.03, .03), (r * 1.03, 0)], 0, 0, 0, 'brass', BRONZE, 40)
+        im, d = pic(360, 360, '#efe6cf'); C = 180
+        for i in range(60): a = i * PI / 30; k = 26 if i % 5 == 0 else 9; d.line([C + 168 * math.sin(a), C - 168 * math.cos(a), C + (168 - k) * math.sin(a), C - (168 - k) * math.cos(a)], fill='#2a241b', width=7 if i % 5 == 0 else 3)
+        for a, k, w in ((3.667 * PI / 6, 92, 12), (40 * PI / 30, 140, 7)): d.line([C - 22 * math.sin(a), C + 22 * math.cos(a), C + k * math.sin(a), C - k * math.cos(a)], fill='#1b1712', width=w)
+        d.ellipse([C - 11, C - 11, C + 11, C + 11], fill='#8a6a3a'); k = r * .86; m = Image.new('L', im.size, 0); ImageDraw.Draw(m).ellipse([3, 3, 357, 357], fill=255); im = Image.composite(im, Image.new('RGB', im.size, '#7a5e33'), m)
+        R.decal(im, (-k, -k, .066), (k, -k, .066), (k, k, .066), (-k, k, .066), size=(180, 180), key='lawclock')
+def star(R, x, z, r):   # let into the floor: a ring and an eight-pointed star, black, green and brass
+    ring = lambda a, b, y, su, c: [R.poly([(x + u * math.cos(t), z + u * math.sin(t)) for u, t in ((a, i * PI / 18), (b, i * PI / 18), (b, (i + 1) * PI / 18), (a, (i + 1) * PI / 18))], y, su, c) for i in range(36)]
+    ring(r * .93, r, .003, 'marble', '#33332d'); ring(r * .905, r * .93, .003, 'brass', '#a5803f'); ring(r * .3, r * .325, .0045, 'brass', '#a5803f')
+    for i in range(8):
+        a = i * PI / 4; q = r * (.88 if i % 2 == 0 else .66); b = r * .3; P = lambda u, t: (x + u * math.cos(t), z + u * math.sin(t))
+        R.poly([P(b * .75, a - PI / 8), P(q, a), P(b * .75, a)], .0035, 'marble', '#5d6a5c'); R.poly([P(b * .75, a), P(q, a), P(b * .75, a + PI / 8)], .0035, 'marble', '#2c302a')
+    R.poly([(x + r * .3 * math.cos(i * PI / 12), z + r * .3 * math.sin(i * PI / 12)) for i in range(24)], .004, 'marble', '#c9b27e')
+def mailchute(R, x, z, yaw, top):   # letters dropped upstairs fall past here into the bronze box
+    with R.frame(x, 0, z, yaw):
+        R.box(0, .78, .15, .52, .95, .3, 'brass', BRONZE, bevel=.015, solid='metal'); R.box(0, 1.73, .13, .58, .06, .27, 'brass', '#a5803f', bevel=.012); R.box(0, .72, .14, .46, .06, .28, 'brass', '#6e5430', bevel=.01); R.box(0, 1.5, .302, .34, .05, .012, 'brass', '#2a2015', bevel=.003); R.box(0, 1.56, .31, .38, .02, .03, 'brass', '#a5803f', bevel=.004)
+        im, d = pic(260, 200, '#5e4726'); d.rectangle([6, 6, 254, 194], outline='#d9bd80', width=4); text(d, (130, 46), 'LETTERS', font('Oswald', 42), '#f0dcaa'); [text(d, (130, 96 + i * 34), t, font('PlayfairDisplay', 25), '#e6cf98') for i, t in enumerate(('collected daily', 'at five, or when', 'somebody asks'))]; wallpic(R, im, 0, 1.17, .3, .34, .26, 0, size=(130, 100))
+        [R.box(s_ * .13, 1.79, .05, .03, top - 1.79, .07, 'brass', BRONZE, bevel=.006) for s_ in (-1, 1)]; R.box(0, 1.79, .02, .24, top - 1.79, .02, 'paint', '#8f9a92', bevel=0); [R.box(0, y, .055, .3, .05, .09, 'brass', '#a5803f', bevel=.008) for y in (2.55, 3.35)]
+        for y, k, c in ((2.18, .1, '#ece4cf'), (3.02, -.2, '#dcc9a0')): R.box(.02 * k, y, .036, .17, .11, .004, 'paper', c, bevel=0, tilt=0)
+def ashstand(R, x, z):   # a bronze ashtray on a foot, sand in it
+    R.lathe([(.14, 0), (.145, .015), (.05, .035), (.022, .07), (.02, .56), (.035, .6), (.12, .64), (.135, .68), (.125, .68), (.11, .655), (0, .655)], x, 0, z, 'brass', BRONZE, 20); [R.cyl(x + a, .655, z + b, .005, .03, 'paper', '#e9e0cc', 6) for a, b in ((.03, .02), (-.04, .03), (.01, -.05))]
 def make():
     R = Room('law', at=(998.285, 5488.025, 3.05428), props=['garage', 'home', 'food'], h=TOP, name='Cole & Partners'); r = R.rng
     R.hole = dict(w=11.0, h=H); R.inside = (np.array([X0 + .05, .05, .35]), np.array([X1 - .05, TOP - .05, ZE - .05])); R.probe = (0, 2.0, 5.0)
@@ -44,7 +79,15 @@ def make():
         for x in (-2.3, 2.3): R.lathe([(.42, -.06), (.36, -.16), (.2, -.22), (0, -.24)], x, C0, z, 'paint', '#fff2d6', 20, glow=1.4); R.lathe([(.46, 0), (.46, -.07), (.41, -.08)], x, C0, z, 'brass', BRONZE, 20); R.spot((x, C0 - .26, z), (0, -1, 0), 17, '#ffe6bd', 82, .8, r=.2)
     dx, dz = -2.7, 6.3; R.box(dx, 0, dz, 2.8, 1.05, .6, 'marble', '#5a564a', bevel=.01, solid='stone', cover=True); R.box(dx, 1.05, dz, 2.95, .05, .75, 'marble', DK, bevel=.012); R.box(dx, .35, dz - .305, 2.2, .4, .02, 'brass', BRONZE, bevel=.004); desk_lamp(R, dx - 1.1, 1.1, dz, 1.8); R.box(dx + .3, 1.1, dz, .42, .03, .3, 'paper', '#efe6cf', yaw=.1, bevel=0); R.prop('dining_chair_02', dx, 0, dz + .85, PI + .2); R.box(dx - .3, 1.1, dz + .12, .4, .28, .04, 'plastic', '#1c1e20', bevel=.01)
     im, d = pic(520, 640, '#17160f'); d.rectangle([10, 10, 510, 630], outline='#b08a44', width=6); text(d, (260, 60), 'DIRECTORY', font('PlayfairDisplay', 46), '#e6cf98'); [(text(d, (50, 140 + i * 66), a, font('Oswald', 32), '#e9e2cf', 'lm'), text(d, (470, 140 + i * 66), b, font('Oswald', 32), '#e6cf98', 'rm')) for i, (a, b) in enumerate((('Umbrella Futures', '2'), ('Harbor Buttons, Wholesale', '3'), ('Temporarily Permanent Staff', '4'), ('Silence, please', '5'), ('Cole & Partners', '6'), ('Also Cole & Partners', '7'), ('The view', '18')))]; picture(R, im, 3.6 + .7, 2.0, ZB, 1.05, 1.3, PI, frame='#8a6a34', mat=0, surf='brass', size=(260, 320))
-    [(R.box(x, .4, 3.0, .75, .1, 2.2, 'leather', '#3a2a1f', bevel=.03), R.box(x, 0, 3.0, .6, .4, 2.0, 'walnut', WAL, bevel=.01), R.solid(x, 0, 3.0, .75, .5, 2.2, 0, 'wood', cover=True)) for x in (4.6,)]; [R.prop('potted_plant_01', x, 0, z, a, s=1.0) for x, z, a in ((-4.75, .95, 0), (4.75, .85, 2), (4.7, 5.0, 1))]; hang(R, 'city', X1, 2.35, 7.6, 3.0, 1.5, -PI / 2, 31, 'gilt', label=False); ropes(R, [(-1.1, 6.1), (-1.1, 4.2)]); ropes(R, [(1.1, 6.1), (1.1, 4.2)]); R.poly([(-1.0, .4), (1.0, .4), (1.0, 3.6), (-1.0, 3.6)], .008, 'carpet', '#2f3a34')
+    [(R.box(x, .4, 3.0, .75, .1, 2.2, 'leather', '#3a2a1f', bevel=.03), R.box(x, 0, 3.0, .6, .4, 2.0, 'walnut', WAL, bevel=.01), R.solid(x, 0, 3.0, .75, .5, 2.2, 0, 'wood', cover=True)) for x in (4.6,)]; [R.prop('potted_plant_01', x, 0, z, a, s=1.0) for x, z, a in ((-4.75, .95, 0), (4.75, .85, 2), (4.75, 10.45, 1))]; hang(R, 'city', X1, 2.35, 5.5, 2.6, 1.4, -PI / 2, 31, 'gilt', label=False); ropes(R, [(-1.1, 6.1), (-1.1, 4.2)]); ropes(R, [(1.1, 6.1), (1.1, 4.2)]); R.poly([(-1.0, .4), (1.0, .4), (1.0, 3.6), (-1.0, 3.6)], .008, 'carpet', '#2f3a34')
+    for z in (3.6, 7.4): pier(R, X0, z, PI / 2, C0 - .22); pier(R, X1, z, -PI / 2, C0 - .22)
+    for x, yw in ((X0, PI / 2), (X1, -PI / 2)):   # a black foot to the walls, a bronze line at the top of the stone
+        for a, b in ((.32, 3.3), (3.9, 7.1), (7.7, ZB)):
+            with R.frame(x, 0, (a + b) / 2, yw): R.box(0, 0, .02, b - a, .16, .04, 'marble', '#1d1d1a', bevel=.008); R.box(0, C0 - .5, .014, b - a, .05, .028, 'brass', BRONZE, bevel=.006)
+    for a, b in ((X0, fs[0] - .06), (fs[1] + .06, LX - .75), (LX + .75, 2.75 - .7), (2.75 + .7, X1)): R.box((a + b) / 2, 0, ZB - .02, b - a, .16, .04, 'marble', '#1d1d1a', bevel=.008)
+    R.box(0, C0 - .5, ZB - .014, X1 - X0, .05, .028, 'brass', BRONZE, bevel=.006); sunclock(R, -1.65, 2.85, ZB, PI); star(R, .2, 8.0, 1.25); mailchute(R, X1, 9.0, -PI / 2, C0)
+    for i, (z, hat) in enumerate(((4.55, 'grey'), (5.5, 'bald'), (6.45, 'none'))): picture(R, portrait(('J. COLE', 'ALSO COLE', 'PARTNER')[i], ('1911 - 1934', '1934 - 1952', 'name withheld')[i], 40 + i * 7, hat, ('#6a5a44', '#5c5648', '#665240')[i]), X0, 2.3, z, .62, .82, PI / 2, frame='#8a6a34', mat=.0, surf='brass', size=(150, 198))
+    umbrellas(R, 1.75, .72, seed=4); ashstand(R, 1.62, ZB - .32); newspaper(R, 4.58, .5, 3.55, 1.2, 'LAWYER WINS, SOMEHOW'); fedora(R, 4.62, .5, 2.35, .6, '#54493a'); bell(R, dx + .75, 1.1, dz - .12); flowers(R, dx + 1.15, 1.1, dz + .08, 1.05, '#efe6da', n=13, seed=6)
     camera(R, 'cam0', X1 - .1, 3.4, .8, -.6); lift(R, LX, ZB, (0, UP)); x2 = 2.75   # the other lift: doors, a sign, no hope
     [R.box(x2 + s * .27, .01, ZB - .01, .545, 2.18, .03, 'brass', BRONZE, bevel=.004) for s in (-1, 1)]; [R.box(x2 + s * .62, 0, ZB - .02, .14, 2.3, .06, 'marble', '#3a3a34', bevel=.008) for s in (-1, 1)]; R.box(x2, 2.2, ZB - .02, 1.38, .2, .07, 'marble', '#3a3a34', bevel=.008); wallpic(R, sign(240, 170, '#f2e6a8', [('RESTING', 'Oswald', '#222222', .3, .24), ('since March', 'PlayfairDisplay', '#222222', .62, .14), ('use the other one', 'PlayfairDisplay', '#222222', .83, .1)], '#222222'), x2, 1.55, ZB - .03, .5, .36, PI, size=(120, 85))
     door(R, 'stairs', sum(fs) / 2, ZB + .06, PI, .9, 2.1, 'steel', '#5a615c', side=-1, sign=sign(200, 60, '#26402f', [('STAIRS', 'Oswald', '#f2ead8', .52, .6)])); exitsign(R, sum(fs) / 2, 2.45, ZB, PI)

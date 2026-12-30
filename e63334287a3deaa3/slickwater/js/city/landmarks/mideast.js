@@ -75,7 +75,7 @@
   S('lobbyBz', { wall: '#3b3027', mu: '#4a3b2c' }, 'lobby');
   S('shop', { kind: 1, bay: 4.2, fh: 4.6, w: 3.7, h: 3.7, sill: 0.45, n: 1, dep: 0.2, px: 1, py: 1, fr: 0.09, tex: 'stucco', wall: '#403d39', mu: '#7c7568', bl: 0, e: 0, lit: 2.2, f0: 0.07, grit: 0.3 });
   S('clothR', { kind: 0, tex: 'stucco', wall: '#a01f25', rough: 0.9, grit: 0.2 }); S('clothB', { wall: '#1f3264' }, 'clothR'); S('clothW', { wall: '#e8e5dc' }, 'clothR'); S('clothG', { wall: '#1e4a33' }, 'clothR'); S('clothK', { wall: '#1c1b1d' }, 'clothR'); S('clothY', { wall: '#d7b44c' }, 'clothR');
-  S('hedge', { kind: 0, tex: 'lawn', wall: '#3a5226', rough: 0.95 }); S('soil', { kind: 0, tex: 'dirt', wall: '#5b4a3a', rough: 1 });
+  S('hedge', { leaf: 1, kind: 0, tex: 'lawn', wall: '#3a5226', rough: 0.95 }); S('soil', { kind: 0, tex: 'dirt', wall: '#5b4a3a', rough: 1 });
   S('blooms', { kind: 0, tex: 'meadow', wall: '#c8475a', rough: 0.9 }); S('bloomsY', { wall: '#e0b63e' }, 'blooms');
   S('pool', { kind: 0, tex: 'stucco', wall: '#2c4648', rough: 0.06, grit: 0.12 });
   S('granP', { kind: 0, tex: 'stone', wall: '#b39f94', jw: 2.4, jh: 1.6, rough: 0.75 });
@@ -404,7 +404,7 @@
     detail: function (k) {
       k.box(821.6, -899, 65.6, 15.6, 0.06, 0.16, 'pave', { plain: true }); k.box(840.4, -908.8, 28, 4.2, 0.06, 0.16, 'pave', { plain: true });
       E.front(k, 's', 812, -907.15); E.pane(k, -4.6, 4.6, 0.1, 8.6, 0.08, 'walGr'); E.canopy(k, 0, 10, 4.5, 4.4, 'p432P', { t: 0.4 }); E.doors(k, 0, 3.4, 3, 'glassDoor', 0.14);
-      k.at(); [832, 839, 846].forEach(function (x) { E.planter(k, x, -901, 3, 3, 0.6, 'p432P'); k.tube([[x, 0.6, -901], [x + 0.2, 6.4, -901]], [0.13, 0.05], 5, 'soil'); [[0, 6.2, 1.9], [0.9, 5, 1.4], [-0.9, 5.3, 1.4]].forEach(function (c) { k.lathe(x + c[0], -901 + c[0] * 0.5, [[0, c[1] - c[2]], [c[2], c[1] - c[2] * 0.2], [c[2] * 0.7, c[1] + c[2] * 0.6], [0, c[1] + c[2]]], 7, 'hedge'); }); });
+      k.at(); [832, 839, 846].forEach(function (x) { E.planter(k, x, -901, 3, 3, 0.6, 'p432P'); k.tree('locust', x, 0.6, -901, 8); });
     }
   });
 })();

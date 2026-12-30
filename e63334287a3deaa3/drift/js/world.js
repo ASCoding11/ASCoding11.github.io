@@ -42,16 +42,30 @@
   // a cone or post built from rings, so its bands have hard edges: [height, radius, colour of the ring above]
   const bands = (L, n, e) => { const G = []; for (let i = 0; i < L.length - 1; i++) { const [y0, r0, c] = L[i], [y1, r1] = L[i + 1]; G.push(MK.paint(new T.CylinderGeometry(r1, r0, y1 - y0, n, 1, i < L.length - 2).deleteAttribute('uv').translate(0, (y0 + y1) / 2, 0), c, { e: e || 0 })); } return G; };
 
+  // how each place fences itself off for a race: kind of barrier, its colours (changing every 2^run lengths), gantry steel and arch colours
+  const RACEKIT = {
+    lot: { kind: 'water', cols: ['#d8392c', '#e9e7e0'], run: 0, steel: '#c3c9d0', arch: ['#2a7fc0', '#e0a522', '#2f9e62'] },
+    dock: { kind: 'concrete', cols: ['#e8b21c', '#22242a'], run: 0, steel: '#b8452c', arch: ['#2f6c8f', '#e0a522', '#b8452c'] },
+    ring: { kind: 'concrete', cols: ['#d8392c', '#e9e7e0'], run: 0, steel: '#c3c9d0', arch: ['#2a7fc0', '#e0a522', '#2f9e62'] },
+    pass: { kind: 'water', cols: ['#e8501a', '#e9e7e0'], run: 0, steel: '#8d949c', arch: ['#e8501a', '#e8501a', '#e8501a'] },
+    city: { kind: 'water', cols: ['#2b3a8f', '#8f2b7a'], run: 2, glow: ['#35e6ff', '#ff3db4'], steel: '#3a4152', arch: ['#5a2b8f', '#1c6d8f', '#8f2b5a'] },
+    lake: { kind: 'ice', cols: ['#2f6fb4', '#c9342a'], run: 3, steel: '#46607a', arch: ['#2f6fb4', '#c9342a', '#2f9e62'] }
+  };
+  const ADS = [['SLIDE SQUAD', '#ff5a1f', '#ffffff'], ['SIDEWAYS TEA', '#2f9e62', '#ffffff'], ['PLUM TYRES', '#5b2d91', '#ffffff'], ['HOT HANDBRAKE', '#f2c230', '#15171c'], ['OXBOW OIL', '#1f6fb8', '#ffffff'], ['KETTLE RING', '#15171c', '#f2c230']];
+
+  // Low graphics in a race: a box with only the faces that can be seen (0, 1 the sides, 2 the top, 3 underneath, 4, 5 the ends)
+  const keep = (g, ix) => { const a = g.index.array; g.setIndex(ix.map((i) => a[i])); };
+
   class World {
-    constructor(renderer, id, q) {
-      this.id = id; this.q = q; this.time = 0; this.def = DR.placeOf(id); this.env = DR.envOf(id); this.L = LOOK[id]; this.night = !!this.def.night; this.scene = new T.Scene(); this.keep = []; this.std = new Map(); this.uv = new Map(); this.halos = []; this.pools = []; this.paint = []; this.anim = []; this.cones = []; this.signs = []; this.R = rnd(DR.hash(id)); this.own(this.wm = this.lam({}));
+    constructor(renderer, id, q, race) {
+      this.race = race || null; this.id = id; this.q = q; this.time = 0; this.def = DR.placeOf(id); this.env = DR.envOf(id); this.L = LOOK[id]; this.night = !!this.def.night; this.scene = new T.Scene(); this.keep = []; this.std = new Map(); this.uv = new Map(); this.halos = []; this.pools = []; this.paint = []; this.anim = []; this.cones = []; this.signs = []; this.R = rnd(DR.hash(id)); this.own(this.wm = this.lam({}));
       const L = this.L, s = this.scene; s.fog = new T.Fog(MK.linear ? new T.Color(L.fog).convertSRGBToLinear() : L.fog, L.near, L.far);
       s.environment = MK.env(renderer, L.env); this.own(s.environment);
       const h = new T.HemisphereLight(new T.Color(L.hs).convertSRGBToLinear(), new T.Color(L.hg).convertSRGBToLinear(), L.hi); s.add(h);
       const d = this.sun = new T.DirectionalLight(new T.Color(L.sunC).convertSRGBToLinear(), L.sunI); this.sunDir = new V3(...L.sun).normalize(); s.add(d, d.target);
       if (q > 0 && !this.night) { d.castShadow = true; const z = q > 1 ? 2048 : 1024, r = 44; d.shadow.mapSize.set(z, z); Object.assign(d.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 10, far: 260 }); d.shadow.bias = -0.0006; d.shadow.normalBias = 0.06; }
       if (this.night) { const h = this.head = new T.SpotLight(new T.Color('#fff0cf').convertSRGBToLinear(), 5, 70, 0.50, 0.75, 1); s.add(h, h.target); }
-      this.sky(); this[id](); this.clips(); this.finish();
+      this.sky(); this[id](); if (race) this.raceDress(race); else this.clips(); this.finish();
       renderer.toneMappingExposure = L.exp;
     }
     own(x) { this.keep.push(x); return x; }
@@ -64,9 +78,9 @@
     gmat(map, o) {
       const m = new T.MeshLambertMaterial({ map, vertexColors: true }); m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n { vec3 mm = texture2D(map, vMapUv * 0.113 + 0.31).rgb; float ml = dot(mm, vec3(0.333)); ' + (this.q ? 'vec3 m2 = texture2D(map, vMapUv * 0.029 + 0.7).rgb;' : 'vec3 m2 = mm;') + ' diffuseColor.rgb *= 0.55 + 0.45 * clamp(ml / max(0.001, ' + (o && o.avg || 0.08).toFixed(3) + '), 0.4, 1.8) * clamp(dot(m2, vec3(0.333)) / ' + (o && o.avg || 0.08).toFixed(3) + ', 0.6, 1.5); }'); }; m.customProgramCacheKey = () => 'ssg' + (this.q > 0) + (o && o.avg); this.own(m); return m;
     }
-    put(g, cast) { g.computeBoundingBox(); const b = g.boundingBox, k = (cast ? 'c' : 'n') + Math.round((b.min.x + b.max.x) / 180) + ',' + Math.round((b.min.z + b.max.z) / 180); if (!this.std.has(k)) this.std.set(k, []); this.std.get(k).push(g); return g; }
-    box(w, h, d, x, y, z, c, o) { o = o || {}; const g = o.r ? MK.box(w, h, d, o.r) : new T.BoxGeometry(w, h, d).deleteAttribute('uv'); this.put(MK.at(MK.paint(g, c, { r: 0.9, e: o.e || 0 }), x, y + h / 2, z, o.rx || 0, o.a || 0, o.rz || 0), o.cast !== false && !o.e); }
-    cyl(r0, r1, h, x, y, z, c, o) { o = o || {}; const g = new T.CylinderGeometry(r1, r0, h, o.n || 10).deleteAttribute('uv'); this.put(MK.at(MK.paint(g, c, { r: 0.9, e: o.e || 0 }), x, y + h / 2, z, o.rx || 0, 0, o.rz || 0), o.cast !== false && !o.e); }
+    put(g, cast, own) { g.computeBoundingBox(); const b = g.boundingBox, k = (cast && !(this.race && !this.q && /^(lot|pass|lake|city)$/.test(this.id)) /* Low has no shadows, so these races skip the casting and plain split and spend fewer draw calls */ ? 'c' : 'n') + (own || (this.race && !this.q && this.id === 'pass' ? 'all' /* cut up by where you are looking instead: see slice() */ : Math.round((b.min.x + b.max.x) / 180) + ',' + Math.round((b.min.z + b.max.z) / 180))); if (!this.std.has(k)) this.std.set(k, []); this.std.get(k).push(g); return g; }
+    box(w, h, d, x, y, z, c, o) { o = o || {}; const g = o.r ? MK.box(w, h, d, o.r) : new T.BoxGeometry(w, h, d).deleteAttribute('uv'); if (o.f) keep(g, o.f.flatMap((f) => [0, 1, 2, 3, 4, 5].map((i) => f * 6 + i))); this.put(MK.at(MK.paint(g, c, { r: 0.9, e: o.e || 0 }), x, y + h / 2, z, o.rx || 0, o.a || 0, o.rz || 0), o.cast !== false && !o.e); }
+    cyl(r0, r1, h, x, y, z, c, o) { o = o || {}; const g = new T.CylinderGeometry(r1, r0, h, o.n || 10).deleteAttribute('uv'); if (o.tris) g.setIndex(Array.from(g.index.array.slice(0, o.tris * 3))); this.put(MK.at(MK.paint(g, c, { r: 0.9, e: o.e || 0 }), x, y + h / 2, z, o.rx || 0, 0, o.rz || 0), o.cast !== false && !o.e); }
     tex(kind, g) { if (!this.uv.has(kind)) this.uv.set(kind, []); this.uv.get(kind).push(g); }
     halo(x, y, z, s, c, a) { this.halos.push([x, y, z, s, ...MK.rgb(c), a == null ? 0.7 : a]); }
     pool(x, y, z, r, c, a) { this.pools.push([x, y, z, r, c, a == null ? 0.5 : a]); }
@@ -91,7 +105,7 @@
     /* ---------- grounds ---------- */
     plane(w, d, x, z, m, s, y) { const g = this.own(new T.PlaneGeometry(w, d, 8, 8)); g.rotateX(-PI / 2); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * w / s, u.getY(i) * d / s); tint(g, '#ffffff'); const me = new T.Mesh(g, m); me.position.set(x, y || 0, z); me.receiveShadow = true; this.scene.add(me); return me; }
     line(x0, z0, x1, z1, w, c, y) { const dx = x1 - x0, dz = z1 - z0, l = Math.hypot(dx, dz); this.paint.push(flat((x0 + x1) / 2, y || 0.012, (z0 + z1) / 2, w, l, Math.atan2(dx, dz), c || '#e9e9e2', [0.02, 0.02, 0.2, 0.2])); }
-    arrows(every, c, lat) { const E = this.env, n = Math.floor(E.len / every); for (let i = 0; i < n; i++) { const o = E.at((i + 0.5) * E.len / n, lat || 0); this.paint.push(flat(o.x, o.y + 0.014, o.z, 2.6, 3.4, o.h + PI, c || '#e9e9e2', [0.5, 0, 1, 0.5])); } }
+    arrows(every, c, lat) { if (this.race) return; const E = this.env, n = Math.floor(E.len / every); for (let i = 0; i < n; i++) { const o = E.at((i + 0.5) * E.len / n, lat || 0); this.paint.push(flat(o.x, o.y + 0.014, o.z, 2.6, 3.4, o.h + PI, c || '#e9e9e2', [0.5, 0, 1, 0.5])); } }
     finishPaint() {
       if (!this.paint.length) return; const r = rnd(8);
       const c = canvas(256, 256, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 128, 128, 128); g.globalCompositeOperation = 'source-over'; g.fillRect(0, 0, 0, 0); g.beginPath(); for (const y of [0, 46]) { g.moveTo(134, 128 + 62 + y); g.lineTo(192, 128 + 20 + y); g.lineTo(250, 128 + 62 + y); g.lineTo(250, 128 + 88 + y - 4); g.lineTo(192, 128 + 46 + y - 4); g.lineTo(134, 128 + 88 + y - 4); g.closePath(); } g.fill(); g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.5})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 3, 1 + r() * 3); } });
@@ -139,10 +153,10 @@
       this.cm = new T.InstancedMesh(this.own(g), this.wm, Math.max(1, C.length)); this.cm.castShadow = true; this.cm.frustumCulled = false; this.cst = C.map(() => ({ w: 0, hit: -9 })); this.cc = [new T.Color('#ff5a1f').convertSRGBToLinear(), new T.Color('#35d6a4').convertSRGBToLinear()]; C.forEach((c, i) => { this.cm.setColorAt(i, this.cc[0]); }); this.scene.add(this.cm); this.placeClips(0, true);
       for (const c of C) this.pool(c.x, c.y + 0.02, c.z, 1.7, '#ff7a3a', this.night ? 0.55 : 0.28);
     }
-    clipHit(i) { const s = this.cst[i]; if (s) { s.w = 1; s.hit = this.time; this.cm.setColorAt(i, this.cc[1]); this.cm.instanceColor.needsUpdate = true; } }
-    placeClips(dt, all) { const m = this._m || (this._m = new T.Matrix4()), e = this._e || (this._e = new T.Euler()), q = this._q || (this._q = new T.Quaternion()), p = this._p || (this._p = new V3()), one = this._1 || (this._1 = new V3(1, 1, 1)); let ch = all; this.env.clips.forEach((c, i) => { const s = this.cst[i]; if (s.hit > 0 && this.time - s.hit > 9) { s.hit = -9; this.cm.setColorAt(i, this.cc[0]); this.cm.instanceColor.needsUpdate = true; } if (s.w > 0 || all) { s.w = Math.max(0, s.w - dt * 0.7); e.set(Math.sin(this.time * 17) * s.w * s.w * 0.7, c.h, Math.sin(this.time * 14 + 1) * s.w * s.w * 0.6); m.compose(p.set(c.x, c.y, c.z), q.setFromEuler(e), one); this.cm.setMatrixAt(i, m); ch = true; } }); if (ch) this.cm.instanceMatrix.needsUpdate = true; }
+    clipHit(i) { const s = this.cst && this.cst[i]; if (s) { s.w = 1; s.hit = this.time; this.cm.setColorAt(i, this.cc[1]); this.cm.instanceColor.needsUpdate = true; } }
+    placeClips(dt, all) { if (!this.cm) return; const m = this._m || (this._m = new T.Matrix4()), e = this._e || (this._e = new T.Euler()), q = this._q || (this._q = new T.Quaternion()), p = this._p || (this._p = new V3()), one = this._1 || (this._1 = new V3(1, 1, 1)); let ch = all; this.env.clips.forEach((c, i) => { const s = this.cst[i]; if (s.hit > 0 && this.time - s.hit > 9) { s.hit = -9; this.cm.setColorAt(i, this.cc[0]); this.cm.instanceColor.needsUpdate = true; } if (s.w > 0 || all) { s.w = Math.max(0, s.w - dt * 0.7); e.set(Math.sin(this.time * 17) * s.w * s.w * 0.7, c.h, Math.sin(this.time * 14 + 1) * s.w * s.w * 0.6); m.compose(p.set(c.x, c.y, c.z), q.setFromEuler(e), one); this.cm.setMatrixAt(i, m); ch = true; } }); if (ch) this.cm.instanceMatrix.needsUpdate = true; }
     /* ---------- cones you can send flying ---------- */
-    coneSet(list) { const g = MK.join([MK.paint(new T.BoxGeometry(0.46, 0.05, 0.46).deleteAttribute('uv').translate(0, 0.025, 0), '#e8501a'), ...bands([[0.05, 0.17, '#ff5a1f'], [0.27, 0.125, '#fbf6ea'], [0.45, 0.085, '#ff5a1f'], [0.71, 0.032, '#ff5a1f']], 10, 0.08)]); this.cones = list.map((p) => ({ x: p[0], z: p[1], y: 0, hx: p[0], hz: p[1], vx: 0, vy: 0, vz: 0, rx: 0, rz: 0, wx: 0, wz: 0, on: false, t: 0 })); this.coneM = new T.InstancedMesh(this.own(g), this.wm, list.length); this.coneM.castShadow = true; this.coneM.frustumCulled = false; this.scene.add(this.coneM); this.drawCones(0, true); }
+    coneSet(list) { if (this.race) return; const g = MK.join([MK.paint(new T.BoxGeometry(0.46, 0.05, 0.46).deleteAttribute('uv').translate(0, 0.025, 0), '#e8501a'), ...bands([[0.05, 0.17, '#ff5a1f'], [0.27, 0.125, '#fbf6ea'], [0.45, 0.085, '#ff5a1f'], [0.71, 0.032, '#ff5a1f']], 10, 0.08)]); this.cones = list.map((p) => ({ x: p[0], z: p[1], y: 0, hx: p[0], hz: p[1], vx: 0, vy: 0, vz: 0, rx: 0, rz: 0, wx: 0, wz: 0, on: false, t: 0 })); this.coneM = new T.InstancedMesh(this.own(g), this.wm, list.length); this.coneM.castShadow = true; this.coneM.frustumCulled = false; this.scene.add(this.coneM); this.drawCones(0, true); }
     kick(x, z, vx, vz) { let n = 0; for (const c of this.cones) { const dx = c.x - x, dz = c.z - z, d = dx * dx + dz * dz; if (d > 1.7 || c.y > 1) continue; const v = Math.hypot(vx, vz); if (v < 1) continue; const l = Math.sqrt(d) || 1; c.vx = vx * 0.75 + dx / l * 3; c.vz = vz * 0.75 + dz / l * 3; c.vy = 1.5 + v * 0.16; c.wx = (Math.random() - 0.5) * 16; c.wz = (Math.random() - 0.5) * 16; if (!c.on || c.t > 0.4) n++; c.on = true; c.t = 0; } return n; }
     drawCones(dt, all) { if (!this.coneM) return; const m = this._m || (this._m = new T.Matrix4()), e = this._e2 || (this._e2 = new T.Euler()), q = this._q2 || (this._q2 = new T.Quaternion()), p = this._p2 || (this._p2 = new V3()), one = this._12 || (this._12 = new V3(1, 1, 1)); let ch = all; this.cones.forEach((c, i) => { if (c.on) { c.t += dt; c.vy -= 14 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; c.rx += c.wx * dt; c.rz += c.wz * dt; if (c.y < 0.12) { c.y = 0.12; if (c.vy < -2) { c.vy *= -0.35; c.wx *= 0.6; } else c.vy = 0; const k = Math.exp(-3 * dt); c.vx *= k; c.vz *= k; c.wx *= k; c.wz *= k; c.rx += (1.45 * Math.sign(c.rx || 1) - c.rx) * Math.min(1, dt * 4); } if (c.t > 14) Object.assign(c, { x: c.hx, z: c.hz, y: 0, rx: 0, rz: 0, vx: 0, vy: 0, vz: 0, on: false }); } if (c.on || all || c.t > 14) { if (c.t > 14) c.t = 0; e.set(c.rx, 0, c.rz); m.compose(p.set(c.x, c.y, c.z), q.setFromEuler(e), one); this.coneM.setMatrixAt(i, m); ch = true; } }); if (ch) this.coneM.instanceMatrix.needsUpdate = true; }
 
@@ -170,11 +184,13 @@
       const cs = []; const E = this.env; for (let s = 6; s < E.len; s += 13) for (const l of [7.6, -7.6]) { const o = E.at(s, l); if (Math.abs(o.x) > 20) cs.push([o.x, o.z]); } this.coneSet(cs);
     }
     grassTex(a, b) { return canvas(512, 512, (g, w, h) => { const r = rnd(21); g.fillStyle = a; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) blot(g, 80 + r() * 350, 80 + r() * 350, 40 + r() * 70, 'rgba(40,70,20,A)', 0.10); for (let i = 0; i < 16000; i++) { g.fillStyle = r() < 0.5 ? b : r() < 0.5 ? '#ffffff' : a; g.globalAlpha = r() < 0.5 ? 0.28 : 0.08; g.fillRect(r() * w, r() * h, 1.4, 3 + r() * 3); } g.globalAlpha = 1; }); }
-    tyres(x, z, R) { const n = Math.round(R * 5.2), geo = this._ty || (this._ty = MK.paint(new T.TorusGeometry(0.30, 0.14, 6, 12).deleteAttribute('uv').rotateX(PI / 2), '#1d1e22')); for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = i / n * 2 * PI; const g = geo.clone(); if (k === 3 || k === 1) MK.paint(g, i % 2 ? '#e8e4da' : '#d9472b'); this.put(MK.at(g, x + Math.sin(a) * (R - 0.42), 0.14 + k * 0.26, z + Math.cos(a) * (R - 0.42)), k === 3); } this.cyl(R - 0.8, R - 0.8, 0.7, x, 0, z, '#2b2d31', { n: 16 }); }
+    tyres(x, z, R) { const n = Math.round(R * 5.2), geo = this._ty || (this._ty = MK.paint(new T.TorusGeometry(0.30, 0.14, 6, 12).deleteAttribute('uv').rotateX(PI / 2), '#1d1e22')); // on Low in a race the tube's faces that only look into the tyre above or below (or the ground) are left out
+      const cut = (up) => { const g = geo.clone(); keep(g, Array.from({ length: g.index.count }, (_, i) => i).filter((i) => { const j = Math.floor(i / 72); return j !== 1 && !(up && j === 4); })); return g; }, lite = this.race && !this.q && (this._tyl || (this._tyl = [cut(true), cut(false)]));
+      for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = i / n * 2 * PI; const g = (lite ? lite[k === 3 ? 1 : 0] : geo).clone(); if (k === 3 || k === 1) MK.paint(g, i % 2 ? '#e8e4da' : '#d9472b'); this.put(MK.at(g, x + Math.sin(a) * (R - 0.42), 0.14 + k * 0.26, z + Math.cos(a) * (R - 0.42)), k === 3, lite && 't' + Math.sign(x)); } this.cyl(R - 0.8, R - 0.8, 0.7, x, 0, z, '#2b2d31', { n: 16 }); }
     fence(B, c) { const [x0, x1, z0, z1] = B, t = 0.5, h = 0.95; const run = (w, d, x, z) => { this.box(w, h, d, x, 0, z, c); this.box(w > d ? w : 0.06, 0.06, w > d ? 0.06 : d, x, 2.1, z, '#8f969c', { cast: false }); }; run(x1 - x0 + 1, t, 0, z0 - t / 2); run(x1 - x0 + 1, t, 0, z1 + t / 2); run(t, z1 - z0, x0 - t / 2, 0); run(t, z1 - z0, x1 + t / 2, 0); for (let x = x0; x <= x1; x += 6) for (const z of [z0 - 0.25, z1 + 0.25]) this.box(0.08, 1.2, 0.08, x, h, z, '#8f969c', { cast: false }); for (let z = z0; z <= z1; z += 6) for (const x of [x0 - 0.25, x1 + 0.25]) this.box(0.08, 1.2, 0.08, x, h, z, '#8f969c', { cast: false }); }
     house(x, z, y, c, roof, k) { const w = 11 * k, d = 9 * k, h = 5.6 * k; this.box(w, h, d, x, y, z, c, { cast: false }); const s = new T.CylinderGeometry(0.01, d * 0.72, 3.4 * k, 4, 1).deleteAttribute('uv'); this.put(MK.at(MK.paint(s, roof), x, y + h + 1.7 * k, z, 0, PI / 4, 0, 1.25, 1, 1), false); for (const i of [-1, 1]) for (const v of [0.24, 0.62]) this.box(1.5 * k, 1.3 * k, 0.1, x + i * w * 0.27, y + h * v, z + d / 2, this.night ? '#ffd68a' : '#5c7386', { cast: false, e: this.night ? 1.2 : 0 }); }
     hills(R, n, cols, h0, h1, y) { const r = rnd(41); for (let i = 0; i < n; i++) { const a = i / n * 2 * PI + r() * 0.3, w = 150 + r() * r() * 260; this.put(MK.at(MK.hill(i + 2, { w, h: lerp(h0, h1, r() * r()), d: 90 + r() * 60, low: cols[0], top: cols[1], lite: true }), Math.sin(a) * (R + r() * 70), (y || 0) - 3, Math.cos(a) * (R + r() * 70), 0, a), false); } }
-    parked(list) { const ks = ['hatch', 'suv', 'sedan', 'van', 'compact', 'pickup'], cs = ['#c9ced4', '#7a2f35', '#2f4d73', '#3c4048', '#dadfe2', '#6b7d5a'], W = {}; list.forEach((p, i) => { const k = ks[i % ks.length], m = MK.car({ kind: k, paint: cs[(i * 5) % 6], detail: 0 }), a = p[2] == null ? (i % 2 ? 0 : PI) : p[2]; const G = [m.geo, m.tail]; for (const w of m.wheels) { const key = w.r + ',' + w.w, wg = W[key] || (W[key] = MK.wheel({ r: w.r, w: w.w, detail: 0, rim: 'steel', sides: 1 })); G.push(MK.at(wg.clone(), w.x, w.y, w.z, 0, w.x < 0 ? PI : 0)); } this.put(MK.at(MK.join(G), p[0], 0, p[1], 0, a), true); this.env.parkedDone || this.env.add({ t: 'car', x: p[0], z: p[1], w: 1.9, d: m.spec.L, a }); this.pool2 = 1; }); this.env.parkedDone = true; }
+    parked(list) { const ks = ['hatch', 'suv', 'sedan', 'van', 'compact', 'pickup'], cs = ['#c9ced4', '#7a2f35', '#2f4d73', '#3c4048', '#dadfe2', '#6b7d5a'], W = {}, split = this.race && !this.q && this.id === 'lot'; /* each car its own mesh, so the ones behind you are not drawn */ const onRoad = (x, z) => { const E = this.race; if (!E) return false; const i = E.nearest(x, z); return Math.abs(E.lat(x, z, i)) < Math.max(E.VL[i], E.VR[i]) + 3; }; /* not on the race circuit: nothing there is solid */ list.forEach((p, i) => { const k = ks[i % ks.length], m = MK.car({ kind: k, paint: cs[(i * 5) % 6], detail: 0 }), a = p[2] == null ? (i % 2 ? 0 : PI) : p[2]; const G = [m.geo, m.tail]; for (const w of m.wheels) { const key = w.r + ',' + w.w, wg = W[key] || (W[key] = MK.wheel({ r: w.r, w: w.w, detail: 0, rim: 'steel', sides: 1 })); G.push(MK.at(wg.clone(), w.x, w.y, w.z, 0, w.x < 0 ? PI : 0)); } if (!onRoad(p[0], p[1])) this.put(MK.at(MK.join(G), p[0], 0, p[1], 0, a), true, split && 'p' + i); this.env.parkedDone || this.env.add({ t: 'car', x: p[0], z: p[1], w: 1.9, d: m.spec.L, a }); this.pool2 = 1; }); this.env.parkedDone = true; }
 
     dock() {
       const r = this.R, B = this.def.box; this.plane(290, 186, 0, 0, this.gmat(this.own(texOf(asphalt(9, '#706c66', { cracks: 5, patches: 2, joints: 1 }), { rep: 1, an: 8 })), { avg: 0.135 }), 16);
@@ -313,13 +329,99 @@
     }
 
     /* ---------- join everything up ---------- */
+    /* ---------- dressed for a race: barriers, start line and grid, the gantry with its lamps, gate arches, boards and flags ---------- */
+    raceDress(E) {
+      const st = RACEKIT[this.id], at = (s, l) => E.at(s, l, {}), flatAt = (s, l, w, d, c, up) => { const o = at(s, l); this.paint.push(flat(o.x, o.y + (up || 0.016), o.z, w, d, o.h, c, [0.02, 0.02, 0.2, 0.2])); };
+      // barriers along both edges of the yards that have no wall of their own
+      if (E.fence) {
+        const step = 3.1, n = Math.round(E.len / step), ds = E.len / n;
+        for (const side of [1, -1]) {
+          const V = side > 0 ? E.VL : E.VR, pt = (k) => { const s = k * ds, i = Math.round(s / E.ds) % E.n; return at(s, side * (V[i] + 0.32)); };
+          let a = pt(0);
+          for (let k = 0; k < n; k++) { const b = pt(k + 1), dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz), yaw = Math.atan2(dx, dz), x = (a.x + b.x) / 2, z = (a.z + b.z) / 2, y = (a.y + b.y) / 2;
+            if (l > 0.3 && l < 8) this.barrier(st, x, y, z, yaw, l + 0.06, k, side); a = b; }
+        }
+        // stacks of tyres in front of the outside of the tight bends
+        for (let k = 0; k < E.arrows.length; k++) { const o = E.arrows[k]; for (let j = -2; j <= 2; j++) { const fx = o.x + Math.sin(o.h) * j * 1.05, fz = o.z + Math.cos(o.h) * j * 1.05, in_ = o.turn > 0 ? 1 : -1, px = fx + Math.cos(o.h) * in_ * 0.05, pz = fz - Math.sin(o.h) * in_ * 0.05; const top = j & 1 ? '#e8e6df' : '#c9342a';
+          if (this.q) for (let t = 0; t < 3; t++) this.cyl(0.44, 0.44, 0.29, px, o.y + t * 0.3, pz, t === 2 ? top : '#17181b', { n: 8, cast: false });
+          else { this.cyl(0.44, 0.44, 0.6, px, o.y, pz, '#17181b', { n: 8, cast: false, tris: 16 }); this.cyl(0.44, 0.44, 0.29, px, o.y + 0.6, pz, top, { n: 8, cast: false, tris: 24 }); } } } // one tube and a lid on Low
+      }
+      // the start line: two rows of black and white squares across the road
+      const g0 = E.gates[0], W0 = E.W[Math.round(g0.s / E.ds) % E.n], cell = W0 * 2 / 14;
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 14; c++) flatAt(g0.s + (r - 1) * cell, -W0 + (c + 0.5) * cell, cell, cell, (r + c) & 1 ? '#15171c' : '#f1efe8', 0.022);
+      // the painted grid, one box for each car
+      E.grid.forEach((o, k) => { const s = o.s, lat = (k % 2 ? -1 : 1) * Math.min(2.6, E.W[0] - 3); flatAt(s + 3.0, lat, 2.9, 0.22, '#f1efe8'); for (const e of [-1.36, 1.36]) flatAt(s + 2.0, lat + e, 0.22, 2.0, '#f1efe8'); flatAt(s + 3.55, lat, 0.8, 0.6, k < 2 ? '#f2c230' : '#f1efe8'); });
+      // the gantry over the line, with the five lamps facing the grid
+      this.arch(E, g0, 6.8, st.steel, 'SLIDE SQUAD', '#15171c', '#f4f1ea', 1.2);
+      const bx = -Math.sin(g0.h), bz = -Math.cos(g0.h), lx = Math.cos(g0.h), lz = -Math.sin(g0.h);
+      this.box(5.2, 1.05, 0.34, g0.x + bx * 0.34, g0.y + 4.3, g0.z + bz * 0.34, '#101216', { a: g0.h });
+      this.lamps = [];
+      for (let i = 0; i < 5; i++) { const m = this.own(new T.MeshBasicMaterial({ color: 0x2a1513, toneMapped: false, fog: false })), d = new T.Mesh(this.lampGeo || (this.lampGeo = this.own(new T.CircleGeometry(0.34, 14))), m), k = 2 - i; d.position.set(g0.x + bx * 0.53 + lx * k * 0.98, g0.y + 4.82, g0.z + bz * 0.53 + lz * k * 0.98); d.rotation.y = g0.h + PI; this.scene.add(d); this.lamps.push(m); }
+      this.lampState = '';
+      // three more arches mark the quarters of the lap
+      E.gates.slice(1).forEach((o, i) => this.arch(E, o, 5.2, st.arch[i], ADS[(i + 1) % ADS.length][0], ADS[(i + 1) % ADS.length][1], ADS[(i + 1) % ADS.length][2], 0.95));
+      // boards that point the way round the sharp bends
+      for (const o of E.arrows) { const uv = this.sign(o.turn > 0 ? '<<<' : '>>>', 2.6, 0.95, { bg: '#f2c230', c: '#15171c' }), y = o.y + (E.fence ? 1.95 : 2.2); this.cyl(0.07, 0.07, y - o.y, o.x, o.y, o.z, '#6c737c', { n: 6 }); this.board(uv, 2.6, 0.95, o.x, y, o.z, o.h + PI, this.night); }
+      // hoardings on the barriers and marshals' flags on the gate posts
+      if (E.fence) for (let k = 0, s = 18; s < E.len - 8; k++, s += 34) { const side = k & 1 ? 1 : -1, i = Math.round(s / E.ds) % E.n, o = at(s, side * ((side > 0 ? E.VL : E.VR)[i] + 0.3)), ad = ADS[k % ADS.length], uv = this.sign(ad[0], 4.2, 0.8, { bg: ad[1], c: ad[2], edge: ad[2] }); this.board(uv, 4.2, 0.8, o.x, o.y + 1.55, o.z, o.h - side * PI / 2, this.night); for (const e of [-1.8, 1.8]) this.cyl(0.04, 0.04, 1.2, o.x + Math.sin(o.h) * e, o.y, o.z + Math.cos(o.h) * e, '#6c737c', { n: 5 }); }
+      const posts = []; for (const o of [E.gates[0], E.gates[2]]) { const i = Math.round((o.s + 3.5) / E.ds) % E.n; for (const side of [1, -1]) { const q = at(o.s + 3.5, side * ((side > 0 ? E.VL : E.VR)[i] + 1.7)); if (!this.inWall(q.x, q.z, 0.45)) posts.push([q.x, q.z]); } } this.flags(posts);
+    }
+    // one length of barrier, built the way this place would build it
+    barrier(st, x, y, z, yaw, l, k, side) {
+      const c = st.cols[(k >> st.run) % st.cols.length];
+      // on Low, leave out what nobody sees: undersides, ends that butt against the next length, a face under another box
+      const F = (...f) => this.q ? undefined : f, box = (w, h, d, bx, by, bz, col, o, f) => this.box(w, h, d, bx, by, bz, col, Object.assign(o, { f }));
+      if (st.kind === 'concrete') { box(0.6, 0.34, l, x, y, z, '#8b8c88', { a: yaw }, F(0, 1, 2)); box(0.32, 0.6, l, x, y + 0.34, z, '#a5a6a0', { a: yaw, cast: false }, F(0, 1, 2)); box(0.35, 0.16, l, x, y + 0.72, z, c, { a: yaw, cast: false }, F(0, 1)); }
+      else if (st.kind === 'water') { box(0.56, 0.62, l - 0.16, x, y + 0.06, z, c, { a: yaw }, F(0, 1, 2, 5)); box(0.34, 0.24, l - 0.5, x, y + 0.68, z, c, { a: yaw, cast: false }, F(0, 1, 2, 4, 5)); box(0.62, 0.08, l - 0.5, x, y, z, '#2b2f36', { a: yaw, cast: false }, F(0, 1)); if (st.glow && !(k % 3)) this.box(0.6, 0.07, l * 0.7, x, y + 0.5, z, st.glow[side > 0 ? 0 : 1], { a: yaw, e: 1 }); }
+      else { box(0.7, 0.3, l, x, y, z, '#e9f2f7', { a: yaw, cast: false }, F(0, 1, 2)); box(0.36, 0.62, l - 0.12, x, y + 0.2, z, c, { a: yaw }, F(0, 1, 4, 5)); box(0.42, 0.1, l - 0.12, x, y + 0.82, z, '#f7fbfd', { a: yaw, cast: false }, F(0, 1, 2, 4, 5)); }
+    }
+    // is this point inside something solid: a place's own boxes, or the buildings round the edge of the city
+    inWall(x, z, m) {
+      const d = this.def, B = d.box; if (d.id === 'city' && (x < B[0] + m || x > B[1] - m || z < B[2] + m || z > B[3] - m)) return true;
+      return (d.solids || []).some((q) => { const dx = x - q.x, dz = z - q.z; if (q.r) return Math.hypot(dx, dz) < q.r + m; const c = Math.cos(q.a || 0), n = Math.sin(q.a || 0); return Math.abs(dx * c - dz * n) < q.w / 2 + m && Math.abs(dx * n + dz * c) < q.d / 2 + m; });
+    }
+    // two posts and a beam over the road, with a name on both faces. Nothing stops a car at a post, so each stands behind its
+    // own side's wall or barrier (the two sides differ); the board stays over the middle of the road. Where the wall is a
+    // building there is no room behind it, so that side has no post and the beam runs into the building
+    arch(E, o, h, col, txt, bg, ink, deep) {
+      const i = Math.round(o.s / E.ds) % E.n, w = E.W[i] + 0.9, lx = Math.cos(o.h), lz = -Math.sin(o.h), pl = E.VL[i] + 0.95, pr = E.VR[i] + 0.95;
+      for (const l of [pl, -pr]) { const x = o.x + lx * l, z = o.z + lz * l; if (this.inWall(x, z, 0.2)) continue; this.box(0.55, 0.3, 0.55, x, o.y, z, '#2b2f36', { a: o.h }); this.box(0.34, h, 0.34, x, o.y, z, col, { a: o.h }); }
+      const mid = (pl - pr) / 2, mx = o.x + lx * mid, mz = o.z + lz * mid;
+      for (const y of [o.y + h - 0.2, o.y + h - deep - 0.2]) this.box(pl + pr + 0.34, 0.2, 0.34, mx, y, mz, col, { a: o.h });
+      const bw = Math.min(w * 1.5, 9), uv = this.sign(txt, bw, deep, { bg, c: ink });
+      this.board(uv, bw, deep, o.x - Math.sin(o.h) * 0.2, o.y + h - deep / 2 - 0.1, o.z - Math.cos(o.h) * 0.2, o.h + PI, this.night); this.board(uv, bw, deep, o.x + Math.sin(o.h) * 0.2, o.y + h - deep / 2 - 0.1, o.z + Math.cos(o.h) * 0.2, o.h, this.night);
+    }
+    // the start lamps: n lit red, or all green as the race goes
+    lights(n, go) { if (!this.lamps) return; const key = go ? 'go' : String(n); if (key === this.lampState) return; this.lampState = key; this.lamps.forEach((m, i) => m.color.set(go ? 0x2ce87a : i < n ? 0xff2a1c : 0x2a1513)); }
+
     finish() {
       this.finishPaint(); const add = (g, m, cast) => { const me = new T.Mesh(this.own(g), m); me.castShadow = !!cast && this.sun.castShadow; me.receiveShadow = this.q > 0; me.matrixAutoUpdate = false; this.scene.add(me); if (this.wet) this.under(me); return me; };
       for (const [k, l] of this.std) add(MK.join(l), this.wm, k[0] === 'c'); this.std.clear();
       if (this.sc) { const t = this.own(texOf(this.sc, { an: 8 })); this.uvm = this.uvm || {}; this.uvm.sign = this.own(new T.MeshLambertMaterial({ map: t, vertexColors: true, alphaTest: 0.35 })); this.uvm.neon = this.own(new T.MeshBasicMaterial({ map: t, vertexColors: true })); this.uvm.neon.color.setScalar(1.25); this.uvm.neon.toneMapped = true; }
       for (const [k, l] of this.uv) add(mergeUV(l), this.uvm[k], k === 'cont' || /^t\d/.test(k)); this.uv.clear();
       if (!this.q) this.scene.traverse((m) => { const t = m.material && m.material.map; if (t && t.anisotropy > 2) t.anisotropy = 2; }); // Low graphics: the ground fills most of the screen, so its picture is read more simply
+      if (this.race && !this.q && this.id === 'pass') this.slice(32);
       this.glow(); this.scene.updateMatrixWorld(true);
+    }
+    // A Low race on the pass: the big still meshes (ground, road, scenery) stay one draw call each, but their triangles are sorted into patches of ground `size` metres
+    // across, and only the patches the camera can see are handed to it. The patch test is the same kind the renderer makes for whole meshes, so nothing pops.
+    slice(size) {
+      this.cuts = []; const v = new V3();
+      for (const me of this.scene.children) {
+        const g = me.isMesh && !me.isInstancedMesh && me.geometry, i = g && g.index; if (!i || i.count < 3000 || !me.material.isMeshLambertMaterial || me.material.transparent) continue;
+        const p = g.attributes.position, patches = new Map();
+        for (let a = 0; a < i.count; a += 3) { const k0 = i.array[a], k1 = i.array[a + 1], k2 = i.array[a + 2], k = Math.floor((p.getX(k0) + p.getX(k1) + p.getX(k2)) / 3 / size) + ',' + Math.floor((p.getZ(k0) + p.getZ(k1) + p.getZ(k2)) / 3 / size); let c = patches.get(k); if (!c) patches.set(k, c = { ix: [], box: new T.Box3(), on: true }); for (const j of [k0, k1, k2]) { c.ix.push(j); c.box.expandByPoint(v.fromBufferAttribute(p, j)); } }
+        g.computeBoundingSphere(); me.frustumCulled = false; this.cuts.push({ me, i, list: [...patches.values()].map((c) => Object.assign(c, { ix: i.array.slice(0, 0).constructor.from(c.ix) })) });
+      }
+      this.view = new T.Frustum(); this.viewM = new T.Matrix4();
+    }
+    look(cam) {
+      cam.updateMatrixWorld(); this.view.setFromProjectionMatrix(this.viewM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+      for (const c of this.cuts) {
+        let changed = false; for (const q of c.list) { const on = this.view.intersectsBox(q.box); if (on !== q.on) { q.on = on; changed = true; } } if (!changed) continue;
+        let n = 0; for (const q of c.list) if (q.on) { c.i.array.set(q.ix, n); n += q.ix.length; }
+        c.me.geometry.setDrawRange(0, n); c.me.visible = n > 0; c.i.clearUpdateRanges(); c.i.addUpdateRange(0, n); c.i.needsUpdate = true;
+      }
     }
     under(me) { if (me.geometry.boundingSphere == null) me.geometry.computeBoundingSphere(); const s = me.geometry.boundingSphere; if (Math.hypot(s.center.x, s.center.z) - s.radius > 170) return; const u = new T.Mesh(me.geometry, me.material); u.scale.y = -1; u.position.y = -0.02; u.updateMatrix(); u.matrixAutoUpdate = false; u.renderOrder = -5; this.scene.add(u); }
     // light pools on the ground and halos round lamps: two draw calls for all of them
@@ -329,11 +431,11 @@
       if (this.halos.length) { const H = this.halos, g = this.own(new T.InstancedBufferGeometry()); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('p', new T.InstancedBufferAttribute(new Float32Array(H.flatMap((h) => h.slice(0, 4))), 4)); g.setAttribute('c', new T.InstancedBufferAttribute(new Float32Array(H.flatMap((h) => [h[4] * h[7], h[5] * h[7], h[6] * h[7]])), 3)); g.instanceCount = H.length; const m = this.own(new T.ShaderMaterial({ uniforms: { map: { value: rad } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute vec4 p; attribute vec3 c; varying vec2 u; varying vec3 k; void main(){ vec4 m = viewMatrix * vec4(p.xyz,1.0); float d = -m.z; m.xy += position.xy * p.w * 0.5; m.z += 0.4; u = position.xy*.5+.5; k = c * smoothstep(420.0, 120.0, d); gl_Position = projectionMatrix * m; }', fragmentShader: 'uniform sampler2D map; varying vec2 u; varying vec3 k; void main(){ float a = texture2D(map, u).a; gl_FragColor = vec4(k * a * a, 1.0); }' })); const me = new T.Mesh(g, m); me.frustumCulled = false; me.renderOrder = 9; this.scene.add(me); }
     }
     update(t, dt, cam, f) {
-      this.time = t; this.dome.position.copy(cam.position); this.dome.position.y *= 0.4; for (const a of this.anim) a(t, dt); this.placeClips(dt); this.drawCones(dt);
+      this.time = t; this.dome.position.copy(cam.position); this.dome.position.y *= 0.4; for (const a of this.anim) a(t, dt); this.placeClips(dt); this.drawCones(dt); if (this.cuts) this.look(cam);
       if (this.head) { const h = this.head, a = f.h || 0, y = f.y || 0; h.position.set(f.x + Math.sin(a) * 1.2, y + 1.15, f.z + Math.cos(a) * 1.2); h.target.position.set(f.x + Math.sin(a) * 16, y + 0.1, f.z + Math.cos(a) * 16); }
       const s = this.sun; if (s.castShadow) { const q = 44 * 2 / s.shadow.mapSize.x * 8, x = Math.round((f.x + (f.fx || 0) * 16) / q) * q, z = Math.round((f.z + (f.fz || 0) * 16) / q) * q; s.target.position.set(x, f.y || 0, z); s.position.copy(this.sunDir).multiplyScalar(120).add(s.target.position); } else { s.target.position.set(0, 0, 0); s.position.copy(this.sunDir).multiplyScalar(100); }
     }
-    dispose() { for (const k of this.keep) k.dispose && k.dispose(); this.cm.dispose && this.cm.dispose(); this.coneM && this.coneM.dispose(); this.scene.clear(); }
+    dispose() { for (const k of this.keep) k.dispose && k.dispose(); this.cm && this.cm.dispose(); this.coneM && this.coneM.dispose(); this.scene.clear(); }
   }
   window.World = World; World.LOOK = LOOK;
 })();

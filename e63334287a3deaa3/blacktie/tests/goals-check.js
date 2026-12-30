@@ -42,7 +42,7 @@ run({
     // (three goes: the patrols wander, and a person would have a second try as well)
     for (let n = 0; n < 3; n++) { r = await p.evaluate(() => {
       const t = window.__RP__; RP.save.goals = undefined; t.start('villa'); const m = RP.G.mission, G = RP.G.guards, P = RP.G.player, gate = G[4], one = G[2], two = G[3], walk = G[6], snap = (g, n) => { if (Q.until(() => Q.sees(g) || !m.unseen, n) && m.unseen) Q.fire(Q.head(g), () => !g.alive, 4); };
-      Q.go(-144.5, -11.5); Q.go(-146, -13, true); Q.until(() => one.speed > 0.5 && Math.sin(one.moveYaw) < -0.8 && one.pos.x < -158 && one.pos.x > -168, 6000); Q.go(-154, -9, true); snap(gate, 60);   // the service gate's man, while the garden's looks away
+      Q.go(-144.5, -11.5); Q.go(-146, -13, true); Q.until(() => one.speed > 0.5 && Math.sin(one.moveYaw) < -0.8 && one.pos.x < -158 && one.pos.x > -168, 6000); Q.go(-154, -9, true); Q.until(() => !m.unseen || Q.sees(gate) && [one, two].every(g => g.pos.distanceTo(gate.pos) > 17), 6000); snap(gate, 60);   // the service gate's man, in view from here and with nobody near enough to see him go down
       Q.go(-166, -3, true); snap(one, 1500); Q.go(-171, 3, true); Q.go(-172, 9, true); snap(two, 1500); const early = Q.has('villa', 'guests');
       Q.go(-180, 14, true); Q.go(-187, 20, true); Q.until(() => Math.sin(walk.moveYaw) > 0.8 && walk.pos.z > 54 && walk.pos.x < -166 && walk.speed > 0.5, 6000); Q.go(-187, 34, true); Q.go(-187, 46, true); Q.go(-183.6, 56.9, true); t.step(140);   // round the house behind the terrace's patrol
       return { early, got: Q.has('villa', 'guests'), unseen: m.unseen, step: m.step, time: Math.round(RP.G.time), said: Q.said('Goal earned: Stand'), saved: /guests/.test(localStorage.getItem('blacktie:save')) };
@@ -154,6 +154,17 @@ run({
       t.start('villa'); RP.G.guards[0].takeDamage(999, {}); RP.G.guards.forEach(g => { g.alive = false; }); RP.G.mission.step = 2; RP.G.player.pos.set(-178, 3.2, 84); t.step(80); o.kept = [...document.querySelectorAll('#resGoals .goal')].map(e => e.className + (e.querySelector('b') ? ' new' : '')); o.words = document.getElementById('missions').textContent + document.getElementById('results').textContent; o.locker = !!document.getElementById('btnLocker'); return o;
     });
     ok(r.on === 1 && !r.lines.length && r.kept[1] === 'goal on', 'kept after a reload, and a later run that breaks it says nothing and takes nothing', r); ok(!r.locker && !/locker|\blooks?\b/i.test(r.words), 'no word of looks to somebody who can’t see the Locker');
+  },
+  // the total on the title and the missions page: read from the save, never written to it
+  async total(b) {
+    const p = await open(b, { w: 390, h: 844, touch: true }), r = await p.evaluate(() => {
+      const $ = id => document.getElementById(id), out = [], all = () => { let n = 0; for (const m in RP.Goals.list) n += RP.Goals.list[m].length; return n + 3 * RP.missions.order.filter(i => RP.missions.list[i].job).length; };
+      const see = () => { RP.showScreen('title'); $('btnPlay').click(); return [RP.Goals.total(), $('tally').textContent]; };
+      RP.save.goals = {}; RP.save.done = {}; out.push(see()); const m = Object.keys(RP.Goals.list)[0], j = RP.missions.list[RP.missions.order.filter(i => RP.missions.list[i].job && !RP.missions.list[i].more)[0]];
+      RP.save.goals[m] = [RP.Goals.list[m][0].id, 'nonsense']; RP.save.done[j.id] = { done: true, best: j.medals[1] }; const was = JSON.stringify(RP.save); out.push(see()); out.push([all(), JSON.stringify(RP.save) === was]);
+      RP.save.done[j.id] = { done: true }; RP.save.goals[m] = 'broken'; out.push(see()); return out;
+    });
+    ok(r[0][0][0] === 0 && r[0][0][1] === r[2][0], 'nothing yet, of every goal and three medals a job', r); ok(r[1][0][0] === 3 && r[1][1] === 'Goals and medals: 3 of ' + r[2][0], 'one goal and a silver medal make three', r[1]); ok(r[2][1], 'the save is only read', r[2]); ok(r[3][0][0] === 0, 'a damaged save counts as nothing', r[3]);
   },
   async looks(b) {
     const p = await open(b), r = await p.evaluate(() => { const K = RP.Locker.kit, L = RP.Goals.list; RP.save.goals = {}; Object.keys(L).forEach(k => { RP.save.goals[k] = L[k].map(g => g.id); }); RP.save.done = { 'job-sprint': { done: true, best: 1 }, 'job-high': { done: true, best: 1 }, 'job-launch': { done: true, best: 1 } }; K.sync(); return { e: K.state().e, n: (K.cfg.earned || []).length }; });

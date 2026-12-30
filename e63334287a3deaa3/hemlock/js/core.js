@@ -222,16 +222,19 @@
   //   again  seconds after a bot's blow has landed on a person before the same bot's next one can
   //   leave  seconds from the start that bots leave a person alone, unless that person strikes them first
   //   brawl  how far off bots start fights with each other in the first 40 seconds [most of them, the few who rush in]
-  //   fair   (Normal) until so many seconds in, a bot lets a person be unless they come within a few steps, and after that
+  //   fair   (Normal and Hard) until so many seconds in, a bot lets a person be unless they come within a few steps, and after that
   //          still while they are in a fight with someone else or have just had one. On Easy the gentle ones do this anyway
-  //          (ai.js: letBe), and hold back in other ways besides; on Hard nobody does
+  //          (ai.js: letBe), and hold back in other ways besides
+  // (Hard was full blows, a third of a second apart, from the first second: a clumsy player lasted 25 seconds and never won
+  // one match in twenty. It keeps the best fighters, who hit a third harder than Normal's and start fights sooner.)
   // (Normal's blows are no harder than Easy's: its bots block, parry, aim and swing better, and that is the step up. How long
   // a clumsy player lasts there turns on small changes to these: measure 80 matches, not 20: tests/play-measure.js match)
+  //   call   seconds in one place until crows give a person away, and how many bots come to look (match.js: crows)
   // The page that runs the bots (the host's) decides all of it, so an older page in the room sees nothing out of the way.
   HK.LEVELS = {
-    easy: { hit: 0.5, again: 1.6, leave: 35, brawl: [0, 3.5] },
-    normal: { hit: 0.5, again: 1.6, leave: 40, brawl: [0, 4], fair: 100 },
-    hard: { hit: 1, again: 0.3, leave: 0, brawl: [5.5, 20] }
+    easy: { hit: 0.5, again: 1.6, leave: 35, brawl: [0, 3.5], call: [80, 1] },
+    normal: { hit: 0.5, again: 1.6, leave: 40, brawl: [0, 4], fair: 100, call: [60, 2] },
+    hard: { hit: 0.65, again: 1.6, leave: 40, brawl: [0.5, 5], fair: 90, call: [45, 3] }
   };
   // the level a set of bots was drawn from, by their skill (for a page that takes the bots over: net.js)
   HK.levelOf = l => { l = l.filter(s => Number.isFinite(s)); return l.length && Math.max(...l) < HK.EASY_BELOW ? 'easy' : l.length && Math.min(...l) >= HK.BOT_SKILL.hard[0] ? 'hard' : 'normal'; };

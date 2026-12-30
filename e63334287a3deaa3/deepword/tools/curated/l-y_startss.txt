@@ -45,3 +45,7 @@ spanakopita
 souffle
 samosa
 stromboli
+
+[add]
+Sweets|sweet
+Scotch egg|scotch eggs

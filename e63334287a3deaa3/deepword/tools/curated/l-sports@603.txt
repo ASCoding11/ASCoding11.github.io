@@ -80,8 +80,6 @@ speedcubing
 toe wrestling
 axe throwing
 
-[deep]
-
 [gem]
 skijoring
 jousting
@@ -92,6 +90,5 @@ tractor pulling
 finswimming
 bog snorkelling
 
-[add]
-
 [drop]
+dance

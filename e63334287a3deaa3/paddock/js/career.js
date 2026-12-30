@@ -82,7 +82,7 @@
     { id: 'i4', lic: 3, kind: 'run', n: 'Trust the wing', car: 'gt', track: 'aldermoor', s0: 1900, s1: 3120, v0: 45, say: 'The faster you go, the harder the air presses you down. Lift where a road car would brake.' },
     { id: 'i5', lic: 3, kind: 'run', n: 'The top step', car: 'gp', track: 'tern', s0: -80, s1: 3343, v0: 60, say: 'A full lap in the Grand Prix car. It is only frightening when you slow down.' }
   ];
-  const TT = { c1: [18.4, 16.1, 15.1], c2: [23.5, 20.6, 19.2], c3: [18.2, 15.9, 14.8], c4: [29.7, 26, 24.2], c5: [87.1, 76.2, 71.1], n1: [16.6, 14.5, 13.5], n2: [18.4, 16.1, 15], n3: [38.5, 33.7, 31.4], n4: [36, 31.5, 29.4], n5: [24.2, 21.2, 19.8], i1: [34.8, 30.4, 28.4], i2: [33.6, 29.4, 27.4], i3: [78.4, 68.6, 64], i4: [33.5, 29.3, 27.3], i5: [72.9, 63.8, 59.5] };
+  const TT = { c1: [15.8, 13.9, 12.9], c2: [21.2, 18.6, 17.3], c3: [16.3, 14.2, 13.3], c4: [26.8, 23.5, 21.9], c5: [80.5, 70.4, 65.7], n1: [15.5, 13.6, 12.7], n2: [16.6, 14.6, 13.6], n3: [35.9, 31.4, 29.3], n4: [33.4, 29.2, 27.3], n5: [22.8, 20, 18.6], i1: [33.4, 29.2, 27.3], i2: [32.3, 28.3, 26.4], i3: [76.5, 66.9, 62.4], i4: [32, 28, 26.1], i5: [71.1, 62.2, 58.1] };
   for (const t of TESTS) t.t = TT[t.id] || [99, 90, 80]; const XBY = {}; for (const t of TESTS) XBY[t.id] = t;
   // watches one attempt. step() after every step of the race: null while it runs, then { ok, t, why }
   class Test {
@@ -99,5 +99,12 @@
   const testMedal = (d, t) => d.t.filter((q) => t <= q).length;
   // which licences a save holds: every test of it at bronze or better
   const licence = (lic) => { let n = 0; for (const L of LICS) { if (TESTS.filter((t) => t.lic === L.id).every((t) => (lic[t.id] || 0) > 0)) n = L.id; else break; } return n; };
-  Object.assign(FP, { PAINTS, NAMES, field, tuneTo, medalTimes, MEDAL, START, partCost, sellFor, PLACE, POINTS, racePay, MEDPAY, EVENTS, eventOf: (id) => EBY[id], mayEnter, fits, eventField, prizeFor, LICS, TESTS, testOf: (id) => XBY[id], Test, testMedal, licence }); if (typeof module !== 'undefined') module.exports = FP;
+  // The car a save would enter an event in: the one it drives if that fits, or the best of its others that does.
+  const carFor = (save, e) => { const ok = Object.keys(save.own).filter((id) => !fits(e, id, save.own[id].tune)), r = (id) => FP.rating(id, save.own[id].tune); return ok.includes(save.car) ? save.car : ok.sort((a, b) => r(b) - r(a))[0] || null; };
+  // What the Career page puts first: a championship under way, then the first open event not yet won that a car of yours
+  // fits, then the next licence, then an event that needs a car you don't have. Nothing once all of them are won.
+  const nextUp = (save) => { const L = licence(save.lic), R = save.run; if (R) return { kind: 'run', e: EBY[R.ev], car: R.car, r: R.r };
+    const left = EVENTS.filter((e) => e.lic <= L && !(save.ev[e.id] && save.ev[e.id].p === 1)), e = left.find((q) => carFor(save, q)); if (e) return { kind: 'event', e, car: carFor(save, e), r: 0 };
+    return L < LICS.length ? { kind: 'tests', l: LICS[L] } : left.length ? { kind: 'car', e: left[0], car: null, r: 0 } : null; };
+  Object.assign(FP, { carFor, nextUp, PAINTS, NAMES, field, tuneTo, medalTimes, MEDAL, START, partCost, sellFor, PLACE, POINTS, racePay, MEDPAY, EVENTS, eventOf: (id) => EBY[id], mayEnter, fits, eventField, prizeFor, LICS, TESTS, testOf: (id) => XBY[id], Test, testMedal, licence }); if (typeof module !== 'undefined') module.exports = FP;
 })(typeof window !== 'undefined' ? window : globalThis);

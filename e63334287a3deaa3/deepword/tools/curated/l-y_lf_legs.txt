@@ -35,6 +35,8 @@ Piano
 Lobster
 Giraffe
 --- 30
+Lizard
+Wardrobe
 
 [lure]
 Caterpillar
@@ -54,3 +56,27 @@ Water strider
 Compass
 Bathtub
 Relay race
+
+[drop]
+oyster
+mussel
+clam
+scallop
+abalone
+sea cucumber
+eel
+slug
+shark
+geoduck
+cockle
+fingerling
+smolt
+spat
+sea urchin
+
+[add]
+Lizard
+Wardrobe
+Teddy bear|teddy
+Bathtub|bath
+Crib|Cot

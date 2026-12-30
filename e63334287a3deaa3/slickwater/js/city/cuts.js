@@ -2,7 +2,7 @@
  * Holes in the city's flat ground (RP.Cuts): the railway's open cut (railcut.js) and the ramps that go down to the road tunnels (ramps.js).
  *
  *   RP.Cuts.add({ id, Q, lid })   Q: the pieces of its floor [kind, corner, corner, corner (, corner)], convex, each corner [x, z, height]; together they cover the hole
- *                                 kind: b the railway's bed, d its bank, g grass, a a paved lane, r a street (height 0 is street level, so a piece of r at 0 takes an island away)
+ *                                 kind: b the railway's bed, d its bank, g grass, a a paved lane, w a sidewalk (at 0.15), r a street (height 0 is street level, so a piece of r at 0 takes an island away)
  *                                 lid: more pieces [[x, z] ...] of which you see the inside from the hole though the ground goes on over them (tunnels, the dark under a street's bridge)
  *                                 C: like Q, but with a street's bridge over it: the ground above stays as it is, and only who asks from down there gets this floor (ramps.js draws it)
  *   RP.Cuts.at(x, z, low)         the hole there, or null (low: how high whoever asks is, true for the lowest there is; without it only the open holes) · deep(c, x, z, low) how high its floor is there, or null
@@ -12,7 +12,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, O = RP.Cuts = { list: [] }, KIND = { d: 11, g: 4, a: 7, b: 11, r: 0 }, CELL = 32, grid = new Map();
+  var T = THREE, C = RP.City, O = RP.Cuts = { list: [] }, KIND = { d: 11, g: 4, a: 7, b: 11, r: 0, w: 1 }, CELL = 32, grid = new Map();
   function key(x, z) { return (Math.floor(x / CELL) + 512) * 1024 + Math.floor(z / CELL) + 512; }
   O.add = function (c) {
     var b = c.b = [1e9, 1e9, -1e9, -1e9], i, j, k; c.F = []; c.U = [];
@@ -78,7 +78,7 @@
     // what the ground is there
     L.forEach(function (c) {
       var i0 = Math.max(0, Math.floor((c.b[0] - t.x0) * 2)), i1 = Math.min(511, Math.floor((c.b[2] - t.x0) * 2)), j0 = Math.max(0, Math.floor((c.b[1] - t.z0) * 2)), j1 = Math.min(511, Math.floor((c.b[3] - t.z0) * 2));
-      for (var z = j0; z <= j1; z++) for (var x = i0; x <= i1; x++) if (t.kinds[z * 512 + x] !== 254 && find(c, t.x0 + (x + 0.5) / 2, t.z0 + (z + 0.5) / 2) !== null) t.kinds[z * 512 + x] = find.f[0] === 'r' ? 0 : 11;
+      for (var z = j0; z <= j1; z++) for (var x = i0; x <= i1; x++) if (t.kinds[z * 512 + x] !== 254 && find(c, t.x0 + (x + 0.5) / 2, t.z0 + (z + 0.5) / 2) !== null) t.kinds[z * 512 + x] = find.f[0] === 'r' ? 0 : find.f[0] === 'w' ? 1 : 11;
     });
   }
   // the paint of the streets over it goes: every line whose middle lies in the hole, or that would hang over it anywhere

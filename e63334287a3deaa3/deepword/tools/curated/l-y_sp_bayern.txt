@@ -35,13 +35,249 @@ Dayot Upamecano
 Miroslav Klose
 Eric Dier
 --- 30
+Karl-Heinz Rummenigge
+David Alaba
+Jérôme Boateng
+Mats Hummels
+Michael Ballack
+Lothar Matthäus
+Jürgen Klinsmann
+Thiago Alcântara
+Arturo Vidal
 
 [gem]
-Karl-Heinz Rummenigge
-Lothar Matthäus
 Paul Breitner
 Giovane Élber
 Bixente Lizarazu
 Sepp Maier
 Claudio Pizarro
 Roque Santa Cruz
+
+[add]
+pierre emile h jbjerg|Pierre-Emile Højbjerg|Pierre-Emile Hojbjerg
+paolo guerrero|Paulo Guerrero
+s ren lerby|Søren Lerby|Soren Lerby
+serdar tasc|Serdar Taşçı|Serdar Tasci
+erdal k l caslan|Erdal Kılıçaslan|Erdal Kilicaslan
+mert y lmaz|Mert Yılmaz|Mert Yilmaz
+s awomir wojciechowski|Sławomir Wojciechowski|Slawomir Wojciechowski
+Uli Hoeneß|Uli Hoeness|hoeness
+Norbert Janzon|janzon
+Omar Richards
+Noussair Mazraoui|mazraoui
+Hiroki Ito|ito
+Jonas Urbig|urbig
+Timo Kern|kern
+Leon Dajaku|dajaku
+Jamie Lawrence|lawrence
+Angelo Stiller|stiller
+Nicolas Kühn|kuhn
+Bright Arrey-Mbi|arrey mbi
+Yusuf Kabadayı|kabaday
+Armindo Sieb|sieb
+Lucas Copado|copado
+Johannes Schenk|schenk
+Jonathan Asp Jensen
+Max Schmitt|schmitt
+Liam Morrison|morrison
+Matteo Pérez Vinlöf|vinlof
+Tarek Buchmann|buchmann
+Gibson Adu|adu
+Noel Aseko|aseko
+Grant-Leon Ranos|ranos
+Peter Pumm|pumm
+Herwart Koppenhöfer|koppenhofer
+Wolfgang Sühnholz|suhnholz
+Wolfgang Grobe|grobe
+Bertram Beierlorzer|beierlorzer
+Armin Eck|eck
+Gerhard Kleppinger|kleppinger
+Michael Sternkopf|sternkopf
+Herbert Erhardt|erhardt
+Kevin Friesenbichler|friesenbichler
+Patrick Mölzl|molzl
+Nicolas Feldhahn|feldhahn
+Breno
+Oliver Batista Meier|meier
+Tiago Dantas|dantas
+Lina Magull|magull
+Giulia Gwinn|gwinn
+Lea Schüller|schuller
+Klara Bühl|buhl
+Sydney Lohmann|lohmann
+Linda Dallmann|dallmann
+Glódís Perla Viggósdóttir|Glodis Viggosdottir|viggosdottir
+Pernille Harder|harder
+Magdalena Eriksson|eriksson
+Maria Luisa Grohs|grohs
+Sarah Zadrazil|zadrazil
+Georgia Stanway|stanway
+Jovana Damnjanović|damnjanovic
+Carolin Simon|simon
+Hanna Glas|glas
+Saki Kumagai|kumagai
+Tuva Hansen
+Lineth Beerensteyn|beerensteyn
+Mana Iwabuchi|iwabuchi
+Sara Däbritz|dabritz
+Melanie Leupolz|leupolz
+Simone Laudehr|laudehr
+Manuela Zinsberger|zinsberger
+Laura Benkarth|benkarth
+Viviane Asseyi|asseyi
+Jill Roord|roord
+Fridolina Rolfö|rolfo
+Kristin Demann|demann
+Leonie Maier
+Verena Schweers|schweers
+Gina Lewandowski
+Stefanie van der Gragt|gragt
+Melanie Behringer|behringer
+Lena Oberdorf|oberdorf
+Alara Şehitler|sehitler
+Franziska Kett|kett
+Weronika Zawistowska|zawistowska
+Momoko Tanikawa|tanikawa
+Julia Landenberger|landenberger
+Cecilía Rán Rúnarsdóttir|runarsdottir
+Arianna Caruso|caruso
+Katharina Naschenweng|naschenweng
+Ivana Rudelić|rudelic
+Marina Hegering|hegering
+Amanda Ilestedt|ilestedt
+Viktoria Schnaderbeck|schnaderbeck
+Caroline Abbé|abbe
+Ena Mahmutović|mahmutovic
+Vanessa Bürki
+Nicole Rolser|rolser
+Katharina Baunach|baunach
+Lisa Evans|evans
+Nathaniel Brown|nene brown|brown
+Bara Sapoko Ndiaye|ndiaye
+David Santos Daiber|daiber
+Noah Codjo-Evora|codjo evora
+Tim Binder|binder
+Peter Gruber|gruber
+Wilhelm Hoffmann
+Franz Krauthausen|krauthausen
+Karl-Heinz Mrosko|mrosko
+Wolfgang Rausch|rausch
+Helmut Schmidt|schmidt
+Thomas Kastenmaier|kastenmaier
+Gerald Hillringhaus|hillringhaus
+Frank Hartmann|hartmann
+Rainer Künkel|kunkel
+Peter Werner|werner
+Helmut Nerlinger
+Günter Güttler|guttler
+Carsten Lakies|lakies
+Kjeld Seneca|seneca
+Ludwig Schuster|schuster
+Uwe Tschiskale|tschiskale
+Thomas Herbst|herbst
+Franz Gerber|gerber
+Fred Arbinger|arbinger
+Wilhelm Reisinger|reisinger
+Franz Michelberger|michelberger
+Jürgen Marek|marek
+Günther Weiß
+Edi Kirschner|kirschner
+Günther Rybarczyk|rybarczyk
+Günther Michl|michl
+Gustav Jung|jung
+Hans Rigotti|rigotti
+Frank Gerster|gerster
+Marco Grimm|grimm
+Manfred Seifert|seifert
+Hans Jörg|jorg
+Peter Grünberger|grunberger
+Uğur Tütüneker|tutuneker
+Deniz Emre Ofli|ofli
+Karl Del'Haye|kalle del'haye
+Thiago Alcântara|thiago
+James Rodríguez|james
+Mark van Bommel|van bommel
+Daniel Van Buyten|van buyten
+Mathys Tel|tel
+Jonathan Tah|tah
+Roque Santa Cruz|santa cruz|roque
+Kim Min-jae|kim
+Franz Beckenbauer|kaiser
+Gerd Müller|der bomber
+Bixente Lizarazu|liza
+Robert Lewandowski|lewy
+Bastian Schweinsteiger|schweini|basti
+Thomas Müller|raumdeuter
+Alphonso Davies|phonzie|alphonso
+Jamal Musiala|bambi|jamal
+Harry Kane|harry
+Luis Díaz|lucho
+Franck Ribéry|kaiser franck
+Lothar Matthäus|loddar
+Oliver Kahn|the titan|king kahn
+Leroy Sané|leroy
+Lucas Hernandez|lucas
+Javi Martínez|javi
+Claudio Pizarro|pizza
+Sepp Maier|the cat|die katze
+Karl-Heinz Rummenigge|kalle|kalle rummenigge
+Emre Can|can
+Bernardo Fernandes da Silva|da silva
+Martin Jol|jol
+Fiete Arp|arp
+Karl Mai|mai
+Werner Olk|olk
+Tobias Rau|rau
+Einar Jan Aas|aas
+Sepp Weiß|wei
+Antonio Di Salvo|di salvo
+Harry Kane|harry cain
+Robert Lewandowski|lewa
+Manuel Neuer|nuer|noyer|neur
+Jamal Musiala|moosiala
+Franck Ribéry|ribery franck
+Alphonso Davies|alfonzo davies|alfonso davis
+Leroy Sané|saney
+Michael Olise|oleese
+Sadio Mané|sadio|manay
+Philippe Coutinho|couthino|phil coutinho|felipe coutinho
+Kingsley Coman|koman
+Serge Gnabry|nabry
+Toni Kroos|tony cross|croos|kros|toni cruz
+Matthijs de Ligt|matt de ligt
+Philipp Lahm|phil lahm
+Franz Beckenbauer|kaiser franz
+James Rodríguez|hames rodriguez|hames
+Luis Díaz|lucho diaz
+Oliver Kahn|khan|olli kahn
+Xabi Alonso|xabi|zabi alonso|chabi alonso
+Dayot Upamecano|opamecano
+
+[drop]
+udo lattek
+robin benzing
+alex renfroe
+bryce taylor
+hanns braun
+soroush rafiei
+arturo sanhueza
+jean paul pineda
+thomas hitzlsperger
+alou diarra
+alessandro schopf
+oscar lewicki
+mehmet ekici
+markus weinzierl
+stephan beckenbauer
+patrick weihrauch
+zvonko bego
+zlatko skoric
+maximilian riedmuller
+rouven sattelmaier
+christian saba
+stefan leitl
+raymond victoria
+maximilian haas
+stefan logi magnusson
+andrej prean nagy
+Dieter Hoeneß|hoeneß

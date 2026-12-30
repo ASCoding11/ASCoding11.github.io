@@ -46,13 +46,14 @@ folk.gunMesh = function (kind) {
 
 // ---------- moving a body over the land ----------
 // p: { x, z, y }; tries to go by (dx, dz); r radius, tall height, slope: tan of the steepest climb, deep: deepest water
+const porch = (x, z, y) => { const g = col.ground(x, z, y); return !!col.kind && g > land.h(x, z) + 0.12; };
 function travel(p, dx, dz, r, tall, slope, deep, nofloor) {
   const d = Math.hypot(dx, dz); if (d < 1e-6) { p.y = col.ground(p.x, p.z, p.y); return; }
   let nx = p.x + dx, nz = p.z + dz;
   const h0 = land.h(p.x, p.z), h1 = land.h(nx, nz);
   if (h1 - h0 > slope * d && h1 > col.ground(nx, nz, p.y) - 0.01) { land.n(nx, nz, N3); const gl = Math.hypot(N3.x, N3.z); if (gl > 1e-4) { const ux = -N3.x / gl, uz = -N3.z / gl, up = dx * ux + dz * uz; if (up > 0) { dx -= ux * up; dz -= uz * up; nx = p.x + dx; nz = p.z + dz; if (land.h(nx, nz) - h0 > slope * Math.hypot(dx, dz) + 0.02) { nx = p.x; nz = p.z; } } } }
   const w1 = land.depth(nx, nz); if (w1 > deep && w1 > land.depth(p.x, p.z)) { nx = p.x; nz = p.z; p.wet = 2; }
-  if (nofloor) { const g2 = col.ground(nx, nz, p.y); if (col.kind && g2 > land.h(nx, nz) + 0.12) { nx = p.x; nz = p.z; } }   // a horse stays off the porches
+  if (nofloor && porch(nx, nz, p.y)) { if (nofloor > 1 && !porch(p.x, nz, p.y)) nx = p.x; else if (nofloor > 1 && !porch(nx, p.z, p.y)) nz = p.z; else { nx = p.x; nz = p.z; } }   // a horse stays off the porches
   const lim = 1930; nx = clamp(nx, -lim, lim); nz = clamp(nz, -lim, lim);
   P2.x = nx; P2.z = nz; for (let i = 0; i < 2; i++) if (!col.push(P2, r, p.y, tall)) break;
   p.x = P2.x; p.z = P2.z; const g = col.ground(p.x, p.z, p.y); p.floor = col.kind; p.y = g > p.y ? Math.min(g, p.y + 9 * Math.max(d, 0.02)) : Math.max(g, p.y - 14 * Math.max(d, 0.02));
@@ -73,7 +74,7 @@ class Actor {
     gfx.scene.add(this.g); folk.list.push(this); this.place();
   }
   setGun(kind) { if (this.gun === kind) return; if (this.gunMesh) gfx.scene.remove(this.gunMesh); this.gun = kind; this.gunMesh = kind ? folk.gunMesh(kind) : null; if (this.gunMesh) { this.gunMesh.visible = false; gfx.scene.add(this.gunMesh); } }
-  place(x, z, a) { if (x != null) { this.x = x; this.z = z; this.y = col.ground(x, z, land.h(x, z) + 0.6); } if (a != null) this.a = this.aimYaw = a; this.g.position.set(this.x, this.y, this.z); this.g.rotation.set(0, this.a, 0); if (this.mo) this.mo.snap(this.x, this.y, this.z, this.a); }
+  place(x, z, a) { if (x != null) { this.way = null; this.x = x; this.z = z; this.y = col.ground(x, z, land.h(x, z) + 0.6); } if (a != null) this.a = this.aimYaw = a; this.g.position.set(this.x, this.y, this.z); this.g.rotation.set(0, this.a, 0); if (this.mo) this.mo.snap(this.x, this.y, this.z, this.a); }
   eye(v) { return v.set(this.g.position.x, this.g.position.y + this.H * (this.eyeH - EYE_LOW * this.crouch), this.g.position.z); }
   muzzle(v) { if (this.gunMesh && this.gunMesh.visible) return v.set(0, 0.05, this.gunMesh.len).applyMatrix4(this.gunMesh.matrixWorld); return this.eye(v); }
   ride(m) { if (this.mount || m.rider || m.dead) return false; this.mount = m; m.rider = this; this.vx = this.vz = this.mvx = this.mvz = 0; this.a = m.a; return true; }
@@ -206,7 +207,7 @@ class Mount {
     wv *= 1 - 0.5 * smooth(0.3, 1.4, wet);
     let turn = 0; if (wa != null && wv > 0.05) { const na = turnTo(this.a, wa, TU.horse.turn[gi] * dt * (this.v < 0.5 ? 1.5 : 1)); turn = wrap(na - this.a) / Math.max(dt, 1e-4); this.a = na; if (Math.abs(wrap(wa - this.a)) > 1.3) wv = Math.min(wv, GAITS[1]); }
     this.v += clamp(wv - this.v, -TU.horse.brake * dt, TU.horse.accel * dt);
-    const ox = this.x, oz = this.z; travel(this, Math.sin(this.a) * this.v * dt, Math.cos(this.a) * this.v * dt, this.r, 1.7, TU.horse.slope, 1.75, true);
+    const ox = this.x, oz = this.z; travel(this, Math.sin(this.a) * this.v * dt, Math.cos(this.a) * this.v * dt, this.r, 1.7, TU.horse.slope, 1.75, this.owner === 'player' ? 1 : 2);
     const moved = Math.hypot(this.x - ox, this.z - oz) / Math.max(dt, 1e-4); if (moved < this.v * 0.45) this.v = Math.max(moved, this.v - 30 * dt);
     this.turn = turn;
   }

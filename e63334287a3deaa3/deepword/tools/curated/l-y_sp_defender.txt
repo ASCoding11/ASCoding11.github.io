@@ -31,6 +31,8 @@ Michael Strahan
 Ndamukong Suh
 Terrell Suggs
 Junior Seau
+Ray Lewis
+Lawrence Taylor
 
 [gem]
 Mean Joe Greene
@@ -39,3 +41,12 @@ Deacon Jones
 Jack Lambert
 Ronnie Lott
 Bruce Smith
+
+[add]
+Patrick Peterson
+Efe Obada
+William Perry
+Ray Lewis
+Warren Sapp
+Lawrence Taylor|lt
+Patrick Surtain II|patrick surtain

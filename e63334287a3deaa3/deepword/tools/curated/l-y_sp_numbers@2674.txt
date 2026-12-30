@@ -1,0 +1,4 @@
+prompt: 2674 | Name a sport where players have numbers on their shirts
+
+[drop]
+nascar

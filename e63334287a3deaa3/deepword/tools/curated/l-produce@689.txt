@@ -97,8 +97,6 @@ hass avocado
 yellow tomato
 parsnip root
 chinese white cabbage
-neep
-turnip cabbage
 mooli
 kaddu
 
@@ -106,9 +104,6 @@ kaddu
 # The double-letter answers people pick to be clever.
 lychee
 mangosteen
-
-[deep]
-
 
 [gem]
 # Real, deep, and a pleasure to remember.
@@ -120,9 +115,6 @@ tamarillo
 mirabelle
 salmonberry
 callaloo
-
-[add]
-
 
 [drop]
 # These have no double letter. They only pass the filter through a misspelling the list forgives ("bannana",
@@ -156,3 +148,8 @@ holly berry
 mistletoe berry
 winterberry
 snowberry
+turnip
+potato
+rutabaga
+kohlrabi
+horseradish

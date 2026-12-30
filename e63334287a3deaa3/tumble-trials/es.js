@@ -3,7 +3,7 @@
    Closet item names come from the lists shared with ../cosmetics.js and stay English, except the wave added in November 2026 (at the end). */
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD and the show's calls
-  'Tumble Trials game view': 'Vista del juego Tumble Trials', 'Lobby': 'Sala de espera', 'Round {a} of {b}': 'Ronda {a} de {b}', 'Round 1': 'Ronda 1',
+  'Tumble Trials game view': 'Vista del juego Tumble Trials', 'Lobby': 'Sala de espera', 'Lobby panel (online)': 'Panel de la sala (en línea)', 'Round {a} of {b}': 'Ronda {a} de {b}', 'Round 1': 'Ronda 1',
   'Final round': 'Ronda final', 'Show over': 'Fin del show', 'Qualified': 'Clasificados', 'Qualified · you {p}': 'Clasificados · tú {p}', 'Your place': 'Tu puesto',
   'Still standing': 'Siguen en pie', 'Still in · {n} go through': 'Siguen · pasan {n}', 'Players': 'Jugadores', 'Time': 'Tiempo',
   'Race': 'Carrera', 'Survival': 'Supervivencia', 'Final': 'Final', 'Level': 'Nivel', 'Rounds in this show': 'Rondas de este show',
@@ -67,7 +67,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Public lobby · the show keeps going': 'Sala pública · el show sigue', 'Room {r} · the show keeps going': 'Sala {r} · el show sigue',
   // online
   'Connecting…': 'Conectando…', 'Finding a lobby…': 'Buscando una sala…',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Enlace copiado. Tu amigo lo abre e ingresa el código para unirse.',
+  'Invite link copied. Your friend opens it to join.': 'Enlace copiado. Tu amigo lo abre y entra.',
   'You were invited to room ko-{r}. Press Play in room to join.': 'Te invitaron a la sala ko-{r}. Toca Jugar en la sala para unirte.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play a solo show.":
     'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega un show en solitario.',

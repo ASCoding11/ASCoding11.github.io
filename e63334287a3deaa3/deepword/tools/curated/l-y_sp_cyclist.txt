@@ -35,6 +35,7 @@ Tom Pidcock
 Vincenzo Nibali
 Cadel Evans
 --- 30
+Lance Armstrong
 
 [gem]
 Jacques Anquetil
@@ -45,3 +46,11 @@ Annemiek van Vleuten
 Biniam Girmay
 Kristin Armstrong
 Beryl Burton
+
+[add]
+Lance Armstrong
+Reg Harris
+Fred Wright
+Mark Beaumont
+Danielle Rowe|Dani Rowe
+Philippa York|Robert Millar

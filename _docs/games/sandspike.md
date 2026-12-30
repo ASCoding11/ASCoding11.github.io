@@ -11,7 +11,8 @@ nothing copies the look of another volleyball game.
 **Modes**: Vs Bots (Doubles, the default, or One-on-one; four levels, Easy, Normal, Hard and Expert, with your
 win–loss record against each, kept apart for doubles) and 2 Players (Partners against two bots, Rivals each with a
 bot partner, or 1v1; P1 on A/D to move, W or Q to jump, Space or E to hit; P2 on the arrows (or J, L, I, K), Up, I
-or U to jump, `/`, `.` or O to hit; or two controllers, the first one P1; every key can be changed under Change
+or U to jump, `/`, `.` or O to hit; or two controllers through [controls.js](../site/controls.md), the first one
+P1, each picking their own player; every key can be changed under Change
 keys; the menu and the pause screen show both players' keys). Against the bot either player's keys work. Matches are
 Quick (first to 7), Standard (first to 15) or a Full match (best of three sets to 21, 21 and 15, not online), always
 win by 2, on one of three beaches (Noon, Sunset, Night under floodlights; a look only, the rules are the same).
@@ -71,6 +72,12 @@ serve is faster; the meter's green part is worked out for each serve (`serveBand
 the blocker), and `S.ask` is always the one player whose ball it is, so two never chase the same ball; on your side
 it calls Mine! or Yours!. Your partner plays at the bots' level, but at Normal when they are on Easy.
 
+**Drawing must never call `brain()`** (doubles). It works out `S.ask` and `S.atkT` once a touch, and only `step()` may
+do it. Until 26 December 2026 `aid()`, which draws the landing ring, called it too, between steps, with the ball's path
+from before the touch: about half of the balls bumped over then belonged to nobody and about half of the sets lost
+their spike (nearly all of them on a 120 Hz screen). Matches that are never drawn didn't show it, so test doubles with
+`D.predict()` and `D.aid(S, 0)` after each step.
+
 **Doubles numbers** (bots of one level against each other, 150 matches to 15 per level): rallies average 7.9, 6.6,
 6.1 and 5.8 s from Easy to Expert, side-outs 52, 61, 62 and 62%, aces 15, 7, 4 and 2% of rallies, block points 0.3,
 4, 8 and 8%, kills 35, 42, 49 and 51% of attacks; Normal beats Easy 99%, Hard beats Normal 99%, Expert beats Hard
@@ -120,7 +127,11 @@ streak (3 or more).
 
 **On touch screens** (`body.touch`): a left and right pad, JUMP and HIT (hold HIT to power a serve; in one-on-one
 hold the arrow away from the net while tapping HIT to set), in the band of sand under the court; best played
-sideways. They are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone).
+sideways. They are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone). On an
+upright phone the score bar puts each name over its score (and the sets won beside it), and a long middle line such
+as MATCH POINT takes two rows when it has to, so the names always show whole. Sideways, the results keep Rematch,
+Change players and Menu pinned to the bottom of the panel. The painted beach is 26 m wide, or as wide as the screen
+sees on a short, wide phone (`BG.wx0`, `BG.wx1`).
 
 **Online 1v1** (added December 2026; the gameplay and tuning are untouched; doubles and Full matches are not
 online): the menu's third card has a name box (`#name`, saved as `sandspike:name`, falling back to `ol:name`), a
@@ -129,7 +140,7 @@ ones party.js fills in. Rooms are `rooms/vb-<code>` in the shared Firebase Realt
 and SDK loading, the same rules): each browser writes only its own node `players/<uid>`, which must carry `n`, `c`
 (a colour string), `x`, `z`, `h` and `ts` for the shared rules (`c`, `x`, `z` and `h` mean nothing here; the game's
 own fields are `ch`, the player picked, `j`, the join time, and `hs`, `s` or `g` below), and one-off messages go in
-`events/<push>`, which must carry a `type` string (removed after 5 s): `'h'` a touch and `'s'` a serve from the
+`events/<push>`, which must carry a `type` string (removed after 5 s, or by the server if the page goes first, `NetKeep.brief`): `'h'` a touch and `'s'` a serve from the
 guest, `'rm'` a rematch request. Two players at most. Invites are `#vb-<code>` (the root `index.html` invite chain,
 `data-invite="vb"` on the Back Room card, `PREFIX` on the phone page; party.js, social.js, hot.js and playingnow.js
 list it too); opened with one, the page fills in the code and points at Join, and while in a room the address shows
@@ -153,9 +164,24 @@ host's player is drawn on the guest the same way. Corrections to the ball ease o
 served by `step()`), `S.mirror` (`point()` only sets phase `'wait'`), and `hit`, `serve` and `ballStep` are
 exported; offline, 200 bot matches run headless give identical results before and after. Online there's no
 slow-motion beat (the host's clock has to keep pace), the pause screen doesn't stop the match (Menu there leaves the
-room), a hidden host tab keeps running on a timer, and if the other player leaves you go back to the room. Online
+room), a hidden host tab keeps running on a timer. Online
 matches don't count for the Leaderboards or the record against the bot. Touch controls and both players' keys work
-online as they do against the bot. gamechat.js is loaded for party chat.
+online as they do against the bot. gamechat.js is loaded for party chat. `hs.g` names the match's guest; the host takes
+touches only from them, and only ones their player could make (`fairTouch()`: on their side, the ball where it was, within reach).
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`N.mate`, `N.seat`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+very first thing it writes, because a guest who sees the host without a match goes to the lobby. The rally that was on
+starts again. The match stands still until the room has the host again and the guest is there too, so it also outlasts a guest whose connection drops during that reload. A guest who gave the match up (`toLobby()`) never goes back into it, so a host who sees them in the room without it for 5 s (`OUT_MS`) goes to the lobby too. A guest whose tab was in the background when the match started has no picture of it yet: their record says `g: {w: mid}` until they do, and the host keeps waiting for them. A point the page was still holding back (`N.pend`) counts after the reload, in the score and in the statistics. A guest on a page from before December 2026 may be in the lobby by then; a new match can start there. After
+45 s (`WAIT_MS`), or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`. The page leaves its room when it is put away
+(`pagehide`) but keeps the room in the address; if the browser shows that same page again (Back, Forward), it loads
+itself afresh (`pageshow`), so the player can go back in.
 
 **Looks** (`sandspike/locker.js`, the shared Locker, fetched only for someone who may see it): 60 outfits, balls,
 beaches, spike effects and celebrations, drawn with `look2d.js` through the `LKS` hooks in `index.html` (all null
@@ -174,3 +200,5 @@ if you wear none. `window.SandLooks` lends the game's drawing to the Locker; cal
 that is baked into the backdrop changes. A test hook (`window.__ss`: `start(cfg)`, `G`, `V`, `layout()` and more)
 exists only when `navigator.webdriver` is set. It has Spanish: its words are in `sandspike/es.js` (lang.js); the
 players' names stay as they are.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the court doesn't shake and the full-screen white flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/tread-duel/es.js"></script>
 <script src="/namefilter.js"></script>
@@ -95,6 +97,8 @@ body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
 .ghost:hover{background:rgba(255,255,255,.12)}
 .small{display:inline-flex;align-items:center;width:auto;padding:7px 14px;font-size:15px}
 body.touch .kbonly{display:none!important}
+body.touch .ib{width:42px;height:42px}
+body.pad #pauseKeys{display:none}
 .touchonly{display:none!important}
 body.touch .touchonly{display:revert!important}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.18)}
@@ -185,6 +189,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
 body.touch.playing #touch{display:block}
 #tStick{position:absolute;left:calc(var(--sx,14px) + env(safe-area-inset-left));bottom:calc(var(--sy,16px) + env(safe-area-inset-bottom));width:var(--js,130px);height:var(--js,130px);border-radius:50%;
   border:2px solid rgba(255,255,255,.6);background:radial-gradient(circle,rgba(255,255,255,.1),rgba(14,16,20,.45) 70%);pointer-events:auto;touch-action:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tKnob{position:absolute;left:50%;top:50%;width:44%;height:44%;margin:-22% 0 0 -22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfd6df 60%,#8b95a3);box-shadow:0 3px 8px rgba(0,0,0,.45);pointer-events:none}
 .tb{position:absolute;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.75);
   background:rgba(14,16,20,.45);color:#fff;font:400 16px var(--f-d);letter-spacing:.05em;padding:0;-webkit-user-select:none;user-select:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
@@ -220,6 +225,22 @@ body.nopicks #tUse{display:none}
 @media (max-width:400px){
   .tm .it,.tm .nm{display:none}
   .tm{padding:0 9px}
+  /* upright phone: the names sit over the score dots, so you can tell which side (and colour) is yours */
+  body.touch .tm{flex-direction:column;justify-content:center;gap:5px;padding:0 6px}
+  body.touch .pips{gap:2px}
+  body.touch .pips i:first-child:nth-last-child(n+6),body.touch .pips i:first-child:nth-last-child(n+6)~i{width:6px;height:6px}
+  body.touch #toast{font-size:13px}
+  body.touch .tm.a{align-items:flex-end}body.touch .tm.b{align-items:flex-start}
+  body.touch .tm .nm{display:block;order:-1;max-width:62px;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--ink)}
+}
+/* Phones: the turn-your-phone line under the arena, not over the stick; no 2 Players card to press when there is nothing to play it with */
+body.touch.portrait.playing #toast{bottom:auto;top:var(--ty,60%)}
+body.notwo #twoPlay{display:none}
+body.notwo .mode.two .t{opacity:.6}
+@media (max-height:500px){
+  body.touch #over .panel{padding-bottom:0}
+  body.touch #over .btns{position:sticky;bottom:0;flex-direction:row;margin:4px -22px 0;padding:8px 22px 12px;background:#191b1f}
+  body.touch #menu .mode.net{padding-right:52px}
 }
 @media (max-height:430px){
   .tag,.mode .s,#twoRec,#netOv .panel>p:not(.msg){display:none}
@@ -384,6 +405,7 @@ body.nopicks #tUse{display:none}
   <div class="ov" id="pauseOv" hidden>
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseT">
       <h2 id="pauseT">Paused</h2>
+      <div data-pad-list hidden></div>
       <dl class="keys kbonly" id="pauseKeys">
         <dt class="c1">P1</dt><dd><span data-kb="p1fwd p1left p1back p1right" data-kb-sep=" " data-kb-short></span> <span>drive</span> · <span data-kb="p1fire" data-kb-short></span> <span>fire</span> · <span data-kb="p1use" data-kb-sep=" / "></span> <span>pickup</span></dd>
         <dt class="c2">P2</dt><dd><span data-kb="p2fwd p2left p2back p2right" data-kb-sep=" " data-kb-short></span> <span>drive</span> · <span data-kb="p2fire" data-kb-sep=" / "></span> <span>fire</span> · <span data-kb="p2use" data-kb-sep=" / "></span> <span>pickup</span></dd>
@@ -412,6 +434,7 @@ body.nopicks #tUse{display:none}
   </div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script id="core">
 /* Tank Duel core: the whole match (arena grid, tank and shell physics, rules and the bots) as plain functions on plain
@@ -1129,10 +1152,11 @@ body.nopicks #tUse{display:none}
   root.TDCore = {
     DT: DT, W: W, H: H, TR: TR, SR: SR, MUZ: MUZ, SV: SV, MAXB: MAXB, MAXS: MAXS, MINE_R: MINE_R, MINE_ARM: MINE_ARM, RUSH_T: RUSH_T,
     ROUND_T: ROUND_T, READY_T: READY_T, END_T: END_T, ARENAS: ARENAS, PARSED: PARSED, BOTS: BOTS, KINDS: KINDS,
-    FIRE_CD: FIRE_CD, RUSHV: RUSHV, newMatch: newMatch, step: step, drive: drive, shellPath: shellPath, cast: cast, rnd: rnd, tankSolid: tankSolid, shellSolid: shellSolid
+    FIRE_CD: FIRE_CD, RUSHV: RUSHV, newMatch: newMatch, newRound: newRound, step: step, drive: drive, shellPath: shellPath, cast: cast, rnd: rnd, tankSolid: tankSolid, shellSolid: shellSolid
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script src="../netkeep.js" defer></script>
 <script>
 (function () {
 'use strict';
@@ -1314,6 +1338,7 @@ function layout() {
   V.ox = Math.round((V.W - V.T * W) / 2);
   V.oy = Math.round(top + (ah - V.T * (H + PAD)) / 2 + PAD * V.T);
   V.side = side; V.bot = bot;
+  st.setProperty('--ty', Math.round(V.oy + V.T * H + 12) + 'px');
   BG.key = ''; BG.vig = null;
 }
 
@@ -1688,6 +1713,18 @@ function render(dt) {
   }
   drawFX(g, false);
   if (LOOK.over) LOOK.over(g, dt);
+  // on a phone, YOU over your own tank as each round starts (the names in the score bar are small there)
+  if (!G.demo && isTouch() && G.cfg && G.cfg.mode !== '2p' && S.phase !== 'end') {
+    var u0 = S.phase === 'live' ? clamp((3.2 - S.rt) / 0.4, 0, 1) : 1, me = S.P[G.cfg.mode === 'online' ? ON.seat : 0];
+    if (u0 > 0 && me && me.alive) {
+      var fs = Math.max(0.5, 14 / T), ty = me.y - 0.62 - Math.abs(Math.sin(G.T * 4)) * 0.12, tw;
+      g.globalAlpha = u0; g.font = '400 ' + fs + 'px "Lilita One","Arial Black",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      tw = fs * 0.32; g.lineJoin = 'round'; g.lineWidth = fs * 0.24; g.strokeStyle = 'rgba(0,0,0,.75)'; g.fillStyle = SEAT[me === S.P[0] ? 0 : 1];
+      g.beginPath(); g.moveTo(me.x - tw, ty - tw); g.lineTo(me.x + tw, ty - tw); g.lineTo(me.x, ty); g.closePath(); g.stroke(); g.fill();
+      g.strokeText(TX('You').toUpperCase(), me.x, ty - fs * 0.5); g.fillStyle = '#fff'; g.fillText(TX('You').toUpperCase(), me.x, ty - fs * 0.5);
+      g.globalAlpha = 1;
+    }
+  }
   // words that float up (round results)
   for (i = 0; i < POPS.length; i++) {
     var P0 = POPS[i], u = P0.t / P0.life;
@@ -1858,14 +1895,14 @@ addEventListener('keydown', function (e) {
   if ((code === 'Enter' || code === 'NumpadEnter') && !(e.target && e.target.closest && e.target.closest('button,a,input'))) onEnter();
 });
 addEventListener('keyup', function (e) { delete keys[e.code]; });
-addEventListener('blur', function () { keys = {}; TCH.jm = 0; TCH.fire = 0; touchOff(); });
+Controls.letGo(function () { keys = {}; TCH.jm = 0; TCH.fire = 0; touchOff(); });
 function seatIn(s) {
   var pre = 'p' + (s + 1), E = EDGE[s], pd = PADS[s];
   var h = function (a) { return KB.held(pre + a, keys) ? 1 : 0; };
   var I = { turn: h('right') - h('left'), drive: h('fwd') - h('back'), fire: E.fire, use: E.use, ja: 0, jm: 0 };
   if (pd) {
     if (pd.dl || pd.dr || pd.du || pd.dd) { I.turn = (pd.dr ? 1 : 0) - (pd.dl ? 1 : 0); I.drive = (pd.du ? 1 : 0) - (pd.dd ? 1 : 0); }
-    else if (pd.jm > 0.25) { I.ja = pd.ja; I.jm = Math.min(1, (pd.jm - 0.25) / 0.6); }
+    else if (pd.jm) { I.ja = pd.ja; I.jm = Math.min(1, pd.jm / 0.85); }
   }
   return I;
 }
@@ -1882,36 +1919,31 @@ function inputFor(pi) {
 }
 function clearEdges() { EDGE[0] = edge0(); EDGE[1] = edge0(); }
 
-var PADS = [null, null], PADP = [{}, {}];
+// Controllers (../controls.js): the first is P1, the second P2; alone, either one plays. In the menus the shared script moves through the buttons.
+var PADS = [null, null];
+var GPAD = Controls.pad({   // (PAD is the margin round the board)
+  playing: function () { return G.mode === 'play' && !KB.busy(); },
+  players: function () { return G.cfg && G.cfg.mode === '2p' ? 2 : 1; },
+  move: function () {},
+  buttons: { a: 'fire', rt: 'fire', b: 'use', x: 'use', rb: 'use' },
+  labels: { move: 'Point and drive', fire: 'Fire', use: 'Use pickup' },
+  pause: function () { pause(); },
+  resume: function () { resume(); },
+  first: '#resumeBtn,#againBtn,#botPlay,#botGo'
+});
 function pollPads() {
-  if (!navigator.getGamepads) return;
-  var list; try { list = navigator.getGamepads() || []; } catch (e) { return; }
-  var n = 0;
-  for (var i = 0; i < list.length && n < 2; i++) {
-    var gp = list[i]; if (!gp || !gp.connected) continue;
-    var bt = gp.buttons, ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
-    var pr = function (k) { return !!(bt[k] && (bt[k].pressed || bt[k].value > 0.5)); };
-    var st = { du: pr(12), dd: pr(13), dl: pr(14), dr: pr(15), ja: Math.atan2(ay, ax), jm: Math.hypot(ax, ay), fire: pr(0) || pr(7), use: pr(1) || pr(2) || pr(5), start: pr(9) };
-    var pv = PADP[n];
-    PADS[n] = st;
-    if (st.fire && !pv.fire) { press(n, 'fire'); if (G.mode !== 'play') padA(); }
-    if (st.use && !pv.use) press(n, 'use');
-    if (st.start && !pv.start) { if (G.mode === 'play' || G.mode === 'pause') togglePause(); else onEnter(); }
-    PADP[n] = st; n++;
+  GPAD.poll();
+  for (var n = 0; n < 2; n++) {
+    var q = GPAD.seat[n]; if (!q || G.mode !== 'play' || KB.busy()) { PADS[n] = null; continue; }
+    PADS[n] = { du: q.is.up, dd: q.is.down, dl: q.is.left, dr: q.is.right, ja: Math.atan2(q.y, q.x), jm: Math.hypot(q.x, q.y) };
+    if (q.hit.a || q.hit.rt) press(n, 'fire');
+    if (q.hit.b || q.hit.x || q.hit.rb) press(n, 'use');
   }
-  for (; n < 2; n++) { PADS[n] = null; PADP[n] = {}; }
-}
-function padA() {
-  if (G.mode === 'menu') startFromMenu(save.lastMode || 'bot');
-  else if (G.mode === 'over') again();
-  else if (G.mode === 'pause') resume();
-  else if (G.mode === 'help') closeHelp();
-  else if (G.mode === 'lobby') hostStart();
 }
 
 function setTouch(on) {
   if (isTouch() === on) return;
-  document.body.classList.toggle('touch', on); layout();
+  document.body.classList.toggle('touch', on); layout(); twoOk();
 }
 if (window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) document.body.classList.add('touch');
 addEventListener('pointerdown', function (e) { audio(); if (e.pointerType === 'touch') setTouch(true); }, true);
@@ -1956,7 +1988,21 @@ function newDemo() {
   resetScene();
 }
 function resetScene() { AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; TRAILS = {}; G.acc = 0; G.overT = 0; V.shake = 0; HC = {}; clearEdges(); BG.key = ''; clearMarks(); }
-function startFromMenu(mode) { startMatch({ mode: mode, lvl: save.lvl, arena: save.arena, target: save.target, picks: !!save.picks }); }
+function botNm(cfg) { return TX('Bot') + (isTouch() && innerWidth <= 400 ? '' : ' · ' + TX(LVN[cfg.lvl])); }
+// 2 Players needs two sets of controls: a phone has them once a key is pressed or two controllers are connected.
+var keySeen = false;
+function twoOk() {
+  var n = 0; try { n = Array.from(navigator.getGamepads()).filter(Boolean).length; } catch (e) {}
+  var ok = !isTouch() || matchMedia('(any-pointer: fine)').matches || keySeen || n > 1;
+  document.body.classList.toggle('notwo', !ok);
+  return ok;
+}
+addEventListener('keydown', function (e) { if (!keySeen && !/INPUT/.test(e.target.tagName || '')) { keySeen = true; twoOk(); } }, true);
+['gamepadconnected', 'gamepaddisconnected'].forEach(function (ev) { addEventListener(ev, twoOk); });
+function startFromMenu(mode) {
+  if (mode === '2p' && !twoOk()) { $('twoNote').animate([{ color: '#ffd166', transform: 'scale(1.06)' }, { color: '#ffd166', transform: 'none' }], 1600); return; }
+  startMatch({ mode: mode, lvl: save.lvl, arena: save.arena, target: save.target, picks: !!save.picks });
+}
 function startMatch(cfg) {
   if (!save.help) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
   G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store();
@@ -1964,7 +2010,7 @@ function startMatch(cfg) {
   resetScene(); G.res = null;
   G.mode = 'play'; showOnly(null); bodyMode(false, cfg.mode !== '2p');
   document.body.classList.toggle('nopicks', !cfg.picks);
-  setT('nmA', nameOf(0)); setT('nmB', cfg.mode === 'bot' ? TX('Bot') + ' · ' + TX(LVN[cfg.lvl]) : nameOf(1));
+  setT('nmA', nameOf(0)); setT('nmB', cfg.mode === 'bot' ? botNm(cfg) : nameOf(1));
   onEvents(G.S.ev); G.S.ev.length = 0;
   if (isTouch() && V.por && cfg.mode === 'bot') toast(TX('Turn your phone sideways for a bigger arena'), 3200);
 }
@@ -2048,6 +2094,7 @@ function arStep(d) { var n = R.ARENAS.length + 1; save.arena = ((save.arena + 1 
 $('arPrev').addEventListener('click', function () { arStep(-1); });
 $('arNext').addEventListener('click', function () { arStep(1); });
 function refreshMenu() {
+  twoOk();
   var r = save.rec[save.lvl];
   $('botRec').textContent = r[0] + r[1] ? TX('Record vs {l}: {w}–{o}', { l: TX(LVN[save.lvl]), w: r[0], o: r[1] }) : TX('No games against {l} yet', { l: TX(LVN[save.lvl]) });
   $('arName').textContent = save.arena < 0 ? TX('Mixed (new each round)') : TX(R.ARENAS[save.arena].n);
@@ -2067,7 +2114,7 @@ $('pHelp').addEventListener('click', function () { openHelp(); });
 $('pMute').addEventListener('click', function () { audio(); setMute(!muted); });
 $('againBtn').addEventListener('click', again);
 $('oMenu').addEventListener('click', showMenu);
-document.addEventListener('backroom:lang', function () { HC = {}; refreshMenu(); setMute(muted); if (G.cfg && G.mode !== 'menu') { setT('nmA', nameOf(0)); setT('nmB', G.cfg.mode === 'bot' ? TX('Bot') + ' · ' + TX(LVN[G.cfg.lvl]) : nameOf(1)); } LK = ''; if (G.mode === 'lobby') renderLobby(); });
+document.addEventListener('backroom:lang', function () { HC = {}; refreshMenu(); setMute(muted); if (G.cfg && G.mode !== 'menu') { setT('nmA', nameOf(0)); setT('nmB', G.cfg.mode === 'bot' ? botNm(G.cfg) : nameOf(1)); } LK = ''; if (G.mode === 'lobby') renderLobby(); });
 
 // ---------------------------------------------------------------- online (Firebase, rooms/td-<code>)
 // One on one, each player in their own browser. Whoever has been in the room longest is the host and drives the orange
@@ -2091,9 +2138,10 @@ var FIREBASE_CONFIG = {
 };
 var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 var NET_BLOCKED = 'Couldn’t reach the game server. A school or work network may be blocking it: try another network, or play the bot.';
-var SEND_MS = 50, FRESH = 8000, NAME_KEY = 'tread-duel:name';
+var SEND_MS = 50, FRESH = 8000, AWAY_MS = 3000, WAIT_MS = 45000, NAME_KEY = 'tread-duel:name';
 var ON = {
   on: false, room: '', host: false, seat: 0, hostUid: '', opp: '', oppName: '', mid: 0, m: null,
+  hereAt: 0, wait: 0, waitS: 0, goAt: 0,      // the other player's connection (see matchTick)
   // the host's side: the guest's tank updates, shots and pickup uses still to fire, and what happened lately
   gSnaps: [], gLag: null, gRd: 0, fq: 0, uq: 0, pend: [], pendU: 0, evs: [], evq: 0,
   // the guest's side: the host's updates, events waiting for their moment, and our own shots and uses not yet seen
@@ -2105,7 +2153,7 @@ function cleanName(n) { n = String(n || '').replace(/[^\w \-.'!?]/g, '').replace
 myName = cleanName(myName) || 'Tanker' + Math.floor(100 + Math.random() * 900);
 function num(v) { v = +v; return isFinite(v) ? v : 0; }
 function r3(v) { return Math.round(v * 1000) / 1000; }
-function wrapA(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+function wrapA(a) { a = (a + Math.PI) % (2 * Math.PI); return a < 0 ? a + Math.PI : a - Math.PI; }
 function withTimeout(p, ms, msg) { var t; return Promise.race([p, new Promise(function (_, rej) { t = setTimeout(function () { rej(new Error(msg)); }, ms); })]).then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; }); }
 function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('Could not load ' + src)); }; document.head.appendChild(s); }); }
 function inOnline() { return ON.on && !!ON.mid && !!G.cfg && G.cfg.mode === 'online' && !G.demo; }
@@ -2136,24 +2184,31 @@ var Net = {
   count: function (room) {
     var self = this;
     return this.db.ref('rooms/' + room + '/players').once('value').then(function (s) {
-      var n = 0; s.forEach(function (c) { var v = c.val(); if (c.key !== self.uid && v && self.now() - (+v.ts || 0) < 10000) n++; }); return n;
+      var n = 0; self.found = s.val() || {};
+      s.forEach(function (c) { var v = c.val(); if (c.key !== self.uid && v && self.now() - (+v.ts || 0) < 10000) n++; }); return n;
     });
   },
   join: function (room) {
-    var self = this;
+    var self = this, mine = null;
     return this.init().then(function () { return withTimeout(self.count(room), 10000, TX(NET_BLOCKED)); }).then(function (n) {
-      if (n >= 2) throw new Error(TX('That room already has two players. Try another code.'));
+      var back = carried(room);
+      if (n >= 2 && !back) throw new Error(TX('That room already has two players. Try another code.'));
       var r = self.db.ref('rooms/' + room);
-      self.refs = { players: r.child('players'), me: r.child('players/' + self.uid) };
-      self.others = {}; self.j = Math.round(self.now()); self.lastKey = '';
+      self.refs = null; self.others = {}; self.j = Math.round(self.now()); self.lastKey = '';
       ON.on = true; ON.room = room; ON.host = false; ON.hostUid = ''; ON.opp = ''; ON.mid = 0; ON.m = null; ON.hLag = null; ON.gLag = null;
-      return withTimeout(self.refs.me.set(stateOf()), 10000, TX(NET_BLOCKED)).catch(function (e) {
+      if (back) backToMatch(back);        // before the first write: a room whose host has no match sends the other player to the lobby
+      mine = self.refs = { players: r.child('players'), me: r.child('players/' + self.uid) };
+      return withTimeout(mine.me.set(stateOf()), 10000, TX(NET_BLOCKED)).catch(function (e) {
+        if (self.refs !== mine) return;
         ON.on = false; self.refs = null;
         throw e && e.message === TX(NET_BLOCKED) ? e : new Error(TX('The game server turned the room down ({e}).', { e: (e && (e.code || e.message)) || '?' }));
       });
     }).then(function () {
-      var R2 = self.refs;
-      R2.me.onDisconnect().remove();
+      var R2 = mine;
+      if (window.NetKeep && NetKeep.carry) NetKeep.carry();
+      if (self.refs !== mine) return false;                   // left while that was on its way
+      if (ON.wait) ON.wait = performance.now();               // a match brought back waits for the other player from now
+      if (window.NetKeep) R2.keep = NetKeep.hold(R2.me); else R2.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) onNode(s.key, s.val()); };
       R2.players.on('child_added', up); R2.players.on('child_changed', up);
       R2.players.on('child_removed', function (s) { delete self.others[s.key]; });
@@ -2166,7 +2221,7 @@ var Net = {
   // About 20 a second while a match is on; otherwise only when something changed, and once a second to stay fresh.
   publish: function (force) {
     if (!ON.on || !this.refs) return;
-    var s = stateOf(), t = performance.now(), busy = inOnline() && G.S && !G.S.over;
+    var s = stateOf(), t = performance.now(), busy = inOnline() && G.S && !G.S.over && !ON.wait;
     if (!force && !busy) {
       var key = JSON.stringify(s, function (k, v) { return k === 'ts' ? undefined : v; });
       if (key === this.lastKey && t - this.lastSent < 1000) return;
@@ -2175,12 +2230,13 @@ var Net = {
     this.lastSent = t;
     this.refs.me.set(s).catch(function () {});
   },
-  leave: function () {
+  leave: function (closing) {
     clearInterval(this.pubT); clearInterval(this.tickT);
-    if (this.refs) { var r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    // bye: left on purpose, so the other page ends the match at once. A page that is closing may be reloading: that one is waited for (see matchTick).
+    if (this.refs) { var r = this.refs; try { r.players.off(); if (window.NetKeep) NetKeep.leave(r.me, r.keep, !closing && inOnline()); else { r.me.onDisconnect().cancel(); r.me.remove(); } } catch (e) {} }
     this.refs = null; this.others = {};
-    ON.on = false; ON.room = ''; ON.mid = 0; ON.m = null; ON.opp = ''; ON.host = false; ON.hostUid = '';
-    try { if (/^#td-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    ON.on = false; ON.room = ''; ON.mid = 0; ON.wait = 0; ON.m = null; ON.opp = ''; ON.host = false; ON.hostUid = '';
+    if (!closing) try { if (/^#td-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
 };
 
@@ -2202,7 +2258,7 @@ function packWorld(S) {
   var P = S.P, a = P[0], cb = [], x, y;
   for (y = 0; y < H; y++) for (x = 0; x < W; x++) if (S.A.g[y][x] === 'x' && S.g[y][x] !== 'x') cb.push(y * W + x);
   return {
-    mid: ON.mid, rd: S.round, ai: S.ai, ph: S.phase, sc: [S.score[0], S.score[1]], rt: r3(S.rt), ov: S.over ? 1 : 0, wn: S.winner, fq: ON.fq,
+    mid: ON.mid, rd: S.round, ai: S.ai, ph: S.phase, sc: [S.score[0], S.score[1]], rt: r3(S.rt), ov: S.over ? 1 : 0, wn: S.winner, fq: ON.fq, uq: ON.uq,
     a: [r3(a.x), r3(a.y), r3(a.a), r3(a.vx), r3(a.vy), r3(a.turn)],
     k: [P[0].alive ? 1 : 0, P[1].alive ? 1 : 0, KI(P[0].item), KI(P[1].item), P[0].shield ? 1 : 0, P[1].shield ? 1 : 0, r3(Math.max(0, P[0].rushT)), r3(Math.max(0, P[1].rushT))],
     sh: S.shells.map(function (s) { return [s.id, s.o, r3(s.x), r3(s.y), r3(s.vx), r3(s.vy), s.b, s.rush ? 1 : 0]; }),
@@ -2233,23 +2289,42 @@ function netRoles() {
 }
 function netTick() {
   if (!ON.on) return;
-  var wasHost = ON.host, wasOpp = ON.opp, me = netRoles();
+  if (inOnline()) { matchTick(); return; }
+  var me = netRoles();
   if (me >= 2) { showMenu(); openNet(); netMsg(TX('That room already has two players. Try another code.'), true); return; }
-  if (inOnline() && (!ON.opp || ON.opp !== wasOpp || ON.host !== wasHost)) { toast(TX('Your opponent left the room.'), 3000); toLobby(); return; }
   if (ON.host && (!ON.m || ON.m.ph !== 'play')) ON.m = { id: 0, ph: 'lobby', ar: save.arena, tg: save.target, pk: save.picks ? 1 : 0 };
   if (G.mode === 'lobby') renderLobby();
-  if (inOnline()) setNames();
 }
+// During a match the seats are fixed. If the other player's updates stop, the match waits for them (up to WAIT_MS) and goes
+// on with the same score when they are back: their page may only have lost its signal, or be reloading. Each page does this
+// by itself, so it also works when the connection that went was ours.
+function matchTick() {
+  var o = Net.others[ON.opp], t = performance.now(), S = G.S;
+  var live = !!o && Net.now() - o.ts < AWAY_MS, inIt = live && (S.over || (ON.host ? o.gm : o.m && o.m.id) === ON.mid);
+  if (live && !inIt && !ON.host && t - ON.hereAt > 1500) { toast(TX('This match can’t go on. You can start a new one here.'), 3200); toLobby(); return; }   // the host is back, but without the match
+  if (inIt) {
+    ON.hereAt = t; ON.oppName = o.n;
+    if (ON.wait) { ON.wait = 0; ON.goAt = t + 900; ON.gLag = ON.hLag = null; ON.gSnaps = []; ON.hSnaps = []; ON.world = []; if (ON.waitS) toast(TX('{n} is back', { n: ON.oppName }), 1400); }
+    setNames(); return;
+  }
+  if (!ON.wait && o && t - ON.hereAt < AWAY_MS) return;
+  if (!ON.wait) { ON.wait = t; ON.waitS = 0; }
+  if (t - ON.wait > WAIT_MS) { toast(TX('The connection was gone too long, so the match is over.'), 3200); toLobby(); return; }
+  var s = Math.ceil((WAIT_MS - t + ON.wait) / 1000);
+  if (s !== ON.waitS && t - ON.wait > 1000) { ON.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: ON.oppName, s: s }), 1500); }
+}
+function held() { return inOnline() && !G.S.over && (ON.wait > 0 || performance.now() < ON.goAt); }
 function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
   var ts = +v.ts || 0, o = Net.others[uid] || (Net.others[uid] = {});
   o.n = cleanName(v.n) || 'Tanker'; o.j = +v.j || ts; o.ts = ts;
-  o.m = v.m && typeof v.m === 'object' ? v.m : null; o.lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : '';
+  o.m = v.m && typeof v.m === 'object' ? v.m : null; o.gm = v.g ? num(v.g.mid) : 0; o.lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : '';
   if (!ON.hostUid) netRoles();
+  if (v.bye && uid === ON.opp && inOnline()) { toast(TX('Your opponent left the room.'), 3000); toLobby(); return; }
   if (ON.host) { if (uid === ON.opp && v.g && inOnline()) onGuest(v.g, ts); return; }
   if (uid !== ON.hostUid) return;
   var m = o.m;
-  if (m && m.ph === 'play' && m.id && m.id !== ON.mid && (G.mode === 'lobby' || inOnline())) startOnline(m);
+  if (m && m.ph === 'play' && m.id && m.id !== ON.mid && (!m.gu || m.gu === Net.uid) && (G.mode === 'lobby' || inOnline())) startOnline(m);
   else if (m && m.ph !== 'play' && inOnline()) toLobby();
   if (v.s && inOnline() && v.s.mid === ON.mid) onWorld(v.s, ts);
   if (G.mode === 'lobby') renderLobby();
@@ -2259,7 +2334,7 @@ function onNode(uid, v) {
 function onGuest(g, ts) {
   if (g.mid !== ON.mid) return;
   var S = G.S;
-  if (Array.isArray(g.p) && g.rd === S.round) {
+  if (Array.isArray(g.p) && g.rd === S.round && !R.tankSolid((S.g[Math.floor(num(g.p[1]))] || '')[Math.floor(num(g.p[0]))] || '#')) {
     if (!ON.gLag) ON.gLag = NetSmooth.lag();
     if (ON.gRd !== g.rd) { ON.gSnaps.length = 0; ON.gRd = g.rd; }
     if (ON.gLag.note(ts, Net.now())) {
@@ -2277,7 +2352,7 @@ var SAMP = {};
 function setPose(p, q) {
   var dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy), da = wrapA(q.a - p.a);
   if (d < 1.5) { var fw = dx * Math.cos(q.a) + dy * Math.sin(q.a); p.tl += fw + da * 0.3; p.tr += fw - da * 0.3; p.odo += d; }
-  p.x = q.x; p.y = q.y; p.a = q.a; p.vx = q.vx; p.vy = q.vy; p.turn = q.turn;
+  p.x = q.x; p.y = q.y; p.a = wrapA(q.a); p.vx = q.vx; p.vy = q.vy; p.turn = q.turn;
 }
 function hostGuestPose() {
   var S = G.S, p = S.P[1];
@@ -2313,6 +2388,8 @@ function netEvents(evs) {
 function onWorld(s, ts) {
   if (!ON.hLag) ON.hLag = NetSmooth.lag();
   if (!ON.hLag.note(ts, Net.now())) return;
+  if (num(s.fq) > ON.myFq) ON.myFq = num(s.fq);        // after a reload our counts start again: go on from the host's
+  if (num(s.uq) > ON.myUq) ON.myUq = num(s.uq);
   ON.world.push({ t: ts, s: s }); if (ON.world.length > 40) ON.world.shift();
   if (Array.isArray(s.a)) { ON.hSnaps.push({ t: ts, rd: s.rd, x: num(s.a[0]), y: num(s.a[1]), a: num(s.a[2]), vx: num(s.a[3]), vy: num(s.a[4]), turn: num(s.a[5]) }); if (ON.hSnaps.length > 30) ON.hSnaps.shift(); }
   var ev = Array.isArray(s.e) ? s.e : [];
@@ -2352,8 +2429,8 @@ function guestFrame(dt) {
   S.picks = (Array.isArray(s.pk) ? s.pk : []).map(function (q) { return { id: q[0], x: num(q[1]), y: num(q[2]), kind: R.KINDS[(q[3] | 0) - 1] || 'rush', t: num(q[4]) + el }; });
   S.mines = (Array.isArray(s.mn) ? s.mn : []).map(function (q) { return { id: q[0], o: q[1] ? 1 : 0, x: num(q[2]), y: num(q[3]), armed: !!q[4] }; });
   S.shells = (Array.isArray(s.sh) ? s.sh : []).map(function (q) {
-    var x = num(q[2]), y = num(q[3]), vx = num(q[4]), vy = num(q[5]), v = Math.hypot(vx, vy) || 1;
-    var pts = R.shellPath(S, x, y, Math.atan2(vy, vx), Math.max(0, R.MAXB - (q[6] | 0)), v * el, PTS);
+    var x = clamp(num(q[2]), 0.01, W - 0.01), y = clamp(num(q[3]), 0.01, H - 0.01), vx = clamp(num(q[4]), -50, 50), vy = clamp(num(q[5]), -50, 50), v = Math.hypot(vx, vy) || 1;
+    var pts = R.shellPath(S, x, y, Math.atan2(vy, vx), clamp(R.MAXB - (q[6] | 0), 0, R.MAXB), v * el, PTS);
     return { id: q[0], o: q[1] ? 1 : 0, x: pts[pts.length - 3], y: pts[pts.length - 2], rush: !!q[7] };
   });
   if (s.ov && !S.over) { S.over = true; S.winner = s.wn ? 1 : 0; }
@@ -2406,7 +2483,7 @@ function guestUse(p) {
 
 // ---- starting, the room screen, leaving
 function startOnline(m) {
-  ON.mid = m.id;
+  ON.mid = m.id; ON.hereAt = performance.now(); ON.wait = 0; ON.goAt = 0;
   var ar = m.ar | 0, cfg = { mode: 'online', arena: ar >= -1 && ar < R.ARENAS.length ? ar : -1, target: [3, 5, 7].indexOf(m.tg) >= 0 ? m.tg : 5, picks: !!m.pk };
   G.cfg = cfg; G.demo = false;
   G.S = R.newMatch({ arena: cfg.arena, target: cfg.target, picks: cfg.picks, bots: [null, null], seed: num(m.sd) >>> 0 });
@@ -2421,9 +2498,31 @@ function startOnline(m) {
   if (isTouch() && V.por) toast(TX('Turn your phone sideways for a bigger arena'), 3200);
   Net.publish(true);
 }
+// The host's page runs the match for both. When it is loaded again it takes the match along, and goes on with it once it is in
+// the room again (Net.join), and waits there for the other player if their connection went as well. The round that was on starts again.
+function carryMatch() {
+  var S = G.S;
+  if (!window.NetKeep || !NetKeep.carry || !ON.host || !inOnline() || S.over) return;
+  NetKeep.carry(ON.room, Net.uid, { j: Net.j, opp: ON.opp, them: { g: { mid: ON.mid } }, n: ON.oppName, m: ON.m, rd: S.round, sc: S.score, dr: S.draws, mix: S.mixStart,
+    st: [S.P[0].st, S.P[1].st], evq: ON.evq, fq: ON.fq, uq: ON.uq });
+}
+function carried(room) {
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, Net.uid, Net.found, Net.now()) : null;
+  return c && !c.v.bye && c.v.g && c.v.g.mid === c.m.id ? c : null;
+}
+function backToMatch(c) {
+  var S;
+  Net.j = c.j; ON.host = true; ON.hostUid = Net.uid; ON.seat = 0; ON.opp = c.opp; ON.oppName = c.n; ON.m = c.m;
+  startOnline(c.m); S = G.S;
+  S.score = c.sc; S.draws = c.dr; S.round = c.rd; S.P[0].st = c.st[0]; S.P[1].st = c.st[1];
+  S.mixStart = (c.mix + R.ARENAS.length - 1) % R.ARENAS.length;      // the round gets a new number, in the arena it was in
+  if (Math.max(S.score[0], S.score[1]) >= S.target) { S.phase = 'end'; S.pt = 99; } else R.newRound(S);
+  ON.evq = c.evq; ON.fq = c.fq; ON.uq = c.uq;
+  ON.wait = performance.now(); ON.waitS = 0;                  // nothing moves until we are in the room and they are too (matchTick)
+}
 function hostStart() {
-  if (!ON.on || !ON.host || !ON.opp) return;
-  ON.m = { id: Math.floor(Net.now() / 100) % 1e9 + 1, ph: 'play', ar: save.arena, tg: save.target, pk: save.picks ? 1 : 0, sd: (Math.random() * 4294967296) >>> 0 };
+  if (!ON.on || !ON.host || !ON.opp || ON.wait) return;
+  ON.m = { gu: ON.opp, id: Math.floor(Net.now() / 100) % 1e9 + 1, ph: 'play', ar: save.arena, tg: save.target, pk: save.picks ? 1 : 0, sd: (Math.random() * 4294967296) >>> 0 };
   startOnline(ON.m);
 }
 function setNames() { setT('nmA', nameOf(0)); setT('nmB', nameOf(1)); }
@@ -2443,13 +2542,13 @@ function joinRoom() {
   $('room').value = code;
   $('joinRoom').disabled = true; netMsg(TX('Joining td-{c}…', { c: code }));
   Net.leave();
-  Net.join('td-' + code).then(function () { netMsg(''); netRoles(); toLobby(); }, function (err) { Net.leave(); netMsg(err && err.message || String(err), true); })
+  Net.join('td-' + code).then(function (ok) { netMsg(''); if (ok !== false && !inOnline()) { netRoles(); toLobby(); } }, function (err) { var on = G.mode === 'play' && !G.demo && G.cfg && G.cfg.mode === 'online'; Net.leave(); if (on) { showMenu(); openNet(); } netMsg(err && err.message || String(err), true); })
     .then(function () { $('joinRoom').disabled = false; });
 }
 var OPTS = document.querySelector('#menu .opts'), MFOOT = document.querySelector('#menu .foot');
 var LK = '';
 function toLobby() {
-  ON.mid = 0;
+  ON.mid = 0; ON.wait = 0;
   if (ON.host) ON.m = { id: 0, ph: 'lobby', ar: save.arena, tg: save.target, pk: save.picks ? 1 : 0 };
   G.mode = 'lobby'; showOnly('lobby'); bodyMode(true, false); touchOff();
   newDemo(); LK = ''; renderLobby(); Net.publish(true);
@@ -2502,7 +2601,10 @@ $('name').addEventListener('change', saveName);
 $('lobStart').addEventListener('click', function () { audio(); hostStart(); });
 $('lobCopy').addEventListener('click', copyInvite);
 $('lobLeave').addEventListener('click', leaveRoom);
-addEventListener('pagehide', function () { if (ON.on) Net.leave(); });
+// A page the browser kept and shows again (Back or Forward) has left its room: load it afresh, so it can go back in.
+var hidOut = false;
+addEventListener('pagehide', function () { if (ON.on) { hidOut = true; carryMatch(); Net.leave(true); } });
+addEventListener('pageshow', function (e) { if (e.persisted && hidOut) location.reload(); });
 
 // ---------------------------------------------------------------- the loop
 var lastNow = 0, slowT = 0, slowN = 0, lastRaf = 0, simAt = 0;
@@ -2513,7 +2615,7 @@ function frame(now) {
   G.T += dt;
   pollPads();
   // online, the match runs on under the pause and results screens (the other player is still playing)
-  var S = G.S, net = inOnline(), run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || net);
+  var S = G.S, net = inOnline(), run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || net) && !(net && held());
   if (run) simulate(dt, net, 40);
   else if (S && G.mode !== 'pause') stepFX(dt);
   engines();
@@ -2550,7 +2652,7 @@ function simulate(dt, net, most) {
 // A hidden tab gets no animation frames: the host keeps an online match running anyway, so the guest isn't left frozen.
 setInterval(function () {
   var t = performance.now();
-  if (!inOnline() || !ON.host || t - lastRaf < 400) return;
+  if (!inOnline() || !ON.host || held() || t - lastRaf < 400) return;
   simulate(Math.min(1.2, (t - simAt) / 1000), true, 150);
 }, 250);
 var rz = 0;

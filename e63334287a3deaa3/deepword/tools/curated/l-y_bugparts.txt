@@ -43,3 +43,219 @@ Ovipositor
 Spiracles
 Chelicerae
 Pollen basket
+
+[add]
+Exoskeleton|exo skeleton
+Ocelli|ocellus
+Prothorax
+Mesothorax
+Metathorax
+Vertex
+Gena|genae|cheek|cheeks
+Occiput
+Postgena
+Tentorium
+Hypopharynx
+Galea
+Lacinia
+Maxillary palp|maxillary palps
+Labial palp|labial palps
+Mentum
+Submentum
+Glossa
+Paraglossa
+Scape
+Pedicel
+Flagellum
+Antennal club|club|clubbed antennae
+Arista
+Alula
+Calypter|calypters
+Costa|costal vein
+Subcosta
+Radius vein
+Media vein
+Cubitus
+Discal cell
+Pterostigma|wing stigma
+Jugum
+Frenulum
+Retinaculum
+Hamuli|wing hooks
+Tegula|tegulae
+Axillary sclerites
+Pleuron|pleura
+Episternum
+Epimeron
+Mesonotum
+Metanotum
+Postnotum
+Apodeme
+Tarsal claws
+Arolium
+Pulvilli|pulvillus
+Empodium
+Tarsomere|tarsomeres
+Tibial spurs|spurs
+Pollen comb
+Corbicula
+Strigil|antenna cleaner
+Styli|stylus
+Epiproct
+Paraproct
+Pygidium
+Fovea
+Eye tubercle|ocular tubercle
+Fang groove
+Rastellum
+Endites
+Patella
+Metatarsus
+Scopula
+Calamistrum
+Cribellum
+Colulus
+Trichobothria
+Claw tufts
+Folium
+Malpighian tubules
+Fat body
+Salivary glands|salivary gland
+Gizzard|proventriculus
+Dorsal vessel
+Aorta
+Ostia
+Ventral nerve cord
+Ommatidia|ommatidium
+Facets
+Johnston's organ|johnstons organ
+Sensilla
+Chordotonal organ
+Tympanal organ|ear|ears
+Stridulatory organ|file and scraper
+Nasonov gland
+Dufour's gland|dufours gland
+Mandibular gland
+Hypopharyngeal gland
+Androconia|scent scales
+Hair pencils
+Osmeterium
+True legs
+False legs
+Cremaster
+Wing margin
+Wing apex|wing tip
+Tornus
+Discal spot
+Epipleuron
+Postpetiole
+Gaster
+Acidopore
+Metapleural gland
+Wax mirrors
+Barb|barbs|barbed stinger
+Tymbal|tymbals
+Labellum
+Sponging mouthparts
+Ptilinum
+Fascicle
+Hydrophobic hairs
+Nodus
+Labial mask
+Chelae
+Aculeus
+Shell plates
+Armor|armour
+Spots
+Stripes
+Fuzz|fur|furry body|hairy body
+Mouthparts
+Belly
+Back
+Neck
+Face
+Muscles
+Flight muscles
+Venom|poison
+Eye stalks|eyestalks
+Tracheal gills|gills
+Siphon|breathing tube
+Wing pads
+Lamellae
+Elbowed antennae
+Feathery antennae
+Abdominal segments
+Stink glands|scent glands
+Mouth hooks
+Hooks
+Nerves
+Ovaries
+Skin
+Sucking mouthparts
+Chewing mouthparts
+Piercing mouthparts
+Mesosoma
+Thoracic legs
+Mid legs
+Forelegs
+Wing tails
+Hairy legs
+Spinneret|silk spinner
+Cervix|neck membrane
+Spiracle covers
+Tergum|terga
+Sternum plates
+Sclerites|sclerite
+Wing hinge
+Ganglion|ganglia
+Corpora allata
+Mushroom bodies
+Optic lobes
+Antennal lobes
+Esophagus|oesophagus
+Rectum
+Lamina
+Scutum
+Stinger|sting
+Chelicerae|chelicera
+Elytra|elytron
+Tarsus|tarsi
+Maxillae|maxilla
+Cerci|cercus
+Pollen basket|pollen sac|pollen sacs
+Teeth|tooth
+Suction pads|pad|pads|sticky feet|toe pads|suction cups|suckers|sucker
+Light organ|light|glow
+Butt|bottom|rear|behind|bum|hind
+Front legs|arms
+Feet|toes
+Legs|long legs
+Labium|lips|lip
+Scales|dust|powder|wing dust
+Thorax|chest|torax
+Rostrum|snout|trunk
+Proboscis|straw|proboscus|probiscus
+Horn|antlers
+Pincers|pinchers|pincher|pinscher
+Spinnerets|spinner|web shooter|spinarets
+Antennae|antena|antenas|anteni|antenaes|feler
+Mandibles|mandables
+Six legs|6 legs
+Eight legs|8 legs
+Eight eyes|8 eyes
+Shell|skeleton|outer shell|hard shell
+Hair|tiny hairs
+Palps|palpi
+Trachea|tracheal tubes
+Eyes|big eyes|multiple eyes
+Head|hed
+Mouth|mouf
+Shell|shel
+Hair|hare
+Tail|tale
+Brain|brane
+Heart|hart
+
+[drop]
+ganglia
+tracheal tubes

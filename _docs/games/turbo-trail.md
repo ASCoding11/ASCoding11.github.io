@@ -1,5 +1,8 @@
 # Turbo Trail
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 `e63334287a3deaa3/turbo-trail/` · [All notes](../../README.md)
 
 Turbo Trail (Back Room), a speedrun obby: 25 short levels (about 6 to 12 seconds each at gold pace) in five worlds
@@ -39,7 +42,8 @@ string, which party.js puts back after a party launch), `color`, settings (`sens
 `mus`, `gfx`, `zoom`, `slock`, `hostC`, `room`), `prog` (`{reached, best: [25 times], run: {t, sp: [25 splits]},
 speed, trail, clears, falls, runs}`), `ghost:<level>` (your best run on that level, 20 samples a second as
 comma-separated whole tenths of x, y, z and hundredths of the facing, replayed as a see-through runner when Best
-ghost is on) and `awarded` (the last race win counted). Online, like Spire, everything travels through each runner's
+ghost is on; the first 35 seconds of a run; one saved before 28 December 2026 runs up to a sixth too fast until it
+is beaten) and `awarded` (the last race win counted). Online, like Spire, everything travels through each runner's
 own node `rooms/sr-<code>/players/<uid>`, which must always hold `n, c, x, z, h, ts`: also `y`, `a` (animation, 5
 while respawning), `l` (which level of the course you're on), `r` (the race the position belongs to), `tr` (trail),
 `j` (join time) and `f` (a finish claim, `race:milliseconds`). The host (newest host number `he`, else whoever has
@@ -52,7 +56,11 @@ when everyone live has finished, 30 s after the first finish, or after 45 s a le
 freeze them. The race clock is the simulation clock, so every runner sees the moving parts in the same places; other
 runners are see-through ghosts (with their trails) drawn from a short history of their updates with
 `../netsmooth.js`, only while they're on the same level as you, and a list on the right shows everyone's progress.
-The host takes finish claims at their word, so it isn't cheat-proof. A background tab keeps its node fresh (and, for
+The host only takes a finish claim that is possible (not later than now, not under half the gold times), but it isn't
+cheat-proof. A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, never makes itself the host and comes back into the race the others are running;
+a race is told apart by its number and start time together (`G.roundId`). A background tab keeps its node fresh (and, for
 the host, the race moving) with a 1 s timer. Camera: behind you, pulled in so it never ends up inside a wall, easing
 round to the way you're running while you hold forward (not while strafing, and not for 0.7 s after you turn it
 yourself; Settings → Camera: Free turns that off), and a little wider at high speed. On computers clicking the game
@@ -63,6 +71,10 @@ look (bevelled edges from a per-face `fe` attribute, as in Spire), moving, blink
 own meshes, scenery is one mesh per level, the sky one shader and particles one point buffer, so a level is about 20
 to 30 draw calls; Pretty graphics adds sun shadows.
 
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A or RT jumps (hold to keep hopping), View restarts the level, a
+click on the right stick is Shift lock, LB and RB zoom. The mouse is not caught
+while a controller is in use.
+
 **The look is blocky on purpose:** box people and simple shapes. Owner decision, December 2026: smooth runners and
 scenery were tried and taken out again, so don't refine the models. (`turbo-trail/props.js` holds the smooth
 scenery; only Tumble Trials uses it now, for its islands.) Leaderboards hooks: `BackRoomStats.min('obby', seconds)`
@@ -70,6 +82,8 @@ for a finished full run (`obby` is already in stats.js's `LOWER` list; stats are
 mix with Spire's), `max('stars', total)`, `add('levels', 1)` at every portal and `add('wins', 1)` for winning a race
 against at least one other runner. Ads follow the `AD_SLOT` pattern (empty). A test hook (`window.__sr`, with
 `advance(seconds)`, `autopilot(on)` and `buildLevel`/`runBot`) exists only when `navigator.webdriver` is set.
+
+**The end card** counts gold medals with a line of its own for exactly one ("1 gold medal so far"), in both languages.
 
 **Spanish:** it loads `../lang.js` and its own words in `turbo-trail/es.js` (level names stay English; signs drawn
 on canvases use `T()` and follow the language when the level is built), with an EN | ES switch next to Controls in
@@ -90,3 +104,6 @@ outfits (each dressed ghost has its own see-through material, as the plain ones 
 vertex-coloured meshes on the runner's own pivots (one draw call fewer than the plain runner), keeping the runner's
 own glow, so the hit box, speed and jump are unchanged. Everyone else's page only adds `captains.js`, as every
 hidden wardrobe does.
+
+**Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
+below a dot counts.

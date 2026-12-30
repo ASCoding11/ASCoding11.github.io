@@ -85,11 +85,25 @@ drawn once into their own canvases and slid with the camera (`strip`, `drawStrip
 use their Super and get back to the stage are in `DIFFS`), two players on one keyboard with 0 to 2 computer players
 (hidden on touch screens), and online. The menu shows a fight between four Hard computer players behind it.
 
+**How the computers choose (December 2026).** The sums are in the `[BOT CHOICES` block (`SM`, with the odds for
+each level in `SM.T`), and `botThink` uses them, most urgent first: get back to the stage, get out of danger (shots,
+geysers, runes, a charged Smash, a Super), use an opening (a missed grab or big swing, a broken shield), finish
+someone the next hit would send out, follow up a hit, go out after someone at the edge (Hard; Normal now and then).
+Badly hurt ones shoot and shield more. They skip anyone still protected after a knockout, and at most two go for the
+same person. They act only on what has been on screen for their level's reaction time, and each chance is rolled once
+per event (`botWatch` counts events each step, `botOnce` rolls), never every step. Easy uses only the two target rules, so it plays as before.
+Plans end by themselves and are forgotten on a knockout. Nothing about them is sent online or saved. A scripted
+player's wins, before and after: 1v1 Easy 93% and 93%, Normal 34% and 26%, Hard 15% and 9%. Check with
+`node e63334287a3deaa3/kerfuffle/tests/bots-check.js`.
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Online** (Firebase Realtime Database, same project as Rumble Karts, rooms `rooms/kf-<code>`, public rooms
 `kf-pub-1…4` for Quick match, invite links `#kf-<code>` through the home page; four people to a room; the page
 already asks for `NetRelay` if it is loaded, but it does not load the relay files and `kf` is not in
 `netrelay-config.js`).Each browser runs its own fighter and writes it to its own node `players/<uid>` about 14 times
-a second: `n` name, `c` the fighter's colour, `x`, `z` and `h` (always 0; with `n`, `c` and `ts` these are the six
+a second (after the first time, only the fields that changed): `n` name, `c` the fighter's colour, `x`, `z` and `h` (always 0; with `n`, `c` and `ts` these are the six
 fields the shared rooms rules require, and without them every write is refused, so nobody can get into a room), `ch`
 fighter, `j` when it joined, `ts`, and during a match `fm` (the match id) and `f`, one short array per fighter it
 runs (`pack`: id, position, speed, facing, state, move number and frame, damage, lives, shield, flags (bit 64:
@@ -98,11 +112,12 @@ fighters are shown with `../netsmooth.js` from a short history of those updates,
 forward from the update's time so attacks animate smoothly.
 
 **Hits:** the attacker's browser spots a hit against where it sees the other fighter and sends an event (`events`,
-removed after 5 s: `h` a hit with its damage, angle and launch numbers and `fz`, `pm` for a pummel, `pr` if it came
+removed after 5 s, or by the server if the page goes first, `NetKeep.brief`: `h` a hit with its damage, angle and launch numbers and `fz`, `pm` for a pummel, `pr` if it came
 from a thrown thing; `g` a grab; `pr` a parry, which freezes the attacker; `p` a thrown thing, by its number in
 `PROJ_LIST` with its speed; `x` a thrown thing gone; `ko` a knockout with who gets the credit in `k`, since `by` on
 every event is the sender); the victim's own browser applies it (`applyHit`, `applyGrab`), so a shield, parry or
-dodge on the victim's screen always counts, and the values are clamped on arrival. A grab waits up to 36 frames for
+dodge on the victim's screen always counts, and the values are clamped on arrival. An event counts only for a fighter
+its sender runs. Events left by a page that closed are removed by the next one to join. A grab waits up to 36 frames for
 the one caught to show up as `held` before letting go (the round trip through the database and the smoothing delay),
 and someone held is drawn in the holder's hands on every screen (`heldPlace` in `sampleRemote`) rather than a moment
 behind them; nothing about grabs changed what is sent, so players on an older copy of the page can still grab and be
@@ -114,8 +129,16 @@ level), `t0` when the match starts on the server clock (so the countdown, moving
 everywhere), `tl` time limit, `ro` the line-up (`[id, fighter, name, owner]`; computer players are run by the host
 and sent in the host's `f`), and at the end `win`. The host starts the match from the room screen (in a public room
 it starts by itself 10 seconds after the room opens, with one computer player if you are alone), decides when it is
-over (one fighter left, or time up; a fighter whose owner has left counts as out), shows results for 9 seconds and
+over (one fighter left, or time up; a fighter whose owner has left counts as out, 12 s after they were last heard from
+(`Net.near`), and is back in if they come back), shows results for 9 seconds and
 returns everyone to the room. If the host leaves, the next longest-standing player takes over with the same `hs`.
+A page runs the room only while it is in touch with the database (`Net.inTouch`: something it sent was answered in the
+last 4 s), and a host who comes back carries on from the state the others are in, not its own (`lost`, `heard`). **Leave**
+writes `bye: 1` just before the entry goes, so nobody waits for that player. Your own lives, damage and score in the match
+are kept in `sessionStorage` (`kerfuffle:mine`), so a reload comes back to the same fight. The others' lives and damage
+come from their last message (`recallOthers`), so nobody is shown with full lives until they next send. A page the browser puts aside
+(`pagehide`) leaves its room; shown again (`pageshow`), it reloads and joins the same room by itself (`kerfuffle:back`,
+`goBack`).
 Someone who joins during a match watches it and is in the next one. In a party room (`p` + 6 characters, from
 party.js) with two or more people, no computer players are added. In a hidden tab the game keeps stepping from a
 timer, so a host's computer players and your own fighter don't freeze for everyone else.
@@ -131,12 +154,17 @@ sets of keys: A D W S, Space jump, J attack, I smash, K special, L shield, U gra
 and for player 2 the arrow keys with , . / ; [ and ' (or Numpad 1 to 6); with one player on the device both sets
 work. A key tapped for less than a frame still counts (`latch`). Gamepads use the standard layout (A jump, X attack,
 Y or the right stick smash, B special, shoulders shield, left trigger grab, right trigger Super, Start pause); with
-two local players the first two gamepads are players 1 and 2. On touch screens `#touch` has a stick that appears
+two local players the first two gamepads are players 1 and 2. They go through [controls.js](../site/controls.md) (`PAD`): `padInto` reads each
+player's own from `PAD.seat`, `padLatch` is what `latch` is for keys, `howHint` names keys or buttons, the shared script does the menus, and
+pulling a controller out opens the pause menu (either one with two players; online the fight carries on behind it). On touch screens `#touch` has a stick that appears
 under the left thumb and seven buttons (Grab on its own above Shield; Super, Shield, Special in the middle row;
 Smash, Jump, Attack below; Super glows when the bar is full); sideways they sit over the bottom corners and the
-camera keeps the fight between them, and upright they get their own strip under the fight (`body.portrait`) and the
+camera keeps the fight between them (`PADL` and `PADR` in `resize` are what the stick and the Super and Smash
+buttons take, safe areas included; `camUpdate` fits the fight into what's left and `CX` moves the middle of the
+picture there, so if a button moves inwards change those numbers with it), and upright they get their own strip under the fight (`body.portrait`) and the
 camera frames tighter so fighters aren't tiny. On touch the damage panels move to the top of the screen so they
-never share space with the buttons, and the camera leaves room for the panels either way. The pause and sound
+never share space with the buttons, and the camera leaves room for the panels either way. On touch the How to play list leaves out the
+keyboard keys (`body.touch .keys`), since each line starts with the name on its button. The pause and sound
 buttons carry `data-no-ad-refresh`. `AD_SLOT` is empty (one banner on the menu once it is filled in).
 
 **Speed.** `QUAL` steps quality down by itself when drawing takes more than about 11 ms a frame or frames come
@@ -162,3 +190,5 @@ sets. `window.SmashLooks` lends the game's drawing to the Locker (`on(ctx, fn)` 
 moment). `window.KERFUFFLE` (also `window.SMASHDUDES`) exposes the state for tests, including `sim(cfg, frames)`,
 which plays a match between computer players as fast as it can and returns who was knocked out at what damage
 (useful when changing a move's numbers), and `tin`, the touch input, which tests can set.
+
+**The notch:** the menu's `.inner` keeps at least the phone's own left margin (`safe-area-inset-left`), as the touch buttons do.

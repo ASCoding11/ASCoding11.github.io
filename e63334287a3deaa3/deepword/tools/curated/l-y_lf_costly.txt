@@ -55,3 +55,28 @@ Saffron
 Truffles
 A Birkin bag
 Dinosaur skeleton
+
+[add]
+Supercar
+PlayStation
+Bills
+Heating
+Champagne
+Lego
+Football tickets
+House extension|extension
+Vacation|holiday
+Electric bill|electricity
+Gas|petrol
+Oil painting|painting
+Vet bills|vet
+A space rocket|rocket
+Space travel|space trip
+College|university|tuition
+Clothes|designer clothes
+Designer bag|handbag|designer handbag
+Sports team|football club
+Motorcycle|motorbike
+Daycare|childcare
+Jordans|trainers|designer trainers
+Plane tickets|flights

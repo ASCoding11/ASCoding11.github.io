@@ -45,3 +45,675 @@ Mexican redknee tarantula
 Margay
 Cacomistle
 Mexican beaded lizard
+
+[add]
+Shark
+Whale
+Sea turtle
+Green sea turtle
+Hawksbill turtle
+Loggerhead turtle
+Olive ridley turtle
+Octopus
+Squid
+Humboldt squid
+Lobster
+Spiny lobster
+Crab
+Shrimp
+Oyster
+Clam
+Sea urchin
+Starfish|sea star
+Sea cucumber
+Jellyfish
+Coral
+Sponge
+Sea horse|seahorse
+Moray eel
+Barracuda
+Grouper
+Snapper
+Red snapper
+Yellowtail
+Mahi mahi|dorado
+Marlin
+Blue marlin
+Striped marlin
+Sailfish
+Swordfish
+Tuna
+Yellowfin tuna
+Bluefin tuna
+Wahoo
+Roosterfish
+Sardine
+Anchovy
+Mackerel
+Sierra mackerel
+Parrotfish
+Angelfish
+Butterflyfish
+Damselfish
+Sergeant major
+Clownfish
+Pufferfish
+Triggerfish
+Lionfish
+Stingray
+Eagle ray
+Mobula ray
+Bull shark
+Tiger shark
+Mako shark
+Blue shark
+Thresher shark
+Nurse shark
+Silky shark
+Lemon shark
+Blacktip shark
+Sea bass
+Giant sea bass
+Tarpon
+Bonefish
+Permit
+Snook
+Mullet
+Catfish
+Tilapia
+Carp
+Trout
+Rainbow trout
+Bass
+Largemouth bass
+Gar
+Alligator gar
+Cichlid
+Swordtail
+Platy
+Guppy
+Molly
+Mexican tetra
+Pupfish
+Killer whale|orca
+Fin whale
+Sperm whale
+Minke whale
+Pilot whale
+Bryde's whale
+Bottlenose dolphin
+Spinner dolphin
+Common dolphin
+Risso's dolphin
+Harbor seal
+Guadalupe fur seal
+California sea lion
+River otter
+Neotropical otter
+West indian manatee
+Antillean manatee
+Spider monkey
+Black howler monkey
+Mantled howler monkey
+Tapir
+Mountain lion|cougar
+Lynx
+Black bear
+American black bear
+Gray wolf
+Mexican wolf
+Red fox
+Swift fox
+Long tailed weasel
+Weasel
+Grison
+Hog nosed skunk
+Spotted skunk
+Striped skunk
+Hooded skunk
+Ringtail cat
+White tailed deer
+Red brocket deer
+Brocket deer
+Elk
+Bison
+Wild boar
+Feral pig
+Javelina
+White lipped peccary
+Paca
+Gopher
+Pocket gopher
+Mole
+Shrew
+Mouse
+Rat
+Kangaroo rat
+Woodrat|packrat
+Pack rat
+Vole
+Chipmunk
+Ground squirrel
+Rock squirrel
+Flying squirrel
+Tree squirrel
+Cottontail
+Desert cottontail
+Hare
+Beaver
+Muskrat
+Mexican free tailed bat
+Fruit bat
+Nectar bat
+Leaf nosed bat
+Fishing bat
+Ghost bat
+Long nosed bat
+Bulldog bat
+Mexican spotted owl
+Owl
+Barn owl
+Burrowing owl
+Elf owl
+Pygmy owl
+Screech owl
+Spectacled owl
+Mottled owl
+Hawk
+Red tailed hawk
+Harris's hawk
+Ferruginous hawk
+Swainson's hawk
+Roadside hawk
+Black hawk
+Osprey
+Bald eagle
+Golden eagle
+Harpy eagle
+Crested eagle
+Ornate hawk eagle
+Black hawk eagle
+Falcon
+Peregrine falcon
+Aplomado falcon
+Kestrel
+Merlin
+Laughing falcon
+Bat falcon
+Kite
+Swallow tailed kite
+White tailed kite
+Turkey vulture
+Black vulture
+King vulture
+California condor
+Condor
+Heron
+Great blue heron
+Tricolored heron
+Night heron
+Egret
+Great egret
+Snowy egret
+Cattle egret
+Reddish egret
+Ibis
+White ibis
+Roseate spoonbill
+Spoonbill
+Wood stork
+Jabiru
+Stork
+Crane
+Sandhill crane
+Rail
+Clapper rail
+Coot
+Gallinule
+Moorhen
+Jacana
+Northern jacana
+Sandpiper
+Plover
+Killdeer
+Avocet
+Stilt
+Black necked stilt
+Willet
+Curlew
+Godwit
+Gull
+Laughing gull
+Heermann's gull
+Yellow footed gull
+Tern
+Elegant tern
+Royal tern
+Least tern
+Skimmer
+Black skimmer
+Frigatebird
+Magnificent frigatebird
+Booby
+Blue footed booby
+Brown booby
+Masked booby
+Red footed booby
+Cormorant
+Anhinga
+Brown pelican
+White pelican
+Tropicbird
+Red billed tropicbird
+Petrel
+Shearwater
+Albatross
+Laysan albatross
+Murrelet
+Auklet
+Loon
+Grebe
+Duck
+Mallard
+Pintail
+Teal
+Blue winged teal
+Cinnamon teal
+Wood duck
+Muscovy duck
+Whistling duck
+Black bellied whistling duck
+Fulvous whistling duck
+Merganser
+Scaup
+Canvasback
+Redhead
+Bufflehead
+Goose
+Snow goose
+Canada goose
+Brant
+Bobwhite
+Montezuma quail
+Gambel's quail
+Scaled quail
+California quail
+Wild turkey
+Curassow
+Great curassow
+Guan
+Crested guan
+Horned guan
+Plain chachalaca
+Tinamou
+Pigeon
+Dove
+Mourning dove
+White winged dove
+Ground dove
+Rock pigeon
+Band tailed pigeon
+Parakeet
+Green parakeet
+Aztec parakeet|olive throated parakeet
+Thick billed parrot
+Red crowned parrot|red crowned amazon
+Yellow headed parrot|yellow headed amazon
+Lilac crowned parrot
+White fronted parrot
+Mealy parrot
+Macaw
+Great green macaw
+Cuckoo
+Squirrel cuckoo
+Ani
+Groove billed ani
+Greater roadrunner
+Lesser roadrunner
+Nightjar
+Pauraque
+Potoo
+Swift
+Swallow
+Barn swallow
+Cliff swallow
+Purple martin
+Broad tailed hummingbird
+Ruby throated hummingbird
+Anna's hummingbird
+Rufous hummingbird
+Costa's hummingbird
+Black chinned hummingbird
+Magnificent hummingbird
+Calliope hummingbird
+Trogon
+Elegant trogon
+Eared quetzal
+Resplendent quetzal
+Motmot
+Turquoise browed motmot
+Blue crowned motmot
+Kingfisher
+Belted kingfisher
+Ringed kingfisher
+Green kingfisher
+Keel billed toucan
+Collared aracari
+Emerald toucanet
+Aracari
+Acorn woodpecker
+Gila woodpecker
+Golden fronted woodpecker
+Pileated woodpecker
+Lineated woodpecker
+Flicker
+Northern flicker
+Sapsucker
+Woodcreeper
+Antbird
+Manakin
+Cotinga
+Flycatcher
+Great kiskadee|kiskadee
+Vermilion flycatcher
+Scissor tailed flycatcher
+Kingbird
+Tropical kingbird
+Phoebe
+Black phoebe
+Vireo
+Jay
+Green jay
+Brown jay
+Steller's jay
+Scrub jay
+Magpie jay
+Raven
+Common raven
+Crow
+Tamaulipas crow
+Chickadee
+Titmouse
+Verdin
+Bushtit
+Nuthatch
+Creeper
+Wren
+Cactus wren
+Canyon wren
+Rock wren
+House wren
+Gnatcatcher
+Kinglet
+Bluebird
+Eastern bluebird
+Western bluebird
+Thrush
+Robin
+American robin
+Clay colored thrush
+Mockingbird
+Northern mockingbird
+Thrasher
+Curve billed thrasher
+Catbird
+Starling
+Waxwing
+Cedar waxwing
+Phainopepla
+Silky flycatcher
+Warbler
+Yellow warbler
+Red warbler
+Pink headed warbler
+Painted redstart
+Redstart
+Tanager
+Summer tanager
+Western tanager
+Scarlet tanager
+Euphonia
+Honeycreeper
+Seedeater
+Grassquit
+Sparrow
+House sparrow
+Towhee
+Junco
+Bunting
+Painted bunting
+Indigo bunting
+Lazuli bunting
+Varied bunting
+Grosbeak
+Blue grosbeak
+Black headed grosbeak
+Pyrrhuloxia
+Oriole
+Hooded oriole
+Altamira oriole
+Bullock's oriole
+Scott's oriole
+Blackbird
+Red winged blackbird
+Yellow headed blackbird
+Grackle
+Great tailed grackle
+Cowbird
+Meadowlark
+Oropendola
+Montezuma oropendola
+Finch
+Goldfinch
+Lesser goldfinch
+Siskin
+Crossbill
+Evening grosbeak
+Whiptail
+Spiny lizard
+Fence lizard
+Horned lizard
+Collared lizard
+Leopard lizard
+Chuckwalla
+Desert iguana
+Black iguana
+Anole
+Green anole
+Basilisk
+Brown basilisk
+Basilisk lizard|jesus christ lizard
+Gecko
+Banded gecko
+Skink
+Alligator lizard
+Night lizard
+Legless lizard
+Beaded lizard
+Western diamondback rattlesnake
+Sidewinder
+Mojave rattlesnake
+Black tailed rattlesnake
+Rock rattlesnake
+Ridge nosed rattlesnake
+Twin spotted rattlesnake
+Tiger rattlesnake
+Speckled rattlesnake
+Red diamond rattlesnake
+Tropical rattlesnake
+Cantil
+Jumping viper
+Eyelash viper
+Hognose viper
+Pit viper
+Bothrops
+Texas coral snake
+Kingsnake
+Milk snake
+Gopher snake
+Bull snake
+Rat snake
+Corn snake
+Indigo snake
+Garter snake
+Water snake
+Racer
+Whipsnake
+Coachwhip
+Vine snake
+Cat eyed snake
+Hognose snake
+Blind snake
+Boa
+Rosy boa
+Mexican python|burrowing python
+Sea snake
+Yellow bellied sea snake
+Box turtle
+Mud turtle
+Musk turtle
+Slider
+Pond turtle
+Softshell turtle
+Snapping turtle
+Central american river turtle
+Tortoise
+Berlandier's tortoise
+Crocodilian
+Spectacled caiman
+Salamander
+Mole salamander
+Tiger salamander
+Lungless salamander
+Newt
+Toad
+Sonoran desert toad
+Spadefoot toad
+Gulf coast toad
+Tree frog
+Leopard frog
+Bullfrog
+Glass frog
+Rain frog
+Robber frog
+Caecilian
+Achoque|lake patzcuaro salamander
+Ajolote
+Butterfly
+Swallowtail
+Giant swallowtail
+Sulphur butterfly
+Owl butterfly
+Morpho butterfly
+Blue morpho
+Postman butterfly
+Zebra longwing
+Gulf fritillary
+Painted lady
+Queen butterfly
+Skipper
+Moth
+Black witch moth
+Luna moth
+Hawk moth
+Sphinx moth
+Tiger moth
+Silk moth
+Beetle
+Rhinoceros beetle
+Dung beetle
+Ladybug
+Firefly
+Click beetle
+Weevil
+Bee
+Honey bee
+Bumblebee
+Stingless bee|melipona
+Carpenter bee
+Wasp
+Hornet
+Tarantula hawk
+Paper wasp
+Velvet ant
+Leafcutter ant
+Army ant
+Fire ant
+Harvester ant
+Honeypot ant
+Termite
+Cricket
+Katydid
+Praying mantis
+Stick insect|walking stick
+Cicada
+Dragonfly
+Damselfly
+Fly
+Fruit fly
+Horse fly
+Botfly
+Aedes mosquito
+Cockroach
+Flea
+Tick
+Louse
+Bed bug
+Kissing bug
+Centipede
+Giant centipede
+Millipede
+Whip scorpion
+Vinegaroon
+Sun spider|camel spider
+Brown recluse
+Recluse spider
+Wolf spider
+Jumping spider
+Orb weaver
+Golden orb weaver
+Trapdoor spider
+Mexican red rump tarantula
+Mexican red knee
+Earthworm
+Snail
+Slug
+Leech
+Scorpionfly
+Cochineal insect
+Chapulin
+Escamol ant
+Maguey worm
+Agave worm
+Jumil
+Mustang
+Burro
+Mule
+Ox
+Water buffalo
+Llama
+Alpaca
+Rooster
+Hen
+Guinea pig
+Hamster
+Ferret
+Pet rabbit
+Goldfish
+Koi
+Guajolote
+Lovebird
+Canary
+Budgie
+Mexican hairless dog
+Calupoh
+Azteca horse
+Galiceno horse
+Criollo cattle
+Fighting bull
+Toro de lidia
+Brahman cattle
+Zebu
+Holstein
+Pelibuey sheep
+Mexican hairless pig|cuino pig

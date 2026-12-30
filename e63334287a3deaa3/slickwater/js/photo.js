@@ -72,7 +72,7 @@
   // ------------------------------------------------------------------ the file
   Ph.save = function () {
     if (RP.R.renderer.getContext().isContextLost()) { say(t('That didn’t work. Try once more')); return Promise.resolve(null); }   // (the graphics card is away: the picture would be black)
-    var r = RP.R.renderer, set = r.__set || r.setPixelRatio.bind(r), r0 = r.getPixelRatio(), v = $('view'), long = Math.max(RP.R.vw, RP.R.vh), want = Math.max(r0, 1920 / long), o = document.createElement('canvas'); place();
+    var r = RP.R.renderer, set = r.setPixelRatio.bind(r), r0 = r.getPixelRatio(), v = $('view'), long = Math.max(RP.R.vw, RP.R.vh), want = Math.max(r0, 1920 / long), o = document.createElement('canvas'); place();
     try { set(want); RP.R.draw(0); o.width = v.width; o.height = v.height; o.getContext('2d').drawImage(v, 0, 0); } finally { set(r0); RP.R.draw(0); }
     var f = $('photo'); f.classList.remove('snap'); void f.offsetWidth; f.classList.add('snap'); if (RP.Audio.has && RP.Audio.has('shutter')) RP.Audio.play('shutter', { bus: 'ui' }); else RP.Audio.ui('tick');
     var name = 'grand-burglary-' + (String(RP.Gps.zone(c.x, c.z) || 'new-york').toLowerCase().replace(/[^a-z0-9]+/g, '-')) + '-' + (++Ph.n) + '.jpg';

@@ -43,3 +43,18 @@ concord grapes
 radicchio
 huckleberries
 mangosteen
+
+[drop]
+plum tomato
+
+[add]
+Blue Smarties
+Juniper berries
+Vimto
+Bubblegum ice cream
+Purple Quality Street|purple one
+Purple Skittles
+Blue jelly
+blue raspberry|blue slushie
+grapes|red grapes
+blackcurrant squash|ribena

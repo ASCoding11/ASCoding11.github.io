@@ -37,7 +37,7 @@
   V.PAINTS = { black: '#1f2122', green: '#26443a', red: '#7c241d', blue: '#2b4660', navy: '#1f2a3c', white: '#cbc8be', wood: '#6a4a32', cream: '#bfb293', yellow: '#c0922f', teal: '#3c6a69', pink: '#b9707a', grey: '#6f7473' };
   Object.keys(V.PAINTS).forEach(function (c) { S('s' + c + 'G', { kind: 1, bay: 1.7, fh: 3.6, w: 1.56, h: 2.1, sill: 0.62, dep: 0.12, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: V.PAINTS[c], mu: V.PAINTS[c], bl: 0, lit: 3, rough: 0.5, grit: 0.4, e: 0.1 }); S('s' + c + 'P', { kind: 0 }, 's' + c + 'G'); });
   ['Red #a3281f', 'Green #24513c', 'Navy #22304a', 'White #d6d2c6', 'Black #202122', 'Yellow #d0a437', 'Orange #c4602c', 'Teal #2f7470', 'Wine #5d1f2a'].forEach(function (c) { c = c.split(' '); S('aw' + c[0], { kind: 0, tex: 'stucco', wall: c[1], rough: 0.95, grit: 0.35 }); });
-  S('awStripe', { kind: 2, bay: 0.5, fh: 50, h: 0, w: 0, mw: 0.25, wall: '#d9d4c6', sp: '#d9d4c6', mu: '#a3281f', tex: 'stucco', grit: 0.3, e: 0 }); S('vIvy', { kind: 0, tex: 'stucco', wall: '#3c4634', rough: 1, grit: 1 }); S('vIvy1', { wall: '#4c5f37' }, 'vIvy'); S('vIvy2', { wall: '#65774a' }, 'vIvy'); S('vShut', { kind: 2, bay: 0, fh: 0.09, h: 0.03, mw: 0, wall: '#1f2b26', sp: '#121a17', tex: 'stucco', grit: 0.3, e: 0 });
+  S('awStripe', { kind: 2, bay: 0.5, fh: 50, h: 0, w: 0, mw: 0.25, wall: '#d9d4c6', sp: '#d9d4c6', mu: '#a3281f', tex: 'stucco', grit: 0.3, e: 0 }); S('vIvy', { leaf: 1, kind: 0, tex: 'stucco', wall: '#3c4634', rough: 1, grit: 1 }); S('vIvy1', { wall: '#4c5f37' }, 'vIvy'); S('vIvy2', { wall: '#65774a' }, 'vIvy'); S('vShut', { kind: 2, bay: 0, fh: 0.09, h: 0.03, mw: 0, wall: '#1f2b26', sp: '#121a17', tex: 'stucco', grit: 0.3, e: 0 });
 
   // where everything on a front sits
   function lay(o) {

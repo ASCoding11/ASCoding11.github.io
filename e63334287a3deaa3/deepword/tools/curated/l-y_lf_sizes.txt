@@ -35,6 +35,7 @@ Jackets
 Eggs
 Bottles
 --- 30
+screws
 
 [lure]
 Ice cream cones
@@ -55,3 +56,16 @@ Knitting needles
 Bowling balls
 Fonts
 Measuring spoons
+
+[add]
+Duvet|duvets
+Fruit
+Toothpaste
+Rubber bands|elastic bands
+Shampoo bottles|shampoo
+Wrenches|spanners|spanner
+Tires|tyres
+Swimsuits|swimwear
+Band-Aids|plasters
+Refrigerators|fridge|fridges
+Chip bag|crisps|packets of crisps

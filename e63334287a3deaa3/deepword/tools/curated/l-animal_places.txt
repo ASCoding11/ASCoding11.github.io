@@ -1163,7 +1163,6 @@ Horseshoe Falls
 Komodo Island|komodo
 Corvo Island|corvo
 Hogsmill River
-
-[drop]
-
-[show]
+Deerness
+Goosey
+Foxton

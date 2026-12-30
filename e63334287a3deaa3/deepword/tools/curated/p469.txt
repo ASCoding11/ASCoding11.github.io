@@ -40,9 +40,6 @@ list: ~469
 514229
 832040
 
-[deep]
-# Not named above, so they score 90: 2584, 4181, 10946, 17711, 46368, 75025, 121393, 196418, 317811 (weight 1 or 2).
-
 [add]
 # ---- spellings only
 144|one hundred forty four|one hundred and forty four
@@ -64,7 +61,4 @@ list: ~469
 317811|317 811|three hundred seventeen thousand eight hundred eleven|three hundred and seventeen thousand eight hundred and eleven
 514229|514 229|five hundred fourteen thousand two hundred twenty nine|five hundred and fourteen thousand two hundred and twenty nine
 832040|832 040|eight hundred thirty two thousand forty|eight hundred and thirty two thousand and forty
-
-[drop]
-
-[show]
+144|a hundred and forty four

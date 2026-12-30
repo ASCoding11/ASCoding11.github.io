@@ -35,6 +35,45 @@ Rat
 Poodle
 Samoyed
 --- 30
+Penguin
+Panda
+Zebra
+Elephant
+White rhino
+Butterfly
+Spider
+Crab
+Opossum
+Fish
+Parrot
+Labrador
+Pit bull
+Bulldog
+Yeti
+Snow leopard
+Alpaca
+Lamb
+Hamster
+Pig
+Bichon Frise
+Great white shark
+Moth
+Ferret
+Owl
+Pigeon
+Turkey
+Snake
+Axolotl
+Deer
+Squirrel
+Alligator
+Whale
+Siberian Husky
+Reindeer
+Bison
+White camel
+Jellyfish
+Giraffe
 
 [gem]
 Ermine
@@ -45,3 +84,453 @@ Dall sheep
 Spirit bear
 Honduran white bat
 Maltese
+
+[add]
+Collared lemming|lemming
+Snowshoe hare
+Narwhal
+Harp seal pup|whitecoat|harp seal
+Ross's goose|rosss goose
+Glaucous gull
+Iceland gull
+Kittiwake
+Fulmar
+Willow ptarmigan
+Rock ptarmigan
+Peary caribou
+Little egret
+Intermediate egret
+Great white heron
+Eurasian spoonbill|spoonbill
+Royal spoonbill
+Whooping crane
+Siberian crane
+Trumpeter swan
+Bewick's swan|bewicks swan
+Coscoroba swan
+White-tailed tropicbird|white tailed tropicbird
+Red-tailed tropicbird|red tailed tropicbird
+Masked booby
+Cape gannet
+Australasian gannet
+Herring gull
+Java sparrow
+Zebra finch
+Budgie|budgerigar|parakeet
+Canary
+Umbrella cockatoo
+Goffin's cockatoo|goffins cockatoo
+Long-billed corella|long billed corella
+Guinea fowl|guineafowl
+Barn owl
+Embden goose
+Muscovy duck
+Call duck
+Aylesbury duck
+Indian runner duck|runner duck
+Crested duck
+White Plymouth Rock
+Light Sussex|sussex chicken
+Orpington
+Wyandotte
+Cornish Cross
+Light Brahma|brahma chicken
+Polish chicken
+Sultan chicken
+Fantail pigeon
+Ringneck dove|ring necked dove
+Snowflake the gorilla|snowflake|albino gorilla|gorilla
+Albino alligator
+Albino squirrel
+Scimitar oryx
+Addax
+Dama gazelle
+Northern ghost bat|ghost bat
+Albino dolphin|dolphin
+Migaloo|white humpback whale
+Silky sifaka
+Verreaux's sifaka|verreauxs sifaka
+Chinchilla
+Fancy rat
+New Zealand White rabbit|new zealand white
+Florida White rabbit
+Polish rabbit
+Dwarf Hotot
+Blanc de Hotot
+Angora rabbit
+Lionhead rabbit
+Netherland Dwarf
+Himalayan rabbit
+Californian rabbit
+Turkish Van
+Khao Manee
+Ragdoll
+Maine Coon
+British Shorthair
+Japanese Bobtail
+Foreign White
+Kuvasz
+Komondor
+Maremma Sheepdog|maremma
+Akbash
+Polish Tatra Sheepdog
+Japanese Spitz
+Coton de Tulear
+Bolognese
+Dogo Argentino
+White Swiss Shepherd|berger blanc suisse|white shepherd
+Bull Terrier
+Sealyham Terrier
+Dalmatian
+Clumber Spaniel
+Borzoi
+Pyrenean Mastiff
+Slovak Cuvac
+Havanese
+Pomeranian
+Chihuahua
+Jack Russell Terrier|jack russell
+Parson Russell Terrier
+Wire Fox Terrier|fox terrier
+Siberian Husky|husky|white husky
+Akita
+Hokkaido dog
+Kishu Ken|kishu
+Jindo|korean jindo
+Volpino Italiano
+Lhasa Apso
+Camargue horse
+Arabian horse
+Andalusian horse
+Connemara pony
+Percheron
+Shetland pony
+Grey horse|gray horse
+Asinara donkey|white donkey|donkey
+Chianina
+White Park cattle
+Brahman cattle|brahman
+Ongole cattle
+Marchigiana
+Romagnola
+Piedmontese cattle
+White Galloway
+Belgian Blue
+Shorthorn
+Merino sheep|merino
+Dorper
+Lincoln sheep
+Leicester sheep
+Rambouillet
+Cheviot
+Romney sheep
+Corriedale
+Dorset sheep
+Saanen goat|saanen
+Angora goat
+Cashmere goat
+Boer goat
+Yorkshire pig|large white
+Landrace pig
+Chester White
+Middle White
+Mangalica
+White camel|camel
+Albino python|albino burmese python
+Leucistic ball python|ball python|python
+Snow corn snake|corn snake
+Leucistic Texas rat snake|texas rat snake
+Albino frog|frog
+Mexican blind cavefish|blind cave fish
+Leopard gecko|gecko|lizard
+Bearded dragon
+Goldfish
+Betta|white betta
+Albino catfish|albino cory|catfish
+Yeti crab
+Ghost crab
+Cuttlefish
+Octopus
+Sea slug|nudibranch
+Sea cucumber
+Silkworm
+Silk moth
+Puss moth
+Leopard moth
+Mealybug
+Woolly aphid
+Ghost moth
+Large white butterfly|large white
+Small white butterfly|small white
+Wood white
+Marbled white
+Black-veined white|black veined white
+Green-veined white|green veined white
+Waxworm|wax moth larva
+Planarian
+Moby Dick
+Hedwig
+Falkor
+Appa
+Shadowfax
+Snowy
+Ghost the direwolf|ghost
+Marie from the aristocats|marie
+Duchess
+Hello Kitty
+Dewgong
+Seel
+Reshiram
+Lugia
+Absol
+White buffalo|white bison
+Pegasus
+Westie|west highland white terrier
+White peacock|white peafowl
+White wallaby|albino wallaby|wallaby
+White raven
+Albino crow
+Albino hedgehog
+Albino bat
+Albino peacock
+Albino turtle|turtle
+Albino snake
+Albino rabbit
+Albino mouse|white mouse
+Lab rat|white rat
+Silvery marmoset
+Seal pup|baby seal
+Polar bear cub
+Barn owl chick
+Owl
+Heron
+Crane
+Gull
+Bantam
+Egyptian vulture
+Penguin
+Panda|giant panda|panda bear
+Zebra
+Elephant|white elephant
+White rhino|rhino|rhinoceros
+Butterfly
+Spider
+Crab
+Opossum|possum
+Squid
+Clam
+Coral
+Fish
+Angelfish
+Yeti|abominable snowman
+Parrot
+Labrador|yellow lab|lab|labrador retriever
+Pit bull|pitbull
+Bulldog
+Boxer
+Greyhound
+Caterpillar
+Rabbit|bunny|white rabbit|wabbit
+Arctic fox|fox|white fox
+Polar bear|bear|poler bare
+Bison|buffalo
+Cow|bull|ox|kow
+White hawk|hawk
+Gyrfalcon|falcon
+Chicken|hen|rooster|chikin
+Cat|kitten|white cat|kat
+Dog|puppy|white dog|dawg
+Giraffe|white giraffe
+Peacock|peafowl
+Cabbage white butterfly|cabbage butterfly
+Great white shark|shark
+Swan|swon
+Sheep|shep
+Horse|hors|white horse
+Goat|gote
+Duck|duk|white duck
+Goose|goos
+Mouse|mous
+Tiger|tigr
+Wolf|wulf|wofl
+Bird|brid|burd|white bird
+Llama|lama
+Lion|lyon
+Poodle|pudle
+Samoyed|samoid|samoyd
+Dove|white dove
+
+[drop]
+european seabass
+european flounder
+cheetah
+grey goose
+bowhead whale
+spectacled caiman
+white cloud mountain minnow
+white cloud minnow
+white eyelid mangabey
+snow sheep
+porgy
+crawfords water frog
+white beaked dolphin
+white eye
+titi monkey
+mrigal carp
+european snow vole
+snow partridge
+white winged snowfinch
+white booted racket tail
+black bellied angler
+white speck
+snow scorpionfly
+java barb
+northern wolffish
+snow mountain quail
+white eye bream
+pacific rudderfish
+white breasted ground dove
+white necklaced partridge
+japan surgeonfish
+san salvador iguana
+elongate surgeonfish
+white letter hairstreak
+white sands pupfish
+white bibbed fruit dove
+white footed saki
+orange dotted tuskfish
+white wedged piculet
+snow mountain robin
+white bibbed antbird
+white ruffed manakin
+bereis treefrog
+pale lined surgeonfish
+white masked antbird
+sierra leone free tailed bat
+polar bumble bee
+lined wrasse
+xingu river ray
+white bibbed babbler
+palelipped surgeonfish
+white rimmed brushfinch
+american white lipped frog
+easter island butterflyfish
+white edge freshwater whipray
+arctic flounder
+snow mountains tree frog
+arctic wolf spider
+acoupa weakfish
+floral wrasse
+ivory pintail
+ivory coast rat
+white pinion spotted
+snow flea
+kners wrasse
+triplespot wrasse
+white point
+african wart frog
+white black tree frog
+pale razorfish
+white river springfish
+white blotched skate
+white oak borer
+pencil cardinal
+spotted barracudina
+white clasper catshark
+go home fish
+rankins cod
+white fronted butter flyfish
+desert sucker
+snow flies
+masked grouper
+white tip catshark
+ivory coast mud turtle
+white dotted skate
+white bibbed swallow
+western alpine mannikin
+white rimmed warbler
+spotfin frogfish
+white fin smooth hound
+tail spot squirrelfish
+snow mountains grassland melomys
+white dotted grouper
+silver warehou
+white masked wisp
+white river spinedace
+ivory coast frog
+italian bleak
+mottled flowerpecker
+white gaped honeyeater
+white ringed flycatcher
+white ankled mouse
+sand seatrout
+san salvador rock iguana
+snow flaked cone
+white dotted redspot
+white margin fin smooth hound
+white snouted reed frog
+ivory coast running frog
+white dotted cattleheart
+white nose pipefish
+pig faced leather jacket
+white patch tuskfish
+white belted ringtail
+white oak branch girdler
+white bibbed manakin
+snowy grouper
+white warty back pearly mussel
+snow trout
+bermuda anchovy
+cotton looper
+snow midges
+white eye goby
+ivory coast snake eater
+angolan lampeye
+white pine angle
+large glasswing
+snow blenny
+white ribboned carpets
+white blotched balsa
+white ring garden eel
+pelano weakfish
+white m hairstreak
+rough prominent
+snow born boreus
+white pine barkminer moth
+snowy mountains skink
+arctic shanny
+white speck ringlet
+snow tussock wainscot
+snow ladybug
+grated tryonia
+white river crayfish
+white rayed patch
+white crossed grasshopper
+white blotched heterocampa
+white pine sawfly
+arctic astarte
+white pine weevil
+white mountain grasshopper
+arctic pseudoscorpion
+white trimmed abegesta
+white shawled isocorypha
+white triangle tortrix
+white tubercled crayfish
+white pine aphid
+white horned italian grasshopper
+white aproned pococera moth
+white clover weevil
+snowy veined apamea
+white sand terrestrial nest building frog
+white dotted wainscot
+white dotted groundling
+white y mark
+white dusted mountain satyr
+white veined arctic
+white roped glaphyria
+arctic alpine pea clam
+snow mountain tiger parrot
+snow crab
+whitetip reef shark
+whitetip
+white cloaked ruby tiger moth

@@ -35,6 +35,12 @@ crunch
 milky way
 mint chocolate
 --- 30
+cadbury
+galaxy
+Bounty
+Twirl
+Crunchie
+toblerone
 
 [gem]
 ruby chocolate
@@ -44,3 +50,44 @@ bittersweet
 couverture
 mole
 mendiants
+
+[drop]
+types of chocolate
+vanilla bean fudge
+coco loko
+kamasutra
+caramel
+clotted cream fudge
+cornish fudge
+cream fudge
+maple fudge
+maple walnut fudge
+mexican milk fudge
+milk fudge
+russian fudge
+vanilla fudge
+hersheys chocolate world
+
+[add]
+Maltesers|malteser
+Smarties
+Quality Street
+Milky Bar|milkybar
+Caramac
+Yorkie
+Revels
+Penguin|penguin biscuit
+Club biscuit|club
+mars chocolate|mars bar|mars
+aero chocolate|aero
+Cadbury Wispa|wispa
+cadbury flake|flake
+cadbury roses|roses
+Cadbury Celebrations|celebrations
+Cadbury Freddo|freddo
+Cadbury Boost|boost
+Cadbury Picnic|picnic
+chocolate eggs|easter egg|easter eggs
+galaxy minstrels|minstrels
+chocolate eclair|eclair
+Chocolate profiteroles|profiterole|profiteroles

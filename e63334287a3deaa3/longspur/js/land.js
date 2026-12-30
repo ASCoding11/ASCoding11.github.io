@@ -222,12 +222,25 @@ land.placeNear = function (x, z) { let best = null, bd = 1e9; for (const k in P)
 // All sit in a grid of 16 m squares. push() moves a round body out of them; ray() finds what a bullet or the camera meets.
 const CG = 16, CN = SIZE / CG, cells = new Array(CN * CN), col = LS.col = { list: [], stamp: 1 };
 const cellOf = (x, z) => clamp(Math.floor((z + HALF) / CG), 0, CN - 1) * CN + clamp(Math.floor((x + HALF) / CG), 0, CN - 1);
-function put(c, x0, z0, x1, z1) { col.list.push(c); c.seen = 0; const i0 = clamp(Math.floor((x0 + HALF) / CG), 0, CN - 1), i1 = clamp(Math.floor((x1 + HALF) / CG), 0, CN - 1), j0 = clamp(Math.floor((z0 + HALF) / CG), 0, CN - 1), j1 = clamp(Math.floor((z1 + HALF) / CG), 0, CN - 1); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) (cells[j * CN + i] = cells[j * CN + i] || []).push(c); return c; }
+function put(c, x0, z0, x1, z1) { col.list.push(c); c.seen = 0; return into(c, x0, z0, x1, z1); }
+function into(c, x0, z0, x1, z1) { const i0 = clamp(Math.floor((x0 + HALF) / CG), 0, CN - 1), i1 = clamp(Math.floor((x1 + HALF) / CG), 0, CN - 1), j0 = clamp(Math.floor((z0 + HALF) / CG), 0, CN - 1), j1 = clamp(Math.floor((z1 + HALF) / CG), 0, CN - 1); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) (cells[j * CN + i] = cells[j * CN + i] || []).push(c); return c; }
 // kind: what it is made of, for the sound and dust of a hit ('wood', 'rock', 'metal', 'glass', 'plant')
 col.circle = (x, z, r, y0, y1, kind) => put({ t: 0, x, z, r, y0, y1, kind: kind || 'wood' }, x - r, z - r, x + r, z + r);
 col.box = (x, z, hx, hz, rot, y0, y1, kind) => { const c = Math.cos(rot || 0), s = Math.sin(rot || 0), e = Math.abs(hx * c) + Math.abs(hz * s), f = Math.abs(hx * s) + Math.abs(hz * c); return put({ t: 1, x, z, hx, hz, c, s, y0, y1, kind: kind || 'wood' }, x - e, z - f, x + e, z + f); };
 col.floor = (x, z, hx, hz, rot, y, kind) => { const c = Math.cos(rot || 0), s = Math.sin(rot || 0), e = Math.abs(hx * c) + Math.abs(hz * s), f = Math.abs(hx * s) + Math.abs(hz * c); return put({ t: 2, x, z, hx, hz, c, s, y, kind: kind || 'wood' }, x - e, z - f, x + e, z + f); };
 col.remove = (c) => { c.dead = true; };
+// everything solid (and every floor) whose squares touch a box on the map, each once, into out
+col.near = function (x0, z0, x1, z1, out) {
+  out.length = 0; const st = ++col.stamp, i0 = clamp(Math.floor((x0 + HALF) / CG), 0, CN - 1), i1 = clamp(Math.floor((x1 + HALF) / CG), 0, CN - 1), j0 = clamp(Math.floor((z0 + HALF) / CG), 0, CN - 1), j1 = clamp(Math.floor((z1 + HALF) / CG), 0, CN - 1);
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const L = cells[j * CN + i]; if (L) for (let k = 0; k < L.length; k++) { const c = L[k]; if (c.dead || c.seen === st) continue; c.seen = st; out.push(c); } }
+  return out;
+};
+// a solid thing that has moved (loose.js): change it to a circle ({ r }) or a turned box ({ hx, hz, rot }) somewhere else
+col.move = function (c, o) {
+  for (const a of [-CG, 0, CG]) for (const b of [-CG, 0, CG]) { const L = cells[cellOf(c.x + a, c.z + b)], i = L ? L.indexOf(c) : -1; if (i >= 0) L.splice(i, 1); }   // (nothing loose is wider than a square)
+  c.x = o.x; c.z = o.z; c.y0 = o.y0; c.y1 = o.y1; let e, f; if (o.r != null) { c.t = 0; e = f = c.r = o.r; } else { c.t = 1; c.hx = o.hx; c.hz = o.hz; c.c = Math.cos(o.rot); c.s = Math.sin(o.rot); e = Math.abs(o.hx * c.c) + Math.abs(o.hz * c.s); f = Math.abs(o.hx * c.s) + Math.abs(o.hz * c.c); }
+  into(c, o.x - e, o.z - f, o.x + e, o.z + f);
+};
 // the height to stand on at (x, z) for something whose feet are at y: the ground, or a floor within a step of it
 col.ground = function (x, z, y) {
   let g = land.h(x, z); const L = cells[cellOf(x, z)]; col.kind = null; if (!L) return g;

@@ -37,3 +37,22 @@ bakewell tart
 amaretti
 mont blanc
 turron
+
+[add]
+Peanut butter
+Nut roast
+Muesli
+Snickers
+Fruit and Nut|fruit and nut chocolate
+Christmas cake
+Battenberg|battenburg
+Crunchy Nut|crunchy nut cornflakes
+Satay sauce|satay
+Hazelnut ice cream
+Whole Nut
+Picnic bar
+Topic|Topic bar
+Pad thai
+brittle|peanut brittle
+almond flour|ground almonds
+hazelnut spread|chocolate spread|chocolate hazelnut spread

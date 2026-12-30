@@ -530,6 +530,10 @@ usher: Fine! Keep it! He never even learned our names!
   > ¡Está bien! ¡Quédenselo! ¡Ni se aprendió nuestros nombres!
 
 == end story
+! The briefcase holds the papers of forty buildings, and a catalog for an auction.
+  > En el maletín están los papeles de cuarenta edificios y el catálogo de una subasta.
+! Lot 47 is a brass gull. It was Odell's, and Walter had it open a week before Odell lost it.
+  > El lote 47 es una gaviota de latón. Era de Odell, y Walter la abrió una semana antes de que la perdiera.
 {?geraldate} usher2: It IS the lemon. Good luck with everything.
   > SÍ es el de limón. Que les vaya muy bien.
 jonah: Put it back in the glovebox?

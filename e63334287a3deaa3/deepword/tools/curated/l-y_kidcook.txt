@@ -35,6 +35,7 @@ nachos
 hot pocket
 soup
 --- 30
+Cup of tea
 
 [gem]
 rice krispies treats
@@ -45,3 +46,25 @@ dirt cups
 egg in a hole
 ants on a log
 fruit kabobs
+
+[drop]
+deep fried s mores
+happy pizza
+
+[add]
+Spag bol|spaghetti bolognese
+Chocolate cornflake cakes|cornflake cakes|chocolate crispy cakes|chocolate crispies
+Squash
+Cup of tea
+Angel Delight
+Crumble
+Crumpets
+Fairy bread
+Gingerbread men|gingerbread man
+Jam sandwich
+Fairy cakes
+rice krispies treats|rice krispie cakes
+ramen|super noodles|pot noodle
+popsicles|ice lollies|ice lolly
+fish sticks|fish fingers
+mashed potatoes|mash

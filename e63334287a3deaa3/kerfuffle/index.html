@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Smash Dudes' Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -104,6 +106,7 @@ body.portrait #tGrb{right:calc(84px + env(safe-area-inset-right,0px));bottom:cal
 .menu{background:linear-gradient(100deg,rgba(11,13,26,.97) 0%,rgba(11,13,26,.9) 38%,rgba(11,13,26,.3) 70%,transparent 100%);align-items:flex-start}
 .center{background:rgba(11,13,26,.62);align-items:center;justify-content:center}
 .inner{width:min(520px,100%);padding:clamp(18px,4vh,44px) clamp(18px,4vw,46px);margin:auto 0}
+.menu .inner{padding-left:max(clamp(18px,4vw,46px),env(safe-area-inset-left,0px))}   /* clear of the notch on a sideways phone */
 .center .inner{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;margin:auto;width:min(480px,calc(100% - 24px));padding:22px 24px;box-shadow:0 30px 80px rgba(0,0,0,.55);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .kicker{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font:600 12px var(--f-u);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
 .kicker b{color:var(--hot)}
@@ -177,12 +180,15 @@ table.res tr.me td{background:rgba(46,230,255,.1)}
 .kb-panel .kb-label{font-weight:600}
 .kb-panel .cta{font-size:20px}
 .kb-panel .ghost{font-size:15px}
-body.touch .nokeys{display:none}
+body.touch .nokeys,body.touch .keys dt[data-kb]{display:none}   /* a phone has named buttons, not keys */
+body.touch .keys{grid-template-columns:1fr}
+body.touch .keys .tt{order:-1}
 @media (max-width:760px){
   .menu{background:rgba(11,13,26,.9)}
   .inner{margin:0 auto}
   .picker span{font-size:10px}
 }
+@media (pointer:coarse){select.text{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="kerfuffle" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="kerfuffle" data-name="Smash Dudes" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
@@ -269,9 +275,9 @@ body.touch .nokeys{display:none}
             <dt data-kb="grb" data-kb-short data-kb-case="upper">U</dt><dd>Grab: goes straight through a shield, but an attack beats it and a miss leaves you open. While you hold on, Attack or Grab hits them and a direction throws them forward, back, up or down. Shield and Attack together grab too</dd>
             <dt data-kb="sup" data-kb-short data-kb-case="upper">O</dt><dd>Super, once your bar under your damage is full. It fills as you hit and get hit</dd>
             <dt class="nokeys" data-kb="left2 right2 up2 down2 atk2 spc2 shd2 smh2 grb2" data-kb-short data-kb-sep=" " data-kb-case="upper">← → ↑ ↓ , . / ; [</dt><dd class="nokeys">Player 2 (or a second set of keys when you play alone)</dd>
-            <dt>TOUCH</dt><dd>Stick under your left thumb, buttons under your right. Grab beats a shield</dd>
+            <dt class="tt">TOUCH</dt><dd class="tt">Stick under your left thumb, buttons under your right. Grab beats a shield</dd>
             <dt>GAMEPAD</dt><dd>A jump, X attack, B special, Y or the right stick smash, shoulders shield, left trigger grab, right trigger super</dd>
-            <dt>ESC</dt><dd>Pause</dd>
+            <dt class="nokeys">ESC</dt><dd class="nokeys">Pause</dd>
           </dl>
           <div class="row nokeys" style="margin-top:12px"><button class="ghost" id="keysMenu" type="button">Change keys</button></div>
           <p class="msg">The number by your name is the damage you have taken. The higher it is, the further each hit sends you. Fly off any side of the screen and you lose a life. Grab the corner of the stage to pull yourself back up.</p>
@@ -311,6 +317,7 @@ body.touch .nokeys{display:none}
     <div class="inner">
       <div class="kicker"><span><b>❚❚</b> Paused</span><span id="pauseRoom" data-noi18n></span></div>
       <p class="lede" id="pauseMsg" data-noi18n></p>
+      <div data-pad-list hidden></div>
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost nokeys" id="keysPause" type="button">Controls</button><button class="ghost" id="leave" type="button">Leave</button></div>
       <p class="msg" id="inviteMsg" data-noi18n></p>
       <div style="margin-top:12px" data-lang-toggle></div>
@@ -329,7 +336,9 @@ body.touch .nokeys{display:none}
 </div>
 
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
+<script src="../netkeep.js" defer></script>
 <script>
 (function(){
 'use strict';
@@ -1174,6 +1183,7 @@ function knockOut(f){
   if(netOn())Net.send({type:'ko',v:f.id,k:by,x:Math.round(f.x),y:Math.round(f.y),sd:side});
   f.vx=f.vy=0;f.dmg=0;f.trail.length=0;f.frz=0;f.frzV=null;
   if(f.stocks<=0){setState(f,'dead');f.outT=matchT}else setState(f,'ko');
+  if(f.me&&netOn())keepMine();
 }
 function koFx(f,side,by){
   const b=stage.bl,x=clamp(f.x,b.l,b.r),y=clamp(f.y,b.t,b.b);
@@ -1322,7 +1332,7 @@ function stepFx(){
 //  Drawing. Everything is drawn in code on one canvas: no image files.
 // =====================================================================
 const cv=$('view');let ctx=cv.getContext('2d');
-let W=0,H=0,DPR=1,VY=0,VH=0,PADX=0,touchUI=matchMedia('(pointer:coarse)').matches;
+let W=0,H=0,DPR=1,VY=0,VH=0,PADL=0,PADR=0,CX=0,touchUI=matchMedia('(pointer:coarse)').matches;
 const cam={x:0,y:-150,z:.6};
 // Quality steps down by itself when frames take too long (see the loop): pixel ratio cap and how many particles.
 const QUAL={lvl:0,dpr:[2,1.5,1,.8],parts:[360,240,150,110],detail:[1,1,0,0],
@@ -1337,12 +1347,15 @@ function resize(){
   const portrait=touchUI&&H>W*1.05;
   VY=0;VH=portrait?Math.max(240,H-250):H;
   document.body.classList.toggle('portrait',portrait);
-  PADX=touchUI&&!portrait?Math.min(170,W*.19):0;   // sideways on a phone: keep the fight between the thumbs
+  // sideways on a phone: keep the fight between the stick and the nearest buttons (Super and Smash)
+  const sup=touchUI&&!portrait?parseFloat(getComputedStyle($('tSup')).right)||174:0;
+  PADL=sup&&sup-174+146;PADR=sup&&sup+58+8;
   bgCache.key='';
 }
 function camUpdate(snap){
   const B=stage.bl;let l=1e9,r=-1e9,t=1e9,b=-1e9,n=0;
-  const narrow=W<VH*.8,mx=narrow?120:200;   // an upright phone is narrow: frame tighter so fighters aren't tiny
+  const pad=mode==='attract'?0:PADL+PADR;CX=pad&&(PADL-PADR)/2;   // the middle of the space the buttons leave, from the middle of the screen
+  const narrow=W<VH*.8,mx=narrow||pad?120:200;   // a phone has little room: frame tighter so fighters aren't tiny
   for(const f of fighters){
     if(!active(f))continue;n++;
     const fx=clamp(f.x,B.l+80,B.r-80),fy=clamp(f.y,B.t+120,B.b-60);
@@ -1350,10 +1363,10 @@ function camUpdate(snap){
   }
   if(!n){l=-440;r=440;t=-420;b=140}
   // keep a good part of the stage in the picture so you can always tell where you are
-  const keep=narrow?.3:.5;l=Math.min(l,stage.l*keep);r=Math.max(r,stage.r*keep);b=Math.max(b,60);t=Math.min(t,-300);
+  const keep=narrow||pad?.3:.5;l=Math.min(l,stage.l*keep);r=Math.max(r,stage.r*keep);b=Math.max(b,60);t=Math.min(t,-300);
   // the score panels cover a band (bottom on computers, top on phones): frame the fight in what's left
   const u=clamp(Math.min(W/900,H/560),.62,1.8),hud=mode==='attract'||!fighters.length?0:touchUI?-(50*u+12+safeT):(68*u+16+safeB),vh=VH-Math.abs(hud);
-  let z=clamp(Math.min((W-PADX*2)/(r-l),vh/(b-t)),Math.min(W/(narrow?1500:2300),vh/1350),Math.min(W/(narrow?720:950),vh/600));
+  let z=clamp(Math.min((W-pad)/(r-l),vh/(b-t)),Math.min(W/(narrow?1500:pad?2600:2300),vh/1350),Math.min(W/(narrow?720:950),vh/600));
   let tx=(l+r)/2,ty=(t+b)/2+hud/2/z;
   if(cine){const k=clamp(cine.t/30,0,1)*.75;tx=lerp(tx,cine.x,k);ty=lerp(ty,cine.y,k);z*=1+.55*k}
   const k=snap?1:.1;
@@ -1362,7 +1375,7 @@ function camUpdate(snap){
 const rr=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};   // steady "random" number for decoration n
 function worldTf(){
   const z=cam.z,s=shake*shake*.04,sx=s?rand(-s,s):0,sy=s?rand(-s,s):0;
-  ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2-cam.x*z+sx),DPR*(VY+VH/2-cam.y*z+sy));
+  ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2+CX-cam.x*z+sx),DPR*(VY+VH/2-cam.y*z+sy));
 }
 const oval=(x,y,rx,ry,rot)=>{ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),rot||0,0,TAU)};
 function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -2309,7 +2322,7 @@ function drawHud(t){
   // fighters off the edge of the screen get a bubble pointing at them
   if(mode!=='attract')for(const f of fighters){
     if(!active(f)||f.state==='respawn')continue;
-    const sx=W/2+(f.x-cam.x)*cam.z,sy=VY+VH/2+(f.y-f.C.hh/2-cam.y)*cam.z;
+    const sx=W/2+CX+(f.x-cam.x)*cam.z,sy=VY+VH/2+(f.y-f.C.hh/2-cam.y)*cam.z;
     if(sx>-10&&sx<W+10&&sy>-10&&sy<VY+VH+10)continue;
     const bx=clamp(sx,36,W-36),by=clamp(sy,36+VY,VY+VH-36),a=Math.atan2(sy-by,sx-bx);
     ctx.fillStyle=f.col;ctx.beginPath();ctx.moveTo(bx+Math.cos(a)*36,by+Math.sin(a)*36);ctx.lineTo(bx+Math.cos(a+.5)*23,by+Math.sin(a+.5)*23);ctx.lineTo(bx+Math.cos(a-.5)*23,by+Math.sin(a-.5)*23);ctx.closePath();ctx.fill();
@@ -2437,15 +2450,27 @@ const KB=Keybinds.create({
 });
 const keys=new Set(),latch=new Set();   // latch: keys pressed since the last step, so a tap shorter than a frame still counts
 const tin={x:0,y:0,jump:false,atk:false,spc:false,shd:false,smh:false,sup:false,grb:false};
-const DZ=.22;
+// Controllers (../controls.js): the first is player 1, the second player 2; with one player here either one plays. The shared script does the menus.
+const PAD=Controls.pad({
+  playing:()=>phase!=='menu'&&mode!=='attract'&&!KB.busy()&&!uiBlock(),
+  players:()=>mode==='local'&&fighters.some(f=>f.id==='p2')?2:1,
+  move:()=>{},
+  buttons:{a:'jump',x:'atk',b:'spc',y:'smh',lb:'shd',rb:'shd',lt:'grb',rt:'sup'},
+  labels:{jump:'Jump',atk:'Attack',spc:'Special',smh:'Smash',shd:'Shield',grb:'Grab',sup:'Super'},
+  pause:()=>{if($('pause').hidden)togglePause()},
+  resume:()=>{if(!$('pause').hidden)togglePause()},
+  back:()=>{if(!$('pause').hidden)togglePause();else if(!$('end').hidden)$('toMenu').click();else return false},
+  first:'#resume,#again,#startOnline,#practice',
+  change:()=>{if($('hint').style.opacity==='1'&&$('menu').hidden&&!uiBlock())howHint()}
+});
+const padLatch=[{},{}];   // what was pressed since the last step, like latch
+function pollPads(){PAD.poll();PAD.seat.forEach((q,n)=>Object.assign(padLatch[n],q.hit))}
 function padInto(n,o){
-  const g=navigator.getGamepads?navigator.getGamepads()[n]:null;if(!g||!g.connected)return;
-  const b=k=>!!(g.buttons[k]&&g.buttons[k].pressed),ax=g.axes[0]||0,ay=g.axes[1]||0,cx=g.axes[2]||0,cy=g.axes[3]||0;
-  if(Math.abs(ax)>DZ)o.x+=ax;if(Math.abs(ay)>DZ)o.y+=ay;
-  if(Math.hypot(cx,cy)>.4){o.cx+=cx;o.cy+=cy}
-  o.x+=(b(15)?1:0)-(b(14)?1:0);o.y+=(b(13)?1:0)-(b(12)?1:0);
-  o.jump=o.jump||b(0);o.atk=o.atk||b(2);o.spc=o.spc||b(1);o.smh=o.smh||b(3);o.shd=o.shd||b(4)||b(5);o.grb=o.grb||b(6);o.sup=o.sup||b(7);
-  if(b(9)&&!padInto.p){padInto.p=true;togglePause()}else if(!b(9))padInto.p=false;
+  const q=PAD.seat[n];if(!q)return;
+  const b=k=>!!(q.is[k]||padLatch[n][k]);
+  o.x+=q.x+(b('right')?1:0)-(b('left')?1:0);o.y+=q.y+(b('down')?1:0)-(b('up')?1:0);
+  if(Math.hypot(q.rx,q.ry)>.3){o.cx+=q.rx;o.cy+=q.ry}
+  o.jump=o.jump||b('a');o.atk=o.atk||b('x');o.spc=o.spc||b('b');o.smh=o.smh||b('y');o.shd=o.shd||b('lb')||b('rb');o.grb=o.grb||b('lt');o.sup=o.sup||b('rt');
 }
 // set 0: the only player here (both key sets, touch, any gamepad). 1 and 2: two players sharing the keyboard.
 function humanCtl(set){
@@ -2467,10 +2492,182 @@ function uiBlock(){return !$('pause').hidden||!$('lobby').hidden||!$('end').hidd
 // =====================================================================
 //  Computer players
 // =====================================================================
-function makeBot(diff){return {D:DIFFS[diff]||DIFFS.normal,t:0,q:[],hx:0,hy:0,pm:0}}
+// [BOT CHOICES
+// The computer players' choices: plain sums with no game state, tested by tests/bots-check.js. Level 0 is Easy, 1 Normal, 2 Hard.
+const SM=(()=>{
+  const T={punish:[0,.25,.7],combo:[0,.15,.7],finish:[0,.08,.6],guardEdge:[0,.12,.6],recover:[0,.25,1],
+    hurt:[999,105,85],gang:2,keep:45,easyKill:90,open:80,onMe:50,safe:24};
+  // how far a hit sends someone, by the game's own launch sum (dmg is theirs before it)
+  function launch(h,dmg,w,dir,ground){
+    const L=(h.b+(h.g||0)*.29*(dmg+h.d))*(1/(.5+.5*w)),a=h.a*Math.PI/180;
+    let vx=Math.cos(a)*L*dir,vy=-Math.sin(a)*L;
+    if(ground&&vy>0)vy=-vy*.8;
+    return {vx,vy};
+  }
+  // frames until a shot reaches a fighter, or -1
+  function eta(p,f,max){
+    const g=p.P.grav||0,w=(p.r||p.P.r||16)+f.hw,cy=f.y-f.hh/2,tall=p.P.tall||0;
+    let x=p.x,y=p.y,vy=p.vy;
+    if(p.P.drop){const wait=Math.max(0,(p.P.arm||0)-(p.max-p.life));return Math.abs(x-f.x)<w&&f.y>y-tall-10&&cy<y+20&&wait<=max?wait:-1}
+    for(let t=0;t<=max;t++){
+      if(Math.abs(x-f.x)<w&&Math.abs(y-cy)<(p.r||p.P.r||16)+f.hh/2)return t;
+      x+=p.vx;vy+=g;y+=vy;
+    }
+    return -1;
+  }
+  // protected: just back from a knockout, or blinking (someone online only says "can't be hit", so their dodges and ledge grabs don't count)
+  function shielded(o){return o.state==='respawn'||o.inv>T.safe&&!(o.remote&&(o.state==='dodge'||o.state==='ledge'||o.state==='land'||o.state==='atk'))}
+  // who to go for. list: {id,d (distance),dmg,open,onMe,safe,person,claims}; cur: who it was going for
+  function pickTarget(list,cur,lv){
+    let pool=list.filter(o=>!o.safe);if(!pool.length)pool=list;
+    const free=pool.filter(o=>!(o.person&&o.claims>=T.gang));if(free.length)pool=free;
+    let best=null,bs=1e9;
+    for(const o of pool){
+      let sc=o.d;
+      if(lv>0){
+        if(o.dmg>=100)sc-=T.easyKill;
+        if(o.open)sc-=T.open;
+        if(o.onMe)sc-=T.onMe;
+        if(o.id===cur)sc-=T.keep;
+      }
+      if(sc<bs){bs=sc;best=o}
+    }
+    return best?best.id:null;
+  }
+  // an opening worth punishing, once it has been on screen for react frames: how many frames it should last, else 0
+  function opening(o,react){
+    if(o.state==='dizzy')return o.st>=react?140-o.st:0;
+    if(o.state==='help')return o.st>=react?30:0;
+    const m=o.state==='atk'&&o.move;
+    if(!m||m.super||o.charging)return 0;
+    let last=m.grab?m.grab[1]:0;
+    if(m.big&&m.hits)for(const h of m.hits)last=Math.max(last,h.f[1]);
+    if(!last||o.mf<=last||o.mf-last<react||o.mf<react)return 0;
+    return m.t-o.mf>=8?m.t-o.mf:0;
+  }
+  // how long a move has been on screen
+  function seen(o){return (o.charge||0)+(o.mf||0)}
+  // the biggest hit of a Super (a sum of damage for the ones made of many)
+  function superHit(m){
+    let best=null;
+    const see=h=>{if(h&&h.d&&(!best||h.d+(h.g||0)*8>best.d+(best.g||0)*8))best=h};
+    (m.hits||[]).forEach(see);(Array.isArray(m.proj)?m.proj:[m.proj]).forEach(see);see(m.quake);
+    return best;
+  }
+  return {T,launch,eta,shielded,pickTarget,opening,seen,superHit};
+})();
+// BOT CHOICES]
+function makeBot(diff){const D=DIFFS[diff]||DIFFS.normal;return {D,lv:D===DIFFS.easy?0:D===DIFFS.hard?2:1,t:0,q:[],hx:0,hy:0,pm:0,now:0,tgt:null,plan:null,away:null,line:null,rolls:new Map(),eps:new Map(),n:{dodge:0,punish:0,finish:0,combo:0,edge:0}}}
+// one roll of the dice for one thing that happened, however many times it's looked at
+function botOnce(B,key,p){let v=B.rolls.get(key);if(v===undefined){if(B.rolls.size>300)B.rolls.clear();v=Math.random()<p;B.rolls.set(key,v)}return v}
+// watch everyone each step, so a new go at something (n) and a new trip off the stage (trip) are each counted once
+function botWatch(f,B){
+  for(const o of fighters){
+    if(o===f)continue;
+    const st=o.st||0,mf=o.mf||0,mv=o.state==='atk'?o.move:null,hs=o.state==='hit'?o.hseq:null,off=o.x<stage.l||o.x>stage.r,e=B.eps.get(o.id);
+    if(!e){B.eps.set(o.id,{s:o.state,st,mf,mv,hs,off,n:1,trip:1});continue}
+    if(e.s!==o.state||st<e.st||mv!==e.mv||mv&&mf<e.mf-3||hs!==e.hs)e.n++;
+    if(off&&!e.off)e.trip++;
+    e.s=o.state;e.st=st;e.mf=mf;e.mv=mv;e.hs=hs;e.off=off;
+  }
+}
+function botEpisode(B,o){const e=B.eps.get(o.id);return o.id+':'+(e?e.n:0)}
+function botForget(B){B.q.length=0;B.plan=null;B.away=null;B.line=null;B.tgt=null;B.t=0;B.hx=0;B.hy=0;B.rolls.clear()}
+function botTarget(f,B){
+  const list=[];
+  for(const o of fighters){
+    if(o===f||!active(o))continue;
+    let claims=0;for(const c of fighters)if(c!==f&&c.bot&&active(c)&&c.bot.tgt===o.id)claims++;
+    const adx=Math.abs(o.x-f.x),dy=Math.abs(o.y-f.y);
+    list.push({id:o.id,d:adx+dy*.6,dmg:o.dmg,person:o.human||o.remote,claims,safe:SM.shielded(o),
+      open:B.lv>0&&SM.opening(o,B.D.react)>0,onMe:B.lv>0&&o.state==='atk'&&SM.seen(o)>=B.D.react&&adx<170&&dy<90&&sgn(f.x-o.x)===o.face});
+  }
+  B.tgt=SM.pickTarget(list,B.tgt,B.lv);
+  return B.tgt?fById(B.tgt):null;
+}
+// would this hit send them out from where they are
+function botKills(o,h,dir){const v=SM.launch(h,o.dmg,o.C.w,dir,o.ground);return !o.armorOn&&wouldKO(o,v.vx,v.vy)}
+// something coming that has been on screen long enough to see: shield, jump, roll or walk out of the way
+function botDanger(f,B){
+  const D=B.D,q=(...a)=>{for(const e of a)B.q.push(e)};
+  if(stage.hz==='geyser'){
+    const g=geyserNow(matchT);
+    if(g&&!g.on&&g.ph*60>=D.react&&Math.abs(f.x-g.x)<GEYSER.w+f.C.hw+6&&botOnce(B,'g'+g.n,D.guard)){
+      B.away={x:g.x,r:GEYSER.w+f.C.hw+10,until:B.now+Math.round((GEYSER.warn+GEYSER.last-g.ph)*60)};B.n.dodge++;return true;
+    }
+  }
+  const me={x:f.x,y:f.y,hw:f.C.hw,hh:f.C.hh};
+  for(const p of projs){
+    if(p.own===f.id||p.P.nohit||p.life<=0||p.max-p.life<D.react)continue;
+    const t=SM.eta(p,me,D.react+12);
+    if(t<0||!botOnce(B,'p'+p.id,D.guard))continue;
+    const from=sgn((p.x-p.vx*8)-f.x)||f.face,r=Math.random();
+    if(f.ground){
+      if(p.P.tall&&!p.P.drop)q({n:2,x:from,jump:true},{n:12,x:from,jump:true});          // a twister: hop it
+      else if(p.P.drop)q({n:3,shd:true},{n:2,shd:true,x:-from},{n:18});
+      else if(r<.2)q({n:2,jump:true},{n:10,jump:true,x:from});
+      else q({n:Math.min(40,t+6),shd:true});
+    }else if(!f.airDodged&&t<=10&&floorBelow(f.x,f.y)!=null)q({n:2,shd:true},{n:10});else continue;
+    B.n.dodge++;return true;
+  }
+  for(const o of fighters){
+    if(o===f||!active(o))continue;
+    const adx=Math.abs(o.x-f.x),dy=Math.abs(o.y-f.y),away=sgn(f.x-o.x)||1;
+    if(o.charging&&o.charge>=D.react&&adx<190&&dy<90&&f.ground){
+      if(!botOnce(B,'c'+botEpisode(B,o),D.guard))continue;
+      if(adx<130&&Math.random()<.6)q({n:3,shd:true},{n:2,shd:true,x:away},{n:20});else q({n:2,x:away},{n:12,x:away});
+      B.n.dodge++;return true;
+    }
+    if(o.state==='atk'&&o.move&&o.move.super&&o.mf>=D.react&&o.mf<o.move.t-20&&adx<320&&dy<200){
+      if(!botOnce(B,'s'+botEpisode(B,o),D.guard))continue;
+      if(f.ground){if(o.move.quake)q({n:2,jump:true},{n:14,jump:true});else q({n:Math.min(40,o.move.t-o.mf),shd:true})}
+      else if(!f.airDodged&&floorBelow(f.x,f.y)!=null)q({n:2,shd:true},{n:10});else continue;
+      B.n.dodge++;return true;
+    }
+  }
+  return false;
+}
+// following up, or going out after someone off the stage. Each plan ends by itself.
+function botPlan(f,B,i){
+  const P=B.plan,v=fById(P.id),q=(...a)=>{for(const e of a)B.q.push(e)};
+  if(!v||!active(v)||SM.shielded(v)||B.now>P.until||f.state==='hit'||f.state==='ledge'){B.plan=null;return false}
+  const dx=v.x-f.x,adx=Math.abs(dx),dir=sgn(dx)||f.face,dy=v.y-f.y,R=f.C.hw+v.C.hw+50*f.C.s*f.C.R;
+  const air=()=>{if(dy<-50&&adx<40)q({n:2,y:-1,atk:true},{n:6,x:dir*.3});else q({n:2,x:dir,atk:true},{n:6,x:P.k==='hop'?-dir:dir*.4})};
+  if(P.k==='hop'){
+    const edge=P.side<0?stage.l:stage.r,out=(f.x-edge)*P.side;
+    const back=v.x>stage.l+10&&v.x<stage.r-10&&v.y<=8;
+    if(back||out>75||f.y>20||!f.ground&&f.jumps<1&&f.vy>0){B.plan=null;return false}
+    if(f.ground){
+      if(out>-45){q({n:2,x:P.side,jump:true},{n:8,x:P.side,jump:true});P.jumped=true}
+      else{i.x=P.side}
+      return true;
+    }
+    if(!P.jumped){B.plan=null;return false}
+    if(adx<R+30&&Math.abs(dy)<90&&f.state==='air'){air();B.plan=null;return true}
+    i.x=dir;return true;
+  }
+  // combo: go after them while they're still flying
+  if(v.state!=='hit'&&v.state!=='held'&&v.ground&&B.now>P.until-30||v.x<stage.l||v.x>stage.r){B.plan=null;return false}
+  if(v.state==='held')return false;
+  if(f.ground){
+    if(f.state!=='idle'&&f.state!=='run')return false;
+    if(dy<-70&&adx<190&&dy>-260){q({n:2,x:dir,jump:true},{n:9,x:dir,jump:true});return true}
+    if(adx<R&&Math.abs(dy)<50&&v.state==='hit'){q({n:3,x:dir,atk:true},{n:6});B.plan=null;return true}
+    if(adx>20&&findSupport(f.x+dir*60,f.y,null)){i.x=dir;return true}
+    return false;
+  }
+  if(floorBelow(f.x,f.y)==null)return false;
+  if(adx<R+14&&Math.abs(dy)<90&&f.state==='air'){air();B.plan=null;return true}
+  i.x=adx>20?dir:0;return true;
+}
 function botThink(f,i){
-  const B=f.bot,D=B.D;
-  i.cx=i.cy=0;
+  const B=f.bot,D=B.D,lv=B.lv;
+  i.cx=i.cy=0;B.now++;if(lv>0)botWatch(f,B);
+  // knocked out: forget everything that was planned (Easy carries on as it always has)
+  if(lv>0&&(f.state==='ko'||f.state==='respawn'&&(B.plan||B.q.length||B.tgt))){
+    botForget(B);
+    if(f.state==='ko'){i.x=i.y=0;i.jump=i.atk=i.spc=i.shd=i.smh=i.sup=i.grb=false;return}
+  }
   if(B.q.length){const a=B.q[0];i.x=a.x||0;i.y=a.y||0;i.jump=!!a.jump;i.atk=!!a.atk;i.spc=!!a.spc;i.shd=!!a.shd;i.smh=!!a.smh;i.sup=!!a.sup;i.grb=!!a.grb;if(--a.n<=0)B.q.shift();return}
   i.jump=i.atk=i.spc=i.shd=i.smh=i.sup=i.grb=false;i.y=0;
   const q=(...a)=>{for(const e of a)B.q.push(e)};
@@ -2479,17 +2676,23 @@ function botThink(f,i){
   else if(B.gid!==f.held){B.gid=f.held;B.pm=Math.random()<D.aggro?1+Math.floor(Math.random()*3):0}   // a new catch: how many pummels first
   if(f.state==='grab'){if(f.st>8+D.react*.5){
       const r=Math.random(),ed=f.x>(stage.l+stage.r)/2?1:-1,v=fById(f.held),dm=v?v.dmg:0;
-      if(B.pm>0&&r<.8){B.pm--;q({n:1,grb:true},{n:6})}                   // a pummel or two first
-      else if(dm<35&&r<.55)q({n:3,y:1});                                         // low damage: down throw, then chase
+      let kill=null;
+      if(lv>0&&v){const M=f.C.mv;kill=botKills(v,M.uthrow.thr,f.face)?{y:-1}:botKills(v,M.fthrow.thr,f.face)?{x:f.face}:botKills(v,M.bthrow.thr,-f.face)?{x:-f.face}:null;
+        if(kill&&!botOnce(B,'t'+botEpisode(B,v),SM.T.finish[lv]+.2))kill=null}
+      if(kill){kill.n=3;q(kill);B.n.finish++}
+      else if(B.pm>0&&r<.8){B.pm--;q({n:1,grb:true},{n:6})}                   // a pummel or two first
+      else if(dm<35&&r<.55){q({n:3,y:1});if(lv>0&&v&&botOnce(B,'k'+botEpisode(B,v),SM.T.combo[lv])){B.plan={k:'combo',id:v.id,until:B.now+75};B.n.combo++}}   // low damage: down throw, then chase
       else if(dm>95&&r<.4)q({n:3,y:-1});                                         // high damage: up throw
       else q({n:3,x:ed})}                                                        // otherwise towards the nearer edge (a back throw if it's behind)
     i.x=0;return}
   if(f.state==='ledge'){if(f.st>10+D.react){const d=f.ledge.side;if(Math.random()<.5)q({n:2,x:d},{n:8});else q({n:2,jump:true},{n:10,x:d})}i.x=0;return}
   if(f.state==='respawn'){i.x=f.st>70?(f.x>0?-1:1):0;return}
+  if(B.plan&&botPlan(f,B,i))return;
   // Off the stage with nothing underneath: get back
   let floor=false;
   for(const s of stage.sol)if(f.x>=s.x-12&&f.x<=s.x+s.w+12&&s.y>=f.y-1)floor=true;
   for(const s of stage.pl)if(f.x>=s.x-6&&f.x<=s.x+s.w+6&&s.y>=f.y-1)floor=true;
+  if(f.ground)B.line=null;
   if(!f.ground&&!floor&&f.state!=='hit'){
     let tx=0,ty=0,best=1e9,S=null;
     for(const s of stage.sol){const cx=clamp(f.x,s.x+40,s.x+s.w-40),d=Math.abs(cx-f.x);if(d<best){best=d;tx=cx;ty=s.y;S=s}}
@@ -2497,8 +2700,16 @@ function botThink(f,i){
     // below the floor and under (or right against) the block: go out round the nearer end, then up to its corner
     if(f.y>ty+8&&f.x>S.x-22&&f.x<S.x+S.w+22)d=f.x-S.x<S.x+S.w-f.x?-1:1;
     i.x=d;
+    // Normal and Hard don't come back the same way every time
+    if(lv>0&&!B.line)B.line={off:Math.random()<SM.T.recover[lv]?-50+Math.floor(Math.random()*80):0};
+    const off=B.line?B.line.off:0;
+    // someone swinging in the way: dodge through them, if there's still a way back afterwards
+    if(lv>0&&f.state==='air'&&!f.airDodged&&f.y<ty-20&&best<200&&(f.jumps>0||!f.used.u))for(const o of fighters){
+      if(o===f||!active(o)||o.state!=='atk'||SM.seen(o)<D.react||Math.abs(o.x-f.x)>110||Math.abs(o.y-f.y)>90||(o.x-f.x)*(tx-f.x)<0)continue;
+      if(botOnce(B,'a'+botEpisode(B,o),D.guard)){q({n:2,x:sgn(tx-f.x),shd:true},{n:8,x:sgn(tx-f.x)});B.n.dodge++;return}
+    }
     if(frameNo%3===0&&Math.random()<D.rec&&f.state==='air'){
-      if(f.vy>0&&f.y>ty-70){
+      if(f.vy>0&&f.y>ty-70+off){
         if(f.jumps>0)q({n:2,x:d,jump:true},{n:6,x:d,jump:true});
         else if(f.y>ty+24||best>240)q({n:2,x:sgn(tx-f.x)*.9,y:-1,spc:true},{n:8,x:sgn(tx-f.x)});
       }else if(best>340&&!f.used.s&&f.y<ty+30&&f.y>ty-160&&Math.random()<.25)q({n:2,x:sgn(tx-f.x),spc:true},{n:6,x:sgn(tx-f.x)});
@@ -2506,17 +2717,53 @@ function botThink(f,i){
     return;
   }
   if(--B.t<=0){
-    B.t=D.react+Math.floor(Math.random()*6);B.hx=0;B.hy=0;
-    let tg=null,bd=1e9;
-    for(const o of fighters){if(o===f||!active(o))continue;const dd=Math.abs(o.x-f.x)+Math.abs(o.y-f.y)*.6+(o.state==='respawn'?600:0);if(dd<bd){bd=dd;tg=o}}
+    const hurt=f.dmg>=SM.T.hurt[lv];                                          // nearly out: shorter plans, more shots and shields
+    B.t=D.react+Math.floor(Math.random()*(hurt?3:6));B.hx=0;B.hy=0;
+    if(lv>0&&f.state!=='atk'&&f.state!=='hit'&&botDanger(f,B))return;
+    const tg=botTarget(f,B),guard=hurt?Math.min(1,D.guard+.15):D.guard;
     if(tg){
       const dx=tg.x-f.x,dy=tg.y-f.y,adx=Math.abs(dx),dir=sgn(dx),R=f.C.hw+tg.C.hw+50*f.C.s*f.C.R,r=Math.random();
       const tgOff=tg.x<stage.l-30||tg.x>stage.r+30||tg.y>80;
       // the Super, once the bar is full and someone is in reach
-      if(f.meter>=100&&Math.random()<D.sup&&canHit(tg)&&adx<(f.C.key==='pepper'||f.C.key==='wisp'||f.C.key==='sprocket'||f.C.key==='volt'?700:f.C.key==='brick'?900:f.C.key==='fang'?500:260)&&Math.abs(dy)<200){q({n:2,x:dir},{n:2,sup:true},{n:10});return}
-      if(f.ground&&tg.state==='atk'&&adx<160&&Math.abs(dy)<90&&Math.random()<D.guard){
+      const reach=f.C.key==='pepper'||f.C.key==='wisp'||f.C.key==='sprocket'||f.C.key==='volt'?700:f.C.key==='brick'?900:f.C.key==='fang'?500:260;
+      if(f.meter>=100&&Math.random()<D.sup&&canHit(tg)&&adx<reach&&Math.abs(dy)<200){
+        const h=lv>0&&SM.superHit(f.C.mv.sup);if(h&&botKills(tg,h,dir))B.n.finish++;
+        q({n:2,x:dir},{n:2,sup:true},{n:10});return;
+      }
+      // an opening: a shield broken, a long swing or a grab that missed, a helpless fall
+      if(lv>0&&!tgOff&&f.ground&&Math.abs(dy)<50&&adx<R+130){
+        const left=SM.opening(tg,D.react);
+        if(left&&botOnce(B,'o'+botEpisode(B,tg),SM.T.punish[lv])){
+          const walk=Math.max(0,Math.round((adx-R*.7)/f.C.run));
+          if(walk<left&&(!walk||findSupport(f.x+dir*(adx-R*.5),f.y,null))){
+            if(walk>2)q({n:walk,x:dir});else q({n:1,x:dir*.3});
+            if(left>40)q({n:14+Math.floor(Math.random()*16),x:dir,smh:true},{n:6});else q({n:3,x:dir,atk:true},{n:8});
+            B.n.punish++;return;
+          }
+        }
+      }
+      // a finisher: a Smash that would send them out from there
+      if(lv>0&&!tgOff&&f.ground&&!(tg.state==='shield'&&tg.st>=D.react)){
+        const M=f.C.mv;let k=null;
+        if(adx<R+12&&Math.abs(dy)<40&&botKills(tg,M.fsmash.hits[0],dir))k={x:dir};
+        else if(adx<50&&dy<-40&&dy>-150&&botKills(tg,M.usmash.hits[0],dir))k={y:-1};
+        if(k&&botOnce(B,'f'+tg.id+':'+Math.floor(B.now/90),SM.T.finish[lv])){k.n=12+Math.floor(Math.random()*8);k.smh=true;q(k,{n:6});B.n.finish++;return}
+      }
+      // a hit that left them flying close by: go after them
+      if(lv>0&&!tgOff&&tg.state==='hit'&&tg.st>=D.react&&adx<220&&tg.dmg<110&&(tg.lastHitBy===f.id||tg.remote&&frameNo-f.lastA<40)&&botOnce(B,'h'+botEpisode(B,tg),SM.T.combo[lv])){
+        B.plan={k:'combo',id:tg.id,until:B.now+50};B.n.combo++;return;
+      }
+      if(f.ground&&tg.state==='atk'&&(lv<1||SM.seen(tg)>=D.react)&&adx<160&&Math.abs(dy)<90&&(lv<1?Math.random()<guard:botOnce(B,'m'+botEpisode(B,tg),guard))){
         if(r<.3)q({n:3,shd:true},{n:2,shd:true,x:-dir},{n:20});else q({n:12+Math.floor(r*12),shd:true});
+      }else if(hurt&&f.ground&&!tgOff&&adx>200&&adx<600&&Math.abs(dy)<60&&r<.4){
+        q({n:2,x:dir},{n:2},{n:2,spc:true},{n:14});
       }else if(tgOff&&f.ground){
+        // Hard (and now and then Normal) goes out after them when they're just off the edge
+        const side=tg.x<(stage.l+stage.r)/2?-1:1,edge=side<0?stage.l:stage.r,past=(tg.x-edge)*side;
+        if(lv>0&&tg.state!=='ledge'&&past>0&&past<110&&tg.y>-110&&tg.y<30&&Math.abs(f.x-edge)<220&&Math.abs(f.y)<10&&f.jumps>0&&f.dmg<80&&stage.sol.some(s=>side<0?s.x===edge:s.x+s.w===edge)){
+          const w=B.eps.get(tg.id),key='e'+tg.id+':'+(w?w.trip:0);                              // one go at each trip off the stage
+          if(!B.rolls.has(key)&&botOnce(B,key,SM.T.guardEdge[lv])){B.plan={k:'hop',id:tg.id,side,until:B.now+80,jumped:false};B.n.edge++;return}
+        }
         // wait at the edge for them, and fire at them from there
         const ex=clamp(tg.x,stage.l+70,stage.r-70);B.hx=Math.abs(ex-f.x)>40?sgn(ex-f.x):0;
         if(adx<600&&Math.abs(dy)<90&&r<.55*D.aggro)q({n:2,x:dir},{n:2},{n:2,spc:true},{n:14});
@@ -2556,6 +2803,19 @@ function botThink(f,i){
     }
   }
   i.x=B.hx;i.y=B.hy;
+  // stay off a geyser that's about to blow
+  if(B.away){
+    const a=B.away,out=f.x-a.x;
+    if(B.now>a.until)B.away=null;
+    else if(Math.abs(out)<a.r)i.x=sgn(out||-f.x||1);
+    else if(Math.abs(out+i.x*30)<a.r)i.x=0;
+  }
+  // and hop over a rune trap in the way
+  if(lv>0&&f.ground&&i.x)for(const p of projs){
+    if(p.k!=='rune'||p.own===f.id||p.life<=0||p.max-p.life<D.react||Math.abs(p.y-f.y)>40)continue;
+    const d=(p.x-f.x)*sgn(i.x);
+    if(d>0&&d<p.r+f.C.hw+34&&botOnce(B,'r'+p.id,D.guard)){q({n:2,x:i.x,jump:true},{n:14,x:i.x,jump:true});B.n.dodge++;break}
+  }
   // never walk off an edge: stop, or jump the gap when someone is over there
   if(f.ground&&i.x&&!findSupport(f.x+i.x*50,f.y,null)){
     let land=false;for(const s of stage.sol)if(s!==f.sup&&(s.x-f.x)*i.x>0&&Math.abs(s.x+(i.x>0?0:s.w)-f.x)<330)land=true;
@@ -2566,13 +2826,13 @@ function botThink(f,i){
 // =====================================================================
 //  A match
 // =====================================================================
-let matchId=0,matchKos=0,myFighter=null,lastCfg=null,myName='',myChar=0,winner=null,cdShown=9;
+let matchId=0,began=0,startStocks=3,matchKos=0,myFighter=null,lastCfg=null,myName='',myChar=0,winner=null,cdShown=9;
 const prefs=Object.assign({ch:0,ch2:1,np:1,cpu:1,diff:'normal',stocks:3,stage:-1,room:''},store.get('prefs',{})||{});
 function setupMatch(cfg){
   stage=buildStage(cfg.stage);fighters=[];projs=[];parts=[];rings=[];blasts=[];feed=[];bolts=[];matchKos=0;frameNo=0;winner=null;cdShown=9;cine=null;flash=0;
   cfg.list.forEach((o,k)=>{const f=newFighter(Object.assign({slot:k,x:stage.sp[k%4],stocks:cfg.stocks},o));f.sup=findSupport(f.x,0,null);fighters.push(f)});
   myFighter=fighters.find(f=>f.me)||null;
-  timeLimit=cfg.time;phase='count';t0=cfg.t0||0;matchT=-3.2;slowmo=0;endTimer=0;shake=0;banner.life=0;movePlats(0);movePlats(0);camUpdate(true);
+  startStocks=cfg.stocks;timeLimit=cfg.time;phase='count';t0=cfg.t0||0;matchT=-3.2;slowmo=0;endTimer=0;shake=0;banner.life=0;movePlats(0);movePlats(0);camUpdate(true);
 }
 function startLocal(){
   initAudio();saveProfile();
@@ -2603,11 +2863,11 @@ function step(){
     else if(n!==cdShown&&n<=3&&n>0){cdShown=n;say(String(n),40,'#fff');sfx('beep')}
   }
   for(const f of fighters){
-    if(f.remote){if(!f.gone&&frameNo%30===0&&!Net.fresh(f.owner)){f.gone=true;f.state='dead';f.outT=matchT}if(!f.gone)sampleRemote(f)}else stepFighter(f);
+    if(f.remote){if(!f.gone&&frameNo%30===0&&!Net.near(f.owner)){f.gone=true;f.state='dead';f.outT=matchT}if(!f.gone)sampleRemote(f)}else stepFighter(f);
     if(f.state==='hit')f.spin+=.24;else f.spin=0;
   }
   if(mode==='attract'&&frameNo%600===0)for(const f of fighters)f.meter=Math.min(100,f.meter+20);
-  latch.clear();
+  latch.clear();padLatch[0]={};padLatch[1]={};
   stepProjs();stepHazard();stepFx();if(banner.life>0)banner.life--;
   if(mode==='attract')return;
   if(phase==='play'&&!online){
@@ -2653,7 +2913,7 @@ function showResults(){
 function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
 const NET_BLOCKED='Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play against the computer.';
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
-const MAX_HUMANS=4,SEND_MS=70,FRESH=8000;
+const MAX_HUMANS=4,SEND_MS=70,FRESH=8000,AWAY=12000;   // AWAY: how long a fighter waits for a phone that locked, dropped or reloaded
 const r1=v=>Math.round(v*10)/10;
 function pack(f){
   return [f.id,Math.round(f.x),Math.round(f.y),r1(f.vx),r1(f.vy),f.face,SCI[f.state],f.move?f.move.ix:-1,f.mf,Math.round(f.dmg),f.stocks,Math.round(f.shieldHP),
@@ -2661,7 +2921,13 @@ function pack(f){
 }
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,seen:new Set(),pubTimer:0,tickTimer:0,
-  others:new Map(),host:null,amHost:false,myHs:null,lastHs:null,lastKey:'',lastSent:0,
+  others:new Map(),host:null,amHost:false,myHs:null,lastHs:null,lastKey:'',lastSent:0,sentO:null,loaded:false,
+  // In touch: the database has answered something this page sent in the last 4 s (it sends at least one a second). Without
+  // that it can't tell who is really still there, so it doesn't run the room: it would finish the match on its own and
+  // bring that back with it. lost: it was out of touch; heard: the newest room state another player's node carried.
+  ackT:0,lost:false,heard:null,heardAt:new Map(),
+  sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
+  inTouch(){return !this.others.size||performance.now()-this.ackT<4000},
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -2682,13 +2948,14 @@ const Net={
     this.ready=true;
   },
   fresh(uid){if(uid===this.uid)return true;const v=this.others.get(uid);return !!v&&this.now()-v.ts<FRESH},
+  near(uid){return uid===this.uid||this.now()-(this.heardAt.get(uid)||0)<AWAY},
   humans(){const a=[{uid:this.uid,n:myName||'Guest',ch:myChar,j:this.j}];for(const [k,v] of this.others)if(this.now()-v.ts<FRESH)a.push({uid:k,n:v.n,ch:v.ch,j:v.j,lk:v.lk});return a.sort((p,q)=>p.j-q.j||(p.uid<q.uid?-1:1))},
   stateOf(){
     // The shared rooms rules only accept a player node that has n, c, x, z, h and ts (c a colour, x z h numbers, 0 here):
     // without c and h every write is refused, so nobody could get into a room.
     const o={n:myName||'Guest',c:CHARS[myChar].col,x:0,z:0,h:0,ts:Math.round(this.now()),ch:myChar,j:this.j};
     const lk=LKS.wire&&LKS.wire();if(lk)o.lk=lk;   // the looks worn (locker.js), only when there are any
-    if(this.amHost&&this.myHs)o.hs=this.myHs;
+    if(this.amHost&&this.myHs&&!this.lost&&this.inTouch())o.hs=this.myHs;
     if(matchId&&phase!=='menu'){const a=[];for(const f of fighters)if(!f.remote)a.push(pack(f));if(a.length){o.f=a;o.fm=matchId}}
     return o;
   },
@@ -2702,17 +2969,21 @@ const Net={
     const others=await withTimeout(this.count(room),10000,NET_BLOCKED);
     if(others>=MAX_HUMANS)throw new Error('That room is full ('+MAX_HUMANS+' players). Try another code.');
     const roomRef=this.db.ref('rooms/'+room);
-    this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;
+    this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;this.sentO=null;this.loaded=false;this.lost=false;this.heard=null;this.heardAt.clear();
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),me:roomRef.child('players/'+this.uid)};
     this.j=this.now();online=true;matchId=0;
-    try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
-    catch(e){online=false;this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/kf-… the same way they allow Rumble Karts rooms.')}
-    this.refs.me.onDisconnect().remove();
+    try{await withTimeout(window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.stateOf(),MAX_HUMANS,this.now()):this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
+    catch(e){online=false;this.refs=null;throw new Error(e.full?'That room is full ('+MAX_HUMANS+' players). Try another code.':e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/kf-… the same way they allow Rumble Karts rooms.')}
+    this.ackT=performance.now();
+    if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const joinT=this.now(),r=this.refs;
     const up=s=>{if(s.key!==this.uid)onPlayerNode(s.key,s.val())};
     r.players.on('child_added',up);r.players.on('child_changed',up);
     r.players.on('child_removed',s=>{this.others.delete(s.key)});
-    r.events.on('child_added',s=>{const e=s.val();if(!e||typeof e.t!=='number'||e.t<joinT-1500||e.by===this.uid||this.seen.has(s.key))return;this.seen.add(s.key);if(this.seen.size>3000)this.seen.delete(this.seen.values().next().value);onEvent(e)});
+    r.players.once('value',()=>{if(this.refs===r)this.loaded=true});   // nobody is the host before they've seen who else is here
+    r.events.on('child_added',s=>{const e=s.val();
+      if(e&&e.t<joinT-20000){s.ref.remove().catch(()=>{});return}   // left behind by a page that closed
+      if(!e||typeof e.t!=='number'||e.t<joinT-1500||e.by===this.uid||this.seen.has(s.key))return;this.seen.add(s.key);if(this.seen.size>3000)this.seen.delete(this.seen.values().next().value);onEvent(e)});
     clearInterval(this.pubTimer);clearInterval(this.tickTimer);
     this.pubTimer=setInterval(()=>this.publish(),SEND_MS);
     this.tickTimer=setInterval(()=>this.tick(),250);
@@ -2724,13 +2995,21 @@ const Net={
     const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v),t=performance.now();
     if(!force&&key===this.lastKey&&t-this.lastSent<1000)return;
     this.lastKey=key;this.lastSent=t;
-    this.refs.me.set(s).catch(()=>{});
+    // only what changed goes out; the whole entry just the first time (netkeep.js puts it back whole after a drop)
+    const was=this.sentO;this.sentO=JSON.parse(JSON.stringify(s));
+    if(!was||!this.refs.keep){this.sentAt(this.refs.me.set(s));return}
+    const o={};for(const k in s)if(JSON.stringify(s[k])!==JSON.stringify(was[k]))o[k]=s[k];
+    for(const k in was)if(!(k in s))o[k]=null;
+    this.sentAt(this.refs.me.update(o));
   },
   // The player who has been in the room longest is the host.
   tick(){
-    if(!online||!this.refs)return;
+    if(!online||!this.refs||!this.loaded)return;
+    if(!this.inTouch()){if(!this.lost){this.lost=true;this.heard=null}return}
+    // back in touch: if somebody else ran the room meanwhile, their state is the one to carry on from, not ours
+    if(this.lost){this.lost=false;if(this.heard){this.lastHs=this.heard;this.myHs=null}}
     const h=this.humans()[0].uid,was=this.amHost;this.host=h;this.amHost=h===this.uid;
-    if(this.amHost){if(!was||!this.myHs)this.myHs=this.lastHs?JSON.parse(JSON.stringify(this.lastHs)):{ph:'lobby',mid:0,at:0};hostTick()}
+    if(this.amHost){const hs=this.lastHs||this.heard;if(!was||!this.myHs)this.myHs=hs?JSON.parse(JSON.stringify(hs)):{ph:'lobby',mid:0,at:0};hostTick()}
     else this.myHs=null;
     syncRoom();
   },
@@ -2738,12 +3017,15 @@ const Net={
     if(!online||!this.refs)return;
     const ref=this.refs.events.push();this.seen.add(ref.key);
     const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=matchId;data.t=firebase.database.ServerValue.TIMESTAMP;
+    if(window.NetKeep){NetKeep.brief(ref,data);return}
     ref.set(data).catch(()=>{});
     setTimeout(()=>ref.remove().catch(()=>{}),5000);
   },
-  leave(){
+  leave(bye){
     clearInterval(this.pubTimer);clearInterval(this.tickTimer);
-    if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    // bye: gone for good, so the others needn't wait to see if we come back
+    if(this.refs){const r=this.refs;try{r.players.off();r.events.off();
+      if(window.NetKeep)NetKeep.leave(r.me,r.keep,bye);else{r.me.remove();r.me.onDisconnect().cancel()}}catch(e){}}
     this.refs=null;this.room=null;online=false;this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;this.others.clear();
     try{if(/^#kf-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   }
@@ -2751,7 +3033,8 @@ const Net={
 function onPlayerNode(uid,v){
   if(!v||typeof v!=='object')return;
   const ts=+v.ts||0;
-  Net.others.set(uid,{n:cleanName(v.n)||'Guest',ch:clamp(v.ch|0,0,CHARS.length-1),j:+v.j||ts,ts,lk:typeof v.lk==='string'?v.lk.slice(0,24):'',hs:v.hs&&typeof v.hs==='object'?v.hs:null});
+  Net.others.set(uid,{n:cleanName(v.n)||'Guest',ch:clamp(v.ch|0,0,CHARS.length-1),j:+v.j||ts,ts,lk:typeof v.lk==='string'?v.lk.slice(0,24):'',hs:v.hs&&typeof v.hs==='object'?v.hs:null,fm:v.fm,f:v.f});
+  Net.heardAt.set(uid,v.bye?0:ts);if(v.hs&&typeof v.hs==='object')Net.heard=v.hs;
   if(!matchId||v.fm!==matchId||!v.f)return;
   const list=Array.isArray(v.f)?v.f:Object.values(v.f);
   for(const a of list.slice(0,4)){
@@ -2759,7 +3042,7 @@ function onPlayerNode(uid,v){
     const f=fById(a[0]);if(!f||!f.remote||f.owner!==uid)continue;
     if(!f.lag_)f.lag_=NetSmooth.lag();
     if(f.lag_.note(ts,Net.now())){f.snaps.push({t:ts,x:+a[1]||0,y:+a[2]||0,a});if(f.snaps.length>24)f.snaps.shift()}
-    f.seenT=Net.now();
+    f.seenT=Net.now();if(f.gone){f.gone=false;f.state='idle';f.st=0;f.outT=-1}   // back after all
   }
 }
 const samp={x:0,y:0};
@@ -2784,6 +3067,9 @@ function sampleRemote(f){
 }
 function onEvent(e){
   if(e.m!==matchId)return;
+  // everybody speaks only for their own fighters (and, if they host, the computers they started)
+  const owns=id=>{const f=fById(String(id));return !!f&&f.owner===e.by};
+  if(e.type==='h'||e.type==='g'?!owns(e.a):e.type==='p'?!owns(e.o):e.type==='ko'?!owns(e.v):!fighters.some(f=>f.owner===e.by))return;
   if(e.type==='h'){
     const o=fById(String(e.v));if(!o||o.remote)return;
     const d=clamp(+e.d||0,0,45),a=fById(String(e.a)),r=applyHit(o,{d,an:+e.an||0,b:clamp(+e.b||0,0,12),g:clamp(+e.g||0,0,2),dir:e.dir<0?-1:1,fz:clamp(+e.fz||0,0,90),pm:e.pm?1:0,thrown:e.thrown?1:0,pr:e.pr?1:0},String(e.a));
@@ -2799,9 +3085,9 @@ function onEvent(e){
     if(applyGrab(o,String(e.a))&&a)grabFx(a,o,sh);
   }else if(e.type==='pr'){
     const f=fById(String(e.v));if(f&&!f.remote)f.hitlag=Math.max(f.hitlag,20);
-  }else if(e.type==='x'){for(const p of projs)if(p.id===e.id)p.life=0}
+  }else if(e.type==='x'){for(const p of projs)if(p.id===e.id&&owns(p.own))p.life=0}
   else if(e.type==='ko'){
-    const f=fById(String(e.v));if(!f||!f.remote)return;
+    const f=fById(String(e.v));if(!f||!f.remote||(f.koN=(f.koN||0)+1)>startStocks)return;   // nobody is knocked out more often than they had lives
     const sx=f.x,sy=f.y;f.x=+e.x||0;f.y=+e.y||0;koFx(f,clamp(e.sd|0,0,3),e.k?String(e.k):null);f.x=sx;f.y=sy;
   }
 }
@@ -2813,7 +3099,8 @@ function hostTick(){
     if(Net.isPublic){if(!hs.at)hs.at=now+10000;if(now>=hs.at)startOnline()}else hs.at=0;
   }else if(hs.ph==='play'){
     if(now>hs.t0+3000&&matchId===hs.mid){
-      const alive=fighters.filter(f=>f.state!=='dead'&&Net.fresh(f.owner)&&(!f.remote||f.seenT||now<hs.t0+9000));
+      // 9 s to be seen in the fight, from its start or from when this page came into it (a page that has just come back knows nobody yet)
+      const alive=fighters.filter(f=>f.state!=='dead'&&Net.near(f.owner)&&(!f.remote||f.seenT||now<Math.max(hs.t0,began)+9000));
       const timeUp=now>hs.t0+hs.tl*1000;
       if(alive.length<=1||timeUp){const w=pickWinner(alive);hs.ph='end';hs.win=w?w.id:'';hs.tu=timeUp&&alive.length>1?1:0;hs.te=now}
     }
@@ -2843,6 +3130,26 @@ function syncRoom(){
   }
   if(!$('lobby').hidden)renderLobby(hs);
 }
+// My own lives, damage and score in the match, kept for this tab: a reload comes back to the same fight, not to a fresh fighter.
+function keepMine(){const f=myFighter;if(!f||!matchId)return;try{sessionStorage.setItem('kerfuffle:mine',JSON.stringify([Net.room,matchId,f.stocks,f.dmg,f.kos,f.falls,f.dealt,f.outT]))}catch(e){}}
+function recallMine(hs){
+  let a=null;try{a=JSON.parse(sessionStorage.getItem('kerfuffle:mine')||'null')}catch(e){}
+  const f=myFighter;if(!f||!Array.isArray(a)||a[0]!==Net.room||a[1]!==hs.mid)return;
+  f.stocks=clamp(a[2]|0,0,f.stocks);f.dmg=clamp(+a[3]||0,0,999);f.kos=a[4]|0;f.falls=a[5]|0;f.dealt=+a[6]||0;
+  if(!f.stocks){setState(f,'dead');f.outT=+a[7]||0}
+}
+// The others, as their last message has them: someone standing still sends the next one only a second later, and until
+// then a player who comes back to a match would see them with all their lives.
+function recallOthers(){
+  for(const [uid,o] of Net.others){
+    if(o.fm!==matchId||!o.f)continue;
+    for(const a of (Array.isArray(o.f)?o.f:Object.values(o.f)).slice(0,4)){
+      const f=a&&typeof a[0]==='string'?fById(a[0]):null;if(!f||!f.remote||f.owner!==uid)continue;
+      f.x=+a[1]||0;f.y=+a[2]||0;f.dmg=+a[9]||0;f.stocks=clamp(a[10]|0,0,f.stocks);f.kos=a[14]|0;f.falls=a[15]|0;f.dealt=+a[18]||0;
+      if(!f.stocks){setState(f,'dead');f.outT=+a[16]||0}
+    }
+  }
+}
 function beginOnlineMatch(hs){
   const ro=Array.isArray(hs.ro)?hs.ro:Object.values(hs.ro||{}),list=[];
   for(const r of ro.slice(0,4)){
@@ -2851,9 +3158,9 @@ function beginOnlineMatch(hs){
     list.push(o);
   }
   if(!list.length)return;
-  matchId=hs.mid;mode='online';spectating=!list.some(o=>o.me);
+  matchId=hs.mid;began=Net.now();mode='online';spectating=!list.some(o=>o.me);
   setupMatch({stage:clamp(hs.st|0,0,STAGES.length-1),stocks:clamp(hs.sk|0,1,9),time:hs.tl||240,list,t0:+hs.t0||Net.now()});
-  matchT=(Net.now()-t0)/1000;
+  matchT=(Net.now()-t0)/1000;recallMine(hs);recallOthers();
   showGame();
   if(spectating)hint(LT('A match is on. You\'re in the next one.'),60000);
   Net.publish(true);
@@ -2885,8 +3192,14 @@ async function quickMatch(){
   }catch(err){Net.leave();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }
+async function goBack(room){
+  busy(true);setMsg('Joining '+room+'…');
+  try{await Net.joinRoom(room,/^kf-pub-/.test(room));setMsg('');enterRoom()}
+  catch(err){Net.leave();setMsg(err.message||String(err),true)}
+  finally{busy(false)}
+}
 function enterRoom(){$('menu').hidden=true;showLobby();Net.tick()}
-function leaveRoom(){Net.leave();matchId=0;toMenu()}
+function leaveRoom(){Net.leave(true);matchId=0;toMenu()}
 
 // =====================================================================
 //  Menus
@@ -2897,7 +3210,11 @@ function saveProfile(){myName=cleanName($('name').value);try{localStorage.setIte
 function showGame(){
   for(const id of ['menu','pause','end','lobby'])$(id).hidden=true;
   paused=false;$('hud').hidden=false;$('touch').hidden=!touchUI;$('hint').style.opacity=0;
-  if(!spectating&&!touchUI)hint(LT('Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · grab {g} · super {u}',{m:KB.short('left')+' '+KB.short('right'),j:KB.short('jump'),a:KB.short('atk'),x:KB.short('smh'),s:KB.short('spc'),d:KB.short('shd'),g:KB.short('grb'),u:KB.short('sup')}),9000);
+  howHint();
+}
+function howHint(){
+  const k=(a,b)=>PAD.on?PAD.name(b):KB.short(a);
+  if(!spectating&&(!touchUI||PAD.on))hint(LT('Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · grab {g} · super {u}',{m:PAD.on?LT('Left stick'):KB.short('left')+' '+KB.short('right'),j:k('jump','a'),a:k('atk','x'),x:k('smh','y'),s:k('spc','b'),d:k('shd','lb'),g:k('grb','lt'),u:k('sup','rt')}),9000);
 }
 function toMenu(){
   for(const id of ['pause','end','lobby'])$(id).hidden=true;
@@ -2974,6 +3291,8 @@ function wireSettings(){
     s.onchange=()=>{prefs.stage=+s.value;store.set('prefs',prefs);refreshMenu()};
   });
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online&&$('pause').hidden)togglePause()});
 function togglePause(){
   if(phase==='menu'||!$('lobby').hidden||!$('end').hidden||mode==='attract')return;
   if(!$('pause').hidden){$('pause').hidden=true;paused=false;return}
@@ -3031,7 +3350,7 @@ addEventListener('keydown',e=>{
   }
 });
 addEventListener('keyup',e=>{keys.delete(e.code)});
-addEventListener('blur',()=>{keys.clear();tin.x=tin.y=0;tin.jump=tin.atk=tin.spc=tin.shd=tin.smh=tin.sup=tin.grb=false});
+Controls.letGo(()=>{keys.clear();latch.clear();tin.x=tin.y=0;tin.jump=tin.atk=tin.spc=tin.shd=tin.smh=tin.sup=tin.grb=false});
 // Touch: a stick that appears under the left thumb, four buttons under the right. Shown only on touch screens.
 function setTouch(on){touchUI=on;document.body.classList.toggle('touch',on);resize();if(phase!=='menu'&&mode!=='attract'&&$('end').hidden&&$('lobby').hidden)$('touch').hidden=!on}
 (function(){
@@ -3062,6 +3381,7 @@ function run(dt,maxSteps){
 let rAvg=0,rN=0,dAvg=16.7;   // rN: milliseconds since quality last changed
 function frame(now){
   requestAnimationFrame(frame);
+  pollPads();
   const dt=Math.min(100,now-lastT);lastT=now;lastRaf=now;
   run(dt,6);camUpdate(false);
   const r0=performance.now();render(now/1000);const rt=performance.now()-r0;
@@ -3077,14 +3397,17 @@ let supShown=false;
 setInterval(()=>{const now=performance.now();if(online&&now-lastRaf>400){const dt=Math.min(300,now-lastT);lastT=now;run(dt,20)}},250);
 addEventListener('resize',resize);
 if(window.visualViewport)visualViewport.addEventListener('resize',resize);
-addEventListener('pagehide',()=>{if(online)Net.leave()});
+let leftIn='';
+addEventListener('pagehide',()=>{if(online){leftIn=Net.room;keepMine();Net.leave()}});
+// A page the browser kept and shows again (Back, Forward) has left its room: open it afresh and go straight back in (goBack).
+addEventListener('pageshow',e=>{if(!e.persisted||!leftIn)return;try{sessionStorage.setItem('kerfuffle:back',leftIn);if(!/-pub-/.test(leftIn))history.replaceState(null,'','#'+leftIn)}catch(x){}location.reload()});
 
 // for the Locker (locker.js): the game's own drawing, for its looks and its previews. on(c, fn) draws on another canvas for a moment
 window.SmashLooks={LOOK:LKS,CHARS,STAGES,PCOL,P,Net,prefs,get ctx(){return ctx},get fighters(){return fighters},get mode(){return mode},get spectating(){return spectating},get detail(){return FD},fById,newFighter,drawFighterBody,on(c,fn){const m=ctx;ctx=c;try{fn()}finally{ctx=m;FIT=null}},
   set RIM(v){RIM=v},seg,band,across,limb,shd,lg,rg,glow,star,oval,rrect,hexA,eye,eyeD,face,weapon,torsoPath,buildStage};
 
 // boot
-window.SMASHDUDES=window.KERFUFFLE={sim(cfg,frames){mode='local';online=false;koLog=[];setupMatch(cfg);let n=0;while(n<frames&&phase!=='over'){step();n++}const r={frames:n,phase,ko:koLog,f:fighters.map(f=>[f.C.key,f.stocks,Math.round(f.dmg),f.kos,f.state,Math.round(f.x),Math.round(f.y)])};koLog=null;return r},get fighters(){return fighters},get phase(){return phase},get mode(){return mode},get stage(){return stage},get matchT(){return matchT},get projs(){return projs},get QUAL(){return QUAL},Net,prefs,CHARS,STAGES,MOVES,PROJ,FEEL,tin,startLocal,setupMatch,makeBot,step,applyHit,render};
+window.SMASHDUDES=window.KERFUFFLE={sim(cfg,frames){mode='local';online=false;koLog=[];setupMatch(cfg);let n=0;while(n<frames&&phase!=='over'){step();n++}const r={frames:n,phase,ko:koLog,f:fighters.map(f=>[f.C.key,f.stocks,Math.round(f.dmg),f.kos,f.state,Math.round(f.x),Math.round(f.y)])};koLog=null;return r},get fighters(){return fighters},get phase(){return phase},get mode(){return mode},get stage(){return stage},get matchT(){return matchT},get projs(){return projs},get QUAL(){return QUAL},Net,prefs,SM,botTarget,botThink,CHARS,STAGES,MOVES,PROJ,FEEL,tin,startLocal,setupMatch,makeBot,step,applyHit,render};
 try{myName=cleanName(localStorage.getItem('kerfuffle:name')||'')}catch(e){}
 if(!myName)myName='Dude'+Math.floor(100+Math.random()*900);
 $('name').value=myName;$('room').value=prefs.room||'';myChar=prefs.ch=clamp(prefs.ch|0,0,CHARS.length-1);prefs.ch2=clamp(prefs.ch2|0,0,CHARS.length-1);
@@ -3093,6 +3416,7 @@ resize();buildPickers();wireSettings();setMuted(muted);toMenu();
 // An invite opens this page with #kf-<code>: fill in the room and point at the join button.
 const inv=/^#kf-([a-z0-9-]{1,17})$/.exec(location.hash);
 if(inv&&!/^pub-/.test(inv[1])){$('room').value=inv[1];setMsg('You were invited to room kf-'+inv[1]+'. Press Play in room to join.');$('joinRoom').classList.replace('ghost','cta');$('quick').classList.replace('cta','ghost')}
+try{const r=sessionStorage.getItem('kerfuffle:back')||'';sessionStorage.removeItem('kerfuffle:back');if(/^kf-[a-z0-9-]{1,17}$/.test(r))goBack(r)}catch(e){}
 requestAnimationFrame(frame);
 })();
 </script>

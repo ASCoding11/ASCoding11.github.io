@@ -33,6 +33,11 @@ Nate Bargatze
 Bo Burnham
 Charlie Chaplin
 Whoopi Goldberg
+Mr Bean
+--- 30
+Victoria Wood
+Harry Hill
+Morecambe and Wise
 
 [gem]
 Lucille Ball
@@ -41,3 +46,15 @@ Buster Keaton
 Carol Burnett
 Rowan Atkinson
 Groucho Marx
+
+[add]
+Mr Bean|Mr. Bean
+Sarah Millican
+Taylor Tomlinson
+Morecambe and Wise|Eric Morecambe and Ernie Wise
+The Two Ronnies|Two Ronnies
+Victoria Wood
+Bradley Walsh
+Harry Hill
+Greg Davies
+Ellen DeGeneres|Ellen

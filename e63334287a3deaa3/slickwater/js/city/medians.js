@@ -20,10 +20,10 @@
     'West St': { fill: 'thicket' }, '12 Av': { fill: 'thicket' }, '11 Av': { fill: 'thicket' }
   }, PLAIN = { fill: 'shrubs' };
 
-  // one piece of clipped hedge, 1.2 m long (x), 0.5 wide, 0.6 high: a dark heart with leaves on its top and sides
+  // one piece of clipped hedge, 1.2 m long (x), 0.5 wide, 0.6 high: a dark heart with leaves on its top and sides (the heart is bark to the shader: light shines through what it takes for a leaf, the more the darker it is)
   function hedge(l) {
     var g = new P.Geo(), R = M.rng(91), L = 0.6, W = 0.22, H = 0.56, far = l === 2, c = far ? [0.05, 0.085, 0.028] : [0.034, 0.058, 0.02], n = [0, 0, 0], s = [0.105, 0.2][l] || 0;
-    function side(a, b, d, e, nx, ny, nz, m) { g.q(g.v(a[0], a[1], a[2], nx, ny, nz, c, m, 0, 0, P.LAYER.paint, 'leaf'), g.v(b[0], b[1], b[2], nx, ny, nz, c, m, 1, 0, P.LAYER.paint, 'leaf'), g.v(d[0], d[1], d[2], nx, ny, nz, c, m, 1, 1, P.LAYER.paint, 'leaf'), g.v(e[0], e[1], e[2], nx, ny, nz, c, m, 0, 1, P.LAYER.paint, 'leaf')); }
+    function side(a, b, d, e, nx, ny, nz, m) { g.q(g.v(a[0], a[1], a[2], nx, ny, nz, c, m, 0, 0, P.LAYER.bgrey, 'bark'), g.v(b[0], b[1], b[2], nx, ny, nz, c, m, 1, 0, P.LAYER.bgrey, 'bark'), g.v(d[0], d[1], d[2], nx, ny, nz, c, m, 1, 1, P.LAYER.bgrey, 'bark'), g.v(e[0], e[1], e[2], nx, ny, nz, c, m, 0, 1, P.LAYER.bgrey, 'bark')); }
     var w = far ? W + 0.04 : W - 0.03, h = far ? H + 0.03 : H - 0.03; side([-L, h, w], [L, h, w], [L, h, -w], [-L, h, -w], 0, 1, 0, 1.15); side([-L, 0, w], [L, 0, w], [L, h, w], [-L, h, w], 0, 0.25, 1, 0.8); side([L, 0, -w], [-L, 0, -w], [-L, h, -w], [L, h, -w], 0, 0.25, -1, 0.8); side([L, 0, w], [L, 0, -w], [L, h, -w], [L, h, w], 1, 0.25, 0, 0.8); side([-L, 0, -w], [-L, 0, w], [-L, h, w], [-L, h, -w], -1, 0.25, 0, 0.8); if (far) return g;
     function card(x, y, z, nx, ny, nz) {
       nx += (R() - 0.5) * 0.9; ny += (R() - 0.5) * 0.9; nz += (R() - 0.5) * 0.9; var q = Math.hypot(nx, ny, nz); nx /= q; ny /= q; nz /= q; var ax = nz, az = -nx, al = Math.hypot(ax, az); if (al < 0.05) { ax = 1; az = 0; al = 1; } ax /= al; az /= al; var bx = ny * az, by = nz * ax - nx * az, bz = -ny * ax, a = R() * 6.28, ca = Math.cos(a) * s, sa = Math.sin(a) * s, id = [], v = Math.min(1, 0.35 + y / H * 0.75), m = 0.8 + R() * 0.4;

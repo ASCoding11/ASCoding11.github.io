@@ -31,3 +31,10 @@ Mardin
 Sanliurfa
 Pamukkale
 Kars
+
+[add]
+Hisaronu
+Troy
+Ephesus
+Gumbet
+Gelibolu|gallipoli

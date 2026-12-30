@@ -572,14 +572,15 @@
   GM.build = function (id) {
     if (!B[id]) return null;
     var r = MADE[id] || make(id), M = mats(), o = r.o, g = new T.Group(), u = g.userData, m;
-    function mesh(to, q) { m = new T.Mesh(q[0], M[q[1]]); m.castShadow = true; to.add(m); }
+    // (they take shadows too: without, a low sun shone through the man onto the gun on his back)
+    function mesh(to, q) { m = new T.Mesh(q[0], M[q[1]]); m.castShadow = m.receiveShadow = true; to.add(m); }
     r.mesh.forEach(function (q) { mesh(g, q); });
     if (r.mag.length) { u.mag = new T.Group(); u.mag.name = 'mag'; r.mag.forEach(function (q) { mesh(u.mag, q); }); g.add(u.mag); }
     u.parts = {}; for (var n in r.sub) { var s = u.parts[n] = new T.Group(); s.name = 'part'; s.userData.at = r.sub[n].at; s.position.copy(s.userData.at); r.sub[n].mesh.forEach(function (q) { mesh(s, q); }); g.add(s); }
     u.load = r.load;
     function point(name, p) { var e = new T.Object3D(); e.name = name; e.position.fromArray(p).multiplyScalar(MM); g.add(e); return e; }
     u.muzzle = point('muzzle', o.muzzle); u.eject = point('eject', o.eject || [-20, 50, 50]); if (o.gripL) u.gripL = point('gripL', o.gripL);
-    [['far', r.far], ['far2', r.far2]].forEach(function (f) { m = new T.Mesh(f[1], RP.farMat()); m.name = f[0]; m.castShadow = false; m.visible = false; g.add(m); u[f[0]] = m; });
+    [['far', r.far], ['far2', r.far2]].forEach(function (f) { m = new T.Mesh(f[1], RP.farMat()); m.name = f[0]; m.castShadow = false; m.receiveShadow = true; m.visible = false; g.add(m); u[f[0]] = m; });
     if (o.oneHand) u.oneHand = true; u.len = o.len || 0.5; u.id = id; u.long = !u.oneHand; return g;
   };
   // Add-ons put on a gun (mods: {suppressor, scope, grip, extmag}). The muzzle moves to the end of a silencer; another sight takes the place of
@@ -589,7 +590,7 @@
     var u = g.userData, id = u.id, M = mats();
     ['suppressor', 'scope', 'grip'].forEach(function (k) {
       if (!mods[k]) return; var key = k + ':' + id, r = FIT[key], set; if (r === undefined) { L = 0; set = ADD[k](id); r = FIT[key] = set ? near(set) : null; } if (!r) return;
-      r.forEach(function (q) { var m = new T.Mesh(q[0], M[q[1]]); m.castShadow = true; m.name = 'add'; (k === 'grip' && u.parts.pump || g).add(m); });
+      r.forEach(function (q) { var m = new T.Mesh(q[0], M[q[1]]); m.castShadow = m.receiveShadow = true; m.name = 'add'; (k === 'grip' && u.parts.pump || g).add(m); });
       if (k === 'suppressor') u.muzzle.position.z = (CAN[id][0] + CAN[id][2]) * MM;
       if (k === 'scope' && u.parts.sight) { g.remove(u.parts.sight); delete u.parts.sight; }
       if (k === 'grip') { u.gripL.position.set(0, (POST[id][1] - 36) * MM, POST[id][0] * MM); u.post = true; }

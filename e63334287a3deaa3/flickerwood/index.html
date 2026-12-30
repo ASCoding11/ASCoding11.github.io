@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Flickerwood's Spanish words -->
@@ -643,7 +644,9 @@ function music(on){
   else if(musTimer){clearInterval(musTimer);musTimer=0}
 }
 function setMute(m){muted=m;store.set('flickerwood-mute',m?'1':'0');if(master)master.gain.value=m?0:0.55;const b=$('bMute');b.setAttribute('aria-pressed',String(m));b.textContent=m?'MUTE':'SND'}
-function saveBest(){
+function saveBest(){   // at the end of a glade or a game, and when a game is paused or left; never over a better one from another tab
+  best=Math.max(best,+store.get('flickerwood-best',0)||0);bestGlade=Math.max(bestGlade,+store.get('flickerwood-glade',0)||0);
+  if(G.score<best)newBest=false;
   if(G.score>best){best=G.score;newBest=true;store.set('flickerwood-best',String(best))}
   if(G.level>bestGlade){bestGlade=G.level;store.set('flickerwood-glade',String(bestGlade))}
   if(window.BackRoomStats){try{BackRoomStats.max('score',G.score);BackRoomStats.max('glade',G.level)}catch(e){}}
@@ -1010,7 +1013,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',layout);
 /* ---------- input ---------- */
 const DIRN={right:0,down:1,left:2,up:3};
 const inPlay=()=>G.state==='play'||G.state==='ready'||G.state==='clear'||G.state==='dying';
-function setPaused(v){if(v&&!inPlay())return;paused=v;$('bPause').setAttribute('aria-pressed',String(v));if(!v)last=0}
+function setPaused(v){if(v&&!inPlay())return;paused=v;if(v)saveBest();$('bPause').setAttribute('aria-pressed',String(v));if(!v)last=0}
 function go(d){wake();if(paused)return;turn(G,d)}
 function doDash(){wake();if(paused){setPaused(false);return}dash(G)}
 const KB=window.Keybinds?Keybinds.create({
@@ -1095,6 +1098,7 @@ $('howClose').addEventListener('click',()=>toggleHow(false));
 if(KB)$('bKeys').addEventListener('click',()=>{setPaused(true);KB.open()});else $('bKeys').hidden=true;
 addEventListener('blur',()=>{if(G.state==='play'||G.state==='ready')setPaused(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(inPlay())setPaused(true)}else if(ac&&ac.state==='suspended')ac.resume()});
+addEventListener('pagehide',()=>{if(inPlay())saveBest()});
 
 /* ---------- loop: fixed steps of the rules, drawn in between ---------- */
 let last=0,acc=0,cool=null,popT=0;

@@ -34,3 +34,143 @@ Leadville
 Ouray
 Dinosaur
 Crested Butte
+
+[add]
+Lenado
+Dailey
+Firstview
+Amache
+Stonington
+Sopris
+Madrid
+Berwind
+Delagua
+Hastings
+Plateau City
+Cameo
+Bowie
+Emma
+Platoro
+Thomasville
+Lay
+Greystone
+Axial
+Rio Blanco
+Glendevey
+Bergen Park
+El Rancho
+Pine Junction
+Shaffers Crossing
+Tiny Town
+Plainview
+Bakerville
+Alice
+Garden City
+Virginia Dale
+Poudre Park
+Columbine
+Columbine Valley
+Deer Trail
+Sterling Ranch
+Ludlow
+Seibert
+Fort Lyon
+Sedgwick
+Rifle
+Uravan
+Gilman
+St. Elmo
+Animas Forks
+Independence
+Ashcroft
+Ironton
+Capitol City
+Teller City
+Caribou
+Eureka
+Gothic
+Crystal
+Hancock
+Kokomo
+Waldorf
+Summitville
+Lulu City
+Dearfield
+Vicksburg
+Winfield
+Holy Cross City
+Camp Hale
+Red Mountain Town
+Tomichi
+Whitepine
+Tarryall
+Mosquito
+Leavick
+Rosita
+Querida
+Bachelor
+Carson
+Sherman
+Mineral Point
+Guston
+Alta
+Tomboy
+Dunton
+Schofield
+Elkton
+Altman
+Anaconda
+Cameron
+Midway
+Gillett
+Nevadaville
+Russell Gulch
+Apex
+American City
+Cardinal
+Salina
+Wall Street
+Hessie
+Tolland
+Baltimore
+Lawson
+Downieville
+Gem Village
+Doyleville
+La Garita
+Pandora
+Henson
+Gladstone
+Chattanooga
+Sneffels
+Animas City
+Parrott City
+Spicer
+Gaskill
+State Bridge
+Pando
+Climax
+Alicante
+Robinson
+Recen
+Parkville
+Swandyke
+Dyersville
+Saints John
+Chihuahua
+Garo
+Webster
+Estabrook
+Montgomery
+Horseshoe
+Turret
+Romley
+Iron City
+Balltown
+Oro City
+Malta
+Stringtown
+Marshall
+Raymond
+Pinewood Springs
+Proctor

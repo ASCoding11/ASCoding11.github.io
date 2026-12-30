@@ -48,3 +48,13 @@ Rube Goldberg machine
 Igloo
 Wind turbine
 Dry stone wall
+
+[add]
+Meccano
+Bonfire
+Puzzle|Jigsaw
+Bird feeder|Bird table
+Birdhouse|Bird box
+Fort|Den
+Model|Airfix model|airfix|model kit
+Furniture|Flat pack furniture|flat pack|flatpack

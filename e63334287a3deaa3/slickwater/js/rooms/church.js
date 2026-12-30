@@ -14,6 +14,7 @@
   function calm() { var s = RP.Rob && RP.Rob.state('church'); return !(s && s.fear); }
   RP.Rooms.add({
     id: 'church', at: { x: 1163.75, z: 4443.8, yaw: IN }, lift: 33, noWall: true, a: 1, b: 0.7,
+    flights: [{ line: [[0, 20.2], [0, 21.7]], y: [0, 0.45] }],   // the three low steps up to the altar
     rob: { clerk: { kind: 'guest', name: 'Caretaker', at: 'priest' }, bell: 9, hey: 'Not in here. Please.', plea: 'There is nothing here to take!' },
     use: function (r) {
       var p = r.points; ids = []; day = null; r.parts.out.lock('It opens on Baxter Street');

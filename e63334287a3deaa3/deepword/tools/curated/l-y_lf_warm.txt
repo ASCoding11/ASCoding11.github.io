@@ -35,6 +35,10 @@ Heated blanket
 Pillow
 Dog
 --- 30
+Duvet
+Hot water bottle
+Radiator
+Central heating
 
 [lure]
 Slippers
@@ -49,3 +53,12 @@ Thermal underwear
 Balaclava
 Body heat
 Fingerless gloves
+
+[add]
+Porridge
+Whisky|whiskey
+Tea|cup of tea
+Fireplace|log burner|wood burner
+Sweater|woolly jumper
+Socks|bed socks
+Blanket|throw

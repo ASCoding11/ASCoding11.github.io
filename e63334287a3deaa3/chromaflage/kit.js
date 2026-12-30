@@ -630,8 +630,9 @@ function demo(slot){
   if(slot==='caught'&&k[3]&&UI.demoT<=0){e.av.setSeeker(false);caught(e,k[3]);e.av.setSeeker(true);e.av.root.visible=false;UI.demoT=1.15}
 }
 function openKit(){
-  if(UI.open||X.G.mode!=='menu'||!X.MAP||!X.kitOn())return;
-  buildUI();UI.open=true;UI.auto=true;UI.yaw=0;
+  if(UI.open||X.G.mode!=='menu'||!X.kitOn())return;
+  if(!X.MAP){UI.want=true;return}   // pressed while the map is still loading: frame() opens it the moment the map is up
+  UI.want=false;buildUI();UI.open=true;UI.auto=true;UI.yaw=0;
   const at=X.MAP.attract||[X.MAP.spawns[0][0],X.MAP.spawns[0][1],0];
   const aw=X.ents.get('aw');if(aw)aw.av.root.visible=false;
   const e=X.makeEnt({id:'kitp',name:'',shape:X.myShape,size:X.mySize});e.kitPreview=true;e.pos.set(at[0],0,at[1]);e.yaw=at[2]||0;e.aimPitch=.1;e.av.setSeeker(true);dress(e.av);UI.ent=e;
@@ -662,6 +663,7 @@ function cam(camera){
 const _w=new V3(),_sph=new THREE.Sphere();
 function frame(dt){
   if(anims.length)tickAnims(dt);
+  if(UI.want&&X.MAP){UI.want=false;if(!$('menu').hidden)openKit()}
   if(UI.open){
     if(X.G.mode!=='menu'||!X.kitOn())closeKit();
     else{if(UI.auto)UI.yaw+=dt*.4;if(UI.demoT>0){UI.demoT-=dt;if(UI.demoT<=0&&UI.ent)UI.ent.av.root.visible=true}}

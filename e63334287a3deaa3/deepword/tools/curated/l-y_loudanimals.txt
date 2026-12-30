@@ -45,3 +45,9 @@ Indri
 Loon
 Fox
 Bellbird
+
+[add]
+Deer
+Blackbird
+Rooster|cockerel
+Pigeon|woodpigeon|wood pigeon

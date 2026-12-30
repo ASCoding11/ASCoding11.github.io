@@ -35,6 +35,7 @@ Pacific Ocean
 tears
 pond
 --- 30
+Fruit
 
 [gem]
 celery
@@ -45,3 +46,15 @@ aquarium
 saliva
 iceberg
 egg white
+
+[add]
+Melon
+Gravy
+Fruit
+Vegetables
+Blood plasma|plasma
+bell pepper|pepper
+zucchini|courgette
+eyeball|eyes
+soda|fizzy drinks|cola|pop
+gelatin|jelly

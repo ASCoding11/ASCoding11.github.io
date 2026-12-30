@@ -14,14 +14,16 @@ first two names ("Dbomb, Esaf and 13 more"), which opens it when clicked. **Show
 unread private messages show as a count on Show everyone; open, the list shows everyone at full length (no scroll
 box, on computers and phones). The phone-only cut to the first few people (`PHONE_FEW`) is no longer used.
 
-**Redraws:** the panel's draw runs every time anyone online changes anything (each person's 15-second heartbeat
+**Redraws:** the panel's draw runs every time anyone online changes anything (each person's heartbeat, every 50 seconds,
 included), so the list, your badge row, your name card and the open drawer are only rebuilt when what they'd show
 actually changed (`swapIn` and `drawnSig` compare against what was built last time, ignoring avatar.js's clip-path
 ids, not against the page, because aisles.js and lang.js add to the drawn copy); and while a mouse button or finger
 is down in the panel or drawer nothing there is redrawn until it comes up (`pressing`), so a click is never lost to
 a rebuild. The drawer's list is full height so the drawer itself scrolls and keeps its place; the people view opens
 at the top. The name starts as the signed-in account's first name, else the saved party or game name, and can be
-changed in the panel (saved as `ol:name`).
+changed in the panel (saved as `ol:name`). Under the name box in the You popover a line (`.onl-hint`, 25 Dec 2026)
+says that everyone can see the name and a nickname is safer than a full name: some players had typed their whole
+name, and it shows on the public boards.
 
 **One name everywhere:** `ol:name` is the player's name for the Online panel, the Party panel and the Leaderboards,
 in one order (`ol:name`, then the Google account's first name, then `party:name`, then a game's saved name) in
@@ -181,10 +183,7 @@ requests are never logged. Instead, a **Report** button in each private conversa
 reporter's browser shows it (the last 20 messages, invites and request steps, decrypted on the reporter's side, at
 most 4,000 characters), after a confirm box that says exactly what is sent:
 `{kind: 'report', uid (the reporter), ts, box}` with the reporter's name and seat, the other person's uid, name and
-seat, and the transcript inside `box`; one report a minute per person. Each browser also keeps a plain `who/<uid>`
-document (`uid`, `vid` = the analytics visitor ID from localStorage `an_vid` if there is one, `name`, `seat`, `ts`),
-written when it goes online and when the name changes (not while hidden), so the admin stats can put a name to a
-visitor. All three go through the Firestore REST API with the account's ID token, like `feedback.js`; until the
+seat, and the transcript inside `box`; one report a minute per person. Both go through the Firestore REST API with the account's ID token, like `feedback.js`; until the
 rules from the admin page entry are added, Firestore refuses them, and that is silent and never holds up the chat
 (the report says reports aren't switched on yet). The key pair is kept (non-exportable) in the browser's IndexedDB
 (`backroom-online`), so it survives reloads; conversations are kept for the tab in sessionStorage (`ol:threads`) and

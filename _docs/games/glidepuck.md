@@ -118,7 +118,7 @@ hand a few millimetres off line scores 4 to 6 shooting straight and 12 with bank
 bot 12.
 
 **Drawing**: upright screens show the table standing up with P1 at the bottom, wide ones lay it on its side with P1
-on the left (`layout()`, `tableXf()`, `toTable()`); keys and sticks push in screen directions, turned into table
+on the left (`layout()`, `tableXf()`, `toTable()`), clear of the notch and the home bar (`--sat` and the others); keys and sticks push in screen directions, turned into table
 directions to match. The still parts (room, rim, surface, air holes, markings, slots) are painted once per table and
 size into one canvas. Three tables (Classic: cream surface, wooden rim; Ice: a pale rink with skate scratches;
 Sunset: warm in the middle and violet at both ends, with a low banded sun on the centre line), a look only. The
@@ -126,6 +126,9 @@ score is printed faintly in each half of the table; the bar at the top also show
 mode. Juice: sparks and a ring at each hit, scaled to its speed, a tapering streak behind a fast puck (each table's
 own colour, `streak`), a flash of the scorer's colour with the slot lighting up, a small shake on hard hits and
 goals.
+
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): with two players `PAD.seat` gives each their own, with one `PAD.me` is the
+one in use. The shared script moves through the menus, starting on the mode you played last.
 
 **Smoothness**: the match moves in 1/120 s steps and the puck and mallets are drawn between the last two
 (`setView()`), so they glide on 75, 90 and 144 Hz screens too. **First match**: no help page first; you start with
@@ -168,12 +171,24 @@ length; Rematch starts again once both have pressed it.
 `mid`, and `g.sr` (`[best, host's games, guest's games, game number]`) tells the guest how the match stands. Older
 pages still work both ways: an older guest sees each game end and the next begin, an older host just plays one game.
 `g.bx` has four more numbers at its end (shots on goal, goals off a rail, own goals, average shot) and a goal event
-a seventh (1 off a rail, 2 an own goal). The pause button only opens the menu online (play goes on), and if the
-other player leaves, the match ends and you're back in the lobby. Online matches don't count for the stats or your
+a seventh (1 off a rail, 2 an own goal). The pause button and How to play only open their screens
+online (play goes on), and a hidden host tab keeps the match running on a timer. Online matches don't count for the stats or your
 bot record. gamechat.js is loaded, so a party's chat works over it. Tested with two Playwright pages in one room (a
 desktop page and a phone-sized touch page): start, scores, the guest's hits (taken by the host), a full match to the
 end, Rematch, and a player leaving; and again in December 2026 with a faked database for best of 3, new page against
 new, an older guest and an older host; not yet tried by two people on school Wi-Fi.
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`ON.oppUid`, `ON.seat`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+very first thing it writes, because a guest who sees the host without a match goes to the lobby. The point that was on
+starts again. The match stands still until the room has the host again and the guest is there too, so it also outlasts a guest whose connection drops during that reload. A goal the page was still holding back (`S.pend`) counts after the reload. A guest on a page from before December 2026 may be in the lobby by then; a new match can start there. After
+45 s (`WAIT_MS`), or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`.
 
 **Saved in this browser only**: `glidepuck:save` (`{ v: 1, lvl, to, table, games, ends, rec: { easy, normal, hard,
 expert: [wins, losses] }, run, help, lastMode }`, `run` being the current winning streak against any level; `games`
@@ -199,3 +214,7 @@ effect travel as `lk` on the player's node (left out when none is worn) and the 
 the Locker's files. A test hook (`window.__gp`: `start(cfg)`, `cfgFor(mode)`, `G`, `V`, `toTable()`, `SX()`/`SY()`,
 `run(seed, secs, hz)` for two bots that play the same match every time, and more) exists only when
 `navigator.webdriver` is set. It has Spanish: its words are in `glidepuck/es.js` (lang.js).
+
+**Short screens:** `#lvlSeg` (the four bot levels) shares out the card's width, so Expert isn't cut off sideways.
+
+**The notch:** on short screens `.ov` keeps at least the phone's own side margins (`safe-area-inset-left/right`).

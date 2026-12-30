@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
 /* PREVIEW GATE. While PADDOCK_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
    preview flag (sessionStorage or localStorage 'paddock:preview' = '1', set by the "Full Paddock (preview)" button on the
@@ -85,6 +86,7 @@ window.PADDOCK_PREVIEW = true;
 <script src="js/career.js"></script>
 <script src="js/body.js"></script>
 <script src="js/shapes.js"></script>
+<script src="js/trackside.js"></script>
 <script src="js/world.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/view.js"></script>

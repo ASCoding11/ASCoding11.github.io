@@ -33,9 +33,31 @@ Bartholomew Cubbins
 If I Ran the Zoo
 And to Think That I Saw It on Mulberry Street
 The Butter Battle Book
-Go, Dog. Go!
-Are You My Mother?
+Mayor of Whoville
+The Fish
 --- 30
+Truffula trees
+Ted Wiggins
+Sally
+Wacky Wednesday
+Martha May Whovier
+The Sleep Book
+The Eye Book
+The Tooth Book
+Thneed
+I Can Read with My Eyes Shut!
+Oh, the Thinks You Can Think!
+Star-Belly Sneetches
+What Pet Should I Get?
+Happy Birthday to You!
+Marvin K. Mooney Will You Please Go Now!
+Sour Kangaroo
+JoJo
+Audrey
+Aloysius OHare
+If I Ran the Circus
+Mr. Knox
+Mr Brown
 
 [gem]
 The Zax
@@ -50,13 +72,13 @@ How the Grinch Stole Christmas
 Horton Hears a Who
 The 500 Hats of Bartholomew Cubbins
 The Cats Quizzer
-Because a Little Bug Went Ka-Choo
-Oh Say Can You Say
+Because a Little Bug Went Ka-Choo|little bug went ka choo|because a little bug went achoo|because a little bug|because a bug went ka choo
+Oh Say Can You Say|oh say can u say|say can you say
 Come Over to My House
-I Wish That I Had Duck Feet
+I Wish That I Had Duck Feet|duck feet|i wish i had duck feet|wish i had duck feet
 The Many Mice of Mr Brice
 Please Try to Remember the First of Octember
-Maybe You Should Fly a Jet Maybe You Should Be a Vet
+Maybe You Should Fly a Jet Maybe You Should Be a Vet|maybe you should fly a jet|maybe you should be a vet
 Would You Rather Be a Bullfrog
 Hooper Humperdink Not Him
 Horton and the Kwuggerbug
@@ -65,32 +87,28 @@ The Sneetches and Other Stories
 Yertle the Turtle and Other Stories
 Oh Baby the Places Youll Go
 The Cat in the Hat Song Book
-Thing One
-Thing Two
-The Lorax character|Lorax himself
-Martha May Whovier
-Augustus May Who
-Lou Lou Who
-Betty Lou Who
+Martha May Whovier|martha may|martha may who|martha|martha whovier|martha may hoovier|martha may whoville
+Augustus May Who|mayor augustus|augustus|mayor augustus maywho|mayor maywho|mayor may who
+Lou Lou Who|lou who
+Betty Lou Who|betty lou
 Donna Lou Who
 Bricklebaum
 Fred the reindeer
-Ted Wiggins
-Audrey
-Aloysius OHare|Mr OHare
-Grammy Norma
+Ted Wiggins|ted|ted from the lorax|teddy wiggins|ted wiggens
+Audrey|audry|audrey from the lorax
+Aloysius OHare|Mr OHare|o'hare|aloysius|mister o'hare|mayor o'hare
+Grammy Norma|grandma norma|granny norma|norma
 Mr Quinn
 Joan Walden
-Morton
-Mayor Ned McDodd
-Rudy
+Morton|morton the mouse
+Rudy|rudy the kangaroo
 Katie
-Star-Belly Sneetches
+Star-Belly Sneetches|star bellies|star belly
 Plain-Belly Sneetches
 North-Going Zax
 South-Going Zax
 Guy-Am-I
-Little Cat A
+Little Cat A|cat a|little cat
 Little Cat B
 Little Cat C
 Wump
@@ -123,7 +141,7 @@ Nerd
 Elephant-Cat
 Obsk
 Fizza-ma-Wizza-ma-Dill
-Sneelock
+Sneelock|mr sneelock|snelock|sneelok
 Drum-Tummied Snumm
 Chippendale Mupp
 Hinkle-Horn Honkers
@@ -137,14 +155,13 @@ Kwuggerbug
 Mrs McCave
 Mr Brice
 Officer Pat
-Tweetle Beetles
+Tweetle Beetles|tweedle beetles|tweedle beetle|tweetle beatles|beetles|tweetle beetle battle
 Luke Luck
 Knox
 Mrs Kangaroo
-Yertle
 Horton the Elephant
 Elephant-Bird
-Mr Brown
+Mr Brown|mister brown
 The Glunk That Got Thunk
 The Big Brag
 Pale Green Pants
@@ -165,8 +182,6 @@ I Can Lick 30 Tigers Today|i can lick 30 tigers today and other stories|i can li
 My Book About Me
 I Can Draw It Myself
 I Can Write|i can write a book by me myself
-The Pocket Book of Boners|pocket book of boners|boners
-More Boners
 The Tough Coughs as He Ploughs the Dough|tough coughs as he ploughs the dough
 The Secret Art of Dr. Seuss|secret art of dr seuss
 Seuss-isms|seussisms
@@ -175,7 +190,7 @@ Six by Seuss
 Your Favorite Seuss
 A Hatful of Seuss|hatful of seuss
 The Cat in the Hat Beginner Book Dictionary|cat in the hat dictionary|cat in the hat beginner book dictionary
-Dr. Seuss's 1 2 3|dr seuss 123|dr seusss 123
+Dr. Seuss's 1 2 3|dr seuss 123|dr seusss 123|123 book
 Dr. Seuss's Book of Colors|dr seuss book of colors
 Dr. Seuss's Book of Animals|dr seuss book of animals
 Dr. Seuss's Thankful Things|thankful things
@@ -183,13 +198,7 @@ Dr. Seuss's Spring Things|spring things
 Dr. Seuss's Lovey Things|lovey things
 If You Think There's Nothing to Do|if you think theres nothing to do
 How the Grinch Lost Christmas
-The Hair Book|hair book
-Halloween Is Grinch Night|grinch night
-The Grinch Grinches the Cat in the Hat|grinch grinches the cat in the hat
 Pontoffel Pock, Where Are You|pontoffel pock where are you|pontoffel pock
-The Hoober-Bloob Highway|hoober bloob highway
-Seussical
-The Wubbulous World of Dr. Seuss|wubbulous world of dr seuss
 Gustav the Goldfish
 Tadd and Todd
 Steak for Supper
@@ -199,7 +208,6 @@ The Rabbit, the Bear, and the Zinniga-Zanniga|rabbit the bear and the zinniga za
 Marco Comes Late
 How Officer Pat Saved the Whole Town
 The Hoobub and the Grinch|hoobub and the grinch|hoobub
-Design for Death
 Private Snafu
 Signs of Civilization
 The Big Orange Book of Beginner Books|big orange book of beginner books
@@ -517,3 +525,78 @@ Zooie Katzen-bein|zooie katzen bein
 Sally Spingel-Spungel-Sporn|sally spingel spungel sporn
 Uncle Jake
 Katy Klopps
+The Cat in the Hat|the cat|cat in a hat|cat with the hat|kat in the hat|cat in hat
+The Grinch|mr grinch|the grinch who stole christmas|the grinch that stole christmas|grinch stole christmas|how the grinch stole xmas|green grinch|mean grinch
+The Lorax|loraks|loracks
+Green Eggs and Ham|green eggs|eggs and ham|green eggs with ham|green ham and eggs|green ham
+Horton|the elephant|horton elephant|whorton|horton hears the who
+Thing 1 and Thing 2|things one and two|thing one|thing two|thing 1 thing 2|thing one thing two|thing 1 and 2|thing one and two|things 1 and 2|thingone|thing won|thing too
+Sam-I-Am|i am sam|sam|i am sam i am|sam eye am
+One Fish, Two Fish, Red Fish, Blue Fish|one fish|two fish|red fish blue fish|red fish|blue fish|1 fish 2 fish|1 fish 2 fish red fish blue fish|one fish 2 fish|one fish two fish red fish|won fish two fish|1 fish 2 fish red fish|red fish blue fish one fish two fish|one fish two fish blue fish red fish
+Oh, the Places You'll Go!|oh the places|places you'll go|all the places you'll go|oh the places we'll go|oh the places u will go|oh all the places you'll go
+Hop on Pop|hop on pop pop
+Cindy Lou Who|cindy lou|little cindy lou who|cindy loo|cindy|little cindy lou|sindy lou who|cindy who
+Fox in Socks|fox in sox|fox|fox with socks|fox in a box|fox wearing socks
+Max|grinch's dog|grinches dog|max the reindeer|maxx|max grinch's dog|the dog from the grinch|the dog
+The Whos|whoville people|hoos|people of whoville|the whos of whoville|a who|the who people|whovillians|who from whoville
+Yertle the Turtle|yertle|king yertle|yertel|the turtle|yurtle|yertle turtle|turtle the yertle|myrtle the turtle
+The Sneetches|star belly sneeches|sneaches
+Horton Hatches the Egg|horton hatches an egg|horton hatches a egg|horton and the egg|horton hatches egg|horton lays an egg|horton hatches|horton's egg
+The Once-ler|the wunceler|wuncler|the once|onsler|the one sler|wunsler
+Dr. Seuss's ABC|abc|abc book|abcs|dr seuss alphabet book|alphabet book|dr seuss abc book|seuss abc
+The Foot Book|feet book|left foot right foot|the foot|left foot left foot|the book of feet
+Mr. Brown Can Moo! Can You?|mister brown can moo|brown can moo|mr brown moo|mr brown says moo
+There's a Wocket in My Pocket!|wocket in my pocket|there's a wocket|wockit in my pocket|a wocket in my pocket|wacket in my pocket|wocket pocket|rocket in my pocket
+The Cat in the Hat Comes Back|cat in the hat 2|cat in the hat back|cat in the hat returns|the cat comes back
+Ten Apples Up on Top!|ten apples|10 apples|10 apples on top|10 apples up on top|apples on top|ten apples up|apples up on top|10 apples on my head
+Bartholomew Cubbins|bartholomew|500 hats|bartholemew|five hundred hats|the five hundred hats of bartholomew cubbins|bartholomew and the 500 hats|500 hats of bartholomew
+If I Ran the Zoo|if i ran a zoo|if i had a zoo|if i ran zoo|if i owned the zoo|if i was the zoo keeper
+And to Think That I Saw It on Mulberry Street|mulberry|and to think i saw it on mulberry street|to think that i saw it on mulberry street|to think i saw it on mulberry street|on mulberry street|i saw it on mulberry street|and to think|saw it on mulberry street
+The Butter Battle Book|butter battle|butter book|battle of the butter|the bread and butter battle|butter war book
+Sylvester McMonkey McBean|sylvester|sylvester mcbean|mcbean|fix-it-up chappie|sylvester mcmonkey|mcmonkey mcbean
+Mayzie|mayzie la bird|maisie|maizie|maysie|lazy mayzie|mazie|maisie la bird|maisy
+Gertrude McFuzz|gertrude|gertrude mcfuz|gertrude mcfuss
+Marvin K. Mooney Will You Please Go Now!|mooney|marvin mooney|marvin|marvin mooney will you please go now
+Mack|mack the turtle|mac the turtle|mac
+The Wickersham Brothers|wickershams|wickersham
+Sour Kangaroo|kangaroo|mean kangaroo
+Mayor of Whoville|mr mayor|the mayor|whoville mayor|mayor of whovile|mayor who|mayor mcdodd|mr mcdodd|mayor ned mcdodd
+Truffula trees|truffala tree|truffala|trufula trees|truffle trees|truffle tree|truffala trees|trafula tree|truffela trees|the trees|trufalla trees|truffulla tree|truffela tree|truffula seed|truffula seeds
+Thneed|a thneed|thnead|sneed|theneed
+Wacky Wednesday|wacky wensday|whacky wednesday|wacky wendsday|wakky wednesday|wacky wendnesday|wackey wednesday
+The Fish|cat in the hat fish|the cat in the hat's fish|carlos k krinklebein|krinklebein|the fish in the cat in the hat|the gold fish|the goldfish|fish from cat in the hat
+Sally|sally and conrad|the girl from cat in the hat
+The Sleep Book|dr seuss sleep book|the sleepy book
+The Eye Book|the eyes book
+The Tooth Book|the teeth book
+I Can Read with My Eyes Shut!|i can read|i can read with my eyes closed|i can read with my eyes|read with my eyes shut|i can read with eyes shut|i can read with my eye shut
+Oh, the Thinks You Can Think!|the thinks you can think|oh the thinks|oh the things you can think|all the thinks you can think|oh the thinks you'll think|the things you can think
+What Pet Should I Get?|which pet should i get|what pet to get|what pet|what pets should i get
+Happy Birthday to You!|happy birthday|happy birthday book|birthday book
+The Bar-ba-loots|the bears|barbaloot bears|bar-ba-loot bears|bears from the lorax
+Swomee-Swans|swans|swommee swans
+Bartholomew and the Oobleck|ooblek|bartholomew oobleck|ublek|oobleck book|ooblick|ubleck
+Thidwick the Big-Hearted Moose|thidwick the moose|the big hearted moose|thidwik|the moose
+McElligot's Pool|mcelligotts pool|mcgelligots pool|mcelligot|mcgilligots pool
+If I Ran the Circus|if i run the circus|if i ran a circus|if i had a circus
+Hunches in Bunches|hunches and bunches|hunches|bunches of hunches|hunch in bunches
+On Beyond Zebra!|beyond zebra
+Scrambled Eggs Super!|scrambled eggs|super scrambled eggs|scrambled egg super
+You're Only Old Once!|your only old once|only old once
+Hooray for Diffendoofer Day!|diffendoofer day|diffendofer day|horray for diffendoofer day
+My Many Colored Days|many colored days|my colored days|my many color days
+Daisy-Head Mayzie|daisy head maisie|daisy head maisy|daisy head|daisy head mazie|daisy head maizie
+Too Many Daves|many daves|23 daves|twenty three daves
+Horse Museum|dr seuss's horse museum|dr seuss horse museum
+The Shape of Me and Other Stuff|the shape of me|the shape of me and other things
+Great Day for Up!|a great day for up|its a great day for up
+In a People House|the people house|in the people house|in a peoples house
+What Was I Scared Of?|the green pants|what was i afraid of|the pants with nobody inside them
+Did I Ever Tell You How Lucky You Are?|how lucky you are|did i tell you how lucky you are|do you know how lucky you are
+I Am Not Going to Get Up Today!|i'm not going to get up today|not going to get up today|i am not getting up today|im not getting up today
+I Had Trouble in Getting to Solla Sollew|solla solew|trouble in getting to solla sollew|i had trouble getting to solla sollew
+Mr. Knox|mister knox|mr. fox and mr. knox|mr nox
+JoJo|jojo who|jojo mcdodd
+Vlad Vladikoff|vlad|vladikoff|vlad vladikof|the eagle|vladikof
+Yink|pink yink
+Zizzer-Zazzer-Zuzz|zizzer zazzer zuz|zizzer zazzer|zizer zazer zuzz

@@ -35,6 +35,10 @@ Florence
 Seoul
 Bangkok
 --- 30
+Liverpool
+Manchester
+Tokyo
+Nottingham
 
 [gem]
 Bordeaux
@@ -45,3 +49,18 @@ Brisbane
 Omaha
 Louisville
 Winnipeg
+
+[add]
+Liverpool
+Manchester
+Durham
+Exeter
+Nottingham
+Sheffield
+Coventry
+Hull
+Inverness
+Dundee
+Winchester
+Lancaster
+Tokyo

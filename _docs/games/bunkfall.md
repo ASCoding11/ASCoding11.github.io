@@ -6,7 +6,8 @@ Bed Battles (formerly Bunkfall; Back Room), an original team bed-defence game on
 players (the page, plus `pix.js`, `sleepers.js`, `isles.js` and `gear.js` for everything you see (each starts with a
 list of what it offers), the site's three.js r187 build `/lib/three/r187/three.min.js` with `../autores.js`, the
 model maker `../modelkit.js`, `../netsmooth.js` for other players, Web Audio, rooms under `rooms/bf-<code>` through
-the game relay (`bf` is in `RELAY_PREFIXES` in `netrelay-config.js`; Firebase when the relay is off), same project
+the game relay (`bf` is in `RELAY_PREFIXES` in `netrelay-config.js`; it has **no way back to Firebase**: the
+database's rules refuse its entry and its `m/<round>` blocks and beds, so with the relay off joining says "The database refused the room"), same project
 and rules as the other Back Room games; invite links go through the home page as `#bf-<code>`; Party and Online know
 it as `bf`). The name, the pajama-and-nightcap sleepers, the islands, items and sounds are all our own; nothing
 comes from any other block game. The page starts with a six-line style brief (bright daytime sky, grassy islands on
@@ -121,7 +122,7 @@ and axe, Shears, Ember (thrown; bursts, blasts people back and breaks felt and p
 lays up to 22 felt along its path), Honey bun (+8 HP), Bow + 8 arrows, Arrows ×8 and the Feather pillow (bow and
 pillow are lost when knocked out; `owned` in `SHOP` stops buying a second), and three team upgrades (Faster forge,
 Sharp blades +1, Healing glade). Respawn 5 s after a knockout while your bed stands; afterwards a knockout is final.
-At 9:00 (`BELL_S`) the morning bell breaks every bed. Last team with anyone left wins; if more than one is still in
+Alone, the match clock (`nowMs`) stands still while paused. The stall doesn't open over the pause screen (`openShop`). At 9:00 (`BELL_S`) the morning bell breaks every bed. Last team with anyone left wins; if more than one is still in
 at sunrise, 12:00 (`SUN_S`, with a warning a minute before), the host ends the match with `sunriseWinner()`: most
 sleepers not out, then knockouts + finals × 2 + beds × 3, and a draw if that's tied too (the round record gets
 `why: 'sun'`). Bridging works the block-game way (sneak to the edge, look down at the side of the block you stand
@@ -140,19 +141,33 @@ enemy still in, wherever it is (`huntTarget`), and Duos guards join in once thei
 someone across a gap it can't bridge gives up on them for 10 s (`ai.ign`) instead of standing there; a bot stranded
 with no blocks drops into the clouds to wake up at home while its bed stands.
 
+**Who bots fight, and when they don't** (`BB`, a pure block between `// [BOT CHOICES` and `// BOT CHOICES]`, checked by
+`node e63334287a3deaa3/bunkfall/tests/bots-check.js`): Easy picks the nearest foe, exactly as before. Normal and Hard
+(`botFoe`) prefer whoever they're already fighting, whoever is hitting them, anyone by their own bed and anyone low on
+health (only within 14 blocks, where a player sees the health bar too), don't bridge out to someone across a gap who
+isn't bothering them (`BB.leave`, `gapTo`; also once the bed they raided is gone), and finish breaking a bed when it will
+be done before the foe arrives (`BB.finish`). None of this is sent or saved, so old and new pages can share a room.
+
 **Online:** each player writes only `rooms/bf-<code>/players/<uid>` (`n`, `j` join time, `t` team, `x y z h p`,
 `hp`, `a` alive, `o` out, `it` held item (an index into `ITEMS`; new items only go on the end), `bl`/`ar` tiers,
 `sw` swing counter, `kl`/`fk`/`bd` scores, `sn` 1 sneaking + 2 drawing a bow (the last number of each bot in `bt` is
 the same), `rid` match id, `ts`) about 15 times a second while it changes; others are drawn from a short history
 (NetSmooth). The host is the live player who joined first (`Net.hostId`); it runs the bots and publishes them as
-JSON in its own node's `bt` about 10 times a second, and if it leaves the next player takes them over.
+JSON in its own node's `bt` about 10 times a second, and if it leaves the next player takes them over. A page the
+server has stopped answering, or that has just woken up, takes a new `j` and hands the bots back (`Net.check`), so the
+one who took over stays the host; `bt` is only read from the host. A player who drops out or reloads and comes back in
+the same match has their sleeper back on every screen, with what they carried (`bunkfall:here` in sessionStorage), and
+one already out stays out. Whoever goes without `q` (written on leaving from the menu) may only be reloading, so their
+team counts as still in for 10 seconds (`G.backT`). The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch.
 `rooms/bf-<code>/round` holds the lobby settings (`size`, `fill`, `diff`) and then the match (`id`, `st` start time,
 `as` uid → team, `bots`, `act` teams in play), and finally `w` and the scores. Everything in a match lives under
 `rooms/bf-<code>/m/<match id>/`: `blocks/<x_y_z>` (block type, 0 for broken), `beds/<team>` (`by`),
 `up/<team>/<f|s|h>` and `ev/<push>` (hits `h`, with `cr` on a critical hit, knockouts `k`, thrown things and arrows
 `p` (`kind` ember, seed or arrow; arrows add `c`, the draw), embers bursting `x`, the bell; each sender removes its
 own after 6 s). Only the player hit (or the host, for a bot) applies damage and knockback to itself and reports its
-own knockout, which credits the attacker. The host clears `m` when it starts a new match. Late joiners watch until
+own knockout, which credits the attacker; a hit counts only from the player it names, within reach, and not more than 3 s
+after it was sent. The host clears `m` when it starts a new match. Late joiners watch until
 the next match.
 
 **Saved in this browser** (localStorage, all `bunkfall:`): `name`, `size`, `diff`, `gfx` (Pretty, or Fast with lower
@@ -166,7 +181,19 @@ Hit (hold to fight or break), Place (hold to build or use the held item), Jump a
 Shop button when you're at your stall; the hotbar sits between them sideways (wrapping upward, with the resources
 moved up under Pause) and above them upright. Automated browsers get a test hook, `window.__bunk` (`startSolo`,
 `run(sec)` to fast-forward the match with bots, `give`, `tp`, `look`, `hold`, `key(code, on)` and `tick(n)` to drive
-the player a fixed step at a time).
+the player a fixed step at a time). A thumb that lands up to 26 px beside the stick still counts.
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks move and look (all the way forward sprints, as on touch), RT hits and breaks, LT
+places or uses the held item, A jumps, B turns sneaking on or off, X opens the stall, LB and RB change the item, Y the camera, View the scores
+while held. B closes the stall. The stall hint names the key you really use, or the button.
+
+**On phones nothing may cover the crosshair** (it is the middle of the screen). Upright, the health bar sits under
+the items, just above the stick; `buildHotbar` gives the bar the class `many` over 7 items and `most` over 10, which
+make the slots smaller, and on a screen under 640 px high the items stay in one row that slides sideways and keeps
+the held one in view. News lines are on the left, beside the resource counters. Sideways, the news hides while a big
+message is up (both need the same strip), and the start card is laid out in two columns by the order of its children,
+so check those `nth-child` rules in the `max-height:500px` block after adding a row to `#sMenu`. How to play opens
+with the touch controls on phones and leaves the keys out; computers see it as before.
 
 **Looks:** `locker.js` draws the game's 67 looks (`shop/catalog/bunkfall.js`): 15 outfits, 12 beds, 12 swords, 10
 bonks (what a knockout you score looks like), 10 dances and 8 islands. It is fetched by `../gameshop.js`
@@ -188,3 +215,14 @@ own island (`stageAt` finds a clear spot), then the results; any key or tap skip
 lobby and, when something is worn, with each update). `locker.js` paints on a picture sheet of its own (`LP()`, a
 second `BBPix`), so the game's sheet never fills up; `isles.js`'s block sheet gets a taller copy the first time an
 island is worn.
+
+**Touch controls** need `touch-action:none` (`#touch *`): without it the browser takes a moving thumb as a scroll, sends
+`pointercancel`, and the stick lets go after a fifth of a block.
+
+What the host says about a round (teams, bots, scores) is checked first: `onRound` and `cleanScores`.
+
+**Spanish:** the page's words are in `es.js` (loaded in the head after `lang.js`); text built in code goes through
+`LT(en, vars)`. Player and sleeper names, the bed row and the respawn countdown carry `data-noi18n`. The knockout messages are
+split by the name tags, so `es.js` holds each piece on its own (" knocked ", "into the clouds"), and a second one ending in
+" ·" for a final knockout: a new message needs both. Team names are written out per team, because the parts a `{name}` pattern
+catches aren't translated.

@@ -21,7 +21,7 @@
   var T = THREE;
 
   var Q = RP.QUALITY = {
-    // pr: pixel-ratio cap · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
+    // pr: dots to a point (js/sharp.js goes below it when pictures come late, and on a phone's Low above it) · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
     // town (its size, how far it reaches each way in metres) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
     // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
     low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, ao: 0, sea: 0, far: 12000, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
@@ -40,7 +40,7 @@
     if (!Q[name]) name = RP.touch ? 'low' : 'medium';
     R.qname = name; R.q = Q[name];
     var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !R.q.post, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
+    var least = R.q.pr * 0.55; RP.Sharp.init(r, { key: name, plain: R.q.pr, off: RP.test && !/[?&]sharp\b/.test(location.search), least: least, from: name === 'low' && RP.touch ? 1 : R.q.pr, most: name === 'low' ? RP.touch ? 1.7 : 1 : R.q.pr });
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding;
     r.toneMapping = T.ACESFilmicToneMapping;
@@ -48,6 +48,15 @@
     r.shadowMap.type = T.PCFSoftShadowMap;
     r.info.autoReset = false;
     R.scene = new T.Scene();
+    // Before each picture three.js works out where everything stands, and a scene as it comes makes it do so for the walls and streets as well. This one only does what moves
+    // (matrixAutoUpdate, or matrixWorldNeedsUpdate set by whoever moved it or added it), and the people waiting out of sight (hundreds of bones) one picture in four:
+    // who asks for a bone in between uses getWorldPosition, which works it out itself. tests/placed-check.js looks whether everything stands where it should.
+    var add = T.Object3D.prototype.add, turn = 0; R.scene.matrixAutoUpdate = false;
+    T.Object3D.prototype.add = function (o) { if (arguments.length === 1 && o) o.matrixWorldNeedsUpdate = true; return add.apply(this, arguments); };
+    R.scene.updateMatrixWorld = function (force) {
+      var c = this.children, i, o; if (force) return T.Object3D.prototype.updateMatrixWorld.call(this, force);
+      for (turn++, i = 0; i < c.length; i++) { o = c[i]; if (o.visible || !o.isGroup || !((turn + i) & 3)) o.updateMatrixWorld(false); }
+    };
     R.camera = new T.PerspectiveCamera(RP.TUNING.camFov, 1, 0.08, R.q.far);
     R.scene.add(R.camera);
     var sun = R.sun = new T.DirectionalLight(0xffffff, 2.4);
@@ -249,7 +258,7 @@
     P.aoA = new T.WebGLRenderTarget(4, 4, o); P.aoB = new T.WebGLRenderTarget(4, 4, o);
     P.aoU = { tD: { value: dt }, uV: { value: new T.Vector2(1, 1) }, uS: { value: new T.Vector2() }, uNF: { value: new T.Vector2(0.08, 650) } };
     P.ao = pass(DEPTH + [
-      'uniform vec2 uPx; uniform vec2 uHp; uniform vec2 uR; uniform float uK;',
+      'uniform vec2 uPx; uniform vec2 uHp; uniform vec2 uR; uniform float uK; uniform vec3 uT;',
       // (from the middle of a depth texel, or a wall seen edge-on speckles)
       'uniform vec2 uS; vec3 pos(vec2 uv){ uv = (floor(uv / uPx) + 0.5) * uPx; float z = dist(uv); return vec3((uv * 2.0 - 1.0 + uS) * uV * z, z); }',
       'void main(){',
@@ -257,17 +266,18 @@
       // the surface's own direction, from whichever neighbours lie on it
       '  vec3 l = p - pos(c - vec2(uPx.x, 0.0)), r = pos(c + vec2(uPx.x, 0.0)) - p, d = p - pos(c - vec2(0.0, uPx.y)), u = pos(c + vec2(0.0, uPx.y)) - p;',
       '  vec3 n = normalize(cross(abs(d.z) < abs(u.z) ? d : u, abs(l.z) < abs(r.z) ? l : r));',
-      '  float R = uR.x + uR.y * p.z, rp = min(R / (p.z * 2.0 * uV.y * uHp.y), 90.0), bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
+      '  float R = uR.x + uR.y * p.z, near = 1.9 / R, rp = min(R / (p.z * 2.0 * uV.y * uHp.y), 90.0), bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
       '  float a0 = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
       '  for (int i = 0; i < AO_N; i++) {',
       '    float t = (float(i) + 0.6) / float(AO_N), a = a0 + float(i) * 2.39996; vec2 q = c + vec2(cos(a), sin(a)) * (rp * t * sqrt(t) + 1.0) * uHp;',
       '    vec3 v = pos(q) - p; float vv = dot(v, v), f = max(R2 - vv, 0.0) / R2;',
-      '    sum += f * f * max((dot(v, n) - bias) / (0.02 + vv), 0.0);',
+      '    sum += f * f * max((dot(v, n) - bias) / (0.02 + vv), 0.0) * (1.0 - smoothstep(uT.x, uT.y, -v.z * near));',
       '  }',
+      '  if (min(min(abs(l.z), abs(r.z)), min(abs(d.z), abs(u.z))) * near > uT.z) sum = 0.0;',
       '  float ao = 1.0 - uK * R * sum / float(AO_N); ao = ao > 0.5 ? ao : 0.5 * exp((ao - 0.5) * 2.0);',   // (never quite black)
       '  gl_FragColor = vec4(mix(ao, 1.0, smoothstep(180.0, 420.0, p.z)), p.z, 0.0, 1.0);',
       '}'
-    ].join('\n'), Object.assign({ uPx: { value: new T.Vector2() }, uHp: { value: new T.Vector2() }, uR: { value: new T.Vector2(1.9, 0.016) }, uK: { value: 1.35 } }, P.aoU));
+    ].join('\n'), Object.assign({ uPx: { value: new T.Vector2() }, uHp: { value: new T.Vector2() }, uR: { value: new T.Vector2(1.9, 0.016) }, uK: { value: 1.35 }, uT: { value: new T.Vector3(0.3, 1.0, 0.35) } }, P.aoU));
     P.ao.defines = { AO_N: R.q.ao };
     P.aoBlur = pass([
       'uniform sampler2D tA; uniform vec2 uDir;',
@@ -389,7 +399,7 @@
       P.w = w; P.h = h; P.fin.uniforms.uPx.value.set(1 / w, 1 / h);
       var aw = Math.max(2, w >> 1), ah = Math.max(2, h >> 1); P.aoA.setSize(aw, ah); P.aoB.setSize(aw, ah);
       P.ao.uniforms.uPx.value.set(1 / w, 1 / h); P.ao.uniforms.uHp.value.set(1 / aw, 1 / ah); P.fin.uniforms.uHp.value.set(1 / aw, 1 / ah);
-      // drawn below the screen's own resolution (a dense screen past the preset's cap, or ../autores.js stepping down on
+      // drawn below the screen's own resolution (a dense screen past the preset's cap, or js/sharp.js stepping down on
       // a slow laptop) the picture is stretched and goes soft: sharpen more the further below it is
       var css = (R.renderer.domElement.clientWidth || w) * (window.devicePixelRatio || 1);
       P.fin.uniforms.uSharp.value = 0.25 + (1 - Math.min(1, w / Math.max(1, css))) * 0.6;
@@ -404,11 +414,11 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var ce = R.camera.matrixWorld.elements, eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside) * (1 + 0.22 * (RP.Sky.under || 0) * (1 - RP.Sky.inside)); if (RP.CityLight && RP.CityLight.eye) eye *= 1 + (RP.CityLight.eye(R.camera.position, -ce[8], -ce[10], dt) - 1) * (1 - RP.Sky.inside); var pk = R.punch * (1 - RP.Sky.inside);
-    if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; fu.uSat.value = _look.sat * (1 - 0.16 * pk); } else r.toneMappingExposure = eye * 0.9 + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
+    var ce = R.camera.matrixWorld.elements, eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside) * (1 + 0.22 * (RP.Sky.under || 0) * (1 - RP.Sky.inside)); if (RP.CityLight && RP.CityLight.eye) eye *= 1 + (RP.CityLight.eye(R.camera.position, -ce[8], -ce[10], dt) - 1) * (1 - RP.Sky.inside); eye *= RP.settings.bright || 1; var pk = R.punch * (1 - RP.Sky.inside);   // (bright: Settings > Screen > Brightness)
+    if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; fu.uSat.value = _look.sat * (1 - 0.16 * pk); } else r.toneMappingExposure = Math.min(7.9, eye * 0.9) + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
-      // ../autores.js changes the drawing size by itself when frames drop: the targets follow it
+      // js/sharp.js changes the drawing size by itself when frames drop: the targets follow it
       var bs = r.getDrawingBufferSize(_bs), w = Math.max(4, bs.x | 0), h = Math.max(4, bs.y | 0);
       if (w !== P.w || h !== P.h) P.size(w, h);
       r.setRenderTarget(P.hdr); r.clear(); r.render(R.scene, R.camera);
@@ -430,17 +440,36 @@
     R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
   };
 
+  // What loading waits for longest are the card's programs: a big one takes the driver up to a second, and to draw with it is to wait for it, one after the other. So behind the
+  // loading screen and the dark they are asked for first and drawn with when they are there: the driver builds several side by side (KHR_parallel_shader_compile; without it nothing changes).
+  //   R.ahead(things)   asks for the next of what these need, MANY at a time, and says how many are still being built. null: what the camera sees now
+  //   R.brew()          while the title is up: two at a time of all there is, seen or not, so that less is left to wait for after New game (main.js calls it; true while there is something to do)
+  var MANY = 16, asked = new Set(), flying = [], _fr = new T.Frustum(), _pm = new T.Matrix4();
+  function kind(o, m) { return m.uuid + (o.isSkinnedMesh ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + (o.isBatchedMesh ? 'b' : ''); }
+  function needs(o) { return [].concat(o.material).filter(function (m) { return m && !asked.has(kind(o, m)); }); }
+  function drawn(o) { return (o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.material; }
+  R.ahead = function (L, most) {
+    var r = R.renderer, go = [], i, was; if (R.ahead.off || !r.extensions.has('KHR_parallel_shader_compile')) return 0;
+    flying = flying.filter(function (m) { var p = r.properties.get(m).currentProgram; return p && !p.isReady(); }); most = most || MANY; if (flying.length >= most) return flying.length;
+    if (!L) { L = []; R.camera.updateMatrixWorld(); _fr.setFromProjectionMatrix(_pm.multiplyMatrices(R.camera.projectionMatrix, R.camera.matrixWorldInverse)); R.scene.traverseVisible(function (o) { if (drawn(o) && o.layers.test(R.camera.layers) && needs(o).length && (!o.frustumCulled || _fr.intersectsObject(o))) L.push(o); }); }
+    for (i = 0; i < L.length && flying.length < most; i++) { var N = needs(L[i]); if (!N.length) continue; N.forEach(function (m) { asked.add(kind(L[i], m)); flying.push(m); }); go.push(L[i]); }
+    if (go.length) { was = r.getRenderTarget(); try { r.setRenderTarget(R.post && R.post.hdr || null); r.compile({ traverse: function (f) { go.forEach(f); }, traverseVisible: function () {} }, R.camera, R.scene); } catch (e) { console.warn(e); flying = []; } r.setRenderTarget(was); }
+    return flying.length;
+  };
+
+  R.brew = function () { var L = []; if (R.ahead.off || !R.renderer.extensions.has('KHR_parallel_shader_compile')) return false; R.scene.traverse(function (o) { if (drawn(o) && needs(o).length) L.push(o); }); return R.ahead(L, 2) > 0 || L.length > 0; };
+
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
   // Everything there is to draw is made ready for the card while the picture is dark: a few materials at a time, so that the page goes on living meanwhile
   // (all in one go it stood still for 3 to 10 s). tell(done, all): how far it is. A promise
   R.warm = function (tell) {
     var r = R.renderer, gl = r.getContext(), hidden = [], groups = new Map(), all = [], px = new Uint8Array(4), H = R.post && R.post.hdr || null;
     R.scene.traverse(function (o) {
-      if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.material) return;
+      if (!drawn(o)) return;
       var k = [].concat(o.material).map(function (m) { return m.uuid; }).join() + (o.isSkinnedMesh ? 's' : '') + (o.isInstancedMesh ? 'i' : '') + (o.isBatchedMesh ? 'b' : ''), g = groups.get(k); if (!g) groups.set(k, g = []); g.push(o); all.push([o, o.layers.mask]);
     });
     if (RP.Night && RP.Night.warm) RP.Night.warm();
-    var L = Array.from(groups.values()), n = L.length, i = 0, size = 6;
+    var L = Array.from(groups.values()), n = L.length, i = 0, size = 6, one = L.map(function (g) { return g[0]; }), had = 0, since = performance.now();
     function some() {   // these few alone, drawn for good (the one pixel read back waits until the card is done with them)
       var part = L.slice(i, i += size), t0 = performance.now(); hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); all.forEach(function (q) { q[1] = q[0].layers.mask; q[0].layers.mask = 0; });
       part.forEach(function (g) { g.forEach(function (o) { o._warm = true; }); g.cull = g[0].frustumCulled; g[0].frustumCulled = false; });   // (one of each also when it lies outside the picture: else it would be made ready at the first turn of the head)
@@ -450,7 +479,9 @@
       var ms = performance.now() - t0; size = ms > 700 ? Math.max(2, size >> 1) : ms < 200 ? Math.min(24, size * 2) : size;
     }
     return new Promise(function (ok) { (function on() {
-      if (i < n) { some(); if (tell) tell(Math.min(i, n), n); return setTimeout(on, 0); }
+      // (first all programs, then a picture of each thing: half the way each. 20 s without a new one: draw all the same)
+      if (!i && R.ahead(one)) { var k = one.filter(function (o) { return !needs(o).length; }).length - flying.length, t = performance.now(); if (k > had) { had = k; since = t; } if (tell) tell(Math.max(0, had), n * 2); if (t - since < 20000) return setTimeout(on, 25); }
+      if (i < n) { some(); if (tell) tell(n + Math.min(i, n), n * 2); return setTimeout(on, 0); }
       hidden = []; R.scene.traverse(function (o) { if (!o.visible) { hidden.push(o); o.visible = true; } }); try { R.draw(0); RP.CityLight.leafCheck(true); } catch (e) { console.warn(e); } hidden.forEach(function (o) { o.visible = false; }); ok();
     })(); });
   };

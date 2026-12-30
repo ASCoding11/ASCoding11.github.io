@@ -295,7 +295,7 @@
       k.at(678, zm, 0); for (i = -3; i < 4; i++) k.tube([[-9, 13, i * 9], [-4, 19.5, i * 9], [4, 19.5, i * 9], [9, 13, i * 9]], 0.25, 5, 'chrome'); [-9, 9].forEach(function (x) { for (i = -3; i < 4; i++) k.tube([[x, 0, i * 9], [x, 13, i * 9]], 0.25, 6, 'chrome'); }); [[9, 13], [4, 19.5], [-4, 19.5], [-9, 13]].forEach(function (p) { k.tube([[p[0], p[1], -27], [p[0], p[1], 27]], 0.16, 5, 'chrome'); }); k.at(); k.box(678.3, zm, 18, 58, 0.1, 0.17, 'pave', { plain: true });
       k.solid((x0 + x1) / 2, zm, (x1 - x0) / 2 - 1, 30.6, 0, H + 8);
     },
-    detail: function (k) { var M = RP.M.rng(9), i; for (i = 0; i < 12; i++) { var x = 672 + (i % 3) * 6, z = -864 + Math.floor(i / 3) * 15, h = 5 + M() * 5; E.planter(k, x, z, 3.4, 5, 0.6, 'pinkS'); k.tube([[x, 0.6, z], [x + 0.2, h, z]], [0.14, 0.05], 5, 'soil'); [[0, 1, 1.9], [0.9, 0.8, 1.4], [-0.8, 0.86, 1.3]].forEach(function (c) { k.lathe(x + c[0], z + c[0] * 0.4, [[0, h * c[1] - c[2]], [c[2], h * c[1] - c[2] * 0.2], [c[2] * 0.7, h * c[1] + c[2] * 0.6], [0, h * c[1] + c[2]]], 7, 'hedge'); }); } E.front(k, 'e', 726.5, -841.6); E.doors(k, 0, 7, 3.6, 'glassDoor', -1.9); k.box(0, -1.7, 8.4, 0.5, 3.8, 4.4, 'brass', { plain: true, under: true }); }
+    detail: function (k) { var M = RP.M.rng(9), i; for (i = 0; i < 12; i++) { var x = 672 + (i % 3) * 6, z = -864 + Math.floor(i / 3) * 15, h = 5 + M() * 5; E.planter(k, x, z, 3.4, 5, 0.6, 'pinkS'); k.tree('pear', x, 0.6, z, h + 1.9); } E.front(k, 'e', 726.5, -841.6); E.doors(k, 0, 7, 3.6, 'glassDoor', -1.9); k.box(0, -1.7, 8.4, 0.5, 3.8, 4.4, 'brass', { plain: true, under: true }); }
   });
 
   // ------------------------------------------------------------------ 590 Madison (1983): a wedge of dark green stone and glass hanging over its corner
@@ -319,7 +319,7 @@
     shell: function (k) { var T = D.fifth725; E.stack(k, T, function (a, b) { return a > 200 ? 'sawP' : a < 1 ? ['saw', { b: 9 }] : 'saw'; }, { par: 'sawP', ph: 0.7 }); k.prism(L.grow(L.wound(T[0][2]), 0.04), 0, 9, 'storeW', { fl: 2 }); k.cornice(L.wound(T[0][2]), 8.8, [[0, 0], [0.2, 0], [0.2, 0.9], [0, 0.9]], 'brass'); E.solid(k, T, 190); },
     detail: function (k) {
       // trees on the steps of the south-west corner
-      var M = RP.M.rng(3); [[15.9, [[600.5, -892.4], [599.6, -897.8], [605, -892.4], [642, -893.6], [646, -895]]], [25.8, [[602.8, -897], [606.4, -892.4], [600, -901.6]]], [37.5, [[600, -909], [603.4, -905.6], [607.4, -902], [611, -897.4], [615, -893], [599.8, -913.4], [605, -901.5]]]].forEach(function (g) { g[1].forEach(function (p) { var h = 2.6 + M() * 1.6; k.tube([[p[0], g[0], p[1]], [p[0], g[0] + h * 0.5, p[1]]], 0.07, 5, 'soil'); [[0, 0.75, 1.15], [0.6, 0.55, 0.85], [-0.5, 0.6, 0.9]].forEach(function (c) { var y = g[0] + h * c[1], r = c[2]; k.lathe(p[0] + c[0], p[1] + c[0] * 0.5, [[0, y - r * 0.6], [r, y], [r * 0.7, y + r * 0.6], [0, y + r]], 6, 'hedge'); }); }); });
+      var M = RP.M.rng(3); [[15.9, [[600.5, -892.4], [599.6, -897.8], [605, -892.4], [642, -893.6], [646, -895]]], [25.8, [[602.8, -897], [606.4, -892.4], [600, -901.6]]], [37.5, [[600, -909], [603.4, -905.6], [607.4, -902], [611, -897.4], [615, -893], [599.8, -913.4], [605, -901.5]]]].forEach(function (g) { g[1].forEach(function (p) { var h = 2.6 + M() * 1.6; k.tree('cherry', p[0], g[0], p[1], h + 0.8); }); });
       E.front(k, 'w', 598.35, -908); k.box(0, 0.25, 9, 0.7, 0, 13, 'brass', { plain: true }); E.pane(k, -3.6, 3.6, 0.1, 11.6, 0.65, 'lobbyBz'); E.doors(k, 0, 5.4, 3.2, 'door', 0.7); E.canopy(k, 0, 8, 2.6, 4.2, 'brass', { t: 0.5 });
     }
   });

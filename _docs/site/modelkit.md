@@ -4,7 +4,7 @@
 
 the shared 3D model maker (`window.MK`), used by Fastbreak, Blitzline, Pitchside, Garage Tycoon, Rampline,
 Boostball, Slipstream, Rumble Karts, Dark Splash, Tumble Trials, Updraft, Blockstorm and Bed Battles so far. It
-builds people, clothes, crowds and rounded props from code, with no downloaded art, and draws the same on three r187
+builds people (realistic games now use [the photo-real ones](peoplekit.md), which take the same options), clothes, crowds and rounded props from code, with no downloaded art, and draws the same on three r187
 and r128. Load it after `autores.js`. `MK.human()` is a person as one skinned mesh with 17 bones, `MK.pose()`,
 `stride()`, `idle()` and `reach()` animate it, `MK.kit()` paints its shirt and shorts, `MK.crowd()` fills stands
 with instanced fans, and `loft`, `patch` (a thin skin on part of a loft, for stripes and stickers), `box`, `cube` (a

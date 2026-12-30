@@ -60,8 +60,6 @@ mackerel sky
 virga
 cavum
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 Storm cloud|stormcloud
@@ -830,6 +828,8 @@ Tropopause cirrus
 Cirrus streak
 Cirrus band
 Cirrus patch
+nacreous|mother of pearl
+orographic cloud|orographic
 
 [drop]
 # Not clouds: a ring of gas around a planet, the speck a droplet forms on, a volcanic avalanche, waves in the air,

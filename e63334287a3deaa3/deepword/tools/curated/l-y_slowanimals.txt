@@ -43,3 +43,9 @@ Greenland shark
 Sea anemone
 Potto
 Limpet
+
+[add]
+Woodcock
+Tick
+Woodlouse|woodlice
+Ladybug|ladybird

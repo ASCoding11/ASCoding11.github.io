@@ -45,3 +45,9 @@ Huckleberries
 Skunk cabbage
 Termites
 Sedges
+
+[add]
+Marmalade
+Trash|rubbish
+Picnic food|picnic
+Eggs|fish eggs

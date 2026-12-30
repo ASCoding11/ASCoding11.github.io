@@ -439,6 +439,945 @@ Keemun tea|keemun tea|keemun
 Pu erh tea|pu erh tea|pu erh|puer tea
 Uji matcha|uji matcha
 Bandung drink|bandung|bandung drink|rose milk bandung
+Mortadella di Bologna|mortadella bologna
+Lasagne alla bolognese
+California pizza
+Quad City pizza
+Ohio Valley pizza
+Colorado mountain pie
+Greek pizza
+Roman artichokes|carciofi alla romana
+Saltimbocca alla romana
+Gnocchi alla romana
+Focaccia genovese
+Pasta alla genovese
+Risotto alla milanese
+Ossobuco alla milanese
+Minestrone alla milanese
+Spinach florentine
+Pandoro di Verona
+Sicilian cannoli
+Sicilian orange
+Cassata siciliana
+Arancini siciliani
+Neapolitan ragu
+Sfogliatella napoletana
+Pastiera napoletana
+Baba napoletano
+Calabrese salami
+Calabrian chili|calabrian peppers
+Nduja di Spilinga
+Prosciutto di San Daniele|san daniele ham
+Culatello di Zibello
+Speck Alto Adige
+Bresaola della Valtellina
+Lardo di Colonnata
+Salame Milano|milano salami
+Salame Napoli
+Soppressata calabrese
+Fontina Val d'Aosta
+Castelmagno
+Montasio
+Piave cheese
+Bitto
+Provolone Valpadana
+Pecorino Toscano
+Pecorino Sardo
+Pecorino Siciliano
+Fiore Sardo
+Ragusano
+Caciocavallo Silano
+Mozzarella di bufala campana
+Burrata di Andria
+Robiola di Roccaverano
+Chianti
+Marsala
+Chicken marsala
+Veal marsala
+Limoncello di Sorrento
+Pachino tomatoes
+Piennolo del Vesuvio
+Chicken Vesuvio
+Bronte pistachios|bronte pistachio
+Avola almonds
+Pantelleria capers
+Salina capers
+Gaeta olives
+Taggiasca olives
+Castelvetrano olives
+Cerignola olives
+Nocellara del Belice
+Ligurian olive oil
+Tuscan olive oil
+Tuscan bean soup
+Orecchiette baresi
+Focaccia barese
+Pane di Altamura|altamura bread
+Pane di Matera|matera bread
+Grissini torinesi
+Torrone di Cremona
+Mostarda di Cremona
+Ricciarelli di Siena
+Panforte di Siena|siena panforte
+Cantucci di Prato|biscotti di prato
+Baci Perugina
+Pandolce genovese
+Wiener melange
+Vienna bread
+Viennoiserie
+Viennese coffee
+Vienna lager
+Vienna roast
+Salzburger nockerln
+Tiroler grostl|tiroler gröstl
+Steirisches kurbiskernol|styrian pumpkin seed oil
+Styrian pumpkin seeds
+Wachauer laberl
+Carinthian kasnudeln|karntner kasnudeln
+Pariser schnitzel
+Frankfurt green sauce|frankfurter grune sosse
+Nurnberger rostbratwurst
+Regensburger wurst
+Munchner weisswurst|munich weisswurst
+Bavarian sausage
+Berliner weisse
+Konigsberger marzipan
+Bremer klaben
+Leipziger lerche
+Kolsch
+Dortmunder export
+Pilsner|pilsener|pils
+Budweiser
+Budweiser Budvar
+Pilsner Urquell
+Karlsbader oblaten|carlsbad wafers
+Prague cake|prazsky dort
+Toruń gingerbread|torun gingerbread
+Moscow mule
+Russian tea cakes
+Russian black bread
+Russian rye
+Borodinsky bread
+Tula gingerbread|tula pryanik
+Vologda butter
+Siberian pelmeni
+Ukrainian borscht
+Georgian khachapuri
+Adjarian khachapuri|adjaruli khachapuri
+Imeretian khachapuri|imeruli khachapuri
+Megrelian khachapuri
+Armenian cucumber
+Baku pakhlava
+Azerbaijani plov
+Tashkent plov
+Samarkand bread|samarkand non
+Bukhara plov
+Kazakh beshbarmak
+Turkish tea
+Turkish pide
+Turkish baklava
+Turkish kebab
+Bursa kebab
+Adana durum
+Antep pistachios|antep fistigi
+Maras ice cream|maras dondurma
+Kahramanmaras dondurma
+Trabzon ekmegi
+Afyon kaymak
+Ezine cheese
+Kars gravyer
+Izmir gevrek
+Ankara tava
+Edirne cigeri|edirne liver
+Tekirdag kofte
+Inegol kofte
+Akcaabat kofte
+Damascene ice cream
+Aleppo kebab
+Beirut hummus
+Lebanese bread
+Lebanese garlic sauce
+Knafeh nabulsieh
+Gaza salad
+Hebron grapes
+Jordanian mansaf
+Basra dates
+Persian rice
+Tabriz kofte|kufteh tabrizi
+Yazdi cake|cake yazdi
+Isfahan beryani|beryani isfahan
+Kashan rose water
+Qom sohan|sohan qom
+Gaz of Isfahan|isfahan gaz
+Afghan bread
+Kandahari pomegranate
+Kandahari naan
+Lahori fish
+Multani halwa
+Hyderabadi haleem
+Hyderabadi dum biryani
+Bombay sandwich
+Goan vindaloo
+Goa sausage|goan chorizo
+Madras curry powder
+Mysore bonda
+Mysore rasam
+Mangalore buns
+Mangalorean fish curry
+Udupi sambar
+Kerala parotta
+Kerala fish curry
+Malabar biryani
+Thalassery biryani
+Ambur biryani
+Dindigul biryani
+Kolkata kathi roll
+Bengali fish curry
+Darjeeling momos
+Assamese fish curry
+Kashmiri rogan josh
+Kashmiri pulao
+Kashmiri naan
+Kashmiri kahwa
+Punjabi samosa
+Punjabi chole
+Amritsari fish
+Amritsari chole
+Delhi chaat
+Old Delhi butter chicken
+Agra ka petha
+Lucknowi kebab
+Lucknowi galouti kebab
+Awadhi biryani
+Banarasi paan
+Banarasi kachori
+Mathura ke pede
+Bikaneri namkeen
+Rajasthani dal baati
+Kutchi dabeli
+Surti locho
+Surti undhiyu
+Gujarati kadhi
+Nagpur orange
+Nashik grapes
+Banganapalle mango
+Malda mango
+Dasheri mango
+Sindhri mango
+Chaunsa mango
+Ceylon cinnamon
+Ceylon black tea
+Colombo curry
+Jaffna curry
+Jaffna crab curry
+Nepali momo
+Bhutanese ema datshi
+Tibetan butter tea
+Tibetan momo
+Dhaka biryani|old dhaka biryani
+Chittagong mezban
+Bogra doi
+Burmese tea leaf salad
+Thai curry
+Thai basil
+Thai chili
+Chiang Mai sausage
+Hat Yai fried chicken
+Pad thai
+Cambodian amok
+Kampot pepper crab
+Lao sausage
+Hanoi pho|pho hanoi
+Saigon cinnamon
+Hue spring rolls
+Hoi An chicken rice
+Malaysian laksa
+Ipoh bean sprout chicken
+Penang char kway teow
+Penang assam laksa
+Melaka chicken rice balls
+Johor laksa
+Kuching laksa
+Sabah tea
+Kelantan nasi kerabu
+Terengganu keropok lekor
+Singapore sling
+Singapore laksa
+Indonesian fried rice
+Javanese curry
+Bali coffee
+Balinese satay
+Padang beef rendang
+Makassar coto
+Toraja coffee
+Manila clams
+Pampanga sisig
+Batangas lomi
+Batangas coffee
+Iloilo batchoy|la paz batchoy
+Vigan longganisa
+Lucban longganisa
+Cebu dried mangoes
+Davao durian
+Bacolod chicken inasal
+Guimaras mango
+Taiwanese beef noodle soup
+Taiwanese popcorn chicken
+Hong Kong french toast
+Macanese pork chop bun
+Macau almond cookies
+Cantonese roast duck
+Cantonese char siu
+Shanghai soup dumplings
+Shanghai hairy crab
+Shanghai fried noodles
+Nanjing salted duck
+Suzhou mooncake
+Hangzhou dongpo pork
+Wuxi spare ribs
+Beijing roast duck
+Beijing zhajiangmian
+Tianjin goubuli
+Tianjin dumplings
+Xi'an biangbiang noodles|xian noodles
+Xi'an roujiamo
+Sichuan pepper|szechuan pepper
+Sichuan hot pot
+Szechuan beef
+Hunan beef
+Yunnan rice noodles
+Yunnan coffee
+Yunnan ham|xuanwei ham
+Jinhua ham
+Guilin rice noodles
+Wuhan hot dry noodles
+Hainan coconut
+Fujian tea
+Anxi tieguanyin
+Wuyi oolong
+Yunnan pu-erh
+Kenyan tea
+Rwandan coffee
+Ethiopian coffee
+Yirgacheffe coffee
+Sidamo coffee
+Guatemalan coffee
+Costa Rican coffee
+Brazilian coffee
+Santos coffee
+Mysore coffee
+Sumatra Mandheling
+Tanzanian peaberry
+Kilimanjaro coffee
+Yemeni coffee
+Hawaiian coffee
+Japanese curry
+Japanese milk bread
+Osaka okonomiyaki
+Osaka takoyaki
+Kyoto tofu
+Kyoto matcha
+Uji tea
+Shizuoka green tea
+Kagoshima kurobuta
+Kagoshima ramen
+Hakata mentaiko
+Sapporo soup curry
+Sapporo beer
+Hokkaido scallops
+Hokkaido corn
+Hokkaido cheesecake
+Hokkaido melon|yubari melon
+Yubari king melon
+Aomori apples
+Akita komachi rice
+Niigata rice|uonuma koshihikari
+Kitakata ramen
+Sendai beef tongue|sendai gyutan
+Kobe pudding
+Nagoya tebasaki
+Nagoya miso katsu
+Okinawa soba
+Okinawan sweet potato
+Shimonoseki fugu
+Hida beef
+Yonezawa beef
+Mishima beef
+Miyazaki beef
+Miyazaki mango
+Tokushima ramen
+Wakayama ramen
+Onomichi ramen
+Tokyo shoyu ramen
+Tokyo ramen
+Edomae sushi
+Kyoto pickles
+Nara pickles|narazuke
+Ise udon
+Sanuki udon
+Inaniwa udon
+Mizusawa udon
+Shinshu soba
+Izumo soba
+Satsuma imo|satsuma sweet potato
+Satsuma age
+Nagasaki champon
+Sasebo burger
+Korean barbecue
+Korean corn dog
+Busan dwaeji gukbap
+Jeonju choco pie
+Jeju tangerine|jeju hallabong
+Jeju black pork
+Andong soju
+Gyeongju bread
+Chuncheon makguksu
+Sokcho squid sundae
+Suwon fried chicken
+Hamhung naengmyeon
+Mongolian hot pot
+Mongolian barbecue
+Gobi manchurian
+Chicken manchurian
+Afghani chicken
+Sri Lankan curry
+Maldivian fish
+Mauritian curry
+Madagascar vanilla|bourbon vanilla
+Zanzibar mix
+Ethiopian injera
+Egyptian koshari
+Alexandrian liver
+Tunisian harissa
+Moroccan tagine
+Moroccan couscous
+Ghanaian jollof
+Nigerian jollof
+Jollof rice
+Cape Malay bobotie
+Cape gooseberry
+Cape brandy pudding
+Durban bunny chow
+Mozambique peri-peri
+Portuguese chicken
+Australian lamb
+Tasmanian salmon
+Tasmanian pepperberry
+Queensland mud crab
+Kangaroo Island honey
+New Zealand lamb
+Hawaiian poke
+Hawaiian burger
+Hawaiian salt
+Maui chips
+Kauai coffee
+Molokai sweet potato
+Tahitian vanilla
+Fijian kokoda
+Alaskan salmon
+Alaska roll
+Seattle roll
+Boston roll
+Pittsburgh salad
+Pittsburgh rare
+Buffalo chicken dip
+Buffalo cauliflower
+Rochester garbage plate
+Utica greens
+Utica tomato pie
+Syracuse salt potatoes
+Long Island iced tea
+Long Island duck
+Manhattan cocktail
+Bronx cocktail
+Brooklyn lager
+New York egg cream
+Jersey tomato
+Jersey corn
+Atlantic City saltwater taffy
+Trenton tomato pie
+Baltimore pit beef
+Baltimore crab cake
+Baltimore berger cookies
+Chesapeake crab
+Chesapeake bay crab
+Smith Island cake
+Virginia peanuts
+Washington apple
+Washington cherry
+Carolina gold rice
+Charleston red rice
+Charleston chew
+Charleston she-crab soup
+Georgia pecans
+Georgia barbecue
+Florida stone crab
+Florida grapefruit
+Florida lobster
+Florida avocado
+Key West shrimp
+Tampa Cuban sandwich
+Apalachicola oysters
+Alabama barbecue
+Mississippi catfish
+Delta tamales
+Memphis dry rub
+Nashville hot fish
+Tennessee whiskey
+Kentucky bourbon
+Kentucky burgoo
+Kentucky derby pie|derby pie
+Cincinnati five-way
+Cincinnati three-way
+Cleveland polish boy|polish boy
+Detroit coney dog
+Michigan cherries
+Michigan hot dog
+Mackinac Island fudge
+Chicago Italian beef
+Chicago mix popcorn
+Chicago tavern-style pizza
+Wisconsin cheese
+Wisconsin cheese curds
+Wisconsin brat
+Minnesota hotdish
+Iowa corn
+Iowa loose meat sandwich
+Kansas City strip|kansas city strip steak
+Kansas City burnt ends
+Kansas City barbecue sauce
+St. Paul sandwich
+Omaha steaks
+Nebraska runza
+Oklahoma onion burger
+Texas brisket
+Texas caviar
+Texas red
+New Mexico chile
+New Mexico green chile
+Santa Fe chili
+Colorado lamb
+Rocky Mountain oysters
+Palisade peaches
+Denver steak
+Denver sandwich
+Utah fry sauce
+Idaho finger steaks
+Idaho fries
+Idaho russet
+Montana huckleberry
+Arizona iced tea|arizona tea
+Arizona cheese crisp
+California burrito
+California avocado
+California raisins
+California cheeseburger
+San Diego fish tacos
+LA street dog
+San Francisco cioppino
+Mission burrito
+Gilroy garlic
+Castroville artichokes
+Watsonville strawberries
+Oregon blackberries
+Oregon marionberry
+Oregon hazelnuts
+Yakima apples
+Tillamook cheese
+Seattle coffee
+Seattle dog
+Alaska king salmon
+Hawaiian shave ice
+Peking cabbage
+Chinese broccoli
+Chinese eggplant
+Japanese eggplant
+Italian eggplant
+Indian eggplant
+Thai eggplant
+Mexican oregano
+Greek oregano
+Turkish oregano
+Spanish paprika
+Hungarian paprika
+Szeged paprika
+Kalocsa paprika
+Hungarian wax pepper
+Cubanelle
+Cuban oregano
+Jamaican jerk
+Jamaican allspice
+Jamaican ginger beer
+Jamaican rum cake
+Trinidad doubles
+Trinidad pepper sauce
+Bajan fish cakes
+Puerto Rican mofongo
+Haitian griot
+Bermuda fish chowder
+Bermuda rum swizzle
+Bahamian conch fritters
+Veracruz salsa
+Oaxacan mole
+Yucatan cochinita pibil
+Sonoran beef
+Guadalajara torta ahogada
+Jalisco birria
+Michoacan carnitas
+Monterrey cabrito
+Chihuahua cheese
+Mahon cheese
+Idiazabal
+Roncal cheese
+Cabrales
+Torta del Casar
+Valdeon
+Murcia al vino
+Jamon de Jabugo
+Jamon de Teruel
+Jamon de Trevelez
+Pimenton de la Vera
+Sherry|jerez
+Jerez vinegar|sherry vinegar
+Malaga wine
+Malaga ice cream
+Valencian horchata
+Fabada asturiana
+Asturian cider
+Caldo gallego
+Empanada gallega
+Tarta de Santiago
+Bacalao a la vizcaina
+Pisto manchego
+Gazpacho andaluz
+Calamares a la romana
+Huevos a la flamenca
+Catalan sausage
+Ensaimada de Mallorca|mallorcan ensaimada
+Sobrasada de Mallorca
+Mojo canario
+Francesinha do Porto
+Alheira de Mirandela
+Azores pineapple
+Azorean cheese|sao jorge cheese
+Serra da Estrela cheese
+Ovos moles de Aveiro
+Pasteis de Tentugal
+Travesseiros de Sintra
+Queijadas de Sintra
+Bordeaux wine
+Burgundy wine
+Champagne
+Cognac
+Armagnac
+Calvados
+Chablis
+Beaujolais
+Sauternes
+Bordeaux canele|canele de bordeaux
+Escargots de Bourgogne
+Lyon sausage
+Lyonnaise salad|salade lyonnaise
+Toulouse cassoulet
+Castelnaudary cassoulet
+Marseille bouillabaisse
+Normandy butter
+Normandy cider
+Normandy camembert
+Brittany butter
+Grenoble walnuts
+Madeleines de Commercy
+Nancy macarons
+Bergamotes de Nancy
+Alsace choucroute|choucroute alsacienne
+Strasbourg sausage
+Strasbourg pate|pate de strasbourg
+Perigord truffles
+Perigord foie gras
+Bayonne chocolate
+Roquefort dressing
+Reims biscuits|biscuits roses de reims
+Champagne biscuits
+Crecy soup|potage crecy
+Argenteuil asparagus
+Parisian gnocchi
+Parisienne potatoes|pommes parisienne
+Ham parisienne|jambon de paris
+Vichy water
+Saint-Nectaire
+Tomme de Savoie
+Savoy biscuit|savoy cake
+Savoyard fondue
+Mont d'Or
+Morbier
+Epoisses
+Chaource
+Banon
+Valencay
+Crottin de Chavignol
+Sainte-Maure de Touraine
+Selles-sur-Cher
+Pouligny-Saint-Pierre
+Laguiole
+Salers
+Ossau-Iraty
+Abondance
+Maroilles
+Langres
+Rocamadour
+Bleu d'Auvergne
+Fourme d'Ambert
+Bleu de Gex
+Brie de Melun
+Coulommiers
+Vacherin Fribourgeois
+Raclette du Valais
+Sbrinz
+Herve cheese
+Maredsous
+Chimay
+Westmalle
+Orval
+Brussels lace cookies
+Liege syrup|sirop de liege
+Liege meatballs|boulets a la liegeoise
+Belgian beer
+Flemish stew|carbonnade flamande
+Leyden cheese|leiden cheese
+Maasdam
+Old Amsterdam
+Amsterdam onions
+Zeeland mussels
+Deventer koek
+Groninger koek
+Danish rye bread
+Esrom
+Samso cheese
+Swedish pancakes
+Swedish rye
+Swedish cardamom bun
+Skagen toast|toast skagen
+Gotland lamb
+Norwegian salmon
+Norwegian brown cheese
+Bergen fish soup
+Finnish rye bread
+Karelian pasty|karelian pie
+Icelandic yogurt
+Icelandic hot dog
+Riga black balsam
+Latvian rye bread
+Polish pierogi
+Hungarian salami
+Hungarian sausage
+Hungarian paprikash
+Budapest cake|budapest roll
+Szegedin goulash
+Bulgarian yogurt
+Bulgarian feta
+Bosnian cevapi
+Dalmatian prosciutto|dalmatian ham
+Pag cheese|paski sir
+Istrian truffles
+Istrian ham
+Slovenian potica
+Montenegrin ham|njeguski prsut
+Macedonian salad
+Greek coffee
+Greek feta
+Greek olive oil
+Kalamata figs
+Santorini fava
+Santorini tomatoes
+Cypriot halloumi
+Cyprus potatoes
+Maltese pastizzi
+Maltese bread
+Armenian lavash
+Smyrna figs
+Smyrna meatballs|smyrna kofte
+Circassian chicken
+Circassian cheese
+Laz boregi|laz pastry
+Malaga raisins
+Valencia almonds
+Persian walnuts
+Persian lime
+Tahiti lime|tahitian lime
+Mexican lime
+Sicilian lemon
+Seville orange marmalade
+Minneola tangelo|minneola
+Hachiya persimmon
+Montmorency cherry
+Mirabelle de Lorraine
+Santa Rosa plum
+Vineland peach
+Anjou pear
+Asian pear
+Empire apple
+Cortland apple
+Rhode Island Greening
+Newtown Pippin
+Calville blanc
+Normandy apples
+Champagne grapes
+Niagara grape
+Catawba grape
+Scuppernong
+Delaware grape
+Cuban red banana
+Hawaiian papaya
+Mexican papaya
+Brazilian guava
+Thai guava
+Philippine mango
+Mexican avocado
+Hawaiian pineapple
+Costa Rican pineapple
+Smooth Cayenne pineapple
+Chilean grapes
+Chilean wine
+Argentinian steak
+Argentine chimichurri
+Uruguayan chivito
+Brazilian steakhouse
+Minas cheese|queijo minas
+Pao de queijo mineiro
+Peruvian ceviche
+Peruvian potato
+Peruvian purple corn
+Arequipa rocoto relleno|rocoto relleno
+Cusco corn|choclo cusqueno
+Bolivian salteña
+Colombian arepa
+Bogota ajiaco|ajiaco santafereno
+Antioquian bandeja paisa|bandeja paisa
+Venezuelan arepa
+Salvadoran pupusa
+Honduran baleada
+Guatemalan tamale
+Costa Rican gallo pinto
+Canadian whisky
+Canadian maple syrup
+Quebec poutine
+Halifax donair|halifax donair
+Nova Scotia salmon
+Winnipeg goldeye
+Alberta beef
+Prince Edward Island potatoes|pei potatoes
+PEI mussels
+Digby scallops
+Labrador tea
+Okanagan apples
+Windsor soup|brown windsor soup
+Eton mess
+London broil
+London fog
+London particular
+London dry gin
+London porter
+Kent cobnuts
+Kentish cherries
+Cambridge burnt cream
+Cambridge sausage
+Oxford marmalade
+Oxford sausage
+Oxford blue cheese
+Bath chaps
+Bath soft cheese
+Bristol cream|harveys bristol cream
+Somerset brie
+Somerset cider
+Devonshire splits
+Devon cream
+Devon pasty
+Cornish yarg
+Cornish fairings
+Cornish sardines
+Cornish saffron cake
+Cornish heavy cake
+Cornish ice cream
+Dorset blue vinny
+Dorset apple cake
+Dorset knobs
+Wiltshire ham
+Wiltshire bacon
+Isle of Wight garlic
+Isle of Wight tomatoes
+Sussex pond pudding
+Norfolk turkey
+Norfolk dumplings
+Suffolk ham
+Lincolnshire poacher|lincolnshire poacher cheese
+Lincolnshire plum bread
+Grimsby smoked fish
+Whitby scampi
+Yorkshire parkin
+Yorkshire rhubarb
+Yorkshire fat rascal
+Wensleydale cheese
+Swaledale cheese
+Harrogate toffee
+Staffordshire oatcake
+Derbyshire oatcake
+Bakewell pudding
+Evesham asparagus
+Hereford cider
+Gloucester old spot
+Tewkesbury mustard
+Cotswold cheese
+Welsh lamb
+Welsh cawl
+Welsh lamb cawl
+Anglesey sea salt|halen mon
+Penclawdd cockles
+Carmarthen ham
+Snowdon pudding
+Pembrokeshire potatoes
+Scottish salmon
+Scotch whisky
+Scotch bonnet
+Scotch woodcock
+Moffat toffee
+Dundee marmalade
+Orkney fudge
+Irish coffee
+Irish cream
+Irish whiskey
+Irish butter
+Galway oysters
+Limerick ham
+Armagh apple
+Comber potato
+Lough Neagh eel
+Isle of Man kipper|manx kippers
+Jersey cream
+Guernsey cream
+Channel Island milk
+Port wine|porto wine
+Madeira wine|madeira
+Birmingham balti
+Liverpool scouse
+Calgary ginger beef
+St. Louis gooey butter cake
+St. Louis toasted ravioli
+Kentucky hot brown
+Mississippi comeback sauce
+Buffalo beef on weck
+Pittsburgh sandwich
+Brazilian barbecue
+Canary Islands potatoes
+Breton butter cake
+Alsatian tart
+Bled cream cake
+Gozo cheese
+Liuzhou snail noodles
+Yokohama ramen
+Madras coffee
+Tuscan kale
+Russian salad
+Peshawari chappal kebab
 
 [drop]
 # ---- spellings moved to their own answer above

@@ -87,13 +87,6 @@ def _silver(a): L = _l(a); m = L[a[..., 3] > 128].mean() if a.shape[-1] > 3 else
 
 # Nobody may carry a real name, badge, flag or brand, or read as police.
 CAST = {
-    # Ines, seventeen. What she had in the wardrobe: a tomato-red hooded windbreaker, one broad cream band sewn round the chest and
-    # sleeves by her grandmother, plum work trousers, mustard gloves, cream boots. (head: of another figure, merge.py)
-    'inesb': {'src': 'Adults/Female_Adult_04', 'skip': ['opacity'], 'size': {'body': 1024, 'head': 512}, 'q': 86, 'paint': {'body': [
-              region(PLUM, lambda p: p['on'](*LEG) | (torso(p) & (p['y'] < 1.02))), region(RED, lambda p: WIND(p) & (p['y'] > 1.0)),
-              region(CREAM, lambda p: WIND(p) & torso(p) & (p['y'] > 1.215) & (p['y'] < 1.30), .6), region(CREAM, lambda p: p['on'](*ARM) & (reach(p) > .345) & (reach(p) < .405), .6),
-              region(MUST, lambda p: p['on'](*HAND)), region(CREAM, lambda p: p['on'](*FOOT) | (p['on']('calf') & (p['y'] < .36)), .8), region(RED, lambda p: p['on']('calf') & (p['y'] > .335) & (p['y'] < .37)), region((52, 40, 58), lambda p: p['on'](*FOOT) & (p['y'] < .028))]}},
-    'inesh': {'src': 'Adults/Female_Adult_05', 'size': {'body': 512, 'head': 1024, 'opacity': 512}},
     # Mainstay: a long coat of bottle green, ivory at the front, a brass keystone line down it. No cape, no letter
     'marisol': {'src': 'Adults/Female_Adult_09', 'size': {'body': 1024, 'head': 768}, 'q': 86, 'ops': {'opacity': SILVER, 'head': [lambda a: _age(a)]}, 'paint': {'body': [
               region(INKG, lambda p: p['on'](*LEG) & (p['y'] < .86) & (np.abs(p['z']) < 9)), region(GREEN, lambda p: WIND(p) | (p['on'](*LEG) & (p['y'] > .70))),

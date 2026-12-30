@@ -39,3 +39,12 @@ clotted cream
 cream of wheat
 creamed chipped beef
 creme fraiche
+
+[add]
+Brandy butter
+Butterkist
+Butterfly cakes
+Butter biscuits|butter biscuit
+cream of mushroom soup|cream of mushroom
+bread and butter pudding|butter pudding
+butter chicken|butter curry

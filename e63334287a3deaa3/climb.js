@@ -74,7 +74,7 @@
     var A = window.BackRoomAisles, today = nyDay(); if (!A || !A.ready || !A.list) return null;
     var gain = {};
     Object.keys(raw || {}).forEach(function (u) {
-      var v = raw[u]; if (!v || v.d !== today || !isFinite(+v.t)) return;
+      var v = raw[u]; if (!v || v.d !== today || typeof v.t !== 'number' || !isFinite(v.t)) return;
       gain[u] = { t: Math.max(-2000, Math.min(2000, Math.round(+v.t))), n: cleanName(v.n) };
     });
     return A.list().map(function (a) {

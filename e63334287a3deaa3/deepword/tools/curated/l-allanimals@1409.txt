@@ -36,3 +36,12 @@ Bee-eater
 Sweetlips
 Honeycreeper
 Greenfinch
+
+[drop]
+seal
+zebra
+anteater
+lemur
+wolverine
+weasel
+centipede

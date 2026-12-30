@@ -135,8 +135,6 @@ Shoebill
 aardwolf
 Springhare
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 driver ant|driver ants
@@ -946,7 +944,6 @@ Flat lizard
 Augrabies flat lizard
 Variable skink
 Wahlberg's snake eyed skink
-Tokay gecko
 Day gecko
 Web footed gecko
 Leopard gecko
@@ -1623,8 +1620,6 @@ Spotted morning thrush
 Twig wilter
 White-crowned starling
 Black-headed lapwing
-
-[drop]
 
 [show]
 dik dik|Dik-dik

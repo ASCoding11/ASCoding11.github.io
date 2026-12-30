@@ -1,0 +1,5 @@
+prompt: 12 | Name a US city
+
+[drop]
+central 14th street spring road
+central 14th street wmata northern bus barn

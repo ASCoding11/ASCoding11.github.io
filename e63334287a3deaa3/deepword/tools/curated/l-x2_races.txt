@@ -966,7 +966,7 @@ League of Legends World Championship|Worlds
 The International
 Evo
 Fortnite World Cup
-World Darts Championship
+World Darts Championship|darts world championship
 Premier League Darts
 World Snooker Championship
 The Crucible

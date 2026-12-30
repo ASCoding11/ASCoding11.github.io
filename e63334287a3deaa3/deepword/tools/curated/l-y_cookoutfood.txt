@@ -35,6 +35,7 @@ ketchup
 macaroni salad
 deviled eggs
 --- 30
+shrimp
 
 [gem]
 bomb pops
@@ -43,3 +44,18 @@ brisket
 ambrosia
 pickles
 peach cobbler
+
+[add]
+Beer
+Lager
+Cider
+Pimm's|pimms
+Brown sauce
+Vegetable skewers|veggie skewers
+Quiche
+Sausage rolls
+chips|crisps
+shrimp|prawns
+baked potatoes|jacket potatoes
+salsa dip|salsa
+couscous salad|couscous

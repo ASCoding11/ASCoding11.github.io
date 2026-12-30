@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script>
-/* PREVIEW GATE. While DRIFT_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'drift:preview' = '1', set by the "Slide Squad (preview)" button on the admin
-   page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
-   Set it to false to open the game to everyone, then add its card and the rest (../new-games-launch.md has the steps).
+/* PREVIEW GATE, off since 27 Dec 2026: the game is open to everyone. While DRIFT_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'drift:preview' = '1'), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
    Page-only gating like Curb Club's: it is not security. */
-window.DRIFT_PREVIEW = true;
+window.DRIFT_PREVIEW = false;
 (function () {
   if (!window.DRIFT_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -24,7 +24,8 @@ window.DRIFT_PREVIEW = true;
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Slide Squad</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/drift/">
 <meta name="description" content="Slide Squad: a 3D drifting game. Throw the car sideways, hold it on the throttle, link the corners and build your garage. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,9 +95,9 @@ body:not(.playing) #hud{display:none}
 #dash{position:absolute;right:calc(18px + var(--sr));bottom:calc(16px + var(--sb));width:216px;height:150px}#dash::before{content:"";position:absolute;inset:auto -18px -16px -34px;height:74px;background:rgba(21,23,28,.64);clip-path:polygon(20px 0,100% 0,100% 100%,0 100%)}
 #dash svg{width:100%;height:100%;display:block;overflow:visible}
 #dash .v{position:absolute;left:0;right:0;bottom:0;text-align:center}
-#spd{font-size:54px;line-height:.8}#spdU{font-family:var(--fd);font-weight:700;font-size:15px;color:var(--chalk);margin-left:4px}
-#gear{position:absolute;left:4px;bottom:4px;font-size:30px;line-height:1;color:var(--chalk)}
-#angN{position:absolute;right:2px;bottom:4px;font-size:30px;line-height:1}
+#spd{font-size:54px;line-height:.8}#spdU{font-family:var(--fd);font-weight:700;font-size:13px;color:var(--chalk);margin-left:3px}
+#gear{position:absolute;left:-8px;bottom:4px;font-size:30px;line-height:1;color:var(--chalk)}
+#angN{position:absolute;right:-10px;bottom:4px;font-size:30px;line-height:1}
 #revs{position:absolute;left:0;right:0;bottom:-6px;height:5px;background:rgba(21,23,28,.5);transform:skewX(-18deg);overflow:hidden}#revs i{display:block;height:100%;background:var(--chalk);transform-origin:0 50%;transform:scaleX(0)}#revs.red i{background:var(--red)}
 #map{position:absolute;left:calc(14px + var(--sl));bottom:calc(12px + var(--sb));width:158px;height:132px;opacity:.95}
 #msg{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-size:92px;line-height:.95;text-align:center;white-space:nowrap}
@@ -105,7 +106,7 @@ body:not(.playing) #hud{display:none}
 #board{position:absolute;left:calc(18px + var(--sl));top:calc(100px + var(--st));margin:0;padding:0;list-style:none;width:204px;font-family:var(--fd);font-weight:700;font-size:16px}
 #board li{display:flex;gap:7px;align-items:center;padding:2px 7px;background:rgba(21,23,28,.5);margin-bottom:2px;text-shadow:none}#board li.me{background:var(--cone);color:#1d0b03}
 #board .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#board .c{width:9px;height:13px;transform:skewX(-14deg);flex:none}#board .p{font-variant-numeric:tabular-nums}
-#tags{position:absolute;inset:0;overflow:hidden}#tags span{position:absolute;left:0;top:0;font-family:var(--fd);font-weight:700;font-size:15px;white-space:nowrap;will-change:transform}
+#tags{position:absolute;inset:0;overflow:hidden}#tags span{text-shadow:0 0 3px #101217,0 1px 2px #101217,0 0 6px rgba(16,18,23,.8);position:absolute;left:0;top:0;font-family:var(--fd);font-weight:700;font-size:15px;white-space:nowrap;will-change:transform}
 /* the lesson card */
 #learn{position:absolute;left:50%;top:calc(74px + var(--st));transform:translateX(-50%);width:min(520px,calc(100vw - 24px));background:rgba(21,23,28,.88);padding:13px 20px 15px;text-shadow:none;border-left:6px solid var(--cone)}
 #learn .s{font-family:var(--fd);font-weight:700;color:var(--cone2);font-size:15px}#learn h3{margin:0 0 3px;font:italic 800 28px/1 var(--fd)}#learn p{margin:0;font-size:16px;line-height:1.35}#learn .bar{height:7px;background:var(--ink3);margin-top:10px;overflow:hidden}#learn .bar i{display:block;height:100%;width:0;background:var(--mint)}
@@ -148,7 +149,7 @@ body.playing #top,#ui:has(> .dlg:not([hidden])) #top .cr,body.dlgon #top{display
 .big:hover,.big:focus-visible{transform:translateX(8px);background:#3a4150}
 .big.go{background:var(--cone);color:#1d0b03}.big.go small{color:#4a1a06}.big.go:hover,.big.go:focus-visible{background:var(--cone2)}
 .big .tag{font:700 14px/1 var(--fd);background:var(--mint);color:#04261b;padding:5px 9px;flex:none}
-#homeCar{position:absolute;right:calc(26px + var(--sr));bottom:calc(20px + var(--sb));text-align:right;pointer-events:none}#homeCar b{font:italic 800 46px/1 var(--fd);display:block}#homeCar span{color:var(--dim)}
+#homeCar{position:absolute;right:calc(26px + var(--sr));bottom:calc(20px + var(--sb));text-align:right;pointer-events:none}#homeCar b{font:italic 800 46px/1 var(--fd);display:block}#homeCar span{color:var(--chalk);font-weight:600;padding:3px 9px 4px;background:rgba(21,23,28,.72)}#homeCar span:empty{display:none}
 .sheet{background:rgba(21,23,28,.95);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 h2{font:italic 800 36px/1 var(--fd);margin:0}
 .cta,.gh{border:0;font:italic 800 22px/1 var(--fd);padding:12px 26px 13px 20px;min-height:46px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);background:var(--cone);color:#1d0b03}
@@ -164,6 +165,9 @@ h2{font:italic 800 36px/1 var(--fd);margin:0}
 .pl{border:0;padding:0;text-align:left;background:var(--ink2);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s}.pl:hover,.pl:focus-visible{transform:translateY(-4px);background:var(--ink3)}
 .pl .im{aspect-ratio:16/8.4;background:#333 center/cover;position:relative}.pl .tx{padding:10px 14px 13px;flex:1;display:flex;flex-direction:column}.pl h3{margin:0;font:italic 800 26px/1 var(--fd)}.pl p{margin:4px 0 9px;font-size:14px;line-height:1.35;color:var(--dim);flex:1}
 .pl .g{display:flex;gap:9px;align-items:center;font:700 16px/1 var(--fd)}.pl .g .b{margin-left:auto;font-variant-numeric:tabular-nums}.pl .g .tk{color:var(--dim)}.pl .g .tk.y{color:var(--mint)}
+/* on a computer all six places fit without scrolling: the pictures take the height that is left */
+@media (min-width:821px) and (min-height:521px){.pl .im{aspect-ratio:auto;height:clamp(84px,calc((100vh - 484px)/2),190px);background-position:50% 62%}#places.cups .im{height:clamp(120px,34vh,280px)}}
+.pl .im.cut{display:flex;gap:3px;background:none}.im.cut i{flex:1;background:#333 center/cover}.pl .via{font-size:13px;flex:0 0 auto}
 /* garage */
 #gar{align-items:stretch;justify-content:flex-end}
 #garP{width:min(440px,46vw);padding:calc(66px + var(--st)) calc(22px + var(--sr)) calc(14px + var(--sb)) 24px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
@@ -182,6 +186,8 @@ input[type=range]{width:100%;accent-color:var(--cone);height:30px;margin:0;touch
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 /* dialogs */
 .dlg{align-items:center;justify-content:center;background:rgba(14,15,19,.55);padding:calc(10px + var(--st)) 12px calc(10px + var(--sb))}
+/* the last buttons of a long sheet stay in view: the offsets are the padding of the box */
+.box>.acts{position:sticky;bottom:-22px;z-index:1;margin:6px 0 -22px;padding:12px 0 22px;background:#15171c}
 .box{width:min(560px,100%);max-height:100%;padding:24px 28px 22px;border-left:8px solid var(--cone)}
 .box h2{margin-bottom:12px}.box p{line-height:1.45}.stack{display:grid;gap:8px}.stack .gh,.stack .cta{text-align:left}
 .fld{display:block;margin-bottom:12px}.fld span{display:block;font:700 16px/1 var(--fd);margin-bottom:5px}.fld .in{display:flex;background:var(--ink3);align-items:center}.fld .in b{padding-left:12px;color:var(--dim)}.fld input{flex:1;min-width:0;border:0;background:var(--ink3);padding:11px 12px;font-size:17px;user-select:text;-webkit-user-select:text}
@@ -193,7 +199,9 @@ input[type=range]{width:100%;accent-color:var(--cone);height:30px;margin:0;touch
 .how{margin:0 0 14px;padding-left:20px;line-height:1.5}.how li{margin-bottom:5px}.keys{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0 0 16px;align-items:center}.keys dt,.keys dd{margin:0}
 .chk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:16px}.chk input{width:20px;height:20px;accent-color:var(--cone)}
 #load{align-items:center;justify-content:center;background:var(--ink);z-index:9}#load b{font:italic 800 40px/1 var(--fd)}
-#toast{position:absolute;left:50%;bottom:calc(24px + var(--sb));transform:translateX(-50%);z-index:12;background:var(--chalk);color:var(--ink);font-weight:700;padding:10px 18px;max-width:92vw}
+#toast{position:absolute;left:50%;bottom:calc(24px + var(--sb));transform:translateX(-50%);z-index:12;background:var(--chalk);color:var(--ink);font-weight:700;padding:10px 18px;max-width:92vw;pointer-events:none}
+/* over a sheet the message goes to the top, off the buttons */
+.dlg:not([hidden])~#toast,#pick:not([hidden])~#toast{bottom:auto;top:calc(14px + var(--st))}
 #fade{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .22s;z-index:4}#fade.on{opacity:1}
 
 @media (max-width:820px),(max-height:520px){
@@ -202,7 +210,7 @@ input[type=range]{width:100%;accent-color:var(--cone);height:30px;margin:0;touch
   #med{margin-top:4px;font-size:14px}#med .bar{width:64px}#goal2{font-size:13px}
   #board{top:calc(92px + var(--st));width:150px;font-size:13px}#board li{padding:1px 6px}
   #map{width:104px;height:88px}#dash{width:150px;height:104px}#spd{font-size:38px}#gear,#angN{font-size:22px}
-  h2{font-size:29px}#resN{font-size:60px}.box{padding:16px 18px 16px}
+  h2{font-size:29px}#resN{font-size:60px}.box{padding:16px 18px 16px}.box>.acts{bottom:-16px;margin-bottom:-16px;padding-bottom:16px}
 }
 body.touch #dash{width:128px;height:88px;right:auto;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb))}
 body.touch #tip{bottom:calc(126px + var(--sb));max-width:92vw;font-size:14px}
@@ -238,7 +246,61 @@ body.touch.learning #tRes{display:none}
 }
 @media (max-width:360px){body.touch #dash{left:38%}}
 @media (max-width:640px) and (max-height:360px){body.touch #dash{transform:translateX(-50%) scale(.82);transform-origin:50% 100%;left:51%}body.touch #tip{bottom:auto;top:calc(84px + var(--st));max-width:240px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}#pops b{animation:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}#pops b,#rNitro.full .bar{animation:none!important}}
+/* ---------- racing ---------- */
+#race{display:none}body.race #race{display:block}
+body.race #tot,body.race #chain,body.race #med,body.race #goal2,body.race #clock,body.race #board,body.race #tip{display:none}
+body.race #pops{top:calc(150px + var(--st))}
+body.race #pops b{padding:5px 16px 6px;background:rgba(16,18,23,.82);border-radius:4px}body.race #msg{-webkit-text-stroke:6px #101217;paint-order:stroke fill}
+#rHead{position:absolute;left:calc(16px + var(--sl));top:calc(10px + var(--st));font-family:var(--fd)}
+#rPosBox{display:flex;align-items:flex-end;gap:8px;padding:2px 26px 6px 12px;background:rgba(21,23,28,.68);clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+#rPosBox.up{background:var(--cone);color:#1d0b03}
+#rPos{font:italic 800 66px/.9 var(--fd)}#rOf{font:700 20px/1 var(--fd);padding-bottom:6px;opacity:.85}
+#rLap{margin-top:3px;display:inline-block;font:italic 800 24px/1 var(--fd);padding:5px 20px 5px 12px;background:var(--chalk);color:var(--ink);text-shadow:none;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#rOrder{list-style:none;margin:8px 0 0;padding:0;width:176px;font:700 16px/1 var(--fd)}
+#rOrder li{display:flex;gap:7px;align-items:center;padding:3px 7px;margin-bottom:2px;background:rgba(21,23,28,.55)}
+#rOrder li.me{background:var(--cone);color:#1d0b03;text-shadow:none}
+#rOrder li.me i{background:var(--ink)!important}#res.race .gl{display:flex;flex-wrap:wrap;column-gap:18px;margin:4px 0 10px}#res.race #resB li{padding:5px 10px}#res.race #resN{margin-top:-4px}#res.race .st{margin:8px 0;gap:4px 14px}
+#rOrder b{width:12px}#rOrder i{width:9px;height:13px;transform:skewX(-14deg);flex:none}#rOrder span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rTimes{position:absolute;right:calc(66px + var(--sr));top:calc(12px + var(--st));display:grid;grid-template-columns:auto auto;gap:3px 12px;align-items:baseline;padding:6px 14px 8px 22px;background:rgba(21,23,28,.64);clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);font:700 17px/1 var(--fd);text-align:right;font-variant-numeric:tabular-nums}
+#rTime{grid-column:1/-1;font:italic 800 38px/1 var(--fd)}#rTimes span{color:var(--dim);text-align:left}
+#rGaps{position:absolute;left:50%;top:calc(12px + var(--st));transform:translateX(-50%);text-align:center;font:700 18px/1.25 var(--fd);white-space:nowrap;font-variant-numeric:tabular-nums}
+#rAhead,#rBehind{width:max-content;margin:0 auto 2px;padding:2px 12px;background:rgba(21,23,28,.72)}#rAhead:empty,#rBehind:empty{display:none}#rAhead{color:var(--chalk)}#rBehind{color:var(--gold)}
+#rSplit{text-shadow:0 0 3px #101217,0 1px 3px #101217,0 0 8px rgba(16,18,23,.8)}
+#rSplit{font:italic 800 30px/1.1 var(--fd)}#rSplit.good{color:var(--mint)}#rSplit.bad{color:var(--red)}
+#rWrong,#rStuck{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);padding:8px 26px;background:var(--red);color:#fff;font:italic 800 34px/1.1 var(--fd);white-space:nowrap}
+#rStuck{top:54%;background:var(--ink);font-size:24px}
+#rNitro{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);width:340px;font:italic 800 20px/1 var(--fd)}
+#rNitro .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:10px}
+#rHint{font-size:16px;color:var(--mint)}#rNitroK{font-size:14px;padding:2px 7px;background:rgba(21,23,28,.7);border:1px solid var(--line)}#rNitroK:empty{display:none}
+#rNitro .bar{height:20px;background:rgba(21,23,28,.7);transform:skewX(-18deg);padding:3px;position:relative}
+#rFill{display:block;height:100%;background:#4aa8c9;transform-origin:0 50%}
+#rNitro.ready #rFill{background:#35c6ff}#rNitro.full #rFill,#rNitro.on #rFill{background:linear-gradient(90deg,#ff5a1f,#ffd23a)}
+#rNitro.full .bar{animation:nfull .55s ease-in-out infinite alternate}#rNitro.on .bar{box-shadow:0 0 22px 6px rgba(255,120,30,.75)}
+@keyframes nfull{from{box-shadow:0 0 4px 1px rgba(255,160,40,.3)}to{box-shadow:0 0 20px 6px rgba(255,190,50,.85)}}
+#lights{position:absolute;left:50%;top:15%;transform:translateX(-50%);display:none;gap:12px;padding:12px 16px;background:#101216;border:2px solid #343946}
+#lights.on,#lights.go{display:flex}#lights i{width:38px;height:38px;border-radius:50%;background:#2a1513;box-shadow:inset 0 0 0 3px #050506}
+#lights.n1 i:nth-child(-n+1),#lights.n2 i:nth-child(-n+2),#lights.n3 i:nth-child(-n+3),#lights.n4 i:nth-child(-n+4),#lights.n5 i{background:#ff2a1c;box-shadow:0 0 18px 4px rgba(255,42,28,.7)}
+#lights.go i{background:#2ce87a;box-shadow:0 0 18px 4px rgba(44,232,122,.7)}
+#streaks{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,255,255,0) 0deg 5.2deg,rgba(235,244,255,.5) 5.4deg 5.6deg,rgba(255,255,255,0) 5.8deg 11.3deg);-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,transparent 52%,#000 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,transparent 52%,#000 100%)}
+#flag{position:absolute;left:0;right:0;top:25%;height:34px;opacity:0;pointer-events:none;background:repeating-conic-gradient(#f4f1ea 0 25%,#15171c 0 50%) 0 0/34px 34px}
+#flag.on{animation:flag 2.4s ease-out}@keyframes flag{0%{opacity:0;transform:translateX(-100%)}14%{opacity:.95;transform:none}80%{opacity:.95}100%{opacity:0}}
+#resB .lt{color:var(--dim);font-size:15px;min-width:56px;text-align:right}#resB li.me .lt{color:inherit}
+.st b.rec{color:var(--gold)}
+#res.race .box{max-width:560px}#res.race #resN{font-size:60px}
+.pl .g .lp{color:var(--dim);font-size:14px}.pl .g .pos{margin-left:auto;padding:1px 6px;background:var(--ink)}.pl .g .pos+.b{margin-left:0}.pl .g .p1{color:var(--gold)}.pl .g .p2{color:var(--silver)}.pl .g .p3{color:var(--bronze)}
+#lvRow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 10px}#lvRow[hidden]{display:none}#lvRow .note{margin:0}
+body.touch #rNitro{width:200px;bottom:calc(150px + var(--sb))}
+#tNit{right:calc(138px + var(--sr));bottom:calc(98px + var(--sb));width:74px;height:74px;display:none;opacity:.55}body.race #tNit{display:block}#tNit.ready{opacity:1;background:#c2410c}#tNit.on{background:var(--cone)}
+@media (orientation:landscape){body.touch.race #map{top:calc(80px + var(--st))}}
+@media (max-width:1100px){#rGaps{top:calc(112px + var(--st))}#rNitro{width:240px}}
+@media (max-width:820px),(max-height:520px){
+  #rPos{font-size:40px}#rOf{font-size:15px}#rPosBox{padding:2px 20px 4px 8px}#rLap{font-size:17px}#rOrder{width:128px;font-size:12px;margin-top:5px}#rOrder li{padding:2px 5px;margin-bottom:1px}#rOrder i{height:9px}
+  #rTimes{font-size:13px;gap:2px 8px;padding:4px 10px 5px 16px}#rTime{font-size:25px}#rGaps{font-size:14px}#rSplit{font-size:22px}
+  #lights i{width:26px;height:26px}#lights{gap:8px;padding:8px 10px}#rWrong{font-size:24px}#rStuck{font-size:17px}
+}
+
+@media (min-width:900px) and (min-height:500px){#how .box{width:min(760px,94vw);max-width:none}#how .keys{grid-template-columns:auto 1fr auto 1fr}}
 :root{--kb-bg:var(--ink);--kb-fg:var(--chalk);--kb-muted:var(--dim);--kb-line:var(--line);--kb-accent:var(--cone);--kb-accent-ink:#1d0b03;--kb-warn:#ff8b80;--kb-border:0;--kb-radius:0;--kb-key-radius:2px;--kb-key-border:1px solid var(--line);--kb-key-bg:var(--ink3);--kb-font:var(--fb);--kb-font-display:var(--fd);--kb-font-key:var(--fb);--kb-title-size:32px;--kb-title:var(--chalk);--kb-backdrop:rgba(14,15,19,.7);--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="drift" data-board-in="#netRank" defer></script>
@@ -256,6 +318,15 @@ body.touch.learning #tRes{display:none}
     <button id="pauseBtn" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
     <div id="chain"><div class="r"><span class="num" id="chN">0</span><span class="num" id="chM">x1</span></div><div id="chT"><i></i></div><div class="lab" id="chL"></div></div>
     <div id="pops"></div>
+    <div id="race">
+      <div id="streaks"></div><div id="flag"></div>
+      <div id="rHead"><div id="rPosBox"><span id="rPos"></span><span id="rOf"></span></div><div id="rLap"></div><ol id="rOrder"></ol></div>
+      <div id="rTimes"><b id="rTime"></b><span id="rLastK"></span><b id="rLast"></b><span id="rBestK"></span><b id="rBest"></b></div>
+      <div id="rGaps"><div id="rAhead"></div><div id="rBehind"></div><div id="rSplit" hidden></div></div>
+      <div id="lights"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="rWrong" hidden></div><div id="rStuck" hidden></div>
+      <div id="rNitro"><div class="h"><span id="rBoostL"></span><span id="rHint"></span><span id="rNitroK"></span></div><div class="bar"><i id="rFill"></i></div></div>
+    </div>
     <div class="num" id="msg" hidden></div>
     <div id="tip" hidden></div>
     <div id="learn" hidden><div class="s" id="lsS"></div><h3 id="lsH"></h3><p id="lsP"></p><div class="bar"><i id="lsB"></i></div><button type="button" id="lsX"></button></div>
@@ -267,6 +338,7 @@ body.touch.learning #tRes{display:none}
     <button class="tb" id="tGas" type="button" data-no-ad-refresh>GAS</button>
     <button class="tb" id="tBrk" type="button" data-no-ad-refresh>BRAKE</button>
     <button class="tb" id="tHb" type="button" data-no-ad-refresh>HANDBRAKE</button>
+    <button class="tb" id="tNit" type="button" data-no-ad-refresh>BOOST</button>
     <button class="tb" id="tRes" type="button" data-no-ad-refresh aria-label="Back on the road"><svg viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-1 5M5 4v5h5"/></svg></button>
   </div>
   <div id="fade"></div>
@@ -282,9 +354,9 @@ body.touch.learning #tRes{display:none}
   <section class="scr" id="home">
     <div id="homeP" class="sheet">
       <h1 id="logo" aria-label="Slide Squad"><svg viewBox="0 0 330 118" aria-hidden="true"><g font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="800" font-style="italic"><text x="0" y="56" font-size="72" fill="#f4f1ea">SLIDE</text><text x="44" y="112" font-size="72" fill="#ff5a1f">SQUAD</text></g><path d="M166 50c40 6 74-4 104-34" fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round" stroke-dasharray="22 5 40 6 30 5"/><path d="M178 34c30 3 54-5 78-26" fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 6 34 5 20 4" opacity=".7"/><path d="M286 20l14 30h-28zM268 50h36v6h-36z" fill="#ff5a1f"/><path d="M280 33h12l4 8h-20z" fill="#f4f1ea"/></svg></h1>
-      <p class="t">Get the back end out, hold it there, and link the next corner before the points run out.</p>
+      <p class="t">Race five rivals. Slide to charge your boost, then blast past them.</p>
       <button class="big go" id="mLearn" type="button"><span>Learn to slide<small>Two minutes, one car park</small></span></button>
-      <button class="big" id="mDrive" type="button"><span>Drive<small>Score runs, free drift and bots</small></span></button>
+      <button class="big" id="mDrive" type="button"><span>Drive<small>Race five rivals, drift for score, or just drive</small></span></button>
       <button class="big" id="mDaily" type="button"><span>Daily slide<small id="dailyS" data-noi18n></small></span><span class="tag" id="dailyT" hidden data-noi18n></span></button>
       <button class="big" id="mNet" type="button"><span>Online<small>Up to eight, relaxed or battling</small></span></button>
       <button class="big" id="mGar" type="button"><span>Garage<small>Cars, parts, paint and smoke</small></span></button>
@@ -293,8 +365,9 @@ body.touch.learning #tRes{display:none}
   </section>
 
   <section class="scr" id="pick" hidden><div id="pickP" class="sheet"><div class="inner">
-    <div class="hd"><h2>Where to?</h2><div class="seg" id="modeSeg" role="group" aria-label="What to do"><button type="button" data-v="run">Score run</button><button type="button" data-v="free">Free drift</button><button type="button" data-v="battle">Beat the bots</button></div></div>
+    <div class="hd"><h2>Where to?</h2><div class="seg" id="modeSeg" role="group" aria-label="What to do"><button type="button" data-v="race">Race</button><button type="button" data-v="cup">Cup</button><button type="button" data-v="run">Score run</button><button type="button" data-v="free">Free drift</button><button type="button" data-v="battle">Beat the bots</button></div></div>
     <p class="note" id="modeNote"></p>
+    <div id="lvRow"><div class="seg" id="lvSeg" role="group" aria-label="Rivals"><button type="button" data-v="rookie">Rookie</button><button type="button" data-v="pro">Pro</button><button type="button" data-v="ace">Ace</button></div><p class="note" id="lvNote"></p></div>
     <div id="places"></div>
   </div></div></section>
 
@@ -323,9 +396,9 @@ body.touch.learning #tRes{display:none}
 
   <section class="scr dlg" id="res" hidden><div class="box sheet" role="dialog" aria-modal="true" aria-labelledby="resT">
     <h2 id="resT" data-noi18n></h2><div class="num" id="resN" data-noi18n>0</div><div id="resM" data-noi18n></div><div id="resC" data-noi18n></div>
-    <ul class="gl" id="resG" data-noi18n></ul><ol id="resB" data-noi18n hidden></ol>
+    <ul class="gl" id="resG" data-noi18n></ul><p id="resH" class="sec" data-noi18n hidden></p><ol id="resB" data-noi18n hidden></ol>
     <div class="st" id="resS" data-noi18n></div>
-    <div class="row"><button class="cta" id="rAgain" type="button">Go again</button><button class="gh" id="rPick" type="button">Another place</button><button class="gh" id="rGar" type="button">Garage</button><button class="gh" id="rMenu" type="button">Menu</button></div>
+    <div class="row"><button class="cta" id="rCup" type="button" hidden>Next race</button><button class="cta" id="rAgain" type="button">Go again</button><button class="gh" id="rNext" type="button" hidden>Next place</button><button class="gh" id="rPick" type="button">Another place</button><button class="gh" id="rGar" type="button">Garage</button><button class="gh" id="rMenu" type="button">Menu</button></div>
   </div></section>
 
   <section class="scr dlg" id="set" hidden><div class="box sheet" role="dialog" aria-modal="true" aria-labelledby="setT">
@@ -336,22 +409,24 @@ body.touch.learning #tRes{display:none}
     <p class="sec">Speed</p><div class="seg" id="sKmh"><button type="button" data-v="1" data-noi18n>km/h</button><button type="button" data-v="0" data-noi18n>mph</button></div>
     <p class="sec">Graphics</p><div class="seg" id="sQ"><button type="button" data-v="0">Low</button><button type="button" data-v="1">Normal</button><button type="button" data-v="2">High</button></div>
     <label class="chk tc" style="margin-top:10px"><input type="checkbox" id="sGas"> <span>Accelerate by itself on a touch screen</span></label>
-    <label class="chk" id="sUnlR" hidden><input type="checkbox" id="sUnl"> <span>Unlock everything, for testing. Your own credits and garage are kept safe.</span></label>
+    <label class="chk" id="sUnlR" style="margin-top:10px" hidden><input type="checkbox" id="sUnl"> <span>Unlock everything, for testing. Your own credits and garage are kept safe.</span></label>
     <p class="sec">Language</p><div data-lang-toggle></div>
-    <div class="row" style="margin-top:18px"><button class="cta" id="setX" type="button">Done</button><button class="gh kb" id="setK" type="button">Change keys</button><button class="gh" id="setH" type="button">How to drift</button></div>
+    <div class="row acts"><button class="cta" id="setX" type="button">Done</button><button class="gh kb" id="setK" type="button">Change keys</button><button class="gh" id="setH" type="button">How to drift</button></div>
   </div></section>
 
   <section class="scr dlg" id="how" hidden><div class="box sheet" role="dialog" aria-modal="true" aria-labelledby="howT">
-    <h2 id="howT">How to drift</h2>
+    <h2 id="howT">How to race and drift</h2>
     <ul class="how">
+      <li><b>Race.</b> Wait for the five lights to go green, then beat five rivals over a few laps. Your place and lap are at the top left.</li>
+      <li><b>Boost.</b> Sliding fills the bar, and so does sitting right behind another car. Hold boost on a straight to get past.</li>
       <li><b>Start it.</b> Turn in, then tap the handbrake. Or lift off, turn hard and get back on the gas.</li>
       <li><b>Hold it.</b> Stay on the gas. No steering keeps the angle; steer into the bend for more, away from it for less.</li>
       <li><b>Link it.</b> Steer the other way and let the car swing across. Every swap raises the multiplier.</li>
       <li><b>Bank it.</b> Points only count once you straighten up: lift off the gas and the car does it. Spin or hit something hard and the chain is gone.</li>
       <li><b>Show off.</b> The orange posts, a wall right behind you, or another car sliding beside you are all worth extra.</li>
     </ul>
-    <dl class="keys kb"><dt><span data-kb="left right" data-kb-sep=" "></span></dt><dd>Steer</dd><dt><span data-kb="gas" data-kb-sep=" "></span></dt><dd>Gas</dd><dt><span data-kb="brake" data-kb-sep=" "></span></dt><dd>Brake and reverse</dd><dt><span data-kb="hb" data-kb-sep=" "></span></dt><dd>Handbrake</dd><dt><span data-kb="reset" data-kb-short></span></dt><dd>Back on the road</dd><dt><span data-kb="cam" data-kb-short></span></dt><dd>Camera</dd><dt data-noi18n>Gamepad</dt><dd>Stick, triggers, A for the handbrake</dd></dl>
-    <button class="cta" id="howX" type="button">Got it</button>
+    <dl class="keys kb"><dt><span data-kb="left right" data-kb-sep=" "></span></dt><dd>Steer</dd><dt><span data-kb="gas" data-kb-sep=" "></span></dt><dd>Gas</dd><dt><span data-kb="brake" data-kb-sep=" "></span></dt><dd>Brake and reverse</dd><dt><span data-kb="hb" data-kb-sep=" "></span></dt><dd>Handbrake</dd><dt><span data-kb="nitro" data-kb-sep=" "></span></dt><dd>Boost</dd><dt><span data-kb="reset" data-kb-short></span></dt><dd>Back on the road</dd><dt><span data-kb="cam" data-kb-short></span></dt><dd>Camera</dd><dt data-noi18n>Gamepad</dt><dd>Stick, triggers, A for the handbrake, B or X for boost</dd></dl>
+    <div class="row acts"><button class="cta" id="howX" type="button">Got it</button></div>
   </div></section>
 
   <section class="scr" id="load" data-noi18n><b id="loadT">Slide Squad</b></section>
@@ -365,6 +440,7 @@ body.touch.learning #tRes{display:none}
 <script src="../keybinds.js"></script>
 <script src="js/core.js"></script>
 <script src="js/places.js"></script>
+<script src="js/race.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/cars.js"></script>
 <script src="js/world.js"></script>

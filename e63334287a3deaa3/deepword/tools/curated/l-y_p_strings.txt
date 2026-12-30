@@ -40,3 +40,25 @@ Leontyne Price
 Pablo Casals
 Joseph Bologne
 Mstislav Rostropovich
+
+[drop]
+madame du barry
+
+[add]
+Plácido Domingo|domingo
+Evelyn Glennie
+James Galway
+Julian Bream
+John Williams
+Lang Lang
+Liberace
+Vladimir Horowitz|horowitz
+Daniel Barenboim|barenboim
+Simon Rattle
+Herbert von Karajan|karajan
+Leonard Bernstein|bernstein
+Frédéric Chopin|chopin
+Myleene Klass
+Sheku Kanneh-Mason|sheku
+Jacqueline du Pré|du pre
+Kiri Te Kanawa|kiri

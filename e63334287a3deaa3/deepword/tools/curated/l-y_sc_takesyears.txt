@@ -35,6 +35,7 @@ relationship
 learning an instrument
 becoming a doctor
 --- 30
+Wine
 
 [gem]
 Sagrada Familia
@@ -45,3 +46,19 @@ Mount Rushmore
 PhD
 cactus
 petrified wood
+
+[add]
+Wine|fine wine
+Whisky|whiskey
+University degree|degree|university
+Brain
+Bones
+Skeleton
+Skill
+Pension
+Railway
+Wisdom
+Marble
+Limestone
+movie|film
+video game|game development

@@ -45,3 +45,8 @@ Sea snake
 Muskrat
 Dugong
 Diving bell spider
+
+[add]
+Marine iguana|iguana
+Human|free diver|pearl diver|freediver
+Naked mole rat|mole rat

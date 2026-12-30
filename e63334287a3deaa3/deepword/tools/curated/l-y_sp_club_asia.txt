@@ -45,3 +45,19 @@ Persepolis
 Esteghlal
 TP Mazembe
 Sanfrecce Hiroshima
+
+[add]
+Melbourne Victory
+Melbourne City
+Sydney FC
+Western Sydney Wanderers
+Brisbane Roar
+Perth Glory
+Adelaide United
+Central Coast Mariners
+Young Africans|yanga
+Urawa Red Diamonds|urawa
+Johor Darul Ta'zim|johor darul takzim
+Buriram United|buriram
+Persib Bandung|persib
+Persija Jakarta|persija

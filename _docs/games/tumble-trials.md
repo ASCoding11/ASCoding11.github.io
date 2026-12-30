@@ -36,6 +36,9 @@ the clock runs out; on Whirlwind Dish and Last Spin the low beam (0.08 to 0.58 m
 beam's underside (`HIGH_BEAM_Y`, 1.95 m) is well above a standing bean (1.6 m), so you can stand, run or dive under
 it but not jump into it; the Warm-up Yard is the lobby and menu backdrop and the Crown Stage the podium.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Look (December 2026 clean-up):** every round names a colour mood in `THEMES` (sky, haze, hills, lights, slime);
 the slime is one plane per level (`slime()`) whose material fades it into the mood's haze colour between 14 and 150
 m from the camera (its own fade in `onBeforeCompile`, nearer than the scene fog), so the horizon has no hard edge;
@@ -89,10 +92,15 @@ vanishes a fixed delay after the earliest touch anyone reported. Guests treat th
 capped at 32, at most 24,000 characters) and drops it if anything doesn't fit, and names and colours from other
 players are escaped or validated before they reach the page. Guests also run the show on the host's clock (they
 measure the gap from the `ts` the host writes), and every browser rewrites its `ts` once a second even from a
-background tab, so a host who switches tabs isn't taken for gone. The host's browser runs the bots and decides
+background tab, so a host who switches tabs isn't taken for gone. Other players and the bots are carried on from
+their last update for up to a quarter of a second, counted from when that update was due (`dueAt`: its stamp plus the
+usual trip), so one that arrives late doesn't make them stall and jump. The host's browser runs the bots and decides
 qualification from the reports, so it isn't cheat-proof; if the host leaves, the next player carries on from the
 last show state and takes over the bots from where they were last seen (same traits, speed and checkpoint); a host
-that goes quiet without leaving is passed over after 4 s (`HOST_QUIET_MS`). `set.bots` is still sent (always 1)
+that goes quiet without leaving is passed over after 4 s (`HOST_QUIET_MS`). A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
+the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
+doesn't take the others for gone, doesn't knock them
+out and never makes itself the host: it comes back into the show the others are playing. `set.bots` is still sent (always 1)
 because pages from before the bots became permanent read it. A private room starts when everyone in it is ready (one
 player alone counts) or the host presses Start show; a public lobby starts 20 s after a second player arrives, or
 after 30 s with one. The physics is the game's own: a fixed 60 Hz step, a capsule of three spheres pushed out of
@@ -103,7 +111,9 @@ bounce pads (the node only counts once the pad has thrown the bot up), `safe` wi
 has to be clear), `wait` (a test of the clock), `on` with `board` (a spot on a lift or ferry, walked to only while
 it can be boarded), `comp` (lean against a belt or a turning barrel), `near` (must be reached, not just passed). A
 bot that stops getting nearer its node hops, tries another line, backs off up the course and across, then goes back
-a node (`unstick`), and one whose jump will land short dives. No two bots are alike: skill comes with the roster,
+a node (`unstick`), and one whose jump will land short dives. Before the drifting platforms on Springboard Skyway
+(`ride` nodes) each bot waits at its own place along the ledge (`ai.off`, up to 3 m either side): when they all
+waited in the middle, about one in three got shoved off. No two bots are alike: skill comes with the roster,
 and nerve (how tight a gap it runs, how long it waits), pace and lane choice come from the show id and the bot's id,
 with a good or bad round from the round number (`botTraits`), so whoever takes the bots over works out the same
 ones. Keys are rebindable through `keybinds.js` (saved as `keybinds:tumble-trials`). On computers, clicking the game
@@ -121,7 +131,9 @@ show's running order, and being knocked out says where you finished. On touch sc
 `body`: a stick, Jump, Dive and Grab buttons and drag-to-look, hidden while you watch or read a results card
 (`noctl`, `cardup`). Name, look, settings, best practice times and stats (shows, crowns, rounds qualified) are saved
 in the browser under `tumble-…`; nothing is stored online between shows. Parties can launch it (its row in `GAMES`
-in `party.js`). A test hook (`window.__ko`, with `advance(seconds)`) exists only when `navigator.webdriver` is set.
+in `party.js`). **Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A jumps, X or RB
+dives, RT or LT grabs, left and right on the D-pad change who you watch. In the online lobby the bean can run about, so View hands
+the sticks to the lobby panel (`padLobby`) and B hands them back. The mouse is not caught while a controller is in use. A test hook (`window.__ko`, with `advance(seconds)`) exists only when `navigator.webdriver` is set.
 
 **Closet (November 2026, hidden: captains only for now):** extra looks worn on top of the look everyone already has:
 10 colours, 6 premium colours (gold, chrome, glow in the dark, see-through jelly, a slow rainbow shift, bubblegum
@@ -158,3 +170,6 @@ names stay English, the show's calls, round descriptions, lobby and results are 
 code uses `TRN()` (`TX` is the textures here); the results stamp shows `data-stamp-label` (the stamp's translation)
 while `data-stamp` keeps the English value the CSS keys on. Nothing translated is sent to the room. EN | ES switch
 in Settings and the pause card.
+
+**Start arch:** `arch(..., clear)` makes it a mesh of its own (the finish arch is baked in with the trim). On an upright
+phone it hides while the camera is within 6.5 of it, because from the back rows it covered the bean.

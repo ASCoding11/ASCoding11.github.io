@@ -109,7 +109,8 @@
     d: '.10 0 0 9 0 2 4 | own | black darkgreen maroon brown grey', c: '.30 .85 0 9 0 0 16 | alu | yellow white grey', h: '.45 .60 .90 1.60 2.60 1 2 | brown darkgreen | -', t: '.30 .95 .00 1.40 2.50 0 72 | brass black | black maroon'
   };
   var COL = S.COL = { red: 'b81c22', maroon: '5e1420', white: 'f4f1ea', cream: 'efe3c6', black: '111112', gold: 'd9b25a', green: '16803c', darkgreen: '15392b', seagreen: '1f8a7a', navy: '15264a', blue: '1c57b0', teal: '0f6d72', yellow: 'ffcf1a', mustard: 'c9952a', orange: 'ee6b1c', pink: 'f29cba', purple: '5b2a86', magenta: 'd0217e', lilac: 'd6c3ea', lime: '9ed32f', mint: 'bfe3cf', sage: '9fb09a', brown: '57351f', grey: '7f8387', silver: 'c9ccce', alu: '9a9da0', dark: '232527', bronze: '4a3a2a', brass: 'a8823c' };
-  function hex(n) { var v = parseInt(COL[n] || n, 16); return [v >> 16, v >> 8 & 255, v & 255]; }
+  var HEX = {};   // (one list a colour, for everybody: nobody writes into them)
+  function hex(n) { if (HEX[n]) return HEX[n]; var v = parseInt(COL[n] || n, 16); return HEX[n] = Object.freeze([v >> 16, v >> 8 & 255, v & 255]); }
   for (var fk in FRONTS) { var q = FRONTS[fk].split(' | '); FRONTS[fk] = { p: q[0].split(' ').map(Number), frame: q[1].split(' '), own: q[2].split(' ') }; }
   S.FRONTS = FRONTS;
   var POSH = 'fifth mad soho nolita trib meat gram vil'.split(' '), FINE = { cafe: 'ipmf', bakery: 'pip', rest: 'rirmf', clothes: 'gigs', boutique: 'gsig', shoes: 'gisg', jewelry: 'ssps', cosmetics: 'gisg', furniture: 'igi', sweets: 'pim', bank: 'bs', optician: 'pim', gourmet: 'pip', bar: 'prpmf', books: 'pip', office: 'gab', nails: 'ap', hair: 'pig' };   // (the same looks on dearer streets)
@@ -173,7 +174,7 @@
     for (n = view.getUint32(o, true), o += 4, i = 0; i < n; i++) { var t = { o: o + 4, n: view.getUint16(o + 2, true), id: (view.getInt8(o) + 64) * 128 + view.getInt8(o + 1) + 64 }; tiles[view.getInt8(o) + '_' + view.getInt8(o + 1)] = t; t.base = cells; t.first = shops; front(t).forEach(function (f) { cells += f.nc; shops += f.shops.length; }); o = t.end; l.push(t); }
     var H0 = Math.ceil(cells / W), H = H0 + Math.ceil(shops * 8 / W), A = new Uint8Array(W * H * 4); S.count = shops; if (shops > 131071) console.error('more shops than tShop can number');
     l.forEach(function (t) { list(t, true).forEach(function (f) { f.shops.forEach(function (s, j) { var id = f.first + j, q; for (q = 0; q < s.c; q++) { var a = (f.base + s.at + q) * 4; A[a] = id & 255; A[a + 1] = id >> 8; A[a + 2] = id > 65535 ? s.c : q; A[a + 3] = id > 65535 ? q : s.c; } pack(A, (H0 * W + id * 8) * 4, s); }); }); });
-    var x = new T.DataTexture(A, W, H, T.RGBAFormat, T.UnsignedByteType); x.minFilter = x.magFilter = T.NearestFilter; x.generateMipmaps = false; x.unpackAlignment = 4; x.needsUpdate = true; U.tShop.value = x; S.ROW = H0;
+    var x = RP.picOnce(new T.DataTexture(A, W, H, T.RGBAFormat, T.UnsignedByteType)); x.minFilter = x.magFilter = T.NearestFilter; x.generateMipmaps = false; x.unpackAlignment = 4; x.needsUpdate = true; U.tShop.value = x; S.ROW = H0;
   }
   // the sheets of letters: six layers, one byte a point
   function sheets() {
@@ -191,7 +192,7 @@
     }); };
     return function (i) { return one(i).then(function () { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tSigns.value = t; }); };   // (a sheet that isn't there yet is empty: plain boards)
   }
-  function bytes(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); if (typeof DecompressionStream === 'function') return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'js/city/inflate.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }).then(function () { return r.arrayBuffer(); }).then(function (b) { return self.inflateGzip(new Uint8Array(b)).buffer; }); }); }
+  function bytes(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }); }
   S.data = function () { return bytes('assets/city/shops.bin?v=' + VERSION).then(read).catch(function (e) { console.warn('shops', e); }); };   // which shops there are: before the first tile
   // the lettering and the goods: after the title, plain boards until then. Each sheet is a job of its own, so that other parts' pictures come in between
   S.load = function () {
@@ -280,9 +281,16 @@
   S.init = function () { RP.City.on('tile', S.tile); };   // (before anything else that listens for tiles)
   S.of = function (t) { return t.fronts || []; };
   S.at = function (t, i) { return t.shopWall && t.shopWall[i] >= 0 ? t.fronts[t.shopWall[i]] : null; };
+  // every lit shop of a tile: fn(front, shop, its left end x, z, its right end x, z, how white its light is, how strong)
+  function lit(t, fn) {
+    S.of(t).forEach(function (o) { o.shops.forEach(function (s) { var p = s.F.p[6]; if (!s.k || p & 4 || s.K.name === 'empty') return; var u = s.at * o.cw, x = t.x0 + 128 + o.x, z = t.z0 + 128 + o.z, v = u + s.c * o.cw; fn(o, s, x + o.dx * u, z + o.dz * u, x + o.dx * v, z + o.dz * v, s.K.disp > 11 && s.K.disp < 32 ? 0.85 : s.r > 0.5 ? 0.8 : 0.1, p & 16 ? 0.35 : p & 8 ? 0.7 : 1); }); });
+  }
   // every shop's light on the sidewalk, for night.js: eight numbers each, in world metres
-  S.lights = function (t) {
-    var l = []; S.of(t).forEach(function (o) { o.shops.forEach(function (s) { var p = s.F.p[6]; if (!s.k || p & 4 || s.K.name === 'empty') return; var u = s.at * o.cw, x = t.x0 + 128 + o.x, z = t.z0 + 128 + o.z, v = u + s.c * o.cw; l.push(x + o.dx * u, z + o.dz * u, x + o.dx * v, z + o.dz * v, s.hours[0], s.hours[1], s.K.disp > 11 && s.K.disp < 32 ? 0.85 : s.r > 0.5 ? 0.8 : 0.1, p & 16 ? 0.35 : p & 8 ? 0.7 : 1); }); }); return l;
+  S.lights = function (t) { var l = []; lit(t, function (o, s, x, z, u, v, w, k) { l.push(x, z, u, v, s.hours[0], s.hours[1], w, k); }); return l; };
+  // and what a wet street mirrors of it (night.js): the same eight, then how high the glass begins and ends and the sign ends, a number of its own, and the colour of the sign
+  S.mirror = function (t) {
+    var l = [], q = {}, f = function (g, i, k) { return Math.pow((g + (i - g) * k) / 255, 2.2); };
+    lit(t, function (o, s, x, z, u, v, w, k) { S.lay(o, s, q); var g = s.ground || s.ink, i = s.ink || g, m = s.style === 4 ? 0.85 : 0.35; l.push(x, z, u, v, s.hours[0], s.hours[1], w, k, q.kick || 0.3, q.sy0, q.sy1, s.r || 0, f(g[0], i[0], m), f(g[1], i[1], m), f(g[2], i[2], m), 0); }); return l;
   };
   S.open = function (s) { var h = RP.Clock ? RP.Clock.h : 15, o = s.hours[0], c = s.hours[1]; return h >= o && h < c || h + 24 >= o && h + 24 < c; };
   // the height of a shop's sign. Times Square's (o.tall; to the shader: half a cell more in aShop.x): street floors 5 to 9 m high, with big signs that are lit by day too

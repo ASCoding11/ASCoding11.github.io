@@ -57,11 +57,11 @@ Rainbow sprinkle
 Chocolate sprinkle
 Strawberry sprinkle
 Frosted donut
-Iced donut
-Sugar donut|sugared donut
+Iced donut|iced doughnut
+Sugar donut|sugared donut|sugar doughnut|sugared doughnut
 Sugar raised
 Powdered sugar donut
-Cinnamon donut
+Cinnamon donut|cinnamon doughnut
 Cinnamon roll donut
 Cinnamon sugar donut
 Plain donut
@@ -128,7 +128,7 @@ Dunkin munchkins|munchkins
 Timbits
 Cake donut holes
 Glazed donut holes
-Mini donuts
+Mini donuts|mini doughnuts
 Baked donut
 Gluten free donut
 Keto donut
@@ -160,7 +160,7 @@ Butterscotch donut
 Dulce de leche donut
 Chocolate peanut butter donut
 Peanut butter donut
-Nutella donut
+Nutella donut|nutella doughnut
 Hazelnut donut
 Pistachio donut
 Almond donut
@@ -598,7 +598,7 @@ Rocky road donut
 Mint chocolate donut
 Mint chip donut
 Banana nutella donut
-Biscoff donut
+Biscoff donut|biscoff doughnut|biscoff
 Speculoos donut
 Cookie butter donut
 Snickerdoodle donut
@@ -1404,3 +1404,9 @@ Pineapple coconut frosted donut
 Pineapple coconut filled donut
 Pineapple coconut cake donut
 Pineapple coconut sprinkle donut
+Finger doughnut|finger donut
+Chocolate|chocolate doughnut
+Sprinkles|sprinkle doughnut
+Jelly donut|jam
+Ring doughnut|ring
+Sata andagi|andagi

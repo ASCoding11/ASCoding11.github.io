@@ -49,12 +49,12 @@ schaferhund
 swedish elkhound
 snap dog
 show cocker
+Spaniel
+Shepherd
 
 [lure]
 # The S dog players reach for to be clever: the Viking corgi.
 swedish vallhund
-
-[deep]
 
 [gem]
 # Real, findable, and a small joy to think of.
@@ -71,7 +71,3 @@ schapendoes
 # The Korean "ghost-chasing" shaggy dog.
 sapsali
 sarplaninac
-
-[add]
-
-[drop]

@@ -45,3 +45,11 @@ Woodcock
 Salamander
 Stag beetle
 Ruffed grouse
+
+[drop]
+pinnated grouse
+
+[add]
+Blackbird
+Adder
+Lizard

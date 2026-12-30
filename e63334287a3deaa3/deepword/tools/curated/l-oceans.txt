@@ -132,8 +132,6 @@ bismarck sea
 cosmonauts sea
 seto inland sea
 
-[deep]
-
 [add]
 # ---- real seas and oceans the list was missing
 # Lakes that are called seas, like the Dead Sea and the Caspian the list already has.
@@ -1147,6 +1145,25 @@ Ulsan Bay
 Hamhung Bay
 Wonsan Bay
 Kyongsong Bay
+red sea|red
+black sea|black
+dead sea|dead
+arabian sea|arabian
+north sea|north
+coral sea|coral
+ross sea|ross
+yellow sea|yellow
+philippine sea|philippine
+java sea|java
+sea of japan|japan
+norwegian sea|norwegian
+greenland sea|greenland
+labrador sea|labrador
+irish sea|irish
+celtic sea|celtic
+White Sea|white
+kara sea|kara
+timor sea|timor
 
 [drop]
 # Fresh water, not sea: bays and straits of the Great Lakes, Lake Titicaca and Lake Baikal.

@@ -43,10 +43,9 @@ the loop itself, and the park paths by the ramps end at the wall.
    parts' corrections, then `tools/city/fixes.py`, `node tools/city/over.js`, `tools/landmarks/near.js`,
    `tools/city/seenbin.py`, and raise `LOOKS` in `js/city/city.js`. What was judged
    so far is in `tools/photos/checked.txt` on the branches of East Side (271 houses), Villages (144) and Midtown East (127).
-4. Speed. Over budget on Medium (900,000 triangles, 300 calls): Times Square, Mulberry and Orchard Street at 20:00, Union Square,
-   Tenth Avenue's seats, Washington Square, City Hall Park, Grand Central. On Low: about (1330,4600), Orchard, Mott at Canal.
-   Ideas: skip empty roof meshes, one mesh for all near walls and one for all near roofs (about 46 calls), leave out bridges that
-   houses hide, make `js/city/beyond.js` lighter, find Union Square's 167,000 triangles without a name.
+4. Speed. The streets that were over budget were counted too early: what the houses hide (`RP.Hidden`) is left out only about a second after you arrive.
+   Counted after that all are inside it (numbers in `slickwater-next.md`), Washington Square on Low by 2 % over. Still worth doing: skip empty roof meshes,
+   one mesh for all near walls and one for all near roofs (about 46 calls), make `js/city/beyond.js` lighter.
 5. The drive, stage C: footbridges at East 10th, East 6th, Delancey, Corlears Hook, East 51st and 53rd; the East 48th Street
    ramp; sign gantries; concrete road East 25th to 27th; a city-side wall East 51st to 53rd (`('un', 'con', 1, '858:-11 895:-11
    918:-11 965:-11')` in `LINES`). Stage D: the meadow East 38th to 41st, now bare concrete.
@@ -56,7 +55,7 @@ the loop itself, and the park paths by the ramps end at the wall.
    (5 Beekman Street) is missing.
 8. Compare with Agent 00X and WWII: Frontline; what is worth carrying over is in `credits/action.md`.
 9. Before `main`: Spanish, desktop and phone, credits, renew the pull request's text, delete `old/`, `tools/letters.txt` and
-   `tools/lead/`, run `/code-review` (the game has saved progress).
+   `tools/lead/`, run `/code-review` (the game has saved progress; the save code was reviewed on 30 December).
 
 ## Reported in the last minutes, not followed up
 
@@ -87,7 +86,7 @@ card. Most new things have not been looked at at night, in rain, or on Low. Nobo
 - The game holds art from before the rule "everything from scratch in code": 77 people models with their clothes and motion,
   about 79 surface pictures, 366 pictures for rooms, 79 recorded sounds, 92 files of synthetic voices (sources in `credits/`).
   Some park outlines and road lines were read off the State's public air photos. It should be settled before this goes to `main`.
-- Merging pull request 980 into `main`: not approved, not done.
+- Merging pull request 980 into `main`: an owner said yes on 30 December ([slickwater-stopped.md](slickwater-stopped.md)).
 
 ## Things to know
 

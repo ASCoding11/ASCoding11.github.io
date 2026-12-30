@@ -69,6 +69,8 @@ odell phone: That'll do to work with. Get more if you like. Van's around the cor
   > Con eso ya hay para trabajar. Trae más si quieres. La camioneta está a la vuelta.
 
 == plan story
+! Hale owns the gull and the auction. He sells it to himself to get a clean receipt.
+  > La gaviota y la subasta son de Hale. Se la vende a sí mismo para tener un recibo limpio.
 jonah: He gave you a cookie?
   > ¿Te dio una galleta?
 mara: Two.
@@ -562,6 +564,10 @@ odell phone: I'm not scared of HEIGHTS. Heights stay where they are.
   > No me dan miedo las ALTURAS. Las alturas no se mueven.
 
 == end story
+! The gull comes apart. Inside is a flat key, number 219, with no name on it.
+  > La gaviota se desarma. Adentro hay una llave plana, número 219, sin nombre.
+! Nobody knows yet what it opens.
+  > Nadie sabe todavía qué abre.
 [wait 1.5]
 odell: All my life in this city, and I've never been on it.
   > Toda la vida en esta ciudad y nunca me había subido.

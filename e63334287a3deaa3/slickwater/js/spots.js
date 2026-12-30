@@ -212,9 +212,11 @@
   function free(a, b) { var d = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(d / 0.7), i; for (i = 1; i < n; i++) { var x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n; if (road(x, z) || RP.City.kind(x, z) === 11 && RP.City.kind(b.x, b.z) !== 11 || W.blocked(x, W.ground(x, z, 3).y + 0.4, z, 0.3, 1.1)) return false; } return true; }
   function walkTo(m, p) { RP.Peds.go(m, p.x, p.z, 1.25, function (k, there) { if (!k.spot) return; if (there) settle(k, p); else { k.spot.p = p; k.state = 'act'; k.until = 1e9; leave(k); } }); }
   function loose(o) { return o.many || o.walk || o.low; }
+  // a place, or null when whoever stood there would be inside a post, a car or a wall. From the street up: W.ground() gives the top of a post, and above that all is free
+  function place(p) { return p && p.y == null && W.blocked(p.x, (RP.City && RP.City.floor ? Math.max(0, RP.City.floor(p.x, p.z)) : 0.15) + 0.35, p.z, 0.22, 1.1) ? null : p; }
   function room(o) { var w = RP.Peds.want(), all = Math.round(w * 0.66) - men.length; return loose(o) ? Math.min(all, Math.round(w * (RP.Peds.full() > 0.12 ? 0.52 : 0.36)) - lows) : Math.min(all, Math.round(w * 0.55) - men.length + lows); }   // (lines and steps, and plazas and benches, each have a share; a third at least walk down the street)
   function fill(o, n) {
-    var i, j, p = null, m; if (o.m.length >= n || room(o) <= 0) return false; if (o.many || o.walk) { i = 0; p = o.walk ? from(o) : o.pick ? o.pick() : seat(); } else for (i = 0; i < n + 6; i++) { for (j = 0; j < o.m.length; j++) if (o.m[j].spot.i === i) break; if (j === o.m.length && (p = o.at(i))) break; }
+    var i, j, p = null, m; if (o.m.length >= n || room(o) <= 0) return false; if (o.many || o.walk) { i = 0; p = place(o.walk ? from(o) : o.pick ? o.pick() : seat()); } else for (i = 0; i < n + 6; i++) { for (j = 0; j < o.m.length; j++) if (o.m[j].spot.i === i) break; if (j === o.m.length && (p = place(o.at(i)))) break; }
     if (!p) return false; var d = Math.hypot(p.x - G.focus.x, p.z - G.focus.z); if (d > IN + 20 || !RP.Collide.ready(p.x, p.z)) return false;
     if (fresh > 4.2 || d > 75 || !sees(p.x, 1.3, p.z) && d > 14) { if (!swap()) return false; m = RP.Peds.add({ x: p.x, z: p.z, y: p.y, yaw: p.yaw }, { keep: true, mood: 'stand', pose: p.pose, body: p.body }); if (!m) return false; take(o, i, p, m); settle(m, p); return true; }
     if (!o.stay && Math.random() < 0.25 && (m = passer(p))) { take(o, i, p, m); walkTo(m, p); return true; } return false;
@@ -222,7 +224,7 @@
   // one more here is one less elsewhere: somebody out of your sight, or anybody when you have only just come
   X.swap = swap; function swap() { var L = RP.Peds.list, i, m; if (L.length < RP.Peds.room()) return true; for (i = 0; i < 30; i++) { m = L[Math.floor(Math.random() * L.length)]; if (!m.keep && !m.call && !m.scene && m.state !== 'down' && (fresh > 4.2 || !m.seen)) { RP.Peds.remove(m); return true; } } return false; }
   // the first in line has their tickets: everybody moves up
-  function up(o) { var a = null, i; for (i = 0; i < o.m.length; i++) if (o.m[i].spot.i === 0) a = o.m[i]; if (a) leave(a); for (i = 0; i < o.m.length; i++) { var m = o.m[i], p = o.at(m.spot.i - 1); if (!p || m.state !== 'act') continue; m.spot.i--; m.spot.p = p; walkTo(m, p); } }
+  function up(o) { var a = null, i; for (i = 0; i < o.m.length; i++) if (o.m[i].spot.i === 0) a = o.m[i]; if (a) leave(a); for (i = 0; i < o.m.length; i++) { var m = o.m[i], j = m.spot.i, p = null; if (m.state !== 'act') continue; while (j > 0 && !(p = place(o.at(--j)))); if (!p) continue; m.spot.i = j; m.spot.p = p; walkTo(m, p); } }
 
   // on Low and on a phone there are fewer people altogether, so fewer here too
   X.want = function (o, h, r) { if (o.one) return o.n(h == null ? hour() : h, r == null ? rest() : r); return Math.round(o.n(h == null ? hour() : h, r == null ? rest() : r) * (RP.touch ? 0.22 : RP.R && RP.R.qname === 'low' ? 0.45 : 1)); };

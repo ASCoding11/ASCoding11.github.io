@@ -28,6 +28,11 @@ Cream
 Blue roan
 Socks
 White socks
+Stripe
+Strawberry roan
+Dark brown
+Light brown
+Golden
 
 [gem]
 Grullo
@@ -38,3 +43,167 @@ Champagne
 Overo
 Flea-bitten gray
 Perlino
+
+[add]
+Iron gray|iron grey
+Light gray|light grey
+Dark gray|dark grey
+Silver gray|silver grey
+Blue gray|blue grey
+Bloodmarked gray|bloodmarked grey|blood marked gray
+Salt and pepper
+Blue dun
+Mouse dun
+Lilac dun
+Silver dun
+Yellow dun
+Claybank dun|claybank
+Apricot dun
+Dunskin
+Dunalino
+Sable champagne
+Silver buckskin
+Smoky grullo
+Silver bay
+Chocolate
+Chocolate silver|silver chocolate
+Silver black
+Apricot
+Chestnut roan
+Sorrel roan
+Brown roan
+Corn spots|corn marks
+Frost roan|frosty roan
+Snowcap blanket
+Spotted blanket|blanket with spots
+Near leopard
+Lace blanket
+Marble|marbled
+Frost
+Mottled skin|mottling|mottled
+Striped hooves
+White sclera
+Varnish marks
+Leopard complex
+Calico
+Bay pinto|bay tobiano
+Black pinto
+Manchado
+Bald faced
+Star and stripe|star and strip
+Star strip and snip
+Interrupted stripe|interrupted strip
+Faint star
+Wide blaze
+Race
+Flesh mark
+Ankle
+Partial pastern|half pastern
+Distal spots
+White heel
+High white
+Zebra bars|leg barring
+Shoulder stripe|shoulder bar|shoulder cross
+Cobwebbing|cobweb|spider webbing
+Ear barring|ear tips
+Dark points|black points|points
+Black mane and tail
+Flaxen mane|blonde mane
+Silver mane
+Countershading
+Dappled|dappling|dapples
+Birdcatcher spots
+Skunk tail
+Blue eyes|wall eye|walleye|glass eye
+Red chestnut
+Light chestnut
+Dark chestnut
+Black chestnut
+Bright bay
+Golden palomino
+Chocolate palomino
+Light palomino
+Dapple bay
+Dapple palomino
+Blue
+Pure white
+Yellow
+Metallic sheen|metallic
+Golden buckskin
+Lightning marks
+Halo spots|halo
+Bend Or spots
+Prophet's thumb mark|prophets thumb
+Sooty dapples
+Reverse dapples
+Eel stripe
+Dun factor
+Frosting
+Mask
+Moon spots
+Grey roan|gray roan
+Black and tan
+Liver
+Smoky
+Brown and white|tan and white|cow spots
+Bay and white
+Chestnut and white
+Sorrel and white
+Sooty palomino
+Sooty buckskin
+Sooty bay
+Brown bay
+Black bay
+White muzzle|mealy muzzle
+White star
+Crooked blaze
+Off center star
+Muzzle spots
+Badger face
+Chin spot
+Hind socks
+Front socks
+Four white socks|four socks
+Cloud spots
+Boot|boots
+Golden bay
+Copper bay
+Blagdon
+Leopard|leopard appaloosa|leopard spots|leopard spot|leapard
+Brindle|brindled
+Bald face|bald|apron face
+Spotted|spots|spotty|speckled|black with white spots|white with brown spots|brown with white spots|apalusa|spotted coat
+Palomino|blonde|blond
+White socks|white feet|white legs
+Pinto|coloured|colored|odd coloured|patches|patchy|painted|paint horse|painted horse|multi coloured
+Sooty|smutty
+Blaze|white blaze
+Cream|creme|beige
+Ivory|ivory champagne
+Jet black|raven black
+Buckskin|buttermilk buckskin|buttermilk
+Strawberry roan|strawberry|strawberry blonde
+Dominant white|albino
+Chestnut|ginger|reddish brown|red brown
+Dun|fawn
+Stripe|white line|white stripe|strip
+Star|diamond|white star on forehead
+Snip|white nose
+Flea-bitten gray|freckled
+Lip markings|lips
+Whorl|cowlick
+Ermine spots|ermine marks
+Splash white|splash|paint splash
+White|white coat
+White markings|white marking|white patch|white spot
+Rose gray|rose
+Flea-bitten gray|speckled gray
+Black|blak
+White|wite
+Roan|rone
+Red roan|red rone
+Blue roan|blue rone
+
+[drop]
+ermine marks
+strip

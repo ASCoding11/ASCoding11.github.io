@@ -35,6 +35,7 @@ quiche
 cornbread
 pineapple
 --- 30
+Melon
 
 [gem]
 pound cake
@@ -45,3 +46,12 @@ stromboli
 pastrami
 king cake
 quiche lorraine
+
+[drop]
+stuffed avocado
+happy pizza
+
+[add]
+Melon
+Luncheon meat
+black forest cake|gateau

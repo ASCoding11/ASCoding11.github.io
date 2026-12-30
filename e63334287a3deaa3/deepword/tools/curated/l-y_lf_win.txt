@@ -55,3 +55,30 @@ A pie-eating contest
 Immunity on Survivor
 A chicken dinner
 A scholarship
+
+[drop]
+peak bagging
+
+[add]
+Rosette
+Vouchers|voucher
+Hamper
+Bottle of wine|wine
+Chocolates
+Easter egg
+Toaster
+Phone|a new phone
+BAFTA
+League|the league
+Title
+Quiz
+Scratch card|scratchcard
+Premium bonds
+Points
+Heart|someones love
+Tickets
+Stuffed animal|teddy|cuddly toy
+Vacation|holiday
+Money|cash
+Raffle|meat raffle
+A scholarship|Scholarship

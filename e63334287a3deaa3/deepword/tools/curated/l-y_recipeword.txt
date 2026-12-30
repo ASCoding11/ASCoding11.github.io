@@ -35,6 +35,8 @@ oil
 pepper
 degrees
 --- 30
+Method
+Gas mark
 
 [gem]
 saute
@@ -45,3 +47,11 @@ knead
 al dente
 zest
 blanch
+
+[drop]
+roll a joint
+
+[add]
+Method
+Gas mark
+servings|serves four

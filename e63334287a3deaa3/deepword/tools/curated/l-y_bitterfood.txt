@@ -44,3 +44,19 @@ dandelion greens
 broccoli rabe
 chicory
 orange marmalade
+
+[drop]
+olive pip
+
+[add]
+Beer|ale|lager|ipa|pale ale
+Guinness|stout
+Campari
+Aperol
+Gin and tonic|gin and tonic water
+Angostura bitters|angostura
+Sloe|sloes
+Crab apple|crab apples
+orange peel|orange rind
+citrus zest|zest
+black licorice|liquorice

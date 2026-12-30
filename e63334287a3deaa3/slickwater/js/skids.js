@@ -35,8 +35,17 @@
       v.smk = (v.smk || 0) - dt * k * Math.min(1, 0.35 + sp / 14); if (v.smk <= 0 && F && F.dust && (k > 0.3 || earth) && wet < 0.5) { v.smk = RP.R.qname === 'low' ? 0.075 : 0.034; F.dust(x - ux / l * 0.2, y + 0.16, z - uz / l * 0.2, 0, 1, 0, earth ? '#8d7c5e' : '#dcdad6', RP.R.q.particles < 0.5 ? 2 : 1, earth ? 1.1 : 1.0 + k * 0.9, 0.55 + k * 0.5); }
     }
   }
+  // a wet road: from about 20 km/h the back wheels leave a trail of mist, thicker the faster they go. Only near by, less often on Low
+  function mist(v, dt, wet) {
+    var K = v.h && v.h.K, A = K && K.wheelAt, sp = Math.abs(v.v || 0); if (sp < 5.5 || !A || v.air || v.dead || v.ty.air || v.ty.water || v.soft === 0.74) return;
+    v.mst = (v.mst || 0) - dt; if (v.mst > 0) return; var k = Math.min(1, (sp - 4) / 14) * Math.min(1, (wet - 0.4) / 0.35), j, i = v.mstI || 0; v.mst = RP.R.qname === 'low' ? 0.10 : 0.028;
+    for (j = 0; j < A.length; j++) { i = (i + 1) % A.length; if (A[i][2] < 0) break; } v.mstI = i; var a = A[i], c = Math.cos(v.yaw), s = Math.sin(v.yaw), z0 = a[2] - (K.R || 0.33) * 0.8;
+    RP.FX.mist(v.pos.x + a[0] * c + z0 * s, v.gnd && Math.abs(v.gnd[i] - v.pos.y) < 0.6 ? v.gnd[i] : v.pos.y, v.pos.z - a[0] * s + z0 * c, s * v.v, c * v.v, k);
+  }
   X.step = function (dt) {
-    if (!RP.Vehicles) return; var L = RP.Vehicles.list, f = RP.G.focus, i; for (i = 0; i < L.length; i++) { var v = L[i]; if (v.asleep || v.rail || !((v.skF || 0) > 0.08 || (v.skR || 0) > 0.08)) { if (v.skid) v.skid = null; continue; } if (f && Math.abs(f.x - v.pos.x) + Math.abs(f.z - v.pos.z) > 130) continue; init(); wheels(v, dt); }
+    if (!RP.Vehicles) return; var L = RP.Vehicles.list, f = RP.G.focus, i, wet = RP.Weather && RP.Weather.wet || 0;
+    if (wet > 0.42 && f && RP.FX && RP.FX.mist) for (i = 0; i < L.length; i++) if (Math.abs(f.x - L[i].pos.x) + Math.abs(f.z - L[i].pos.z) < 65) mist(L[i], dt, wet);
+    for (i = 0; i < L.length; i++) { var v = L[i]; if (v.asleep || v.rail || !((v.skF || 0) > 0.08 || (v.skR || 0) > 0.08)) { if (v.skid) v.skid = null; continue; } if (f && Math.abs(f.x - v.pos.x) + Math.abs(f.z - v.pos.z) > 130) continue; init(); wheels(v, dt); }
   };
   X.frame = function () {
     if (!mesh || hi < 0) return; mesh.visible = true; var g = mesh.geometry, k; [['position', 12], ['color', 16], ['uv', 8]].forEach(function (q) { var a = g.attributes[q[0]]; if (a.clearUpdateRanges) { a.clearUpdateRanges(); a.addUpdateRange(lo * q[1], (hi - lo + 1) * q[1]); } a.needsUpdate = true; }); lo = 1e9; hi = -1;

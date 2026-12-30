@@ -35,6 +35,47 @@ Manitoba
 Chihuahua
 Jalisco
 --- 30
+oregon
+utah
+minnesota
+new mexico
+idaho
+montana
+wyoming
+north dakota
+south dakota
+nebraska
+kansas
+oklahoma
+iowa
+missouri
+arkansas
+wisconsin
+indiana
+kentucky
+mississippi
+alabama
+south carolina
+maryland
+connecticut
+west virginia
+delaware
+rhode island
+vermont
+new hampshire
+New Brunswick
+Yukon
+yucatan
+sonora
+baja california
+veracruz
+sinaloa
+tabasco
+puebla
+durango
+Mexico City
+nunavut
+northwest territories
 
 [gem]
 Saskatchewan
@@ -44,3 +85,105 @@ Oaxaca
 Michoacan
 Newfoundland and Labrador
 Zacatecas
+
+[drop]
+baja california sur|bcs
+
+[add]
+California|ca|calif|callifornia
+Texas|tx|tex
+Florida|fl|fla
+New York|ny
+Alaska|ak
+Hawaii|hi
+New Jersey|nj
+Arizona|az|ariz
+Ohio|oh
+Georgia|ga
+Pennsylvania|pa|penn|penna|pensylvannia
+Massachusetts|ma|mass|masachusetts|massachucetts
+Nevada|nv|nev
+Colorado|co|colo
+Illinois|il|ill
+Washington|wa|wash
+Michigan|mi|mich
+Virginia|va
+Maine|me
+North Carolina|nc
+Louisiana|la|lousianna
+Tennessee|tn|tenn
+Mexico City|ciudad de mexico|mexico df
+oregon|or|ore|oragon|oregone
+utah|ut|uta|utha
+minnesota|mn|minn|minisota|minnisota|minnasota
+new mexico|nm|new mexco
+idaho|id|idahoe|idahoo
+montana|mt|mont|montanna
+wyoming|wy|wioming|wyoiming
+north dakota|nd|north dakoda|north dacota
+south dakota|sd|south dakoda|south dacota
+nebraska|ne|neb|nebr|nabraska|nebrasca|nebaska
+kansas|ks|kans|cansas|kansus
+oklahoma|ok|okla|oklahama|oklahomma
+iowa|ia|iowah|ioha
+missouri|mo|missoury|missuri|mizzouri|missori
+arkansas|ar|ark|arkensas|arkansa|arkanses
+wisconsin|wi|wis|wisc|winconsin|wisconsion|wisconsinn
+indiana|in|ind|indianana
+kentucky|ky|kentuky|kentuckie
+mississippi|ms|miss|mississipppi|missippi|mississppi
+alabama|al|ala|allabama|albama
+south carolina|sc
+maryland|md|mariland|maryand
+connecticut|ct|conn|connetticut|conetticut|conneticutt|connectcut|connecticuit|connectticut
+west virginia|wv|west verginia
+delaware|de|del|dellaware|delware
+rhode island|ri|rhoad island|rhodes island|rhode islands
+vermont|vt|vermontt|vermon
+new hampshire|nh|new hampshir|new hamphire|new hampsher|new hampshure
+Ontario|on|ont|onterio
+Quebec|qc|que|quebeck|kebec|qubec
+British Columbia|bc|b c|british colombia|brittish columbia
+Alberta|ab|alta
+Nova Scotia|ns|nova scocia|novascotia
+Manitoba|mb|man|manatoba
+Saskatchewan|sk|sask|saskatchewen|saskatchawan|sascatchewan|saskachewan|saskatchuan
+Prince Edward Island|pei|p e i|prince edward|prince edwards island|pe
+Newfoundland and Labrador|nl|nfld|labrador|newfoundland labrador|newfoundland and labrodor|new foundland|newfoudland
+New Brunswick|nb|new brunswic|new brunswik|new bruinswick|new burnswick
+Yukon|yt|yukon territory|yukon territories|youkon|yucon
+Northwest Territories|nt|nwt|north west territories|northwest territory|northwest territorys
+Nunavut|nu|nunavit|nunavat|nunavet|nunuvut
+Quintana Roo|quintana ro|quintanna roo|quintana rue
+Oaxaca|oxaca|oaxacca
+Michoacan|michoacon|michocan|michuacan
+yucatan|yucutan|yukatan|yucatan peninsula
+baja california|baja calif|baja norte
+sonora|senora|sanora
+veracruz|vera cruz|veracruiz
+puebla|pueblo|peubla
+chiapas|chiapis|chapas|chiapaz
+baja california sur|baja california south
+sinaloa|sineloa|sinoloa|sinalao
+durango|durengo|durrango
+nuevo leon|nuevo leone|nueva leon
+guanajuato|guanahuato|guanajato|guanajuata
+guerrero|guerero|gerrero|guererro
+queretaro|queretero|querataro|quertaro
+tamaulipas|tamaulipus|tamulipas|tamaulipaz
+tabasco|tobasco|tabasko
+hidalgo|hidelgo
+mexico state|edo mex|edo de mexico|mexico estado
+san luis potosi|san luis potosy|san louis potosi
+aguascalientes|aguas calientes|aguascaliente|aguascalentes
+coahuila|cohuila|coahulia|cuahuila
+California|kalifornia
+Texas|teksas
+Ontario|antario
+Alaska|elaska
+Hawaii|awaii
+Ohio|ohyo
+Georgia|jeorgia
+Colorado|kolorado
+Alberta|elberta
+Illinois|ilinoy

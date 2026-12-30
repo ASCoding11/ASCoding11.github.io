@@ -142,8 +142,6 @@ babirusa
 binturong
 bullet ant
 
-[deep]
-
 [add]
 # ---- more spellings for animals the list has
 monkey|monkeys
@@ -944,7 +942,6 @@ Archerfish
 Mudskipper
 Black ghost knifefish
 Clown knifefish
-Electric ray
 Motoro stingray
 Tiger stingray
 Polka dot stingray
@@ -1866,7 +1863,3 @@ Chocolate backed kingfisher
 African emerald cuckoo
 Congo bay owl
 Vermiculated fishing owl|fishing owl
-
-[drop]
-
-[show]

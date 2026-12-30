@@ -44,3 +44,8 @@ Bacalar
 Xochimilco
 Monte Alban
 Chapultepec Castle
+
+[add]
+Riviera Maya
+Akumal
+Cenote Ik Kil|cenote|cenotes

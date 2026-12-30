@@ -36,3 +36,13 @@ Weebill
 Vervain hummingbird
 Least sandpiper
 Spice finch
+
+[add]
+Chiffchaff
+Chaffinch
+Greenfinch
+Bullfinch
+Stonechat
+Blackcap
+Button quail
+Brown creeper|treecreeper

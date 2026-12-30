@@ -35,6 +35,8 @@ Cole Palmer
 Kaká
 Enzo Fernández
 --- 30
+Ronaldinho
+Jack Grealish
 
 [gem]
 Andrea Pirlo
@@ -43,3 +45,17 @@ Patrick Vieira
 Clarence Seedorf
 Park Ji-sung
 Yaya Touré
+
+[add]
+Bukayo Saka|saka
+Ronaldinho
+Luís Figo|figo
+David Silva
+Christian Eriksen|eriksen
+James Maddison|maddison
+Jack Grealish|grealish
+Ryan Mason|mount
+Chris Waddle|waddle
+Ella Toone
+Georgia Stanway
+Alexis Mac Allister|mac allister

@@ -1,6 +1,6 @@
 /*
  * The phone (RP.Phone). T, up on the d-pad or its button by the map brings it up from the corner; the city goes on behind it and you can
- * still walk and drive. Its home screen is our dial: the apps stand round it and turn to the lamp at the top.
+ * still walk and drive. Its home screen is our dial: the apps stand round it and turn to the lamp at the top. (Under a finger they stand in rows, with their names.)
  *
  *   RP.Phone.up · open(app) · close() · toggle()        apps: mail people jobs map camera news bank gear (and radio, once RP.Radio is there)
  *   RP.Phone.text('nell', 'Your bill is on the counter.', { p: { n: 3 }, quiet, who: 'mara' })    a message comes in (who: only on that one's phone)
@@ -159,7 +159,7 @@
   ];
 
   // ------------------------------------------------------------------ the apps, each a page of rows
-  var APPS = [['mail', 'Messages'], ['people', 'Contacts'], ['jobs', 'Jobs'], ['map', 'Map'], ['camera', 'Camera'], ['news', 'News'], ['bank', 'Bank'], ['gear', 'Settings']], ICON = { jobs: 'job' };
+  var APPS = [['mail', 'Messages'], ['people', 'Contacts'], ['jobs', 'Jobs'], ['map', 'Map'], ['camera', 'Camera'], ['news', 'News'], ['bank', 'Bank'], ['gear', 'Settings']], ICON = { jobs: 'job', radio: 'music' };
   var PAGE = {
     mail: function () {
       var by = {}, L = []; part(); S.msgs.forEach(function (m) { if (!mine(m)) return; if (!by[m.f]) L.push(by[m.f] = { f: m.f, n: 0 }); by[m.f].m = m; by[m.f].n += m.n ? 1 : 0; by[m.f].i = S.msgs.indexOf(m); }); L.sort(function (a, b) { return b.i - a.i; });
@@ -217,7 +217,7 @@
       function level(label, k, then) { return { t: t(label), bar: s[k], adj: function (d) { s[k] = M.clamp(Math.round((s[k] + d * 0.1) * 10) / 10, 0, 1); RP.saveSettings(); RP.emit('setting', k); then(); dirty = true; }, fn: function () { s[k] = s[k] > 0.05 ? 0 : 0.6; RP.saveSettings(); then(); dirty = true; } }; }
       return { title: 'Settings', rows: [level('Volume', 'volume', function () { RP.Audio.setVolume(s.volume); }), level('Music', 'music', function () { if (RP.Music && RP.Music.setVolume) RP.Music.setVolume(); }),
         pick('On the screen', 'hud', ['full', 'quiet', 'off'], ['Everything', 'Only what matters', 'Nothing']), pick('Small map', 'mapTurn', [true, false], ['Turns with you', 'North up']), pick('Distances', 'units', ['auto', 'mi', 'km'], ['Automatic', 'Miles', 'Kilometres']), pick('Arrows on the road', 'wayMarks', ['turns', 'all', 'off'], ['At turns', 'All the way', 'Off']),
-        pick('Subtitles', 'subtitles', [true, false], ['On', 'Off']), pick('Subtitle size', 'subSize', ['m', 'l', 'xl'], ['Normal', 'Large', 'Largest'])] };
+        pick('Subtitles', 'subtitles', [true, false], ['On', 'Off']), pick('Subtitle size', 'subSize', ['m', 'l', 'xl'], ['Normal', 'Large', 'Largest']), pick('Story scenes', 'scenes', ['full', 'short'], ['Watch them', 'Short version'])] };
     }
   };
   function acts(id) {
@@ -234,11 +234,11 @@
     if (id === 'map') { P.close(); RP.In.tap('map'); return; } stack = []; P.all = {}; P.page = null; if (id === 'camera') loadPics(); go(id); stack = [];
   }
   function draw() {
-    dirty = false; var h = !P.page; el.classList.toggle('home', h); $('tNow').textContent = clock(RP.Clock.h);
-    var hint = RP.touch && RP.In.lastDevice !== 'pad' ? '<button data-b="back">' + RP.Icons.svg('back') + esc(t(h ? 'Put it away' : 'Back')) + '</button>' : RP.In.lastDevice === 'pad' ? '<kbd>A</kbd><span>' + esc(t('Open')) + '</span><kbd>B</kbd><span>' + esc(t('Back')) + '</span>' : '<kbd>' + esc(t('Click')) + '</kbd><span>' + esc(t('Open')) + '</span><kbd>' + esc(t('Right click')) + '</kbd><span>' + esc(t('Back')) + '</span>'; $('tHelp').innerHTML = hint;
+    dirty = false; var h = !P.page, thumbs = !!RP.touch && RP.In.lastDevice !== 'pad'; el.classList.toggle('home', h); el.classList.toggle('thumbs', thumbs); $('tNow').textContent = clock(RP.Clock.h);   // (thumbs: the apps stand in rows with their names, and no row is marked)
+    var hint = thumbs ? '<button data-b="back">' + RP.Icons.svg('back') + esc(t(h ? 'Put it away' : 'Back')) + '</button>' : RP.In.lastDevice === 'pad' ? '<kbd>A</kbd><span>' + esc(t('Open')) + '</span><kbd>B</kbd><span>' + esc(t('Back')) + '</span>' : '<kbd>' + esc(t('Click')) + '</kbd><span>' + esc(t('Open')) + '</span><kbd>' + esc(t('Right click')) + '</kbd><span>' + esc(t('Back')) + '</span>'; $('tHelp').innerHTML = hint;
     if (h) {
       var list = apps(), n = list.length; home = (home + n) % n;
-      if (pageEl._home !== n + (es() ? 'e' : '')) { pageEl._home = n + (es() ? 'e' : ''); var tk = ''; for (var i = 0; i < 80; i++) tk += '<path d="M0-' + (i % 10 ? 118 : 114) + 'V-124" transform="rotate(' + i * 4.5 + ')"' + (i % 10 ? '' : ' class="ma"') + '/>'; pageEl.innerHTML = '<p class="big"></p><p class="day"></p><div class="ring"><svg viewBox="-128 -128 256 256"><g>' + tk + '</g><path class="ix" d="M-7-129H7L0-117z"/></svg>' + list.map(function (a, j) { return '<button class="app" data-i="' + j + '" tabindex="-1" aria-label="' + esc(t(a[1])) + '">' + RP.Icons.svg(ICON[a[0]] || a[0]) + '<em></em></button>'; }).join('') + '<div class="mid"><b></b><span></span></div></div>'; }
+      if (pageEl._home !== n + (es() ? 'e' : '')) { pageEl._home = n + (es() ? 'e' : ''); var tk = ''; for (var i = 0; i < 80; i++) tk += '<path d="M0-' + (i % 10 ? 118 : 114) + 'V-124" transform="rotate(' + i * 4.5 + ')"' + (i % 10 ? '' : ' class="ma"') + '/>'; pageEl.innerHTML = '<p class="big"></p><p class="day"></p><div class="ring"><svg viewBox="-128 -128 256 256"><g>' + tk + '</g><path class="ix" d="M-7-129H7L0-117z"/></svg>' + list.map(function (a, j) { return '<button class="app" data-i="' + j + '" tabindex="-1" aria-label="' + esc(t(a[1])) + '">' + RP.Icons.svg(ICON[a[0]] || a[0]) + '<small>' + esc(t(a[1])) + '</small><em></em></button>'; }).join('') + '<div class="mid"><b></b><span></span></div></div>'; }
       var q = pageEl.children, step = 360 / n, cur = list[home]; q[0].textContent = clock(RP.Clock.h).replace(/ [AP]M/, ''); q[1].textContent = t('Day {n}', { n: RP.Clock.day }) + ' · ' + t({ clear: 'Clear', cloud: 'Cloudy', cloudy: 'Cloudy', rain: 'Rain', storm: 'Storm', fog: 'Fog', snow: 'Snow', overcast: 'Overcast' }[RP.Weather && RP.Weather.name] || 'Clear');
       var want = -home * step; rot += M.wrap((want - rot) * Math.PI / 180) * 180 / Math.PI; pageEl.querySelector('g').style.transform = 'rotate(' + rot + 'deg)';
       pageEl.querySelectorAll('.app').forEach(function (b, j) { b.style.setProperty('--a', rot + j * step + 'deg'); b.classList.toggle('sel', j === home); var u = list[j][0] === 'mail' ? P.unread('mail') : list[j][0] === 'news' ? P.unread('news') : 0; b.lastChild.textContent = u || ''; });
@@ -248,7 +248,7 @@
     pageEl.innerHTML = '<h3' + (o.small ? ' class="small"' : '') + '>' + esc(o.raw || PAGE[P.page].length ? o.title : t(o.title)) + '</h3>' + (o.sub ? '<p class="under">' + esc(o.sub) + '</p>' : '') + '<div class="list">' + (o.html || '') + rows.map(function (r, i) {
       return (r.cap ? '<h4>' + esc(r.cap) + '</h4>' : '') + '<button tabindex="-1" class="lr' + (i === sel ? ' sel' : '') + (r.dim ? ' dim' : '') + (r.big ? ' head' : '') + (r.img ? ' ph' : '') + '" data-i="' + i + '">' + (r.img ? '<img alt="" src="' + r.img + '">' : r.face ? '<i class="face ' + esc(r.face) + '">' + (P.who[r.face] && P.who[r.face].icon && r.face !== 'odell' ? RP.Icons.svg(P.who[r.face].icon) : esc(r.t.charAt(0))) + '</i>' : r.icon ? '<i>' + RP.Icons.svg(r.icon) + '</i>' : '') + '<b>' + esc(r.t) + (r.dot ? '<u></u>' : '') + '</b>' + (r.r ? '<em' + (r.good ? ' class="good"' : '') + '>' + esc(r.r) + '</em>' : r.bar != null ? '<em class="bar"><i style="width:' + r.bar * 100 + '%"></i></em>' : r.medals && r.medals.length ? '<em class="md">' + r.medals.map(medal).join('') + '</em>' : r.sel ? '<em class="on">' + RP.Icons.svg('goal') + '</em>' : '') + (r.s ? '<span>' + esc(r.s) + '</span>' : '') + '</button>';
     }).join('') + (o.foot || '') + (!rows.length && o.none ? '<p class="none">' + esc(t(o.none)) + '</p>' : '') + '</div>' + (P.note ? '<p class="note">' + esc(t(P.note)) + '</p>' : '');
-    body = pageEl.querySelector('.list'); body.scrollTop = o.end && !keep ? 1e5 : keep; var at = body.querySelector('.sel'); if (at && !o.end) { var a = at.offsetTop - body.offsetTop, z = a + at.offsetHeight; if (sel === 0 && !o.raw) body.scrollTop = 0; else if (a < body.scrollTop) body.scrollTop = a - 8; else if (z > body.scrollTop + body.clientHeight) body.scrollTop = z - body.clientHeight + 8; }
+    body = pageEl.querySelector('.list'); body.scrollTop = o.end && !keep ? 1e5 : keep; var at = body.querySelector('.sel'); if (at && !o.end && !thumbs) { var a = at.offsetTop - body.offsetTop, z = a + at.offsetHeight; if (sel === 0 && !o.raw) body.scrollTop = 0; else if (a < body.scrollTop) body.scrollTop = a - 8; else if (z > body.scrollTop + body.clientHeight) body.scrollTop = z - body.clientHeight + 8; }
   }
   function apps() { return RP.Radio ? APPS.slice(0, 5).concat([['radio', 'Radio']], APPS.slice(5)) : APPS; }
   if (!PAGE.radio) PAGE.radio = function () {   // the stations of js/radio.js; they play in the car you are in
@@ -290,7 +290,7 @@
   var slow = 0;
   function frame(dt, sdt, on) {
     if (!on) { if (P.up) P.close(); return; } var p = G.player, I = RP.In, v = p.vehicle; if (I.take('phone') && !G.paused) P.toggle();
-    if (I.take('radio') && !G.paused && v && RP.Radio && !v.ty.water && !v.ty.two) RP.Radio.next(I.shift && I.lastDevice === 'kbm' ? -1 : 1);
+    if (I.take('radio') && !G.paused && v && RP.Radio && !v.ty.water && !v.ty.two) RP.Radio.turned = true, RP.Radio.next(I.shift && I.lastDevice === 'kbm' ? -1 : 1);
     if (I.take('horn') && !G.paused && v && !v.ty.water && !RP.Vehicles.horn) { RP.Audio.horn(v.pos, 0.45); RP.emit('horn', v); }   // (until js/vehicles.js has its own)
     if (pingT > 0 && (pingT -= dt) <= 0) $('ping').classList.remove('on');
     if (!P.up) return; if (G.paused || G.over || G.loading || !p.alive || p.locked) return P.close();

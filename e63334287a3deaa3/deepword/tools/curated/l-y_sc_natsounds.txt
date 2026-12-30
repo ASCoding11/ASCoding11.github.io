@@ -45,3 +45,12 @@ babbling brook
 grasshopper
 hail
 bullfrog
+
+[add]
+owl|owl hooting
+duck|duck quacking
+cow|cow mooing
+wolf howling|wolf howl
+wind|wind in the trees
+waves|ocean|sea waves
+river|running water

@@ -35,6 +35,13 @@ Despicable Me 2
 Spider-Man: Into the Spider-Verse
 Wonder
 --- 30
+Inception
+Joker
+Toy Story 4
+Deadpool
+Harry Potter and the Deathly Hallows – Part 2
+Skyfall
+It
 
 [gem]
 Hugo
@@ -43,3 +50,19 @@ Hidden Figures
 The Secret Life of Walter Mitty
 Moonrise Kingdom
 Super 8
+
+[add]
+Joker
+Skyfall
+Django Unchained
+The Wolf of Wall Street
+Deadpool
+Dunkirk
+Get Out
+It
+Parasite
+1917
+12 Years a Slave
+Mad Max: Fury Road|mad max fury road
+Ted
+Harry Potter and the Deathly Hallows – Part 2|harry potter and the deathly hallows

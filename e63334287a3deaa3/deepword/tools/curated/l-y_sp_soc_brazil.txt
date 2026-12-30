@@ -44,3 +44,14 @@ Bebeto
 Carlos Alberto
 Formiga
 Tostão
+
+[drop]
+andres dalessandro
+leonardo bittencourt
+lucas beltran
+edmilson junior
+lucas da cunha
+
+[add]
+Dani Alves|daniel alves
+Denílson de Oliveira|Denilson

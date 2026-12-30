@@ -1,0 +1,72 @@
+# Hail Mary: team plan
+
+`e63334287a3deaa3/hail-mary/` · agent `hail-mary` · notes `_docs/games/hail-mary.md` · how teams run: `.claude/skills/agent-team/SKILL.md`
+
+For the director (the main session), when a job on Hail Mary is big enough for a team. It covers the **whole game**: rules, looks, levels, sound, online play, controls, words, and the characters the computer plays. Pick the parts the job touches and leave the other seats empty. Written by `.claude/scripts/gen_game_agents.py` from the game's files, so edits here are replaced the next time it runs: change the script, or the game.
+
+## The parts of this game
+
+- **Rules and structure:** `index.html`. Taken by `hail-mary`, the game's own agent, with anything no other part claims.
+- **Sound and music:** inside `index.html`. Taken by a `builder`. Skills: `audio-design`.
+- **Online play:** inside `index.html`. Taken by a `builder`, and it waits for an owner. Rooms under `rooms/hm-<code>`; test with two windows in one private room.
+- **Controls, screens and phones:** inside `index.html`. Taken by a `builder`. Skills: `game-ui-ux`, `input-systems`.
+- **Looks: drawing, layout and effects:** inside `index.html`. Taken by a `builder`, under the design lead. Skills: `game-graphics`, `game-models`.
+
+Nearly all of it is one file, so two agents can't edit at once: the build lead gives `index.html` to one builder at a time, or gives each a worktree of their own and joins the parts.
+
+## Size
+
+- **Up to ten** when the job is a new mode or a major rebuild: Hail Mary is played live online, which the `agent-team` skill counts as intensive. Up to ten Haiku checkers on top.
+- **Up to four** for everything else, with up to three checkers.
+- A small fix, a text change or a question gets no team: `hail-mary` alone.
+
+## The team
+
+6 members, in three levels. The director is the main session; the members below are launched from the agents named, each with its entry here as its brief. Leave a seat empty when the job doesn't touch its part.
+
+```
+Director (the main session)
+├─ Build lead: The game, Online play
+└─ Quality lead: First-time player, Reviewer, checkers
+```
+
+**Build lead** (`build-lead`, Opus; answers to the director)
+- Plans the job, gives each file one owner, checks each part and hands the whole to the quality lead.
+- Nearly everything is in `index.html`, so it sets the order builders take the file in, or gives each a worktree.
+
+**Quality lead** (`quality-lead`, Fable; answers to the director, never the build lead)
+- Decides what proves the job, measures the game before anything changes, and says whether it passes.
+- The game has no tests yet, so the first thing it writes is one.
+
+**The game** (`hail-mary`, Sonnet; answers to the build lead)
+- Files: `index.html`.
+- Takes the rules and structure, and the parts without a seat of their own: sound and music; controls, screens and phones; looks.
+- Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
+
+**Online play** (`builder`, Sonnet; answers to the build lead)
+- Files: `index.html`, in turn with the others.
+- Done means: two windows in one private room stay in step, a guest joining late sees the same match, and what is sent keeps the form older pages expect. It waits for an owner before merging.
+
+**First-time player** (`builder`, Sonnet; answers to the quality lead)
+- Has not seen the work. Plays the finished game as a beginner on a phone and on a laptop and says where it is confusing, unfair or broken. Changes no files.
+
+**Reviewer** (`reviewer`, Opus; answers to the quality lead)
+- Has not seen the work. Reads the finished change last, against `CLAUDE.md` and this plan, and changes nothing.
+
+**Checkers** (`checker`, Haiku; answer to the quality lead): up to ten, started only for a check that is needed. They carry out checks a lead designed and never decide whether something passed: the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
+
+**For a job of four,** keep the build lead, the quality lead, `hail-mary` and the reviewer; the design lead takes the reviewer's place when looks, levels or words are the main thing.
+
+Each specialist is scored out of 100 by its own lead once its work is checked, and the lowest is cut at each review, as the `agent-team` skill says.
+
+## How to check it
+
+- It has no tests of its own yet. The quality lead writes what proves the change before anyone builds.
+- Serve the repo (`python3 -m http.server` from the root) and open `/e63334287a3deaa3/hail-mary/` at a laptop size, a phone upright and a phone sideways with touch on; no errors in the console.
+- Two windows in one private room: both see each other move smoothly, and a guest joining late sees the same match.
+
+## What waits for an owner
+
+A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: what is sent between players, rooms and hosts (prefix `hm`); saved data (`hm:`). Everything else merges once it is tested.
+
+Only the director commits, opens the one pull request and merges. `.claude/agents/hail-mary.md` has what must stay true.

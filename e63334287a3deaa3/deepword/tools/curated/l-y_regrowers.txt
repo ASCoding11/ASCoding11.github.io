@@ -43,3 +43,11 @@ Stick insect
 Sea squirt
 Stag
 Crayfish
+
+[add]
+Snail
+Centipede
+Shrimp|prawn
+Slow worm
+Tuatara
+Coral

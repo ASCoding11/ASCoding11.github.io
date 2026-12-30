@@ -636,7 +636,8 @@
         .replace('#include <color_fragment>', '#include <color_fragment>\n { float a = mesh_(vNt + 0.006 * sin(vNt.yx * 60.0), 0.034, 0.10), b = mesh_(vNt * mat2(0.82, 0.57, -0.57, 0.82) + 0.01 * sin(vNt.yx * 23.0), 0.041, 0.10); diffuseColor.rgb *= 0.26 + 1.3 * a + 0.65 * b * (1.0 - a); }');
     };
     net.customProgramCacheKey = function () { return 'net1'; };
-    return (MAT = { varnish: wood, net: net, trim: trim, trimOn: trimOn, tail: tail, tailOn: tailOn, lit: lit, glass: glass, seat: new T.MeshStandardMaterial({ color: RP.col('#6b3a20'), roughness: 0.5 }) });
+    var blur = []; for (var bi = 1; bi <= BLURS; bi++) { var bm = trimMat({ value: 0.04 }); bm.name = 'car-blur'; bm.transparent = true; bm.opacity = bi / BLURS; bm.depthWrite = false; bm.polygonOffset = true; bm.polygonOffsetFactor = bm.polygonOffsetUnits = -1; blur.push(bm); }
+    return (MAT = { varnish: wood, blur: blur, net: net, trim: trim, trimOn: trimOn, tail: tail, tailOn: tailOn, lit: lit, glass: glass, seat: new T.MeshStandardMaterial({ color: RP.col('#6b3a20'), roughness: 0.5 }) });
   };
   var PAINT = {};
   C.paint = function (hex) {
@@ -667,6 +668,27 @@
   function wheelGeo(type, side, D) {
     var k = 'w' + type + side + D; if (GEO[k]) return GEO[k]; var B = wheel(type, SPEC[type].R, SPEC[type].wide, D); if (side < 0) { B.mirror(); B.t = B.t.filter(function (q) { return q.m; }); } return (GEO[k] = D ? B.finish({ crease: 34 }).trim : B);
   }
+  // At speed the eye (and a film camera) sees no windows, slots or fins in a wheel, only a smooth ring of what they come to on
+  // average. BLUR: how many of them go round, the ring's shape [radius, out] in R and half widths, the metal they are cut in
+  // and how much of the way round is dark at a radius. C.blurOf(type, v): 0 sharp to BLURS all smooth, by how far a window
+  // gets towards the place of the next one in a sixtieth of a second.
+  var BLURS = 6, BLUR = {
+    spider: { n: 8, at: [[0.20, 0.84], [0.24, 0.826], [0.29, 0.804], [0.30, 0.80], [0.34, 0.76], [0.38, 0.72], [0.42, 0.68], [0.46, 0.64], [0.50, 0.60], [0.53, 0.553], [0.565, 0.50]], st: 'silver', dark: function (r) { var u = Math.abs(r - 0.41) / 0.111; return u >= 1 ? 0 : 8 / PI * 0.07 * (0.62 + 0.80 * (r - 0.30) / 0.22) / r * Math.pow(1 - Math.pow(u, 3.4), 1 / 3.4); } },
+    city: { n: 12, at: [[0.40, 0.50], [0.43, 0.476], [0.445, 0.465], [0.465, 0.446], [0.485, 0.43], [0.50, 0.417], [0.52, 0.40]], st: 'silver', dark: function (r) { var u = Math.abs(r - 0.465) / 0.03; return u >= 1 ? 0 : 12 / PI * 0.085 * Math.sqrt(1 - u * u); } },
+    berlina: { n: 24, at: [[0.24, 0.905], [0.30, 0.90], [0.38, 0.89], [0.48, 0.875], [0.565, 0.86]], st: 'silver', dark: function (r) { return 0.38; } }
+  };
+  C.blurOf = function (type, v) { var b = BLUR[type]; return b ? Math.round(BLURS * sstep(0.12, 0.5, Math.abs(v) / SPEC[type].R / 60 * b.n / (2 * PI))) : 0; };
+  function blurGeo(type, side, D) {
+    var k = 'b' + type + side + D; if (GEO[k]) return GEO[k]; var b = BLUR[type], R = SPEC[type].R, h = SPEC[type].wide / 2, B = new Bag();
+    B.turn(b.at.map(function (p) { return [p[0] * R, p[1] * h + 0.002]; }), D > 1 ? 26 : 16, 'trim', b.st); if (side < 0) { B.mirror(); B.t = B.t.filter(function (q) { return q.m; }); }
+    var g = B.finish({ crease: 60 }).trim, P = g.attributes.position, K = g.attributes.color, i; for (i = 0; i < P.count; i++) { var m = 1 - 0.97 * b.dark(Math.hypot(P.getY(i), P.getZ(i)) / R); K.setXYZ(i, K.getX(i) * m, K.getY(i) * m, K.getZ(i) * m); }
+    return (GEO[k] = g);
+  }
+  // the ring over each wheel, as strong as its speed asks for (nothing is drawn below a walking pace)
+  C.spinBlur = function (g, type, v) {
+    var k = C.blurOf(type, v), W = g.userData.wheels; if (g.userData.blur === k) return; g.userData.blur = k;
+    for (var i = 0; i < W.length; i++) if (W[i].blur) { W[i].blur.visible = k > 0; if (k) W[i].blur.material = C.mats().blur[k - 1]; }
+  };
   // what craft.js adds: MAKE[type](D) gives { bag, uv } for each level of detail
   var MAKE = C.MAKE = {};
   function geos(type, D) { var k = 'm' + type + D; if (!MAKE[type]) return shapes(type, D).geo; if (!GEO[k]) { var m = MAKE[type](D); GEO[k] = m.bag.finish({ uv: m.uv, crease: m.crease }); } return GEO[k]; }
@@ -678,7 +700,7 @@
     var D = near(), g = new T.Group(), G = geos(type, D), ty = RP.Vehicles.TYPES[type], Q = C.mats();
     Object.keys(G).forEach(function (k) { if (G[k]) g.add(g.userData[k] = mesh(G[k], matOf(k, hex))); });
     if (!GEO.steer) GEO.steer = steering().finish().trim; var sw = mesh(GEO.steer, Q.trim), se = ty.seat, yb = ty.open ? 0.70 : 0.78; if (ty.water) { sw.position.set(se[0], 0.72, se[2] + 0.5); sw.rotation.x = -0.5; } else { sw.position.set(se[0], yb, se[2] + 0.44); sw.rotation.x = -0.45; } g.add(sw); g.userData.wheel = sw;
-    g.userData.wheels = []; if (SPEC[type] && !MAKE[type]) wheelsAt(type).forEach(function (k) { var w = mesh(wheelGeo(type, k.side, D), Q.trim), spin = new T.Group(), piv = new T.Group(); spin.add(w); piv.position.set(k.x, k.y, k.z); piv.add(spin); g.add(piv); g.userData.wheels.push({ piv: piv, spin: spin, front: k.z > 0 }); });
+    g.userData.wheels = []; if (SPEC[type] && !MAKE[type]) wheelsAt(type).forEach(function (k) { var w = mesh(wheelGeo(type, k.side, D), Q.trim), spin = new T.Group(), piv = new T.Group(); spin.add(w); piv.position.set(k.x, k.y, k.z); piv.add(spin); g.add(piv); var bl = mesh(blurGeo(type, k.side, D), Q.blur[0]); bl.visible = false; piv.add(bl); g.userData.wheels.push({ piv: piv, spin: spin, blur: bl, front: k.z > 0 }); });
     return g;
   };
   // a car in use has its lamps on (they shine as much as the street lamps do); braking lights the tail

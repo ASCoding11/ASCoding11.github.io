@@ -133,6 +133,7 @@ def recess(R, x, z, yaw, kind, k=0):   # what is under one big arch: the wall RC
         for s in (-1, 1):
             if w: R.solid(s * (w / 2 + A_) / 2, 0, -.2, A_ - w / 2, BAL, .4, 0, 'stone')
         if not w and kind != 'staff': R.solid(0, 0, -.2, 2 * A_, BAL, .4, 0, 'stone')
+        if kind == 'staff': [R.solid((u0 + u1) / 2, y, -.2, u1 - u0, BAL - y, .4, 0, 'stone') for u0, u1, y in ((-A_, 1.9, 0), (2.9, A_, 0), (1.9, 2.9, 2.2))]   # (the little door is 2.4 to one side)
         courses(R, (A_, 0), (-A_, 0), .9, BAL - .7, .8, '#a3937a', .006) if not w else None
         if kind in ('plain', 'staff'):
             for x_, k_ in (((-3.9, 3), (3.9, 2)) if kind == 'plain' else ((3.9, 1),)): wallpic(R, poster(k_), x_, 2.5, 0, 1.7, 2.6, 0, size=(200, 306), key=f'po{k_}', off=.055); stone(R, x_, 1.08, .02, 1.9, 2.82, .03, '#2a241c', skip='n', bevel=0)

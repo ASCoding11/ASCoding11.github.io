@@ -74,7 +74,7 @@
   function vol() { var v = +RP.settings.music; return v > 0 ? Math.pow(Math.min(1, v), 1.5) * LOUD : 0; }
   // what the guards are up to: 0 none of them minds you, 1 suspicious or searching, 2 fighting or after you
   M.read = function () {
-    var G = RP.G, AL = RP.Alert, p = G.player, m = 0, i, g; if (!p) return 0;
+    var G = RP.G, AL = RP.Alert, p = G.player, m = 0, i, g; if (!p) return 0; if (RP.Cine.on) return RP.Cine.mood;
     if (AL.level > 0) m = G.time - AL.seenT < 5 ? 2 : 1;
     for (i = 0; i < G.guards.length && m < 2; i++) { g = G.guards[i]; if (!g.alive || g.pos.distanceToSquared(p.pos) > 8100) continue; if (g.state === 'combat' && g.sees) m = 2; else if (g.state === 'combat' || g.state === 'search' || g.state === 'suspicious') m = Math.max(m, 1); }
     return m;

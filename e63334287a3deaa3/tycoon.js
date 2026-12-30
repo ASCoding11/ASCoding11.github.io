@@ -57,6 +57,31 @@
  * (a clock set back gives 0). A game pays offline earnings once: it adds the reward, sets its own lastSeen to now and
  * saves straight away, so a reload finds nothing more to pay.
  *
+ * SOUND THAT COMES BACK. A phone takes a page's sound away in more ways than one: iPhones "interrupt" it (a call, Siri, the lock
+ * screen, another app), sometimes they say it runs while its clock stands still, and they only give it back inside a finished tap.
+ *   var snd = T.sound({ ctx: function () { return ctx; }, start: AU.start, quiet: function () { return adPlaying; } });
+ * looks after one game's AudioContext: start() is called on the first tap or key (it makes the context), the sound stops while the
+ * page is hidden, T.stale is true or quiet() says so, and it is asked for again when the page is back and at every tap until it
+ * really runs. Call snd.check() when what quiet() says has changed. A game never calls resume() or suspend() itself.
+ *
+ * ONE MIXER. All three games send their sound through the same desk, so they are equally loud and a slider does the same in each:
+ *   var mix = T.mix(ctx, { sfx: 2, music: 3, amb: 0.7 });   // how loud this game's own sounds have to be made: measured, see _docs/site/tycoon.md
+ * mix.sfx, mix.music and mix.amb are where the game plugs its sounds in; mix.set(sfx, music) takes the two sliders (0..1, squared, as
+ * ears hear it) and mix.mute(on) is over everything. mix.duck() dips the music for a big moment and lets it come back.
+ * mix.again(name, gap, thin) is asked before a sound that comes often: 0 = the last one is under `gap` seconds old, leave it out;
+ * otherwise how loud to play it. The more of them in the last second or so, the quieter each, down to 0.3, so forty workers are a
+ * murmur and not a wall; mix.bend is a slightly different pitch each time. A limiter at the end keeps any pile under full scale.
+ *
+ * TURNING THE PHONE. T.onSize(fn) runs fn on every resize, and looks again a few times after it: just after a turn an iPhone still
+ * gives the old width and height, and sends nothing when the right ones are there. T.low() is the one test for "the phone is
+ * held sideways": wider than high and at most 500 px high (the pages' own is (orientation:landscape) and (max-height:500px)),
+ * so a small phone held upright, whose browser leaves it 460 px or so, never gets the sideways layout. T.notch() gives the
+ * px the notch and the home bar take: { t, r, b, l }.
+ *
+ * HIDDEN THINGS (the 3D games). T.skipHidden(scene) stops three.js working out the place of everything that is hidden, every
+ * frame: in a late camp that is a third of 2,400 objects. They are placed again in the frame they show. Code that needs the
+ * place of a hidden object asks for it as always (getWorldPosition, localToWorld, updateMatrixWorld).
+ *
  * STEPPING. stepper(dt, fn) returns a function tick(realSeconds) that calls fn(dt) a whole number of times (at most
  * maxSteps per call, the rest dropped), so the economy runs the same at 20 or 144 frames a second.
  */
@@ -196,7 +221,7 @@
         try { s = JSON.stringify(obj); } catch (e) { return false; }
         try {
           var prev = st.getItem(key);
-          if (prev && parse(prev)) st.setItem(key + ':bak', prev);
+          if (prev && parse(prev)) try { st.setItem(key + ':bak', prev); } catch (e) { st.removeItem(key + ':bak'); }   // no room for two: the save itself comes first
           st.setItem(key, s);
           api.ok = true; return true;
         } catch (e) { api.ok = false; return false; }
@@ -255,7 +280,118 @@
       a.map(function (e) { return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0"><span>' + L('{d} · {m} earned', { d: day(e.at), m: T.money(e.m) }) + '</span><button type="button" class="' + (cls || '') + '" data-old="' + e.id + '" style="flex:none" data-no-ad-refresh>' + L('Bring it back') + '</button></div>'; }).join('');
   };
 
+  // ---- sound that comes back, and turning the phone (see the top)
+  T.sound = function (o) {
+    var doc = root.document, stuck = false, look = 0, later = [];
+    function quiet() { return !!(T.stale || doc.hidden || (o.quiet && o.quiet())); }
+    function ask(c, how) { try { var p = c[how](); if (p && p.catch) p.catch(function () {}); return p; } catch (e) { return null; } }
+    // it says it runs, but does its clock move? If not, stop and start it: now, and again inside the next tap
+    function watch(c) {
+      if (look) return;
+      var t = c.currentTime;
+      look = setTimeout(function () {
+        look = 0; if (o.ctx() !== c || c.state !== 'running' || quiet()) return;
+        stuck = c.currentTime === t; if (stuck) kick(c);
+      }, 700);
+    }
+    function kick(c) { var p = ask(c, 'suspend'); if (p && p.then) p.then(function () { if (!quiet()) ask(c, 'resume'); }, function () {}); else ask(c, 'resume'); }
+    function check(tap) {
+      var c = o.ctx();
+      if (!c) { if (tap === true && !quiet() && o.start) { o.start(); c = o.ctx(); } if (!c) return; }
+      if (c.state === 'closed') return;
+      if (quiet()) { if (c.state === 'running') ask(c, 'suspend'); return; }
+      if (c.state !== 'running') ask(c, 'resume');
+      else if (stuck && tap === true) { stuck = false; kick(c); }
+      watch(c);
+    }
+    function back() { later.forEach(clearTimeout); check(); later = doc.hidden ? [] : [300, 1200].map(function (ms) { return setTimeout(check, ms); }); }
+    function tap() { check(true); }
+    ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (k) { root.addEventListener(k, tap, { capture: true, passive: true }); });
+    doc.addEventListener('visibilitychange', back);
+    ['pageshow', 'focus'].forEach(function (k) { root.addEventListener(k, back); });
+    return { check: function () { check(); }, tap: tap };
+  };
+  T.mix = function (ctx, o) {
+    function bus(to, v) { var g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; }
+    var out = bus(ctx.destination, 1), trim = bus(out, 0.84), lim = ctx.createDynamicsCompressor(), heard = {}, duckT = -9;
+    lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12; lim.connect(trim);
+    var dip = bus(lim, 1), m = { sfx: bus(lim, 0), music: bus(dip, 0), amb: bus(lim, 0), bend: 1 };
+    function to(g, v, s) { g.gain.setTargetAtTime(v, ctx.currentTime, s); }
+    m.set = function (sfx, music) { to(m.sfx, sfx * sfx * (o.sfx || 1), 0.03); to(m.amb, sfx * sfx * (o.amb || 0), 0.1); to(m.music, music * music * (o.music || 1), 0.2); };
+    m.mute = function (on) { to(out, on ? 0 : 1, 0.02); };
+    m.duck = function () {
+      var t = ctx.currentTime, g = dip.gain; if (t - duckT < 0.3) return; duckT = t;
+      g.cancelScheduledValues(t); g.setTargetAtTime(0.35, t, 0.04); g.setTargetAtTime(1, t + 0.9, 0.35);
+    };
+    m.again = function (name, gap, thin) {
+      var t = ctx.currentTime, h = heard[name] || (heard[name] = { t: -99, n: 0 }), dt = t - h.t; if (dt < gap) return 0;
+      h.n = h.n * Math.exp(-dt / 1.2) + 1; h.t = t; m.bend = Math.pow(2, (Math.random() - 0.5) / 18);
+      return Math.max(0.3, 1 / (1 + (thin || 0) * (h.n - 1))) * (0.85 + Math.random() * 0.3);
+    };
+    return m;
+  };
+  T.low = function () { return root.innerHeight <= 500 && root.innerWidth > root.innerHeight; };
+  T.skipHidden = function (scene) {
+    var plain = Object.getPrototypeOf(Object.getPrototypeOf(scene)).updateMatrixWorld;   // Object3D's own, and what cameras and skins add to it stays theirs
+    function walk(o, force) {
+      if (o.matrixAutoUpdate) o.updateMatrix();
+      if (o.matrixWorldNeedsUpdate || force) {
+        if (o.matrixWorldAutoUpdate === true) { if (o.parent) o.matrixWorld.multiplyMatrices(o.parent.matrixWorld, o.matrix); else o.matrixWorld.copy(o.matrix); }
+        o.matrixWorldNeedsUpdate = false; force = true;
+      }
+      for (var c = o.children, i = 0, n = c.length; i < n; i++) if (c[i].visible) { if (c[i].updateMatrixWorld === plain) walk(c[i], force); else c[i].updateMatrixWorld(force); }
+    }
+    // the scene places itself anew every frame, so everything under it is worked out anew too: nothing that comes back is ever in an old place
+    scene.matrixAutoUpdate = true; scene.updateMatrixWorld = function (force) { walk(scene, force); };
+  };
+  // Every material in the scene made ready at once, so turning round for the first time never stops the picture while the
+  // graphics card builds one. Hidden things count too. Two that the shadows use can't be asked for that way: the one for
+  // things with a picture on them (signs, posters) and the one for many of a thing drawn at once (piles, crowds). So two
+  // specks under the ground cast one shadow each. Their materials are kept: throwing them away would throw away what they
+  // made ready.
+  var specks = null;
+  T.warm = function (THREE, renderer, scene, camera) {
+    try {
+      if (renderer.shadowMap.enabled && !specks) {
+        var tx = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), geo = new THREE.PlaneGeometry(1e-4, 1e-4); tx.needsUpdate = true;
+        specks = [new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tx })), new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), 1)];
+        specks[0].customDepthMaterial = new THREE.MeshDepthMaterial({ map: tx });
+        specks.forEach(function (s) {
+          s.castShadow = true; s.frustumCulled = false; s.position.y = -50;
+          s.onAfterShadow = function () { setTimeout(function () { scene.remove(s); }, 0); };
+          scene.add(s);
+        });
+      }
+      renderer.compile(scene, camera);
+    } catch (e) {}
+  };
+  var notchEl = null;
+  T.notch = function () {
+    var doc = root.document, k = 'env(safe-area-inset-';
+    if (!notchEl) { notchEl = doc.createElement('div'); notchEl.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:' + k + 'top) ' + k + 'right) ' + k + 'bottom) ' + k + 'left)'; }
+    if (!notchEl.parentNode && doc.body) doc.body.appendChild(notchEl);
+    var c = root.getComputedStyle(notchEl), n = function (v) { return parseFloat(v) || 0; };
+    return { t: n(c.paddingTop), r: n(c.paddingRight), b: n(c.paddingBottom), l: n(c.paddingLeft) };
+  };
+  T.onSize = function (fn) {
+    var w = root.innerWidth, h = root.innerHeight, later = [];
+    function run() { w = root.innerWidth; h = root.innerHeight; fn(); }
+    function look() { if (root.innerWidth !== w || root.innerHeight !== h) run(); }
+    function again() { later.forEach(clearTimeout); later = [100, 300, 700, 1500].map(function (ms) { return setTimeout(look, ms); }); }
+    root.addEventListener('resize', function () { run(); again(); });
+    ['orientationchange', 'pageshow'].forEach(function (k) { root.addEventListener(k, function () { look(); again(); }); });
+    if (root.visualViewport && root.visualViewport.addEventListener) root.visualViewport.addEventListener('resize', look);
+  };
+
   // ---- one tab at a time (see the top)
+  // The phone took the graphics away (a page left in the background, short of memory). three.js draws again by itself when they are
+  // given back; what was painted only on the graphics card (Garage's reflections) is not, so `fresh` loads the page again, saved. Not back after
+  // six seconds of somebody looking at the page: the page is loaded again too, once a minute at most.
+  T.watchGL = function (canvas, save, fresh) {
+    var iv = 0, again = function () { var at = 0; try { at = +sessionStorage.getItem('tycoon:gl') || 0; sessionStorage.setItem('tycoon:gl', String(Date.now())); } catch (e) {} if (Date.now() - at < 60000) return; save(); location.reload(); };
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); save(); var n = 0; clearInterval(iv); iv = setInterval(function () { if (document.hidden || ++n < 12) return; clearInterval(iv); again(); }, 500); });
+    canvas.addEventListener('webglcontextrestored', function () { clearInterval(iv); if (fresh) again(); });
+  };
   T.oneTab = function (store, onStale) {
     var tabKey = store.key + ':tab', me = Date.now().toString(36) + Math.random().toString(36).slice(2, 10), st = ls(), write = store.save, stale = false;
     try { st.setItem(tabKey, me); if (st.getItem(tabKey) !== me) return false; } catch (e) { return false; }   // blocked or full: nothing to guard
@@ -344,6 +480,62 @@
         if (e) e.focus({ preventScroll: true });
       }
     };
+  };
+
+  /* A laptop's trackpad sends its gestures as wheel events. T.trackpad() keeps two of them in the game: a pinch would zoom the whole
+     page, and a sideways swipe would send the browser back, out of the game. A row that really scrolls sideways still does, and phones
+     are left alone. Call it once everything is loaded. */
+  T.canSide = function (el, dx) {
+    for (; el && el.nodeType === 1; el = el.parentNode) {
+      var room = el.scrollWidth - el.clientWidth;
+      if (room > 1 && /auto|scroll/.test(root.getComputedStyle(el).overflowX) && (dx > 0 ? el.scrollLeft < room - 1 : el.scrollLeft > 0)) return true;
+    }
+    return false;
+  };
+  T.trackpad = function () {
+    var doc = root.document; if (!doc || (root.matchMedia && !root.matchMedia('(any-pointer:fine)').matches)) return;
+    function stop(e) { if (e.cancelable) e.preventDefault(); }
+    root.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !T.canSide(e.target, e.deltaX))) stop(e);
+    }, { passive: false });
+    if (!('ontouchend' in doc)) ['gesturestart', 'gesturechange'].forEach(function (k) { doc.addEventListener(k, stop, { passive: false }); });   // (Safari's own pinch)
+    doc.documentElement.style.overscrollBehaviorX = 'none';
+  };
+  /* A letter pressed with Cmd (or Ctrl) is the browser's: Cmd+C copies. T.combo(e) says so, and a game leaves that key alone. A Mac also
+     never says that a letter was let go while Cmd is down, so a walking key would stay down for ever: T.cmdKey(fn) runs fn, the game's
+     own "let go of every key", when Cmd goes down and when it comes up. */
+  T.combo = function (e) { return !!(e.metaKey || e.ctrlKey); };
+  T.cmdKey = function (fn) {
+    ['keydown', 'keyup'].forEach(function (k) { root.addEventListener(k, function (e) { if (e.key === 'Meta' || e.key === 'OS') fn(); }, true); });
+  };
+  /* Which letter was pressed. `used` holds the letters the game reads ('wasde'). A letter it does not read counts by its place, named as on
+     a US keyboard: W, A, S and D stay side by side on a French keyboard (where they are Z, Q, S and D) and on a Russian one, and a Mac's
+     Option, which turns W into another sign, cannot leave a walking key down. Every other key comes back as e.key, in small letters. */
+  T.letter = function (e, used) {
+    var k = String(e.key || '').toLowerCase(), at = /^Key([A-Z])$/.exec(e.code || '');
+    if (k.length === 1 && used.indexOf(k) >= 0) return k;
+    at = at ? at[1].toLowerCase() : '';
+    return at && used.indexOf(at) >= 0 ? at : k;
+  };
+  /* How much a wheel event zooms (over 1 = further away). A mouse's notch is about 10%, as ever; a trackpad sends dozens of tiny steps a
+     second, so each one counts for its size, and a pinch (ctrlKey) for more. */
+  T.zoomBy = function (e) {
+    var d = (+e.deltaY || 0) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1) * (e.ctrlKey ? 0.01 : 0.00095);
+    return Math.exp(Math.max(-0.115, Math.min(0.115, d)));
+  };
+  /* The names a screen reader says (aria-label) and the hints (title) of buttons inside data-noi18n, which lang.js leaves alone because
+     the words on them change all the time. Names a game puts together itself are left as they are. Call it once everything is loaded. */
+  T.labels = function () {
+    var doc = root.document, B = root.BackRoomLang; if (!doc || !B) return;
+    function all() {
+      Array.prototype.forEach.call(doc.querySelectorAll('[data-noi18n][aria-label],[data-noi18n][title],[data-noi18n] [aria-label],[data-noi18n] [title]'), function (e) {
+        ['aria-label', 'title'].forEach(function (k) {
+          var v = e.getAttribute(k), was = e['_en-' + k]; if (!v || (e.closest('.brlb-ranked,.lng-opts,[class^=brlb]'))) return;
+          var en = was && was[1] === v ? was[0] : v, now = B.t(en); e['_en-' + k] = [en, now]; if (now !== v) e.setAttribute(k, now);
+        });
+      });
+    }
+    all(); doc.addEventListener('backroom:lang', function () { setTimeout(all, 0); });
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = T;

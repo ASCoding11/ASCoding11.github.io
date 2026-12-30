@@ -50,3 +50,19 @@ Diya lamp
 Moai
 Matryoshka dolls
 Oden
+
+[add]
+Ball
+Water pistol|gun|squirt gun
+Beer|beer mug|pint|pint of beer
+Wine glass|wine|glass of wine
+Champagne|champagne bottle
+Face with tears of joy|crying laughing
+Hamburger|burger
+Airplane|plane
+Clapping hands|clapping
+Eggplant|aubergine
+Police officer|policeman
+Check mark|tick
+Teacup without handle|cup of tea
+Heart|love heart

@@ -35,6 +35,11 @@ Ninjas in Pyjamas
 Edward Gaming
 Golden Guardians
 --- 30
+Team Spirit
+Virtus.pro
+OG
+FURIA
+KT Rolster
 
 [gem]
 Rogue
@@ -43,5 +48,252 @@ San Francisco Shock
 Boston Uprising
 Mousesports
 Karmine Corp
-KT Rolster
 Team Secret
+
+[add]
+Fluxo
+Vivo Keyd|vivo keyd stars|keyd stars
+INTZ|intz esports
+Imperial Esports
+Sharks Esports
+9z Team|9z
+Estral Esports
+Six Karma
+Rainbow7
+Infinity Esports
+All Knights
+Movistar R7
+Team Aze
+9INE|nine
+Into the Breach
+Aurora Gaming|aurora
+B8
+Parivision
+1win
+Zero Tenacity
+Sangal
+Endpoint
+Copenhagen Flames
+Sprout
+OpTic Texas
+Boston Breach
+Carolina Royal Ravens
+Los Angeles Guerrillas|la guerrillas
+Miami Heretics
+Vegas Falcons
+Riyadh Falcons
+Trace Esports
+Dragon Ranger Gaming
+Titan Esports Club
+Wolves Esports|wolves
+Xi Lai Gaming
+Rex Regum Qeon|rrq
+BOOM Esports
+2Game Esports
+Xtreme Gaming
+Azure Ray
+Nigma Galaxy
+Quest Esports
+Thunder Awaken
+Blacklist International
+TNC Predator
+Execration
+Mineski
+Team Aster
+EHOME
+Keen Gaming
+CDEC Gaming
+Bigetron|bigetron alpha
+Aura Fire
+Alter Ego
+Bren Esports|ap bren
+Smart Omega
+Nexplay
+Todak
+Selangor Red Giants
+SAW
+ECSTATIC
+GamerLegion
+Lynn Vision
+Bad News Eagles
+Team EnVyUs|envyus
+iBUYPOWER
+Team Kinguin
+Penta Sports
+Team X
+Copenhagen Wolves
+Team Impulse
+Enemy Esports
+Team Dragon Knights
+SK Telecom T1|skt|skt t1
+Najin Sword
+Najin Shield
+CJ Entus
+Azubu Frost
+MVP Ozone
+Longzhu Gaming
+Kingzone DragonX
+Afreeca Freecs
+Sandbox Gaming|liiv sandbox
+Snake Esports
+Suning|suning gaming
+eStar Gaming|estar
+Dominus Esports
+Moscow Five
+Team Roccat
+Giants Gaming|giants
+Los Ratones
+Sengoku Gaming
+Crest Gaming
+V3 Esports
+Unsold Stuff Gaming
+SoftBank Hawks gaming
+Saigon Buffalo
+Team Whales
+Vikings Esports
+Cerberus Esports
+Dire Wolves
+Avant Gaming
+Kabum Esports|kabum
+Los Grandes
+XTEN
+Lyon Gaming
+Kaos Latin Gamers
+1907 Fenerbahce|fenerbahce esports
+Besiktas Esports|beşiktaş esports
+Dark Passage
+Royal Bandits
+Vega Squadron
+M19
+Outsiders
+forZe|forze
+Rise Nation
+Team Kaliber
+OverActive Media
+Danawa e-sports|danawa
+17 Gaming
+Tianba
+Lazarus Esports
+ROX Tigers|rox tigers
+Clan Mystik
+Team 3D
+mTw|mortal teamwork
+Meet Your Makers
+Fnatic MSI
+Team Coolermaster
+Phoenix1|p1
+Immortals Gaming Club
+mousesports|mouz
+Monte|monte esports
+North|north esports
+Entity|entity gaming
+Titan|team titan
+Elevate
+Liberty Esports
+Mammoth Esports
+Movistar Riders
+Denial Esports|denial
+The Guard
+Fokus
+Tempo Storm|tempostorm
+Mindfreak
+Rebels Gaming
+Parabellum Esports|parabellum
+Samsung White
+Samsung Blue
+DRX|longzhu
+Red Reserve
+Obey Alliance
+SoaR Gaming|soar
+Andbox
+Kungarna
+Method
+Team Reciprocity|reciprocity
+Grayhound Gaming|grayhound
+x6tence
+Entropiq
+SINNERS|sinners esports
+eSuba
+Chaos Esports Club|chaos
+Extremum
+Nouns|nouns esports
+Team Singularity|singularity
+Tricked Esport|tricked
+Illuminar Gaming|illuminar
+Izako Boars
+Acend
+Team Vikings
+NUTURN Gaming|nuturn
+Vision Strikers
+FULL SENSE
+TSM|team solomid|team solo mid|solomid|solo mid|tsm ftx
+MIBR|made in brazil
+Complexity|complexity gaming
+Misfits|misfits gaming
+Gambit Esports|gambit gaming|gambit
+Gen.G|gen g league of legends|gen g esports
+DarkZero|darkzero esports
+SBENU|sbenu korea
+Minnesota Røkkr|minnesota rokkr|rokkr
+Cloud9|cloud9 league of legends|c9|cloud nine|cloud 9
+Bilibili Gaming|bilibili
+Leviatán|leviathan
+KRÜ Esports|kru
+Los Angeles Gladiators|la gladiators
+Los Angeles Valiant|la valiant
+Moist Esports|moist
+Tundra Esports|tundra
+ZETA DIVISION|zeta
+Detonation FocusMe|detonation
+ENVY|nv
+Panda Global|panda
+FC Schalke 04 Esports|schalke 04|schalke
+Susquehanna Soniqs|soniqs|susquehanna
+Oxygen Esports|oxygen
+KT Rolster|rolster|kt
+Hanwha Life Esports|hanwha life
+Dplus KIA|kia|damwon kia|dk
+Nongshim RedForce|nongshim
+LNG Esports|lng
+Weibo Gaming|weibo
+ahq eSports Club|ahq
+Misfits|msf|team misfits
+Complexity|col
+FaZe Clan|phase clan
+100 Thieves|one hundred thieves
+T1|t one|t1 esports
+Cloud9|cloud9 esports
+OpTic Gaming|optic esports
+G2 Esports|g two|g2 gaming
+Team Liquid|tl|liquid esports
+Evil Geniuses|evil genious|evil geniuses esports|evil genuis
+Natus Vincere|na vi esports
+Ghost Gaming|ghost esports
+Gen.G|jen g
+Luminosity Gaming|lg|luminosity esports
+XSET|xset esports|xset gaming
+DRX|drx esports
+LOUD|loud esports|loud gg|lowd|team loud
+Astralis|astralis esports
+Complexity|complexity esports|complexity stars
+Atlanta FaZe|atl faze|atlanta phase|atlanta faze clan
+Spacestation Gaming|space station esports|spacestation esports
+Counter Logic Gaming|counter logic|counterlogic
+Ninjas in Pyjamas|ninjas in pjs
+Edward Gaming|edward esports
+Team Spirit|spirit
+Virtus.pro|vp|virtus
+
+[drop]
+team solomid
+made in brazil
+complexity gaming
+misfits gaming
+geng league of legends
+darkzero esports
+sbenu korea
+minnesota rokkr
+cloud9 league of legends
+eleague
+faceit
+esports federation of ukraine

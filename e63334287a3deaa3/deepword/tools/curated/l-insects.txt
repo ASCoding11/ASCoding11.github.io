@@ -172,8 +172,6 @@ owlfly
 dead leaf butterfly
 weta
 
-[deep]
-
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Eastern dobsonfly
@@ -200,6 +198,8 @@ kissing bugs|kissing bug
 greenbottle|green bottle
 thrips|thrip
 botfly|bot fly|gadfly
+aphid|greenfly
+head louse|head lice
 
 [drop]
 # The crane fly's names were hung on the mayfly: they go back to the crane fly under [add].
@@ -258,5 +258,3 @@ old lady
 elf
 streamer
 pugs
-
-[show]

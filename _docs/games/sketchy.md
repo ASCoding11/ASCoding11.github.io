@@ -10,7 +10,7 @@ page (prefix `sk` in the home page's invite list; the game's Invite buttons copy
 Back Room games, so a shared link doesn't show the Back Room's folder), a phone row (`m/thumbs/sketchy.jpg`), the
 typed address ascoding11.com/sketchy, `stats.js` for play time with `data-board="off"` (no Leaderboards entry yet:
 adding one means a `leaderboard.js` entry and a `miles.js` badge), the analytics tracker as `sketchy`, and the Back
-Room card's Spanish in `es.js`; the game page itself is English only). An original draw-and-guess party game for 2
+Room card's Spanish and the game page's own in `es.js`; the words to draw and guess stay in English in both languages, so one room can mix them). An original draw-and-guess party game for 2
 to 12 players: each turn one player (the artist) picks one of a few words and draws it, and everyone else types
 guesses into the chat; guessing sooner scores more, and the artist scores for every player who gets it.
 
@@ -45,7 +45,8 @@ chat. Clicking a player offers **Mute** (only for you) and **Vote to kick** (out
 and at least 2, vote; the host of a private room can kick straight away); a kicked player is sent to the menu and
 can't rejoin that room from the same tab for 15 minutes.
 
-**Chat filter:** every line is cleaned before it is sent and again when it arrives (`Censor` in the page): rude
+**Chat filter:** every line is cleaned before it is sent and again when it arrives (`Censor` in the page), and an
+artist's word that doesn't pass it is not used (`pickOf`; one is picked for them when the 15 s are up): rude
 words are starred out using the name filter's list plus chat words (ROT13, like `namefilter.js`; WORST words found
 anywhere in a word or spelled out a letter at a time, WORDS at the start of a word, EXACT only as a whole word, with
 a SAFE list for ordinary words such as grape, peacock and spicy), and links, emails and phone numbers are replaced;
@@ -62,7 +63,12 @@ they guessed it, `vk` who they vote to kick, `vt` `<turn>:<1|-1>` thumbs, and fo
 as `gt` (its turn) and `g0`…`g7`, pieces of up to 3,800 characters. The host also writes `rs`, the room state as
 JSON (phase, settings, deck seed, round, turn, artist, turn order, end time, scores, who guessed when, last turn's
 points, kicked players), and `he`, its term; when the host leaves, the player there longest carries on from the last
-state with a higher term. Guests rebuild every state with `cleanRS` and every node with `cleanNode` (known fields
+state with a higher term. A page picks a host and runs the game only while it is in touch with the database
+(`Net.inTouch`: something it sent was answered in the last 8 s). When the artist, or the only other player, locks their
+phone or drops, the game waits 15 s for them (`gone`, `AWAY_MS`); **Leave** writes `bye: 1` just before the entry goes,
+and that counts at once. An artist who reloads while drawing no longer has the word or the picture, so their turn
+ends (`artistGone`); one who reloads while still choosing a word carries on. A page the browser puts aside and shows
+again (Back, Forward) reloads, with its room filled in on the menu. The time in `gk` is the guesser's own; the host takes it as at most 4 s before the guess reached it. Guests rebuild every state with `cleanRS` and every node with `cleanNode` (known fields
 only, ids checked, numbers clamped), so a new field must be added there. Nothing is kept after a room empties (each
 node goes on disconnect); it keeps only the name, face, last room code and sound setting in this browser (`sketchy:`
 keys).
@@ -103,3 +109,9 @@ is worn; read in `cleanNode`), and the picture wears the frame and brush of whoe
 `window.__sk` exists only in automated browsers. Not on the game relay and doesn't use `netsmooth.js`: nothing moves
 except the drawing, which is replayed exactly. It doesn't load `gamechat.js`, because the game has its own chat and
 the party feed would sit over the player list.
+
+**The phone's keyboard:** `seenBox()` says how tall the part you can see is. Android makes the page shorter while you type
+and an iPhone only covers it; either way `layout()` keeps the upright layout and sizes `#game` to what is left.
+
+**Sideways with the keyboard open (December 2026):** while guessing, `layout()` lets the picture shrink to 100 px wide, so all
+of it shows above the keyboard. Under 190 px (`#stage.tiny`) the thumbs are hidden until the keyboard closes.

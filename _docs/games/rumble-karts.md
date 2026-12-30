@@ -11,8 +11,9 @@ or an invite's) is the room. Rooms hold up to 12 karts (`MAX_ROOM`): a full code
 (`n, c, x, z, h, s, st, hp, sh, tb, sp, gv, fz, gh, tn, d, sc, sm, sr, ts`), 20 times a second while anything
 changes; other karts are drawn from a short history of those updates (`applySnapshot`/`updateRemote`, the same idea
 as `netsmooth.js`). There is no host: the round record `rooms/<code>/round` (`{id, ends, st, m, w}`) is written with
-transactions by whoever notices it has run out, and the round number picks the map, the special drops and the zone
-spots. Everything else goes through `rooms/<code>/events/<push>` (removed after 5 s): shots, throws and hits. The
+transactions by whoever notices it has run out (or that it could never end, `roundOver`), and the round number picks the map, the special drops and the zone
+spots. Everything else goes through `rooms/<code>/events/<push>` (removed after 5 s by whoever sent it, or after 20 s by the
+first player by id if the sender has gone, `Net.sweep`): shots, throws and hits. The
 shooter's computer decides what a rocket, blaster, boomerang, buffalo or tornado hit and sends a `hit` event, but
 only the victim's own computer applies damage to its kart and reports the wreck with a `kill` event (which is what
 credits the attacker), so no computer can hurt a kart it doesn't own. Practice vs bots runs the same code offline
@@ -30,11 +31,24 @@ within reach of a living attacker) and answers `whh` (caught: every computer lif
 stamp for 1.2 s with three cracks, then slams it down, and the target's computer wrecks its own kart with weapon
 `whip`, so the attacker gets the wreck like any other; if another computer hears of the wreck before its own lift
 has finished, it slams the kart down there and then) or `whm` (missed: the whip cracks at empty air). Bots use both
-with the same rules and will Warp or Ghost out of a wind-up if they happen to hold one. Kill-feed text for the two
+with the same rules and will Warp or Ghost out of a wind-up if they happen to hold one. A bot only looses
+the Gandiva with a clear line to its target, or after holding it for 16 s. Kill-feed text for the two
 reads "got creamed by" and "got whipped by". Nothing is stored between sessions except the driver name, paint, last
 room, mode and sound setting in the browser; the Leaderboards get play time, wrecks and wins through `stats.js`. On
-touch screens it shows a stick and a Fire button; `window.__rumble` exposes the game's objects for debugging and
-tests.
+touch screens it shows a stick and a Fire button; in automated browsers `window.__rumble` exposes the game's objects
+for tests.
+
+**Pause (December 2026):** Esc, or the Pause chip (`#bPause`, "Menu" online), opens `#pause` with Resume and Leave match
+(`setPause`; `menuUp`). Against the bots it is a real pause (`halted()`): `frame()` draws the same picture and runs no steps,
+`holdClock` stops `Net.now()` and the AudioContext is suspended, so the clock, karts, shots, respawn and power-up timers, the
+results countdown and the sounds all wait. In an online room nothing stops, even alone: the card opens over the running round,
+your own kart gets no input (it rolls to a stop) and can still be hit; what is sent to the room is as before. Esc again
+resumes; while the card is up the game takes no keys but Esc and mute, so Tab, Enter and Space work its buttons. Keys and the
+stick are let go when it opens and closes, and leaving the match closes it. Game timers must stay on `Net.now()` or `dt`: a
+timer on `Date.now()`, `performance.now()` or `setTimeout` would not wait for the pause.
+
+**Leaving the app (December 2026):** `Net.now()` also stands still in practice while the page is hidden and leaves that time
+out afterwards: the round's clock carries on where it was (and a paused round stays paused). Online keeps the server's clock.
 
 **How it is drawn** (looks only; none of it is sent to the room): each map's `look` has a `dome` entry that
 `buildSky` turns into two unlit meshes, a sky dome (a painted fade from deep sky to haze with clouds and the sun,
@@ -58,6 +72,12 @@ change in `props.js` never changes the game. The game writes its colours straigh
 false. An ordinary explosion (`explodeFX` with the default colours) also sends a ring along the floor and leaves a
 scorch mark for 5 s. On an upright phone the item box and armour bar sit at the bottom right so they clear the
 stick.
+
+**On a touch screen** (`body.touch`, looks only): one notice at a time. The big message (`#banner`) hides the hint, the
+weapon tip, the zone arrow and the next weapon until it goes, and the tip's time only starts then (`tipT` in
+`updateHud`). When a round is over the card sits above the stick and Fire, Leave and Sound move to the bottom left, and
+a sideways phone lists the results in two columns. Sideways, the timer sits at 40% so the wreck messages fit between it
+and the map, and Leave and Sound are under the map.
 
 **Turkey Week** (`../events.js`, November 15 to 21, 2026): **Turkey Week** (`../events.js`, November 15 to 26,
 2026): every kart is drawn as a turkey on wheels (`turkeyParts`, `dressKart`): the usual body (`parts.shellG`) is
@@ -103,3 +123,12 @@ per 1.2 s; older pages ignore it). In practice the bots wear random Garage looks
 banners, the feed, results and the Garage; the banner and objective pointers are translated in the page
 (`data-noi18n`), and bot names, map names, weapon names that are invented, drivers' taunts and the brand-like mode
 name Gun Game stay as they are.
+
+**Leave on a touch screen (December 2026):** in a match the first tap turns Leave red and says "Tap again" for 3 seconds; only a second
+tap leaves. It leaves at once when a round's results are on screen, and always on a computer (Esc pauses instead, see **Pause**);
+Leave match on the pause card takes one tap. Sideways, the big message
+(`#banner`) is at most the screen's width less 370 px (and less the notch on both sides), and the chips under the map wrap
+into rows no wider than 170 px, so the message stays between the stick and the chips; a new chip must not widen that column.
+Under 360 px wide the chips are tighter, so the four online ones keep to one row.
+`cleanRound` checks the shared round record (whole id, real times, no end later than a round from now) and `hn` holds what
+a hit event may do; `bumpRound` starts the next round when the stored end is impossible.

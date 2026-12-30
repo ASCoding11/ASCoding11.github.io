@@ -44,3 +44,13 @@ Hamilton Pool
 Natural Bridge Caverns
 Bishop's Palace
 Mission San Jose
+
+[drop]
+federal prison camp
+
+[add]
+Hill Country|Texas Hill Country
+Fort Davis|Fort Davis National Historic Site
+AT&T Stadium|Cowboys Stadium
+Texas State Capitol|The Capitol
+Southfork Ranch|Southfork

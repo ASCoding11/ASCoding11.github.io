@@ -48,7 +48,7 @@
     take(id, v) {
       if (!v || typeof v !== 'object') return; const w = +v.ts || 0; let o = N.others.get(id); if (o && w < o.ts) return; if (!o) N.others.set(id, o = { id, x: num(v.x, -900, 900), y: num(v.y, -50, 90), z: num(v.z, -900, 900), h: num(v.h, -9, 9), fresh: true });
       o.ts = w; o.n = N.cleanName(v.n) || 'Driver'; o.j = +v.j || w; o.cr = String(v.cr || 'sprig').slice(0, 12); if (v.lk && typeof v.lk === 'object') o.lk = v.lk; o.tx = num(v.x, -900, 900); o.ty = num(v.y, -50, 90); o.tz = num(v.z, -900, 900); o.th = num(v.h, -9, 9); o.vx = num(v.vx, -110, 110); o.vz = num(v.vz, -110, 110); o.w = num(v.w, -4, 4); o.st = num(v.st, -1, 1); o.s = num(v.s, 0, 6); o.p = Math.round(num(v.p, 0, 1e8)); o.ch = Math.round(num(v.ch, 0, 1e8)); o.ml = num(v.ml, 1, 8); o.r = String(v.r || '');
-      if (v.rd && typeof v.rd === 'object' && v.rd.id) o.rd = { id: String(v.rd.id).slice(0, 24), k: v.rd.k === 'battle' ? 'battle' : 'free', p: String(v.rd.p || 'lot'), t0: +v.rd.t0 || 0 };
+      if (v.rd && typeof v.rd === 'object' && v.rd.id) o.rd = { id: String(v.rd.id).slice(0, 24), k: v.rd.k === 'battle' ? 'battle' : 'free', p: DR.PLACES.some((q) => q.id === v.rd.p) ? v.rd.p : 'lot', t0: +v.rd.t0 || 0 };
     },
     // everybody here, longest first
     people() { const a = [{ id: N.uid, j: N.j, me: true }]; for (const o of N.others.values()) if (N.fresh(o)) a.push(o); return a.sort((p, q) => p.j - q.j || (p.id < q.id ? -1 : 1)); },

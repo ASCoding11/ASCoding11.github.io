@@ -47,7 +47,7 @@
         },
         check: function (mm, dt) { doors(mm); K.along(mm, 'dov', dt, 2); return !!mm.said.seeall; } },
 
-      { id: 'plan', text: 'Choose how, and who waits outside', at: null, checkpoint: true,
+      { id: 'plan', text: 'Choose how, and who waits outside', film: ['jonah', 'nell', 'odell'], at: null, checkpoint: true,
         enter: function (mm) { out(mm); T.hush(); K.room('diner', function () { K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); ['jonah', 'nell', 'odell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('diner.' + n, 'diner', 1.6 + i * 1.1, 6))); }); K.lock(true); K.say(mm, 'plan', { do: DO, then: function () { K.say(mm, 'friend', { do: DO, then: function () { mm.set = true; } }); } }); }); },
         check: function (mm) { if (!mm.set) return false; K.lock(false); flags(mm); return true; } },
 
@@ -102,7 +102,7 @@
           if (K.to(K.curb(SUBWAY)) < 55) K.once(mm, 'fight2'); return K.near(K.curb(SUBWAY), 8);
         } },
 
-      { id: 'throw', text: 'Drive', at: null, checkpoint: true,
+      { id: 'throw', text: 'Drive', sub: 'Anywhere but here. They are right behind you.', at: null, checkpoint: true,
         enter: function (mm) {
           K.both(mm, false); T.hush(); out(mm); K.wantedOff(); var v = wheels(mm); if (mm.retry) K.put(v, K.curb(SUBWAY)); K.be('jonah'); K.sit(v); T.as.jonah = null; delete T.as.jonah;
           K.person(mm, 'mara', K.spot('', SUBWAY, -9, 3.4)); [0, 1, 2].forEach(function (i) { K.guard(mm, 'cut' + i, K.spot('', SUBWAY, -15 - i * 3, 3 + i * 0.7)); }); K.say(mm, 'throw');

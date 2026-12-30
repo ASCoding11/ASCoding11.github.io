@@ -53,3 +53,11 @@ Photo flip calendar
 Medieval court
 Logbook
 User manual
+
+[add]
+Newsletter
+Zine
+Pamphlet|leaflet
+Notepad|pad of paper
+Checkbook|cheque book
+Catalog|argos catalogue

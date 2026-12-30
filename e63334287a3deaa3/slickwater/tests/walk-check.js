@@ -1,5 +1,6 @@
 // The walk of the people near you, in the street itself: feet that slip while they carry the weight, and neighbours in step.   node tests/play.js tests/walk-check.js
 // (reads RP.Peds.list, never RP.Crowd.list: whoever has a full body near you is not moved in the crowd's own list)
+// (on Low the feet of those more than 16 m from the camera are not held, so it fails there by a little)
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; RP.Weather.set('clear', 0); RP.Clock.set(17); await RP.Chars.loadLate(); });
 const all = []; let pairs = 0, long = 0;
 for (const [n, x, z] of [['Canal Street', 900, 4385], ['Wall Street', 880, 6010], ['Times Square', 10, -20]]) {

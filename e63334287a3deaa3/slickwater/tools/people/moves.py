@@ -3,7 +3,7 @@
 
     export ANIM_WORK=~/animwork
     python3 -I -B moves.py fetch                 # the takes named below, from Microsoft Rocketbox (MIT)
-    python3 -I -B moves.py build /tmp/moves      # -> moves.bin + moves.json: copy to assets/people, bump MOVES_VERSION in js/motion.js
+    python3 -I -B moves.py build /tmp/moves      # -> moves.bin + moves.json; then `node tools/people/pack.js /tmp/moves/moves assets/people/moves`, and bump MOVES_VERSION in js/chars.js
 
 A name ending in F is the women's own take of the one without it; people without one use the other's."""
 import os, re, subprocess, sys

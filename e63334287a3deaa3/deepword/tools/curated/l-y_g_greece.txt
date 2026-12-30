@@ -34,3 +34,12 @@ Kavala
 Rethymno
 Monemvasia
 Kalabaka
+
+[add]
+Kavos
+Laganas
+Sidari
+Kassiopi
+Limín Khersonísou|hersonissos
+Argostólion|argostoli
+Zakynthos|zante|zakinthos

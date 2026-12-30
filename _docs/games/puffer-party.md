@@ -61,14 +61,17 @@ the live player with the highest `he` carrying a valid state, else whoever joine
 (`lobby`, `count`, `turn`, `pop`, `over`), plans the bots' answers and timing into the state (`ba`, `bt`, so a new
 host can carry on mid-turn), judges attempts (`judgeAttempt`; an answer stamped up to 0.4 s after the fuse still
 counts, and the host waits 0.7 s before popping) and turns down a bad one with `nk`; players who leave are out
-(`dropLeavers`). The rules are pure functions (`acceptAnswer`, `popTurn`, `afterPop`, `newMatchRS`). Guests rebuild
+(`dropLeavers`). A page picks a host and runs the turns only while it is in touch with the database (`Net.inTouch`:
+something it sent was answered in the last 8 s). Somebody whose phone locks, drops or reloads keeps their lives for 15 s
+(`gone`, `AWAY_MS`; their turn still runs out and costs one); **Leave** writes `bye: 1` just before the entry goes, and
+that counts at once. The rules are pure functions (`acceptAnswer`, `popTurn`, `afterPop`, `newMatchRS`). Guests rebuild
 every round state with `cleanRS` (known fields only, ids checked, numbers clamped, the category key must exist), so
 a new field must be added there too; names and answers are only ever set as text. A background tab keeps its node
 fresh, and if it's the host keeps the turns moving, with a one-second timer. Bots fill the room to 4 when the box is
 ticked; in a party launch (party.js's room `p` + 6 characters, `isPartyRoom`) the box is unticked and locked with
 "No bots in party games", the host writes `set: {bots: 0}` and adds no bots whatever `set` says, so a party of one
 waits in the lobby ("Waiting for your party to join.") until a second member arrives; **Solo** plays against 1–7
-bots on this device with no database (it pauses while the tab is hidden). Saved in the browser under `pufferparty:`
+bots on this device with no database (it pauses while the tab is hidden or How to play is open: `holdAt` stops `Net.now()`, `unhold` moves the clocks on). Saved in the browser under `pufferparty:`
 keys: `name` (plain text; party.js restores it), `mute`, `room`, `bots`, `seenHelp`, and `wins`, `answers`, `streak`
 for the menu. Leaderboards hooks: `BackRoomStats.add('answers', 1)` and `max('streak', …)` per accepted answer,
 `add('wins', 1)` for an online win with at least two humans. A test hook (`window.__pf`) exists only when
@@ -101,3 +104,7 @@ in this browser as `pufferparty:wardrobe` (JSON `[hat, trail, pop, victory]`); o
 round state `rs` is unchanged, and a page draws nothing extra for numbers it doesn't know. The test hook
 `window.__pf` adds `WD` (with `wear(slot, n)`), `wardOn`, `wdLoad`, `wearOf` and `drawPuffer`. Its words and item
 names are in `puffer-party/es.js`.
+
+**Phones (December 2026):** with the phone's keyboard up sideways (230 px or less left) `fitViewport()` puts `tiny` on
+`#app`, which keeps only the category, its air and the answer box. The result's buttons stick to the bottom of the card on
+phones, and `setMsg()` scrolls its message into view on touch.

@@ -11,7 +11,7 @@
  * Actor (1 unit = 1 m, feet at the origin, facing +Z, +X is the character's left):
  *   a.root  a.drive({speed, dir, strafe, ready, stealth, sprint, turnRate, accel})  a.setIdle(name|null, fade)
  *   a.setUpper('holdRifle'|'sprintRifle'|'aimIdle'|null)  a.playUpper('fire')  a.playFull(clip, {speed, fade, hold, loop})
- *   a.move(name, {speed, side, w})  a.setAim(pitch, yaw)  a.hold(weapon|null)  a.flinch(dx, dz, k)  a.die({...})
+ *   a.move(name, {speed, side, w})  a.setAim(pitch, yaw)  a.hold(weapon|null)  a.flinch(dx, dz, k) (the way he is pushed)  a.die({...})
  *   a.layer(name) -> { w, to, rate, pose, mask }          a.tilt (Quaternion about the hips)   a.after(dt) last words
  *   a.handAt = { l: {p, w, pole, q}, r: {...} }           world points the hands reach for
  *   a.update(dt)
@@ -19,8 +19,8 @@
 (function () {
   'use strict';
   var T = THREE, M = SR.M, A = SR.Anim, D = Math.PI / 180;
-  var C = SR.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = 'assets/people/', VERSION = SR.ASSET_V, ANIM_VERSION = '2';
+  var C = SR.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30], live: [] }; SR.on('levelClear', function () { C.live.length = 0; });   // live: everybody there is
+  var ASSETS = 'assets/people/', VERSION = SR.ASSET_V, ANIM_VERSION = '3';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
@@ -59,13 +59,14 @@
     return jobs.then(function () { C.info.loaded = true; if (SR.Poses && !SR.Poses.ready && TEMPLATES.kitsuit) SR.Poses.bake(TEMPLATES.kitsuit); return C; });
   };
   C.template = function (n) { return TEMPLATES[n]; };
+  SR.R.later.push(function (L, add) { ['kitsuit'].concat(L.people || []).forEach(function (n) { if (TEMPLATES[n]) add(TEMPLATES[n]); }); });
 
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
   function template(name, g) {
     var root = g.scene, u = root.userData, low = SR.R.q && SR.R.q.small, jobs = [], done = [];
     root.traverse(function (o) {
-      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; }
+      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; u.blink = o.userData.blink; }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
@@ -87,24 +88,34 @@
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
+  // Wet through (a.soak(k), k 0..1: out of the sea) cloth goes dark and shines, skin shines, hair does both (and so does hair painted on the skull: known by its colour, skin is redder); rain alone only puts a shine on things.
   function shade(m) {
-    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
+    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) }; m.userData.soak = { value: 0 }; m.userData.edge = { value: new T.Vector4(0, 0, 1, 0) }; m.userData.edgeC = { value: new T.Color(0, 0, 0) };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uTint = m.userData.tint; SR.R.light(sh);
+      sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uFar = SR.R.farU; sh.uniforms.uFoe = SR.R.foeU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uSoak = m.userData.soak; sh.uniforms.uEdge = m.userData.edge; sh.uniforms.uEdgeC = m.userData.edgeC; sh.uniforms.uRainK = SR.R.rainU; SR.R.light(sh); SR.R.lens(sh, .75, 1.2); sh.fragmentShader = sh.fragmentShader.replace('float ld = length( vViewPosition )', 'float ld = length( vViewPosition ) + ( uEdge.w > 0.0 ? 0.2 : 0.0 )');
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, vMat.z);')
+      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform float uFar; uniform vec4 uFoe; uniform vec4 uEdge; uniform vec3 uEdgeC; uniform float uSoak; uniform float uRainK; varying vec4 vMat;\n' + SR.R.keep('vMat', 1) + sh.fragmentShader
+        // a lamp behind somebody edges them in its light (the mine's lamps are baked: this is their share of it)
+        .replace(' RE_Direct( vll,', ' if ( uEdge.w <= 0.0 ) { float en = saturate( dot( normal, geometryViewDir ) ); reflectedLight.indirectSpecular += min( vlc, vec3( 1.6 ) ) * vlk * pow( 1.0 - en, 3.0 ) * smoothstep( 0.0, 0.25, en ) * saturate( dot( normal, vll.direction ) * 1.5 ) * ( 0.25 + 0.75 * saturate( - dot( geometryViewDir, vll.direction ) * 1.4 ) ) * ( 1.0 - vMat.z ) * 0.8; }\n RE_Direct( vll,')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float inMouth = clamp(2.0 - abs(vMat.z * 4.0 - 2.0), 0.0, 1.0), eyeK = vMat.z * (1.0 - inMouth);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);\n float dry = max(inMouth, eyeK), soakK = uSoak * (1.0 - dry), wetK = max(soakK, uRainK * 0.42 * (1.0 - dry)); float hairK = smoothstep(1.80, 1.50, diffuseColor.r / max(diffuseColor.g, 0.001)); diffuseColor.rgb *= 1.0 - soakK * mix(mix(mix(0.25, 0.88, hairK), 0.62, vMat.w), mix(0.10, 0.88, hairK), vMat.x);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(mix(roughnessFactor, mix(0.50 - 0.12 * soakK, 0.37 - 0.07 * soakK, vMat.x) + 0.10 * diffuseColor.g, wetK), 0.1, eyeK);')
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
-          '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - vMat.z);',
+          '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - eyeK);',
           '  reflectedLight.directDiffuse *= mix(vec3(1.0), vec3(1.1, 0.95, 0.9), (1.0 - nv) * 0.6 * vMat.x);',
           '  reflectedLight.indirectDiffuse *= mix(vec3(1.0), vec3(1.03, 0.98, 0.97), vMat.x);',
           '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
           // (it fades out again at the very edge: at full strength there it drew a one-pixel pale outline round an arm
           // in front of the chest)
-          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
+          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55;',
+          // at night, dark clothes on dark stone: further off the sky catches their edges (a pale coat of light all over turned them into glass). And whoever the crosshair is on has an orange one
+          '  reflectedLight.indirectDiffuse += vec3(0.24, 0.29, 0.36) * uFar * smoothstep(5.0, 24.0, length(vViewPosition)) * (0.07 + 0.42 * pow(1.0 - nv, 2.0)) * skyK;',
+          '  reflectedLight.indirectSpecular += vec3(1.5, 0.5, 0.08) * pow(1.0 - nv, 2.2) * uFoe.w * (1.0 - smoothstep(1.0, 1.35, distance(-vViewPosition, uFoe.xyz)));',
+          // whoever is being played keeps an outline in the dark: a thin edge in the colour of the nearest light on that side, a cold one on the other (a.edge)
+          '  if (uEdge.w > 0.0) { float ed = dot(inverseTransformDirection(normal, viewMatrix), uEdge.xyz), eg = pow(1.0 - nv, 4.5) * smoothstep(0.0, 0.22, nv) * uEdge.w * cloth; reflectedLight.indirectSpecular += (uEdgeC * smoothstep(0.0, 0.8, ed) + vec3(0.14, 0.20, 0.28) * smoothstep(0.0, 0.8, -ed)) * eg; }',
+          // no sky is seen, or mirrored, from inside a mouth
+          '  reflectedLight.indirectSpecular *= 1.0 - inMouth; reflectedLight.directSpecular *= 1.0 - 0.7 * inMouth; reflectedLight.indirectDiffuse *= 1.0 - 0.35 * inMouth; }'].join('\n'))
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, eyeK), max(vMat.y, wetK * 0.35)));');
     };
     m.customProgramCacheKey = function () { return 'sr-person'; };
   }
@@ -112,10 +123,11 @@
   // of the skull, which must not flip on a card seen from behind. And they cast no shadow, because at a shadow map's
   // resolution each card drew a hard black patch on the next one and on the forehead (the head under them still does).
   function shadeHair(m) {
-    m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(SR.R.q && SR.R.q.msaa);
+    m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(SR.R.q && SR.R.q.msaa); m.userData.soak = { value: 0 };
     m.onBeforeCompile = function (sh) {
-      SR.R.light(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
+      sh.uniforms.uSoak = m.userData.soak; SR.R.light(sh); SR.R.lens(sh, .66, 1.1); sh.fragmentShader = 'uniform float uSoak;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), vec3(0.17, 0.14, 0.125), uSoak);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.42, uSoak);').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35 + 0.25 * uSoak; material.specularF90 = 0.12 + 0.16 * uSoak;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
     m.customProgramCacheKey = function () { return 'sr-hair'; };
   }
@@ -186,8 +198,9 @@
   // wrist (the two bones of the forearm cross over), so part k of whatever twist that takes about the forearm goes
   // into the forearm and the rest into the wrist; putting it all in the hand bone twisted the skin of the wrist
   // like a sweet wrapper. Rotating the forearm about its own axis leaves the wrist where the IK put it.
+  // m: { f, dt } remembers the forearm's part from picture to picture: past half a turn it would spin over in one
   var _tw1 = new T.Quaternion(), _tw2 = new T.Quaternion(), _tw3 = new T.Quaternion(), _twA = new T.Vector3(), _twB = new T.Vector3();
-  function setHandWorld(lo, h, want, w, k) {
+  function setHandWorld(lo, h, want, w, k, m) {
     if (w <= 0.001) return;
     worldQuat(h, _tw1); _tw2.copy(want).multiply(_tw1.invert());
     if (w < 1) _tw2.slerp(_qI, 1 - w);
@@ -196,7 +209,7 @@
       if (_tw2.w < 0) _tw2.set(-_tw2.x, -_tw2.y, -_tw2.z, -_tw2.w);
       var d = _tw2.x * _twB.x + _tw2.y * _twB.y + _tw2.z * _twB.z;
       _tw3.set(_twB.x * d, _twB.y * d, _twB.z * d, _tw2.w).normalize();
-      _tw3.slerp(_qI, 1 - k);
+      if (m) { var f = 2 * Math.atan2(d, _tw2.w) * k; m.f = m.f == null ? f : M.approach(m.f, f, 13, m.dt); _tw3.setFromAxisAngle(_twB, m.f); } else _tw3.slerp(_qI, 1 - k);
       rotWorld(lo, _tw3);
       worldQuat(h, _tw1); _tw2.copy(want).multiply(_tw1.invert());
       if (w < 1) _tw2.slerp(_qI, 1 - w);
@@ -263,6 +276,13 @@
     { F: ['crouchF', 'crouchRun'], B: ['crouchB'], L: ['crouchL'], R: ['crouchR'] }
   ];
   var GAIT_F = { F: ['walkF', 'runF', 'sprint'], B: GAIT[0].B, L: GAIT[0].L, R: GAIT[0].R };
+  // Some have a way of walking of their own (tools/moves: MotionKit's captures on this skeleton): at ease, then with a weapon up. The big
+  // ones roll from foot to foot and run low and wide; Vane walks as if the quay were hers; and every second Wrecker of a kind strolls and
+  // runs upright where the others march and lean, so five of them coming together are five people and not one man five times.
+  var WAYS = {
+    heavy: [['walkHeavy', 'runHeavy'], ['aimF', 'runHeavy']], easy: [['walkCool', 'aimRun', 'runUp', 'sprint'], ['aimF', 'aimRun', 'runUp', 'sprint']], sure: [['walkSure', 'runF', 'sprint']]
+  }, WAY = { stoker: ['heavy'], foreman: ['easy'], hand: [null, 'easy'], lampman: ['easy', null], vane: ['sure'] }, turnOf = {};
+  function gaitOf(way, fem) { var w = WAYS[way], g = fem ? [GAIT_F, GAIT[1], GAIT[2]] : GAIT; return w ? g.map(function (s, i) { return w[i] ? { F: w[i], B: s.B, L: s.L, R: s.R } : s; }) : g; }
   // how much faster than captured the feet may go before the steps get longer instead: forward, back and to the sides;
   // and the speed (m/s on the agent) past which sidesteps cannot keep up, standing and crouched
   var RATE = { F: 1.3, B: 1.6, L: 1.5, R: 1.5 }, LAT = [2.6, 2.3];
@@ -282,9 +302,11 @@
     }
     out.push(A.clips[names[0]], 1);
   }
-  // how people stand about: the agent and the guards square and still, guests one of these each; and what each may do
+  // how people stand about: most square and still, the men of STANDS one of these each, in turn (not the lampmen: the lamp goes where the head goes,
+  // and in the mine that beam is how anybody can tell what they see); and what each may do
   // now and then while standing with nothing else to do (one-shots that start and end in the plain idle)
   var IDLES = { m: ['idle', 'wait', 'scuff'], f: ['idleF', 'waitF', 'idleF'] };
+  var STANDS = { hand: 1, foreman: 1, stoker: 1 };
   var HABITS = { player: ['brush1', 'neck', 'brush2', 'look'], guard: ['look'] };
   // what someone talking, listening or on the phone does (setIdle('chat'))
   var CHAT = { m: ['talk', 'talk2', 'listen', 'phone', 'text'], f: ['talkF', 'talkF2', 'textF'] };
@@ -296,24 +318,24 @@
   // the recovery to finish on time. c0/c1: the part of the clip used. mask: 'full' plays over the whole body, 'upper'
   // over the upper body only (the legs keep walking or running), 'strike' over the whole body when standing and the
   // upper body on the move. hand/foot: the striking limb, pulled onto a victim in reach (actor.strikeAt) around the
-  // contact. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
+  // contact. at: when the fist is at its furthest in the clip, where the clip's own mark is late. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
   // gun through it. fit: kept above the ground. reach: draw and holster (where the hand goes, see REACH). in/out: fades.
   var MOVES = {
     jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.03, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.05 },
-    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
-    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
-    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
+    cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.05, at: 0.27, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
+    hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0, at: 0.225, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
+    uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, at: 0.405, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
     kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.06 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
     gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
     gunButt: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hips: 0.3, butt: true, keepWeapon: true, in: 0.05, out: 0.2 },   // gunWhip with a long gun
     swing: { dur: 0.7, hit: [0.24, 0.36], clip: 'bigSwing', c0: 0.18, c1: 1.0, mask: 'full', hand: 'r', two: true, in: 0.15, out: 0.2 },
-    chop: { dur: 0.75, hit: [0.3, 0.4], clip: 'chop', c1: 0.68, mask: 'strike', hand: 'r', two: true, hips: 0.3, out: 0.2 },
+    chop: { dur: 0.75, hit: [0.3, 0.4], clip: 'chop', c1: 0.68, mask: 'strike', hand: 'r', two: true, hips: 0.3, in: 0.17, out: 0.2 },
     bigSwing: { dur: 0.95, hit: [0.36, 0.5], clip: 'bigSwing', c0: 0.08, c1: 1.1, mask: 'full', hand: 'r', two: true, in: 0.2, out: 0.25 },
     stab: { dur: 0.48, hit: [0.14, 0.22], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', hips: 0.4, thrust: true, in: 0.05 },
     _throw: { dur: 1, clip: 'throw', mask: 'strike', hips: 0.4, in: 0.1, out: 0.2 },
-    _cast: { dur: 0.6, clip: 'throw', c0: 0.4, c1: 1, mask: 'strike', hips: 0.4, in: 0.06, out: 0.22 },   // the same throw with the arm already back
+    _cast: { dur: 0.6, clip: 'throw', c0: 0.4, c1: 1, mask: 'upper', hips: 0.4, in: 0.1, out: 0.24 },   // the same throw with the arm already back
     dodge: { dur: 0.42, clip: 'dodge', clipL: 'dodgeL', c0: 0.1, c1: 1.1, mask: 'full', keepWeapon: true, fit: true, in: 0.06, out: 0.12 },
     roll: { dur: 0.62, clip: 'roll', c0: 0.05, c1: 1.2, mask: 'full', fit: true, in: 0.05, out: 0.1 },
     jump: { dur: 0.5, hold: true, proc: 'jump', clip: 'leap', keepWeapon: true, in: 0.06 },
@@ -332,6 +354,7 @@
     shellLoad: { dur: 0.48 },
     guard: { dur: 1, hold: true, pose: 'guard', fist: true, in: 0.15 },
     stumble: { dur: 0.9, clip: 'stumble', c1: 1.2, mask: 'upper', keepWeapon: true },
+    hitBack: { dur: 0.9, clip: 'stumble', c1: 1.2, mask: 'upper', keepWeapon: true, in: 0.3, out: 0.3 },   // (a bolt in the back: chest thrown forward, feet where they are)
     blindFire: { dur: 1, hold: true, proc: 'blind', in: 0.15 },
     swim: { dur: 1.3, loop: true, hold: true, proc: 'swim', in: 0.2 },
     brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true }
@@ -356,8 +379,16 @@
     hit: function () { return Math.random() < 0.5 ? 'hitChest' : 'hitHead'; }
   };
   // upper: the upper-body layers (aiming, strikes) still play over it; keep: the hands stay on the gun; wMax: how much
-  // of it shows; seat: hips at the height a car seat puts them
-  var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
+  // of it shows; seat: hips at the height a car seat puts them; over: laid over whatever he is doing (A.over; both jolts begin at the blow and end standing), so that he does not drop his guard
+  var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 1.5, over: true }, stagger: { keep: true }, stumble: { keep: true } };
+
+  // Copying a body takes two or three milliseconds, and the Wreckers come five at a time. So a few wait ready (never drawn, never moved), and
+  // whenever one is taken another is made some frames later. C.spares({ hand: 5 }) says how many; the kinds a level has nobody of are forgotten
+  var spare = {}, want = {}, rest = 0;
+  C.spares = function (w) { want = w || {}; for (var n in spare) if (!want[n]) delete spare[n]; for (n in want) while (TEMPLATES[n] && (spare[n] = spare[n] || []).length < want[n]) spare[n].push(T.SkeletonUtils.clone(TEMPLATES[n])); };
+  function body(n) { rest = 12; var l = spare[n]; return l && l.length ? l.pop() : T.SkeletonUtils.clone(TEMPLATES[n]); }
+  SR.on('drawn', function () { if (--rest > 0) return; for (var n in want) if (spare[n] && spare[n].length < want[n]) { spare[n].push(T.SkeletonUtils.clone(TEMPLATES[n])); rest = 6; return; } rest = 30; });
+  SR.R.later.push(function (L) { var w = { hand: 5, lampman: 5, stoker: 2, foreman: 1 }, o = {}; (L.people || []).forEach(function (n) { if (w[n]) o[n] = w[n]; }); C.spares(o); });
 
   // ------------------------------------------------------------------ the actor
   function Actor(kind, opts) {
@@ -365,7 +396,7 @@
     var list = KINDS[kind] || [kind], name = opts.body || list[Math.floor(Math.random() * list.length)], def = BODIES[name], tpl = TEMPLATES[name];
     this.kind = kind; this.body = name; this.def = def;
     this.root = new T.Group();
-    var model = this.model = T.SkeletonUtils.clone(tpl);
+    var model = this.model = body(name);
     this.root.add(model);
     var bones = this.bones = {}, meshes = this.meshes = [], mats = {};
     model.traverse(function (o) {
@@ -373,40 +404,43 @@
       if (!o.isMesh) return;
       meshes.push(o); o.visible = !!o.userData.lods[0];
     });
-    this.feet = meshes.filter(function (m) { return m.name === 'Feet'; })[0] || null;   // in socks: shown by whoever takes the boots off (SR.Build.statue)
+    C.live.push(this); this.feet = meshes.filter(function (m) { return m.name === 'Feet'; })[0] || null;   // in socks: shown by whoever takes the boots off (SR.Build.statue)
     this.lodLevel = 0;
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
     this.sc = tpl.userData.sc || 1;
     this.jb = A.bones.map(function (n) { return bones[n] || null; });
-    this.P = A.pose(); this.T1 = A.pose(); this.T2 = A.pose();
+    this.P = A.pose(); this.T1 = A.pose(); this.T2 = A.pose(); this._was = A.pose(); this._from = A.pose(); this._es = 0; this._esT = 1; A.sample(A.clips.idle, 0, this._was);
     this._seatH = 0.63 * this.hs * 1.04 / this.sc;
     this.st = { speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 };
     var sex = this.sex = def.fem ? 'f' : 'm';
-    this._gait = def.fem ? [GAIT_F, GAIT[1], GAIT[2]] : GAIT;
-    this.phase = Math.random(); this._idleN = def.fem ? 'idleF' : 'idle'; this._idleT = Math.random() * 15; this._still = 0; this._habitN = 0;
+    var ways = WAY[name], nth = turnOf[name] = (turnOf[name] || 0) + 1; this.walkAs(ways ? ways[nth % ways.length] : null);
+    this.phase = Math.random(); this._idleN = def.fem ? 'idleF' : STANDS[name] ? IDLES.m[nth % 3] : 'idle'; this._idleT = Math.random() * 15; this._still = 0; this._habitN = 0;
     this._ov = null; this._ovs = []; this._setW = [1, 0, 0];
     this._cw = 0; this._sw = 0; this._rw = 0; this._spw = 0; this._mW = 0; this._sec = 'F'; this._secW = { F: 1, L: 0, R: 0, B: 0 }; this._warp = 0; this._k = 1; this._rate = 1; this._fast = false; this._gl = [];
     this._lean = 0; this._pitchLean = 0; this._breath = Math.random() * 6;
     this.aimP = 0; this.aimY = 0; this.aimPT = 0; this.aimYT = 0; this.aimW = 1;
     this.fulls = []; this.moves = []; this.held = null; this.lhW = 0; this.lhWant = null;
     this._upperName = null; this._upFade = 0.2;
-    this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
-    this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
-    this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this.after = null;
+    this._mode = { shoulder: 0, hip: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
+    this._we = { shoulder: 0, hip: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
+    this._jx = { x: 0, v: 0 }; this._jz = { x: 0, v: 0 }; this._nx = { x: 0, v: 0 }; this._nz = { x: 0, v: 0 }; this._fl = 0; this._give = { x: 0, v: 0 }; this._pace = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this._rm = { l: {}, r: {} }; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
     if (this.bones.Head) {
       this.root.updateMatrixWorld(true);
       var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
-      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
+      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize(); this._headUp = new T.Vector3(0, 1, 0).applyQuaternion(hq0).normalize();
     }
+    this.face = SR.Face && SR.Face.has(bones) ? new SR.Face(this) : null;   // (js/face.js)
     this._snap = true; this.update(0); this._snap = false;
     this._lk = null;                    // (made at the origin: the feet take their ground where the actor is put)
     this._fresh = 3;
   }
   var AP = Actor.prototype;
   AP.bone = function (n) { return this.bones[n]; };
+  // whose legs these are: 'heavy', 'easy', 'sure', or null for everybody's
+  AP.walkAs = function (way) { this._gait = gaitOf(way, this.sex === 'f'); return this; };
   AP.drive = function (st) { for (var k in st) this.st[k] = st[k]; return this; };
 
   // what the hands do with the weapon (see the header); fade: seconds to change over
@@ -422,10 +456,10 @@
   AP.playFull = function (name, o) {
     o = o || {};
     var cn = FULL_ALIAS[name] ? FULL_ALIAS[name]() : name, c = A.clips[cn]; if (!c) return 0;
-    var fade = o.fade == null ? 0.15 : o.fade, sp = o.speed || 1, meta = FULL_META[name] || {}, wm = meta.wMax || 1;
+    var fade = o.fade == null ? 0.15 : o.fade, sp = o.speed || 1, meta = FULL_META[name] || {}, wm = (meta.wMax || 1) * (o.w || 1);
     this.fulls.forEach(function (f) { f.target = 0; f.rate = 1 / Math.max(0.01, fade); });
     this.fulls.push({ name: name, c: c, t: o.start || 0, speed: sp, w: fade === 0 ? wm : 0, target: wm, rate: wm / Math.max(0.01, fade), hold: !!o.hold, loop: !!o.loop,
-      outFade: o.outFade || 0.25, upper: !!meta.upper, keep: !!meta.keep, ph: meta.seat ? this._seatH : null });
+      outFade: o.outFade || 0.25, upper: !!meta.upper, keep: !!meta.keep, ph: meta.seat ? this._seatH : null, ref: meta.over ? c.calm || (c.calm = A.sample(c, c.dur, A.pose())) : null });
     this.fullName = name;
     return c.dur / sp;
   };
@@ -434,6 +468,10 @@
   AP.layer = function (name, o) {
     var l = this.layers[name]; if (!l) { l = this.layers[name] = { name: name, pose: null, w: 0, to: 0, rate: 6, mask: null, space: null, t: 0 }; this._ll.push(l); }
     if (o) for (var k in o) l[k] = o[k]; return l;
+  };
+  // the pose is about to be swapped for another (a landing, the next blow): carry the one seen last over into it, for t seconds
+  AP.ease = function (t) {
+    A.copy(this._from, this._was); this._es = this._esT = t;
   };
   AP.stopFull = function (fade) { this.fulls.forEach(function (f) { f.target = 0; f.rate = 1 / (fade || 0.25); }); this.fullName = null; };
   // How this person stands while nothing else moves them: a clip by name ('hide' behind low cover, 'cower', or 'chat'
@@ -448,6 +486,7 @@
     if (name === 'gunWhip' && this.held && !this.held.userData.oneHand && !this.held.userData.oneHandMelee) name = 'gunButt';
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
+    if (!o.stack) for (var mi = 0; mi < this.moves.length; mi++) if (!this.moves[mi].hold && this.moves[mi].env > 0.15) { this.ease(0.1); break; }   // one blow out of another
     if (!o.stack) this.moves = this.moves.filter(function (m) { return m.hold && m.name !== name; });
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0 };
     if (def.clip) {
@@ -462,10 +501,24 @@
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
   AP.flinch = function (fx, fz, k) {
-    // hit FROM direction (world): bend away from it
+    // pushed along (fx, fz), in the world: the chest goes with it and swings back, and the head follows a moment later
     var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
     var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
+    var l = Math.hypot(lx, lz); if (l < 1e-4) return; l = Math.min(1.3, k) * 9.5 / l; this._jx.v = M.clamp(this._jx.v + lx * l, -12, 12); this._jz.v = M.clamp(this._jz.v + lz * l, -12, 12); this._fl = 1; if (this.face) this.face.jolt(.5 + .5 * k);
+  };
+  // struck by something travelling along (dx, dz), in the world. big: enough to take him off his balance, though not off his feet: he goes
+  // back on his heels, or on down the way he was facing if it came from behind. Anything less is a jolt on top of whatever he is doing
+  AP.struck = function (dx, dz, k, big) {
+    var yaw = this.root.rotation.y, f = (dx * Math.sin(yaw) + dz * Math.cos(yaw)) / (Math.hypot(dx, dz) || 1); this.flinch(dx, dz, big && Math.abs(f) > 0.4 ? k * 0.5 : k);
+    if (big && f < -0.4) this.playFull('stagger', { fade: 0.06, speed: 1.2, outFade: 0.22 }); else if (big && f > 0.4) this.playFull('stumble', { fade: 0.06, speed: 1.9, outFade: 0.2 }); else if (f > 0.4) this.move('hitBack', { speed: 1.6, stack: true }); else this.playFull('hit', { fade: 0.05, speed: 1.2, outFade: 0.12, w: f < -0.4 ? 1 : 0.5 });
+  };
+  // whose eyes are meant: a man, the player (or their pos), a point, or a function giving one of these. false: nobody
+  C.headOf = function (t, out) {
+    var P = SR.G.player, a, b; if (typeof t === 'function') t = t(); if (!t) return false; a = P && (t === P || t === P.pos) ? P.actor : t.a && t.a.bones ? t.a : null; b = a && (a.bones.eye_l || a.bones.Head); if (b) b.getWorldPosition(out); else out.copy(t.pos || t); return out;
+  };
+  // how far up and round this body has to turn its head to look at that: [pitch, yaw], for setAim
+  var _tw = new T.Vector3(), _th = new T.Vector3(); AP.toward = function (t) {
+    if (!C.headOf(t, _tw) || !this.bones.Head) return [0, 0]; this.bones.Head.getWorldPosition(_th); _tw.sub(_th); var y = Math.atan2(_tw.x, _tw.z) - this.root.rotation.y; y = Math.atan2(Math.sin(y), Math.cos(y)); return [Math.max(-.7, Math.min(.7, Math.atan2(_tw.y - .06, Math.hypot(_tw.x, _tw.z)))), Math.max(-1.15, Math.min(1.15, y))];
   };
   // the ragdoll takes over: drop every layer
   AP.resetAnim = function () { this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
@@ -483,7 +536,8 @@
     var clip = _gf.y > 0 ? 'getUpB' : 'getUpF', lie = A.clips[clip].lie;
     var yaw = Math.atan2(_gc.x, _gc.z) - lie[0], c = Math.cos(yaw), s = Math.sin(yaw), x = lie[1] * this.sc, z = lie[2] * this.sc;
     this._getUp = clip;
-    this._blendFrom = snap; this._blendT = this._blendMax = 0.5;
+    var B = this.bones; this._guArm = B.hand_l && B.hand_r && ['l', 'r'].map(function (n) { return [B['lowerarm_' + n].getWorldPosition(new T.Vector3()), B['hand_' + n].getWorldPosition(new T.Vector3())]; });   // where the elbows and hands lay
+    this._blendFrom = snap; this._blendT = this._blendMax = 0.35;
     this.fulls = []; this.moves = []; this._lk = null;
     return { yaw: yaw, x: _gp.x - (x * c + z * s), z: _gp.z - (-x * s + z * c) };
   };
@@ -589,7 +643,7 @@
       for (i = 0; i < DEAD_PTS.length; i++) {
         var bn = b[DEAD_PTS[i][0]]; if (!bn) continue;
         bn.getWorldPosition(_dv);
-        var g = W.ground(_dv.x, _dv.z, _dv.y + 0.35).y;
+        var g = W.ground(_dv.x, _dv.z, _dv.y + 0.35).y; g += W.rise(_dv.x, g, _dv.z);
         gap = Math.min(gap, _dv.y - DEAD_PTS[i][1] - g);
       }
       var lw = gap < 0 ? -gap : -Math.min(gap, 0.6);
@@ -619,17 +673,19 @@
 
   // ------------------------------------------------------------------ per frame
   AP.update = function (dt) {
-    if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
-    // ---- LOD by camera distance
-    var cam = SR.R && SR.R.camera;
+    // ---- LOD by camera distance (somebody thrown or lying there: where the body is, and a little sooner)
+    var cam = SR.R && SR.R.camera, rg = this.rag;
     if (cam) {
-      var d = cam.position.distanceTo(this.root.position), L = SR.R.q ? SR.R.q.lod : C.lod;
+      var d = cam.position.distanceTo(rg ? rg.p.pelvis : this.root.position) * (rg ? 1.5 : 1), L = SR.R.q ? SR.R.q.lod : C.lod; this._d = d;
       var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
-        this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
+        this.meshes.forEach(function (m) { m.visible = !m.userData.off && !!m.userData.lods[lvl]; });   // (off: taken away on purpose, as under a rig on its stand)
         if (this.onLod) this.onLod(lvl);
       }
+    }
+    if (rg) { this._arms = null; if (!(rg.frozen && rg.posed)) { rg.pose(this); if (this.held) this._handsLimp(); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
+    if (cam) {
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
       // far actors update every other frame
@@ -639,12 +695,15 @@
     }
     // a new actor's first few frames go straight to their pose (every weight at its target), so nobody fades in from
     // the bind pose at a mission start
+    if (this._es > 0) this._es -= dt;
     var fresh = this._fresh > 0 && !this._snap; if (fresh) { this._fresh--; this._snap = true; }
     this._step(dt);
     this._apply(this._pose());
     // the body turns about its middle in the air
     this.model.quaternion.copy(this.tilt); this.model.position.set(0, -this.tiltH, 0).applyQuaternion(this.tilt); this.model.position.y += this.tiltH; this.model.position.add(this.shift);
-    if (this._blendFrom) this._ragBlend(dt);
+    // laid over with the ground under it (a.lie, about the soles, in the root's own frame): a hard landing on a slope
+    if (this.lie) { this.model.quaternion.premultiply(this.lie); this.model.position.applyQuaternion(this.lie); this.model.position.x -= this.nudge; this.model.position.z += this.nudgeZ; }
+    if (this._blendFrom && !this.moveOf('getUp')) this._ragBlend(dt);   // (a man getting up blends after his pose is made)
     this.root.updateMatrixWorld(true);
     this._post(dt);
     if (this.dead) this._deadFit(dt);
@@ -665,7 +724,7 @@
   function clipTime(m) {
     var d = m.def, t = Math.min(m.t, m.dur), c0 = d.c0 || 0, c1 = d.c1 != null ? Math.min(d.c1, m.c.dur) : m.c.dur;
     if (d.hit && m.c.hit != null) {
-      var hm = contactT(d), at = m.c.hit;
+      var hm = contactT(d), at = d.at || m.c.hit;
       return t < hm ? c0 + (at - c0) * t / hm : at + (c1 - at) * (t - hm) / Math.max(1e-3, m.dur - hm);
     }
     return c0 + (c1 - c0) * t / Math.max(1e-3, m.dur);
@@ -685,7 +744,7 @@
     this.fulls = this.fulls.filter(function (f) { return !(f.w <= 0 && f.target === 0); });
     this._F = F; this._Fb = Fb;
     // moves
-    var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
+    var MF = 0, MN = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t += dt * m.speed;
@@ -694,7 +753,7 @@
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
       if (d.proc === 'getUp' && m.t > m.dur * 0.6 && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
       m.env = envOf(m);
-      if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { MF = Math.max(MF, m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
+      if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { MF = Math.max(MF, m.env); if (!d.hit) MN = Math.max(MN, m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
       if (d.reach) {
         var u = Math.min(1, m.t / m.dur), rw = d.draw ? 1 - M.smooth(u / 0.85) : d.bell ? M.smooth(u / 0.35) * (1 - M.smooth((u - 0.7) / 0.3)) : M.smooth(u / 0.7);
@@ -707,18 +766,18 @@
       if (d.butt) buttW = Math.max(buttW, m.env);
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
-    this._MF = MF; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
+    this._MF = MF; this._MN = MN; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
     for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
     this._pistol = pistol;
-    var want = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 0 };
+    var want = { shoulder: 0, hip: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 0 };
     var ru = this.reloadU == null ? -1 : this.reloadU;
     if (!gun || this.dead) want.hand = 1;
     else if (ru >= 0) want.reload = 1;
     else if (this.moveOf('blindFire')) want.blind = 1;
     else if (pistol) { if (/aim|fire|Cover/i.test(up)) want.pAim = 1; else if (/^hold/.test(up)) want.pLow = 1; else want.hand = 1; }
-    else { if (/aim|fire|Cover/i.test(up)) want.shoulder = 1; else if (up === 'holdRifle' || up === 'holdPistol') want.low = 1; else if (up === 'sprintRifle') want.port = 1; else want.hand = 1; }
+    else { if (/aim|fire|Cover/i.test(up)) want[held.userData.hip ? 'hip' : 'shoulder'] = 1; else if (up === 'holdRifle' || up === 'holdPistol') want.low = 1; else if (up === 'sprintRifle') want.port = 1; else want.hand = 1; }
     var rate = 1 / Math.max(0.06, this._upFade || 0.2);
     for (k in md) md[k] = snap ? want[k] : M.approach(md[k], want[k], k === 'reload' ? 6 : rate, dt);
     var H = Math.max(Fw, MW), we = this._we, keep = (1 - H) * (1 - reachW), tot = 0;
@@ -727,14 +786,14 @@
     we.butt = 0; if (buttW > 0) { for (k in we) we[k] *= 1 - buttW; we.butt = buttW; }
     // the stances' reference poses (over the whole upper body when aimed, over the arms when the gun is carried)
     var nb = 1 - Fb;
-    this._refW = { rU: we.shoulder * nb, rA: (we.low + we.port + we.reload + we.blind + we.butt) * nb, pU: we.pAim * nb, pA: we.pLow * nb, gU: guardW * nb * (held ? 0 : 1) };
+    this._refW = { rU: we.shoulder * nb, rA: (we.hip + we.low + we.port + we.reload + we.blind + we.butt) * nb, pU: we.pAim * nb, pA: we.pLow * nb, gU: guardW * nb * (held ? 0 : 1) };
     // the left hand on the gun
     var lt = 0;
-    if (gun) { lt = pistol ? we.pAim + we.pLow + we.reload : we.shoulder + we.low + we.port + we.reload + we.blind + we.butt; if (this.lhWant != null) lt = this.lhWant; }
+    if (gun) { lt = pistol ? we.pAim + we.pLow + we.reload : we.shoulder + we.hip + we.low + we.port + we.reload + we.blind + we.butt; if (this.lhWant != null) lt = this.lhWant; }
     this.lhW = snap ? lt : M.approach(this.lhW, lt, 7, dt);
     // recoil: a quick kick back and up, settling over a tenth of a second
     this._kickT += dt; var kt = this._kickT;
-    this._kick = (kt < 0.025 ? kt / 0.025 : Math.exp(-(kt - 0.025) / 0.06)) * this._kickK * (kt < 0.5 ? 1 : 0);
+    this._kick = (kt < 0.025 ? kt / 0.025 : Math.exp(-(kt - 0.025) / (this.recoil ? 0.12 : 0.06))) * this._kickK * (this.recoil || 1) * (kt < 0.5 ? 1 : 0);   // (a.recoil: seen from twenty metres off)
     if (this._bolt >= 0) { this._bolt += dt * this._boltSp; if (this._bolt >= BOLT_DUR) this._bolt = -1; }
     // ---- locomotion
     var s = Math.max(0, st.speed || 0), sc = this.sc;
@@ -759,7 +818,8 @@
     var mW = M.smooth(s / (0.45 * sc));
     // the clips, speeds and cycle length of this frame's gait
     var gl = this._gl; gl.length = 0;
-    var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
+    var Ts = 0, Vs = 0, Ws = 0, Rm = 0, gs = this._gs || (this._gs = []);
+    for (i = 0; i < gs.length; i++) gs[i].to = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
@@ -767,9 +827,15 @@
         _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
-          gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
+          for (var gi = 0; gi < gs.length && gs[gi].c !== c; gi++); if (gi === gs.length) gs.push({ c: c, w: 0, to: 0, rm: 1 }); gs[gi].to += ww; gs[gi].rm = RATE[k];
         }
       }
+    }
+    // One gait gives way to the next over an eighth of a second, however fast the speed changes: a hard stop goes through sprint, jog and walk
+    // in as many pictures, and the arms used to jump at each of them. (All of them share one phase, so they mix at any moment.)
+    for (i = 0; i < gs.length; i++) {
+      var ge = gs[i]; ge.w = snap || this._mW < 0.02 ? ge.to : M.damp(ge.w, ge.to, 12, dt); if (ge.w < 0.004) { if (!ge.to) gs.splice(i--, 1); continue; }
+      gl.push(ge.c, ge.w); Ts += ge.w * ge.c.dur; Vs += ge.w * ge.c.speed * sc; Ws += ge.w; Rm += ge.w * ge.rm;
     }
     if (Ws > 0) {
       // slower than the clips: shorter steps as well as slower ones (a person strolling does not take marching strides in
@@ -794,6 +860,11 @@
     var pitchT = M.clamp((st.accel || 0) * 0.025 + this._spw * 0.03, -0.18, 0.25);
     this._pitchLean = M.damp(this._pitchLean, pitchT, 5, dt);
     this._breath += dt;
+    // pulling up: the weight goes on after the feet have stopped, down into the knees and forward through the chest, and comes back
+    // (only real braking, 8 m/s² and more; not the heavy suit, which has springs of its own in kettle.js)
+    var lost = (this._pace || 0) - s, gv = this._give; this._pace = s;
+    if (dt > 0 && lost > 8 * dt && lost < 6 && !snap && !this.airborne && !this.noGive && !this.noFootIK && this.sink == null && !this.dead) { gv.v = Math.min(3.4, gv.v + lost * 0.48); this._jz.v = Math.min(12, this._jz.v + lost * 0.9); this._fl = 1; }
+    for (var gn = Math.ceil(dt * 60), gk = 0; gk < gn; gk++) M.spring(gv, 0, 9, 0.7, dt / gn);
   };
 
   // the idle's stand-ins: fades, and the small habits of someone standing with nothing to do
@@ -833,7 +904,7 @@
     for (i = 0; i < this.fulls.length; i++) {
       var f = this.fulls[i]; if (f.w < 0.001) continue;
       A.sample(f.c, f.t, T1); if (f.ph != null) T1.p[2] = f.ph;
-      A.mix(P, T1, f.w);
+      if (f.ref) A.over(P, T1, f.ref, f.w); else A.mix(P, T1, f.w);
     }
     // the poses of the air and the suits
     for (i = 0; i < this._ll.length; i++) {
@@ -861,7 +932,7 @@
         else mixUpper(P, T1, w * nb, null, (d.yaw || 0) * D);
         if (d.hips && m.c.hit != null) this._hipYaw += (A.heading(m.c, ct) - A.heading(m.c, m.c.hit)) * d.hips * w * (1 - still);
       } else if (d.proc === 'getUp') {
-        A.sample(m.c, Math.min(m.t * m.g.speed, m.g.end), T1); A.mix(P, T1, w);
+        // (_getUpPose moves him, after the pose is applied)
       } else if (d.proc === 'jump') {
         // the capture runs from the last foot leaving the ground to the first one back on it: played by how far along its
         // arc the body is (airU: 0 leaving the ground, 0.5 at the top, 1 back down), so it always fits the jump
@@ -872,6 +943,8 @@
         A.mix(P, T1, w); this._swimW = w; this._swimP = pt;
       }
     }
+    if (this._es > 0) { var eu = this._es / this._esT; A.mix(P, this._from, eu * eu); }
+    A.copy(this._was, P);
     return P;
   };
   AP._apply = function (P) {
@@ -884,7 +957,8 @@
   var _rbq = new T.Quaternion(), _rbp = new T.Vector3();
   AP._ragBlend = function (dt) {
     this._blendT -= dt; var bu = M.smooth(Math.max(0, this._blendT / this._blendMax)), b = this.bones;
-    for (var k in this._blendFrom) { var bb = b[k]; if (bb && k !== 'pelvis') bb.quaternion.slerp(this._blendFrom[k], bu); }
+    var gua = this._guArm && this.moveOf('getUp');   // (getting up, the arms are reached from where they lay instead: a turn blended joint by joint can flip over)
+    for (var k in this._blendFrom) { var bb = b[k]; if (bb && k !== 'pelvis' && !(gua && /^(upper|lower)arm_[lr]$/.test(k))) bb.quaternion.slerp(this._blendFrom[k], bu); }
     var pb = b.pelvis;
     if (this._blendPelW) {
       pb.parent.updateWorldMatrix(true, false);
@@ -894,16 +968,42 @@
     if (this._blendT <= 0) { this._blendFrom = null; this._blendPelW = null; }
   };
 
+  // ---- standing alive (a.atRest, the flying suit): breath, the weight going slowly from one boot to the other with the hips up
+  // on the loaded side and the shoulders answering, and a slow look about. It comes in over a second of real stillness and
+  // goes as soon as anything else wants the body; less motion asked for (the device's setting): the breath alone.
+  var LESS = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  AP._atRest = function (dt, free) {
+    var h = this._hf; this._hipX = this._hipRoll = 0;
+    if (!this.atRest) return;
+    var b = this.bones, st = this.st, i, busy = 0;
+    for (i = 0; i < this._ll.length; i++) busy += this._ll[i].w;
+    var quiet = free > 0.99 && !this.airborne && !this.noFootIK && !this.noGive && !this.dead && this.sink == null && (st.speed || 0) < 0.15 && this._mW < 0.05 && !this.moves.length && this._F < 0.001 && this._rw < 0.05 && this._cw < 0.05 && busy < 0.05;
+    if (!h) h = this._hf = { w: 0, t: 0 };
+    h.w = this._snap ? 0 : M.approach(h.w, quiet ? 1 : 0, quiet ? 0.9 : 4, dt);
+    if (h.w <= 0) { h.t = 0; return; }
+    h.t += dt;
+    var w = M.smooth(h.w), move = LESS && LESS.matches ? 0 : w, t = h.t;
+    var side = Math.tanh(2.5 * Math.sin(t * 0.57)) / 0.987, br = Math.sin(t * 1.65) * w;
+    this._hipX = side * 0.05 * move; this._hipRoll = side * 0.055 * move; this._hipDrop = (0.008 + 0.006 * Math.abs(side)) * move;
+    var roll = this._hipRoll, look = (Math.sin(t * 0.31) * 0.6 + Math.sin(t * 0.83 + 2) * 0.4) * 0.17 * move, nod = Math.sin(t * 0.47 + 1) * 0.035 * move;
+    rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, -roll * 0.9)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, -roll * 0.7));
+    rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -0.02 * br)); rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -0.02 * br));
+    if (b.clavicle_l && b.clavicle_r) { rotWorld(b.clavicle_l, _q.setFromAxisAngle(AXF, 0.035 * br)); rotWorld(b.clavicle_r, _q.setFromAxisAngle(AXF, -0.035 * br)); }
+    rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, roll * 0.6)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.03 * br + nod * 0.5));
+    if (b.Head) { rotWorld(b.Head, _q.setFromAxisAngle(UP, look)); rotWorld(b.Head, _q.setFromAxisAngle(AXL, nod * 0.5)); }
+  };
+
   // ---- 3: on the bones
   var _pv = new T.Vector3(), _hv = new T.Vector3(), _wv = new T.Vector3(), _pq = new T.Quaternion(), _rq = new T.Quaternion();
   var AXL = new T.Vector3(), AXF = new T.Vector3();
   var AY = [['spine_01', 0.18], ['spine_02', 0.22], ['spine_03', 0.3], ['neck_01', 0.12], ['Head', 0.18]];
+  var JOLT = [['spine_01', 0.4], ['spine_02', 0.35], ['spine_03', 0.25]];
   var APW = [['spine_01', 0.15], ['spine_02', 0.2], ['spine_03', 0.35], ['neck_01', 0.12], ['Head', 0.18]];
   AP._post = function (dt) {
     var b = this.bones; if (!b.spine_03 || !b.upperarm_r) return;
     var rq = this.root.quaternion, lod = this.lodLevel, F = this._F, Fb = this._Fb, MF = this._MF, mW = this._mW, we = this._we, i, bb;
     AXL.set(1, 0, 0).applyQuaternion(rq); AXF.set(0, 0, 1).applyQuaternion(rq);
-    var free = (1 - Fb) * (1 - MF), aimNow = Math.min(1, we.shoulder + we.pAim), gd = this._guardW * (1 - this._stand);
+    var free = (1 - Fb) * (1 - MF), aimNow = Math.min(1, we.shoulder + we.hip + we.pAim), gd = this._guardW * (1 - this._stand);
     // in the water the head stays just clear of the surface while the body lies down into a stroke (the legs trailing lower
     // than the shoulders) or hangs upright under it
     if (this._swimW > 0.01 && this.waterY != null && b.Head) {
@@ -920,7 +1020,7 @@
     var cs = Math.min(1, Math.max(aimNow, gd, 0.5 * (we.low + we.pLow), this._sw * mW, we.butt)) * free * (1 - this._strikeW);
     if (cs > 0.01 && lod < 2) {
       b.upperarm_l.getWorldPosition(_hv); b.upperarm_r.getWorldPosition(_wv); _hv.sub(_wv);
-      var cy = Math.atan2(-_hv.z, _hv.x), blade = (-24 * we.shoulder - 7 * we.pAim - 10 * we.low) * D + this._buttTurn() * we.butt;
+      var cy = Math.atan2(-_hv.z, _hv.x), blade = (-24 * we.shoulder - 34 * we.hip - 7 * we.pAim - 10 * we.low) * D + this._buttTurn() * we.butt;
       var dy = M.clamp(M.wrap(this.root.rotation.y + blade - cy), -1.4, 1.4) * cs;
       if (Math.abs(dy) > 1e-3) { rotWorld(b.spine_01, _q.setFromAxisAngle(UP, dy * 0.3)); rotWorld(b.spine_02, _q.setFromAxisAngle(UP, dy * 0.35)); rotWorld(b.spine_03, _q.setFromAxisAngle(UP, dy * 0.35)); }
     }
@@ -938,16 +1038,24 @@
       if (Math.abs(this._lean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, this._lean * 0.6 * free));
       if (this._limp > 0.01) { var lm = this._limp * free, lq = this._limpC; rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, (-0.07 * lq + 0.01) * lm)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXF, (-0.15 * lq - 0.05) * lm)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, (0.06 + 0.08 * lq) * lm)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXF, 0.13 * lq * lm)); }
       if (Math.abs(this._pitchLean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, this._pitchLean * free));
+      var bk = (this.brace || 0) * free; if (bk > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, -bk * 0.14)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, bk * 0.3)); }   // (braced: rocked back, chin down behind the iron)
+      var co = (this.coil || 0) * free; if (Math.abs(co) > 0.004) {   // a throw: the chest turns the arm back and through, the eyes stay on the mark (foot.js)
+        rotWorld(b.spine_01, _q.setFromAxisAngle(UP, co * 0.24)); rotWorld(b.spine_02, _q.setFromAxisAngle(UP, co * 0.24)); rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, co > 0 ? -co * 0.09 : -co * 0.3)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(UP, -co * 0.42)); }
+      var gl = (this.glance || 0) * free; if (Math.abs(gl) > 0.004) { if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(UP, gl * 0.45)); if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(UP, gl * 0.55)); }   // (a look to one side, the gun staying put: foes.js)
+      var gb = this._give.x * free; if (Math.abs(gb) > 0.004) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, gb * 1.3)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, -gb * 0.7)); }   // (pulling up: the back gives over the knees, the face stays up)
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
-    // flinch
+    this._atRest(dt, free * (1 - Math.min(1, aimNow * 20)));
+    // a blow still going through him: the whole back takes it, and the head, which weighs what it does, comes after
     if (this._fl > 0) {
-      this._fl = Math.max(0, this._fl - dt * 5);
-      var kf = Math.sin(this._fl * Math.PI) * 0.35, fv = this._flinch;
-      rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
-      if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
+      var jx = this._jx, jz = this._jz, nx = this._nx, nz = this._nz, jn = Math.max(1, Math.ceil(dt * 60)), jd = dt / jn;
+      if (dt > 0) for (i = 0; i < jn; i++) { M.spring(jx, 0, 14, 0.42, jd); M.spring(jz, 0, 14, 0.42, jd); M.spring(nx, jx.x, 15, 0.38, jd); M.spring(nz, jz.x, 15, 0.38, jd); }
+      if (Math.abs(jx.x) + Math.abs(jz.x) + Math.abs(nx.x) + Math.abs(nz.x) + (Math.abs(jx.v) + Math.abs(jz.v)) * 0.05 < 0.004) { this._fl = 0; jx.x = jx.v = jz.x = jz.v = nx.x = nx.v = nz.x = nz.v = 0; }
+      for (i = 0; i < JOLT.length; i++) { rotWorld(b[JOLT[i][0]], _q.setFromAxisAngle(AXL, jz.x * JOLT[i][1])); rotWorld(b[JOLT[i][0]], _q.setFromAxisAngle(AXF, -jx.x * JOLT[i][1])); }
+      if (b.Head && lod < 2) { var nf = M.clamp(nz.x - jz.x, -0.5, 0.5) * 0.6, ns = M.clamp(nx.x - jx.x, -0.5, 0.5) * 0.6; rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, nf)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, -ns)); rotWorld(b.Head, _q.setFromAxisAngle(AXL, nf)); rotWorld(b.Head, _q.setFromAxisAngle(AXF, -ns)); }
     }
+    if (this.flex) this.flex(dt);   // (whoever owns this body turns some bones further: how the flyer's limbs swing on, bird.js)
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {
@@ -957,8 +1065,9 @@
     }
     // the eyes on the aim: with a weapon up or the fists up the face turns to where the weapon points, wherever the chest
     // is turned; behind a rifle the neck comes forward and the cheek down onto the stock. At ease the clips' own looking
-    // about is left alone.
-    var hw = free * Math.max(aimNow, gd, we.blind) * (1 - this._strikeW * 0.5);
+    // about is left alone, unless there is somebody to attend to (a.attend, 0..1)
+    // (nor is a man standing easy between shots: the gun is down but he is still watching whoever he shot at)
+    var hw = free * Math.max(aimNow, gd, we.blind, this.attend || 0, 0.9 * (this._easyW || 0)) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
       if (we.shoulder > 0.01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.26 * we.shoulder));
       var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;
@@ -966,33 +1075,130 @@
       _q.setFromUnitVectors(_hv, _wv); var ang = 2 * Math.acos(M.clamp(Math.abs(_q.w), 0, 1)), lk = hw * (ang > 1.1 ? 1.1 / ang : 1);
       _rq.identity().slerp(_q, lk * 0.35); rotWorld(b.neck_01, _rq);
       b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _q.setFromUnitVectors(_hv, _wv); _rq.identity().slerp(_q, lk); rotWorld(b.Head, _rq);
+      // somebody listening or talking holds the head nearly level: of a clip's leaning to one side past eight degrees or so only a little is kept
+      if (this.attend > .05 && !(aimNow > .3) && this._headUp) {
+        b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _pv.copy(this._headUp).applyQuaternion(_pq); _wv.set(_hv.z, 0, -_hv.x).normalize(); var rl = Math.asin(M.clamp(_pv.dot(_wv), -1, 1)), over = Math.abs(rl) - 0.14;
+        if (over > 0) rotWorld(b.Head, _q.setFromAxisAngle(_hv, (rl < 0 ? -1 : 1) * over * 0.8 * hw));
+      }
       if (lod === 0 && we.shoulder > 0.01) { _wv.y = 0; rotWorld(b.Head, _q.setFromAxisAngle(_wv.normalize(), 0.17 * we.shoulder)); }
     }
     // every shot rocks the shoulders back
-    if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
+    if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.hip + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || (lod === 1 && SR.R && SR.R.q && SR.R.q.shadow)) this._legs(dt, free);
+    // (a man standing easy has his feet placed further off too, where the quality would leave them to the clip. A second after he is out of
+    // the stance they are handed back to the clip, too slowly to see, and nothing more is worked out for him)
+    var far = lod === 1 && !(SR.R && SR.R.q && SR.R.q.shadow);
+    this._offT = this.easy || this._easyW ? 0 : (this._offT || 0) + dt; this._letLegs = far && !!this._eased && this._offT > 1;
+    if (lod === 0 || (lod === 1 && (!far || this.easy || this._eased || this.brace > 0.001))) this._legs(dt, free, this.up == null ? free : (1 - Fb) * (1 - this._MN));   // (on the hills his planted feet keep to the ground through a blow too)
+    if (this._eased && this._letLegs && !this._ikw) this._eased = false;
     this._strikes(dt);
-    if (lod < 2) this._hands(dt); else this._handsFar();
-    if (this.handAt && lod < 2) this._reachOut();
+    if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
+    if (this.handAt && (lod < 2 || this._d < this.reachTo)) this._reachOut(dt);   // (reachTo: how far off somebody still keeps his hands where they belong, a man at a deck gun)
+    var gu = this.moveOf('getUp');
+    if (gu) {
+      // (on a hill he gets up off the slope he lies on, not off a level floor through the middle of it)
+      var pl = this.plane, o = this.root.position;
+      if (!pl && this.up != null && SR.W.skin) {   // (read once, as he begins: a slope that was read again each picture would shift his hands under him)
+        if (!gu.pl) { var h = SR.W.skin(o.x, o.z, o.y - 0.6, o.y + 0.6); if (h !== null) gu.pl = slope(o.x, o.z, h, new T.Vector2()); }
+        this.plane = gu.pl || null;
+      }
+      this._getUpPose(gu); if (this._blendFrom) this._ragBlend(dt); this._getUpArms(gu); this._palms(); this._soles(); this.plane = pl;
+    }
+    this._quickest(dt);
     if (lod === 0) this._fingers(dt);
     this._fit();
     if (this.after) this.after(dt);
+    if (this.face) this.face.step(dt, lod);
   };
 
   // ---- 4: feet. The stride stretched or shortened to the speed (stride warping), the feet held still on the ground
   // while standing (turning on the spot takes steps), feet on stairs and slopes with the hips coming down.
   var _fe = [new T.Vector3(), new T.Vector3()];
   var _ft = { l: new T.Vector3(), r: new T.Vector3() }, _fq = { l: new T.Quaternion(), r: new T.Quaternion() }, _fpl = new T.Vector3(), _fk = new T.Vector3(), _fm = new T.Vector3(), _fg = {};
-  var FS = ['l', 'r'];
-  AP._legs = function (dt, free) {
+  var FS = ['l', 'r'], _f0 = { l: new T.Vector3(), r: new T.Vector3() }, _f0q = { l: new T.Quaternion(), r: new T.Quaternion() }, _fdq = new T.Quaternion();
+  // How the drawn ground slopes under a sole (rise per metre in x and z), from four places 10 cm about it. Over a ledge only the
+  // side that is still on the same rock is believed, and no steeper than 35 degrees
+  function slope(x, z, g, out) {
+    var e = 0.1, i, h = SR.W.skin(x, z, g - 0.6, g + 0.6), a = [0, 0, 0, 0];
+    if (h === null || Math.abs(h - g) > 0.02) return out.set(0, 0);   // (a floor or paving is under him, not the rock)
+    for (i = 0; i < 4; i++) { h = SR.W.skin(x + (i === 0 ? e : i === 1 ? -e : 0), z + (i === 2 ? e : i === 3 ? -e : 0), g - 0.6, g + 0.6); a[i] = h !== null && Math.abs(h - g) < 0.13 ? (i & 1 ? g - h : h - g) / e : null; }
+    out.x = a[0] === null ? a[1] || 0 : a[1] === null ? a[0] : (a[0] + a[1]) / 2; out.y = a[2] === null ? a[3] || 0 : a[3] === null ? a[2] : (a[2] + a[3]) / 2;
+    var l = out.length(); if (l > 0.7) out.multiplyScalar(0.7 / l);
+    return out;
+  }
+  var _sl = new T.Vector2(), _sn = new T.Vector3();
+  // A step, not a slope, between where the body stands (ax, az, at height y) and a foot at (x, z): going there a fifth of the way at a time,
+  // the ground jumps by more than any hill would. A foot past one stays on the level the body stands on. rise: the drawn rock is what counts
+  function stepBetween(ax, az, x, z, y, rise) {
+    for (var i = 1, last = y; i <= 5; i++) {
+      var px = ax + (x - ax) * i / 5, pz = az + (z - az) * i / 5, h = SR.W.ground(px, pz, y + 0.55, 0.05, _fg).y; if (rise) h += SR.W.rise(px, h, pz, true);
+      if (Math.abs(h - last) > 0.17) return true; last = h;
+    }
+    return false;
+  }
+  // A boot at a step (not a slope): how far to draw it in, so that neither its toe nor its heel is inside the face or out over the
+  // empty side. at: the ankle, (dx, dz): the way the toe points, toe and heel: how far they reach, g: the level the boot stands at.
+  // Back, forward or in toward him, the least that will do and no more than 32 cm; nothing where nothing will
+  var _bh = [0, 0, 0, 0], _bk2 = [-0.07, 0, 0.5, 1];
+  function bootClear(a, at, dx, dz, toe, heel, g, ry, rise) {
+    var R = a.root.position, rx = R.x - at.x, rz = R.z - at.z, rl = Math.hypot(rx, rz) || 1;
+    function bad(ox, oz) {
+      var worst = 0, step = false, i;
+      for (i = 0; i < 4; i++) {
+        var d = i === 0 ? -heel : _bk2[i] * toe, x = at.x + ox + dx * d, z = at.z + oz + dz * d, h = SR.W.ground(x, z, ry + 0.55, 0.05, _fg).y;
+        if (rise) h += SR.W.rise(x, h, z, true);
+        _bh[i] = h; if (i && Math.abs(h - _bh[i - 1]) > 0.12) step = true;
+        worst = Math.max(worst, h - g - 0.05, g - h - 0.11);
+      }
+      return (step || Math.abs(_bh[1] - g) > 0.12) && worst > 0;
+    }
+    if (!bad(0, 0)) return null;
+    for (var k = 0.04; k < 0.33; k += 0.04) for (var j = 0; j < 3; j++) {
+      var ox = (j === 0 ? -dx : j === 1 ? dx : rx / rl) * k, oz = (j === 0 ? -dz : j === 1 ? dz : rz / rl) * k;
+      if (!bad(ox, oz)) return _bo.set(ox, oz);
+    }
+    return null;
+  }
+  var _bo = new T.Vector2();
+  AP.dip = function (v) { this._give.v = Math.min(3.4, this._give.v + v); };   // (coming down off his feet: the knees take it, as in pulling up)
+  AP._legs = function (dt, free, gfree) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
-    if (!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    // what is done to the legs here comes in and goes out over a tenth of a second (off a quay, down onto one): never from one picture to the next
+    var on = !(!SR.W || !b.foot_l || this.noFootIK || gfree < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle') || this._letLegs), kd = this._ikd;
+    this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, this._letLegs ? 2 : this._easyW > 0.5 ? 4 : 9, dt); var iw = M.smooth(this._ikw);
+    if (!on) {
+      this._easeF = 0;
+      var lies = !this.tread && !!b.foot_l && !!this.moveOf('getUp');
+      this._fd = null; this._ft2 = null; this._lk = null; if (iw < 0.01 || !kd) { if (!(this.tread || lies) || !b.foot_l) return; iw = 0; }
+      for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); if (iw) { _ft[s].addScaledVector(kd[s], iw); _fq[s].premultiply(_fdq.identity().slerp(kd['q' + s], iw)); } }
+      if (!iw) { if (this._above()) this._legsTo(lies ? 0 : null); return; }
+      if (this.tread || lies) this._above(); b.pelvis.getWorldPosition(_v).addScaledVector(kd.p, iw); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
+      this._legsTo(); return;
+    }
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
-    for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
+    for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); _f0[s].copy(_ft[s]); _f0q[s].copy(_fq[s]); }
     var drop = this.deep ? -this.deep * this._cw * free : 0, changed = false, hx = 0, hz = 0;
+    // standing easy (a.easy, a man who is waiting): left foot a little forward, both turned out, a shoulder's width apart
+    var ez = this._easyW = snap || !this.easy && !this._easyW ? this.easy || 0 : M.approach(this._easyW || 0, this.easy || 0, 5, dt), eas;
+    // (a blow or a start takes the stance away over a fifth of a second, never from one picture to the next: the feet would jump)
+    var ef = free * (1 - M.smooth(mW / 0.3)); ef = this._easeF = snap || this._easeF == null ? ef : M.approach(this._easeF, ef, 5, dt); eas = this.dead ? 0 : ez * ef;
+    if (eas > 0.001) {
+      this._eased = true;
+      // (the places are his own, not the idle clip's: its boots wander and go up on a toe, and a locked foot would keep
+      // stepping after them or stay on tiptoe. How his boots sat when he began to stand up is how they stay)
+      var F0 = this._flat || (this._flat = {});
+      for (i = 0; i < 2; i++) {
+        s = FS[i]; var side = i ? -1 : 1; b['ball_' + s].getWorldPosition(_v2).sub(_f0[s]);
+        var tip = Math.atan2(_v2.y, Math.hypot(_v2.x, _v2.z)), f = F0[s] || (F0[s] = { tip: tip, y: _f0[s].y - ry });
+        _v.copy(R.position).addScaledVector(AXL, side * 0.15).addScaledVector(AXF, i ? -0.07 : 0.09);
+        _ft[s].x += (_v.x - _ft[s].x) * eas; _ft[s].z += (_v.z - _ft[s].z) * eas; _ft[s].y += (ry + f.y - _ft[s].y) * eas;
+        _fdq.setFromAxisAngle(UP, side * 0.1 * eas); _fq[s].premultiply(_fdq); _v2.applyQuaternion(_fdq);
+        _v2.y = 0; _v.crossVectors(_v2.normalize(), UP); _fq[s].premultiply(_fdq.setFromAxisAngle(_v, (f.tip - tip) * eas));
+      }
+      changed = true;
+    } else if (!ez) this._flat = null;
     // stride warping: each foot's reach ahead of or behind the hips along the way of travel, times k
     var k = this._k, sk = (k - 1) * mW * free;
     if (Math.abs(sk) > 0.01) {
@@ -1019,7 +1225,7 @@
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
     var lockW = (1 - M.smooth(mW / 0.3)) * free;
     if (lockW > 0.01 && !this.dead) {
-      var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
+      var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW) * (1 - 0.6 * ez);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door) or left far behind: take new ground at once
       if (L && (snap || Math.max(_ft.l.distanceToSquared(L.l.p), _ft.r.distanceToSquared(L.r.p)) > 0.4)) L = null;
       if (!L) L = this._lk = { l: { p: _ft.l.clone(), q: _fq.l.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, r: { p: _ft.r.clone(), q: _fq.r.clone(), s: -1, p0: new T.Vector3(), q0: new T.Quaternion() }, cool: 0 };
@@ -1029,7 +1235,7 @@
       if ((!stepping || both) && (L.cool <= 0 || both)) {
         var dl = Math.hypot(L.l.p.x - _ft.l.x, L.l.p.z - _ft.l.z) + L.l.q.angleTo(_fq.l) * turn, dr = Math.hypot(L.r.p.x - _ft.r.x, L.r.p.z - _ft.r.z) + L.r.q.angleTo(_fq.r) * turn;
         if (L.l.s >= 0) dl = 0; if (L.r.s >= 0) dr = 0;
-        var far = Math.max(dl, dr), go = far > (both ? 0.22 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
+        var far = Math.max(dl, dr), go = far > (both ? 0.22 : ez > 0.9 ? 0.06 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
         if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
@@ -1040,6 +1246,9 @@
           f.s += dt / (f.d || 0.3); var u = M.smooth(Math.min(1, f.s));
           f.p.lerpVectors(f.p0, _ft[s], u); f.p.y = _ft[s].y + Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
           if (f.s >= 1) { f.p.copy(_ft[s]); f.q.copy(_fq[s]); f.s = -1; L.cool = 0.08; }
+        } else {     // only the place and the heading are held. Height and tilt go with the pose, or a foot that was still up when the lock took hold (a landing) would stay up
+          f.p.y += (_ft[s].y - f.p.y) * Math.min(1, dt * 18);
+          _fdq.copy(_fq[s]).invert().premultiply(f.q); _fdq.x = _fdq.z = 0; if (_fdq.lengthSq() > 1e-4) f.q.slerp(_fdq.normalize().multiply(_fq[s]), Math.min(1, dt * 14));
         }
         _ft[s].lerp(f.p, lockW * (1 - up)); _fq[s].slerp(f.q, lockW * (1 - up));
       }
@@ -1050,25 +1259,237 @@
     // the ground under each foot (stairs, kerbs, slopes): the hips come down at most 26 cm, so on ground falling away
     // faster than a leg can follow the far foot is left a little short rather than the legs folding into a kneel
     var fd = this._fd || (this._fd = { l: 0, r: 0 }), kg = snap ? 1 : Math.min(1, dt * 16);
+    var hill = this.up != null && !!SR.W.skin, lean = this.plane, ti = hill ? this._ft2 || (this._ft2 = { l: new T.Vector2(), r: new T.Vector2() }) : (this._ft2 = null);
+    // (while he still lies with the hill, a.lie, his feet are most of the way there: only what is left between the lean and the ground is made up here)
     for (i = 0; i < 2; i++) {
       s = FS[i];
-      var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y + (this.sole || 0), dd = M.clamp(g - ry, -0.5, 0.5);
-      if (_ft[s].y - ry > 0.25) dd *= 0.4;                 // a foot swinging high through the air mostly keeps its arc
-      fd[s] += (dd - fd[s]) * kg;
+      var ly = lean ? lean.x * (_ft[s].x - R.position.x) + lean.y * (_ft[s].z - R.position.z) : 0, lift = _ft[s].y - ry - ly, down = hill ? 1 - M.smooth((lift - 0.13 * this.hs) / 0.1) : 0;
+      var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y;
+      // (his own feet: all the way onto what is drawn, not by the difference from a second look at what stops him, which on the rocks can be 15 cm out)
+      if (this.up != null) g += SR.W.rise(_ft[s].x, g, _ft[s].z, true);
+      var lv = ry - (this.sole || 0);   // (at a kerb or a stair the foot goes to it; a ledge or a face further off is not stretched up or down to)
+      var off = Math.abs(g - lv);
+      if (off > 0.3 || off > 0.22 && stepBetween(R.position.x, R.position.z, _ft[s].x, _ft[s].z, lv, this.up != null)) g = lv;
+      var gs = g;
+      var bo = this._bo || (this._bo = { l: new T.Vector2(), r: new T.Vector2() }), o = bo[s], want = null;
+      if (lift < 0.13 * this.hs) {
+        b['ball_' + s].getWorldPosition(_v2).sub(b['foot_' + s].getWorldPosition(_v)); var tl2 = Math.hypot(_v2.x, _v2.z);
+        if (tl2 > 0.02) want = bootClear(this, _ft[s], _v2.x / tl2, _v2.z / tl2, tl2 + 0.07 * this.hs, 0.07 * this.hs, gs, ry, this.up != null);
+      }
+      if (snap) o.set(want ? want.x : 0, want ? want.y : 0);
+      else { var ex = (want ? want.x : 0) - o.x, ez2 = (want ? want.y : 0) - o.y, el = Math.hypot(ex, ez2), most = 0.9 * dt; if (el > most) { ex *= most / el; ez2 *= most / el; } o.x += ex; o.y += ez2; }
+      if (o.x * o.x + o.y * o.y > 1e-6) { _ft[s].x += o.x * free; _ft[s].z += o.y * free; changed = true; }
+      g += this.sole || 0; var dd = M.clamp(g - ry - ly, -0.5, 0.5);
+      if (lift > 0.25) dd *= 0.4;                          // a foot swinging high through the air mostly keeps its arc
+      fd[s] += (dd - fd[s]) * (Math.abs(dd - fd[s]) > 0.12 ? kg : kg + (1 - kg) * down);   // (a boot that is down on a hill is on it now, not a moment behind him; over an edge it takes a few frames)
+      if (!hill) continue;
+      // and the sole lies along the slope: the boot turns about the ankle, which goes up by what that takes off its height
+      slope(_ft[s].x, _ft[s].z, gs, _sl); if (lean) _sl.sub(lean); _sl.multiplyScalar(down * M.sat(gfree));
+      var t = ti[s]; t.lerp(_sl, snap ? 1 : Math.min(1, dt * 16));
+      var tl = t.lengthSq();
+      if (tl > 1e-5) { _sn.set(-t.x, 1, -t.y).normalize(); _fq[s].premultiply(_fdq.setFromUnitVectors(UP, _sn)); _ft[s].y += 0.085 * this.hs * (Math.sqrt(1 + tl) - 1); changed = true; }
     }
     var po = Math.max(-0.26, Math.min(fd.l, fd.r, 0));
-    if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
+    if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; changed = true; } else po = 0;
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
-    drop *= free;
-    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
-    if (!changed) return;
+    drop -= this._give.x * free;   // (pulling up, above)
+    if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
+    if (this._fl > 0) { var px = this._jx.x * 0.16 * free, pz = this._jz.x * 0.16 * free; hx += AXL.x * px + AXF.x * pz; hz += AXL.z * px + AXF.z * pz; }   // (knocked: the hips go with the chest, over feet that stay)
+    if (this._hipX || this._hipRoll) { hx += AXL.x * this._hipX; hz += AXL.z * this._hipX; drop -= this._hipDrop; }   // (standing at ease, above)
+    if (eas > 0.001) { hx -= AXL.x * 0.035 * eas; hz -= AXL.z * 0.035 * eas; drop -= 0.008 * eas; }   // (soft knees, the weight mostly on the back leg)
+    // a heavy blow on the door he holds (hatch.js): the knees give, the right foot goes back a short step and takes the weight, and comes up again
+    if (this.brace > 0.001) { var br = this.brace * free; drop -= 0.17 * br; hx -= AXF.x * 0.13 * br; hz -= AXF.z * 0.13 * br; _ft.r.x -= AXF.x * 0.24 * br; _ft.r.z -= AXF.z * 0.24 * br; _ft.r.y += 0.2 * br * (1 - br) * free; changed = true; }
+    // and under a throw: the throwing side's foot steps back and takes him, and the hips go back over it, then through (foot.js)
+    if (this.coilStep > 0.001 || Math.abs(this.coil || 0) > 0.001) { var cs = M.smooth(this.coilStep || 0) * free, cw = (this.coil || 0) * free, ch = cw > 0 ? -0.09 * cw : -0.11 * cw; drop -= 0.07 * cs; hx += AXF.x * ch; hz += AXF.z * ch; _ft.l.x -= AXF.x * 0.3 * cs; _ft.l.z -= AXF.z * 0.3 * cs; _ft.l.y += 0.24 * cs * (1 - cs); changed = true; }
+    drop = drop * free + po * gfree; drop = Math.max(-0.45, drop);   // (the hips go down to the lower boot whatever the arms are at)
+    if (iw < 0.999) { drop *= iw; hx *= iw; hz *= iw; for (i = 0; i < 2; i++) { s = FS[i]; _ft[s].lerpVectors(_f0[s], _ft[s], iw); _fdq.copy(_f0q[s]).slerp(_fq[s], iw); _fq[s].copy(_fdq); } changed = true; }
+    if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };
+    kd.l.subVectors(_ft.l, _f0.l); kd.r.subVectors(_ft.r, _f0.r); kd.p.set(hx, drop, hz); kd.ql.copy(_f0q.l).invert().premultiply(_fq.l); kd.qr.copy(_f0q.r).invert().premultiply(_fq.r);
+    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += drop; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (this._hipRoll) { rotWorld(b.pelvis, _q.setFromAxisAngle(AXF, this._hipRoll)); changed = true; }
+    if (this._above(true)) changed = true;
+    if (changed) this._legsTo();
+  };
+  // no toe and no heel under the floor, whatever is being mixed (a.tread: also while the pose has the legs to itself, as in a hard landing, and getting up off the ground); true if a foot had to come up
+  var _gap = [0, 0];
+  AP._above = function (plant) {
+    for (var b = this.bones, fd = this._fd, pl = this.plane, o = this.root.position, i = 0, up = false; i < 2; i++) {
+      var s = FS[i], ft = b['foot_' + s], bl = b['ball_' + s]; if (!bl) return false;
+      ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var t = this._ft2 && this._ft2[s], kit = this.boots;
+      if (kit) {   // (a suit: the lowest point of the boot as it will be drawn, against the ground the sole stands on)
+        bl.updateWorldMatrix(true, false); for (var j = 0, need = -9, ank = ft.getWorldPosition(_v2); j < kit[s].length; j++) {
+          var c = kit[s][j]; _v.copy(c.p).applyMatrix4(b[c.bone].matrixWorld).sub(ank).applyQuaternion(_fdq);
+          var x = _ft[s].x + _v.x, z = _ft[s].z + _v.z, gp = o.y - (this.sole || 0) + (fd ? fd[s] : 0) + (t ? t.x * _v.x + t.y * _v.z : 0) + (pl ? pl.x * (x - o.x) + pl.y * (z - o.z) : 0);
+          need = Math.max(need, gp - _ft[s].y - _v.y);
+        }
+        _gap[i] = -need; if (need > 0.002) { _ft[s].y += need; up = true; }
+        continue;
+      }
+      var toe = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq), y = toe.y, n = (t ? t.x * toe.x + t.y * toe.z : 0) + o.y + (pl ? pl.x * (_ft[s].x - o.x) + pl.y * (_ft[s].z - o.z) : 0) - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
+      if (n > 0.002) { _ft[s].y += n; up = true; }
+    }
+    // your own boots on your feet: a clip's walk has both a finger's width off the floor as one foot takes over from the other,
+    // so the lower one (and the other if it is nearly as low) is set down. Three to five centimetres and more is a stride's flight
+    if (plant && this.plant) {
+      var m = Math.min(_gap[0], _gap[1]), c = m * (1 - M.smooth((m - 0.035) / 0.025));
+      if (c > 0.001) {
+        for (i = 0; i < 2; i++) { var d = c * (1 - M.smooth((_gap[i] - m) / 0.03)); if (d > 0.001) _ft[FS[i]].y -= d; }
+        // (the hips come down with it, or a leg already straight would not reach)
+        b.pelvis.getWorldPosition(_v); _v.y -= c; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); up = true;
+      }
+    }
+    return up;
+  };
+  // Getting up after a knockdown, near to: hands down, a knee under him, a foot planted, then up with his feet as far apart as he
+  // stands. Each part has its own times (u: 0 to 1 of the move) and places ([side, height, front] from where he will stand, for a
+  // 1.8 m body). A place left as null is wherever standing has it, so the last picture is him on his feet with nothing to jump.
+  // A part that keeps one place from one time to the next is planted there: it does not slide. The third number is an arc's height.
+  var GU = {
+    F: {   // face down: push up on both hands and back onto the knees, the right foot through, stand
+      pel: [[0, [0, .15, .45]], [.16, [0, .17, .43]], [.23, [0, .3, .38]], [.31, [0, .44, .24]], [.4, [0, .5, -.03]], [.53, [0, .53, -.09]], [.68, [0, .63, -.06]], [.92, null]],
+      pitch: [[0, 86], [.16, 80], [.4, 74], [.55, 34], [.68, 24], [.92, 0]], curl: [[0, 0], [.18, -18], [.4, 0], [.55, 10], [.92, 0]],
+      ftl: [[0, [.14, .1, -.42]], [.62, [.14, .1, -.42]], [.9, null, .1]], ftr: [[0, [-.14, .1, -.42]], [.38, [-.14, .1, -.42]], [.56, null, .2]],
+      toel: [[.62, 72], [.9, 0]], toer: [[.38, 72], [.56, 0]],
+      knl: [[0, [0, -1, .35]], [.4, [0, -1, .6]], [.64, [0, -.5, 1]], [.86, [0, .3, 1]]], knr: [[0, [0, -1, .35]], [.38, [0, -1, .6]], [.52, [0, .3, 1]]],
+      hdl: [[0, [.27, .065, .66]], [.5, [.27, .065, .66]], [.72, [.22, .66, .14]], [.92, null]], hdr: [[0, [-.27, .065, .66]], [.5, [-.27, .065, .66]], [.72, [-.22, .66, .14]], [.92, null]],
+      onl: [[0, 1], [.5, 1], [.64, 0]], onr: [[0, 1], [.5, 1], [.64, 0]], out: 1
+    },
+    B: {   // face up: sit up on his hands, draw his feet in, the left knee under him, stand
+      pel: [[0, [0, .15, -.22]], [.2, [0, .15, -.28]], [.4, [0, .17, -.36]], [.6, [0, .5, -.12]], [.7, [0, .62, -.05]], [.92, null]],
+      pitch: [[0, -85], [.2, -42], [.4, 8], [.6, 38], [.7, 26], [.92, 0]], curl: [[0, 0], [.2, 30], [.4, 22], [.6, 8], [.92, 0]],
+      ftl: [[0, [.14, .1, .52]], [.14, [.14, .1, .52]], [.34, [.13, .1, .08], .08], [.42, [.13, .1, .08]], [.6, [.14, .1, -.46], .05], [.66, [.14, .1, -.46]], [.9, null, .12]],
+      ftr: [[0, [-.14, .1, .52]], [.18, [-.14, .1, .52]], [.42, null, .08]],
+      toel: [[.42, 0], [.6, 72], [.66, 72], [.9, 0]], toer: [[0, 0]],
+      knl: [[0, [0, 1, .3]], [.3, [0, 1, .6]], [.44, [0, .5, 1]], [.6, [0, -.5, 1]], [.66, [0, -.5, 1]], [.86, [0, .3, 1]]], knr: [[0, [0, 1, .3]], [.3, [0, 1, .6]], [.5, [0, .4, 1]]],
+      hdl: [[0, [.32, .065, -.45]], [.56, [.32, .065, -.45]], [.74, [.22, .66, -.02]], [.92, null]], hdr: [[0, [-.32, .065, -.45]], [.56, [-.32, .065, -.45]], [.74, [-.22, .66, -.02]], [.92, null]],
+      onl: [[0, 1], [.56, 1], [.7, 0]], onr: [[0, 1], [.56, 1], [.7, 0]], out: -1
+    }
+  };
+  // where a track is at u: the value (nulls read as `base`) and how far up its arc
+  function track(k, u, base, out) {
+    var i = 0; while (i < k.length - 1 && u >= k[i + 1][0]) i++;
+    var a = k[i], b = k[Math.min(i + 1, k.length - 1)], t = b[0] > a[0] ? M.smooth((u - a[0]) / (b[0] - a[0])) : 0;
+    var va = a[1] == null ? base : a[1], vb = b[1] == null ? base : b[1];
+    if (!out) return va + (vb - va) * t;
+    var up = t; if (b[2] && b[0] > a[0]) t = M.smooth(M.clamp(((u - a[0]) / (b[0] - a[0]) - 0.15) / 0.65, 0, 1));   // (a stepping foot leaves the ground, goes, and is set down: it does not skate)
+    out.set(0, 0, 0); if (va.isVector3) out.copy(va); else out.fromArray(va); _gu.copy(vb.isVector3 ? vb : _gv.fromArray(vb)); out.lerp(_gu, t); out.y += (b[2] || 0) * Math.sin(Math.PI * up);
+    return out;
+  }
+  var _gu = new T.Vector3(), _gv = new T.Vector3(), _gb = { pel: new T.Vector3(), ftl: new T.Vector3(), ftr: new T.Vector3(), hdl: new T.Vector3(), hdr: new T.Vector3() };
+  var _gt = new T.Vector3(), _gk = new T.Vector3(), _gq = new T.Quaternion(), _gfq = [new T.Quaternion(), new T.Quaternion()], _ghq = new T.Quaternion(), _gm0 = new T.Matrix4(), _gm1 = new T.Matrix4();
+  var _gx = new T.Vector3(), _gy = new T.Vector3(), _gz = new T.Vector3();
+  // a turn of the hand that lays it flat on the ground, fingers along `fwd`; on a hill along the slope `pl`, not level
+  function palmDown(b, s, fwd, w, pl) {
+    var hd = b['hand_' + s], mid = b['middle_01_' + s], ix = b['index_01_' + s], pk = b['pinky_01_' + s]; if (!mid || !ix || !pk) return;
+    hd.getWorldPosition(_gk); mid.getWorldPosition(_gx).sub(_gk).normalize(); ix.getWorldPosition(_gy); _gy.sub(pk.getWorldPosition(_gz)).normalize();
+    _gz.crossVectors(_gx, _gy).multiplyScalar(s === 'l' ? 1 : -1).normalize();   // the palm's side
+    _gy.crossVectors(_gz, _gx).normalize(); _gm0.makeBasis(_gx, _gy, _gz);
+    _gz.set(pl ? pl.x : 0, -1, pl ? pl.y : 0).normalize(); _gx.copy(fwd).setY(0).normalize(); _gx.addScaledVector(_gz, -_gx.dot(_gz)).normalize(); _gy.crossVectors(_gz, _gx); _gm1.makeBasis(_gx, _gy, _gz);
+    _gq.setFromRotationMatrix(_gm1.multiply(_gm0.transpose()));
+    hd.getWorldQuaternion(_ghq).premultiply(_gq); hd.getWorldQuaternion(_gq); setWorldQ(hd, _gq.slerp(_ghq, w));
+  }
+  AP._getUpPose = function (m) {
+    var b = this.bones, R = this.root, hs = this.hs, pb = b.pelvis, g = GU[m.c.name === 'getUpF' ? 'F' : 'B']; if (!b.foot_l || !b.hand_l || !b.calf_l) return;
+    var u = M.clamp(m.t / m.dur, 0, 1); if (u >= 0.95) return;   // (by now he is standing as standing has him)
+    var pl = this.plane, i, s, P0 = R.position;
+    function local(o, out) { o.getWorldPosition(out).sub(P0); var x = out.dot(AXL), z = out.dot(AXF); return out.set(x / hs, out.y / hs, z / hs); }
+    function world(v, out) { var x = v.x, y = v.y, z = v.z; out.copy(P0).addScaledVector(AXL, x * hs).addScaledVector(AXF, z * hs); out.y += y * hs; if (pl) out.y += pl.x * (out.x - P0.x) + pl.y * (out.z - P0.z); return out; }
+    local(pb, _gb.pel); local(b.foot_l, _gb.ftl); local(b.foot_r, _gb.ftr);
+    var iw = pl ? M.smooth(this._ikw || 0) : 0;   // (where the legs have already stood him on the slope, it is not added a second time)
+    if (iw) [_gb.pel, _gb.ftl, _gb.ftr].forEach(function (v) { v.y -= iw * (pl.x * (AXL.x * v.x + AXF.x * v.z) + pl.y * (AXL.z * v.x + AXF.z * v.z)); });
+    b.foot_l.getWorldQuaternion(_gfq[0]); b.foot_r.getWorldQuaternion(_gfq[1]);
+    // the hips: where they are, how far the body leans over them, and the back's own bend
+    var pitch = track(g.pitch, u, 0) * D, curl = track(g.curl, u, 0) * D;
+    pb.getWorldQuaternion(_gq).premultiply(_ghq.setFromAxisAngle(AXL, pitch)); setWorldQ(pb, _gq);
+    world(track(g.pel, u, _gb.pel, _gt), _gt); pb.parent.worldToLocal(_gt); pb.position.copy(_gt); pb.updateMatrixWorld(true);
+    rotWorld(b.spine_01, _gq.setFromAxisAngle(AXL, curl * 0.5)); rotWorld(b.spine_02, _gq.setFromAxisAngle(AXL, curl * 0.5));
+    // (he looks where he is going, not at the ground or the sky)
+    if (b.neck_01) { var hp = M.clamp(-pitch, -1, 0.6); rotWorld(b.neck_01, _gq.setFromAxisAngle(AXL, hp * 0.4)); rotWorld(b.Head, _gq.setFromAxisAngle(AXL, hp * 0.25)); }
     for (i = 0; i < 2; i++) {
+      s = i ? 'r' : 'l';
+      var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];
+      world(track(g['ft' + s], u, _gb['ft' + s], _gt), _gt);
+      track(g['kn' + s], u, null, _gk); th.getWorldPosition(_gv); _gk.set(AXL.x * _gk.x + AXF.x * _gk.z, _gk.y, AXL.z * _gk.x + AXF.z * _gk.z).add(_gv);
+      ikPole(th, cf, ft, _gt, _gk, 1);
+      setWorldQ(ft, _gq.copy(_gfq[i]).premultiply(_ghq.setFromAxisAngle(AXL, track(g['toe' + s], u, 0) * D)));
+    }
+  };
+
+  AP._getUpArms = function (m) {
+    var b = this.bones, R = this.root, hs = this.hs, pl = this.plane, P0 = R.position, g = GU[m.c.name === 'getUpF' ? 'F' : 'B'], i, s; if (!b.foot_l || !b.hand_l) return;
+    var u = M.clamp(m.t / m.dur, 0, 1), was = this._guArm, bu = this._blendFrom ? M.smooth(Math.max(0, this._blendT / this._blendMax)) : 0;
+    function gw(v, out) { var x = v.x, y = v.y, z = v.z; out.copy(P0).addScaledVector(AXL, x * hs).addScaledVector(AXF, z * hs); out.y += y * hs; if (pl) out.y += pl.x * (out.x - P0.x) + pl.y * (out.z - P0.z); return out; }
+    if (u >= 0.95) return;
+    b.hand_l.getWorldPosition(_gb.hdl).sub(P0); b.hand_r.getWorldPosition(_gb.hdr).sub(P0);
+    [_gb.hdl, _gb.hdr].forEach(function (v) { var x = v.dot(AXL), z = v.dot(AXF); v.set(x / hs, v.y / hs, z / hs); });
+    for (i = 0; i < 2; i++) {
+      s = i ? 'r' : 'l';
+      var up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], gun = i && this.held, on = track(g['on' + s], u, 0);
+      var club = gun && this.held.userData.oneHandMelee;   // (a stick lies along the ground with the hand laid flat; a gun is held up off it)
+      track(g['hd' + s], u, _gb['hd' + s], _gt); if (gun && !club) _gt.y += 0.14 * on;   // (what he holds does not go into the ground)
+      gw(_gt, _gt);
+      up.getWorldPosition(_gk).addScaledVector(AXL, i ? -0.5 : 0.5).addScaledVector(AXF, -0.55 * (g.out > 0 ? 1 : 1.4)); _gk.y += 0.15;
+      if (was && bu > 0) _gt.lerp(was[i][1], bu);
+      var hh = this._guH || (this._guH = [{}, {}]), hq = hh[i];   // (and no hand is thrown across: 6 m a second at most)
+      if (!hq.p || hq.m !== m) { hq.m = m; hq.t = m.t; hq.p = (was ? was[i][1] : _gt).clone().sub(P0); }
+      _gv.copy(_gt).sub(P0).sub(hq.p); var far = _gv.length(), step = 6 * Math.max(0, m.t - hq.t); if (far > step) _gv.multiplyScalar(step / far); hq.p.add(_gv); hq.t = m.t; _gt.copy(hq.p).add(P0);
+      // (on his back the elbow simply goes over with the hand; on his face it would flip across the arm, so it swings round)
+      if (g.out < 0) { if (was && bu > 0) _gk.lerp(was[i][0], bu); }
+      var e = this._guE || (this._guE = [{}, {}]), q = e[i];
+      up.getWorldPosition(_gv); _rd.subVectors(_gt, _gv).normalize();
+      if (!q.u || q.m !== m) { q.m = m; q.t = m.t; q.s = 0; q.u = (was ? _rl.copy(was[i][0]) : _rl.copy(_gk)).sub(_gv).clone(); }
+      _ru.subVectors(_gk, _gv); _ru.addScaledVector(_rd, -_ru.dot(_rd)).normalize(); _rl.copy(q.u).addScaledVector(_rd, -q.u.dot(_rd)).normalize();
+      var turn = Math.acos(M.clamp(_rl.dot(_ru), -1, 1)), most = 9 * Math.max(0, m.t - q.t); q.t = m.t;
+      if (turn > most) {
+        var sg = _v.crossVectors(_rl, _ru).dot(_rd) < 0 ? -1 : 1;
+        if (turn > 2 && !q.s) q.s = _v.copy(_rl).applyAxisAngle(_rd, sg * turn / 2).y < 0 ? -sg : sg;   // (nearly opposite: round by the top, not through the ground)
+        if (turn > 1.5 && q.s) sg = q.s;
+        _ru.copy(_rl).applyAxisAngle(_rd, sg * most);
+      }
+      q.u.copy(_ru); _gk.copy(_gv).add(_ru);
+      ikPole(up, lo, hd, _gt, _gk, 1);
+      if (on > 0.01 && (!gun || club)) palmDown(b, s, g.out < 0 ? _gv.copy(AXL).multiplyScalar(i ? -0.8 : 0.8).addScaledVector(AXF, -0.6) : AXF, on, pl);
+    }
+    if (this.held) { var gr = gripOf(this), h = b.hand_r; h.getWorldQuaternion(_gqw); h.getWorldPosition(_gpw).add(_v.copy(gr.p).applyQuaternion(_gqw)); _gqw.multiply(gr.q); this.held.quaternion.copy(_rq.copy(R.quaternion).invert()).multiply(_gqw); this.held.position.copy(R.worldToLocal(_v.copy(_gpw))); this.held.updateMatrixWorld(true); }
+  };
+
+  // (the blend out of the ragdoll can swing a foot down into the ground on its way: the leg bends to keep it on top)
+  AP._soles = function () {
+    var b = this.bones, P0 = this.root.position, pl = this.plane, hs = this.hs, pb = b.pelvis;
+    function on(p) { return P0.y + (pl ? pl.x * (p.x - P0.x) + pl.y * (p.z - P0.z) : 0); }
+    if (this._blendFrom && b.calf_l) {   // (halfway between the two poses the hips and knees are lifted clear as well)
+      var low = 0, k; pb.getWorldPosition(_gt); low = Math.max(0, on(_gt) + 0.15 * hs - _gt.y);
+      for (k = 0; k < 2; k++) { b[k ? 'calf_r' : 'calf_l'].getWorldPosition(_gv); low = Math.max(low, on(_gv) + 0.085 * hs - _gv.y); }
+      if (low > 0.004) { _gt.y += Math.min(low, 0.09); pb.parent.worldToLocal(_gt); pb.position.copy(_gt); pb.updateMatrixWorld(true); }
+    }
+    for (var i = 0; i < 2; i++) {
+      var s = i ? 'r' : 'l', th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s], ball = b['ball_' + s]; if (!th || !ft || !ball) continue;
+      ft.getWorldPosition(_gt); ball.getWorldPosition(_gv); var gy = P0.y + (pl ? pl.x * (_gt.x - P0.x) + pl.y * (_gt.z - P0.z) : 0), need = Math.max(gy + 0.095 * hs - _gt.y, gy + 0.038 * hs - _gv.y);
+      if (need > 0.004) { _gt.y += need; cf.getWorldPosition(_gk); ft.getWorldQuaternion(_gq); ikPole(th, cf, ft, _gt, _gk, 1); setWorldQ(ft, _gq); }
+      var up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], tip = b['middle_03_' + s]; if (!up || !hd || !tip) continue;
+      hd.getWorldPosition(_gt); tip.getWorldPosition(_gv); need = Math.max(on(_gt) + 0.06 * hs - _gt.y, on(_gv) + 0.035 * hs - _gv.y);   // (each against the ground under itself: on a slope the fingers may lie well below the wrist)
+      if (need > 0.004) { _gt.y += need; lo.getWorldPosition(_gk); hd.getWorldQuaternion(_gq); ikPole(up, lo, hd, _gt, _gk, 1); setWorldQ(hd, _gq); }
+    }
+  };
+
+  // pushing himself up off the ground: no hand goes into it
+  AP._palms = function () {
+    for (var b = this.bones, y0 = this.root.position.y, hs = this.hs, i = 0; i < 2; i++) {
+      var s = FS[i], up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], kn = b['middle_01_' + s]; if (!hd) return;
+      hd.getWorldPosition(_v2); var pl = this.plane, o = this.root.position, gy = y0 + (pl ? pl.x * (_v2.x - o.x) + pl.y * (_v2.z - o.z) : 0), n = gy + 0.045 * hs - _v2.y; if (kn) { kn.getWorldPosition(_v); n = Math.max(n, y0 + (pl ? pl.x * (_v.x - o.x) + pl.y * (_v.z - o.z) : 0) + 0.025 * hs - _v.y); } if (n < 0.002) continue;
+      _v2.y += n; hd.getWorldQuaternion(_fdq); lo.getWorldPosition(_fk); _v.subVectors(_fk, up.getWorldPosition(_v)).normalize(); _fk.addScaledVector(_v, 0.3); _fk.y = Math.max(_fk.y, gy + 0.08); ikPole(up, lo, hd, _v2, _fk, 1); setWorldQ(hd, _fdq);
+    }
+  };
+  // both legs bent so that the feet are at _ft, turned as in _fq (fwd: how far the knees are turned to the front; none for somebody on the ground)
+  AP._legsTo = function (fwd) {
+    if (fwd == null) fwd = 0.35;
+    for (var b = this.bones, i = 0, s; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];
       // the knee keeps the way it was bending (out to the side in a wide crouch), turned a little forward
       th.getWorldPosition(_v); ft.getWorldPosition(_v2); _v.add(_v2).multiplyScalar(0.5);
       cf.getWorldPosition(_fk); _v2.subVectors(_fk, _v); if (_v2.lengthSq() < 1e-6) _v2.set(0, 0, 0);
-      _v2.normalize().addScaledVector(AXF, 0.35).normalize(); _fk.addScaledVector(_v2, 0.5);
+      _v2.normalize().addScaledVector(AXF, fwd).normalize(); _fk.addScaledVector(_v2, 0.5);
       ikPole(th, cf, ft, _ft[s], _fk, 1);
       setWorldQ(ft, _fq[s]);
     }
@@ -1177,6 +1598,11 @@
         gunQ(_mq, _v.copy(f).addScaledVector(wu, 0.1 * kk), wu);
         _me.copy(S).addScaledVector(wr, 0.4).addScaledVector(UP, -0.6).addScaledVector(f, 0.05);
         break;
+      case 'hip':        // a steam lance, too heavy to shoulder: the grip hugged to the hip, the elbow behind, level along the aim
+        _mp.copy(S).add(rv(rq, 0.03 * hs, -0.4 * hs, (0.07 - 0.02 * kk) * hs, _v));
+        gunQ(_mq, _v.copy(f).addScaledVector(wu, 0.03 * kk), wu);
+        _me.copy(S).add(rv(rq, -0.3, -0.35, -0.75, _v));
+        break;
       case 'low':        // low ready: the butt still near the shoulder, the muzzle down and to the left
         _mp.copy(S).add(rv(rq, 0.05 * hs, -0.28 * hs, 0.18 * hs, _v));
         gunQ(_mq, rv(rq, 0.45, -0.55, 0.7, _v), rv(rq, 0, 1, 0, _v2));
@@ -1227,7 +1653,7 @@
         this.bones.lowerarm_r.getWorldPosition(_me);
     }
   };
-  var MODES = ['shoulder', 'low', 'port', 'pAim', 'pLow', 'reload', 'blind', 'butt', 'reach', 'hand'];
+  var MODES = ['shoulder', 'hip', 'low', 'port', 'pAim', 'pLow', 'reload', 'blind', 'butt', 'reach', 'hand'];
   AP._hands = function (dt) {
     var b = this.bones, held = this.held, we = this._we, rq = this.root.quaternion, hs = this.hs;
     var g = gripOf(this);
@@ -1335,6 +1761,12 @@
     held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw);
     held.position.copy(this.root.worldToLocal(_v.copy(_gpw)));
   };
+  // thrown, or lying there: what the right hand held stays in it, and lies down on the floor with it instead of going through
+  AP._handsLimp = function () {
+    var held = this.held, bx, z, k, y; if (!held.geometry || !SR.W) return; this._handsFar(); bx = held.geometry.boundingBox || (held.geometry.computeBoundingBox(), held.geometry.boundingBox);
+    held.updateMatrixWorld(true); held.getWorldPosition(_gpw); _v.set(0, 0, 1).transformDirection(held.matrixWorld);
+    for (k = 0; k < 2; k++) { z = k ? bx.min.z : bx.max.z; if (Math.abs(z) < .1) continue; y = SR.W.ground(_gpw.x + _v.x * z, _gpw.z + _v.z * z, _gpw.y + .4, .3).y + .035; if (_gpw.y + _v.y * z > y) continue; _wa.copy(_v); _wa.y = M.clamp((y - _gpw.y) / z, -.98, .98); var f = Math.sqrt((1 - _wa.y * _wa.y) / Math.max(1e-6, _v.x * _v.x + _v.z * _v.z)); _wa.x *= f; _wa.z *= f; held.quaternion.premultiply(_rq.copy(this.root.quaternion).invert().multiply(_wq.setFromUnitVectors(_v, _wa)).multiply(this.root.quaternion)); _v.copy(_wa); }
+  };
   // the right hand working a bolt: its point (world) at u of the cycle, and how much of the hand it takes
   function boltPath(u, gp, gq, hs, out) {
     var j = 0; while (j < BOLT.length - 2 && u > BOLT[j + 1][0]) j++;
@@ -1384,6 +1816,7 @@
   var GRIP_GUN = { index: [0.3, 0.4, 0.25], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.3, 0.45, 0.35] };
   var GRIP_FIST = { index: [1.0, 1.2, 0.8], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.35, 0.55, 0.45] };
   var GRIP_PHONE = { index: [0.45, 0.4, 0.3], middle: [0.5, 0.45, 0.35], ring: [0.55, 0.5, 0.4], pinky: [0.6, 0.55, 0.4], thumb: [0.3, 0.35, 0.2] };
+  var GRIP_POINT = { index: [0.05, 0.06, 0.04], middle: [0.8, 1.05, 0.7], ring: [0.95, 1.1, 0.75], pinky: [1.0, 1.1, 0.75], thumb: [0.3, 0.5, 0.35] };   // (a.points: that is a finger pointing at something)
   var GRIP_FORE = { index: [0.75, 0.9, 0.6], middle: [0.9, 1.0, 0.7], ring: [0.95, 1.0, 0.7], pinky: [1.0, 1.0, 0.7], thumb: [0.3, 0.5, 0.35] };
   var HANDS = {}, _hq2 = new T.Quaternion(), _hv2 = new T.Vector3(), _hw2 = new T.Vector3();
   var GAX = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(function (a) { return new T.Vector3().fromArray(a); });
@@ -1430,6 +1863,7 @@
   }
   AP._fingers = function (dt) {
     var held = this.held, melee = held && held.userData.oneHandMelee, snap = this._snap;
+    if (this.points) { var pr = handRig(this.body); curl(this.bones, pr[this.points.side], GRIP_POINT, this.points.w); this.bones['hand_' + this.points.side].updateMatrixWorld(true); }
     if (this.fists) { var fr = handRig(this.body); if (this.fists.r > 0.01) curl(this.bones, fr.r, GRIP_FIST, this.fists.r); if (this.fists.l > 0.01) curl(this.bones, fr.l, GRIP_FIST, this.fists.l); this.bones.hand_r.updateMatrixWorld(true); this.bones.hand_l.updateMatrixWorld(true); }
     var wr = held && !this.dead ? 1 : 0, wl = held && !melee && !this.dead ? (this.lhW || 0) : 0;
     this._gripR = snap ? wr : M.approach(this._gripR || 0, wr, 8, dt);
@@ -1450,15 +1884,29 @@
 
   // the hands reach for points in the world (a.handAt): { l: { p: Vector3, w: 0..1, pole: Vector3 or null (elbow hint, character
   // frame), q: the hand's world rotation or null } , r: ... }
-  var _rp = new T.Vector3(), _rq2 = new T.Quaternion();
-  AP._reachOut = function () {
+  // No arm turns faster than an arm can (40 degrees in a sixtieth of a second). Whatever changes over between two pictures, a gun put away, a rope let go
+  // of, one way of holding on to something for another, is a quick movement that way and not a jump
+  var ARMS = ['upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
+  AP._quickest = function (dt) {
+    var l = this._arms, b = this.bones, i, o, d, far = false, cap = 42 * dt, snap = this._snap || !(dt > 0); if (!b.hand_r || !b.hand_l) return; if (!l) { l = this._arms = ARMS.map(function (n) { return b[n].quaternion.clone(); }); snap = true; }
+    for (i = 0; i < 6; i++) { o = b[ARMS[i]]; if (!snap) { d = 2 * Math.acos(Math.min(1, Math.abs(l[i].dot(o.quaternion)))); if (d > cap) { o.quaternion.copy(_rq2.copy(l[i]).slerp(o.quaternion, cap / d)); far = true; } } l[i].copy(o.quaternion); }
+    if (far) { b.upperarm_l.updateMatrixWorld(true); b.upperarm_r.updateMatrixWorld(true); if (this.held) this._handsFar(); }
+  };
+  var _rp = new T.Vector3(), _rq2 = new T.Quaternion(), _rd = new T.Vector3(), _ru = new T.Vector3(), _rl = new T.Vector3();
+  // the side an elbow points to swings round, it does not change over from one picture to the next when the arm passes its hint
+  function elbow(m, root, a, target, pole, dt) {
+    _rd.subVectors(target, a).normalize(); _ru.subVectors(pole, a).normalize(); _ru.addScaledVector(_rd, -_ru.dot(_rd)); var n = _ru.length();
+    if (m.u) { _rl.copy(m.u).applyQuaternion(root.quaternion); _rl.addScaledVector(_rd, -_rl.dot(_rd)).normalize(); _ru.addScaledVector(_rl, Math.max(0, 0.35 - n)).normalize().lerp(_rl, Math.exp(-20 * dt)); }
+    if (_ru.lengthSq() < 1e-6) return; _ru.normalize(); m.u = (m.u || new T.Vector3()).copy(_ru).applyQuaternion(_rq2.copy(root.quaternion).invert()); pole.copy(a).add(_ru);
+  }
+  AP._reachOut = function (dt) {
     for (var i = 0; i < 2; i++) {
-      var s = i ? 'r' : 'l', h = this.handAt[s]; if (!h || h.w < 0.003) continue;
+      var s = i ? 'r' : 'l', h = this.handAt[s], m = this._rm[s]; if (!h || h.w < 0.003) { m.f = m.u = null; continue; } m.dt = dt;
       var b = this.bones, up = b['upperarm_' + s], lo = b['lowerarm_' + s], hd = b['hand_' + s], gr = i && this.held && h.tool ? gripOf(this) : null;
       up.getWorldPosition(_rp); if (h.pole) _rp.add(_v.copy(h.pole).applyQuaternion(this.root.quaternion)); else _rp.add(_v.set(i ? -0.35 : 0.35, -0.8, -0.35).applyQuaternion(this.root.quaternion));
       // (h.tool: how the thing in the hand is turned in the world; h.p is then where its grip goes)
-      if (gr) { _hq.copy(h.tool).multiply(gr.qi); _hp.copy(gr.p).applyQuaternion(_hq); _hp.subVectors(h.p, _hp); ikPole(up, lo, hd, _hp, _rp, h.w); setHandWorld(lo, hd, _hq, h.w, 0.5); }
-      else { ikPole(up, lo, hd, h.p, _rp, h.w); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5); }
+      if (gr) { _hq.copy(h.tool).multiply(gr.qi); _hp.copy(gr.p).applyQuaternion(_hq); _hp.subVectors(h.p, _hp); elbow(m, this.root, worldPos(up, _v), _hp, _rp, dt); ikPole(up, lo, hd, _hp, _rp, h.w); setHandWorld(lo, hd, _hq, h.w, 0.5, m); }
+      else { elbow(m, this.root, worldPos(up, _v), h.p, _rp, dt); ikPole(up, lo, hd, h.p, _rp, h.w); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5, m); }
       if (i && this.held) { gr = gripOf(this); hd.getWorldQuaternion(_gqw); hd.getWorldPosition(_gpw).add(_v.copy(gr.p).applyQuaternion(_gqw)); _gqw.multiply(gr.q); this.held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw); this.held.position.copy(this.root.worldToLocal(_v.copy(_gpw))); this.held.updateMatrixWorld(true); }
     }
   };
@@ -1466,7 +1914,11 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); this.root.traverse(function (o) { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); }); };   // the bones live in a texture of their own
+  // wet through or dry again: everybody with this body (nobody in the crowd scenes ever is)
+  AP.soak = function (k) { this.root.traverse(function (o) { var s = o.isMesh && o.material && o.material.userData.soak; if (s) s.value = k; }); return this; };
+  // the outline in the dark: d: which side the light is on (world), c: its colour, k: how strong (0: none)
+  AP.edge = function (d, c, k) { var l = this._em; if (!l) { l = this._em = []; this.root.traverse(function (o) { var u = o.isMesh && o.material && o.material.userData; if (u && u.edge && l.indexOf(u) < 0) l.push(u); }); } l.forEach(function (u) { if (d) { u.edge.value.set(d.x, d.y, d.z, k); u.edgeC.value.copy(c); } else u.edge.value.w = 0; }); return this; };
+  AP.dispose = function () { var li = C.live.indexOf(this); if (li >= 0) C.live.splice(li, 1); if (this.root.parent) this.root.parent.remove(this.root); this.root.traverse(function (o) { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); }); };   // the bones live in a texture of their own
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
   function palmOf(body, side) {
@@ -1478,8 +1930,11 @@
 
   C.spawn = function (kind, opts) {
     opts = opts || {}; if (!TEMPLATES[kind]) throw new Error('no such person: ' + kind);
-    var a = new Actor(kind, opts);
+    var a = new Actor(kind, opts); a.soak(0); a.edge(null);
     return a;
   };
+  // the turn of a hand whose fingers point along fd and whose palm faces pm (both in the world, for a.handAt's q)
+  var palms = {}, _hb = new T.Matrix4(), _hx = new T.Vector3(), _hy = new T.Vector3(), _hz = new T.Vector3(), _hq1 = new T.Quaternion(); function handTurn(out, f, p) { _hz.copy(f).normalize(); _hx.crossVectors(p, _hz).normalize(); _hy.crossVectors(_hx, _hz); return out.setFromRotationMatrix(_hb.makeBasis(_hz, _hy, _hx)); }
+  C.handQ = function (kind, side, fd, pm, out) { var g = palms[kind + side] || (palms[kind + side] = palmOf(kind, side)); handTurn(_hq1, g.fd, g.palm); return handTurn(out, fd, pm).multiply(_hq1.invert()); };
   C.KINDS = KINDS; C.BODIES = BODIES; C.Actor = Actor; C.palmOf = palmOf; C.setHandWorld = setHandWorld; C.setWorldQ = setWorldQ; C.ikPole = ikPole; C.MASK = MASK; C.mixUpper = mixUpper; C.gunQ = gunQ;
 })();

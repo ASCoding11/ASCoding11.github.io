@@ -8,16 +8,18 @@ answers (common, school-safe, no plurals) and 6,334 more allowed guesses (8,353 
 checked by a script (five letters a–z, no repeats, every answer also a guess, a blocklist for rude words). `ANSWERS`
 is already in daily order (a fixed seeded shuffle): day n after 1 November 2026 (puzzle #n+1, from the player's
 local date) uses `ANSWERS[n % length]`, so new answers must be **appended** to keep past days unchanged. Scoring
-marks greens first, then yellows only for as many copies as the answer has left. Hard mode (Settings, only before a
-game's first guess) makes every green stay put and every found letter be reused; High contrast swaps green/yellow
-for orange/blue. Unlimited mode picks random answers and never touches daily stats. Storage: the shared daily record
+marks greens first, then yellows only for as many copies as the answer has left. Hard mode (Settings, before a
+game's first guess, or once it is over: then it is about the next one) makes every green stay put and every found letter be reused; High contrast swaps green/yellow
+for orange/blue. Unlimited mode picks random answers and never touches daily stats; a half-done one is kept, and one
+that is over is not brought back (a new one starts). Storage: the shared daily record
 `daily:hunch` (`{ v:1, days:{YYYYMMDD:{done,win,score,tries,time,hard?}}, played, wins, streak, maxStreak, last,
-dist }`, 60 days kept; the Daily Puzzles page reads it), the day in progress `hunch:day`
+dist, was? }`, 60 days kept; the Daily Puzzles page reads it), the day in progress `hunch:day`
 (`{ d, g:[guesses], hard, t0 }`), Unlimited `hunch:free`, settings `hunch:settings`, `hunch:seen` (how-to shown) and
 `hunch:mode`. stats.js (`data-game="hunch"`): `add('wins')`, `max('streak')`, `min('fewest')`. The page is generated
 from the same engine as Fourcast (`CFG` at the top of the script: boards, rows, offset); keep the two in step when
 fixing the engine. Tile size is worked out in `fit()` (bigger of the layouts that fit); on a sideways phone the
-keyboard sits right of the board. Test hooks: `window.__wg` under webdriver (`setToday('YYYYMMDD')`, `type(word)`,
+keyboard sits right of the board (up to 800 px wide its Enter key has smaller letters, so the whole word fits; Fourcast's
+keyboard is underneath and doesn't need it). Test hooks: `window.__wg` under webdriver (`setToday('YYYYMMDD')`, `type(word)`,
 `score`, …). Thanksgiving Day 2026 (`TG_DAY`) has its own answer, FEAST, set in `answersFor` for Hunch only; every
 other day and Fourcast are unchanged.
 

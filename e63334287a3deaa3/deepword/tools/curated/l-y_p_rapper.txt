@@ -35,6 +35,11 @@ LL Cool J
 Missy Elliott
 Macklemore
 --- 30
+Stormzy
+Central Cee
+Dave
+Skepta
+Kanye West
 
 [gem]
 MC Hammer
@@ -43,3 +48,13 @@ Vanilla Ice
 Salt-N-Pepa
 Grandmaster Flash
 Sir Mix-a-Lot
+
+[add]
+ArrDee|arr dee
+Example
+Kanye West|kanye|ye
+Headie One
+Digga D
+Krept and Konan|krept & konan|krept|konan
+XXXTentacion|xxx tentacion
+Kneecap

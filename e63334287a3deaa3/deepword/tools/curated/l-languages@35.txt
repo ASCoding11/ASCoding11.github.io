@@ -59,8 +59,6 @@ sami
 romani
 scots
 
-[lure]
-
 [gem]
 # Real European languages a few players will know: the fourth language of Switzerland, the language of the Faroe
 # Islands, the Slavic language of eastern Germany, the language of the Baltic coast near Gdansk, the Latin-born
@@ -1462,5 +1460,36 @@ judaeo catalan
 vlach language
 ladin dolomitan
 north picene language
-
-[drop]
+english language
+french language
+german language
+italian language
+russian language
+portuguese language
+dutch language
+greek language
+latin language
+swedish language
+turkish language
+polish language
+norwegian language
+danish language
+finnish language
+icelandic language
+gaelic
+welsh language
+slovak language
+hungarian language
+bulgarian language
+ukrainian language
+serbian language
+croatian language
+bosnian language
+albanian language
+lithuanian language
+latvian language
+estonian language
+galician language
+breton language
+yiddish language
+maltese language

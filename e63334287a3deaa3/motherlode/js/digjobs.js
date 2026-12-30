@@ -16,11 +16,11 @@
     var g = h.g, R = h.R, L = h.L, api = {}, bone = null, rub = 0, shine = [], F = null, drag = null, sel = -1, keyAt = null, press = null, cut = null;
     function rnd(s) { return function () { s = (s * 16807 + 11) % 2147483647; return s / 2147483647; }; }
     function bench() { var r = R.rock, p = h.pal().pal; g.fillStyle = g.createPattern(A.rockTile(p, h.pal().id), 'repeat'); g.fillRect(r.x, r.y, r.w, r.h); g.fillStyle = 'rgba(20,10,34,.55)'; g.fillRect(r.x, r.y, r.w, r.h); }
-    // bone (k, i) on a canvas of its own that fits w x h; tall: its long side stands up, else it lies down
-    function picture(k, i, w, ht, tall, id, sharp) {
-      var bx = B.box(k, i), turn = tall ? bx.w > bx.h : bx.h > bx.w, bw = turn ? bx.h : bx.w, bh = turn ? bx.w : bx.h, s = Math.min(w / bw, ht / bh), q = sharp || Math.min(2, window.devicePixelRatio || 1);
+    // the bone in work (now, as dig.now gives it) on a canvas of its own that fits w x h; tall: its long side stands up, else it lies down
+    function picture(now, w, ht, tall, id, sharp) {
+      var k = now.c, i = now.part, bx = B.box(k, i), turn = tall ? bx.w > bx.h : bx.h > bx.w, bw = turn ? bx.h : bx.w, bh = turn ? bx.w : bx.h, s = Math.min(w / bw, ht / bh), q = sharp || Math.min(2, window.devicePixelRatio || 1);
       var c = document.createElement('canvas'), x; c.width = Math.ceil(w * q); c.height = Math.ceil(ht * q); x = c.getContext('2d', { willReadFrequently: true }); x.scale(q, q); x.translate(w / 2, ht / 2); if (turn) x.rotate(-Math.PI / 2);
-      B.part(x, k, i, s * Math.max(bx.w, bx.h, 40) * 0.96); return { id: id, c: c, w: w, h: ht, q: q, s: s };
+      B.part(x, k, i, s * Math.max(bx.w, bx.h, 40) * 0.96, now.round); return { id: id, c: c, w: w, h: ht, q: q, s: s };
     }
 
     // ---------------------------------------------------------------- cleaning
@@ -28,7 +28,7 @@
     function cleaning(dt, now) {
       var b = h.dig().block(), o = spot(), s = o.s, w = s * K.w, ht = s * K.h, i, x, y, u, r = rnd(now.n + 3), t = h.time(), jx = [], jy = [];
       if (keyAt) { var kd = keyAt; b.to = [Math.max(0, Math.min(K.w, b.x + kd[0] * 1.5)), Math.max(0, Math.min(K.h, b.y + kd[1] * 1.5))]; }
-      var id = 'c' + now.n + '|' + Math.round(w); if (!bone || bone.id !== id) bone = picture(now.c, now.part, w - 14, ht - 14, true, id);
+      var id = 'c' + now.n + '|' + Math.round(w); if (!bone || bone.id !== id) bone = picture(now, w - 14, ht - 14, true, id);
       bench(); g.save(); g.translate(o.x, o.y); A.rr(g, 1, 1, w - 2, ht - 2, s * 0.5); g.fillStyle = A.shade(h.pal().pal.tunnel, -0.2); g.fill(); g.lineWidth = 3; g.strokeStyle = A.INK; g.stroke();
       g.drawImage(bone.c, 7, 7, bone.w, bone.h);
       for (i = 0; i < K.w * K.h; i++) { jx.push(((i % K.w) + 0.5 + (r() - 0.5) * 0.3) * s); jy.push((Math.floor(i / K.w) + 0.5 + (r() - 0.5) * 0.3) * s); }
@@ -60,8 +60,8 @@
     // ---------------------------------------------------------------- fitting
     // the seven pieces: the cuts are found on a small picture of the bone, then made in this one
     function pieces(now, w, ht, id) {
-      var o = picture(now.c, now.part, G.sheet.w, G.sheet.h, false, '', 1), od = o.c.getContext('2d').getImageData(0, 0, o.w, o.h).data, cuts = Dig.cuts(now.n, function (i) { return od[i * 4 + 3] > 60; });
-      var p = picture(now.c, now.part, w, ht, false, id), cw = p.c.width, ch = p.c.height, im = p.c.getContext('2d').getImageData(0, 0, cw, ch), lab = new Int8Array(cw * ch).fill(-1), i, k, P = [], z = o.s / p.s / p.q;
+      var o = picture(now, G.sheet.w, G.sheet.h, false, '', 1), od = o.c.getContext('2d').getImageData(0, 0, o.w, o.h).data, cuts = Dig.cuts(now.n, function (i) { return od[i * 4 + 3] > 60; });
+      var p = picture(now, w, ht, false, id), cw = p.c.width, ch = p.c.height, im = p.c.getContext('2d').getImageData(0, 0, cw, ch), lab = new Int8Array(cw * ch).fill(-1), i, k, P = [], z = o.s / p.s / p.q;
       for (k = 0; k < N; k++) P.push({ x0: 1e9, x1: 0, y0: 1e9, y1: 0 });
       for (i = 0; i < lab.length; i++) if (im.data[i * 4 + 3] > 60) { var X = i % cw, Y = (i / cw) | 0, b = P[lab[i] = Dig.pieceAt(cuts, (X + 0.5 - w * p.q / 2) * z, (Y + 0.5 - ht * p.q / 2) * z)]; if (X < b.x0) b.x0 = X; if (X > b.x1) b.x1 = X; if (Y < b.y0) b.y0 = Y; if (Y > b.y1) b.y1 = Y; }
       // the cracks: a light line wherever two pieces meet
@@ -99,8 +99,9 @@
       for (k = 0; k < N; k++) if (!d.found(k) && F.miss[k] >= 2 && (k === held || held < 0)) { var p = F.p[k]; g.save(); g.globalAlpha = h.calm() ? 0.4 : 0.35 + 0.2 * Math.sin(t * 6); g.translate(o.x + p.hx, o.y + p.hy); g.fillStyle = '#ffe14a'; g.beginPath(); g.arc(0, 0, Math.max(p.w, p.h) * 0.5 + 6, 0, 7); g.fill(); g.globalAlpha = 0.8; g.drawImage(p.c, -p.w / 2, -p.h / 2, p.w, p.h); g.restore(); }
       for (k = 0; k < N; k++) if (!d.found(k) && k !== held) one(k); if (held >= 0) one(held);
     }
-    function drop(k, x, y) {
-      var d = h.dig(), p = F.p[k], o = plan(), far = Math.hypot(x - o.x - p.hx, y - o.y - p.hy), near = Math.max(24, Math.min(46, Math.max(p.w, p.h) * 0.45));
+    // let go at (x, y), held lift above the finger: the piece may be on its place, or the finger that carries it
+    function drop(k, x, y, lift) {
+      var d = h.dig(), p = F.p[k], o = plan(), dx = x - o.x - p.hx, dy = y - o.y - p.hy, far = Math.min(Math.hypot(dx, dy), Math.hypot(dx, dy + lift)), near = Math.max(24, Math.min(46, Math.max(p.w, p.h) * 0.45));
       if (far < near && d.put(k)) return; if (y < o.y + o.h / 2) { p.no = 1; AU.play('error'); if (far >= near) F.miss[k] = (F.miss[k] || 0) + 1; else cut = { k: k, t: 0 }; }
     }
 
@@ -116,7 +117,7 @@
       if (press && job() === 'clean') { var o = spot(); h.dig().brush((e.clientX - o.x) / o.s, (e.clientY - o.y) / o.s); return; }
       if (!drag) return; if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 8) drag.moved = true; drag.x = e.clientX; drag.y = e.clientY - drag.lift;
     };
-    api.up = function (gone) { if (press) { press = null; h.dig().brush(null); } var a = drag; drag = null; if (!a || !F || gone || h.dig().found(a.k)) return; if (!a.moved) h.dig().turn(a.k); else drop(a.k, a.x, a.y); };
+    api.up = function (gone) { if (press) { press = null; h.dig().brush(null); } var a = drag; drag = null; if (!a || !F || gone || h.dig().found(a.k)) return; if (!a.moved) h.dig().turn(a.k); else drop(a.k, a.x, a.y, a.lift); };
     // k: an arrow as [x, y], or 'do' for Enter and Space; null: every arrow is up again
     api.key = function (k) {
       if (!k) { if (keyAt) { keyAt = null; h.dig().brush(null); } return true; }

@@ -47,7 +47,7 @@
   function signs() {
     var T = THREE, cv = document.createElement('canvas'), c, i, P = [], U = [], N = [], I = [], H = 1024; cv.width = SX; cv.height = H; c = cv.getContext('2d');
     for (i = 0; i < G.length; i++) { c.save(); c.translate(i % 4 * SW, Math.floor(i / 4) * SH); c.beginPath(); c.rect(0, 0, SW, SH); c.clip(); paint(c, i); c.restore(); }
-    var x = new T.CanvasTexture(cv); x.colorSpace = T.SRGBColorSpace; x.anisotropy = Math.min(8, RP.R.aniso || 1); var g = new T.BufferGeometry(), O = G[0];
+    var x = new T.CanvasTexture(cv); x.colorSpace = T.SRGBColorSpace; x.anisotropy = Math.min(8, RP.R.aniso || 1); if (RP.Squeeze) RP.Squeeze.settle(x, 'c'); var g = new T.BufferGeometry(), O = G[0];
     for (i = 0; i < G.length; i++) { var gr = G[i], q = gr[11]; if (!q) continue; var n = P.length / 3, cs = Math.cos(gr[5]), sn = Math.sin(gr[5]), w = q[3], h = w * SH / SW, u = i % 4 / 4, v = 1 - (Math.floor(i / 4) + 1) * SH / H; [[-1, 0], [1, 0], [1, 1], [-1, 1]].forEach(function (e) { var lx = q[0] + e[0] * w / 2; P.push(gr[3] + lx * cs + q[2] * sn - O[3], 0.15 + q[1] + e[1] * h, gr[4] + q[2] * cs - lx * sn - O[4]); N.push(sn, 0, cs); U.push(u + (e[0] > 0 ? 0.249 : 0.001), v + e[1] * SH / H); }); I.push(n, n + 1, n + 2, n, n + 2, n + 3); }
     g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); mesh = new T.Mesh(g, new T.MeshLambertMaterial({ map: x })); mesh.name = 'garden signs'; mesh.position.set(O[3], 0, O[4]); mesh.receiveShadow = RP.R.q.shadow > 0; mesh.updateMatrixWorld(true); mesh.matrixAutoUpdate = false; mesh.visible = false; RP.R.scene.add(mesh);
   }

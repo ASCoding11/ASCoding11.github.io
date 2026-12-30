@@ -33,6 +33,23 @@ Monkey
 Congo
 Mankey
 Planet of the Apes
+Cranky Kong
+--- 30
+Ivan
+Koba
+Maurice
+Punch
+Five Little Monkeys
+Bigfoot
+Donkey Kong Jr.
+Jack
+Hear no evil
+Flying monkey
+Sock Monkey
+Infernape
+Chimchar
+Nilsson
+Bored Ape
 
 [gem]
 Grape Ape
@@ -43,3 +60,433 @@ Washoe
 Mighty Joe Young
 Titano
 Ishmael
+
+[add]
+Bonzo|Bonzo the Ape|Bonzo the chimp|Bonzo from Bedtime for Bonzo
+Clyde|Clyde the orangutan|Clyde from Every Which Way But Loose|every which way but loose
+Judy
+Crystal|Crystal the capuchin|Crystal from Hangover|hangover monkey
+Dexter|Dexter the monkey|Dexter the capuchin|dexter night at the museum
+Bobo|Bobo the chimp|Bobo the monkey
+Mr Moon|Mr Moon the orangutan|mister moon
+Oozaru
+Great Ape
+Cheetah
+Bingo|Bingo the gorilla
+Zippy|Zippy the chimp
+J Fred Muggs
+Pericles|Pericles the chimp|Pericles from Planet of the Apes
+Kokomo
+Kokomo Jr
+Peggy|Peggy the chimp
+Darwin|Darwin the Ikea monkey|ikea monkey
+Louie
+Mangani
+Akut
+Mr Nilsson
+Mechani-Kong
+Son of Kong
+Konga
+Albert II
+Yorick
+Sam the monkey
+Miss Sam
+Abrek
+Dodger|Dodger from Monkey Trouble
+Monkey Fist|Monkey Fist from Kim Possible
+Mojo|Mojo from Simpsons
+Diddy
+DK
+Manky Kong
+Doctor
+YanYan
+Jam
+Jet
+Specter
+Pipo monkey
+Monkey King
+Wukong
+Black Myth Wukong
+Destined One
+Angada
+Nala
+Nila
+Kesari
+Mono Grande
+Ameranthropoides loysi
+Bigfoot|sasquatch
+Yeti
+Orang Pendek
+Yowie
+Skunk ape
+Yeren
+George the monkey|George the gorilla|George from Rampage|rampage|george rampage|rampage george
+Lancelot Link
+Lance Link
+Mata Hairi
+Baron von Butcher
+Manis|Manis the orangutan
+Virgil|Virgil the chimp
+Ndume
+Viki|Viki the chimp
+Ai the chimp
+Ayumu|Ayumu the chimp
+Flo
+Flint
+Fifi
+Figan
+Flame
+Mike
+Humphrey
+Evered
+Faben
+Passion
+Pom
+Gremlin
+Galahad
+Gaia
+Fanni
+Ferdinand
+Titan
+Fudge
+Sinbad
+Goblin
+Wilkie
+Jomeo
+Leakey
+Mr McGregor
+Olly
+Melissa
+Pallas
+Gilka
+Winkle
+Wunda
+Tubi
+Ndakasi
+Ndeze
+Senkwekwe
+Titus
+Uncle Bert
+Beethoven the gorilla
+Pablo
+Puck
+Effie
+Cantsbee
+Guhonda
+Kuryama
+Isabukuru
+Ntambara
+Kwitonda
+Agashya
+Guy the gorilla from London Zoo
+Alfred the gorilla
+Massa the gorilla|massa
+Bushman the gorilla
+John Daniel the gorilla
+Toto the gorilla
+Buddy the gorilla
+Bongo
+Pattycake
+Kate the gorilla
+Mokolo
+Ozzy
+Samson the gorilla
+Max the gorilla
+Jabari|Jabari the gorilla
+Little Joe
+Zola
+Matata
+Kuni the bonobo
+Kakowet
+Teco
+Oliver the chimp|Oliver the humanzee|oliver
+Travis the chimp|travis
+Moe the chimp
+Tonka the chimp
+Mr Jiggs
+Fu Manchu the orangutan
+Inuka
+Sandai
+Tsing
+Karta
+Rocky the orangutan
+Indah
+Iris
+Suryia|Suryia the orangutan
+Budi|Budi the orangutan
+Hope the orangutan
+Rinnie|Rinnie the orangutan
+Siswi
+Kusasi
+Gigantopithecus
+Ardi
+Ida
+Toumai
+Little Foot
+Selam
+Taung Child
+Proconsul
+Raka|Raka the orangutan
+I R Baboon|I.R. Baboon|baboon from cow and chicken
+Captain Simian
+Spider-Monkey
+Spider Monkey Ben 10
+Ben 10 Spidermonkey
+Monkey ninjas
+Professor Monkey-For-A-Head
+Dial M for Monkey
+Gorilla Man|Gorilla-Man
+Ken Hale
+Mikhlo
+Igor
+Peotor
+Super Apes
+Gorilla Boss
+Ape X
+Ham III
+Luna
+Titan Space Chimps
+Monkey Magic
+Master Monkey
+Dart Monkey
+Monkey Ace
+Super Monkey
+Ninja Monkey
+Boomerang Monkey
+Sniper Monkey
+Wizard Monkey
+Druid Monkey
+Engineer Monkey
+Monkey Sub
+Monkey Buccaneer
+Heli Pilot
+Alchemist
+Benjamin
+Quincy
+Gwendolin
+Striker Jones
+Obyn Greenfoot
+Captain Churchill
+Ezili
+Pat Fusty
+Adora
+Admiral Brickell
+Etienne
+Sauda
+Psi
+Geraldo
+Corvus
+Rosalia
+Kongo Bongo
+Conga|Conga the ape
+Chimpy|Chimpy from Banjo
+Deli
+Elise
+Monty
+Nana
+Simon
+Tammi
+Shari
+Flip
+Rilla
+Boone
+Cesar
+Hans
+Peewee
+Al
+Louie Animal Crossing
+Violet
+Rocket|Rocket the chimp
+Boyd
+King Julien
+Penguins of Madagascar chimps
+Dada Zarude
+Bandar-log
+Skar King
+Suko
+Cornelius
+Lucius|Lucius the chimp
+Julius Planet of the Apes
+Aldo|Aldo the gorilla
+Buck the gorilla
+Cornelius Planet of the Apes
+Red Donkey
+Bad Ape
+Winter
+Luca
+Grey
+Lake
+Anaya
+Soona
+Sylva
+Attar|Attar the gorilla
+Thade|general thade
+Limbo
+Karubi
+Krull
+Ari the chimp
+Semos
+Urko
+Zaius
+Dr Milo
+Mandemus
+Betsy
+Ella the monkey
+Link
+Paul Frank monkey|paul frank
+Sock Monkey
+Bobby Jack
+Bobby Jack monkey
+Bathing Ape|bape
+Baby Milo
+Bored Ape|bored ape yacht club
+Three wise monkeys
+Mizaru
+Kikazaru
+Iwazaru
+See no evil
+Speak no evil
+Shizaru
+Tublat
+Monkey Ball Baby
+Mauro|Mauro the marmoset
+Jumanji monkeys
+Barrel of Monkeys
+Kubo's Monkey|kubo monkey
+Void Kong
+Coconuts
+Mynci
+Zephir|Zephir the monkey
+Evil Monkey|Evil Monkey from Family Guy
+Sallah's monkey
+Moonwatcher|Moon-Watcher
+Flying monkey|Flying monkeys|Flying monkeys from Oz|wizard of oz flying monkeys|wizard of oz monkey
+Winged monkeys
+Nikko|Nikko the flying monkey
+Chistery|Chistery the monkey
+Spike the monkey from Ace Ventura
+Chee-Chee|Chee Chee|Chee-Chee the monkey
+Bear the chimp
+Ed the chimp|ed
+Rue Morgue orangutan
+ITV Digital monkey
+PG Tips chimps
+Mr Shifter
+Cadbury gorilla|drumming gorilla
+CareerBuilder monkeys
+Wukong League of Legends
+Monkey King Dota
+Etemon|Etemon the monkey
+Apemon|Apemon Digimon
+Enma|Enma the monkey king
+Monkey King Enma
+Masira
+Shoujou
+Baby Kong
+Charlie the smoking chimp
+Hanumon
+Berserk Gorilla
+Gorilla Girl
+Man-Ape
+Sam Simeon
+Blizzard from Primal Rage
+Chaos from Primal Rage
+Patricia the space monkey
+Loulis
+Moja
+Tatu
+Dar
+Booee
+Bruno the chimp
+Rakus
+Peanuts the gorilla
+Pucker
+Mandara
+Makardhwaja
+Mainda
+Dvivida
+Gavaksha
+Sushena
+Hun Batz
+Hun Chuen
+Babi
+Monchhichi|monkichi
+Fingerlings
+Jolly Chimp|Cymbal-banging monkey
+Bolgani
+Willy the Wimp|Willy the Chimp
+The Librarian|Discworld Librarian
+Honorious
+Dr Maximus
+Lisa from Planet of the Apes
+Nado
+Sandar
+Cornelia
+Stone
+Spear
+Koro
+Mighty Kong
+Captain Gutt|gutt|monkey from ice age
+An Ape Named Ape|ape|george of the jungle ape
+Goodnight Gorilla|good night gorilla
+Furious George
+Curious George|george|curius george|man in the yellow hats monkey
+Rafiki|rafiki the baboon|monkey from the lion king|lion king monkey|rafeeki
+Winston|winston overwatch
+Boots|boots the monkey|dora monkey|dora the explorer monkey
+Bubbles|michael jacksons monkey|bubbles michael jacksons chimp|michael jacksons chimp
+Kala|tarzans mom|tarzans mother
+Marcel|marcel friends|ross's monkey
+Ivan|the one and only ivan|ivan the gorilla
+Jack|jack the baboon|pirates of the caribbean monkey|mvp|most valuable primate
+Phil|phil and mason
+Aiai|super monkey ball
+Mr. Teeny|krustys monkey
+Suzanne|suzanne blender
+PG Tips Monkey|monkey pg tips
+Johnny|johnny from sing|johnny sing|gorilla from sing
+King Louie|ape from the jungle book|orangutan from the jungle book|jungle book monkey|king louis
+Coco Monkey|coco pops monkey
+Five Little Monkeys|five little monkeys jumping on the bed|5 little monkeys
+Hear no evil|see no evil hear no evil speak no evil|hear no evil see no evil speak no evil
+Dunston|dunston checks in
+Amy|amy congo
+Terk|turk|turk from tarzan|terk from tarzan|terkina
+Guenter|gunther|guenther|futurama gunther
+Abu|aladdins monkey|monkey from aladdin|aboo
+Planet of the Apes|ape from planet of the apes
+Harambe|harambay
+Caesar|ceaser
+Grodd|grod
+Monkey|kung fu panda monkey|munkey|monkie
+Diddy Kong|didy kong|didy
+King Kong|kingkong|kong skull island|king kong lives
+Dixie Kong|dixie
+Kiddy Kong|kiddy
+Chunky Kong|chunky
+Lanky Kong|lanky
+Wrinkly Kong|wrinkly
+Cranky Kong|cranky
+Candy Kong|candy
+Tiny Kong|tiny
+Swanky Kong|swanky
+Bluster Kong|bluster
+Funky Kong|funky
+Sun Wukong|son goku|son goku the monkey king
+Six-Eared Macaque|liu er mihou
+Hanuman|anjaneya|bajrangbali|maruti|hanumanji|lord hanuman|monkey king hanuman
+Sugriva|sugreeva
+Vali|vaali
+Snowflake|copito de nieve
+Nim Chimpsky|nim
+Magilla Gorilla|magilla
+Mighty Joe Young|mighty joe|joe young
+Nilsson|herr nilsson|pippis monkey
+Proximus|proximus caesar
+General Ursus|ursus|ursus the gorilla
+Punch|punch kun|punch the monkey
+
+[drop]
+funky
+punch kun
+king julien xiii

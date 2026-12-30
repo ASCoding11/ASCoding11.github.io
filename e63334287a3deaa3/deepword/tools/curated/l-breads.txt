@@ -148,8 +148,6 @@ lefse
 melonpan
 simit
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 # ---- more spellings for the everyday breads
@@ -1206,6 +1204,9 @@ sun-dried tomato bread
 walnut raisin bread
 fig and walnut bread
 cranberry walnut bread
+Half and half bread|half and half|50/50 bread|best of both
+brown bread|brown
+Unleavened bread|unleavened
 
 [drop]
 # Not a kind of bread: crumbs, a slice, a cake, boiled wheat, stuffed snacks, dishes and a baking method.
@@ -1241,5 +1242,3 @@ taftan
 pogácsa
 bajgiel
 crystal bread
-
-[show]

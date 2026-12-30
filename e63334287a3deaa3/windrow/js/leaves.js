@@ -228,10 +228,10 @@
     litter.position.set(X0 + GW * CELL / 2, 0.016, Z0 + GH * CELL / 2); litter.receiveShadow = true; litter.renderOrder = 1; scene.add(litter);
     function litterUpdate(dt, all) {
       litterT += dt; if (!all && (!litterDirty || litterT < 0.2)) return; litterT = 0;
-      var moving = false;
+      var moving = false, changed = false;
       for (var c = GW, o = GW * 4 + 1, end = cnt.length - GW; c < end; c++, o += 4) { var want = (cnt[c] * 2 + cnt[c - 1] + cnt[c + 1] + cnt[c - GW] + cnt[c + GW]) * 70; if (want > 255) want = 255; var have = lit[o]; if (have === want) continue;
-        if (all) have = want; else if (have < want) have = Math.min(want, have + 70); else { have = Math.max(want, have - 30); } lit[o] = have; if (have !== want) moving = true; }
-      litterDirty = moving; litTex.needsUpdate = true;
+        if (all) have = want; else if (have < want) have = Math.min(want, have + 70); else { have = Math.max(want, have - 30); } lit[o] = have; changed = true; if (have !== want) moving = true; }
+      litterDirty = moving; if (changed) litTex.needsUpdate = true;   // (the sheet is only sent to the graphics card when it differs)
     }
 
     function write(i, s) {
@@ -270,11 +270,21 @@
     /* ---------- one step ---------- */
     var time = 0; this.onGone = null; this.moved = 0;
     var fullNow = [];
-    this.step = function (dt, bag) {
+    // (glove: what the hand is doing, `target` in grab.js, for the leaves it picks up; every other leaf on its way into the sack goes to `bag`)
+    this.step = function (dt, bag, glove) {
       time += dt; var moved = 0, F = HOOKS.force, flowOn = WR.flowOn, SH = HOOKS.step, fl, stuck;
       for (var sh = 0; sh < SH.length; sh++) SH[sh](dt, X);
       for (var n = awakeN - 1; n >= 0; n--) {
         var i = awake[n], s = st[i];
+        if (s === TOBAG && aux[i] === 1 && glove && glove.on) {   // picked up by hand: it lies there until the hand comes for it, and is drawn in as the fingers close
+          tmr[i] += dt; var own = (i * 37 % 101) / 101, mine = glove.rake >= 0 && tmr[i] >= glove.pt - 1e-6, late = tmr[i] > 1, kg;
+          if (mine || late) {
+            kg = 1 - Math.exp(-dt * (late ? 16 : (5 + own * 9) * (0.4 + glove.rake * 2))); px[i] += (glove.x + (own - 0.5) * 0.12 - px[i]) * kg; pz[i] += (glove.z + ((i * 53 % 97) / 97 - 0.5) * 0.12 - pz[i]) * kg;
+            py[i] += ((late ? glove.y : rest(i) + 0.03 + glove.rake * own * 0.14) - py[i]) * Math.min(1, dt * 14); pit[i] += dt * (own - 0.35) * 9; yaw[i] += dt * (own - 0.5) * 7; rol[i] += dt * (0.5 - own) * 8;
+          }
+          if ((mine && glove.rake > 0.55 + own * 0.35) || (glove.done >= 0 && tmr[i] >= glove.done + 0.18) || tmr[i] > 1.12) { var arg = area[i]; kill(i); if (self.onGone) self.onGone(arg, self.w[arg], 'bag', i, true); } else write(i, 1);
+          continue;
+        }
         if (s === TOBAG) {
           tmr[i] += dt; var k = Math.min(1, dt * 14);
           px[i] += (bag.x - px[i]) * k; py[i] += (bag.y - py[i]) * k; pz[i] += (bag.z - pz[i]) * k; pit[i] += dt * 9; yaw[i] += dt * 7;
@@ -413,6 +423,10 @@
       });
       return hit;
     };
+    // how much sack the leaves on their way into it will take
+    this.coming = function () { var s = 0; for (var n = 0; n < awakeN; n++) if (st[awake[n]] === TOBAG) s += self.fill[area[awake[n]]]; return s; };
+    // what leaf i looks like: which of the four shapes, and its colour
+    this.look = function (i) { var c = meshes[meshOf[i]].instanceColor.array, k = slot[i] * 3; return { shape: shape[i], r: c[k], g: c[k + 1], b: c[k + 2] }; };
     // hands: the nearest leaves inside the circle fly to the sack. Returns how many were taken.
     var cand = [];
     // (`reachOver`: for the last few leaves of a garden the clear-line rule is dropped, so none can be stranded behind a bench)
@@ -425,7 +439,7 @@
         var l = cand[best - 1]; cand[best - 1] = cand[cand.length - 2]; cand[best] = cand[cand.length - 1]; cand.length -= 2;
         var dx = px[l] - ex, dz = pz[l] - ez, d = Math.hypot(dx, dz) || 1; if (!reachOver && freeDist(ex, ez, dx / d, dz / d, d) < d - 0.05) continue;
         if (st[l] === SLEEP) { st[l] = AWAKE; aidx[l] = awakeN; awake[awakeN++] = l; }
-        unlink(l); st[l] = TOBAG; tmr[l] = 0; took++; self.touched[area[l]] = true;
+        unlink(l); st[l] = TOBAG; aux[l] = 1; tmr[l] = 0; took++; self.touched[area[l]] = true;
       }
       return took;
     };
@@ -514,7 +528,7 @@
     function toBag(i) {
       var s = st[i]; if (s !== SLEEP && s !== AWAKE) return false;
       if (s === SLEEP) { st[i] = AWAKE; aidx[i] = awakeN; awake[awakeN++] = i; }
-      unlink(i); st[i] = TOBAG; tmr[i] = 0; self.touched[area[i]] = true; return true;
+      unlink(i); st[i] = TOBAG; aux[i] = 0; tmr[i] = 0; self.touched[area[i]] = true; return true;
     }
     // a leaf gone for good, paid for as `how` ('chute' pays at once; game.js treats any other word the same way)
     function collect(i, how, idx) { if (st[i] === DEAD) return false; var ar = area[i]; self.touched[ar] = true; kill(i); if (self.onGone) self.onGone(ar, self.w[ar], how || 'chute', idx == null ? -1 : idx); return true; }

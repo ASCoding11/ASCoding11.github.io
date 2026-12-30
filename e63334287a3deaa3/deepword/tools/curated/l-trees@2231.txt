@@ -21,6 +21,20 @@ bur oak
 water oak
 English oak
 cork oak
+sycamore maple
+bigleaf Maple
+black maple
+Post Oak
+southern red oak
+northern red oak
+swamp white oak
+valley oak
+Spanish oak
+Scarlet oak
+Turkey Oak
+Coast Live Oak
+--- 30
+American white oak
 
 [gem]
 blackjack oak
@@ -36,3 +50,11 @@ box elder
 coral bark maple
 snakebark maple
 eastern red oak
+acer
+quercus
+acer palmatum
+sycamore
+crimson king
+autumn blaze
+october glory
+bloodgood

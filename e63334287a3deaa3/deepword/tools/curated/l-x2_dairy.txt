@@ -615,7 +615,7 @@ Milk tart|melktert
 Bread and butter pudding
 Bread pudding
 Tapioca pudding
-Semolina pudding
+Semolina pudding|semolina
 Sago pudding
 Chocolate pudding
 Butterscotch pudding
@@ -813,7 +813,6 @@ Fettuccine Alfredo
 Vodka sauce
 Cream sauce
 White sauce
-Veloute
 Cream of mushroom soup
 Clam chowder
 Chowder
@@ -1922,7 +1921,6 @@ Sambharam
 Chhach
 Lassi Punjabi
 Patiala lassi
-Bhang lassi
 Rose lassi
 Namkeen lassi
 Meethi lassi
@@ -2333,3 +2331,5 @@ AB-mjólk
 Smjör
 Mysingur
 Mysa
+Angel Delight
+Whipped cream|squirty cream

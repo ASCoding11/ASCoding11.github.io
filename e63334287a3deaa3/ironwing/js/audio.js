@@ -33,7 +33,7 @@
     warn = { g: wgn };
     A.ok = true; A.ctx = ctx; A.master = master;      // (the music plays into the master as well: music.js)
   }
-  ['pointerdown', 'keydown', 'touchstart'].forEach(k => addEventListener(k, () => { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, { capture: true }));
+  ['pointerdown', 'keydown', 'touchstart'].forEach(k => addEventListener(k, () => { init(); if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); } }, { capture: true }));
   A.setVolume = v => { if (master && !muted) master.gain.value = v; };
   A.toggleMute = function () { muted = !muted; IW.S.mute = muted; IW.persist(); if (master) master.gain.value = muted ? 0 : IW.S.vol; IW.hud && IW.hud.toast(muted ? 'Sound off' : 'Sound on'); const c = IW.$('sMute'); if (c) c.checked = muted; };
   A.setMute = function (m) { muted = m; if (master) master.gain.value = muted ? 0 : IW.S.vol; };

@@ -32,6 +32,10 @@ canadian football
 flag football
 krav maga
 savate
+Penalty shootout
+Professional wrestling
+--- 30
+Skateboarding
 
 [gem]
 sepak takraw
@@ -39,3 +43,166 @@ jianzi
 footvolley
 teqball
 shin kicking
+
+[add]
+Front crawl|freestyle swimming|freestyle
+Backstroke
+Sidestroke
+Elementary backstroke
+Artistic swimming|synchronized swimming|synchronised swimming
+Underwater hockey|octopush
+Freediving|free diving
+Bodyboarding|boogie boarding
+Bodysurfing
+Scuba diving
+Snorkeling|snorkelling
+Monofin swimming
+Triathlon
+Aquathlon
+Swimrun
+Open water swimming
+Marathon swimming
+Lifesaving|surf lifesaving
+Skateboarding
+Longboarding
+Scootering|freestyle scootering|kick scooter
+Footbiking|kickbike racing|kickbike
+Cross-country skiing|classic skiing|cross country skiing
+Hurling
+Camogie
+Lacrosse
+Speedball
+Matball
+Professional wrestling|pro wrestling|wwe|wwf
+Lucha libre
+Pankration
+Tricking|martial arts tricking
+Extreme martial arts|xma
+Sport karate|point karate|point fighting|point sparring|sparring
+Wado ryu
+Uechi ryu
+Isshin ryu
+Shorin ryu
+Kenpo|kempo|kenpo karate
+Seido karate
+Shidokan
+Chito ryu
+Okinawan karate
+Shorinji kempo
+Nippon kempo
+ITF taekwondo
+Olympic taekwondo|wt taekwondo
+K-1|k1 kickboxing
+Dutch kickboxing
+Japanese kickboxing
+Low kick kickboxing
+Hung gar|hung ga
+Northern shaolin
+Eagle claw kung fu|eagle claw
+Tan tui
+Long fist|changquan
+Nanquan|southern fist
+Monkey kung fu
+Drunken boxing|drunken fist|zui quan
+Baguazhang|bagua
+Xingyiquan|xingyi
+Tai chi|tai chi chuan|taiji
+Chuojiao
+Mizongquan
+Kuk sool won
+Hwa rang do
+Han mu do
+Hankido
+Gongkwon yusul
+Systema
+Krabi krabong
+Muay Chaiya
+Silat|silat melayu
+Kuntao
+Kali|eskrima|arnis
+Engolo
+Danmye|ladja
+Zipota
+Chausson
+Moringue
+Dambe
+Bando
+Sport jujitsu|ju-jitsu fighting|jujitsu
+Coreeda
+Aqsaqtuk
+Pasuckuakohowog
+Woggabaliri
+Lelo burti
+Episkyros
+Harpastum
+Da cau|vietnamese shuttlecock
+Panna|panna football
+Keepie uppie|keepy uppy|juggling a soccer ball|juggling|kick ups|keep ups
+Small-sided football
+Six-a-side football|six a side
+Nine-a-side football
+Eleven-a-side football
+Sunday league football
+College football
+High school football
+Youth soccer|kids soccer
+Tackle football
+Nine-man football
+Kick-to-kick
+Ballet
+Irish dancing|irish dance
+Breakdancing|breaking
+Field goal kicking|place kicking|kicking field goals|field goals|field goal
+Punting|punt|punting a football
+Beach football
+Paralympic football
+Frame football
+Powerchair football|wheelchair football|power soccer
+Wheelchair taekwondo
+Kickboxing aerobics|cardio kickboxing
+Tae bo
+Body combat
+Karate kumite|kumite
+Kata
+Taekkyeon|taekkyon
+Ninjutsu
+Kick the can|kick can|kicking a can
+Penalty shootout|penalties|penalty kicks|penalty kick|penalty shoot out|shootout
+Self defense|self defence
+Taido
+Padbol
+Jorkyball
+Headers and volleys|heads and volleys
+Motoball
+Teqvoly
+soccer|footie|football soccer|kicking a ball
+american football|nfl|football nfl
+kickball|soccer baseball|foot baseball
+indoor soccer|arena soccer
+futsal|5 a side|five a side football|5 a side football
+gaelic football|gaelic|gaa
+Bubble football|zorb football|zorb soccer|bumper ball
+Shotokan Karate|shotokan
+Swamp football|mud football|mud soccer
+Full contact karate|knockdown karate
+Freestyle football|freestyle soccer
+savate|savate boxe francaise|savate boxing
+Bokator|kun lbokator
+Kyokushin|kyokushin karate
+Muay Lao|lao boxing
+Kun Khmer|khmer boxing
+muay thai|thai boxing|thai kickboxing
+soccer|womens football|womens soccer
+rugby|rugbie|rgby
+futsal|futsle
+capoeira|capuera
+karate|carate
+taekwondo|tikwondo
+soccer|futball
+
+[drop]
+savate boxing
+taekkyon
+kyokushin karate
+womens football
+five a side football

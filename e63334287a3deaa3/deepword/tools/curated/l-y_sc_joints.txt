@@ -29,6 +29,17 @@ torso
 ball and socket joint
 hinge joint
 ear
+pinky
+big toe
+lower back
+heel
+pelvis
+--- 30
+index finger
+belly
+ankle joint
+ribs
+Bum
 
 [gem]
 sacroiliac joint
@@ -39,3 +50,193 @@ vertebrae
 instep
 tongue
 kneecap
+
+[add]
+Humeroulnar joint
+Humeroradial joint
+Proximal radioulnar joint
+Distal radioulnar joint
+Midcarpal joint
+Intercarpal joint
+Trapeziometacarpal joint|basal joint
+Distal interphalangeal joint|DIP joint
+Proximal interphalangeal joint|PIP joint
+Tibiofemoral joint
+Proximal tibiofibular joint
+Distal tibiofibular joint
+Calcaneocuboid joint
+Talonavicular joint
+Chopart joint|transverse tarsal joint
+Lisfranc joint|tarsometatarsal joint
+Intertarsal joint
+Cuneonavicular joint
+Intermetatarsal joint
+Pubic symphysis
+Sacrococcygeal joint
+Lumbosacral joint
+Atlanto-occipital joint|atlantooccipital joint
+Zygapophyseal joint
+Uncovertebral joint
+Costovertebral joint
+Costotransverse joint
+Sternocostal joint
+Manubriosternal joint
+Xiphisternal joint
+Interchondral joint
+Scapulothoracic joint
+Coracoclavicular joint
+Cranial sutures
+Sagittal suture
+Coronal suture
+Lambdoid suture
+Squamous suture
+Gomphosis
+Syndesmosis
+Synchondrosis
+Inner elbow|inside of elbow|inside of your elbow|inside of the elbow
+Antecubital fossa
+Popliteal fossa
+Groin
+Hip crease
+Wrist crease
+Neck crease
+Ankle crease
+Knuckle crease
+Trunk
+Midsection
+Midriff
+Lower spine
+Second toe
+Third toe
+Fourth toe
+Thumb knuckle
+Big toe joint
+Coccyx
+Sacrum
+Patella
+Ankle mortise
+Midfoot
+Forefoot
+Hindfoot
+Lumbar vertebrae
+Cervical vertebrae
+Thoracic vertebrae
+Incudomalleolar joint
+Incudostapedial joint
+Cricoarytenoid joint
+Cricothyroid joint
+Pelvic girdle
+Shoulder girdle
+Ankle bone
+Wrist knuckle
+Toe knuckle
+Lower jaw
+Jawline
+Fingertip joint
+Hand joints
+Foot joints
+Inguinal fold
+Gluteal fold
+Back of the elbow
+Front of the hip
+Bend of the knee
+Base of the thumb
+Base of the skull
+Upper spine
+Mid back
+Neck vertebrae
+Pisiform joint
+Wrist hinge
+Knee hinge
+Small of the back
+Funny bone
+Inner knee
+Base knuckle|first knuckle
+Middle knuckle
+Index finger knuckle
+Elbow bend
+Spinal joints
+Vertebral joints|intervertebral joint
+Bunion joint|first MTP joint
+Carpal joints
+Tarsal joints
+Synarthrosis
+Amphiarthrosis
+Diarthrosis
+Bicondylar joint
+Compound joint
+Glenoid
+Acetabulum
+Olecranon
+Ankle hinge
+Hip hinge
+Wrist bend
+Knee bend
+Waist bend
+Neck bend
+Toe bend
+Finger bend
+Jaw hinge
+Crook of the arm
+Back of the wrist
+Inner wrist
+Inner ankle
+Outer ankle
+Hip bone
+Pelvic joint
+Shoulder hinge
+Ear ossicles
+Mouth
+Bum|butt|buttocks|backside
+Lips|lip
+knee|nee|knee caps|bent knee
+elbow|elbo|elboe
+wrist|rist
+ankle|anckle|ankel
+hip|hipbone
+shoulder|sholder|sholders
+neck|kneck|nek
+waist|waistline|middle
+knuckles|nuckle|nuckles|knuckel
+spinal column|vertebral column
+jaw|jawbone|jaw bone
+toes|tippy toes|tiptoes|tip toes
+ball and socket joint|ball and socket|ball socket|ball joint
+hinge joint|hinge|hinge joints
+pivot joint|pivot
+vertebrae|vertebra|vertabrae|vertebre
+intervertebral disc|disc|disk|spinal disc
+arch of the foot|arch|foot arch
+ball of the foot|ball of foot
+back of the knee|back of knee|back of your knee
+stomach|tummy|your stomach
+pelvis|pelvic bone
+index finger|pointer finger
+pinky|little finger
+pinky toe|little toe
+sacroiliac joint|sacroiliac|si joint
+acromioclavicular joint|ac joint
+sternoclavicular joint|sc joint
+metacarpophalangeal joint|mcp joint
+metatarsophalangeal joint|mtp joint
+interphalangeal joint|ip joint
+carpometacarpal joint|cmc joint
+elbow joint|arm joint
+knee joint|leg joint
+hip joint|thigh joint
+spinal column|backbone|back bone
+ball and socket joint|socket joint
+knee|kne
+neck|nekc
+waist|waste|wast
+knuckles|nuckels|nukles
+thumb|thum
+foot|fut
+stomach|stumick|stomick
+eyelid|ilid
+
+[drop]
+chin to chest
+torso twist
+toes at the ball
+waistline

@@ -280,6 +280,10 @@ mara: I turn it off to breathe.
   > Lo apago para respirar.
 
 == end story
+! Fenn read the power meter. The vault on floor 94 wakes up once a night, for one minute, at ten past four.
+  > Fenn leyó el medidor. La bóveda del piso 94 despierta una vez cada noche, un minuto, a las cuatro y diez.
+! That is the time on the clock in Walter's car. He left it there for them to see.
+  > Es la hora del reloj en el auto de Walter. La dejó ahí para que la vieran.
 jonah: Evening. Lovely evening. Mind the soot.
   > Buenas noches. Qué linda noche. Cuidado con el hollín.
 someone: Is the train delayed?

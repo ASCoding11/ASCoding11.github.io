@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/boxed/es.js"></script> <!-- Boxed's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boxed – Real AMC 10 &amp; AIME Problems, Daily and Live</title>
 <meta name="description" content="A free competition math game with real AMC 10 and AIME problems. Solve a new set of five every day, practice at your level, or host a live round for your math team where everyone answers on their phone.">
@@ -35,12 +38,13 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<script src="/stage/theme.js?v=20261230b"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="preconnect" href="https://artofproblemsolving.com">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/e63334287a3deaa3/netkeep.js" defer></script>
 <script>
 /* Same Firebase project and Firestore rules as Hype Cycle Exchange.
    Boxed games live in the same "games" collection, marked kind: "math". */
@@ -52,87 +56,88 @@ const FIREBASE_CONFIG = {
 };
 </script>
 <style>
-/* ---------- The look: the site's home page, in the grey used inside projects (like pages.css) ----------
-   Dark unless Light is picked in the theme switch (theme.js, in the top bar): Auto and Dark both give the grey,
-   Light gives a light grey version. The page has no site.css or pages.css: the colours are copied in here.
-   Type: Inter Tight for headings and big numbers, IBM Plex Sans for text, IBM Plex Mono for small labels. The math
-   itself (the problem sheet, the answers and the answer-sheet bubbles) stays in STIX Two Text.
-   Colour jobs: the main buttons are white on grey (black on light grey); orange is the answer sheet, what you've
-   picked and the drawn boxes; green and red are right and wrong. */
+/* ---------- The look: the site's (see site.css and _docs/site/pages.md), copied in here since this page loads neither ----------
+   Dark unless Light is picked in the theme switch (theme.js, in the top bar): Auto and Dark both give the dark stage.
+   Type: Mona Sans, headings at width 125. The math itself (the problem sheet, the answers and the answer-sheet bubbles)
+   stays in STIX Two Text. Colour jobs: the main buttons are ink on the stage; tiger orange is the answer sheet, what
+   you've picked and the drawn boxes; green and red are right and wrong. */
 :root{
   --serif:"STIX Two Text","Cambria Math",Cambria,Georgia,serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:var(--sans);                 /* theme.js's switch menu reads --body */
-  --head:"Inter Tight",var(--sans);
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --maroon:#800000; --red:#E0353D;
+  --head:var(--sans);
+  --mono:var(--sans);
+  --maroon:#7A0F16; --red:#F0565C;
+  --theme-bar:var(--ground);
   --theme-auto:dark;                  /* Auto is dark here: theme.js's menu says "dark on this page" */
 }
 :root:not([data-theme="light"]){
   color-scheme:dark;
-  --ground:#1B1D21; --panel:#23262B; --panel-2:#2A2E34; --line:#353940;
-  --ink:#F1F2F4; --ink-2:#B1B6BE; --ink-3:#8A9099;
-  --accent:#F58025; --accent-ink:#0B0C0E; --accent-bg:rgba(245,128,37,.12); --accent-line:rgba(245,128,37,.45);
+  --ground:#0A0808; --panel:#151112; --panel-2:#1F1A1B; --line:#2A2324;
+  --ink:#F5F0EC; --ink-2:#AFA5A1; --ink-3:#8A807C;
+  --accent:#FF8A1F; --accent-ink:#160B02; --accent-bg:rgba(255,138,31,.13); --accent-line:rgba(255,138,31,.45);
   --ok:#5DCB8F; --ok-ink:#0B0C0E; --ok-bg:#173022; --no:#F2857A; --no-ink:#0B0C0E; --no-bg:#3A1E1B;
-  --glow-a:rgba(128,0,0,.30); --glow-b:rgba(231,117,0,.10);
+  --glow-a:rgba(122,15,22,.42); --glow-b:rgba(255,138,31,.07);
 }
 :root[data-theme="light"]{
   color-scheme:light;
-  --ground:#EFEFEC; --panel:#FFFFFF; --panel-2:#E8E8E4; --line:#D8D8D3;
-  --ink:#101214; --ink-2:#4F555C; --ink-3:#666C73;
-  --accent:#B45309; --accent-ink:#FFFFFF; --accent-bg:rgba(180,83,9,.09); --accent-line:rgba(180,83,9,.40);
+  --ground:#FFFFFF; --panel:#F6F3F1; --panel-2:#ECE7E4; --line:#E2DBD8;
+  --ink:#120D0D; --ink-2:#5A5150; --ink-3:#716765;
+  --accent:#A84A00; --accent-ink:#FFFFFF; --accent-bg:rgba(168,74,0,.09); --accent-line:rgba(168,74,0,.40);
   --ok:#1C7548; --ok-ink:#FFFFFF; --ok-bg:#E1F1E7; --no:#B42318; --no-ink:#FFFFFF; --no-bg:#FBE5E2;
-  --glow-a:rgba(128,0,0,.07); --glow-b:rgba(231,117,0,.09);
+  --glow-a:rgba(122,15,22,.07); --glow-b:rgba(255,138,31,.09);
 }
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
   padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));
-  background:radial-gradient(76% 560px at 104% -160px,var(--glow-b),transparent 70%),
-    radial-gradient(64% 600px at -10% -80px,var(--glow-a),transparent 72%),var(--ground);
+  background:radial-gradient(70% 520px at 0% -120px,var(--glow-a),transparent 72%),
+    radial-gradient(60% 480px at 100% -160px,var(--glow-b),transparent 70%),var(--ground);
   background-repeat:no-repeat;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 [hidden]{display:none!important}
-.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-::selection{background:rgba(245,128,37,.32)}
-h1,h2,h3{margin:0;font-family:var(--head);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+::selection{background:rgba(255,138,31,.32)}
+h1,h2,h3{margin:0;font-family:var(--head);font-stretch:125%;font-weight:680;letter-spacing:-.03em;text-wrap:balance}
 p{margin:0}
-button,.btn{font:inherit;font-weight:500;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);padding:10px 18px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .16s,border-color .16s,color .16s,transform .16s}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid transparent;background:var(--panel-2);color:var(--ink);padding:10px 22px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .16s,border-color .16s,color .16s,transform .16s}
 button:active:not(:disabled),.btn:active{transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.primary,.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--ground);font-weight:600}
 button.quiet{background:none;border-color:transparent;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
 button.danger{color:var(--no)}
-input,select{font:inherit;color:inherit;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;width:100%}
+input,select{font:inherit;color:inherit;background:var(--panel-2);border:1px solid transparent;border-radius:14px;padding:10px 14px;min-height:46px;width:100%}
 /* hover only where there is a mouse, so a tapped button or bubble never stays half-highlighted on a phone */
 @media (hover:hover){
   button:hover:not(:disabled),.btn:hover,input:hover:not(:disabled),select:hover{border-color:var(--ink-3)}
   button.primary:hover:not(:disabled),.btn.primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground));border-color:transparent}
   button.quiet:hover:not(:disabled){border-color:transparent;color:var(--ink)}
 }
-.lbl,.pick-lbl{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.lbl,.pick-lbl{display:block;font:550 13.5px/1.4 var(--sans);color:var(--ink-2);margin-bottom:6px}
 .msg{font-size:14px;min-height:1.5em;color:var(--ink-2)}
 .msg.err{color:var(--no)} .msg.ok{color:var(--ok)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-@media (max-width:480px){.panel{padding:16px}}
+.panel{background:var(--panel);border-radius:28px;padding:28px}
+@media (max-width:480px){.panel{padding:20px 16px;border-radius:22px}}
 .muted{color:var(--ink-2)}
-.notice{background:var(--accent-bg);color:var(--ink);border:1px solid var(--accent-line);border-radius:12px;padding:10px 14px;font-size:14px}
+.notice{background:var(--accent-bg);color:var(--ink);border-radius:14px;padding:12px 18px;font-size:14px}
 /* the theme switch (theme.js) brings its own look; keep the page's button rules off it */
 .theme-sw button{min-height:0}
 .theme-sw .tsw-m button{justify-content:flex-start}
 
 /* top bar: the way back, then the Boxed mark and the theme switch on the right */
-.topbar{display:flex;align-items:center;gap:12px;padding:16px 0}
+.topbar{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:40;display:flex;align-items:center;gap:12px;min-height:56px;margin:8px -6px 0;padding:6px 8px 6px 18px;border-radius:999px;background:color-mix(in srgb,var(--panel) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+@media (max-height:500px){.topbar{position:relative;top:0}}
 .topbar a.back{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:8px 0}
 .topbar a.back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.mark{flex:none;font:700 20px/1 var(--head);letter-spacing:-.02em;color:var(--ink);text-decoration:none;border:1.5px solid var(--accent);padding:5px 9px 6px}
+.mark{flex:none;font:expanded 700 17px/1 var(--head);letter-spacing:-.03em;color:var(--ink);text-decoration:none;border:2px solid var(--accent);border-radius:8px;padding:5px 9px 6px}
+.topbar .theme-sw .tsw-b{width:40px;height:40px;border:0;border-radius:999px;background:var(--panel-2);color:var(--ink)}
 .topbar > .theme-sw[data-theme-switch]{margin-left:0}
 
 /* hero: \boxed{Boxed} */
-.hero{padding:40px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.hero{padding:clamp(28px,6vh,64px) 0 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
 @media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:24px}}
-.boxed-title{position:relative;display:inline-block;font:700 clamp(64px,13vw,132px)/1 var(--head);letter-spacing:-.035em;padding:.1em .2em .11em .19em;margin-left:-.02em}
+.boxed-title{position:relative;display:inline-block;font:expanded 760 clamp(58px,11vw,130px)/1 var(--head);letter-spacing:-.045em;padding:.1em .2em .11em .19em;margin-left:-.02em}
 .boxed-title svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .boxed-title rect{fill:none;stroke:var(--accent);stroke-width:3;vector-effect:non-scaling-stroke}
 @media (prefers-reduced-motion: no-preference){
@@ -140,10 +145,10 @@ input,select{font:inherit;color:inherit;background:var(--panel-2);border:1px sol
   @keyframes draw{to{stroke-dashoffset:0}}
 }
 .lede{font-size:clamp(17px,1.5vw,19px);line-height:1.55;max-width:44ch;margin-top:20px;color:var(--ink-2)}
-.hero-sheet{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:12px 18px 10px;min-width:260px}
-.hero-sheet .row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.hero-sheet{background:var(--panel);border-radius:28px;padding:20px 26px;min-width:300px}
+.hero-sheet .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .hero-sheet .row:last-child{border-bottom:0}
-.hero-sheet .qn{width:22px;text-align:right;font:500 12px/1 var(--mono);color:var(--ink-3)}
+.hero-sheet .qn{width:22px;text-align:right;font:550 13px/1 var(--sans);color:var(--ink-3)}
 
 /* answer bubbles, styled like a contest answer sheet (printed in orange): empty, picked (filled), right, wrong */
 .bub{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:30px;min-height:0;padding:0;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:var(--serif);font-size:16px;font-weight:600;line-height:1}
@@ -160,18 +165,20 @@ input,select{font:inherit;color:inherit;background:var(--panel-2);border:1px sol
 .pad-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .pad .bub{width:56px;height:42px;font-size:20px}
 .aime{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.aime-grid{display:flex;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px}
+.aime-grid{display:flex;gap:6px;padding:12px;background:var(--panel-2);border-radius:18px}
 .aime-col{display:flex;flex-direction:column;gap:4px;align-items:center}
 .aime-col .digit{width:34px;height:34px;border:1.5px solid var(--accent);border-radius:6px;font-family:var(--serif);font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
 .aime-col .bub{width:34px;height:24px;font-size:13px}
 .aime-type{max-width:180px}
 .aime-type input{font-family:var(--serif);font-size:22px;letter-spacing:.2em}
+@media (pointer:coarse){.aime{align-items:flex-end}} /* phones: the typing box sits right above Check, so both fit over the keyboard */
+@media (pointer:coarse){#solo{overflow-anchor:none}} /* phones: text that loads late must not push the top of the problem off the screen */
 
 /* landing modes */
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:900px){.modes{grid-template-columns:minmax(0,1fr)}}
 .mode{display:flex;flex-direction:column;gap:10px}
-.mode h2{font-size:28px;font-weight:700;letter-spacing:-.025em}
+.mode h2{font-size:clamp(26px,2.4vw,32px);font-weight:700;letter-spacing:-.035em}
 .mode p{color:var(--ink-2)}
 .mode .go{margin-top:auto;align-self:flex-start}
 .mode .status{font-size:14px;color:var(--ink)}
@@ -179,7 +186,7 @@ input,select{font:inherit;color:inherit;background:var(--panel-2);border:1px sol
 @media (max-width:760px){.mp{grid-template-columns:minmax(0,1fr)}}
 .mp form{display:flex;flex-direction:column;gap:12px}
 .mp h2{font-size:24px;font-weight:700;letter-spacing:-.02em}
-input.code{text-transform:uppercase;font:700 26px/1.2 var(--head);letter-spacing:.2em}
+input.code{text-transform:uppercase;font:expanded 700 26px/1.2 var(--head);letter-spacing:.2em}
 .tierpick{display:flex;flex-wrap:wrap;gap:8px}
 /* difficulty and topic toggles: a hollow dot when off, an orange one when on */
 .chip{border-radius:999px;min-height:36px;padding:6px 14px 6px 12px;gap:8px;font-size:14px;background:transparent;color:var(--ink-2)}
@@ -187,16 +194,17 @@ input.code{text-transform:uppercase;font:700 26px/1.2 var(--head);letter-spacing
 .chip[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent-line);color:var(--ink)}
 .chip[aria-pressed="true"]::before{background:var(--accent);border-color:var(--accent)}
 @media (hover:hover){.chip:hover:not(:disabled){color:var(--ink)}}
+@media (pointer:coarse){.chip{min-height:44px}.topbar .back,.topbar .mark{min-height:44px;display:inline-flex;align-items:center}}
 .pickers{display:flex;flex-direction:column;gap:8px}
 .pick-lbl{margin:4px 0 -2px}
 .topic-tag{color:var(--ink-2)}
 .topic-stats{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14px}
 .topic-stats div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.topic-stats b{font-family:var(--head);font-weight:600;font-variant-numeric:tabular-nums}
-.credit{font-size:13px;color:var(--ink-2);max-width:80ch;border-top:1px solid var(--line);padding-top:14px}
+.topic-stats b{font-weight:700}
+.credit{font-size:13px;color:var(--ink-2);max-width:80ch;padding-top:14px}
 
 /* problem sheet: always white paper so the AoPS math images stay readable */
-.sheet{background:#fff;color:#1d1f23;border:1px solid var(--line);border-radius:16px;padding:22px 24px 26px;font-family:var(--serif);font-size:18px;line-height:1.6;overflow-x:auto}
+.sheet{background:#fff;color:#1d1f23;border:1px solid var(--line);border-radius:28px;padding:22px 24px 26px;font-family:var(--serif);font-size:18px;line-height:1.6;overflow-x:auto}
 .sheet p{margin:0 0 .7em}
 .sheet img{max-width:100%;height:auto;vertical-align:middle}
 .sheet img.latex{vertical-align:middle}
@@ -219,7 +227,7 @@ input.code{text-transform:uppercase;font:700 26px/1.2 var(--head);letter-spacing
 .sheet .hf-fig a{color:#B45309}
 .sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:10px}
 .sheet-head h2{font-size:24px;font-weight:700;letter-spacing:-.02em}
-.tier-tag{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.tier-tag{font:600 14px/1.4 var(--sans);color:var(--accent)}
 .src{font-size:14px;color:var(--ink-2)}
 .src a{color:var(--accent);text-underline-offset:3px}
 .feedback .src a{color:inherit}
@@ -231,38 +239,38 @@ input.code{text-transform:uppercase;font:700 26px/1.2 var(--head);letter-spacing
 .progress{display:flex;gap:6px}
 .progress i{flex:1;height:6px;border-radius:999px;background:var(--line)}
 .progress i.cur{background:var(--ink)} .progress i.r{background:var(--ok)} .progress i.w{background:var(--no)} .progress i.s{background:var(--ink-3)}
-.feedback{border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.feedback{border-radius:18px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
 .feedback.r{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
 .feedback.w{background:var(--no-bg);border-color:color-mix(in srgb,var(--no) 35%,transparent)}
 .feedback.s{background:var(--panel-2)}
-.feedback b{font:600 21px/1.25 var(--head);letter-spacing:-.02em}
+.feedback b{font:expanded 680 20px/1.25 var(--head);letter-spacing:-.03em}
 .feedback.r b{color:var(--ok)} .feedback.w b{color:var(--no)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.results{max-width:680px;display:flex;flex-direction:column;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.results{max-width:720px;display:flex;flex-direction:column;gap:18px;background:var(--panel);border-radius:28px;padding:32px}
 @media (max-width:480px){.results{padding:18px 16px}}
-.results .big{font:700 64px/1 var(--head);letter-spacing:-.04em}
+.results .big{font:expanded 760 68px/1 var(--head);letter-spacing:-.04em}
 .res-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
 .res-list .row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .stats{display:flex;gap:14px 28px;flex-wrap:wrap}
 .stats div{display:flex;flex-direction:column;gap:4px}
-.stats b{font:700 30px/1.05 var(--head);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stats span{font:500 11px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.stats b{font:expanded 700 30px/1.05 var(--head);letter-spacing:-.03em}
+.stats span{font:550 13px/1.3 var(--sans);color:var(--ink-3)}
 
 /* live game */
 .gamebar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.gamebar .code{font:700 20px/1 var(--head);letter-spacing:.14em;color:var(--ink)}
-.timer{font:700 36px/1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gamebar .code{font:expanded 700 20px/1 var(--head);letter-spacing:.14em;color:var(--ink)}
+.timer{font:expanded 700 36px/1 var(--head);letter-spacing:-.02em}
 .timer.low{color:var(--no)}
 .timebar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;width:180px;margin-top:8px}
 .timebar i{display:block;height:100%;background:var(--accent);width:0}
-.phase{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
+.phase{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--sans);padding:9px 14px;border-radius:999px;background:var(--panel-2)}
 .phase::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
 .live{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 @media (max-width:900px){.live{grid-template-columns:minmax(0,1fr)}}
 .host-controls{display:flex;flex-direction:column;gap:14px}
 .host-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .joinbig{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
-.joinbig .bigcode{font:700 clamp(48px,8vw,88px)/1 var(--head);letter-spacing:.14em;border:2px solid var(--accent);padding:.12em .1em .14em .24em}
+.joinbig .bigcode{font:expanded 760 clamp(48px,8vw,88px)/1 var(--head);letter-spacing:.14em;border:2px solid var(--accent);border-radius:18px;padding:.12em .1em .14em .24em}
 .switch{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
 .switch input{width:18px;height:18px;min-height:0;margin-top:3px;accent-color:var(--accent)}
 .switch small{display:block;color:var(--ink-2);font-size:13px}
@@ -270,35 +278,51 @@ input.code{text-transform:uppercase;font:700 26px/1.2 var(--head);letter-spacing
 .board .row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .board .row.me{font-weight:600}
 .board .row.me .rank{color:var(--accent)}
-.board .rank{font:600 14px/1 var(--head);font-variant-numeric:tabular-nums;color:var(--ink-3);text-align:right}
-.board .pts{font-family:var(--head);font-weight:700;font-variant-numeric:tabular-nums}
+.board .rank{font:600 14px/1 var(--head);color:var(--ink-3);text-align:right}
+.board .pts{font-family:var(--head);font-weight:700}
 .board .gain{color:var(--ok);font-size:13px;margin-left:6px;font-weight:600}
 .dots{display:flex;flex-wrap:wrap;gap:6px}
-.dots span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
+.dots span{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--panel-2);border:1px solid transparent}
 .dots span.in{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .dist{display:flex;flex-direction:column;gap:6px}
-.dist .bar{display:grid;grid-template-columns:40px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.dist .bar{display:grid;grid-template-columns:40px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:14px}
 .dist .bar div{height:22px;border-radius:6px;background:var(--line);overflow:hidden}
 .dist .bar div i{display:block;height:100%;background:var(--ink-2)}
 .dist .bar.ok div i{background:var(--ok)}
 .answer-reveal{display:flex;align-items:center;gap:14px}
-.answer-reveal > .muted:first-child{font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.answer-reveal > .muted:first-child{font:550 14px/1.4 var(--sans)}
 .answer-reveal .val{font-family:var(--serif);font-size:44px;font-weight:700;border:2px solid var(--accent);padding:0 14px;line-height:1.25}
 .zoom{display:flex;gap:6px}
 .zoom button{min-height:34px;padding:2px 12px;font-size:14px;border-radius:10px}
 .host .sheet{zoom:var(--z,1.35)}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:20px 0 0}
 .podium .step{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(30%,200px)}
-.podium .block{width:100%;background:var(--panel-2);border:1px solid var(--line);border-bottom:0;color:var(--ink);border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;font:700 40px/1 var(--head);font-variant-numeric:tabular-nums;padding-top:14px}
-.podium .step:nth-child(2) .block{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.podium .block{width:100%;background:var(--panel-2);color:var(--ink);border-radius:18px 18px 0 0;display:flex;align-items:flex-start;justify-content:center;font:expanded 760 40px/1 var(--head);padding-top:14px}
+.podium .step:nth-child(2) .block{background:var(--accent);color:var(--accent-ink)}
 .podium .name{font:600 20px/1.2 var(--head);letter-spacing:-.02em;text-align:center;overflow-wrap:anywhere}
 .podium .p{font-size:14px;color:var(--ink-2);text-align:center}
-.state-big{font:600 26px/1.2 var(--head);letter-spacing:-.025em}
+.state-big{font:expanded 680 24px/1.2 var(--head);letter-spacing:-.025em}
 @media (prefers-reduced-motion: no-preference){
   .pop{animation:pop .35s ease-out}
   @keyframes pop{from{transform:scale(.92);opacity:.3}to{transform:none;opacity:1}}
 }
 @media (prefers-reduced-motion: reduce){button,.btn{transition:none}}
+
+/* the share step: a sheet over the page with the result card (the card is a picture drawn on a canvas, always dark) */
+.share-back{position:fixed;inset:0;z-index:1000;display:flex;overflow:auto;overscroll-behavior:contain;background:rgba(8,9,11,.68);
+  padding:max(16px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.share-sheet{margin:auto;width:min(420px,100%);display:flex;flex-direction:column;gap:14px;background:var(--panel);color:var(--ink);border-radius:28px;padding:16px 22px 22px;box-shadow:0 24px 64px rgba(0,0,0,.4)}
+.share-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.share-head h2{font-size:22px;font-weight:700}
+.share-prev{align-self:center;width:min(100%,calc(min(52vh,470px) * .8));aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#0A0808;color:#AFA5A1;border:1px solid var(--line);display:grid;place-items:center;padding:0;font-size:14px;text-align:center}
+@supports (height:1dvh){.share-prev{width:min(100%,calc(min(52dvh,470px) * .8))}}
+.share-prev img{display:block;width:100%;height:100%}
+.share-acts{display:flex;flex-wrap:wrap;gap:10px}
+.share-acts > *{flex:1 1 140px;padding-inline:14px;white-space:nowrap}
+.share-acts > #shareGo{flex-basis:100%}
+.share-acts svg{flex:none}
+.share-acts .off{opacity:.45;pointer-events:none}
+.share-sheet textarea{display:block;width:100%;resize:none;font:500 14px/1.5 var(--sans);color:inherit;background:var(--panel-2);border:0;border-radius:14px;padding:10px 12px}
 
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
@@ -421,7 +445,7 @@ input.code{text-transform:uppercase;font:700 26px/1.2 var(--head);letter-spacing
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
         <span class="phase" id="phaseChip">Lobby</span>
         <span class="muted" id="roundLbl"></span>
-        <span class="muted">Code <span class="code" id="codeLbl"></span></span>
+        <span class="muted">Code <span class="code" id="codeLbl" data-noi18n></span></span>
       </div>
       <div><div class="timer" id="timer">–:––</div><div class="timebar"><i id="timebar"></i></div></div>
     </div>
@@ -491,6 +515,9 @@ const BANK=[["2019 AMC 10A","a","IS48JyBuIi4hbiIsKSEnLjwhJm8lLyBvJQ==",[],"ANAAC
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
+// The page's language (lang.js). Whole lines on screen are translated by lang.js itself from es.js; LT() is for what it
+// can't reach: the share card's canvas, the share text and picture label.
+const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
@@ -802,8 +829,8 @@ function loadKatex(){
   if (katexP) return katexP;
   const V = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/";
   katexP = new Promise((res, rej) => {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = V + "katex.min.css"; document.head.appendChild(l);
-    const sc = document.createElement("script"); sc.src = V + "katex.min.js"; sc.onload = res; sc.onerror = () => { katexP = null; rej(new Error("katex")); };
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = V + "katex.min.css"; l.integrity = "sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV"; l.crossOrigin = "anonymous"; document.head.appendChild(l);
+    const sc = document.createElement("script"); sc.src = V + "katex.min.js"; sc.integrity = "sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8"; sc.crossOrigin = "anonymous"; sc.onload = res; sc.onerror = () => { katexP = null; rej(new Error("katex")); };
     document.head.appendChild(sc);
   });
   katexP = within(katexP, 5000).catch(e => { katexP = null; throw e; });
@@ -840,7 +867,7 @@ function texToHTML(src, figLink){
     return out;
   };
   return String(src).replace(/\r/g, "").split(/\[asy\][\s\S]*?\[\/asy\]/i).map(part =>
-    part.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => "<p>" + text(x.replace(/\s*\n\s*/g, " ")) + "</p>").join("")
+    part.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => "<p data-noi18n>" + text(x.replace(/\s*\n\s*/g, " ")) + "</p>").join("")
   ).join(fig);
 }
 function showHF(el, c, n, latex){
@@ -856,12 +883,14 @@ function problemLinks(c, n){
 }
 function showProblem(el, c, n, token){
   el.dataset.token = token;
+  el.removeAttribute("data-noi18n");
   el.innerHTML = '<p class="loading">Loading the problem…</p><p class="loading-alt">Taking a while? ' + problemLinks(c, n) + '.</p>';
   within(loadContest(c), 8000).then(map => {
     if (!map[n]) throw new Error("missing");
     return map[n];
   }).catch(() => within(loadOne(c, n), 8000)).then(html => {
     if (el.dataset.token !== token) return;
+    el.setAttribute("data-noi18n", ""); // the problem itself stays in English
     el.innerHTML = html;
   }).catch(e => {
     if (CBYID[c].type !== "i") throw e;
@@ -871,6 +900,7 @@ function showProblem(el, c, n, token){
     });
   }).catch(() => {
     if (el.dataset.token !== token) return;
+    el.removeAttribute("data-noi18n");
     el.innerHTML = '<div class="fail"><p>The AoPS Wiki isn\'t letting Boxed load its problems right now.</p><p>' + problemLinks(c, n) + ', then answer below.</p></div>';
   });
 }
@@ -933,6 +963,23 @@ function makePad(el, kind, onChange){
   return {get: () => val, set, lock(on){ locked = on; inp.disabled = on; cols.forEach(c => c.bs.forEach(b => b.disabled = on)); }, mark(){}, destroy(){}};
 }
 
+/* ---------------- Phones: next problem and the number keyboard ---------------- */
+const PHONE = matchMedia("(pointer:coarse)");
+function toProblem(){ if (PHONE.matches) (solo.mode === "daily" ? $("solo") : $("soloSheet")).scrollIntoView(); }
+// While an AIME answer is being typed, keep the button under it (Check answer, or Lock in answer) above the keyboard.
+function aboveKeys(){
+  const a = document.activeElement, vv = window.visualViewport;
+  if (!PHONE.matches || !vv || !a || !a.closest || !a.closest(".aime-type")) return;
+  const b = a.closest("#soloPad") ? $("soloCheck") : $("lockBtn"), low = b.getBoundingClientRect().bottom + 10 - (vv.offsetTop + vv.height);
+  if (low > 0) window.scrollBy(0, low);
+}
+if (window.visualViewport) visualViewport.addEventListener("resize", () => setTimeout(aboveKeys, 60));
+document.addEventListener("focusin", () => setTimeout(aboveKeys, 350));
+$("soloPad").addEventListener("keydown", e => { // Enter in the typing box checks the answer
+  if (!PHONE.matches || e.key !== "Enter" || !e.target.closest(".aime-type") || $("soloCheck").disabled) return;
+  e.preventDefault(); soloAnswer(false);
+});
+
 /* ---------------- Tier chips ---------------- */
 function tierChips(el, selected, onChange){ chipRow(el, TIERS, selected, onChange, (a, b) => a - b); }
 function topicChips(el, selected, onChange){ chipRow(el, TOPICS, selected, onChange, (a, b) => TOPIC_IDS.indexOf(a) - TOPIC_IDS.indexOf(b)); }
@@ -953,7 +1000,242 @@ function chipRow(el, items, selected, onChange, order){
 }
 
 /* ---------------- Screens ---------------- */
-function show(id){ ["landing","solo","dailyDone","game"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); if (id === "landing"){ renderDailyStatus(); } }
+function show(id){ if (shareNow) closeShare(); ["landing","solo","dailyDone","game"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); if (id === "landing"){ renderDailyStatus(); } }
+
+/* =====================================================================
+   SHARE STEP: a result card (a picture drawn here in the browser, always
+   dark) and a small sheet to share it, save it or copy the text.
+   Boxed sends nothing anywhere for this, and the card never shows a name:
+   only the player's own numbers and the address of the game.
+   ===================================================================== */
+const SHARE_URL = "https://ascoding11.com/boxed/", SHARE_ADDR = "ascoding11.com/boxed";
+const CARD = {w: 1080, h: 1350, ground: "#0A0808", panel: "#151112", line: "#2A2324", ink: "#F5F0EC", ink2: "#AFA5A1", accent: "#FF8A1F", ok: "#5DCB8F", no: "#F2857A", skip: "#5A606A", mark: "#0B0C0E"};
+const CARD_HEAD = '"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif';
+const CARD_SANS = '"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif';
+const CARD_MONO = '"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif';
+const commas = n => { n = Math.round(+n || 0); if (window.BackRoomLang) return BackRoomLang.num(n); try { return n.toLocaleString("en-US"); } catch(e){ return String(n); } };
+
+/* Draws the card on a canvas (1080 x 1350). d holds numbers only:
+   {kind:"daily", day, pts, max, right, cells:[{s:"r"|"w"|"s", label}], streak} or {kind:"live", place, of, pts, right, asked}. */
+function drawShareCard(cv, d){
+  const W = CARD.w, H = CARD.h, M = 72, cx = W / 2;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  if (!ctx) throw new Error("no canvas");
+  const live = d.kind === "live";
+  const spacing = px => { try { ctx.letterSpacing = px + "px"; } catch(e){} };
+  // sets the largest font, from size down to min, at which the text fits in maxW; returns the size it settled on
+  const fit = (text, weight, size, family, maxW, min) => {
+    min = min || 14;
+    for (let s = size;; ){
+      ctx.font = weight + " " + s + "px " + family;
+      const w = ctx.measureText(text).width;
+      if (s <= min || !(w > maxW)) return s;
+      s = Math.max(min, Math.floor(s * Math.min(.96, maxW / w)));
+    }
+  };
+  const text = (t, x, y, color, align) => { ctx.fillStyle = color; ctx.textAlign = align || "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(t, x, y); };
+  const rrect = (x, y, w, h, r) => {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+
+  // ground, with the page's faint maroon and orange glow at the top
+  ctx.fillStyle = CARD.ground; ctx.fillRect(0, 0, W, H);
+  try {
+    [[-60, -80, 780, "128,0,0", .30], [W + 60, -150, 720, "231,117,0", .12]].forEach(([x, y, r, rgb, a]) => {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, "rgba(" + rgb + "," + a + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    });
+  } catch(e){}
+
+  // top: the Boxed wordmark in its orange box, and the small label on the right
+  ctx.font = "700 68px " + CARD_HEAD; spacing(0);
+  const wordW = ctx.measureText("Boxed").width || 190, boxW = wordW + 52, boxH = 104;
+  text("Boxed", M + 26, M + 77, CARD.ink, "left");
+  ctx.strokeStyle = CARD.accent; ctx.lineWidth = 5; ctx.lineJoin = "miter"; ctx.strokeRect(M + 2.5, M + 2.5, boxW - 5, boxH - 5);
+  const label = live ? LT("LIVE GAME") : LT("DAILY FIVE \u00B7 #{day}", {day: d.day});
+  spacing(3); fit(label, 500, 30, CARD_MONO, W - 2 * M - boxW - 48, 16);
+  text(label, W - M, M + 63, CARD.ink2, "right"); spacing(0);
+
+  // bottom band: what the game is and where to find it
+  const bandY = 1146;
+  ctx.fillStyle = CARD.panel; ctx.fillRect(0, bandY, W, H - bandY);
+  ctx.fillStyle = CARD.line; ctx.fillRect(0, bandY, W, 2);
+  const tag = LT("Same five problems for everyone, every day");
+  fit(tag, 500, 36, CARD_SANS, W - 2 * M, 18);
+  text(tag, cx, bandY + 78, CARD.ink);
+  fit(SHARE_ADDR, 600, 46, CARD_SANS, W - 2 * M, 20);
+  text(SHARE_ADDR, cx, bandY + 148, CARD.accent);
+
+  // middle panel: the rows below are stacked and centred in it, so the card stays balanced with or without a streak
+  const pX = M, pY = 224, pW = W - 2 * M, pH = bandY - 48 - pY, inW = pW - 112;
+  rrect(pX, pY, pW, pH, 40); ctx.fillStyle = CARD.panel; ctx.fill();
+  rrect(pX + 1, pY + 1, pW - 2, pH - 2, 39); ctx.strokeStyle = CARD.line; ctx.lineWidth = 2; ctx.stroke();
+
+  const rows = []; // each: {gap: space above it, h: its height, draw(y of its top)}
+  const line = (t, weight, size, family, color, gap, min) => {
+    const s = fit(t, weight, size, family, inW, min), h = Math.round(s * .73); // .73: the height of digits and capitals
+    rows.push({gap, h, draw: y => { fit(t, weight, s, family, inW, min); text(t, cx, y + h, color); }});
+  };
+  if (live){
+    line("#" + commas(d.place), 700, 380, CARD_HEAD, CARD.ink, 0, 80);
+    line(LT(d.of === 1 ? "of {n} player" : "of {n} players", {n: commas(d.of)}), 500, 44, CARD_SANS, CARD.ink2, 36, 20);
+    line(LT(d.pts === 1 ? "{n} point" : "{n} points", {n: commas(d.pts)}), 600, 76, CARD_HEAD, CARD.ink, 84, 28);
+    line(LT("{n} right", {n: commas(d.right) + (d.asked >= d.right && d.asked > 0 ? "/" + commas(d.asked) : "")}), 500, 44, CARD_SANS, CARD.ink2, 38, 20);
+  } else {
+    line(commas(d.pts), 700, 320, CARD_HEAD, CARD.ink, 0, 80);
+    line(LT("of {n} points", {n: commas(d.max)}), 500, 44, CARD_SANS, CARD.ink2, 36, 20);
+    line(LT("{n} right", {n: d.right + "/" + d.cells.length}), 600, 72, CARD_HEAD, CARD.ink, 66, 28);
+    // the five results: green right, red wrong, grey skipped, each with a mark so they read without colour too
+    const n = d.cells.length, gapX = 26, size = Math.min(116, Math.floor((inW - gapX * (n - 1)) / Math.max(1, n))), x0 = cx - (n * size + (n - 1) * gapX) / 2;
+    rows.push({gap: 58, h: size, draw: y => d.cells.forEach((c, i) => {
+      const x = x0 + i * (size + gapX), p = (a, b) => [x + a * size, y + b * size];
+      rrect(x, y, size, size, size * .2); ctx.fillStyle = c.s === "r" ? CARD.ok : c.s === "w" ? CARD.no : CARD.skip; ctx.fill();
+      ctx.strokeStyle = c.s === "s" ? CARD.ink : CARD.mark; ctx.lineWidth = size * .09; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath();
+      if (c.s === "r"){ ctx.moveTo(...p(.28, .53)); ctx.lineTo(...p(.44, .68)); ctx.lineTo(...p(.73, .34)); }
+      else if (c.s === "w"){ ctx.moveTo(...p(.33, .33)); ctx.lineTo(...p(.67, .67)); ctx.moveTo(...p(.67, .33)); ctx.lineTo(...p(.33, .67)); }
+      else { ctx.moveTo(...p(.34, .5)); ctx.lineTo(...p(.66, .5)); }
+      ctx.stroke();
+    })});
+    // each problem's band under its square, when all five fit
+    spacing(0);
+    const cellW = size + gapX - 10, lab = d.cells.map(c => String(c.label || ""));
+    const ls = Math.min(...lab.map(t => fit(t, 500, 24, CARD_MONO, cellW, 15)));
+    ctx.font = "500 " + ls + "px " + CARD_MONO;
+    if (lab.every(t => t && !(ctx.measureText(t).width > cellW))) rows.push({gap: 24, h: Math.round(ls * .73), draw: y => { ctx.font = "500 " + ls + "px " + CARD_MONO; lab.forEach((t, i) => text(t, x0 + i * (size + gapX) + size / 2, y + Math.round(ls * .73), CARD.ink2)); }});
+    if (d.streak >= 2) line(LT("{n} day streak", {n: commas(d.streak)}), 600, 44, CARD_SANS, CARD.ink, 62, 20);
+  }
+  let y = pY + Math.max(40, (pH - rows.reduce((a, r) => a + r.gap + r.h, 0)) / 2);
+  rows.forEach(r => { y += r.gap; r.draw(Math.round(y)); y += r.h; });
+}
+
+/* Makes the picture: waits for the page's own fonts (2.5 seconds at most), draws, and gives back {blob, file}.
+   Both are null when this browser can't draw it; sharing and copying the text still work then. */
+async function makeShareCard(d, name){
+  const out = {blob: null, file: null};
+  try {
+    if (document.fonts && document.fonts.load){
+      const fonts = ['700 96px "Mona Sans"', '600 72px "Mona Sans"', '500 30px "Mona Sans"', '500 44px "Mona Sans"', '600 44px "Mona Sans"'];
+      await Promise.race([
+        Promise.all(fonts.map(async f => { try { await document.fonts.load(f, "Boxed #0123456789"); } catch(e){} })),
+        new Promise(done => setTimeout(done, 2500))
+      ]);
+    }
+  } catch(e){}
+  try {
+    const cv = document.createElement("canvas");
+    drawShareCard(cv, d);
+    out.blob = await new Promise(done => { try { cv.toBlob(b => done(b || null), "image/png"); } catch(e){ done(null); } });
+    if (out.blob) try { out.file = new File([out.blob], name, {type: "image/png"}); } catch(e){}
+  } catch(e){ console.warn("Boxed: share card not drawn", e); }
+  return out;
+}
+
+/* The sheet: built once and kept at the end of <body>, outside the screens, so a screen that is drawn again
+   (the live game's, on every change to the game) never takes it away. Its buttons get their listeners here, once. */
+const SHARE_ICON = d => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
+let shareUI = null, shareNow = null, shareSeq = 0;
+function shareSheet(){
+  if (shareUI) return shareUI;
+  const back = document.createElement("div");
+  back.className = "share-back"; back.id = "shareBack"; back.hidden = true;
+  back.innerHTML = '<div class="share-sheet pop" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">' +
+    '<div class="share-head"><h2 id="shareTitle">Share your result</h2><button type="button" class="quiet" id="shareClose">Close</button></div>' +
+    '<div class="share-prev" id="sharePrev"></div>' +
+    '<div class="share-acts">' +
+      '<button type="button" class="primary" id="shareGo">' + SHARE_ICON('<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/>') + 'Share</button>' +
+      '<a class="btn off" id="shareSave" aria-disabled="true">' + SHARE_ICON('<path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/>') + 'Save picture</a>' +
+      '<button type="button" id="shareCopy">' + SHARE_ICON('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>') + 'Copy text</button>' +
+    '</div>' +
+    '<textarea id="shareText" rows="4" readonly hidden aria-label="Your result as text"></textarea>' +
+    '<div class="msg" id="shareStatus" role="status"></div>' +
+  '</div>';
+  document.body.appendChild(back);
+  const q = sel => back.querySelector(sel);
+  const ui = shareUI = {back, sheet: q("#shareSheet"), prev: q("#sharePrev"), go: q("#shareGo"), save: q("#shareSave"), copy: q("#shareCopy"), close: q("#shareClose"), text: q("#shareText"), status: q("#shareStatus")};
+  back.addEventListener("click", e => { if (e.target === back) closeShare(); });
+  ui.close.addEventListener("click", closeShare);
+  ui.go.addEventListener("click", shareSend);
+  ui.copy.addEventListener("click", shareCopy);
+  ui.save.addEventListener("click", e => { if (shareNow && shareNow.url) shareSay("Downloading " + shareNow.name + "."); else e.preventDefault(); });
+  document.addEventListener("keydown", e => {
+    if (!shareNow) return;
+    if (e.key === "Escape" || e.key === "Esc"){ e.preventDefault(); closeShare(); return; }
+    if (e.key !== "Tab") return; // keep Tab inside the sheet
+    const f = [...ui.sheet.querySelectorAll("button, a[href], textarea")].filter(el => !el.disabled && !el.hidden);
+    if (!f.length) return;
+    const a = document.activeElement, inside = ui.sheet.contains(a), edge = e.shiftKey ? f[0] : f[f.length - 1];
+    if (!inside || a === edge){ e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
+  });
+  return ui;
+}
+function shareSay(t, kind){ if (shareUI){ shareUI.status.textContent = t || ""; shareUI.status.className = "msg" + (kind ? " " + kind : ""); } }
+/* Opens the sheet. make() gives {card (what drawShareCard takes), text, name (the picture's file name), alt, from (id of the
+   button to go back to)}, with its words in the page's language; it is asked again when the language changes. */
+function openShare(make){
+  const o = make();
+  const ui = shareSheet(), my = ++shareSeq, wrap = document.querySelector(".wrap");
+  if (shareNow && shareNow.url) try { URL.revokeObjectURL(shareNow.url); } catch(e){}
+  shareNow = {make, text: o.text, name: o.name, from: o.from, file: null, url: ""};
+  const canShare = typeof navigator.share === "function";
+  ui.prev.hidden = false; ui.prev.textContent = "Drawing your card\u2026";
+  ui.go.hidden = !canShare; ui.go.disabled = true;
+  ui.save.hidden = false; ui.save.removeAttribute("href"); ui.save.classList.add("off"); ui.save.setAttribute("aria-disabled", "true"); ui.save.classList.toggle("primary", !canShare);
+  ui.text.hidden = true; ui.text.value = o.text; shareSay("");
+  ui.back.hidden = false; ui.back.scrollTop = 0;
+  if (wrap) wrap.inert = true;
+  ui.close.focus();
+  makeShareCard(o.card, o.name).then(r => {
+    if (my !== shareSeq || !shareNow) return; // closed, or opened again, while the card was being drawn
+    shareNow.file = r.file; ui.go.disabled = false;
+    try { if (r.blob) shareNow.url = URL.createObjectURL(r.blob); } catch(e){}
+    if (!shareNow.url){
+      ui.prev.hidden = true; ui.save.hidden = true;
+      return shareSay("The picture couldn't be drawn in this browser. You can still " + (canShare ? "share or copy" : "copy") + " the text.");
+    }
+    const img = document.createElement("img"); img.alt = o.alt || LT("Your result card"); img.width = CARD.w; img.height = CARD.h; img.src = shareNow.url;
+    ui.prev.textContent = ""; ui.prev.appendChild(img);
+    ui.save.href = shareNow.url; ui.save.setAttribute("download", o.name); ui.save.classList.remove("off"); ui.save.removeAttribute("aria-disabled");
+  });
+}
+document.addEventListener("backroom:lang", () => { if (shareNow) openShare(shareNow.make); }); // the card and its text are drawn words
+function closeShare(){
+  if (!shareNow || !shareUI) return;
+  const {from, url} = shareNow, wrap = document.querySelector(".wrap");
+  shareNow = null; shareSeq++;
+  shareUI.back.hidden = true; shareUI.prev.textContent = ""; shareUI.save.removeAttribute("href");
+  if (wrap) wrap.inert = false;
+  if (url) setTimeout(() => { try { URL.revokeObjectURL(url); } catch(e){} }, 4000); // not at once: a download just started still needs it
+  const b = from && $(from); // looked up again by id: the button may have been drawn again while the sheet was open
+  if (b) try { b.focus(); } catch(e){}
+}
+async function shareSend(){
+  const now = shareNow;
+  if (!now || typeof navigator.share !== "function") return;
+  let data = {text: now.text};
+  try { if (now.file && navigator.canShare && navigator.canShare({files: [now.file]})) data = {files: [now.file], text: now.text}; } catch(e){}
+  try { await navigator.share(data); if (shareNow === now) shareSay("Shared.", "ok"); }
+  catch(e){
+    if (e && e.name === "AbortError") return; // they closed the system's share sheet: not an error
+    if (shareNow === now) shareSay("Sharing didn't work here. Save the picture or copy the text instead.", "err");
+  }
+}
+async function shareCopy(){
+  const now = shareNow, ui = shareUI;
+  if (!now || !ui) return;
+  try { await navigator.clipboard.writeText(now.text); if (shareNow === now){ ui.text.hidden = true; shareSay("Copied. Paste it anywhere.", "ok"); } }
+  catch(e){
+    if (shareNow !== now) return;
+    ui.text.value = now.text; ui.text.hidden = false;
+    shareSay("Couldn't copy from here. Select the text above and copy it.");
+    try { ui.text.focus(); ui.text.select(); } catch(e2){}
+  }
+}
 
 /* =====================================================================
    SOLO: daily five + practice
@@ -1037,7 +1319,7 @@ function soloAnswer(skip){
   if (CBYID[p.c].type === "a") soloPad.mark(answerOf(p.c, p.n), v);
   const cls = ok ? "r" : v == null ? "s" : "w";
   const head = ok ? "Right. +" + r.pts + " points" : v == null ? "Skipped" : "Not this time";
-  $("soloFeedback").innerHTML = '<div class="feedback ' + cls + ' pop"><b>' + head + '</b><span>The answer is <strong>' + fmtAns(p.c, p.n) + '</strong>' + (v != null && !ok ? '; you put ' + esc(fmtVal(p.c, v)) : '') + '.</span><span class="src">' + esc(p.c) + ', Problem ' + p.n + ' · ' + esc(topicName(p.c, p.n)) + ' · <a href="' + esc(problemURL(p.c, p.n)) + '" target="_blank" rel="noopener">Solutions on the AoPS Wiki</a></span></div>';
+  $("soloFeedback").innerHTML = '<div class="feedback ' + cls + ' pop"><b>' + head + '</b><span>The answer is <strong>' + fmtAns(p.c, p.n) + '</strong>' + (v != null && !ok ? '; you put ' + esc(fmtVal(p.c, v)) : '') + '.</span><span class="src">' + esc(p.c) + ', Problem ' + p.n + ' · <span>' + esc(topicName(p.c, p.n)) + '</span> · <a href="' + esc(problemURL(p.c, p.n)) + '" target="_blank" rel="noopener">Solutions on the AoPS Wiki</a></span></div>';
   $("soloCheck").hidden = true; $("soloSkip").hidden = true; $("soloNext").hidden = false;
   if (solo.mode === "daily"){
     store.set("boxed.daily." + solo.date, JSON.stringify({results: solo.results}));
@@ -1062,19 +1344,20 @@ function showDailyResults(){
   const pts = res.reduce((a, r, k) => a + (r.ok ? TBYID[items[k].tier].pts : 0), 0);
   const right = res.filter(r => r.ok).length;
   const grid = res.map(r => r.ok ? "🟩" : r.v == null ? "⬜" : "🟥").join("");
-  const share = "Boxed #" + dayNum(s) + ": " + right + "/5, " + pts + " pts\n" + grid + "\nhttps://ascoding11.github.io/boxed/";
+  const day = dayNum(s), max = items.reduce((a, p) => a + TBYID[p.tier].pts, 0), streak = st.last === s ? +st.cur || 0 : 0;
+  const share = "Boxed #" + day + ": " + right + "/5, " + pts + " pts\n" + grid + "\n" + SHARE_URL;
+  const card = {kind: "daily", day, pts, max, right, streak, cells: res.slice(0, 5).map((r, k) => ({s: r.ok ? "r" : r.v == null ? "s" : "w", label: TBYID[items[k].tier].short}))};
   $("dailyDone").innerHTML = '<div class="results">' +
     '<h2 style="font-size:28px">Boxed #' + dayNum(s) + '</h2>' +
     '<div class="stats"><div><b class="big">' + pts + '</b><span>points out of 1,150</span></div><div><b>' + right + '/5</b><span>right</span></div><div><b>' + (st.cur || 0) + '</b><span>day streak</span></div><div><b>' + (st.best || 0) + '</b><span>best streak</span></div></div>' +
-    '<div class="res-list">' + res.map((r, k) => { const p = items[k]; return '<div class="row"><span class="bub sm ' + (r.ok ? "right" : r.v == null ? "" : "wrong") + '">' + (k + 1) + '</span><span>' + esc(p.c) + ', Problem ' + p.n + ' <span class="muted">· ' + TBYID[p.tier].label + ' · ' + esc(topicName(p.c, p.n)) + '</span><br><a class="src" href="' + esc(problemURL(p.c, p.n)) + '" target="_blank" rel="noopener">Solutions</a></span><span>' + fmtAns(p.c, p.n) + (r.ok ? "" : ' <span class="muted">(you: ' + esc(fmtVal(p.c, r.v)) + ')</span>') + '</span></div>'; }).join("") + '</div>' +
-    '<div class="actions"><button class="primary" id="shareBtn">Share result</button><button id="toPractice">Keep practicing</button><button class="quiet" id="toMenu">Back to menu</button></div><div class="msg" id="shareMsg" role="status"></div></div>';
+    '<div class="res-list">' + res.map((r, k) => { const p = items[k]; return '<div class="row"><span class="bub sm ' + (r.ok ? "right" : r.v == null ? "" : "wrong") + '">' + (k + 1) + '</span><span>' + esc(p.c) + ', Problem ' + p.n + ' <span class="muted">· ' + TBYID[p.tier].label + ' · </span><span class="muted">' + esc(topicName(p.c, p.n)) + '</span><br><a class="src" href="' + esc(problemURL(p.c, p.n)) + '" target="_blank" rel="noopener">Solutions</a></span><span>' + fmtAns(p.c, p.n) + (r.ok ? "" : ' <span class="muted">(you: ' + esc(fmtVal(p.c, r.v)) + ')</span>') + '</span></div>'; }).join("") + '</div>' +
+    '<div class="actions"><button type="button" class="primary" id="shareBtn" aria-haspopup="dialog">Share result</button><button id="toPractice">Keep practicing</button><button class="quiet" id="toMenu">Back to menu</button></div></div>';
   show("dailyDone");
-  $("shareBtn").onclick = async () => {
-    try { if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { await navigator.share({text: share}); return; } await navigator.clipboard.writeText(share); $("shareMsg").textContent = "Copied. Paste it anywhere."; }
-    catch(e){ $("shareMsg").textContent = share; }
-  };
+  // the share step: the sheet with the card picture (openShare, above)
+  $("shareBtn").onclick = () => openShare(() => ({card, text: share, name: "boxed-" + day + ".png", from: "shareBtn",
+    alt: LT("Result card: Boxed #{day}, {pts} of {max} points, {right} of 5 right", {day, pts: commas(pts), max: commas(max), right}) + (streak >= 2 ? LT(", {n} day streak", {n: streak}) : "")}));
   $("toPractice").onclick = startPractice;
-  $("toMenu").onclick = () => show("landing");
+  $("toMenu").onclick = () => { practiceChips(); show("landing"); };
 }
 $("dailyGo").onclick = () => { const rec = dailyRec(todayStr()); if (rec && rec.results && rec.results.length >= 5){ solo = null; showDailyResults(); } else startDaily(); };
 $("practiceGo").onclick = startPractice;
@@ -1083,10 +1366,15 @@ $("soloSkip").onclick = () => soloAnswer(true);
 $("soloNext").onclick = () => {
   if (solo.mode === "daily"){ if (solo.i >= 4) return showDailyResults(); solo.i++; renderSolo(); }
   else { solo.i++; nextPractice(); renderSolo(); }
+  toProblem();
 };
-$("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); show("landing"); };
-tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
-topicChips($("practiceTopics"), practiceTop, sel => store.set("boxed.practiceTopics", JSON.stringify(sel)));
+$("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); practiceChips(); show("landing"); };
+// the menu's buttons for Practice; drawn again on the way back, because the same lists can be changed during Practice
+function practiceChips(){
+  tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
+  topicChips($("practiceTopics"), practiceTop, sel => store.set("boxed.practiceTopics", JSON.stringify(sel)));
+}
+practiceChips();
 
 /* =====================================================================
    LIVE GAME (Firebase). Uses the same Firestore rules as Hype Cycle
@@ -1110,6 +1398,44 @@ function say(id, t, kind){ const el = $(id); el.textContent = t || ""; el.classN
 function newCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ"; let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 function randKey(){ return Math.random().toString(36).slice(2, 10); }
 function myPlayer(){ return players.find(p => p.id === uid); }
+/* "Connection lost. Reconnecting…" (netkeep.js): when Firestore says it only has its own copy, or something we asked for or
+   sent isn't answered for 4 seconds. steady: the last thing we heard came from the server itself. */
+let steady = false, kickT = 0;
+function online(up){
+  if (window.NetKeep && code) NetKeep.line(up);
+  if (up || !code){ clearTimeout(kickT); kickT = 0; }
+  // Firestore waits longer and longer between its own tries, up to a minute: here never more than 10 seconds
+  else if (!kickT) kickT = setTimeout(() => { kickT = 0; if (!code) return; online(false); fs.disableNetwork().then(() => fs.enableNetwork()).catch(() => {}); }, 10000);
+}
+function sent(p){
+  const t = setTimeout(() => online(false), 4000), end = e => { clearTimeout(t); online(steady || !e || e.code !== "unavailable"); };
+  p.then(() => end(), end); return p;
+}
+/* What comes from the room was written by somebody else: numbers are made numbers and text is made text before anything uses it. */
+function readPlayer(d){
+  const v = d.data({serverTimestamps: "estimate"});
+  return {id: d.id, name: (typeof v.name === "string" && v.name || "Player").slice(0, 24), joinedAt: num0(v.joinedAt), ans: v.ans && typeof v.ans === "object" ? v.ans : {}};
+}
+/* This player's answer to problem k: {v: A to E or 0 to 999, t}, or null. */
+function picked(p, k){ const a = p && p.ans[k]; return a && ((typeof a.v === "string" && /^[A-E]$/.test(a.v)) || (Number.isInteger(a.v) && a.v >= 0 && a.v <= 999)) ? a : null; }
+/* Two people called Ben: the second one to join is "Ben 2" on every screen. */
+function named(list){
+  const seen = {};
+  list.slice().sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1)).forEach(p => { const k = p.name.trim().toLowerCase(), n = seen[k] = (seen[k] || 0) + 1; if (n > 1) p.name += " " + n; });
+  return list;
+}
+/* The clock. endsAt is the host's own time, and two phones can be a minute apart. A problem that opens while we watch opened
+   just now, so it tells by how much (the least of the last three, since signal can only be late). One that was already open
+   when we came tells only the most it can be: until we know, nothing is locked on this screen because of the time. */
+let gaps = [], gap = 0, gapOf = "", changedAt = 0;
+function setClock(was){
+  if (isHost || state.phase !== "question" || !state.current) return;
+  const start = state.endsAt - state.limit * 1000, of = state.current.k + ":" + start; if (of === gapOf) return;
+  gapOf = of; if (was && steady) gaps = gaps.concat(Date.now() - start).slice(-3);
+  gap = gaps.length ? Math.min(...gaps) : Math.min(0, Date.now() - start);
+}
+const clockSure = () => isHost || gaps.length > 0;
+const timeLeft = () => state.endsAt + (isHost ? 0 : gap) - Date.now();
 function limitFor(tier){ return state && state.time !== "auto" ? +state.time : TBYID[tier].secs; }
 
 async function whenSignedIn(){
@@ -1154,24 +1480,56 @@ $("hostForm").addEventListener("submit", async e => {
   busy = false;
 });
 
+/* The game document is written by the host's browser: every number in it has to be a number before it's drawn. */
+const num0 = v => typeof v === "number" && isFinite(v) ? v : 0;
+const nums = o => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).map(([k, v]) => [k, num0(v)]));
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, String(k));
+function cleanState(s){
+  for (const k of ["round", "total", "limit", "endsAt"]) if (k in s) s[k] = num0(s[k]);
+  const c = s.current;
+  if (c && !(own(CBYID, c.c) && own(TBYID, c.tier) && Number.isInteger(c.n) && typeof c.k === "string")) s.current = null;
+  const sc = s.scores && typeof s.scores === "object" ? s.scores : {}; s.scores = {};
+  for (const id in sc){ const x = sc[id] || {}; s.scores[id] = {pts: num0(x.pts), right: num0(x.right), firsts: num0(x.firsts), streak: num0(x.streak), name: typeof x.name === "string" ? x.name : ""}; }
+  const r = s.reveal;
+  if (r && typeof r === "object"){ r.gains = nums(r.gains); r.counts = nums(r.counts); r.of = num0(r.of); r.firstBonus = num0(r.firstBonus); if ("answered" in r) r.answered = num0(r.answered); if (r.fastest) r.fastest.ms = num0(r.fastest.ms); } else s.reveal = null;
+  return s;
+}
 function enterGame(c){
-  unsubs.forEach(u => u()); unsubs = [];
-  code = c; state = null; players = []; padKey = null; sheetKey = null;
+  unsubs.forEach(u => u()); unsubs = []; if (stopList) stopList(); stopList = null;
+  code = c; state = null; players = []; padKey = null; sheetKey = null; listAll = null; gaps = []; gapOf = ""; steady = false; missed = {};
   $("codeLbl").textContent = c;
   show("game");
-  unsubs.push(gameRef().onSnapshot(s => {
-    if (!s.exists){ leave("This game was deleted."); return; }
-    state = s.data({serverTimestamps: "estimate"});
-    isHost = state.hostUid === uid;
-    render();
+  unsubs.push(gameRef().onSnapshot({includeMetadataChanges: true}, s => {
+    online(!s.metadata.fromCache);
+    if (!s.exists){ if (!s.metadata.fromCache) leave("This game was deleted."); return; }
+    const was = state;
+    state = cleanState(s.data({serverTimestamps: "estimate"}));
+    isHost = state.hostUid === uid; changedAt = Date.now();
+    setClock(was); steady = !s.metadata.fromCache; watchPlayers(); render();
   }, () => leave("Lost access to this game.")));
-  unsubs.push(gameRef().collection("players").onSnapshot(q => {
-    players = q.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})}));
-    render();
-    if (isHost) maybeAutoClose();
-  }));
+}
+/* Who is here. Firebase counts every document that every phone reads, and everybody's answers are only needed on the host's
+   screen. The others get the list while it fills up in the lobby, and from the first problem on only their own line; the
+   leaderboard comes with the scores. */
+let listAll = null, stopList = null;
+function watchPlayers(){
+  const all = isHost || state.phase === "lobby", ref = gameRef().collection("players");
+  if (all === listAll) return;
+  const first = listAll === null; listAll = all; if (stopList) stopList();
+  if (all) stopList = ref.onSnapshot(q => { players = named(q.docs.map(readPlayer)); render(); if (isHost) maybeAutoClose(); });
+  else {
+    if (first) ref.get().then(q => { if (listAll === false && code === ref.parent.id){ players = named(q.docs.map(readPlayer)); render(); } }).catch(() => {});
+    stopList = ref.doc(uid).onSnapshot(d => {
+      if (!d.exists) return;
+      const me = readPlayer(d), i = players.findIndex(p => p.id === uid);
+      if (i < 0) players = players.concat(me); else { me.name = players[i].name; players = players.map(p => p.id === uid ? me : p); }
+      render();
+    });
+  }
 }
 function leave(msg){
+  if (window.NetKeep) NetKeep.quiet();
+  if (stopList) stopList(); stopList = null; listAll = null;
   unsubs.forEach(u => u()); unsubs = []; code = null; state = null; players = []; isHost = false;
   if (livePad){ livePad.destroy(); livePad = null; }
   store.del("boxed.code");
@@ -1182,39 +1540,56 @@ $("leaveBtn").onclick = () => leave("");
 
 /* ---- host actions ---- */
 async function hostUpdate(patch, okText){
-  if (busy) return; busy = true;
-  try { await gameRef().update(patch); if (okText) say("hostCtlMsg", okText, "ok"); else say("hostCtlMsg", ""); }
-  catch(e){ say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err"); }
+  if (busy) return false; busy = true;
+  let ok = true;
+  try { await sent(gameRef().update(patch)); if (okText) say("hostCtlMsg", okText, "ok"); else say("hostCtlMsg", ""); }
+  catch(e){ ok = false; say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err"); }
   busy = false;
+  return ok;
 }
 function nextQuestion(){
   const p = pickProblem(state.tiers || [1], state.used || [], null, state.topics);
   if (!p) return say("hostCtlMsg", "No problems match those bands and topics. Turn on another band or topic.", "err");
-  const limit = limitFor(p.tier);
+  const limit = limitFor(p.tier), k = randKey(), at = Date.now();
   hostUpdate({
     phase: "question", round: (state.phase === "question" || state.phase === "closed") ? state.round : state.round + 1,
-    current: {c: p.c, n: p.n, tier: p.tier, k: randKey()},
+    current: {c: p.c, n: p.n, tier: p.tier, k},
     used: FV.arrayUnion(keyOf(p.c, p.n)),
-    openedAt: FV.serverTimestamp(), closedAt: null, limit, endsAt: Date.now() + limit * 1000, reveal: null
+    openedAt: FV.serverTimestamp(), closedAt: null, limit, endsAt: at + limit * 1000, reveal: null
+  }).then(ok => { // no signal when it was pressed: the problem opened only now, and everyone gets the full time for it
+    if (ok && Date.now() - at > 2500 && state && state.phase === "question" && state.current && state.current.k === k) hostUpdate({endsAt: Date.now() + limit * 1000});
   });
 }
 function closeNow(){ hostUpdate({phase: "closed", closedAt: FV.serverTimestamp(), endsAt: Date.now()}); }
 function addTime(){ hostUpdate({endsAt: Math.max(state.endsAt, Date.now()) + 30000, limit: (state.limit || 0) + 30}); }
+/* Everyone has answered: no need to wait. Somebody who let the last two problems go by is probably gone, and is waited for only half the time. */
+let missed = {}; // how many problems in a row each player has let go by (this screen's own count)
 function maybeAutoClose(){
-  if (!isHost || !state || state.phase !== "question" || busy || !players.length) return;
-  const k = state.current && state.current.k;
-  if (players.every(p => p.ans && p.ans[k] && p.ans[k].v != null) && Date.now() - ms(state.openedAt) > 3000) closeNow();
+  if (!isHost || !state || state.phase !== "question" || busy || !state.current) return;
+  const been = state.limit * 1000 - timeLeft(), wait = players.filter(p => !picked(p, state.current.k));
+  if (wait.length < players.length && wait.every(p => missed[p.id] >= 2) && been > (wait.length ? state.limit * 500 : 3000)) closeNow();
 }
-function grade(){
+let grading = false;
+async function grade(){
+  if (grading) return; grading = true;
   const cur = state.current, t = TBYID[cur.tier], opened = ms(state.openedAt);
+  // The answers as the server has them now: a host whose laptop slept or had no signal hasn't got them all. (limit makes it a
+  // question of its own; otherwise Firestore may answer from the list it already has.)
+  let list = null;
+  try { list = named((await sent(gameRef().collection("players").limit(1000).get({source: "server"}))).docs.map(readPlayer)); } catch(e){}
+  for (let i = 0; busy && i < 100; i++) await new Promise(r => setTimeout(r, 100)); // pressed while the closing was still being saved: the press counts
+  grading = false;
+  if (!state || state.phase !== "closed" || !state.current || state.current.k !== cur.k) return;
+  if (!list) return say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err");
   const cutoff = Math.min(opened + (state.limit || t.secs) * 1000 + 2000, state.closedAt ? ms(state.closedAt) + 1500 : Infinity);
-  const counts = {}, gains = {}, scores = {...(state.scores || {})};
+  const counts = {}, gains = {}, scores = {...(state.scores || {})}, letGo = {};
   let fastest = null, answered = 0;
-  players.forEach(p => {
-    const a = p.ans && p.ans[cur.k];
+  list.forEach(p => {
+    const a = picked(p, cur.k);
     let ok = false;
-    if (a && a.v != null){
-      const ta = ms(a.t);
+    letGo[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
+    if (a){
+      const ta = a.t && a.t.toMillis ? ms(a.t) : 0;   // only the server's own clock counts
       if (ta && ta <= cutoff){
         answered++;
         counts[a.v] = (counts[a.v] || 0) + 1;
@@ -1239,7 +1614,7 @@ function grade(){
     scores[fastest.id].firsts += 1;
     fastest.bonus = firstBonus;
   }
-  hostUpdate({phase: "reveal", reveal: {k: cur.k, counts, gains, fastest, firstBonus, answered, of: players.length}, scores});
+  hostUpdate({phase: "reveal", reveal: {k: cur.k, counts, gains, fastest, firstBonus, answered, of: list.length}, scores}).then(ok => { if (ok) missed = letGo; });   // (not saved: pressed again, and a missed problem counts once)
 }
 function resetGame(){
   hostUpdate({phase: "lobby", round: 0, current: null, used: [], scores: {}, reveal: null, endsAt: 0}, "Game reset. Everyone is still in the lobby.");
@@ -1281,8 +1656,8 @@ async function lockIn(){
   const k = state.current.k;
   $("lockBtn").disabled = true; say("lockMsg", "Saving…");
   try {
-    await gameRef().collection("players").doc(uid).set({ans: {[k]: {v, t: FV.serverTimestamp()}}}, {merge: true});
-    say("lockMsg", "Locked in " + fmtVal(state.current.c, v) + ". You can change it until time runs out.", "ok");
+    await sent(gameRef().collection("players").doc(uid).set({ans: {[k]: {v, t: FV.serverTimestamp()}}}, {merge: true}));
+    if (state && state.phase === "question" && state.current && state.current.k === k) say("lockMsg", "Locked in " + fmtVal(state.current.c, v) + ". You can change it until time runs out.", "ok");
   } catch(e){ say("lockMsg", "That didn't save. Try again.", "err"); }
   $("lockBtn").disabled = false;
 }
@@ -1291,13 +1666,14 @@ $("lockBtn").onclick = lockIn;
 /* ---- rendering ---- */
 function board(){
   const sc = state.scores || {};
-  const rows = players.map(p => ({id: p.id, name: p.name, pts: (sc[p.id] && sc[p.id].pts) || 0, right: (sc[p.id] && sc[p.id].right) || 0, firsts: (sc[p.id] && sc[p.id].firsts) || 0}))
+  const late = Object.keys(sc).filter(id => !players.some(p => p.id === id)).map(id => ({id, name: sc[id].name || "Player"})); // joined after our list was made
+  const rows = players.concat(late).map(p => ({id: p.id, name: p.name, pts: (sc[p.id] && sc[p.id].pts) || 0, right: (sc[p.id] && sc[p.id].right) || 0, firsts: (sc[p.id] && sc[p.id].firsts) || 0}))
     .sort((a, b) => b.pts - a.pts || b.right - a.right || a.name.localeCompare(b.name));
   return rows;
 }
 function renderBoard(){
   const rows = board(), gains = state.phase === "reveal" && state.reveal ? state.reveal.gains || {} : {};
-  $("board").innerHTML = rows.length ? rows.map((r, i) => '<div class="row' + (r.id === uid ? " me" : "") + '"><span class="rank">' + (i + 1) + '</span><span style="overflow-wrap:anywhere">' + esc(r.name) + '</span><span class="pts">' + r.pts.toLocaleString() + (gains[r.id] ? '<span class="gain">+' + gains[r.id] + '</span>' : '') + '</span></div>').join("") : '<p class="muted" style="font-size:14px">No players yet.</p>';
+  $("board").innerHTML = rows.length ? rows.map((r, i) => '<div class="row' + (r.id === uid ? " me" : "") + '"><span class="rank">' + (i + 1) + '</span><span data-noi18n style="overflow-wrap:anywhere">' + esc(r.name) + '</span><span class="pts">' + r.pts.toLocaleString() + (gains[r.id] ? '<span class="gain">+' + gains[r.id] + '</span>' : '') + '</span></div>').join("") : '<p class="muted" style="font-size:14px">No players yet.</p>';
 }
 const PHASE = {lobby: "Lobby", question: "Answering", closed: "Time's up", reveal: "Answer", done: "Final results"};
 function render(){
@@ -1320,19 +1696,24 @@ function renderStage(){
   // stage header
   if (ph === "lobby"){
     stage.innerHTML = isHost
-      ? '<section class="panel"><div class="joinbig"><span class="bigcode">' + esc(code) + '</span><div><div class="state-big">Join at ' + esc(location.host + location.pathname.replace(/index\.html$/, "")) + '</div><p class="muted">' + (players.length ? players.length + ' joined so far.' : 'Start once at least one player has joined.') + '</p></div></div><div class="dots" style="margin-top:16px">' + players.map(p => '<span>' + esc(p.name) + '</span>').join("") + '</div></section>'
+      ? '<section class="panel"><div class="joinbig"><span class="bigcode" data-noi18n>' + esc(code) + '</span><div><div class="state-big">Join at ' + esc(location.host + location.pathname.replace(/index\.html$/, "")) + '</div><p class="muted">' + (players.length ? players.length + ' joined so far.' : 'Start once at least one player has joined.') + '</p></div></div><div class="dots" style="margin-top:16px">' + players.map(p => '<span>' + esc(p.name) + '</span>').join("") + '</div></section>'
       : '<section class="panel"><div class="state-big">You\'re in, ' + esc((myPlayer() || {}).name || "") + '.</div><p class="muted" style="margin-top:6px">Waiting for the host to start. ' + players.length + ' player' + (players.length === 1 ? "" : "s") + ' here.</p></section>';
   } else if (showingProblem){
     const t = TBYID[cur.tier];
-    const src = ph === "reveal" ? '<span class="src">' + esc(cur.c) + ', Problem ' + cur.n + ' · ' + esc(topicName(cur.c, cur.n)) + ' · <a href="' + esc(problemURL(cur.c, cur.n)) + '" target="_blank" rel="noopener">Solutions</a></span>' : '<span class="tier-tag">' + t.label + ' · <span class="topic-tag">' + esc(topicName(cur.c, cur.n)) + '</span> · ' + t.pts + ' pts</span>';
+    const src = ph === "reveal" ? '<span class="src">' + esc(cur.c) + ', Problem ' + cur.n + ' · <span>' + esc(topicName(cur.c, cur.n)) + '</span> · <a href="' + esc(problemURL(cur.c, cur.n)) + '" target="_blank" rel="noopener">Solutions</a></span>' : '<span class="tier-tag">' + t.label + ' · <span class="topic-tag">' + esc(topicName(cur.c, cur.n)) + '</span> · ' + t.pts + ' pts</span>';
     let extra = "";
-    if (isHost && ph === "question"){ const k = cur.k, inn = players.filter(p => p.ans && p.ans[k] && p.ans[k].v != null); extra = '<div class="dots" style="margin-top:10px">' + players.map(p => '<span class="' + (inn.includes(p) ? "in" : "") + '">' + esc(p.name) + '</span>').join("") + '</div><p class="muted" style="font-size:14px;margin-top:6px">' + inn.length + ' of ' + players.length + ' answered</p>'; }
+    if (isHost && ph === "question"){ const k = cur.k, inn = players.filter(p => picked(p, k)); extra = '<div class="dots" style="margin-top:10px">' + players.map(p => '<span class="' + (inn.includes(p) ? "in" : "") + '">' + esc(p.name) + '</span>').join("") + '</div><p class="muted" style="font-size:14px;margin-top:6px">' + inn.length + ' of ' + players.length + ' answered</p>'; }
     stage.innerHTML = '<div class="sheet-head"><h2>Problem ' + state.round + '</h2>' + src + '</div>' + extra;
   } else if (ph === "done"){
     const rows = board(), top = rows.slice(0, 3), me = rows.findIndex(r => r.id === uid);
     const order = [top[1], top[0], top[2]], h = [120, 170, 90], place = [2, 1, 3];
-    stage.innerHTML = '<section class="panel"><h2 style="font-size:28px">Final results</h2><div class="podium">' + order.map((r, i) => r ? '<div class="step pop"><div class="name">' + esc(r.name) + '</div><div class="p">' + r.pts.toLocaleString() + ' pts · ' + r.right + ' right' + (r.firsts ? ' · ' + r.firsts + '× first' : '') + '</div><div class="block" style="height:' + h[i] + 'px">' + place[i] + '</div></div>' : '<div class="step"></div>').join("") + '</div>' + (!isHost && me >= 0 ? '<p class="state-big" style="margin-top:18px;text-align:center">You finished #' + (me + 1) + ' of ' + rows.length + '.</p>' : '') + '</section>';
+    const html = '<section class="panel"><h2 style="font-size:28px">Final results</h2><div class="podium">' + order.map((r, i) => r ? '<div class="step pop"><div class="name">' + esc(r.name) + '</div><div class="p">' + r.pts.toLocaleString() + ' pts · ' + r.right + ' right' + (r.firsts ? ' · ' + r.firsts + '× first' : '') + '</div><div class="block" style="height:' + h[i] + 'px">' + place[i] + '</div></div>' : '<div class="step"></div>').join("") + '</div>' + (!isHost && me >= 0 ? '<p class="state-big" style="margin-top:18px;text-align:center">You finished #' + (me + 1) + ' of ' + rows.length + '.</p><div class="actions" style="justify-content:center;margin-top:14px"><button type="button" class="primary" id="liveShareBtn" aria-haspopup="dialog">Share my result</button></div>' : '') + '</section>';
+    // This runs on every change to the game. The results are drawn again only when they differ, so the share button
+    // (and the focus on it) stays put; its click is handled on #stage itself (below), so no listener is ever added twice.
+    const was = stage.firstElementChild;
+    if (!was || was.boxedHTML !== html){ stage.innerHTML = html; if (stage.firstElementChild) stage.firstElementChild.boxedHTML = html; }
   } else stage.innerHTML = "";
+  stage.querySelectorAll(".dots span, .podium .name").forEach(el => el.setAttribute("data-noi18n", "")); // players' names
   // player pad
   const playerAnswering = !isHost && cur && (ph === "question" || ph === "closed" || ph === "reveal");
   padBox.hidden = !playerAnswering;
@@ -1340,16 +1721,16 @@ function renderStage(){
     if (padKey !== cur.k){
       padKey = cur.k; if (livePad) livePad.destroy();
       livePad = makePad($("livePad"), CBYID[cur.c].type, v => { $("lockBtn").disabled = v == null || state.phase !== "question"; });
-      const mine = myPlayer(), prev = mine && mine.ans && mine.ans[cur.k];
-      if (prev && prev.v != null){ livePad.set(prev.v); say("lockMsg", "Locked in " + fmtVal(cur.c, prev.v) + ".", "ok"); } else say("lockMsg", "");
+      const prev = picked(myPlayer(), cur.k);
+      if (prev){ livePad.set(prev.v); say("lockMsg", "Locked in " + fmtVal(cur.c, prev.v) + ".", "ok"); } else say("lockMsg", "");
     }
     const open = ph === "question";
     livePad.lock(!open);
     $("lockBtn").hidden = !open;
     $("lockBtn").disabled = !open || livePad.get() == null;
     if (!open){
-      const mine = myPlayer(), a = mine && mine.ans && mine.ans[cur.k];
-      if (ph === "closed") say("lockMsg", a && a.v != null ? "Time. Your answer: " + fmtVal(cur.c, a.v) + ". Waiting for the reveal." : "Time. You didn't lock in an answer.");
+      const a = picked(myPlayer(), cur.k);
+      if (ph === "closed") say("lockMsg", a ? "Time. Your answer: " + fmtVal(cur.c, a.v) + ". Waiting for the reveal." : "Time. You didn't lock in an answer.");
       if (ph === "reveal"){ say("lockMsg", ""); if (CBYID[cur.c].type === "a") livePad.mark(answerOf(cur.c, cur.n), a && a.v); }
     }
   }
@@ -1358,9 +1739,9 @@ function renderStage(){
     const r = state.reveal, type = CBYID[cur.c].type, right = answerOf(cur.c, cur.n);
     let me = "";
     if (!isHost){
-      const mine = myPlayer(), a = mine && mine.ans && mine.ans[cur.k], g = (r.gains || {})[uid];
+      const a = picked(myPlayer(), cur.k), g = (r.gains || {})[uid];
       const wasFirst = g && r.fastest && r.fastest.id === uid && r.firstBonus;
-      me = '<div class="feedback ' + (g ? "r" : a && a.v != null ? "w" : "s") + '" style="margin-top:12px"><b>' + (g ? (wasFirst ? "First right answer! +" : "Right. +") + g + " points" : a && a.v != null ? "Not this time" : "No answer") + '</b>' + (wasFirst ? '<span>Includes a +' + r.firstBonus + ' bonus for getting there first.</span>' : '') + (a && a.v != null && !g ? '<span>You put ' + esc(fmtVal(cur.c, a.v)) + '.</span>' : '') + '</div>';
+      me = '<div class="feedback ' + (g ? "r" : a ? "w" : "s") + '" style="margin-top:12px"><b>' + (g ? (wasFirst ? "First right answer! +" : "Right. +") + g + " points" : !a ? "No answer" : isRight(cur.c, cur.n, a.v) ? "Right, but after time" : "Not this time") + '</b>' + (wasFirst ? '<span>Includes a +' + r.firstBonus + ' bonus for getting there first.</span>' : '') + (a && !g ? '<span>You put ' + esc(fmtVal(cur.c, a.v)) + '.</span>' : '') + '</div>';
     }
     let dist = "";
     if (type === "a"){
@@ -1371,13 +1752,25 @@ function renderStage(){
       dist = entries.length ? '<p class="muted" style="margin-top:12px;font-size:14px">Most common answers: ' + entries.map(([v, n]) => esc(String(v).padStart(3, "0")) + (Number(v) === right ? " ✓" : "") + " (" + n + ")").join(", ") + '</p>' : "";
     }
     const nRight = Object.keys(r.gains || {}).length;
-    rb.innerHTML = '<section class="panel pop"><div class="answer-reveal"><span class="muted">Answer</span><span class="val">' + fmtAns(cur.c, cur.n) + '</span><span>' + nRight + ' of ' + (r.of || 0) + ' got it' + (r.fastest ? '. First right answer: <b>' + esc(r.fastest.name) + '</b> in ' + (r.fastest.ms / 1000).toFixed(1) + ' s' + (r.firstBonus ? ' (+' + r.firstBonus + ' bonus)' : '') : '') + '</span></div>' + dist + me + '</section>';
+    rb.innerHTML = '<section class="panel pop"><div class="answer-reveal"><span class="muted">Answer</span><span class="val">' + fmtAns(cur.c, cur.n) + '</span><span>' + nRight + ' of ' + (r.of || 0) + ' got it' + (r.fastest ? '. First right answer: <b data-noi18n>' + esc(r.fastest.name) + '</b> in ' + (r.fastest.ms / 1000).toFixed(1) + ' s' + (r.firstBonus ? ' (+' + r.firstBonus + ' bonus)' : '') : '') + '</span></div>' + dist + me + '</section>';
   } else rb.innerHTML = "";
 }
+/* A player's own result as a card: their place, points and number right, and no names (see the share step, above). */
+function liveShare(){
+  if (!state || state.phase !== "done" || isHost) return;
+  const rows = board(), me = rows.findIndex(r => r.id === uid);
+  if (me < 0) return;
+  const place = me + 1, of = rows.length, pts = rows[me].pts, right = rows[me].right;
+  const asked = state.round;
+  openShare(() => ({card: {kind: "live", place, of, pts, right, asked}, name: "boxed-live.png", from: "liveShareBtn",
+    text: LT(pts === 1 ? "I finished #{place} of {of} in a Boxed live game with {pts} point." : "I finished #{place} of {of} in a Boxed live game with {pts} points.", {place, of, pts: commas(pts)}) + "\n" + SHARE_URL,
+    alt: LT("Result card: finished #{place} of {of} in a Boxed live game, {pts} points, {right} right", {place, of, pts: commas(pts), right})}));
+}
+{ const st = $("stage"); if (st) st.addEventListener("click", e => { if (e.target && e.target.closest && e.target.closest("#liveShareBtn")) liveShare(); }); }
 function tick(){
   if (!state){ return; }
   const live = state.phase === "question";
-  const left = live ? Math.max(0, state.endsAt - Date.now()) : 0;
+  const raw = live ? timeLeft() : 0, left = Math.max(0, raw);
   const s = Math.ceil(left / 1000);
   $("timer").textContent = live ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : "–:––";
   $("timer").classList.toggle("low", live && s <= 10);
@@ -1385,7 +1778,10 @@ function tick(){
   if (live && isHost) maybeAutoClose();
   if (live && left <= 0){
     if (isHost && !busy) closeNow();
-    else if (!isHost && livePad){ livePad.lock(true); $("lockBtn").disabled = true; }
+    else if (!isHost && livePad && clockSure()){
+      livePad.lock(true); $("lockBtn").disabled = true;
+      if (raw < -6000 && Date.now() - changedAt > 6000) say("lockMsg", "Waiting for the host's screen. The answer comes as soon as it's back.");
+    }
   }
 }
 setInterval(tick, 250);

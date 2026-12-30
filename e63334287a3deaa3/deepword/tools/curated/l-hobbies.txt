@@ -211,8 +211,6 @@ trainspotting
 ventriloquism
 glassblowing
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 reading|reading books|books|reading novels|book reading|novels
@@ -548,7 +546,7 @@ Sunset watching|watching sunsets|watching the sunset|watching sunrises
 Leaf peeping|fall foliage viewing|looking at fall leaves
 # ---- hunting and shooting sports
 Hunting|deer hunting|duck hunting|bow hunting
-Target shooting|clay pigeon shooting|skeet shooting|trap shooting|marksmanship|shooting sports
+Target shooting|clay pigeon shooting|skeet shooting|trap shooting|marksmanship|shooting sports|shooting
 Axe throwing|ax throwing|hatchet throwing|knife throwing
 Boomerang throwing|boomerang|boomerangs
 # ---- animals and plants
@@ -2408,6 +2406,7 @@ Dune bashing
 Sand surfing
 Snow surfing
 Ice bathing
+Filming
 
 [drop]
 # Not hobbies, only words about them.
@@ -2429,5 +2428,3 @@ crafting
 DIY crafts
 aquascaping
 puppet making
-
-[show]

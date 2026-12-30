@@ -33,6 +33,11 @@ Kate Winslet
 Ryan Gosling
 Halle Berry
 Bradley Cooper
+Johnny Depp
+--- 30
+Michael Caine
+Maggie Smith
+Florence Pugh
 
 [gem]
 Sidney Poitier
@@ -41,3 +46,9 @@ Hattie McDaniel
 Katharine Hepburn
 Whoopi Goldberg
 Anna Paquin
+
+[add]
+Michael Caine
+Maggie Smith
+Johnny Depp
+Florence Pugh

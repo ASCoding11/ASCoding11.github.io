@@ -40,7 +40,7 @@
       const g = c.createLinearGradient(0, 0, 0, BH); g.addColorStop(0, 'rgba(60,52,44,0.16)'); g.addColorStop(0.12, 'rgba(60,52,44,0.02)'); g.addColorStop(0.75, 'rgba(60,52,44,0.03)'); g.addColorStop(1, 'rgba(60,52,44,0.34)'); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, BW, BH); c.restore();
     });
     VAN.forEach((v, i) => { c.save(); c.translate(i % 4 * VW + VW / 2, BH * 4 + (i >> 2) * VH); c.fillStyle = '#fff'; fit(c, v[0], face(v[0]), 78, VW - 24); c.fillText(v[0], 0, 48); fit(c, v[1], BLACK, 38, VW - 30); c.fillText(v[1], 0, 103); fit(c, v[2], PLAIN, 27, VW - 60); c.fillText(v[2], 0, 143); c.restore(); });
-    const t = new T.CanvasTexture(e); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+    const t = new T.CanvasTexture(e); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (RP.Squeeze) RP.Squeeze.settle(t, 'a'); return t;
   }
   function make() {
     const g = new T.PlaneGeometry(1, 1), m = new T.MeshStandardMaterial({ map: draw(), roughness: 0.5, metalness: 0, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });

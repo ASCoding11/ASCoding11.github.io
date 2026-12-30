@@ -52,7 +52,7 @@
  *       e: what is worn ('s12,h3,p21': slot letter and item number), lh: hash of the log, t: time ms,
  *       tw, aw: claimed weeks, gc: { sender uid: time in base 36 }, gs: { gift id: 'to|k|x|time36|from name|note' } }
  * At most W_MAX (950) characters (the oldest gc entries are dropped first; at most GS_MAX unopened gifts), so the node
- * stays under leaderboard.js's 8,000 with stats.js's 7,000. The sync is a Firebase transaction on
+ * stays under leaderboard.js's 16,000 with stats.js's 14,000. The sync is a Firebase transaction on
  * w alone, like stats.js's batches: it ADDS pend to the balance the node holds, so two devices on one account add up and
  * nothing is counted twice; the lockers are joined (owning never goes away). If the node doesn't exist yet (the player has
  * never been on the Leaderboards) nothing is written until stats.js makes it. A browser syncs with one account: the first
@@ -108,8 +108,8 @@
   var WELCOME = 0;                           // was 20 emeralds, a one-time gift the first time the shop opened
   var PATH = 'rooms/lb-all/players';
   var LOBBY = 'rooms/ol-lobby/players';      // social.js's Online room: who is online now (read only, for the gift picker)
-  // Rewards and gifts (see that section below). Kept tiny: w must stay well under leaderboard.js's 8,000 characters per
-  // node together with what stats.js writes (it prunes to 7,000), so w is held to W_MAX characters.
+  // Rewards and gifts (see that section below). Kept tiny: w must stay well under leaderboard.js's 16,000 characters per
+  // node together with what stats.js writes (it prunes to 14,000), so w is held to W_MAX characters.
   var TITLE_PAY = 10, AISLE_POT = 100, GS_MAX = 3, GC_MAX = 8, NOTE_MAX = 60, W_MAX = 950, SCAN_MS = 10 * 60000;
   var WEEK_RE = /^20\d{6}$/, GID_RE = /^[a-z0-9]{8}$/, GX_RE = /^[a-z0-9][a-z0-9:*-]{0,59}$/;
   var DB_URL = 'https://rumblekarts-default-rtdb.firebaseio.com';
@@ -286,9 +286,15 @@
     if (m == null && unlimited()) return '∞';            // a captain: no balance to show
     var e = inEmeralds(m);
     if (short) return e.emeralds.toLocaleString('en-US') + (e.mangos ? ' ' + e.mangos + '/' + MANGOS_PER_EMERALD : '');
-    var s = e.emeralds.toLocaleString('en-US') + (e.emeralds === 1 ? ' emerald' : ' emeralds');
-    return e.mangos ? s + ' ' + e.mangos + (e.mangos === 1 ? ' mango' : ' mangos') : s;
+    var em = words(e.emeralds, 'emerald'), ma = e.mangos ? words(e.mangos, 'mango') : '';
+    return !ma ? em : e.emeralds ? em + ' ' + ma : ma;   // "9 mangos", never "0 emeralds 9 mangos"
   }
+  // '12 emeralds', in the page's language when it has lang.js.
+  function words(n, coin) {
+    var t = '{n} ' + coin + (n === 1 ? '' : 's'), v = n.toLocaleString('en-US');
+    return window.BackRoomLang ? BackRoomLang.t(t, { n: v }) : t.replace('{n}', v);
+  }
+  if (window.BackRoomLang) BackRoomLang.add({ '{n} emerald': '{n} esmeralda', '{n} emeralds': '{n} esmeraldas', '{n} mango': '{n} mango', '{n} mangos': '{n} mangos' });
   function earn(mangos, reason) { if (server() || !int(mangos) || mangos < 1 || mangos > MAX_GRANT) return false; return change(mangos, reason || 'earned'); }
   function spend(mangos, reason) {
     if (server() || !int(mangos) || mangos < 1) return false;     // the server wallet: purchases go to the server

@@ -78,7 +78,7 @@
   X.next = function () { wait = 0; };   // (the next card is asked for now)
   X.step = function (dt) {
     if (hush) return; if (!open()) { corner(false); return; } if (!free()) { corner(false); return; } var c = RP.Phone && RP.Phone.cam;
-    if (!told) { if (RP.Police && RP.Police.level > 0) return; wait -= dt; if (wait <= 0 && !T.busy()) ask(); return; }
+    if (!told) { if (RP.Police && RP.Police.level > 0) return; if (wait > 8 && wait - dt <= 8) T.ready('cards'); wait -= dt; if (wait <= 0 && !T.busy()) ask(); return; }
     corner(!!(c && c.on && !c.self)); if (!c) return; if (c.n > was) { was = c.n; if (c.self) return; var p = G.player.pos, r = X.look(p.x, p.z, RP.Cam.yaw); if (r === 'good') won(); else if (r) RP.emit('toast', RP.t(SAY[r])); }
   };
   RP.sys.add('cards', { order: 84, clear: function () { hide(); corner(false); told = false; hush = 0; wait = S().met ? 12 : 150; was = RP.Phone && RP.Phone.cam ? RP.Phone.cam.n : 0; }, step: X.step });

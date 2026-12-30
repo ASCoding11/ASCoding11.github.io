@@ -15,21 +15,22 @@
 (function () {
 'use strict';
 const LS = window.LS, T = LS.T, { clamp, lerp, smooth, ease, land, col, gfx, folk } = LS, TU = LS.TUNING, PI = Math.PI, rnd = LS.rnd;
-const G = { revolver: { name: 'Revolver', ammo: 'revolver', dmg: 40, head: 2.6, mag: 6, rate: 0.34, reload: 2.0, spread: 0.011, kick: 0.03, range: 75, pellets: 1 },
-  rifle: { name: 'Repeater', ammo: 'rifle', dmg: 66, head: 2.4, mag: 12, rate: 0.6, reload: 2.7, spread: 0.0035, kick: 0.04, range: 240, pellets: 1 },
-  shot: { name: 'Shotgun', ammo: 'shot', dmg: 17, head: 1.5, mag: 2, rate: 0.48, reload: 2.2, spread: 0.05, kick: 0.075, range: 36, pellets: 9 } };
+const G = { revolver: { name: 'Revolver', ammo: 'revolver', dmg: 40, head: 2.6, mag: 6, rate: 0.34, reload: 2.0, spread: 0.011, kick: 0.03, range: 75, pellets: 1, push: 62 },
+  rifle: { name: 'Repeater', ammo: 'rifle', dmg: 66, head: 2.4, mag: 12, rate: 0.6, reload: 2.7, spread: 0.0035, kick: 0.04, range: 240, pellets: 1, push: 95 },
+  shot: { name: 'Shotgun', ammo: 'shot', dmg: 17, head: 1.5, mag: 2, rate: 0.48, reload: 2.2, spread: 0.05, kick: 0.075, range: 36, pellets: 9, push: 20 } };
 const guns = LS.guns = { G, props: [] }, fx = LS.fx = {};
 const R = { kind: null, obj: null, part: null, t: 0, x: 0, y: 0, z: 0, dead: false, mat: null }, SH = [], EMPTY = [], V1 = new T.Vector3(), V2 = new T.Vector3(), V3 = new T.Vector3();
 
 // ---------- what a line hits ----------
+let loose = null;      // the barrel or crate the last line ended on
 function trace(ox, oy, oz, dx, dy, dz, max, self, magnet) {
-  let best = max; R.kind = null; R.obj = null; R.part = null; R.mat = null;
+  let best = max; loose = null; R.kind = null; R.obj = null; R.part = null; R.mat = null;
   const tl = land.ray(ox, oy, oz, dx, dy, dz, max); if (tl >= 0 && tl < best) { best = tl; R.kind = land.depth(ox + dx * tl, oz + dz * tl) > 0.12 ? 'water' : 'land'; }
-  const tc = col.ray(ox, oy, oz, dx, dy, dz, best); if (tc >= 0 && tc < best) { best = tc; R.kind = 'solid'; R.mat = col.hit && col.hit.kind; }
+  const tc = col.ray(ox, oy, oz, dx, dy, dz, best); if (tc >= 0 && tc < best) { best = tc; R.kind = 'solid'; R.mat = col.hit && col.hit.kind; loose = col.hit && col.hit.loose; }
   const lists = [folk.list, folk.mounts, LS.wild ? LS.wild.list : EMPTY, guns.props], gang = self && self.team === 'gang', mine = self && self.mount;
   for (let li = 0; li < 4; li++) { const L = lists[li]; for (let i = 0; i < L.length; i++) { const o = L[i]; if (o === self || o === mine || o.dead || o.safe || (gang && (o.team === 'gang' || o.owner === 'gang'))) continue;
       const px = o.x - ox, py = o.y + 1 - oy, pz = o.z - oz, b = px * dx + py * dy + pz * dz; if (b < -4 || b > best + 4) continue; if (px * px + py * py + pz * pz - b * b > 20) continue;
-      const S = o.hitShapes(SH); for (let k = 0; k < S.length; k++) { const s = S[k], cx = s[0] - ox, cy = s[1] - oy, cz = s[2] - oz, bb = cx * dx + cy * dy + cz * dz; if (bb < 0) continue; const r = s[3] * (magnet || 1), d2 = cx * cx + cy * cy + cz * cz - bb * bb; if (d2 > r * r) continue; const t = bb - Math.sqrt(r * r - d2); if (t >= 0 && t < best) { best = t; R.kind = 'obj'; R.obj = o; R.part = s[4]; } } } }
+      const S = o.hitShapes(SH); for (let k = 0; k < S.length; k++) { const s = S[k], cx = s[0] - ox, cy = s[1] - oy, cz = s[2] - oz, bb = cx * dx + cy * dy + cz * dz; if (bb < 0) continue; const r = s[3] * (magnet || 1), d2 = cx * cx + cy * cy + cz * cz - bb * bb; if (d2 > r * r) continue; const t = bb - Math.sqrt(r * r - d2); if (t >= 0 && t < best) { best = t; loose = null; R.kind = 'obj'; R.obj = o; R.part = s[4]; } } } }
   R.t = best; R.x = ox + dx * best; R.y = oy + dy * best; R.z = oz + dz * best; return R;
 }
 guns.trace = trace;
@@ -46,7 +47,7 @@ guns.fire = function (o) {
       // shots at you are softer than yours, never count as head shots, and one pull of a trigger can take a third of your health at most: it always takes three hits
       if (by && by.team !== 'player') { if (t === (LS.player && LS.player.a)) { if (h.part === 'head') d /= g.head; d = Math.min(d * (g.pellets > 1 ? 0.26 : 0.4), 34 - took); took += d; if (d <= 0) continue; } else d *= 0.8; }
       const part = h.part, was = t.dead; t.hurt(d, by, part); fx.chips(ex, ey, ez, 5, t.puff || [0.62, 0.55, 0.45]); if (!got) { got = true; first.kind = 'obj'; first.obj = t; first.part = part; first.dead = !was && !!t.dead; first.t = dist; first.x = ex; first.y = ey; first.z = ez; } }
-    else if (h.kind) { if (h.kind === 'water') fx.splash(ex, ey, ez, 1); else if (h.kind === 'land') fx.dust(ex, ey + 0.05, ez, 1.2); else fx.chips(ex, ey, ez, 6, h.mat === 'rock' ? [0.5, 0.47, 0.44] : [0.56, 0.46, 0.35]); if (!got && p === 0) { first.kind = h.kind; first.t = h.t; first.x = ex; first.y = ey; first.z = ez; } if (p === 0) LS.emit('sfx', 'ricochet', h.kind, ex, ey, ez); }
+    else if (h.kind) { if (loose) LS.loose.shot(loose, ex, ey, ez, dx, dy, dz, g.push); if (h.kind === 'water') fx.splash(ex, ey, ez, 1); else if (h.kind === 'land') fx.dust(ex, ey + 0.05, ez, 1.2); else fx.chips(ex, ey, ez, 6, h.mat === 'rock' ? [0.5, 0.47, 0.44] : [0.56, 0.46, 0.35]); if (!got && p === 0) { first.kind = h.kind; first.t = h.t; first.x = ex; first.y = ey; first.z = ez; } if (p === 0) LS.emit('sfx', 'ricochet', h.kind, ex, ey, ez); }
   }
   fx.flash(M0.x, M0.y, M0.z, o.dx, o.dy, o.dz, o.gun === 'shot' ? 1.5 : 1);
   LS.emit('gunshot', by, o.x, o.y, o.z); LS.emit('sfx', 'shot', o.gun, o.x, o.y, o.z, by);

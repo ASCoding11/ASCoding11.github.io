@@ -49,3 +49,18 @@ Dressmaker's dummy
 Rafters
 Wedding dress
 Love letters
+
+[drop]
+inglenook
+
+[add]
+Boiler
+Junk
+Sleeping bag
+Christmas lights|fairy lights
+Boxes|cardboard boxes
+Suitcases|luggage
+Stroller|pram
+Ladder|loft ladder
+Rugs|old carpet
+Paint cans|Paint tins|paint

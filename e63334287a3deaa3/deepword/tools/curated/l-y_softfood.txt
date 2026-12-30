@@ -35,6 +35,8 @@ peaches
 cheesecake
 croissant
 --- 30
+sponge cake
+Trifle
 
 [gem]
 angel food cake
@@ -43,3 +45,15 @@ souffle
 brioche
 steamed buns
 ladyfingers
+
+[add]
+Marshmallow fluff|fluff
+Melon
+Pureed food|puree
+Risotto
+Mushy peas
+Blancmange
+Angel Delight
+Trifle
+sponge cake|sponge
+Semolina pudding|semolina

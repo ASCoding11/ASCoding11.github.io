@@ -140,9 +140,9 @@ def paint():
         if k == 'limestone': q = q * (1 - .12 * (fractal(h, h, 40, 3) > .5))[..., None]
         x0, y0 = SQ[k][0] * h, SQ[k][1] * h; col[y0:y0 + h, x0:x0 + h, :3] = q.clip(0, 255); col[y0:y0 + h, x0:x0 + h, 3] = 255; r = (ro + .25 * (1 - y) * (1 - ro) + .08 * g).clip(.1, 1); nr[y0:y0 + h, x0:x0 + h] = np.stack([r * 0 + 128, r * 0 + 128, r * 255, r * 0 + 64 + 191 * me], -1).astype(np.uint8)
     C, R = Image.fromarray(col, 'RGBA'), Image.fromarray(nr, 'RGBA'); os.makedirs(OUT, exist_ok=True)
-    for s in (2048, 1024, 512):   # (the game asks for sheets by these three names; there is nothing finer than 1024 to see)
-        z = min(s, 1024); C.resize((z, z), Image.LANCZOS).save(f'{OUT}/p_statues0.{s}.webp', quality=82, method=5, exact=True)
-        if s > 512: R.resize((z, z), Image.LANCZOS).save(f'{OUT}/p_statues0.{s}.nr.webp', quality=82, method=5, exact=True, alpha_quality=20)
+    for s in (2048, 1024, 512):   # the picture has to be as large as its name says: squeeze.js lays it in a stack of sheets of just that size. (There is nothing finer than 1024 in it, so the large one is only the same picture drawn larger, 34 KB.) The game asks for the relief at 1024 and no other
+        C.resize((s, s), Image.LANCZOS).save(f'{OUT}/p_statues0.{s}.webp', quality=82, method=5, exact=True)
+        if s == 1024: R.resize((s, s), Image.LANCZOS).save(f'{OUT}/p_statues0.{s}.nr.webp', quality=82, method=5, exact=True, alpha_quality=20)
     return col
 if __name__ == '__main__':
     col = paint(); want = sys.argv[2:]; got = {}; os.makedirs(f'{WORK}/props', exist_ok=True)

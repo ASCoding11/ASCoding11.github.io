@@ -55,6 +55,7 @@ const SFX = {
   bite() { const t = now(); tone(t, 0.3, 'sawtooth', 150, 70, 0.14, 0, sfx, 0.03); burst(t, 0.26, 'bandpass', 700, 300, 1, 0.22, 0, sfx, 0.02); },
   steadyOn() { const t = now(); burst(t, 0.6, 'lowpass', 2400, 160, 1.5, 0.2, 0, master, 0.02); tone(t, 0.5, 'sine', 70, 44, 0.3, 0, master, 0.02); },
   steadyOff() { burst(now(), 0.35, 'lowpass', 220, 2200, 1.5, 0.12, 0, master, 0.05); },
+  knock(k, x, y, z) { const p = place(x, y, z, 30), t = now(), v = p[0] * k; if (v < 0.01) return; const f = 95 + rnd() * 50; tone(t, 0.16, 'sine', f * 1.7, f, 0.5 * v, p[1]); burst(t, 0.09, 'lowpass', 900, 220, 0.8, 0.5 * v, p[1]); },      // something wooden landing: k 0..1
   glass(d, x, y, z) { const p = place(x, y, z, 35), t = now(), v = p[0]; burst(t, 0.2, 'highpass', 3500, 6000, 0.7, 0.3 * v, p[1]); for (let i = 0; i < 4; i++) tone(t + i * 0.03 + rnd() * 0.03, 0.2, 'sine', 2600 + rnd() * 3400, 0, 0.05 * v, p[1]); },
   coin() { const t = now(); tone(t, 0.25, 'sine', 2350, 0, 0.09); tone(t + 0.07, 0.4, 'sine', 3140, 0, 0.09); tone(t, 0.1, 'triangle', 4700, 0, 0.03); },
   ok() { tone(now(), 0.12, 'triangle', 620, 760, 0.08); }, ui() { const t = now(); burst(t, 0.03, 'bandpass', 2300, 1500, 2.5, 0.2); tone(t, 0.04, 'triangle', 520, 380, 0.06); },

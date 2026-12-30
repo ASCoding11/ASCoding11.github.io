@@ -1,4 +1,4 @@
-"""The bar on the block: a long counter gone dark with elbows, a mirror behind the bottles, three booths, a dartboard with more holes beside it than in it, and one stool nobody else sits on."""
+"""The bar on the block: a long counter gone dark with elbows, a mirror behind the bottles, two booths, coats by the door, a dartboard with more holes beside it than in it, and one stool nobody else sits on."""
 from kit import *; from stuff import *; from corner import *
 W1, W2, DK = '#352820', '#46362b', '#1c1917'
 def tap(R, x, y, z, yaw, cols):
@@ -40,9 +40,11 @@ def make():
         [R.box((i - 1.5) * bw, 1.0, .08, .16, 1.42, .14, 'walnut', W2, bevel=.012) for i in range(4)]; R.box(0, 2.42, .12, L + .1, .2, .26, 'walnut', W1, bevel=.014); R.box(0, 2.62, .14, L + .18, .05, .32, 'walnut', '#5c4637', bevel=.012)
         im = namesign('NO TABS. NO TROUBLE. NO DARTS AT THE CLOCK.', 1300, 90, '#2a1f17', '#d9b46a', 'AbrilFatface', .62); wallpic(R, im, 0, 2.52, .25, 3.3, .17, 0, size=(420, 24), glow=.25)
         [R.spot((x, 2.4, .2), (0, -1, .05), 1.5, '#ffdcb0', 105, .8, r=.05) for x in (-2, -1, 0, 1, 2)]
-    # three booths under small lamps, the dartboard, the jukebox
+    # coats by the door (a booth there would stand in the way in), two booths under small lamps, the dartboard, the jukebox
+    from homes import garment; R.box(a + .02, 1.62, 2.1, .03, .08, 1.25, 'walnut', W1, bevel=.004); [R.tube([(a + .03, 1.65, 1.62 + k * .24), (a + .12, 1.65, 1.62 + k * .24), (a + .13, 1.69, 1.62 + k * .24)], .007, 'brass', n=6) for k in range(5)]
+    [garment(R, a + .13, 1.66, z, PI / 2, L, c) for z, L, c in ((1.62, .95, '#2c3440'), (2.1, 1.08, '#5a4632'), (2.58, .82, '#4a2a26'))]
     with R.frame(a, 0, 0, 0):
-        for i, z in enumerate((2.1, 3.85, 5.6)):
+        for i, z in enumerate((3.85, 5.6)):
             x = .62; R.box(x, .7, z, 1.0, .045, .62, 'walnut', '#5c4637', bevel=.014); R.cyl(x + .1, 0, z, .04, .7, 'iron', DK, 10); R.lathe([(.22, 0), (.2, .025), (.04, .06)], x + .1, 0, z, 'iron', DK, 14); R.solid(x, 0, z, 1.0, .75, .6, 0, 'wood', cover=True)
             for s in (-1, 1): R.box(x - .02, 0, z + s * .62, 1.06, .4, .42, 'walnut', W1, bevel=.008); R.box(x - .02, .4, z + s * .6, 1.02, .1, .42, 'leather', '#43241f', bevel=.035); R.box(x - .02, .0, z + s * .84, 1.1, 1.22, .06, 'walnut', W2, bevel=.012); R.box(x - .02, .55, z + s * .785, 1.0, .5, .07, 'leather', '#43241f', bevel=.03); R.solid(x, 0, z + s * .68, 1.06, 1.2, .44, 0, 'wood', cover=True)
             R.lathe([(.035, 0), (.04, .05), (.034, .06), (.03, .02)], x - .3, .745, z, 'plastic', '#8a2a1c', 12, glow=.9); pendant(R, x, C - .14, z, .95, .15, '#26382f', 1.7, '#ffd9a8')

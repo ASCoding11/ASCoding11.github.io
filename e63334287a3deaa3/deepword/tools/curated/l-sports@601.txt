@@ -30,10 +30,10 @@ halfpipe
 slopestyle
 big air
 surf lifesaving
-
-[lure]
-
-[deep]
+Checkers
+Scrabble
+Backgammon
+Fingerboarding
 
 [gem]
 carrom
@@ -66,14 +66,11 @@ snowkiting
 wake surfing
 wakeboarding
 kitesurfing
-surf ski
 snowboard cross
 washers
-ladder golf
 cornhole
 springboard diving
 platform diving
-tiddlywinks
 chess boxing
 Splitboarding
 Banked Slalom
@@ -107,7 +104,6 @@ Skysurfing
 Go
 Xiangqi
 Shogi
-Checkers
 Draughts
 Backgammon
 Chess960
@@ -139,7 +135,6 @@ Parallel giant slalom
 Snowboard halfpipe
 Snowboard slopestyle
 Snowboard big air
-Boardercross
 Snowboard racing
 Freeride snowboarding
 Freestyle snowboarding
@@ -189,5 +184,24 @@ rapid chess
 airboarding
 soft tip darts
 steel tip darts
+tejo
+foot darts
+toad in the hole
+teeterboard
+springboard chop
+surf ironman
+handplaning
+longboard
+Extreme ironing
+high diving
+Board breaking
+Balance boarding
+Board sailing
+snow boarding
+dart
+sailboarding
+dive
 
 [drop]
+ladder golf
+tiddlywinks

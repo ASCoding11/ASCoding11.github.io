@@ -75,10 +75,8 @@ gordon setter
 soft coated wheaten terrier
 pembroke welsh corgi
 cardigan welsh corgi
-golden doodle
 mixed breed
 english mastiff
-bull mastiff
 neapolitan mastiff
 french mastiff
 anatolian shepherd
@@ -148,8 +146,6 @@ pharaoh hound
 thai ridgeback
 ibizan hound
 
-[deep]
-
 [gem]
 # Real, findable, and a small joy to think of.
 # Five words, and the longest name in the kennel club book.
@@ -167,6 +163,13 @@ new guinea singing dog
 karelian bear dog
 petit basset griffon vendeen
 
-[add]
-
 [drop]
+greyhound
+goldendoodle
+otterhound
+bullmastiff
+maltipoo
+cavapoo
+bernedoodle
+aussiedoodle
+longdog

@@ -43,3 +43,46 @@ Bret Hart
 Jimmy White
 Ed Reed
 Willis Reed
+
+[add]
+Mason Mount
+Jack Leach
+Demarai Gray
+Pete Rose
+Reggie Bush
+Graeme Swann|swann
+Allan Lamb
+Mike Trout|trout
+Tony Hawk|hawk
+Philip Rivers|rivers
+John Stones|stone
+Derrick Rose|rose
+Randy Moss|moss
+Tiger Woods|woods|tiger
+Larry Bird|bird
+Aaron Finch|finch
+CeeDee Lamb|lamb
+Mardy Fish|fish
+Willow Nightingale|nightingale
+Joe Hart|hart
+Aaron Brooks|brooks
+Mitchell Marsh|marsh
+Grant Hill|hill
+Devin Bush Jr.|bush
+Patrick Beach|beach
+JT Snow|snow
+David Frost|frost
+Alex Partridge|partridge
+Gil Heron|heron
+Eddie Dove|dove
+Hillary Wolf|wolf
+Ethan Bear|bear
+Steve Bull|bull
+Craig Buck|buck
+Marlon Byrd|byrd
+Vix Crow|crow
+Rory Sparrow|sparrow
+Jonnie Peacock|peacock
+Shiann Salmon|salmon
+Lip Pike|pike
+Brandon Bass|bass

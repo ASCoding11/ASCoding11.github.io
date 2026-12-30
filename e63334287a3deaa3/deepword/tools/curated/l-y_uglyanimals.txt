@@ -45,3 +45,6 @@ Hagfish
 California condor
 Uakari
 Monkfish
+
+[add]
+Sphynx cat|bald cat

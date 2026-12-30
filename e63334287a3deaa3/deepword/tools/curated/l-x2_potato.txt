@@ -51,7 +51,7 @@ potato bread roll|potato bread rolls
 # ---- fries and chips
 Fries|chips
 Shoestring potatoes
-Matchstick fries
+Matchstick fries|matchsticks
 Thick-cut fries
 Steak-cut fries
 Seasoned fries
@@ -936,7 +936,6 @@ Latkes with applesauce
 Potato bourekas
 Bourekas
 Potato borekas
-Kugel yerushalmi
 Hamin
 Cholent
 Chamim
@@ -1476,3 +1475,4 @@ Aardappelkroketjes
 Aardappelpannenkoek
 Aardappelsoep
 Jachtschotel
+Potato waffles|waffles

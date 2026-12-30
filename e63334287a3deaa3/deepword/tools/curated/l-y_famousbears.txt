@@ -32,6 +32,22 @@ Ice Bear
 Coca-Cola polar bear
 Build-A-Bear
 Bear in the Big Blue House
+Teddy
+Knut
+--- 30
+Koda
+Grizz
+Bungle
+Pudsey
+Sooty
+SuperTed
+Sugar Bear
+Tenderheart Bear
+Grumpy Bear
+Brother Bear
+Panda Bear
+Snuggle
+We Bare Bears
 
 [gem]
 Rupert Bear
@@ -42,3 +58,328 @@ Kumamon
 Rilakkuma
 Bart the Bear
 Humphrey
+
+[add]
+# Films, TV and books
+Mei Mei
+Lei Lei
+Grandma Panda
+Grizz|grizzly from we bare bears
+Tug
+Kit Cloudkicker
+Rebecca Cunningham
+Molly Cunningham
+Mama Bear
+Papa Bear|daddy bear
+Honey Bear
+Aunt Lucy
+Uncle Pastuzo
+Mother Bear
+Father Bear
+Ojo
+Brown Bear Brown Bear|brown bear brown bear what do you see|brown bear
+Ernest
+Gruffi Gummi|gruffi
+Zummi Gummi|zummi
+Grammi Gummi|grammi
+Sunni Gummi|sunni
+Tummi Gummi|tummi
+Cubbi Gummi|cubbi
+Gusto Gummi|gusto
+Hair Bear
+Square Bear
+Bubi Bear
+Paw Rugg
+Maw Rugg
+Floral Rugg
+Shag Rugg
+Junyer Bear
+Liver Lips McGrowl
+Teddi Barra
+Wendell
+Gomer
+Beary Barrington
+Queen Elinor|elinor|meridas mom|brave bear|bear from brave
+Youk
+Kaar
+Teddy from AI|supertoy teddy
+Nightmare Freddy
+Phantom Freddy
+Glamrock Freddy
+Funtime Freddy
+Rockstar Freddy
+Shadow Freddy
+Helpy
+Freddles
+Teddie
+Ursa
+Bruce
+Cuddle Team Leader
+Bobby BearHug
+The Bear and the Hare
+Big Ted
+Little Ted
+Teddy Edward
+Fuzzy Wuzzy
+The Bear That Wasnt|the bear that wasn t
+Bear Snores On
+Shardik
+Special Agent Oso|oso
+Korilakkuma
+Chairoikoguma
+Tiny Chum
+Bearbrick|be rbrick
+Bartholomew Bear
+Steiff bear|steiff teddy
+Kuma Kuma Kuma Bear
+Kumajiro
+Panda-kun
+Kumagoro
+Pandaman
+Bepo
+Kubfu
+Urshifu
+Staley Da Bear
+Clark the Cub
+Monty
+Bruno
+Bruiser the Bear|baylor bear
+Koslov
+Sonya
+Vincent
+Curly Bear
+Radar
+Billy Bob
+Dropout Bear
+Brown from Line Friends|line brown
+Haribo Goldbear|goldbear|haribo bear
+Bundy Bear|bundaberg bear
+Peppy the Polar Bear
+George the Hofmeister Bear|hofmeister bear
+Russian Bear
+Berlin Bear|berliner bar
+Bern bear
+El Oso y el Madroño|bear and strawberry tree|el oso y el madrono
+Arcas
+Bear Mother
+Jambavan|jambavantha
+Bodvar Bjarki
+Otso
+Kim-un Kamuy
+# Care Bears
+Cheer Bear
+Champ Bear
+Harmony Bear
+Secret Bear
+Grams Bear
+Baby Hugs Bear
+Baby Tugs Bear
+True Heart Bear
+America Cares Bear
+Thanks-A-Lot Bear
+Wonderheart Bear
+Surprise Bear
+Daydream Bear
+Do-Your-Best Bear
+Laugh-a-Lot Bear
+Take Care Bear
+Always There Bear
+# Animal Crossing bears
+Beardo
+Charlise
+Chow
+Curt
+Groucho
+Ike
+Klaus
+Nate
+Paula
+Tutu
+Ursala
+Barold
+Bluebear
+Cheri
+Chester
+Kody|kody bear
+Pekoe
+Poncho
+Pudge
+Stitches
+Tammy
+Vladimir
+Olive
+Maple
+Murphy
+Judy
+June
+Pinky
+# Toys
+Princess the Beanie Baby bear|princess diana bear
+Peace Bear
+Garcia the Bear
+Valentino the Bear
+Erin the Bear
+Libearty
+Britannia Bear
+Boyds Bears
+Vermont Teddy Bear
+Snuffles
+Forever Friends bear|forever friends
+# Real bears
+Grizzly 610|bear 610
+Chunk|bear 32
+Grazer|bear 128
+Holly|bear 435
+Walker|bear 151
+Beadnose|bear 409
+JJ4|gaia
+Old Ephraim
+Old Mose
+Old Two Toes
+Monarch|california bear|california flag bear
+Brutus
+Victor the wrestling bear
+Goldie Bear
+Little Smokey
+# Pandas
+Mei Lan
+Tian Tian
+Yang Guang
+Xiao Liwu
+Gao Gao
+Bai Yun
+Mei Lun
+Mei Huan
+Xi Lun
+Ya Lun
+Xin Xin
+Shuan Shuan
+Hsing-Hsing|hsing hsing
+Kang Kang
+Lan Lan
+Huan Huan
+Yuan Meng
+Qing Bao
+Bao Li
+Xiao Ya
+Yun Chuan
+Xin Bao
+Ru Yi
+Xiao Xiao
+Pan Pan
+Hua Hua
+Le Bao
+Rui Bao
+Hui Bao
+Tian Bao
+Hao Hao
+Xing Hui
+Jiao Qing
+Meng Meng
+Pit and Paule
+Wu Wen
+Xing Ya
+Fan Xing
+Long Hui
+Fu Long
+Fu Hu
+Kai Kai
+Wang Wang
+Funi
+Er Shun
+Da Mao
+Jia Panpan
+Jia Yueyue
+Shi Shi
+Mei Sheng
+Zhen Zhen
+Xi Lan
+Chia Chia
+Ching Ching
+Ming
+# Polar bears
+Kali
+Hudson
+Nanuq
+Ganuk
+Coldilocks
+Anana
+# More from games, cartoons and books
+Teddy|teddy bear
+Fredbear
+Nightmare Fredbear
+Lefty
+Bentley Bear
+Boggy
+Tooty
+Mr. Grizz|mr grizz
+Ma Bear
+Henry Bear
+Umka
+Vinni-Pukh|vinni pukh
+Amy the Teddy
+Lulu the Teddy
+Morgan the Teddy
+Baby Fozzie
+Emily Bear
+Boof
+Medved
+Elisha's bears|elishas bears
+Exit pursued by a bear
+Bear 71
+The Boss|bear 122
+Scarface|grizzly 211
+We Bare Bears|the bare bears
+Country Bears|the country bears|country bear jamboree bears
+Bear from The Revenant|revenant bear|the revenant bear|the bear from the revenant
+Panda Express panda|panda express
+WWF panda|world wildlife fund panda|wwf bear
+Lindt bear|lindt teddy
+Yogi Bear|yogi|yogi the bear
+Smokey Bear|smokey|smoky|smoky bear|smokie the bear
+Three Bears|goldilocks bears|goldilocks and the three bears|goldilocks
+Banjo|banjo kazooie
+Lotso|lots o huggin bear|lotso bear|toy story bear
+Coca-Cola polar bear|coke bear|coke polar bear
+Duffy|duffy bear
+Ursa Major|big dipper
+Snuggle|fabric softener bear
+Sugar Bear|sugar crisp bear|golden crisp bear
+Bernard the Bear|bernard|bernard bear
+Mr. Bean's Teddy|mr bean teddy|teddy from mr bean
+Iorek Byrnison|golden compass bear
+Blades the Bruin|blades|boston bruins bear|bruin
+Masha and the Bear|bear from masha and the bear|masha bear
+Po|master po|panda from kung fu panda|kung fu panda bear|kung foo panda
+Klondike bear|klondike|klondike polar bear
+Tatty Teddy|me to you bear
+Aloysius|aloysius brideshead
+Baloo|ballou|balu|baloo the bear|bear from jungle book|jungle book bear
+Kenai|bear from brother bear
+Ted|ted 2|ted the bear
+Bi Polar Bear|bi polar
+Bear in the Big Blue House|bear from bear in the big blue house|big blue house bear
+Paddington|paddinton|padington
+Corduroy|corduroy bear|cordoroy
+Berenstain Bears|berenstein bears|bernstein bears|barenstein bears|berenstain
+Winnie the Pooh|whinny the pooh|winny the pooh|winnie pooh|winnie the poo|pooh|pooh bear
+Freddy Fazbear|five nights at freddys|fnaf bear
+Gummy bear|gummie bear
+Bear from We're Going on a Bear Hunt|were going on a bear hunt|bear hunt|going on a bear hunt
+Mishka|misha|olympic misha|misha the bear|olympic bear|moscow olympics bear
+Winnie the Pooh|winnie
+Winnipeg|winnipeg the bear|winnipeg bear
+Yogi Bear|yogi bare
+Three Bears|3 bears
+Baby Bear|baby bare
+Ice Bear|ice bare
+
+[drop]
+pooh
+pooh bear
+pete
+bauk
+Masha and the Bear|misha
+Masha and the Bear|olympic misha
+Bear in the Big Blue House|were going on a bear hunt
+winnipeg the bear

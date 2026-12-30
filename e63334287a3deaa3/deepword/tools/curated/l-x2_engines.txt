@@ -1420,7 +1420,6 @@ Linear actuator
 Nitinol engine
 Rubber band engine
 Spring motor
-Wind-up key
 Hamster powered generator
 Human powered generator
 Pedal power generator
@@ -2058,3 +2057,8 @@ Hanford B Reactor
 Oak Ridge reactor
 Obninsk nuclear plant
 Natural nuclear reactor|oklo
+Car engine|petrol motor|internal combustion
+Rotary engine|rotary
+Steam engine|steam
+Coal power plant|coal power station
+Four-stroke|4 stroke

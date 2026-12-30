@@ -35,3 +35,184 @@ Timberlake
 Lake George
 Lake Wales
 Elliot Lake
+
+[drop]
+cross lake 19a
+hay lake 209
+morin lake 217
+beaver lake 131
+bistcho lake 213
+buck lake 133c
+charles lake 225
+cold lake 149
+cold lake 149a
+cold lake 149b
+collin lake 223
+cornwall lake 224
+cowper lake 194a
+fox lake 162
+gregoire lake 176
+heart lake 167
+pigeon lake 138a
+whitefish lake 128
+winefred lake 194b
+zama lake 210
+amisk lake 184
+beaver lake 17
+bittern lake 218
+canim lake 1
+canoe lake 165
+canoe lake 165a
+canoe lake 165b
+child lake 164a
+chitek lake 191
+churchill lake 193a
+cross lake 19
+curve lake first nation 35
+eagles lake 165c
+fishing lake 89
+fishing lake 89a
+fox lake 2
+gladue lake 105b
+gregoire lake 176a
+heart lake 167a
+horse lakes 152b
+knee lake 192b
+last mountain lake 80a
+makwa lake 129
+makwa lake 129a
+makwa lake 129b
+makwa lake 129c
+meadow lake 105a
+meadow lake 105c
+mirond lake 184e
+montreal lake 106
+montreal lake 106b
+muskeg lake 102b
+muskeg lake 102d
+muskeg lake 102e
+muskeg lake 102f
+namur lake 174b
+pelican lake 191a
+pelican lake 191b
+pelican lake 191c
+ponhook lake 10
+primeau lake 192f
+saddle lake 125
+shoal lake 28a
+sturgeon lake 101
+sturgeon lake 154
+sturgeon lake 154a
+turnor lake 193b
+turnor lake 194
+utikoomak lake 155
+utikoomak lake 155b
+williams lake 1
+woody lake 184d
+bowman lake patrol cabin
+fern lake patrol cabin
+lake george patrol cabin
+leigh lake ranger patrol cabin
+mowich lake patrol cabin
+quartz lake patrol cabin
+three lakes patrol cabin
+thunder lake patrol cabin
+upper kintla lake patrol cabin
+upper logging lake snowshoe cabin
+alkali lake 1
+alkali lake 4a
+babine lake 21b
+burns lake 18
+canim lake 2
+canim lake 4
+chilco lake 1
+chilco lake 1a
+columbia lake 3
+cross lake 19e
+dease lake 9
+douglas lake 3
+duck lake 7
+duncan lake 2
+east moberly lake 169
+fishing lake 89d1
+flatstone lake 192l
+fox lake 1
+fox lake west 3
+gods lake 23
+gregoire lake 176b
+kingfisher lake indian reserve 1
+lake helen 53a
+lake of the woods indian reserve 31h
+lake of the woods indian reserve 34
+lake of the woods indian reserve 35j
+lake of the woods indian reserve 37
+lake of the woods indian reserve 37b
+laketown 3
+mcleod lake 1
+moose lake 31a
+nicola lake 1
+puntzi lake 2
+seton lake 5
+shoal lake indian reserve 37a
+shoal lake indian reserve 39
+shoal lake indian reserve 39a
+shoal lake indian reserve 40
+skins lake 16a
+skins lake 16b
+sturgeon lake 154b
+swan lake 65c
+towdystan lake 3
+trout lake alec 16
+tzetzi lake 11
+uncha lake 13a
+utikoomak lake 155a
+whitefish lake indian reserve 6
+witchekan lake 117
+witchekan lake 117d
+harrison lake patrol cabin
+cold lake 149c
+constance lake indian reserve 92
+cree lake 192g
+curve lake indian reserve 35a
+duck lake indian reserve 76b
+haultain lake 192k
+lake laberge 1
+lake of the woods indian reserve 31b
+lake of the woods indian reserve 31c
+lake of the woods indian reserve 31g
+lake pitihkwakew 102b
+loon lake 235
+mawdsley lake 192r
+muskeg lake 102
+neguaguon lake indian reserve 25d
+one man lake indian reserve 29
+onion lake 119 1
+onion lake 119 2
+pelican lake 191d
+rainy lake indian reserve 17a
+rainy lake indian reserve 17b
+rainy lake indian reserve 18c
+rainy lake indian reserve 26a
+rainy lake indian reserve 26b
+rainy lake indian reserve 26c
+sachigo lake indian reserve 1
+sachigo lake indian reserve 2
+sachigo lake indian reserve 3
+shoal lake indian reserve 31j
+shoal lake indian reserve 34b1
+shoal lake indian reserve 34b2
+slush lake 192q
+swan lake indian reserve 29
+wadlin lake 173c
+west moberly lake 168a
+mountain lake house
+lakeshore resort
+lost lake resort
+lake louise ski resort
+great lakes megalopolis
+clearlake micropolitan area
+downtown salt lake city
+joint base mcguire dix lakehurst
+spirit lake internment camp
+chicago lakeview north center
+lake creek precinct

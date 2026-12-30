@@ -8,9 +8,10 @@
  * the cyan drop edges, magenta rails, amber ramps, pads and hazards keep their colours on every one, because players read
  * the track by them. What trails behind the ball fades out near the camera, so it can't cover what is ahead.
  */
-(function () {
+(function start() {
   'use strict';
   if (!window.BackRoomLockerKit || !window.LookFx || typeof LOOK === 'undefined') return;
+  if (jobs) { LOOK.waiting.push(start); return; } // the game is still making its world: come back when it stands
   const T = THREE, X = LookFx, K = X.KIND, { noise, fbm, ridge, step, clamp, mix, mix3, hsl, hex } = X;
   const lin = h => new T.Color(h).convertSRGBToLinear();
   const time = { value: 0 };

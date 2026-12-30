@@ -1258,7 +1258,7 @@ Wain Wath Force
 Catrigg Force
 Stainforth Force
 Scaleber Force
-Ingleton Waterfalls|ingleton falls
+Ingleton Waterfalls|ingleton falls|ingleton
 Low Force
 Cauldron Snout
 Gibson's Cave|summerhill force
@@ -1491,7 +1491,7 @@ Tad Yuang|tad yuang falls
 Tad Champee
 Tad Somphamit|li phi falls
 Khone Phapheng Falls|khone phapheng
-Erawan Falls|erawan waterfall
+Erawan Falls|erawan waterfall|erawan
 Huai Mae Khamin Falls
 Sai Yok Falls|sai yok noi
 Thi Lo Su Falls|thi lo su
@@ -2015,3 +2015,4 @@ Iguazu Falls Brazil
 Victoria Falls Zimbabwe
 Kaieteur Falls Guyana
 Angel Falls Canaima
+Ban Gioc Falls|detian

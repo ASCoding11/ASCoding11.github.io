@@ -43,3 +43,23 @@ quince paste
 honeycomb
 manchego
 marcona almonds
+
+[add]
+Oatcakes
+Scotch egg
+Pork pie
+Sausage rolls
+Red Leicester
+Babybel
+Chutney|chutneys
+Dip|dips
+Butter
+Peppers
+Potato chips|crisps
+Branston Pickle|branston
+tuc crackers|tuc
+cherry tomatoes|tomatoes
+carrots|carrot sticks
+string cheese|cheese strings
+table water crackers|water biscuits
+crackers|biscuits

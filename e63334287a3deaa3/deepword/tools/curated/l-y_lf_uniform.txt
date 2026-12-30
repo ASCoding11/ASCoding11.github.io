@@ -35,6 +35,64 @@ Basketball player
 Maid
 Lunch lady
 --- 30
+Soccer player
+Hockey player
+Garbage man
+Mechanic
+National guard
+Sheriff
+Teacher
+Student
+Store clerk
+Barista
+Starbucks worker
+Walmart worker
+Target worker
+Plumber
+Electrician
+Vet
+Cheerleader
+TSA agent
+Truck driver
+Zookeeper
+Amusement park worker
+Hotel worker
+Restaurant worker
+Bartender
+Baker
+Butcher
+Farmer
+Factory worker
+Scientist
+Coach
+Airman
+Priest
+Nun
+Clown
+Swimmer
+Tennis player
+Volleyball player
+Gymnast
+Pharmacist
+Race car driver
+Grocery store worker
+Pizza delivery driver
+Amazon delivery driver
+Dental hygienist
+Exterminator
+Boy Scout leader
+Lawyer
+Milkman
+Ice cream man
+Gas station worker
+Train driver
+Disney worker
+Secret service agent
+Mascot
+Painter
+Hairdresser
+Chick-fil-A worker
+Caregiver
 
 [lure]
 Judge
@@ -50,3 +108,365 @@ Park ranger
 Bellhop
 Crossing guard
 Jockey
+
+[add]
+Army officer
+Airman|air force
+Navy officer
+Midshipman
+Military police
+Paratrooper
+Army ranger
+Green beret
+Special forces
+Infantryman
+Fighter pilot
+Submariner
+Petty officer
+Chief petty officer
+Warrant officer
+Major
+Brigadier general
+Field marshal
+Commander
+Commodore
+Ensign
+Lance corporal
+Staff sergeant
+Master sergeant
+Sergeant major
+First lieutenant
+Second lieutenant
+Vice admiral
+Rear admiral
+Lieutenant colonel
+Lieutenant general
+Major general
+Police chief
+Police captain
+Police sergeant
+Patrol officer
+Constable
+Gendarme
+Carabiniere|carabinieri
+Traffic cop
+Traffic warden
+Transit police officer
+Campus police officer
+School resource officer
+Corrections officer
+Royal guard
+Kings guard|queens guard|buckingham palace guard|royal guards
+Grenadier guard
+Palace guard
+Evzone
+Footman
+Hotel porter|porter
+Train porter
+Redcap
+Skycap
+Pullman porter
+Elevator operator
+Room service waiter
+Housekeeper
+Cleaner
+Hospital porter
+EMT|emergency medical technician
+First responder
+Respiratory therapist
+CNA|certified nursing assistant
+Home health aide
+Occupational therapist
+Sonographer|ultrasound technician
+Surgical technician
+Orthodontist
+Animal control officer
+Dog catcher
+Forest ranger
+Conservation officer
+Beach patrol
+Harbor master
+Ship's officer
+Purser
+Cruise ship staff|cruise ship worker|crew member
+Steward
+Gate agent
+Check-in agent
+Airline ticket agent
+Ramp agent
+Aircraft mechanic
+Station master
+Railway worker
+Track worker
+Signalman
+Bus conductor
+Tram driver|streetcar operator
+School bus driver
+UPS driver
+FedEx driver
+Amazon delivery driver|amazon driver|amazon|amazon delivery
+DHL courier
+Postal worker
+Sanitation worker
+Road worker
+Highway worker
+Flagger|flagman
+Surveyor
+Telephone repairman
+HVAC technician|hvac|hvac worker|ac repairman
+Appliance repairman
+Tire technician
+Oil change technician
+Umpire
+Linesman
+Official
+Rodeo clown
+NFL player
+NBA player
+MLB player
+NHL player
+Water polo player|water polo
+Cricket umpire
+Bat girl
+Dance team member
+Majorette
+Military band member
+Bagpiper
+Choir singer
+Altar server|altar boy
+Deacon
+Friar
+Salvation Army officer
+Event staff
+Stadium staff
+Security officer
+Casino dealer|blackjack dealer|dealer|croupier|casino worker
+Cocktail waitress
+Restaurant host|hostess|host
+Line cook
+Cook
+Short order cook
+Prep cook
+Kitchen porter
+Head chef
+Executive chef
+School cook
+Drive-thru worker
+McDonald's worker
+Wendy's worker|wendys
+KFC worker|kfc
+Dunkin worker
+Pizza Hut worker
+Domino's driver|dominos|dominos worker
+In-N-Out worker
+Costco employee|costco worker|costco
+Home Depot employee|home depot worker|home depot
+Lowe's worker
+Trader Joe's crew member
+Apple store employee|apple genius
+GameStop employee
+Car rental agent
+Tow truck driver
+Lawn care worker
+Groundskeeper
+Arborist|tree trimmer
+Assembly line worker
+Food processing worker
+Meat packer
+Deli worker|deli clerk
+Fishmonger
+Chocolatier
+Candy maker
+Cleanroom technician
+Chemist
+Pathologist
+Cosmonaut
+Test pilot
+Fire chief
+Fire captain
+Fire marshal
+Fire inspector
+Ski lift operator
+Snowboard instructor
+Surf instructor
+Gym instructor
+Character performer
+Santa's elf
+Circus performer
+Lion tamer
+Parking attendant
+Carhop
+Soda jerk
+Ice cream truck driver
+Gondolier
+Hospital cleaner|hospital janitor
+Locomotive engineer
+Crane operator
+Forklift driver
+Flight engineer
+Coast guard officer
+Merchant marine
+Lighthouse keeper
+Royal Marine
+Army nurse
+Navy nurse
+Combat medic
+Military chaplain
+Air force officer
+Space Force guardian
+Firefighter paramedic
+Volunteer firefighter
+Immigration officer
+Customs agent
+Theme park character
+Disney princess
+Secret service agent|secret service
+Hospital worker|hospital staff
+Pool boy|pool cleaner
+Boxer
+Sumo wrestler
+Undertaker|funeral director|pallbearer|mortician
+IKEA worker|ikea
+Receptionist|front desk worker
+Hotel worker|hotel staff|hotel employee
+Locksmith
+Daycare worker|childcare worker|nursery nurse
+Candy striper|hospital volunteer
+Airport worker|airline worker|airport staff
+Water park worker
+CVS worker|walgreens worker|pharmacy worker
+Waffle House worker|waffle house
+Restaurant worker|restaurant staff|restaurant employee
+Chipotle worker|chipotle
+Popeyes worker|popeyes
+Publix worker|publix
+Tesco worker|tesco|sainsburys worker
+Greggs worker|greggs
+Police dog handler|k9 handler
+Bowling alley worker|bowler
+Shoe store employee|foot locker employee|foot locker
+Police officer|policewoman|police woman|cops|police man|bobby
+Firefighter|fire man|fire fighter|fire department
+Nurse|rn|nurses
+Soldier|army man|troops|army guy|army soldier|service member|military man|soilder
+Chef|cooks
+Mail carrier|postman|mail man|usps|post man|usps worker|mail lady|mail delivery|postwoman
+Security guard|security|security guy
+Waiter|food server|waitor
+Flight attendant|air hostess|cabin crew|stewardess|air steward|hostess on a plane|flight steward
+Fast food worker|fast food|fastfood worker|fast food employee|mcdonalds employee
+Janitor|custodial worker
+Construction worker|builder|construction|bricklayer
+Delivery driver|ups|fedex|delivery man|delivery guy|fed ex|ups man|ups worker|ups guy|delivery person
+Athlete|sports player|sports|professional athlete|sportsman|pro athlete
+Train conductor|conductor|railroad conductor|train worker
+Garbage man|bin man|dustman|trash man|binman|trash guy|garbage worker|garbage truck driver|refuse collector
+Park ranger|ranger
+Crossing guard|lollipop lady|lollipop man
+Student|school kid|private school student|school|catholic school student|schoolgirl|schoolboy
+Lab technician|lab tech|lab worker
+Marching band member|marching band|band
+Orchestra musician|musician|orchestra
+TSA agent|tsa|airport security|tsa worker
+SWAT officer|swat|swat team
+FBI agent|fbi
+Caregiver|carer|care worker|care assistant
+Nail technician|nail tech
+Race car driver|racing driver|nascar driver|f1 driver|formula 1 driver
+Gas station worker|petrol station attendant|gas station attendant
+Grocery store worker|supermarket worker|grocery worker|grocery clerk
+Store clerk|shop assistant|retail|retail worker|sales assistant|shop worker|store worker|store employee|sales associate|salesperson
+Best Buy employee|best buy|best buy worker
+Geek Squad agent|geek squad
+Chick-fil-A worker|chick fil a|chickfila worker
+Taco Bell worker|taco bell
+Subway worker|subway|sandwich artist
+Pizza delivery driver|pizza delivery|pizza guy|pizza delivery guy|pizza man
+Pizza maker|pizza worker
+Repairman|handyman|repair man|maintenance worker|maintenance man|maintenance
+Miner|coal miner
+Referee|ref|refs
+Canadian Mountie|rcmp|royal canadian mounted police
+Nanny|norland nanny
+Lunch lady|dinner lady|school cafeteria worker|cafeteria lady
+Pit crew|nascar pit crew
+Walmart worker|walmart|walmart employee
+Target worker|target|target employee
+Starbucks worker|starbucks|starbucks employee|starbucks barista
+Burger King worker|burger king
+Exterminator|pest control technician|pest exterminator
+Border patrol agent|border patrol
+Cricket player|cricketer
+Prison guard|prison officer|jailer|correctional officer|jail guard|warden|prison warden|corrections
+Cable guy|cable installer
+Toll booth worker|toll collector
+Busboy|busser
+Mechanic|car mechanic|auto technician
+Maid|hotel maid|hotel housekeeper|housekeeping
+Amusement park worker|theme park worker|theme park employee
+Disney worker|disney employee|disney
+Boy Scout leader|scout|boy scout|girl scout|scouts|girl scout leader
+Baseball player|baseball
+Football player|football|american football player
+Soccer player|soccer|footballer
+Basketball player|basketball
+Hockey player|hockey
+Cheerleader|cheer leader|cheerleading
+Volleyball player|volleyball
+Lifeguard|life guard
+Doctor|doctors
+Dentist|dentists
+Paramedic|ambulance|ems
+Judge|judges
+Pilot|pilots
+Karate instructor|martial artist|karate|karate student|sensei
+Bus driver|bus drivers
+Zookeeper|zoo keeper|zoo worker
+Priest|vicar|pastor
+Hairdresser|hair stylist|hairstylist
+Mechanic|car repairman
+Factory worker|factory
+Sailor|naval officer
+Scientist|scientists
+Clown|circus clown
+Private school teacher|teachers
+Mover|removal man
+Sushi chef|hibachi chef
+Usher|theater usher
+Movie theater worker|cinema worker|movie theatre worker
+Swim instructor|swim coach|swim teacher
+Ticket inspector|train guard
+Farmer|farm worker
+Dishwasher|dish washer
+Lineman|electrical lineman
+Chef|shef|chfe
+Flight attendant|flite attendant
+Cashier|cashear
+Marine|marin
+Astronaut|astronot
+Maid|miad|mayd
+
+[drop]
+professor
+tattoo artist
+graduation usher
+prisoner work crew
+swat team
+pest exterminator
+walmart employee
+target employee
+royal canadian mounted police
+border patrol
+cricketer
+gas station attendant
+stewardess
+cable installer
+pizza delivery guy
+toll collector
+busser
+car mechanic
+hotel maid
+croupier
+lab worker
+sandwich artist
+theme park worker

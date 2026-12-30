@@ -44,6 +44,11 @@ asp
 gar
 dab
 ide
+Cub
+Pup
+tom
+Kit
+nag
 
 [gem]
 # New Zealand's mountain parrot that pulls cars apart, the blind white cave salamander of the Balkans, the
@@ -57,3 +62,6 @@ auk
 kob
 dzo
 ani
+
+[drop]
+rockfish

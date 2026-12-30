@@ -43,3 +43,11 @@ Grey DeLisle
 Walt Disney
 Charles Martinet
 Hank Azaria
+
+[add]
+John Sparkes
+David Tennant
+Stephen Fry
+Ringo Starr
+Neil Morrissey
+Justin Roiland

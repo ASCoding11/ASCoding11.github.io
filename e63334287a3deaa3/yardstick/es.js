@@ -91,6 +91,10 @@
         '<p>Dos figuras están paradas sobre la misma línea de suelo, dibujadas a la <b>misma escala</b>. La <b style="color:var(--ref)">azul</b> es la referencia, y te decimos su tamaño real. Estira la <b style="color:var(--tgt)">amarilla</b> hasta que parezca del tamaño real correcto a su lado, y después <b>confírmala</b>.</p>',
       '<ul><li><b>Resize:</b> drag the yellow shape or its round handle, use the slider, tap − and + for small steps, or press the arrow keys (hold Shift for tiny steps).</li>':
         '<ul><li><b>Cambiar el tamaño:</b> arrastra la figura amarilla o su manija redonda, usa el control deslizante, toca − y + para pasos chicos, o usa las flechas del teclado (con Shift para pasos mínimos).</li>',
+      '<ul><li><b>Resize:</b> drag the yellow shape or its round handle, use the slider, or tap − and + for small steps.</li>':
+        '<ul><li><b>Cambiar el tamaño:</b> arrastra la figura amarilla o su manija redonda, usa el control deslizante, o toca − y + para pasos chicos.</li>',
+      '<li><b>Zoom</b> (the buttons or a pinch) only changes how big both shapes are drawn. It never changes your answer.</li>':
+        '<li>El <b>zoom</b> (los botones o pellizcar) solo cambia qué tan grandes se dibujan las dos figuras. Nunca cambia tu respuesta.</li>',
       '<li><b>Zoom</b> (the buttons, the scroll wheel or a pinch) only changes how big both shapes are drawn. It never changes your answer.</li>':
         '<li>El <b>zoom</b> (los botones, la rueda del mouse o pellizcar) solo cambia qué tan grandes se dibujan las dos figuras. Nunca cambia tu respuesta.</li>',
       '<li>You never type a number. After you lock in you see the real size as a green outline, the real measurement and a fact.</li>':

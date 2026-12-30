@@ -13,7 +13,7 @@
   // ------------------------------------------------------------------ tuning: every number that decides how it feels
   TW.TUNING = {
     gravity: 20, stepUp: 0.45, radius: 0.36, sens: 0.0022, camFov: 58,
-    hero: { run: 5.4, sprint: 7.8, aim: 2.6, accel: 44, decel: 38, turn: 15, jump: 7.2, hp: 100, regen: 7, regenAfter: 5, dodge: 10.5, dodgeT: 0.36, dodgeCool: 0.28, dodgeSafe: 0.30 },
+    hero: { run: 5.4, sprint: 7.8, aim: 2.6, accel: 44, decel: 38, turn: 15, jump: 7.2, hp: 100, regen: 7, regenAfter: 5, dodge: 10.5, back: { heavy: { up: 5.0, go: 8.2 }, free: { up: 5.7, go: 8.8 }, side: 5, bend: 24 }, dodgeT: 0.36, dodgeCool: 0.28, dodgeSafe: 0.30 },
     hammer: { strike: [34, 34, 62], reach: 2.5, lunge: 3, speed: 46, range: 46, dmg: 48, bend: 3.4, shake: 0.10, home: 1.3, backDmg: 40, catchT: 0.35, draw: 0.55, pin: 3,
       slam: 70, slamR: 5, slamHigh: 7.5, bolt: 85, jump: 0.6, jumps: 6, jumpLen: 9, charges: 3, perStrike: 0.08, perSky: 0.55, whirl: 26, whirlRate: 5, whirlR: 2.4, whirlT: 3 },
     belt: { t: 8, k: 2, fill: 1 / 2400 },       // fills by damage dealt
@@ -30,10 +30,14 @@
   TW.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   TW.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the chapter in hand and its last save point, silver, runes, finds: see runes.js }
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the story's chapter and save point, where Continue goes, ct: the seconds that took;
+  // at: { ch: save point }: how far one has got in every chapter that is begun and not finished, tm: { ch: the seconds that took } (0 seconds: not known); silver, runes, finds: see runes.js }
   var GKEY = 'thunderwake:save';
-  TW.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0, silver: 0, runes: {}, finds: {} };
+  TW.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0, ct: 0, at: {}, tm: {}, silver: 0, runes: {}, finds: {} };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in TW.save) if (g[k] != null && typeof g[k] === typeof TW.save[k]) TW.save[k] = g[k]; } } catch (e) {}
+  if (TW.save.cpc && TW.save.cp > (TW.save.at[TW.save.cpc] || 0)) TW.save.at[TW.save.cpc] = TW.save.cp;   // (a save from before `at`)
+  // such a save had one place only, and Continue went to the furthest chapter: from its save point if that was the chapter in hand. It still does
+  if (g && g.v === 1 && !g.at) { var c0 = Math.min(5, TW.save.ch); if (TW.save.cpc !== c0) { TW.save.cpc = c0; TW.save.cp = 0; } }
   TW.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(TW.save)); } catch (e) {} };
 
   TW.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72 } };

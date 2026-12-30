@@ -35,6 +35,7 @@ Thorgan Hazard
 Christian McCaffrey
 Trevon Diggs
 --- 30
+Frank Lampard
 
 [gem]
 Ronde Barber
@@ -45,3 +46,16 @@ Phil Esposito
 Joe DiMaggio
 Vitali Klitschko
 Wladimir Klitschko
+
+[add]
+Judy Murray
+Tracey Neville
+Frank Lampard
+Jamie Redknapp
+Harry Redknapp
+Harry Maguire
+Ian Wright
+Owen Farrell
+Andy Farrell
+Zara Tindall|Zara Phillips
+Princess Anne

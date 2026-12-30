@@ -45,3 +45,15 @@ Claude Shannon
 Alberto Santos-Dumont
 Kathryn Sullivan
 Joseph Swan
+
+[drop]
+sheryl sandberg
+clay shirky
+
+[add]
+James Simpson|sir james simpson|james young simpson
+John Kemp Starley|starley
+John Snow|snow
+Ignaz Semmelweis|semmelweis
+Christopher Latham Sholes|sholes
+Lazzaro Spallanzani|spallanzani

@@ -154,8 +154,6 @@ pigeon race
 # Home-made cars with no engine, rolling downhill by gravity alone.
 soapbox race
 
-[deep]
-
 [add]
 # Kinds of race the hand-written list is missing.
 Arms race
@@ -950,8 +948,8 @@ Pedal kart race
 Kinetic sculpture race
 Art car race
 Red Bull Soapbox Race
-
-[drop]
+motorcycle race|TT
+motocross race|scramble|scrambling
 
 [show]
 potato sack race|Potato sack race

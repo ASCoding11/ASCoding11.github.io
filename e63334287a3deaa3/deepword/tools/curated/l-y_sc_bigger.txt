@@ -32,6 +32,13 @@ Titanic
 Jupiter
 Mount Everest
 state
+ship
+train
+--- 30
+hill
+volcano
+cathedral
+Supermarket
 
 [gem]
 iceberg
@@ -42,3 +49,8 @@ Saturn V rocket
 Goodyear Blimp
 Great Pyramid
 Godzilla
+
+[add]
+Supermarket
+Village
+ocean|sea

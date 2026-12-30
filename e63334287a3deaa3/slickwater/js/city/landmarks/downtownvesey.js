@@ -58,7 +58,7 @@
   var LOT = [521.5, 5470, 612, 5463.5, 622, 5512, 536, 5518.5], RUN = { w: [[43.6, 3.5], [7, 8.7]], s: [[11.5, 8.7], [16, 3.4], [16.4, 9], [14, 3.4], [15, 6.6], [13.4, 4.6]], e: [[13, 4.6], [21, 3.4], [15.6, 6]], n: [[13, 6], [22, 3.4], [16, 5], [26, 3.4], [13.8, 3.5]] };
   function runs(fn) { each(LOT, function (a, b, l) { var mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, k = mz > 5512 ? 's' : mz < 5468 ? 'n' : mx < 540 ? 'w' : 'e', x = 0; RUN[k].forEach(function (q, i) { var w = i === RUN[k].length - 1 ? l - x : q[0]; fn(a, b, x, w, q[1], i, k); x += w; }); }); }
   S('shG', { kind: 6, jw: 0, jh: 0, tex: 'stucco', wall: '#8d9396', rough: 0.55, grit: 0.35 }); S('shK', { wall: '#2b2e30' }, 'shG'); S('shD', { kind: 0, tex: 'stucco', wall: '#a9afb1', rough: 0.4, metal: 0.3, jw: 0, jh: 0 }); S('shB', { kind: 0, tex: 'stucco', wall: '#7fb7d8', rough: 0.8, jw: 0, jh: 0 });
-  S('shE', { kind: 0, tex: 'stucco', wall: '#4a3b2c' }); S('shL', { kind: 0, tex: 'tar', wall: '#41583a', rough: 0.95 });
+  S('shE', { kind: 0, tex: 'stucco', wall: '#4a3b2c' }); S('shL', { leaf: 1, kind: 0, tex: 'tar', wall: '#41583a', rough: 0.95 });
   var TUBS = [[527, 5519.5, 0.2], [522.5, 5514, 1.25], [519, 5507, 1.25], [533, 5523.5, -0.1], [512, 5497, 1.25]];
   L.add('wtc2low', { x: 566, z: 5482, near: 170, local: true, cut: [[566, 5481.9, 1.5]], shell: function (k) {
     k.prism(L.grow(LOT, -9), 0, 5.2, 'shG', { plain: true }); k.cap(L.grow(LOT, -9), 5.2, 'gravel'); k.hull(LOT, 0, 7);

@@ -128,11 +128,11 @@ A joke may return at most once a mission, and never in the same words.
 
 **Places:** the tow pound at `pier36`; City Hall, Trinity Church, South Street; `garage`. **People:** Odell (phone, then there), a Bastion guard called Pete, Mara (last minute). **Car:** the Duchess, Walter's 1960s-shaped coupe, dark green, cream roof.
 
-1. **Out of the pound.** As in part 4. You start in the driving seat. *Checkpoint: outside the gate.*
+1. **Out of the pound.** As in part 4. A card says first who Jonah, Walter and the Duchess are (`T.card`). You start in the driving seat. *Checkpoint: outside the gate.*
 2. **Lose Bastion's truck.** It is slow and it announces everything it's about to do. Any hard corner beats it. It's here so the first crash of the game is somebody else's.
    **The first choice, about two minutes in.** Pete's form wants a name. *Tell him the truth* (`named`): he sends City Patrol uptown, no car comes for 20 s, but Bastion can spell Quill, and in mission 4 there is one guard more on Fenn's stairs. *Blame Odell* (`blamed`): they search his garage instead, and the $100 fine comes out of your pay. *Say nothing*: no strings, but Pete reads out where you are for 25 s, so it is a real chase. (Bot, real game: 13 s, 13 s and 44 s to get away.)
 3. **Get away from City Patrol.** One car, on its easiest settings. The Duchess has stood in the pound for a month under so much dust that the report says "grey coupe". Three ways out: outrun it, get out of sight and stay there, or go through the car wash on Allen Street and come out dark green, which nobody's looking for. *Checkpoint: clean.*
-4. **Walter's way.** Down Broadway from City Hall, past the Woolworth Building, left to the Seaport, up South Street under the raised road, home. About 4.4 km. It used to be eight minutes of driving and being talked to; now the drive fills up behind you. Sal's cab joins at City Hall, an ice-cream truck by the Woolworth Building (Walter mended its tune, and it never gets to the end), Pete on the way to the Seaport to apologize, Carmine's fish van on South Street. Whoever you lose catches up; lose nobody and there's a medal. Pete has to leave: somebody stole a car from the pound.
+4. **Walter's way.** Once Odell has said it, it goes dark and you're 650 m short of City Hall (`K.hop`): the 1.3 km of Broadway above that had nothing in it. Down Broadway from City Hall, past the Woolworth Building, left to the Seaport, up South Street under the raised road, home. About 3.1 km. It used to be eight minutes of driving and being talked to; now the drive fills up behind you. Sal's cab joins at City Hall, an ice-cream truck by the Woolworth Building (Walter mended its tune, and it never gets to the end), Pete on the way to the Seaport to apologize, Carmine's fish van on South Street. Whoever you lose catches up; lose nobody and there's a medal. Pete has to leave: somebody stole a car from the pound.
 5. **The garage.** You get out, and the game's own camera takes over for the only time in this mission (`K.shot`): Mara with a coffee tin in her hand, everybody on the sidewalk, the procession in a row behind the Duchess.
 
    > **Mara:** You're late.
@@ -143,7 +143,7 @@ A joke may return at most once a mission, and never in the same words.
    Then the second answer of yours: say sorry, ask about the chair, or ask what she's holding. If you say sorry she brings it up in mission 2 (`sorry`). She belts the tin in. The ice-cream truck plays the last five notes. Odell: "Thirty years. It's never finished before."
 
 **Goes wrong:** nothing you can't fix; it's the first mission. If the Duchess is wrecked, that's the one way to fail ("You wrecked your father's hearse").
-**Medals:** *Presentable* (the Duchess hardly dented) · *Late, but not that late* (under 8:30) · *Scenic route* (never touched by a Patrol car) · *Nobody left behind* (never lost the others).
+**Medals:** *Presentable* (the Duchess hardly dented) · *Late, but not that late* (under 7:00) · *Scenic route* (never touched by a Patrol car) · *Nobody left behind* (never lost the others).
 **Changes:** the garage is yours. The Duchess stands in it. Car orders open.
 
 #### 2. Lunch Rush · Mara · about 9 minutes
@@ -152,7 +152,7 @@ A joke may return at most once a mission, and never in the same words.
 
 **Places:** `diner`; three drops: a loan office above a shop in `chinatown`, the records office by `cityHall`, a law firm two streets further on. **People:** Nell; clerks; Prentiss Cole (Hale's lawyer, seen across a room). **Vehicle:** Nell's delivery e-bike.
 
-1. **Out of the back door.** The lunch bags are hot and the clock is real, but it only sets the tip. Mara wants to know who owns their father's debt. Nell knows how to ask: with lunch.
+1. **Out of the back door.** The lunch bags are hot and the clock is real, but it only sets the tip. Mara wants to know who owns their father's debt. Nell knows how to ask: with lunch. The middle of the long rides (one, two and the last one to Chinatown) is left out: when Nell has rung off it goes dark and you're 550 to 750 m from the door.
 2. **Drop one: the loan office.** The door's locked, they're "at a meeting". *New: pick a lock, in a corridor with nobody in it.* On the desk: the loan was sold in March. To whom? "Assigned to M.H."
 3. **Drop two: the records office.** You need a visitor's pass: talk one out of the guard (three things to say, two work), lift one off a tray, or go up the fire escape in the alley. *New: climbing.* The garage's deed is there. The signature on the last page is Walter's. Walter spelled his name wrong on it.
 4. **Drop three: the lawyer.** The delivery goes to the 6th floor. Prentiss Cole is Hale's lawyer, and carries the originals in a case chained to his wrist. He takes the soup, looks straight through Mara and says "Leave it with the girl." She's now seen the case, the lock on it, and an invitation on his desk: he's getting married on Saturday. *Mara may take the invitation or read it; either works.*

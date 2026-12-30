@@ -45,3 +45,13 @@ Nudibranch
 Periwinkle
 Ghost shrimp
 Horseshoe crab
+
+[drop]
+black bellied tern
+
+[add]
+Dogfish
+Ray
+Shrimp|prawn
+Fish|small fish
+Sea urchin|urchin

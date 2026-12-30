@@ -130,13 +130,10 @@ sableye
 altaria
 garchomp
 darkrai
-lopunny
 emboar
 chandelure
-delphox
 zygarde
 falinks
-staraptor
 heatran
 chimecho
 abomasnow

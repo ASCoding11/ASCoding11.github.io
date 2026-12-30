@@ -45,3 +45,15 @@ Majorelle Garden
 Longwood Gardens
 Gorky Park
 Vigeland Park
+
+[add]
+Heaton Park
+Sefton Park
+Roundhay Park
+Bute Park
+Sophia Gardens
+Peasholm Park
+Retiro Park|retiro
+Majorelle Garden|jardin majorelle
+Gardens of Versailles|versailles
+Ibirapuera Park|ibirapuera

@@ -73,10 +73,37 @@ or shield) is engaged by one bot at most, and in a solo free-for-all only `HUNT_
 Ace) hunt the human at once, so the bots fight each other too; solo starts on Rookie until the player picks a level
 (`skyduel-slvl`). Bots are flown by the host, so the host's page decides how they fight.
 
+**What bots decide (December 2026):** `botPlan` runs about twice a second and sets `ai.mode`: `repair`, `rearm`, `fight` or
+`roam`, with `ai.ring` the ring it is flying to. The choices and their numbers per level (`SB.T`) are a pure block between
+`// [BOT CHOICES` and `// BOT CHOICES]`, checked by `node e63334287a3deaa3/sky-duel/tests/bots-check.js`; `DIFF` (aim, turn,
+range) is separate. A bot uses only what a player can see: where planes are, who smokes (hull under 45), who just hit it
+and which rings are up, never an enemy's missiles or lock.
+- **Rings:** `flyable` leaves bots the five they can really get through (0, 2, 4, 6 and 10). The canyon rings and the two
+  far out are for people only: bots sent there circled or crashed. `gate` finds the side with the lowest ground to come
+  in from, and a trip that takes 20 s or three failed passes is given up for 15 s. If you move a ring, check again
+  which ones bots can fly. Only Veterans and Aces top up when nobody is about.
+- **Hills and clouds:** `sight` says what is between a bot and its target. Behind a hill it can't shoot or lock and climbs
+  to see over; through a cloud it aims worse and can't start a lock.
+- **Peaks:** `peakAhead` looks closely along the flight path because the peaks are thin; too steep to climb means round it.
+- **Endless circles:** 16 s near an enemy without a hit either way and the bot runs out and comes back. Aces don't do this
+  against a person: it made them much deadlier.
+All of it runs only in solo play and on the online host; nothing new is sent or saved.
+
 **Controls:** the mouse aims and the plane follows (pointer lock), with rebindable keys through `keybinds.js` (saved
 as `keybinds:sky-duel`; the arrow keys and A/D steer without a mouse); on touch screens a stick, a throttle slider
 and Roll, Flare, Missile, Boost and Fire buttons, with the radar, feed and score moved so nothing overlaps upright
-or sideways.
+or sideways. Sideways, the status box and the scores panel (which takes its place while open, `#hud.scores`) stay in
+the gap between the throttle and the buttons, and the result's buttons sit beside its title so the table can't push
+them off a short screen. Upright, the status box stays in the cockpit view, because the dials end up behind the
+controls. Missile without a lock says why for a moment (`noLockT`, touch and controllers), and the key list and Change keys are
+hidden on touch.
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. Solo time (`netNow()`) leaves out every paused moment, so the match clock really stops.
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): the left stick is the touch stick (let go, the plane flies straight on), the right
+stick moves the throttle, RT guns, LT boost, A missile, B flare, X next target, LB and RB barrel roll, Y cockpit view, View scores. Invert up/down counts
+here too. The mouse is not caught while a controller is in use.
 
 **Online:** rooms under `rooms/vq-<code>` in the Firebase Realtime Database (same project and rules as the other
 games), up to 8 people (`MAX_ROOM`), invite links `#vq-<code>`. Quick match uses the public rooms `vq-pub-1` to `4`,
@@ -94,13 +121,19 @@ sitting out), `hp`, `k` kills, `d` deaths, `j` join time, `v` format (1), and `e
 with a number `i` that only goes up (`h` hits one of your planes landed, added up per target every 0.1 s; `k` one of
 your planes died, and who gets the credit; `m` a missile launched, `c` it lost its target, `x` it blew up; `f` a
 flare; `p` a ring taken). The host is the live player with the smallest `j` (a tab that is hidden while hosting
-moves itself to the back of the line); its node also carries `rs` (the match: `id`, `st` 0 briefing / 1 flying / 2
+moves itself to the back of the line, and so does one the server has stopped answering or that has just woken up: it
+takes a new `j`, drops its own `rs` and `bt`, and counts nobody as host until 1.5 s after it is answered again,
+`Net.check`); its node also carries `rs` (the match: `id`, `st` 0 briefing / 1 flying / 2
 over, `md` mode, `kl`, `tl`, `lvl`, `fill`, `t0` start time, `sky`, `tm` who is on which team, `bl` which bot seats
 are in use, `rev`, `et`, `win`) and `bt` (each bot's position, flags, hull and score). Nodes are sent 10 times a
 second and every other plane is drawn from those time-stamped updates with `netsmooth.js`. Each browser decides the
 hits of its own bullets and missiles against where it sees the other planes, the browser that owns the plane hit
 takes the damage and announces the kill, and the killer's own browser adds the kill to its score, so nobody writes
-anyone else's data (and it isn't cheat-proof). If the host leaves, the next in line carries on from the last `rs` it
+anyone else's data. A hit counts only for what that weapon does and, for guns, from as far as bullets fly, and shots sent
+more than 2.5 s ago (`at` in each event) no longer count. Your kills and losses in the match are kept for the tab
+(`skyduel:score` in sessionStorage), so a reload keeps them. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. A ring taken carries its place in `pi`, because `i` is the
+event's own number. If the host leaves, the next in line carries on from the last `rs` it
 heard and flies the bots from where they were; a newcomer takes a bot's seat and a bot takes the seat of someone who
 left (`fixRoster`). Solo and the dogfight behind the menu run the same code with this browser as the host.
 
@@ -115,7 +148,8 @@ fewer losses, equal both is a draw) and by the result in a duel or 2v2. It is on
 real person among those opponents, and only if you flew at least a minute of the match (`RANK_MIN`, from the start
 or from when you joined), or were there from the start of one that ended on the kill target (before its clock ran
 out); it waits 1.5 s (`RANK_SETTLE`) after the end for the last scores to arrive from the other browsers, redraws
-the standings with them, and the host's winner always counts as having beaten you; solo, the menu's dogfight,
+the standings with them (closing the page, Menu or the next match starting before that rates it at once, `settleRank`),
+and the host's winner always counts as having beaten you; solo, the menu's dogfight,
 leaving early and watching never count. The end screen shows the new rating and the change (or why the match was
 unranked) under the standings, as well as elo.js's own pill, and the Elo board comes first among Sky Duel's boards.
 The briefing room also shows your current rating after the room code (`BackRoomElo.get()`, "Your rating"), so it's

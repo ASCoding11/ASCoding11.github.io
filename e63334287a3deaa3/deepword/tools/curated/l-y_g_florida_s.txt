@@ -44,3 +44,12 @@ Castillo de San Marcos
 Devil's Den
 Vizcaya
 Bok Tower
+
+[add]
+St Pete Beach
+International Drive|i drive
+Disney Springs
+Kennedy Space Center|nasa
+Clearwater Beach|clearwater
+Daytona Beach|daytona
+Wizarding World of Harry Potter|wizarding world

@@ -43,3 +43,6 @@ Manon Rheaume
 Georges Vezina
 Gump Worsley
 Jim Craig
+
+[add]
+Stuart Skinner

@@ -103,13 +103,13 @@
     },
     setup(M) {
       const p = this.plan, tw = p.twist, P = IW.player, U = IW.units, H = M.home, jet = tw === 'jet', k = tw === 'swarm' ? 2 : 1, ace = tw === 'aces', hpK = tw === 'swarm' ? 0.5 : ace ? 1.2 : 1, skill = ace ? 1.3 : 1;
-      const a = p.side * (0.9 + p.turn), way = new V3(Math.sin(a), 0, Math.cos(a)), out = (d, h) => H.at.clone().setY(0).addScaledVector(way, d).setY(h), won = () => M.after(2.5, () => M.complete());
+      const a = p.side * (0.9 + p.turn), way = new V3(Math.sin(a), 0, Math.cos(a)), out = (d, h) => H.at.clone().setY(0).addScaledVector(way, d).setY(h), won = () => { over = true; M.after(2.5, () => M.complete()); }; let over = false;
       M.when(() => H.ship && !H.ship.alive, () => M.fail('The Resolute was sunk.'));
       if (p.job === 'convoy') M.airStart(H.at.clone().add(new V3(p.side * 300, 800, 900)), new V3(0, 0, 1), 125); else M.airStart(out(900, p.job === 'raid' && p.foe === 'torpedo' ? 500 : 850), way, jet ? 180 : 125);
       if (tw !== 'alone') M.wingmen(2);
       if (tw === 'light') { const half = () => { P.ammo = Math.min(P.ammo, IW.TUNING.guns.ammo / 2); }; half(); this.ammo = half; } else this.ammo = null;
       if (tw === 'hurt') P.hp = 60;
-      if (tw === 'clock') { M.obj('clock', 'Fuel left', { count: () => { const t = Math.max(0, Math.ceil(240 - M.time)); return Math.floor(t / 60) + ':' + P2(t % 60); } }); M.when(() => M.time >= 240, () => M.fail('Time ran out.')); }
+      if (tw === 'clock') { M.obj('clock', 'Fuel left', { count: () => { const t = Math.max(0, Math.ceil(240 - M.time)); return Math.floor(t / 60) + ':' + P2(t % 60); } }); M.when(() => M.time >= 240 && !over, () => M.fail('Time ran out.')); }
       if (p.job === 'raid') {
         const R = U.newRaid(), n = (ace ? 4 : 5) * k, field = H.ship ? null : U.byTag('base').filter(e => e.kind === (p.foe === 'dive' ? 'fuel' : 'hangar')), alt = p.foe === 'bomber' ? 1000 : p.foe === 'dive' ? 1400 : 500;
         const r = U.raid({ pos: out(p.foe === 'torpedo' ? 9500 : 10500, alt), dir: way.clone().negate(), count: n, kind: p.foe, role: p.foe, alt, target: field ? field[0] : H.ship, tag: 'w', escort: (M.diff < 1 ? 1 : 2) * k, escortTag: 'w', skill, raid: R, hpK });

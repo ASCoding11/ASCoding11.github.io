@@ -469,7 +469,7 @@ the oil capital of europe
 the silver city
 the merchant city
 the city of discovery dundee
-the city of jute jam and journalism
+the city of jute jam and journalism|Jam City
 the highland capital
 the outdoor city
 the city of a thousand trades
@@ -783,7 +783,7 @@ Queen of the West
 Blue Chip City
 Paris of America
 The 513
-The Discovery City
+The Discovery City|City of Discovery
 Biggest Small Town in America
 Test Market USA
 Frog Town
@@ -1299,7 +1299,6 @@ Capital of Africa
 Sheger
 Haven of Peace
 Bongo
-Skies|Kontuthu Ziyathunqa
 Cape of Storms
 Banana City
 Snor City
@@ -1759,6 +1758,3 @@ Rzeszów
 Sialkot
 Jonava
 Zoetermeer
-
-[show]
-# A better name to show for an answer: answer|Shown Name

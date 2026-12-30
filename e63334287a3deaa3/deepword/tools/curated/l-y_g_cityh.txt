@@ -35,6 +35,7 @@ Hagerstown
 Hialeah
 Hangzhou
 --- 30
+Hull
 
 [gem]
 Harare

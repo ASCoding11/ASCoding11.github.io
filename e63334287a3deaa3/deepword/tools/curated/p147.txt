@@ -125,6 +125,531 @@ banana pepper
 [deep]
 
 [add]
+Lemon cream pie
+Lemon tartlets
+Lemon mousse cake
+Lemon roll cake
+Lemon swiss roll
+Banana custard
+Banana trifle
+Mango trifle
+Pineapple fluff
+Lemon fluff
+Pineapple ice cream
+Durian ice cream
+Egg yolk ice cream
+Saffron kheer
+Kesari kheer
+Mango tart
+Pineapple pie
+Corn salad with peppers
+Yellow lentil curry
+Chana dal curry
+Egg drop noodles
+Sweet corn ice cream
+Polenta porridge
+Pineapple yogurt
+Custard yogurt
+Vanilla yogurt
+Butter popcorn jelly beans
+Lemon jelly beans
+Banana jelly beans
+Pineapple jelly beans
+Cornflake tart
+Cornflake chicken
+Cornflake cookies
+Butterscotch cookies
+Butterscotch blondies
+Blondies
+Lemon blondies
+Lemon sugar cookies
+Saffron cookies
+Yellow tamarillo|Golden tamarillo
+Golden acorn squash
+Chicken francese
+Chicken piccata
+Shrimp scampi
+Curry puff|Karipap
+Pastel frito
+Coxinha
+Artsoppa|Swedish pea soup
+Hernekeitto
+Habitant pea soup
+Pineapple chutney
+Lemon crinkle cookies
+Nanaimo bars
+Pineapple lumps
+Egg in a hole
+Cheese grits
+Yellow tea
+Chrysanthemum tea
+Yuzu tea|Yuja-cha
+Bitter lemon
+White grape juice
+Atole
+Sugarcane juice
+Lemon marmalade
+Mango jam
+Banana jam
+Golden flaxseed
+Honey Nut Cheerios
+Sabudana khichdi
+Lemon sevai
+Kesar kulfi
+Balushahi
+Pithla
+Zunka
+Turmeric pickle
+Salted egg prawns
+Salted egg chips
+Water chestnut cake
+Osmanthus jelly
+Mango pancake
+Tamago sando
+Japanese cheesecake
+Puto
+Arroz caldo
+Yema cake
+Pan de elote
+Queso Chihuahua
+Lugaimat
+Sfouf
+Kugel|Noodle kugel
+Matzo ball soup
+Melktert|Milk tart
+Mangu
+Lemon slushie
+Lemon meringue cookies
+Cheese danish
+Lemon danish
+Custard danish
+Custard doughnut
+Boston cream doughnut
+Lemon doughnut
+Honey bun
+Butter croissant
+Kouign-amann
+Eclair filling
+Crema di limone
+Lemon granita
+Lemon semifreddo
+Mango panna cotta
+Passion fruit curd
+Mango curd
+Pineapple upside down cupcakes
+Hummingbird cake
+Pineapple cobbler
+Plantain porridge
+Ripe plantain fritters|Plantain fritters
+Kelewele
+Cassava pone
+Sweet corn pudding
+Corn bread pudding
+Corn pancake
+Corn waffle
+Corn soup with egg
+Steamed egg cake
+Golden fried rice
+Saffron risotto cake
+Saffron couscous
+Turmeric couscous
+Lemon couscous
+Lemon orzo
+Lemon risotto
+Lemon pasta
+Lemon chicken soup
+Turmeric chicken
+Mustard chicken
+Honey mustard chicken
+Honey cornbread
+Cheddar biscuits
+Arepa de huevo
+Cachapas con queso
+Yellow bell pepper soup
+Yellow pepper hummus
+Yellow tomato gazpacho
+Yellow squash casserole
+Squash fritters
+Corn and potato chowder
+Vichyssoise
+Mulligatawny soup
+Lentil dal
+Yellow dal fry|Dal fry
+Yellow strawberry
+Araza
+Uvaia
+Bacupari
+Biriba
+Kei apple
+Natsumikan
+Hassaku
+Kesar badam milk
+Ghevar
+Kesar peda
+Thepla
+Puran poli
+Ven pongal
+Batata vada
+Mango barfi
+Basbousa
+Bastani|Persian saffron ice cream|Saffron ice cream
+Sholeh zard
+Zereshk polo
+Tahchin
+Saffron tea
+Bobotie
+Geelrys
+Mealie bread
+Ackee and saltfish
+Jamaican patty|Jamaican beef patty
+Festival dumplings
+Cornmeal porridge
+Cou-cou|Fungee
+Doubles
+Dhalpuri
+Pholourie
+Curry goat
+Almojabana
+Sopa paraguaya
+Chipa guasu
+Locro
+Bolo de fuba
+Cuscuz nordestino
+Vatapa
+Opor ayam
+Soto ayam
+Kuih bahulu
+Kuih kapit|Love letters
+Sangkaya
+Banh xeo
+Banh khot
+Cha ca La Vong
+Mi Quang
+Che bap
+Xoi vo
+Banh dau xanh|Mung bean cake
+Egg yolk pastry
+Egg waffle|Gai daan jai
+Ma lai go
+Sachima
+Mango pomelo sago
+Durian pancake
+Durian puff
+Yi mein
+Datemaki
+Kinshi tamago
+Oyakodon
+Tamago kake gohan
+Kurikinton
+Baumkuchen
+Japanese sweet potato
+Daigakuimo
+Kinako
+Kinako mochi
+Gyeranppang
+Hobak-juk
+Songhwa dasik
+Bindae-tteok
+Hwangpomuk
+Kasekuchen
+Kaiserschmarrn
+Vanillekipferl
+Cornish saffron bun
+Yorkshire curd tart
+Manchester tart
+Syllabub
+Cornish pasty
+Clafoutis
+Oeufs mimosa
+Pommes dauphine
+Pommes Anna
+Gratin dauphinois
+Rouille
+Mousseline sauce
+Torta della nonna
+Bomboloni
+Sfogliatelle
+Fettuccine Alfredo
+Pasta al limone
+Arancini
+Pao de lo
+Krumkake
+Aebleskiver
+Egg butter|Munavoi
+Kogel mogel
+Sernik
+Babka
+Syrniki
+Galaktoboureko
+Bougatsa
+Tiropita
+Lemon icebox pie
+Lemon-lime soda
+Ginger beer
+Butter brickle
+Cheese soup
+Beer cheese
+Yuba|Tofu skin
+Fried tofu
+Egg tofu
+Fenugreek seeds
+Asafoetida
+Safflower
+Fennel pollen
+Royal jelly
+Besan|Chickpea flour|Gram flour
+Lupini beans
+Mung bean paste
+Schmaltz
+Cheshire cheese
+Lancashire cheese
+Port Salut
+Brick cheese
+Scamorza
+Caciocavallo
+Montasio
+Piave cheese
+Ossau-Iraty
+Tomme de Savoie
+Abondance cheese
+Morbier
+Boerenkaas
+Old Amsterdam
+Beemster
+Danbo
+Samso cheese
+Esrom
+Norvegia
+Herrgard cheese
+Prast cheese
+Greve cheese
+Tete de Moine
+Sbrinz
+Vacherin Fribourgeois
+Bergkase
+Graviera
+Kefalotyri
+Kasseri
+Mahon cheese
+Idiazabal
+Roncal cheese
+Zamorano cheese
+Trappista cheese
+Dubliner cheese
+Bucatini
+Cavatappi
+Ziti
+Orecchiette
+Angel hair pasta|Capellini
+Vermicelli
+Rotini
+Gemelli
+Campanelle
+Ditalini
+Radiatori
+Trofie
+Paccheri
+Mafaldine
+Tagliolini
+Strozzapreti
+Casarecce
+Garganelli
+Pici
+Bigoli
+Polenta fries
+Polenta cake
+Cornbread stuffing
+Corn crackers
+Cornmeal cookies
+Corn ice cream
+Potato rolls
+Potato croquettes
+Croquetas
+Hasselback potatoes
+Roast potatoes
+Hawaiian rolls
+Butter rolls
+Portuguese sweet bread
+Cheez-Its
+Shiro plum
+Golden gage
+Golden muscat grapes
+Etrog
+Oroblanco
+Bergamot
+Cloudberry
+Abiu
+Bacuri
+Sweet granadilla|Granadilla
+Pepino melon
+Kiwano|Horned melon
+Banana passionfruit
+Breadfruit
+Ambarella|June plum
+Cashew apple
+Pawpaw
+Cempedak
+Duku
+Galia melon
+Crenshaw melon
+Casaba melon
+Banana melon
+Zephyr squash
+Sunburst squash
+Aji limon
+Fatalii pepper
+Golden cayenne
+Datil pepper
+Manzano pepper
+Lemon Boy tomato
+Golden Jubilee tomato
+Yellow Brandywine
+Banana Legs tomato
+Garden Peach tomato
+Azoychka tomato
+Taxi tomato
+Dragon tongue beans
+Yellow cauliflower|Cheddar cauliflower
+Flint corn
+Toor dal
+Chana dal
+Chicken of the woods
+Yellow morel
+Yellow foot mushroom
+Lemon cucumber
+Yellow yam
+Jarlsberg
+Leerdammer
+Maasdam
+Beaufort cheese
+Fontina
+Asiago
+Manchego
+Double Gloucester
+Tilsit cheese
+Butterkase
+Appenzeller
+Kashkaval
+Pecorino
+Grana Padano
+Cheese Whiz
+Victoria sponge
+Genoise
+Sugar cookies
+Banoffee pie
+Lemon chiffon pie
+Sugar pie
+Bavarian cream
+Mango kulfi
+Lemon gelato
+Mamaliga
+Masa
+Semolina
+Durum flour
+Hokkien noodles
+Pappardelle
+Farfalle
+Orzo
+Lasagna noodles
+Nasi kuning
+Split pea soup
+Pease pudding
+Fava
+Mole amarillo
+Lemon pepper
+Bee pollen
+Caramel corn
+Cracker Jack
+Crystallized ginger
+Popcorn balls
+Bit-O-Honey
+Honey candy
+Honey stick
+Honey roasted peanuts
+Honey butter
+Honey cake|Medovik
+Baklava
+Butter mochi
+Lemon lollipop
+Chick-O-Stick
+Lemon Oreos
+Financiers
+Sunshine cake
+Hot milk cake
+Tres leches cake
+Mamon
+Ensaymada
+Egg pie
+Maja mais
+Ginataang mais
+Mais con yelo
+Pina colada
+Ginger ale
+Fanta Pineapple
+Fanta Lemon
+Avgolemono
+Khao soi
+Singapore noodles
+Pancit canton
+Kaya toast
+Kaya jam
+Shrikhand
+Khandvi
+Fafda
+Pulihora
+Aamras
+Mango shake
+Sooji halwa
+Moong dal halwa
+Mofongo
+Yuca fries
+Pastel de choclo
+Chipa
+Cunape
+Cocada amarela
+Mazamorra de maiz
+Lussekatter|Saffron buns
+Saffron cake
+Kasespatzle
+Gougeres
+Treacle tart
+Vanilla slice|Custard slice
+Bienenstich|Bee sting cake
+Croissant
+Far Breton
+Ile flottante
+Popcorn chicken
+Schnitzel
+Mashed potatoes
+Scalloped potatoes
+Duchess potatoes
+Banana pancakes
+Mango salsa
+Mango mochi
+Pineapple salsa
+Pineapple jam
+Lemon scones
+Lemon icing
+Lemon glaze
+Lemon pepper wings
+Carolina Gold sauce
+Chip shop curry sauce
+Mornay sauce
+Lemon vinaigrette
+Mustard oil
+Sesame oil
+Saffron threads
+Clover honey
+Acacia honey
+Golden Crisp
+Golden Grahams
+Salted egg
+Fios de ovos
+Ovos moles
+Tocino del cielo
+Bola de Berlim
+Zingers
+Lemonades cookies
 # ---- more spellings for answers the list already has
 banana|yellow banana|ripe banana|cavendish banana
 lemon|meyer lemon|lemon slice|lemon wedge|lemon zest|lemon peel|lemon juice

@@ -35,6 +35,8 @@ Aer Lingus
 Air India
 KLM
 --- 30
+Jet2
+TUI
 
 [lure]
 Virgin America
@@ -54,3 +56,12 @@ US Airways
 Cathay Pacific
 Copa
 Air New Zealand
+
+[add]
+Britannia Airways|britannia
+British Airways|ba
+Thomas Cook Airlines|thomas cook
+Monarch Airlines|monarch
+First Choice Airways|first choice
+TAP Portugal|tap
+Aurigny Air Services|aurigny

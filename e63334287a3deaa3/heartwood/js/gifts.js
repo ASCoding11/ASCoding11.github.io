@@ -226,5 +226,26 @@
       mv(s, 0, 0, 0, function (g, t) { var k = Math.abs(Math.sin(t * 3)); g.position.y = 0.16 * k; g.scale.set(1 + 0.05 * (1 - k), 1 - 0.07 * (1 - k), 1 + 0.05 * (1 - k)); g.rotation.y = 0.3; });
     });
   }
-  M.gift = function (id) { return made(DRAW[id]); }; M.riverBoat = riverBoat; M.jetty = jetty; M.present = present;
+  // a chest of coins, for the loads after the last present
+  function chest() {
+    return made(function (b, gl, mv) {
+      var s = C(); s.box(0.95, 0.5, 0.7, { y: 0.25, c: WOOD, r: 0.04 }).box(0.16, 0.54, 0.74, { x: -0.33, y: 0.26, c: GOLD, r: 0.02 }).box(0.16, 0.54, 0.74, { x: 0.33, y: 0.26, c: GOLD, r: 0.02 }).box(0.2, 0.22, 0.08, { y: 0.36, z: 0.36, c: GOLD, r: 0.02 });
+      s.ball(0.4, 0.2, 0.27, { y: 0.5, seg: 10, rows: 6, c: GOLD }); [[-0.22, 0.62, 0.1], [0.05, 0.69, 0.05], [0.24, 0.61, -0.04], [-0.05, 0.63, 0.2], [0.18, 0.62, 0.18]].forEach(function (p, i) { s.cyl(0.11, 0.04, 10, { x: p[0], y: p[1], z: p[2], rx: 0.5 + i, rz: 0.3 * i, r: 0.01, c: '#ffe066' }); });
+      s.box(0.99, 0.1, 0.5, { y: 0.78, z: -0.42, rx: -1.1, c: DARK, r: 0.03 });
+      mv(s, 0, 0, 0, function (g, t) { var k = Math.abs(Math.sin(t * 3)); g.position.y = 0.16 * k; g.scale.set(1 + 0.05 * (1 - k), 1 - 0.07 * (1 - k), 1 + 0.05 * (1 - k)); g.rotation.y = 0.3; });
+    });
+  }
+  // the mast at the landing with a flag from each shop that has had a load, `up` of them; rounds: a golden ring on the mast for each time all were up
+  function mast(up, rounds) {
+    return made(function (b, gl, mv) {
+      b.cyl(0.26, 0.16, 10, { y: 0.08, c: DARK, r: 0.03 }).cyl(0.065, 4.3, 8, { y: 2.2, r: 0, c: '#ffffff' }).ball(0.15, 0.15, 0.15, { y: 4.42, seg: 10, rows: 7, c: GOLD }).box(1.3, 0.07, 0.07, { y: 3.95, c: WOOD, r: 0.02 });
+      for (var r = 0; r < Math.min(5, rounds); r++) b.cyl(0.12, 0.09, 10, { y: 0.32 + r * 0.17, r: 0.01, c: GOLD });
+      for (var i = 0; i < up; i++) (function (i) {
+        var side = i % 2 ? 1 : -1, c = HW.DATA.BOAT.more.flags[i], s = C(), y = 3.62 - (i >> 1) * 0.62;   // left and right of the mast, from the top down
+        for (var k = 0; k < 2; k++) { var P = [[0, -0.29, 0], [side * 0.95, 0, 0], [0, 0.29, 0]]; if ((side < 0) === !k) P.reverse(); s.face(P, c, k ? 0.86 : 1); }
+        mv(s, side * 0.07, y, 0, function (g, t) { g.rotation.y = side * (0.16 + 0.2 * Math.sin(t * 2.6 - i * 0.7)); }, 'basic');
+      })(i);
+    });
+  }
+  M.gift = function (id) { return made(DRAW[id]); }; M.riverBoat = riverBoat; M.jetty = jetty; M.present = present; M.chest = chest; M.mast = mast;
 })();

@@ -45,3 +45,10 @@ Dunkleosteus
 giant sloth
 feather
 horseshoe crab
+
+[add]
+Amber|fossilised tree resin
+Devil's toenail|devil's toenails|gryphaea
+worm tracks|worm
+tree|wood|fossilised wood
+coprolite|poo|dinosaur poo|fossilised dung

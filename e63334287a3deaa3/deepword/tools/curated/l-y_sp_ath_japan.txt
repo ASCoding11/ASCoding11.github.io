@@ -45,3 +45,10 @@ Hideo Nomo
 Kosuke Kitajima
 Kaori Icho
 Hiroshi Hoketsu
+
+[drop]
+ashima shiraishi
+
+[add]
+Kazuyoshi Miura|Kazu Miura
+Hakuhō Shō|Hakuho

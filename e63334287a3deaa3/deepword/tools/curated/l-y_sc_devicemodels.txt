@@ -45,3 +45,8 @@ Palm Pilot
 ZX Spectrum
 Macintosh
 Sidekick
+
+[add]
+Fire HD|Amazon Fire HD
+Sony Xperia Z|Sony Xperia|Xperia
+Samsung Galaxy Z Flip|Galaxy Flip

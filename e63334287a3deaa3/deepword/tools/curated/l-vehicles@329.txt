@@ -52,12 +52,6 @@ self driving car
 space rocket
 sidecar
 
-[lure]
-# (segway, the "clever" S pick, is a lure from the list file)
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
 schooner
@@ -67,3 +61,6 @@ submersible
 sedan chair
 sulky
 sloop
+
+[add]
+Road sweeper

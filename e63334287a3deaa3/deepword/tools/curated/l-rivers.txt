@@ -125,6 +125,10 @@ thames|isis
 amazon|amazonas
 # New York's East River came in as a spelling of a Florida river: it gets its own answer.
 East River|east river
+Suwannee|swanee|swanee river
+Humber|river humber
+River Test|test
+seine|sena
 
 [drop]
 hillsborough river|east river

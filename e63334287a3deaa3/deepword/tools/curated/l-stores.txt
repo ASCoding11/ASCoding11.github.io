@@ -141,8 +141,6 @@ joke shop
 chandlery
 locksmith
 
-[deep]
-
 [drop]
 # Brand names: a chain is a store, not a kind of store.
 Nike
@@ -1133,8 +1131,7 @@ Antiquarian bookseller
 Paper store
 Horse tack shop
 Equestrian store
-Bookmaker
-Betting shop
+Bookmaker|bookies|bookmakers|betting shop|betting shops
 Mail center
 Boucherie
 Epicerie
@@ -1445,6 +1442,7 @@ Fruit and vegetable store
 Superette
 Town store
 Feed shop
+Vape shop|vape store
 
 [show]
 hobby shops|Hobby shop

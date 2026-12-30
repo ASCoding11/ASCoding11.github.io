@@ -74,8 +74,6 @@ scream 7
 2001 a space odyssey
 12 angry men
 
-[deep]
-
 [gem]
 # Real number films a few players will know: Kurosawa's seven swordsmen, the Indian engineering-college comedy,
 # the aliens stuck in a Johannesburg camp, Fellini's film about a stuck director, and Truffaut's runaway boy.
@@ -84,3 +82,8 @@ seven samurai
 district 9
 8½
 the 400 blows
+
+[drop]
+home alone
+fast and furious
+avatar the way of water

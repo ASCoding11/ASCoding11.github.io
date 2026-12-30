@@ -37,3 +37,12 @@ Woonsocket
 Skowhegan
 Meddybemps
 Woodstock
+
+[drop]
+central village historic district
+groton bank historic district
+haddam center historic district
+south britain historic district
+greenwich avenue historic district
+huntington center historic district
+west granby historic district

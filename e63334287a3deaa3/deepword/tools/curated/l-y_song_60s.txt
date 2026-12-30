@@ -33,6 +33,10 @@ California Dreamin'
 Space Oddity
 I Heard It Through the Grapevine
 These Boots Are Made for Walkin'
+She Loves You
+--- 30
+Help!
+Satisfaction
 
 [gem]
 Mony Mony
@@ -41,3 +45,10 @@ Runaround Sue
 The Locomotion
 Be My Baby
 Wipe Out
+
+[drop]
+symphony in e flat
+
+[add]
+It's Not Unusual
+The Young Ones

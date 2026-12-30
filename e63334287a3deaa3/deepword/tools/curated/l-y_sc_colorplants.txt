@@ -32,6 +32,7 @@ golden barrel cactus
 white clover
 purple coneflower
 red clover
+Lilac
 
 [gem]
 blue-eyed grass
@@ -42,3 +43,14 @@ yellow lady's slipper
 blackthorn
 bluestem
 whitebeam
+
+[add]
+Lilac
+Indigo
+White lily|white lilies
+Pink carnation
+Coral bells
+Black bat flower
+golden-chaintree|golden chain
+violet|sweet violet
+Copper beech

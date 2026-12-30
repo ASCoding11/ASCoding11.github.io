@@ -63,8 +63,9 @@ hit it with 5 sparks; either way 5000 points, then the hut, the count, and an en
 restarts the Breakwater.
 
 **Saved in the browser only**: `tidewick:hi` (best score) and `tidewick:mute`, both in try/catch; keys under
-`keybinds:tidewick`. Stats hook: `max('score', score)` at game over and at the ending (play time is counted by
-stats.js as usual). Controls: arrows or A/D move, down or S crouches and goes down a chimney, X or Space jumps, Z or
+`keybinds:tidewick`. The best is written at game over, at the ending, and when the page is closed or put away in the
+middle of a game (`saveHi`), never over a better one from another tab. Stats hook, at the same moments:
+`max('score', score)` (play time is counted by stats.js as usual). Controls: arrows or A/D move, down or S crouches and goes down a chimney, X or Space jumps, Z or
 Shift runs and throws sparks, Enter (or Esc) pauses, M mutes, all rebindable under Controls; backtick shows the
 debug view (hitboxes, position, speed, state, fps) and, while paused in it, P steps one update. On touch screens
 (`body.touch`): a pad bottom left (slide a thumb between left and right), RUN and JUMP bottom right, sound and pause

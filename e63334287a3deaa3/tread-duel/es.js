@@ -45,7 +45,7 @@
     'Resume': 'Seguir', 'Restart': 'Reiniciar', 'Menu': 'Menú', 'Sound: on': 'Sonido: sí', 'Sound: off': 'Sonido: no',
     // keys panel
     'Player 1, and you against a bot': 'Jugador 1, y tú contra un bot', 'Player 2, and you against a bot': 'Jugador 2, y tú contra un bot',
-    'Forward': 'Adelante', 'Turn left': 'Girar a la izquierda', 'Turn right': 'Girar a la derecha', 'Use pickup': 'Usar objeto', 'Sound on / off': 'Sonido sí / no',
+    'Forward': 'Adelante', 'Turn left': 'Girar a la izquierda', 'Turn right': 'Girar a la derecha', 'Use pickup': 'Usar objeto', 'Point and drive': 'Apuntar y avanzar', 'Sound on / off': 'Sonido sí / no',
     // in play
     'You': 'Tú', 'Bot': 'Bot', 'Round {n}': 'Ronda {n}', 'ROUND {n}': 'RONDA {n}', '{s}s left': 'quedan {s} s', 'Match point': 'Punto de partido',
     'GO!': '¡YA!', 'Round to you!': '¡Ronda para ti!', 'The bot takes it': 'El bot se la lleva', '{p} scores': '{p} suma',
@@ -71,7 +71,9 @@
     'Invite link copied: {l}': 'Enlace de invitación copiado: {l}', 'Joining td-{c}…': 'Entrando en td-{c}…',
     'You were invited to room td-{c}. Press Play in room to join.': 'Te invitaron a la sala td-{c}. Pulsa Jugar en la sala para entrar.',
     'That room already has two players. Try another code.': 'Esa sala ya tiene dos jugadores. Prueba con otro código.',
-    'Your opponent left the room.': 'Tu rival salió de la sala.', 'Waiting for the host…': 'Esperando al anfitrión…',
+    'Your opponent left the room.': 'Tu rival salió de la sala.', 'Waiting for {n} to come back… {s}': 'Esperando a que vuelva {n}… {s}', '{n} is back': '{n} ha vuelto',
+    'This match can’t go on. You can start a new one here.': 'Esta partida no puede seguir. Puedes empezar otra aquí.',
+    'The connection was gone too long, so the match is over.': 'La conexión se perdió demasiado tiempo y la partida terminó.', 'Waiting for the host…': 'Esperando al anfitrión…',
     'Couldn’t reach the game server. A school or work network may be blocking it: try another network, or play the bot.':
       'No se pudo conectar con el servidor del juego. Puede que una red de escuela o de trabajo lo bloquee: prueba otra red o juega contra el bot.',
     'Signing in to the game server timed out. Check your connection, or play the bot.': 'Se agotó el tiempo para entrar al servidor del juego. Revisa tu conexión o juega contra el bot.',

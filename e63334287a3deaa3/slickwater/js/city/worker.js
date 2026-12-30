@@ -8,12 +8,11 @@
  * middle of the tile. +X is crosstown east, +Z downtown (south), as everywhere in the game.
  */
 'use strict';
+importScripts('../again.js');
 var Q = 1 / 64;
 
 function gunzip(res) {
-  if (typeof DecompressionStream === 'function') return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  importScripts('inflate.js');   // browsers from before 2023
-  return res.arrayBuffer().then(function (b) { return self.inflateGzip(new Uint8Array(b)).buffer; });
+  return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 function unpack(buf) {
   var dv = new DataView(buf), n = dv.getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), o = 4 + n, src = new Uint8Array(buf), out = { txt: head.txt || [] };

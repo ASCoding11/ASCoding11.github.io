@@ -29,6 +29,8 @@
   C.pick = function (P, far, wide, filter) {
     var best = null, bs = 1e9; for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f.ghost || filter && !filter(f)) continue; _v.subVectors(f.c, P.cpos); var d = _v.length() - f.r; if (d > far) continue; _v.normalize(); var a = Math.acos(M.clamp(_v.dot(GB.Cam.fwd), -1, 1)); if (a > (wide || 1.1) && d > 3) continue; var s = d / far + a * .9; if (s < bs) { bs = s; best = f; } } return best;
   };
+  // somebody he is looking at who is further off, with nothing in between
+  C.far = function (P, far, wide) { var f = C.pick(P, far, wide, function (e) { return e.kind !== 'stray' || e.hostile; }); if (!f) return null; _v.subVectors(f.c, P.cpos); var d = _v.length(); _v.divideScalar(d); return W.ray(P.cpos.x, P.cpos.y, P.cpos.z, _v.x, _v.y, _v.z, Math.max(.1, d - f.r - .3), NW) ? null : f; };
   C.hit = function (foe, dmg, h) { if (!foe.alive) return false; h.dir = h.dir || _d.set(0, 1, 0); if (foe.hurt(dmg, h) === false) return false; C.hits++; if (h.mine !== false) GB.emit('hit', foe, dmg, h); return true; };
 
   // ------------------------------------------------------------------ a body through the world: walls give way to it when it is fast enough
@@ -53,7 +55,9 @@
   // a blow lands: what everyone sees and feels of it. k: 0 a jab .. 1 a haymaker
   C.smack = function (at, dir, k) {
     F.ring(at.x, at.y, at.z, .2, 1.8 + 6 * k, .16 + .16 * k, [1.6, 1.5, 1.3], { n: dir, a: .9 }); F.chips(at.x, at.y, at.z, dir.x, dir.y, dir.z, 6 + 14 * k, [1, .95, .8], { speed: 9 + 16 * k, size: .7 + k }); if (k > .5) { F.ring(at.x, at.y, at.z, .3, 13 * k, .34, [.95, .97, 1.05], { n: dir, a: .5, delay: .03 }); F.puff(at.x, at.y, at.z, 5, { s0: .5, s1: 3.5, speed: 6, col: [.95, .92, .88], a: .55, life: .5 }); }
-    if (k > .3) { F.burst(at, k); }
+    if (k > .3) F.burst(at, k); if (k > .84) F.ink(.05);
+    // near the street the street feels it too: dust runs out over it, and what stands about is knocked away
+    if (k > .5) { var g = W.floor(at.x, at.y + .3, at.z); if (at.y - g.y < 5 && !g.water) { F.ring(at.x, g.y + .2, at.z, 1, 5 + 16 * k, .4, [1, .96, .88], { look: 1, a: .6 }); GB.Bits.shove(_d.set(at.x, g.y, at.z), 4 + 7 * k, .35 + .3 * k); } }
     GB.hitstop(.035 + .085 * k); GB.Cam.shake(.14 + .5 * k); GB.Cam.punch(-1.5 - 3 * k); GB.haptic(k > .5 ? 'boom' : 'hit', .8 + k * .5); if (GB.Audio) { GB.Audio.at(k > .72 ? 'hitHay' : k > .3 ? 'hitL' : 'hitS', at, { k: 2 + 3 * k, rate: M.rnd(.94, 1.06) }); }
   };
 

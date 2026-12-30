@@ -41,3 +41,131 @@ Tuatara
 Gila monster
 Butterfly
 Gar
+
+[drop]
+catfish
+anglerfish
+snailfish
+humpback anglerfish
+green moray
+silver cheeked toadfish
+electric eel
+moray eel
+hagfish
+wels catfish
+lumpfish
+toadfish
+frogfish
+upside down catfish
+glass catfish
+devil catfish
+common morays
+smooth toadfish
+giraffe catfish
+fangtooth moray
+south asian river catfishes
+african butter catfish
+bushymouth catfish
+airsac catfishes
+bumblebee catfishes
+black spotted catfish
+pacuma toadfish
+asian red tailed catfish
+crocodile catfish
+rio verde catfish
+carolina madtom
+yellowfin madtom
+madtom
+banded toadfish
+yellow stripe toadfish
+twisted jaw catfish
+orange spotted toadfish
+frecklebelly madtom
+orangefin madtom
+smoky madtom
+squarehead catfishes
+oyster toadfish
+mottled conger moray
+common toadfish
+pygmy madtom
+scioto madtom
+caddo madtom
+neosho madtom
+lusitanian toadfish
+silver catfish
+splendid toadfish
+silond catfish
+boulengers toadfish
+cotuero toadfish
+bocon toadfish
+brown backed toadfish
+saddled madtom
+slender madtom
+purplemouth moray eel
+spotfin frogfish
+flatmouth sea catfish
+chilhuil sea catfish
+halsteads toadfish
+ozark madtom
+ouachita madtom
+sychrs catfish
+pemecou sea catfish
+chucky madtom
+tadpole madtom
+margined madtom
+least madtom
+northern madtom
+freckled madtom
+brindled madtom
+brown madtom
+whitleys toadfish
+multi spotted toadfish
+pacific toadfish
+whitespotted toadfish
+gulf toadfish
+prickly toadfish
+bluespotted toadfish
+large eye toadfish
+andersons toadfish
+piebald madtom
+mountain madtom
+elegant madtom
+speckled madtom
+black madtom
+checkered madtom
+pale toadfish
+tadpole snailfish
+false spotted catfish
+whitelined toadfish
+reticulated toadfish
+glovers reef toadfish
+multipored toadfish
+walkers toadfish
+batfish
+longnose batfish
+roughback batfish
+louisiana pancake batfish
+pancake batfish
+shortnose batfish
+marked batfish
+dwarf batfish
+two spine batfish
+ninespine batfish
+polka dot batfish
+tricorn batfish
+slantbrown batfish
+black bullhead
+bullhead
+brown bullhead
+yellow bullhead
+deep water bullhead sculpins
+white bullhead
+longspined bullhead
+norway bullhead
+dianchi bullhead
+flat bullhead
+alpine bullhead
+african bullhead
+spotted bullhead
+snail bullhead
+kings bullhead

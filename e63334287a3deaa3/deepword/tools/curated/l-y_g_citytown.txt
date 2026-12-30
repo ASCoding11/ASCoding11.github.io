@@ -45,3 +45,47 @@ Cooperstown
 Kuwait City
 Benin City
 Levittown
+
+[drop]
+ciudad de la paz
+ciudad juarez
+ciudad nezahualcoyotl
+ciudad del este
+ciudad guayana
+ciudad lopez mateos
+ciudad apodaca
+ciudad general escobedo
+ciudad bolivar
+ciudad obregon
+ciudad benito juarez
+ciudad victoria
+ciudad del carmen
+ciudad ojeda
+ciudad acuna
+ciudad madero
+ciudad lazaro cardenas
+ciudad lineal
+ciudad delicias
+ciudad valles
+ciudad de villa de alvarez
+ciudad guzman
+ciudad rio bravo
+heroica ciudad de juchitan de zaragoza
+ciudad mante
+ciudad satelite
+ciudad choluteca
+ciudad real
+ciudad hidalgo
+ciudad de huajuapan de leon
+ciudad bolivia
+ciudad piar
+ciudad sandino
+ciudad constitucion
+ciudad mendoza
+ciudad melchor muzquiz
+ciudad vieja
+ciudad sabinas hidalgo
+ciudad fernandez
+kuils river
+ciudad nueva
+seymour

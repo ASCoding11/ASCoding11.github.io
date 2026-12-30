@@ -194,8 +194,14 @@
   // that stay, 'index' too), or everything would lie in memory twice. The bounding sphere has to be known before
   RP.upOnly = function (g, keep) { function gone() { this.array = null; } var k, a; for (k in g.attributes) { a = g.attributes[k]; a = a.data || a; if (!keep || keep.indexOf(k) < 0) a.onUpload(gone); } if (g.index && (!keep || keep.indexOf('index') < 0)) g.index.onUpload(gone); return g; };
 
-  // the same for a picture: a bitmap is closed and a canvas shrinks to a dot once it is on the card (not for one that is drawn on again)
-  RP.picOnce = function (t) { t.onUpdate = function () { var m = this.image; this.onUpdate = null; if (m && m.close) m.close(); else if (m && m.getContext) m.width = m.height = 1; }; return t; };
+  // numbers that are read now and then (js/tops.js in a helicopter): only the card keeps them, and RP.numbers(a) fetches a copy when it is wanted
+  RP.onCard = function (a) { a.onUpload(function () { var gl = RP.R.renderer.getContext(), b = gl.getParameter(gl.ARRAY_BUFFER_BINDING); if (b) { a.card = [b, a.array.length, a.array.constructor]; a.array = null; } }); };
+  RP.numbers = function (a) {
+    if (a.array || !a.card) return a.array || null; var gl = RP.R.renderer.getContext(), l = new a.card[2](a.card[1]); gl.bindBuffer(gl.COPY_READ_BUFFER, a.card[0]); gl.getBufferSubData(gl.COPY_READ_BUFFER, 0, l); gl.bindBuffer(gl.COPY_READ_BUFFER, null); return l;
+  };
+
+  // the same for a picture: a bitmap is closed, a canvas shrinks to a dot and a list of numbers goes once it is on the card (not for one that is drawn on or changed again)
+  RP.picOnce = function (t) { t.onUpdate = function () { var m = this.image; this.onUpdate = null; if (m && m.close) m.close(); else if (m && m.getContext) m.width = m.height = 1; else if (m && m.data) m.data = null; }; return t; };
 
   // several plain geometries (position, normal, uv, index) as one
   RP.B = { mergeGeos: function (list) {

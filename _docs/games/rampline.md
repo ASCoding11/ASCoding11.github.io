@@ -126,7 +126,8 @@ and trees take the look's colours), its dust colour, and recolouring of trees, r
 
 **Ghosts:** a ghost is a recording of inputs driven through the same physics once (`GTrack`, every step's pose kept,
 built a little ahead of where it's needed), so up to 10 race at once with almost no cost and never collide: your
-best (the Ghost setting) plus any you tick on a board.
+best (the Ghost setting) plus any you tick on a board. Switching the setting in the pause takes your
+best's ghost away, or brings it back, at once.
 
 **Online** (signed in anonymously only when first used; the shared rules only let a player write their own node,
 which needs n, c, x, z, h, ts): `rooms/rl-b2-<key>/players/<uid>` is a player's board entry for a track (`t` best
@@ -134,7 +135,8 @@ ms, `k` car, `p` paint, `pa`, `a`, and `lk` only when a Captain's garage look is
 `rooms/rl-g2-<key>/players/<uid>` the ghost behind it (`t`, `g` the inputs, `f` 2, `v` the contact rules it was
 driven with: 2, 3 or 4), where `<key>` is a built-in track's id or a custom track's `trackKey` and "2" is PHYS_V
 (new physics, new boards; the contact rules share one board). A clean new best is uploaded if it beats the account's
-entry. The top 10 shows only entries whose ghost, fetched and driven again on this device, finishes cleanly in
+entry; one that couldn't be (no signal, or the page was closed at once) goes up the next time that track's board is opened.
+The top 10 shows only entries whose ghost, fetched and driven again on this device, finishes cleanly in
 exactly the claimed time with the contact rules it names (`Online.verify`; results cached in `rampline:vc`), so a
 made-up time or an edited recording never shows. A page from before rules 3 (or 4) checks every run it doesn't know
 the rules of with rules 2, so until it is reloaded it doesn't list runs driven with the newer rules.
@@ -145,7 +147,12 @@ track (`p: {<trackKey>: [best ms, last played]}`, 150 at most).
 **Community** lists published tracks (newest, most raced, raced this week), with the featured track of the week on
 top (the most raced in the last 7 days, else one picked by the week number), each with its own top 10; names and
 track names go through `/namefilter.js`. Hide and Report hide a track in this browser only (`rampline:hidden`);
-there is no shared report list, so Report tells the player to use Tell us.
+there is no shared report list, so Report tells the player to use Tell us. Tracks the site's owners want there without publishing them
+from a browser are in `HOUSE` in `index.html` (share code, author, date; first one Arjun's Shortcut, December 2026):
+listed for everyone like the rest, with a board under the same `trackKey`, and only a code change takes one out. If
+someone publishes the same track the owner's entry stays, except for whoever published it. The Share window has Put
+it in Community, the same as Publish. The list is one big download (every published
+track and everybody's races), so it is kept for two minutes; publishing or unpublishing fetches it again.
 
 **Replay viewer:** watch any of your last 12 runs (`rampline:runs`) or a board run, with play/pause, frame steps, ¼×
 to 2×, a timeline, and a graph of speed over distance that can lay a second run (your best or a board run) over the
@@ -156,7 +163,7 @@ wheel or Q/E for the build height), a palette (keys 1–0 for the first ten), cl
 preview shows arrows where the road leaves), right-click, X then click, or the bin to delete, the select tool (V:
 click, Shift-click or drag a box) to move (M, or M over a piece to pick it up), copy (Ctrl+C), cut (Ctrl+X), paste
 (Ctrl+V, R turns the group, Esc cancels and puts a moved group back) or delete pieces, Ctrl+Z / Ctrl+Y undo and redo
-(200 steps), Look (theme), a check, Test drive (T), Share, and Publish (in Track builder's list).
+(200 steps, each holding the pieces and the look: `edSnap`), Look (theme), a check, Test drive (T), Share, and Publish (in Track builder's list).
 
 **Share codes:** `RL1.` + base64url of: version 1, name length + UTF-8 name (≤ 40 bytes), piece count (2 bytes), 5
 bytes a piece (type, x + 128, z + 128, y, turn + 4 × walls), then an FNV-1a checksum (4 bytes); version 2 is the
@@ -197,6 +204,16 @@ effects setting (menu and pause, `set.fx` in `rampline:set`, on by default) turn
 off. On touch screens the page adds `touch` to `body` (steer bottom left, GO and BRAKE bottom right, BRAKE in the
 air is the air brake, checkpoint/restart/camera/sound/pause top right); the builder works by tapping, with one
 finger to look round, two to pan and pinch, and the select tool's bar (Move, Copy, Delete, Done) above the palette.
+Words that name a key ("Retry (R)", "raise it (E)") go through `noKeys()`, which leaves the key out on a touch screen;
+those shorter lines have their own Spanish in `es.js`. The builder's messages sit under the top buttons on phones.
+
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): RT or A go, LT or X brake, stick or D-pad steer, RB
+air brake, B checkpoint, Y restart, LB camera. A run is stored as key presses and its ghost is driven again to check it,
+so a half-turned stick can't be stored as such: `padSteer` presses the left and right inputs just often enough that the
+car's wheel stays where the stick is (it chooses every second step, and after `PAD_MAX` changes in one run it only
+presses fully, so a recording stays well under what the boards accept). The physics and the recording are the same as
+with keys. The track builder still needs a mouse or a finger. On phones one thumb slides between the two arrows
+(`Controls.pair`). The test is `_tests/controls/rampline.mjs`.
 
 **Captain's garage (hidden, not public yet):** 42 more cars (normal cars, work vehicles, toy cars and silly cars,
 from a muscle car to a rubber duck, and from the second wave in November 2026 sports cars, a team bus, ice
@@ -234,3 +251,5 @@ leaves them), and ghosts, phones and Fast graphics get the lighter shape. Trees,
 clicks, sorted to the end of the track mesh in a group that is not drawn, and `RL.decoAt(pc)` says where the drawn
 one stands, so change it together with the deco part of `buildPiece`. Grass is on Pretty only. The captain's garage
 cars still draw themselves in `garage.js`.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), Speed effects start switched off until the player picks for themselves (`fxOn()`; picking saves `fxPick:1` next to `fx` in `set`), and the finish flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

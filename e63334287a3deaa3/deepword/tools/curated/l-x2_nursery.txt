@@ -60,7 +60,7 @@ eensy weensy spider
 ring a ring o roses
 the alphabet song
 row your boat
-heads shoulders knees and toes
+heads shoulders knees and toes|Heads shoulders
 this little pig went to market
 there was a farmer had a dog
 hokey cokey
@@ -100,7 +100,7 @@ hark hark the dogs do bark
 higgledy piggledy my black hen
 hickety pickety my black hen
 handy spandy jack a dandy
-peter piper picked a peck of pickled peppers
+peter piper picked a peck of pickled peppers|Peter Piper
 betty botter
 she sells seashells
 how much wood would a woodchuck chuck
@@ -1464,3 +1464,5 @@ Baby penguin
 Monkeys on the bed
 Ten little men in a flying saucer
 Ah vous dirai-je maman
+Little Jack Horner|Jack Horner
+Itsy Bitsy Spider|Incey Wincey

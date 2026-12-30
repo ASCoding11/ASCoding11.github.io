@@ -222,7 +222,7 @@
     var n = TICK + 1, c = document.createElement('canvas'), g, a = new Uint8Array(512 * 512 * 4 * n), l; c.width = 512; c.height = 512; g = c.getContext('2d', { willReadFrequently: true });
     for (l = 0; l < n; l++) { g.clearRect(0, 0, 512, 512); g.drawImage(first, -512 * l, 0); a.set(g.getImageData(0, 0, 512, 512).data, 512 * 512 * 4 * l); } if (first.close) first.close(); first = null;
     small = new T.DataArrayTexture(a, 512, 512, n); small.format = T.RGBAFormat; small.type = T.UnsignedByteType; small.minFilter = T.LinearMipmapLinearFilter; small.magFilter = T.LinearFilter; small.generateMipmaps = true; small.encoding = T.sRGBEncoding; small.needsUpdate = true;
-    R.renderer.initTexture(small); var z = SIZE; tex = small; SIZE = 512; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); tex = null; SIZE = z; rest();
+    R.renderer.initTexture(RP.picOnce(small)); var z = SIZE; tex = small; SIZE = 512; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); tex = null; SIZE = z; rest();
   }
   function rest() { Un.tSc.value = small || blank; Un.uHas.value = small ? 1 : 0; }   // what shows while the real sheets are not there
   function arrived() { came.splice(0).forEach(function (f) { f(); }); }

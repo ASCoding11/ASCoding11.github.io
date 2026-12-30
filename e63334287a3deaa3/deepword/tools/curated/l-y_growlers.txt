@@ -42,3 +42,9 @@ Sea lion
 Wolverine
 Bearded dragon
 Vulture
+
+[add]
+Dinosaur
+T rex|tyrannosaurus|tyrannosaurus rex
+Hissing cockroach|cockroach
+Red deer|deer

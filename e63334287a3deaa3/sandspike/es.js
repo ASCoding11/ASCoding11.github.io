@@ -24,6 +24,8 @@
     'That room already has two players. Try another code.': 'Esa sala ya tiene dos jugadores. Prueba otro código.',
     'Online · first to {n} · you\'re on the {s}': 'En línea · a {n} · juegas a la {s}', 'left': 'izquierda', 'right': 'derecha',
     '{n} wants a rematch.': '{n} quiere la revancha.', 'Asked {n} for a rematch.': 'Le pediste la revancha a {n}.', '{n} left the room.': '{n} salió de la sala.',
+    'Waiting for {n} to come back… {s}': 'Esperando a que vuelva {n}… {s}', '{n} is back': '{n} ha vuelto',
+    'The connection was gone too long, so the match is over.': 'La conexión se perdió demasiado tiempo y el partido terminó.', 'This match can’t go on. You can start a new one here.': 'Este partido no puede seguir. Puedes empezar otro aquí.',
     'Ask for a rematch': 'Pedir la revancha', 'Back to the room': 'Volver a la sala', 'Back to the match': 'Volver al partido',
     'The match carries on while this is open.': 'El partido sigue mientras esto está abierto.',
     'Bot level': 'Nivel del bot', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil', 'Expert': 'Experto', 'Play': 'Jugar',
@@ -82,6 +84,7 @@
     // in play
     'VS': 'VS', 'First to {n}, win by 2': 'A {n} puntos, ganando por 2',
     'TO {n}': 'A {n}', 'MATCH POINT': 'PUNTO DE PARTIDO', 'WIN BY 2': 'GANAR POR 2', 'GAME!': '¡PARTIDO!',
+    'Pick a card, then Play.': 'Elige una carta y luego Jugar.', 'Each of you: left stick to pick, {a} when ready, {b} to go back': 'Cada uno: palanca izquierda para elegir, {a} cuando esté listo, {b} para volver',
     'Hold {k} to serve': 'Mantén {k} para sacar',
     'DIG!': '¡DEFENSA!', '4 TOUCHES': '4 TOQUES', 'OUT!': '¡AFUERA!', 'ACE!': '¡ACE!', 'KILL!': '¡PUNTO!', 'NICE TIP!': '¡QUÉ TOQUE!', 'NET!': '¡RED!',
     // doubles, full matches and the coach: page and menu

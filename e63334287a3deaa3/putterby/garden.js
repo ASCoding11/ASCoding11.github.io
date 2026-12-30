@@ -3,12 +3,16 @@
  *
  *   const GARDEN = window.PutterGarden(THREE, S, E)     S: the shape tools, ../chromaflage/shapes.js
  *     E: { R, CUP_R, RAIL_H, GROUND_Y, pieceTop, surfAt, low, renderer, scene }   the sizes and heights the physics uses
- *   GARDEN.build(H, number) -> { group, movers, bumps }    H: a hole from prepHole; number: 1 to 18, or 0 for the daily hole
+ *   GARDEN.prepare(camera, more)   a job (below): the light, the shaders, the pictures and the far hills. Nothing may be drawn before it is done
+ *   GARDEN.hole(H, number)   a job that makes a hole: { group, movers, bumps ... }. H: from prepHole; number: 1 to 18, or 0 for the daily hole
+ *   GARDEN.first(hole, camera)   a job that sends a first hole to the graphics card a few things at a time, once the shaders are linked
+ *   GARDEN.run(job, ms) -> done?   carries on with a job for so many ms (Infinity: to the end). Every job can be left and gone on with later
+ *   GARDEN.show(hole)       puts a finished hole in the picture and takes away the one before; GARDEN.drop(hole) throws one away unseen
  *   GARDEN.ball(colour), GARDEN.paint(mesh, colour), GARDEN.roll(mesh, dx, dz)      a golf ball, its colour, and turning as it moves
  *   GARDEN.tick(dt, ball, playing)   the flag, the ducks, the windmill, wheels and the wooden people
  *   GARDEN.cheer(x, y, z, plain) and GARDEN.splash(x, y, z)   confetti (and the people hop; plain: only that), and drops of water
  *   GARDEN.flag()   the flag's cloth on the hole being played, for the Locker (locker.js) to put another in its place
- *   GARDEN.light()          plainer shapes from the next hole on, for a computer that is struggling
+ *   GARDEN.light()          plainer shapes for every hole started from now on, for a computer that is struggling
  *
  * STYLE  Mood: sunny, tidy, hand-made. Everything is a painted wooden toy: round ends, thick rims, one colour to a piece.
  *        Palette: warm lawn, cooler felt, cream trim, one main and one second colour for each hole (THEME), gold for knobs.
@@ -25,8 +29,9 @@
  */
 window.PutterGarden = function (THREE, S, E) {
   'use strict';
-  const PI = Math.PI, TAU = PI * 2, { sin, cos, abs, max, min, floor, hypot } = Math, { rbox, turn, curve, tube, beam, slab } = S;
+  const PI = Math.PI, TAU = PI * 2, { sin, cos, abs, max, min, floor } = Math, { rbox, turn, curve, tube, beam, slab } = S;
   const { R, CUP_R, RAIL_H, GROUND_Y, pieceTop, surfAt, renderer, scene } = E, GY = GROUND_Y; let low = E.low;
+  const hypot = (a, b, c) => Math.sqrt(a * a + b * b + (c === undefined ? 0 : c * c));   // (Math.hypot is many times slower, and this file asks a lot)
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const seeded = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   S.hi = !low;
@@ -64,14 +69,23 @@ window.PutterGarden = function (THREE, S, E) {
   // ---------- making shapes: each is one colour, kept in a list, then the list is one mesh ----------
   const lin = (() => { const m = {}; return (h) => m[h] || (m[h] = (() => { const c = new THREE.Color(h).convertSRGBToLinear(); return [c.r, c.g, c.b]; })()); })();
   const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-  let parts = [];
+  // Everything here is made in jobs: generators that stop often, so that the page never freezes. `parts` is the list the shapes go into and
+  // `B` the hole being made; each job has its own, put in place while it runs, so one can be left half done while another goes on.
+  let parts = [], B = null;
+  const job = (gen, B) => ({ gen, B: B || null, parts: [], done: false, out: null });
+  function run(j, ms) {
+    if (j.done) return true; const P0 = parts, B0 = B, end = performance.now() + ms; parts = j.parts; B = j.B; hurry = ms === Infinity;
+    try { do { const q = j.gen.next(); if (q.done) { j.done = true; j.out = q.value; } else if (q.value === 'wait' && !hurry) break; } while (!j.done && performance.now() < end); } finally { j.parts = parts; parts = P0; B = B0; }
+    return j.done;
+  }
+  const all = (gen) => { let q; do q = gen.next(); while (!q.done); return q.value; };
   // o: r how rough (.42 painted wood), leaf: shaded and mottled like leaves, y0: where it stands (it is darker there), k: how dark, soft: goes with the leaves and flowers (both sides drawn, moves in the wind)
   const add = (hex, fn, o) => { const g = S.G(); fn(g); parts.push({ g, c: lin(hex), o: o || {} }); return g; };
   const DULL = { r: .9 }, LEAF = { r: .95, leaf: 1 }, SHINY = { r: .2 };
   // what fn makes, stood at (x, y, z), turned by ry and s times as big
   const stand = (x, y, z, ry, s, fn) => { const was = parts; parts = []; fn(); for (const p of parts) p.g.move(0, { x, y, z, ry: ry || 0, sx: s, sy: s, sz: s }); was.push(...parts); parts = was; };
-  function mesh(list, mat, y0) {
-    let n = 0, m = 0; for (const p of list) { n += p.g.n; m += p.g.I.length; }
+  function* meshing(list, mat, y0) {
+    let n = 0, m = 0, since = 0; for (const p of list) { n += p.g.n; m += p.g.I.length; }
     const P = new Float32Array(n * 3), N = new Float32Array(n * 3), K = new Float32Array(n * 3), G = new Float32Array(n), I = n > 65535 ? new Uint32Array(m) : new Uint16Array(m); let v = 0, i = 0;
     for (const { g, c, o } of list) {
       P.set(g.P, v * 3); N.set(g.N, v * 3); const base = o.y0 == null ? y0 : o.y0, dark = o.k == null ? .42 : o.k, W = o.sway;
@@ -79,11 +93,12 @@ window.PutterGarden = function (THREE, S, E) {
         const y = g.P[q * 3 + 1], ny = g.N[q * 3 + 1]; let k = 1 - dark * (1 - smooth(0, .22, y - base)); if (o.leaf) k *= .8 + .26 * ny; else if (ny < -.5) k *= .86; if (g.S) k *= g.S[q];
         K[(v + q) * 3] = c[0] * k * (o.leaf ? .96 + .07 * ny : 1); K[(v + q) * 3 + 1] = c[1] * k; K[(v + q) * 3 + 2] = c[2] * k * (o.leaf ? 1.04 - .1 * ny : 1); G[v + q] = W != null ? max(0, y - W) : (o.leaf ? 2 : 0) + (o.r == null ? .42 : o.r);
       }
-      for (let q = 0; q < g.I.length; q++) I[i + q] = g.I[q] + v; v += g.n; i += g.I.length;
+      for (let q = 0; q < g.I.length; q++) I[i + q] = g.I[q] + v; v += g.n; i += g.I.length; if ((since += g.n) > 3000) { since = 0; yield; }
     }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); geo.setAttribute('color', new THREE.BufferAttribute(K, 3)); geo.setAttribute('rg', new THREE.BufferAttribute(G, 1)); geo.setIndex(new THREE.BufferAttribute(I, 1));
     const me = new THREE.Mesh(geo, mat); me.castShadow = me.receiveShadow = true; return me;
   }
+  const mesh = (list, mat, y0) => all(meshing(list, mat, y0));
   // what fn makes, as a mesh of its own
   const alone = (fn, y0, mat) => { const was = parts; parts = []; fn(); const m = mesh(parts, mat || MAT.solid, y0 == null ? -9 : y0); parts = was; return m; };
 
@@ -94,14 +109,20 @@ window.PutterGarden = function (THREE, S, E) {
   const rod = (hex, a, b, r, seg, o) => add(hex, (g) => tube(g, [a, b], r, seg || 8), o);
   const pipe = (hex, pts, r, seg, n, o) => add(hex, (g) => tube(g, curve(pts, n || 4), r, seg || 8), o);
   // a round lump of leaves, r across, a little uneven
+  // (`balls`: the points of a ball cut from triangles, each once, and which three make each triangle)
+  const balls = {}, ballOf = (n) => balls[n] || (balls[n] = (() => {
+    const geo = new THREE.IcosahedronGeometry(1, n), q = geo.attributes.position, map = new Map(), P = [], I = [];
+    for (let i = 0; i < q.count; i++) { const X = q.getX(i), Y = q.getY(i), Z = q.getZ(i), key = Math.round(X * 4e3) + ',' + Math.round(Y * 4e3) + ',' + Math.round(Z * 4e3); let id = map.get(key); if (id === undefined) { id = P.length / 3; P.push(X, Y, Z); map.set(key, id); } I.push(id); }
+    geo.dispose(); return { P, I };
+  })());
   const puff = (hex, r, x, y, z, rnd, sy, o) => add(hex, (g) => {
-    const geo = new THREE.IcosahedronGeometry(1, low ? 1 : r > .32 ? 3 : 2), q = geo.attributes.position, a = rnd() * 9, b = rnd() * 9, f = 1.7, map = new Map();
-    for (let i = 0; i < q.count; i++) {
-      const X = q.getX(i), Y = q.getY(i), Z = q.getZ(i), key = Math.round(X * 4e3) + ',' + Math.round(Y * 4e3) + ',' + Math.round(Z * 4e3); let id = map.get(key);
-      if (id === undefined) { const d = 1 + .045 * sin(X * f * 3 + a) * sin(Y * f * 3.4 + b) + .05 * sin(Z * f * 2.6 - a + Y * 2) + .02 * sin((X + Z) * 9 + b); id = g.v(x + X * d * r, y + Y * d * r * (sy || 1), z + Z * d * r, X, Y / (sy || 1), Z); map.set(key, id); }
-      g.I.push(id); if (i % 3 === 2) g.H.push(0);
+    const { P: Q, I } = ballOf(low ? 1 : r > .32 ? 3 : 2), a = rnd() * 9, b = rnd() * 9, f = 1.7, P = g.P, N = g.N = new Array(Q.length).fill(0);
+    for (let i = 0; i < Q.length; i += 3) { const X = Q[i], Y = Q[i + 1], Z = Q[i + 2], d = 1 + .045 * sin(X * f * 3 + a) * sin(Y * f * 3.4 + b) + .05 * sin(Z * f * 2.6 - a + Y * 2) + .02 * sin((X + Z) * 9 + b); P.push(x + X * d * r, y + Y * d * r * (sy || 1), z + Z * d * r); }
+    for (let t = 0; t < I.length; t += 3) { // smooth shading: every point faces the way the triangles round it do on average
+      const A = I[t] * 3, B = I[t + 1] * 3, C = I[t + 2] * 3, x0 = P[A], y0 = P[A + 1], z0 = P[A + 2], ax = P[B] - x0, ay = P[B + 1] - y0, az = P[B + 2] - z0, bx = P[C] - x0, by = P[C + 1] - y0, bz = P[C + 2] - z0, nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+      N[A] += nx; N[A + 1] += ny; N[A + 2] += nz; N[B] += nx; N[B + 1] += ny; N[B + 2] += nz; N[C] += nx; N[C + 1] += ny; N[C + 2] += nz;
     }
-    geo.dispose(); g.soft(0);
+    for (let i = 0; i < N.length; i += 3) { const l = hypot(N[i], N[i + 1], N[i + 2]) || 1; N[i] /= l; N[i + 1] /= l; N[i + 2] /= l; } g.I = I;
   }, o || LEAF);
   // a flat shape standing up and facing +z, d thick, its back at z
   const plate = (hex, out, d, x, y, z, b, o) => add(hex, (g) => slab(g, out, { o: [x, y, z], u: [1, 0, 0], v: [0, 1, 0] }, d, b == null ? min(.012, d * .4) : b, 0), o);
@@ -112,33 +133,41 @@ window.PutterGarden = function (THREE, S, E) {
   // ---------- pictures: felt, lawn, sand, stone, ripples, the ball's dimples ----------
   const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
   const tex = (c, o) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = low ? 2 : 8; if (!o || !o.data) t.encoding = THREE.sRGBEncoding; return t; };
+  // They are painted in prepare(), one after the other and a little at a time, because they share one list of random numbers (rt)
+  const paints = [], later = (w, h, o, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = tex(c, o); paints.push([t, () => draw(c.getContext('2d'), w, h)]); return t; };
   // a bumpy surface from how high it is at each point (0 to 1), as three.js wants it; wraps round at the edges
-  function normals(w, h, H, k) {
-    return canvas(w, h, (c) => { const im = c.createImageData(w, h), D = im.data; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const l = H[y * w + (x + w - 1) % w], r = H[y * w + (x + 1) % w], u = H[((y + h - 1) % h) * w + x], d = H[((y + 1) % h) * w + x]; let nx = (l - r) * k, ny = (d - u) * k; const q = 1 / Math.sqrt(nx * nx + ny * ny + 1), i = (y * w + x) * 4; D[i] = (nx * q * .5 + .5) * 255; D[i + 1] = (ny * q * .5 + .5) * 255; D[i + 2] = (q * .5 + .5) * 255; D[i + 3] = 255; } c.putImageData(im, 0, 0); });
+  function* normals(c, w, h, H, k) {
+    const im = c.createImageData(w, h), D = im.data; for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) { const l = H[y * w + (x + w - 1) % w], r = H[y * w + (x + 1) % w], u = H[((y + h - 1) % h) * w + x], d = H[((y + 1) % h) * w + x]; let nx = (l - r) * k, ny = (d - u) * k; const q = 1 / Math.sqrt(nx * nx + ny * ny + 1), i = (y * w + x) * 4; D[i] = (nx * q * .5 + .5) * 255; D[i + 1] = (ny * q * .5 + .5) * 255; D[i + 2] = (q * .5 + .5) * 255; D[i + 3] = 255; } if (y % 24 === 23) yield; } c.putImageData(im, 0, 0);
   }
   const T = {}, rt = seeded(77);
   // felt: short fibres. White, because the green is in the points (darker beside a rail)
-  T.felt = tex(canvas(256, 256, (c, w) => { c.fillStyle = '#ececec'; c.fillRect(0, 0, w, w); for (let i = 0; i < 11000; i++) { const v = rt(); c.strokeStyle = v > .5 ? 'rgba(255,255,255,' + (v - .5) * .5 + ')' : 'rgba(80,110,95,' + (.5 - v) * .3 + ')'; const x = rt() * w, y = rt() * w, a = rt() * TAU, l = 1.5 + rt() * 2.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + cos(a) * l, y + sin(a) * l); c.stroke(); } }));
+  T.felt = later(256, 256, 0, function* (c, w) { c.fillStyle = '#ececec'; c.fillRect(0, 0, w, w); for (let i = 0; i < 11000; i++) { const v = rt(); c.strokeStyle = v > .5 ? 'rgba(255,255,255,' + (v - .5) * .5 + ')' : 'rgba(80,110,95,' + (.5 - v) * .3 + ')'; const x = rt() * w, y = rt() * w, a = rt() * TAU, l = 1.5 + rt() * 2.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + cos(a) * l, y + sin(a) * l); c.stroke(); if (i % 800 === 799) yield; } });
   // lawn: blades in three greens over soft patches
-  T.lawn = tex(canvas(512, 512, (c, w) => {
+  T.lawn = later(512, 512, 0, function* (c, w) {
     c.fillStyle = '#d9e2c4'; c.fillRect(0, 0, w, w); const wrap = (x, y, r, col) => { for (const a of [-w, 0, w]) for (const b of [-w, 0, w]) { if (x + a < -r || x + a > w + r || y + b < -r || y + b > w + r) continue; const g = c.createRadialGradient(x + a, y + b, 0, x + a, y + b, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(x + a - r, y + b - r, r * 2, r * 2); } };
     for (let i = 0; i < 26; i++) wrap(rt() * w, rt() * w, 40 + rt() * 70, i % 2 ? 'rgba(255,255,226,.22)' : 'rgba(118,146,92,.2)');
-    c.lineWidth = 1.6; const cols = ['rgba(255,255,236,', 'rgba(150,176,110,', 'rgba(96,124,72,']; for (let i = 0; i < 15000; i++) { const x = rt() * w, y = rt() * w, a = -PI / 2 + (rt() - .5) * 1.5, l = 4 + rt() * 7; c.strokeStyle = cols[i % 3] + (.18 + rt() * .3).toFixed(2) + ')'; for (const X of x < 12 ? [x, x + w] : x > w - 12 ? [x, x - w] : [x]) for (const Y of y < 12 ? [y, y + w] : [y]) { c.beginPath(); c.moveTo(X, Y); c.lineTo(X + cos(a) * l, Y + sin(a) * l); c.stroke(); } }
-  }));
-  T.sand = tex(canvas(256, 256, (c, w) => { c.fillStyle = '#eecf92'; c.fillRect(0, 0, w, w); for (let i = 0; i < 9000; i++) { const v = rt(); c.fillStyle = v > .5 ? 'rgba(255,248,226,' + (v - .5) * .9 + ')' : 'rgba(150,108,56,' + (.5 - v) * .6 + ')'; c.fillRect(rt() * w, rt() * w, 1.5, 1.5); } }));
-  T.rake = tex((() => { const w = 128, H = new Float32Array(w * w); for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const q = y / w * 8 + .28 * sin(x / w * TAU) + .1 * sin(x / w * TAU * 3 + 1); H[y * w + x] = .5 + .5 * cos(q * TAU) + (rt() - .5) * .12; } return normals(w, w, H, 1.5); })(), { data: 1 });
-  T.water = tex((() => { const w = 128, H = new Float32Array(w * w), W = []; for (let i = 0; i < 14; i++) W.push([Math.round((rt() - .5) * 9), Math.round((rt() - .5) * 9) || 1, rt() * TAU, .4 + rt()]); for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { let h = 0; for (const [a, b, p, k] of W) h += k * sin((x * a + y * b) / w * TAU + p); H[y * w + x] = h; } return normals(w, w, H, .34); })(), { data: 1 });
+    c.lineWidth = 1.6; const cols = ['rgba(255,255,236,', 'rgba(150,176,110,', 'rgba(96,124,72,']; for (let i = 0; i < 15000; i++) { const x = rt() * w, y = rt() * w, a = -PI / 2 + (rt() - .5) * 1.5, l = 4 + rt() * 7; c.strokeStyle = cols[i % 3] + (.18 + rt() * .3).toFixed(2) + ')'; for (const X of x < 12 ? [x, x + w] : x > w - 12 ? [x, x - w] : [x]) for (const Y of y < 12 ? [y, y + w] : [y]) { c.beginPath(); c.moveTo(X, Y); c.lineTo(X + cos(a) * l, Y + sin(a) * l); c.stroke(); } if (i % 800 === 799) yield; }
+  });
+  T.sand = later(256, 256, 0, function* (c, w) { c.fillStyle = '#eecf92'; c.fillRect(0, 0, w, w); for (let i = 0; i < 9000; i++) { const v = rt(); c.fillStyle = v > .5 ? 'rgba(255,248,226,' + (v - .5) * .9 + ')' : 'rgba(150,108,56,' + (.5 - v) * .6 + ')'; c.fillRect(rt() * w, rt() * w, 1.5, 1.5); if (i % 1500 === 1499) yield; } });
+  T.rake = later(128, 128, { data: 1 }, function* (c, w) { const H = new Float32Array(w * w); for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const q = y / w * 8 + .28 * sin(x / w * TAU) + .1 * sin(x / w * TAU * 3 + 1); H[y * w + x] = .5 + .5 * cos(q * TAU) + (rt() - .5) * .12; } yield* normals(c, w, w, H, 1.5); });
+  T.water = later(128, 128, { data: 1 }, function* (c, w) { const H = new Float32Array(w * w), W = []; for (let i = 0; i < 14; i++) W.push([Math.round((rt() - .5) * 9), Math.round((rt() - .5) * 9) || 1, rt() * TAU, .4 + rt()]); for (let y = 0; y < w; y++) { for (let x = 0; x < w; x++) { let h = 0; for (const [a, b, p, k] of W) h += k * sin((x * a + y * b) / w * TAU + p); H[y * w + x] = h; } if (y % 32 === 31) yield; } yield* normals(c, w, w, H, .34); });
   // the walls under the course: rounded stones in courses. The picture and its bumps are drawn from the same stones; 1.6 m by .8 m
-  { const w = 512, h = 256, H = new Float32Array(w * h), col = canvas(w, h, (c) => {
+  { const w = 512, h = 256, H = new Float32Array(w * h);
+    T.stone = later(w, h, 0, function* (c) {
       const im = c.createImageData(w, h), D = im.data, rows = [], RH = [52, 44, 58, 48, 54]; let y0 = 0; for (const rh of RH) { let x = 0; const list = [], off = rt() * 60; while (x < w - 20) { let l = 48 + rt() * 56; if (x + l > w - 34) l = w - x; list.push([x, l, rt(), rt()]); x += l; } rows.push([y0, rh, list, off]); y0 += rh; }
       for (let y = 0; y < h; y++) { const row = rows.find((r) => y < r[0] + r[1]) || rows[rows.length - 1]; for (let x = 0; x < w; x++) { const X = (x + row[3]) % w, s = row[2].find((q) => X < q[0] + q[1]) || row[2][row[2].length - 1], ex = min(X - s[0], s[0] + s[1] - X), ey = min(y - row[0], row[0] + row[1] - y), r = 13, dx = max(0, r - ex + 1.5), dy = max(0, r - ey + 1.5), d = r - hypot(dx, dy), k = smooth(0, 8, d), i = (y * w + x) * 4, t = .9 + s[2] * .16, n = (rt() - .5) * .07;
-        H[y * w + x] = k + n * .8; const base = s[3] < .33 ? [226, 206, 172] : s[3] < .66 ? [205, 190, 166] : [236, 222, 196], g = lerp(.6, 1, k) * t + n; D[i] = clamp(base[0] * g, 0, 255); D[i + 1] = clamp(base[1] * g, 0, 255); D[i + 2] = clamp(base[2] * g, 0, 255); D[i + 3] = 255; } } c.putImageData(im, 0, 0); });
-    T.stone = tex(col); T.stoneN = tex(normals(w, h, H, 2.2), { data: 1 }); }
+        H[y * w + x] = k + n * .8; const base = s[3] < .33 ? [226, 206, 172] : s[3] < .66 ? [205, 190, 166] : [236, 222, 196], g = lerp(.6, 1, k) * t + n; D[i] = clamp(base[0] * g, 0, 255); D[i + 1] = clamp(base[1] * g, 0, 255); D[i + 2] = clamp(base[2] * g, 0, 255); D[i + 3] = 255; } if (y % 16 === 15) yield; } c.putImageData(im, 0, 0); });
+    T.stoneN = later(w, h, { data: 1 }, (c) => normals(c, w, h, H, 2.2)); }
   // the ball: dimples all over, and a cream band and two cream spots, so that you can see it roll
-  { const w = 512, h = 256, n = 190, D = []; for (let i = 0; i < n; i++) { const y = 1 - (i + .5) / n * 2, r = Math.sqrt(1 - y * y), a = i * PI * (3 - Math.sqrt(5)); D.push([cos(a) * r, y, sin(a) * r]); }
-    const rows = new Float32Array(w * h).fill(1), rr = .098, cut = cos(rr); for (const [X, Y, Z] of D) { const la = Math.acos(Y), y0 = max(0, floor((la - rr) / PI * h)), y1 = min(h - 1, Math.ceil((la + rr) / PI * h)); for (let y = y0; y <= y1; y++) { const p = (y + .5) / h * PI, sy = sin(p), cy = cos(p); for (let x = 0; x < w; x++) { const t = (x + .5) / w * TAU, d = -cos(t) * sy * X + cy * Y + sin(t) * sy * Z; if (d > cut) { const q = Math.acos(min(1, d)) / rr; rows[y * w + x] = min(rows[y * w + x], q * q * (2 - q * q)); } } } }
-    T.ballN = tex(normals(w, h, rows, 1.5), { data: 1 });
-    T.ball = tex(canvas(w, h, (c) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.fillRect(0, h * .455, w, h * .09); for (const x of [0, w / 2, w]) { c.save(); c.translate(x, h * .245); c.beginPath(); c.ellipse(0, 0, 13, 9, 0, 0, TAU); c.fill(); c.restore(); } for (const x of [w / 4, w * 3 / 4]) { c.beginPath(); c.ellipse(x, h * .755, 13, 9, 0, 0, TAU); c.fill(); } }), { data: 1 }); }
+  { const w = 512, h = 256;
+    T.ballN = later(w, h, { data: 1 }, function* (g) {
+      const n = 190, D = []; for (let i = 0; i < n; i++) { const y = 1 - (i + .5) / n * 2, r = Math.sqrt(1 - y * y), a = i * PI * (3 - Math.sqrt(5)); D.push([cos(a) * r, y, sin(a) * r]); }
+      const rows = new Float32Array(w * h).fill(1), rr = .098, cut = cos(rr), S = [], K = []; for (let x = 0; x < w; x++) { const t = (x + .5) / w * TAU; S.push(sin(t)); K.push(cos(t)); }
+      let k = 0; for (const [X, Y, Z] of D) { const la = Math.acos(Y), y0 = max(0, floor((la - rr) / PI * h)), y1 = min(h - 1, Math.ceil((la + rr) / PI * h));
+        for (let y = y0; y <= y1; y++) { const p = (y + .5) / h * PI, sy = sin(p), cy = cos(p), far = (cut - cy * Y) / (sy * Math.sqrt(X * X + Z * Z)); if (far >= 1) continue; // only the part of the row this dimple can reach
+          const mid = Math.atan2(Z, -X) / TAU * w - .5, half = far <= -1 ? w / 2 : Math.acos(far) / TAU * w + 2, a = Math.ceil(mid - half), b = min(a + w - 1, floor(mid + half)); for (let q = a; q <= b; q++) { const x = ((q % w) + w) % w, d = -K[x] * sy * X + cy * Y + S[x] * sy * Z; if (d > cut) { const q = Math.acos(min(1, d)) / rr; rows[y * w + x] = min(rows[y * w + x], q * q * (2 - q * q)); } } } if (++k % 30 === 0) yield; }
+      yield* normals(g, w, h, rows, 1.5); });
+    T.ball = later(w, h, { data: 1 }, function* (c) { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.fillRect(0, h * .455, w, h * .09); for (const x of [0, w / 2, w]) { c.save(); c.translate(x, h * .245); c.beginPath(); c.ellipse(0, 0, 13, 9, 0, 0, TAU); c.fill(); c.restore(); } for (const x of [w / 4, w * 3 / 4]) { c.beginPath(); c.ellipse(x, h * .755, 13, 9, 0, 0, TAU); c.fill(); } }); }
   T.blob = new THREE.CanvasTexture(canvas(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.45, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }));
 
   // ---------- materials ----------
@@ -151,8 +180,10 @@ window.PutterGarden = function (THREE, S, E) {
     felt: plain({ map: T.felt, vertexColors: true }), sand: std({ map: T.sand, normalMap: T.rake, roughness: 1, vertexColors: true }),
     water: std({ color: new THREE.Color('#4fc3e0').convertSRGBToLinear(), normalMap: T.water, roughness: .1, transparent: true, opacity: .62 }),
     wall: std({ map: T.stone, normalMap: T.stoneN, roughness: .92, vertexColors: true }), lawn: plain({ map: T.lawn, vertexColors: true }),
-    cup: new THREE.MeshBasicMaterial({ color: '#0d120f' }), paint: std({ vertexColors: true, roughness: .9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
+    cup: new THREE.MeshBasicMaterial({ color: '#0d120f' }), paint: std({ vertexColors: true, roughness: .9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
+    sky: new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }), cloud: std({ vertexColors: true, roughness: 1, fog: false, emissive: '#b9cfe2', emissiveIntensity: .5 })
   };
+  MAT.sky.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\ngl_Position.z=gl_Position.w;'); };
   MAT.wall.normalScale.set(1.1, 1.1); MAT.sand.normalScale.set(.8, .8); MAT.water.normalScale.set(.55, .55); MAT.sand.envMapIntensity = MAT.wall.envMapIntensity = .6; MAT.soft.envMapIntensity = .7; MAT.water.envMapIntensity = 1.3;
   MAT.solid.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float rg;varying float vRg;varying vec3 vGp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRg=rg;vGp=position;');
@@ -187,13 +218,13 @@ window.PutterGarden = function (THREE, S, E) {
   const lines = (a, b, step, extra) => { let L = [a, b]; const n = max(1, Math.round((b - a) / step)); for (const e of extra) if (e > a + 1e-3 && e < b - 1e-3 && !L.some((q) => near(q, e))) L.push(e); const fixed = L.slice(); for (let i = 1; i < n; i++) { const v = a + (b - a) * i / n; if (!fixed.some((q) => abs(q - v) < step * .4)) L.push(v); } return L.sort((p, q) => p - q); };
   const FELT = '#35b06e', inside = (p, x, z) => x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1;
 
-  function course(H, th, G) {
+  function* course(H, th, G) {
     const felt = [], sand = [], pond = [], water = [], paint = [], wallQ = [], ovs = H.P.filter((p) => p.ov), step = low ? .22 : .12, CX = H.cup[0], CZ = H.cup[1], CS = .23;
     const green = (x, z, h) => { const stripe = (floor((z + 40) / .5) & 1) ? 1.045 : .955, d = wallDist(H, x, z); return stripe * lerp(.52, 1, smooth(-.02, .17, d)) * (1 + .05 * h); };
     const chevron = (x, y, z, dx, dz, w, col) => { const l = lin(col), q = { P: [], N: [], K: [], U: [], I: [] }, t = .075, sx = -dz, sz = dx; for (const s of [-1, 1]) { const v = q.P.length / 3; for (const [a, b] of [[0, 0], [s * w, -w * .62], [s * w, -w * .62 - t * 1.25], [0, -t * 1.25]]) { const X = x + sx * a + dx * b, Z = z + sz * a + dz * b; q.P.push(X, y(X, Z) + .0025, Z); q.N.push(0, 1, 0); q.K.push(...l); q.U.push(0, 0); } if (s < 0) q.I.push(v, v + 1, v + 2, v, v + 2, v + 3); else q.I.push(v, v + 2, v + 1, v, v + 3, v + 2); } paint.push(q); };
     const quad = (list, p, k, n, uv) => { const q = { P: [], N: [], K: [], U: [], I: [0, 1, 2, 0, 2, 3] }; p.forEach((a, i) => { q.P.push(...a); q.N.push(...n); q.K.push(k[i], k[i], k[i]); q.U.push(...uv[i]); }); list.push(q); };
     for (const p of H.P) {
-      if (p.ov) continue; const y = (x, z) => pieceTop(p, x, z);
+      if (p.ov) continue; yield; const y = (x, z) => pieceTop(p, x, z);
       // the walls down to the ground, darker where they meet it. A side joined to another piece just as high is left out
       const side = (ax, az, bx, bz, nx, nz) => {
         const other = [0, .5, 1].every((t) => { const X = lerp(ax, bx, clamp(t, .01, .99)) + nx * .02, Z = lerp(az, bz, clamp(t, .01, .99)) + nz * .02; return H.P.some((q) => q !== p && !q.ov && inside(q, X, Z) && pieceTop(q, X, Z) >= y(clamp(X, p.x0, p.x1), clamp(Z, p.z0, p.z1)) - .005); }); if (other) return;
@@ -208,7 +239,7 @@ window.PutterGarden = function (THREE, S, E) {
           else box([C.stone, C.stone2, C.stone3][i % 3], X - (nz ? l : .07), GY + .1, Z - (nz ? .07 : l), X + (nz ? l : .07), ha + .045, Z + (nz ? .07 : l), .022, { r: .9, s: 2 });
         }
       };
-      side(p.x1, p.z0, p.x0, p.z0, 0, -1); side(p.x0, p.z1, p.x1, p.z1, 0, 1); side(p.x0, p.z0, p.x0, p.z1, -1, 0); side(p.x1, p.z1, p.x1, p.z0, 1, 0);
+      side(p.x1, p.z0, p.x0, p.z0, 0, -1); side(p.x0, p.z1, p.x1, p.z1, 0, 1); side(p.x0, p.z0, p.x0, p.z1, -1, 0); side(p.x1, p.z1, p.x1, p.z0, 1, 0); yield;
       if (p.t === 'w') { basin(p.x0, p.z0, p.x1, p.z1, p.h0 - .03, .12, 1); continue; }
       const cup = inside(p, CX, CZ), ex = [p.x0 + .1, p.x0 + .2, p.x1 - .1, p.x1 - .2], ez = [p.z0 + .1, p.z1 - .1], here = ovs.filter((o) => o.x0 < p.x1 && o.x1 > p.x0 && o.z0 < p.z1 && o.z1 > p.z0); for (const o of here) { ex.unshift(o.x0, o.x1); ez.unshift(o.z0, o.z1); } if (cup) { ex.unshift(CX - CS, CX + CS); ez.unshift(CZ - CS, CZ + CS); }
       for (const b of H.B) if (inside(p, b.x, b.z)) { ex.push(b.x - b.r - .05, b.x, b.x + b.r + .05); ez.push(b.z - b.r - .05, b.z, b.z + b.r + .05); } for (const w of H.W) if (near(w.ax, w.bx)) { ex.push(w.ax - .06, w.ax + .06, w.ax + .2, w.ax - .2); }
@@ -222,7 +253,7 @@ window.PutterGarden = function (THREE, S, E) {
     }
     // bunkers and ponds cut into the felt
     for (const o of ovs) {
-      const h = pieceTop(o, o.x0, o.z0), host = H.P.find((p) => !p.ov && inside(p, (o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2)) || o, open = { w: !near(o.x0, host.x0), e: !near(o.x1, host.x1), s: !near(o.z0, host.z0), n: !near(o.z1, host.z1) };
+      yield; const h = pieceTop(o, o.x0, o.z0), host = H.P.find((p) => !p.ov && inside(p, (o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2)) || o, open = { w: !near(o.x0, host.x0), e: !near(o.x1, host.x1), s: !near(o.z0, host.z0), n: !near(o.z1, host.z1) };
       if (o.t === 'w') { basin(o.x0, o.z0, o.x1, o.z1, h - .03, .15, 0, open, h); continue; }
       const ed = (x, z) => min(open.w ? x - o.x0 : 9, open.e ? o.x1 - x : 9, open.s ? z - o.z0 : 9, open.n ? o.z1 - z : 9), y = (x, z) => h - .017 * (1 - smooth(0, .09, ed(x, z))) - .004 + .004 * sin(x * 7 + z * 3) * sin(z * 5);
       sand.push(sheet(lines(o.x0, o.x1, step, [o.x0 + .04, o.x0 + .09, o.x1 - .04, o.x1 - .09]), lines(o.z0, o.z1, step, [o.z0 + .04, o.z0 + .09, o.z1 - .04, o.z1 - .09]), y, '#ffffff', (x, z) => lerp(.72, 1, smooth(0, .07, ed(x, z))) * lerp(.72, 1, smooth(-.02, .12, wallDist(H, x, z))), null, null, .55));
@@ -242,7 +273,7 @@ window.PutterGarden = function (THREE, S, E) {
     const cap = (() => { const w = .05, h = .034, r = .024, n = low ? 1 : 3, o = []; for (const [sx, sy, a] of [[1, -1, -PI / 2], [1, 1, 0], [-1, 1, PI / 2], [-1, -1, PI]]) for (let i = 0; i <= n; i++) { const t = a + i / n * PI / 2; o.push([sx * (w - r) + cos(t) * r, sy * (h - r) + sin(t) * r, cos(t), sin(t)]); } return o; })();
     const board = S.barSec(.078, .2, .008), posts = new Map();
     for (const w of H.W) {
-      const L = hypot(w.bx - w.ax, w.bz - w.az); if (L < .01 || w.hid) continue; const n = max(1, Math.round(L / .6)), sd = [-(w.bz - w.az) / L, 0, (w.bx - w.ax) / L], at = (t, d) => [lerp(w.ax, w.bx, t), lerp(w.ya, w.yb, t) + d, lerp(w.az, w.bz, t)], fy = min(w.ya, w.yb) - RAIL_H;
+      yield; const L = hypot(w.bx - w.ax, w.bz - w.az); if (L < .01 || w.hid) continue; const n = max(1, Math.round(L / .6)), sd = [-(w.bz - w.az) / L, 0, (w.bx - w.ax) / L], at = (t, d) => [lerp(w.ax, w.bx, t), lerp(w.ya, w.yb, t) + d, lerp(w.az, w.bz, t)], fy = min(w.ya, w.yb) - RAIL_H;
       for (let i = 0; i < n; i++) { const g0 = .003 / L; add(mix(th.a, i % 2 ? '#ffffff' : '#000000', i % 2 ? .1 : .03), (g) => S.sweep(g, [at(i / n + g0, -.155), at((i + 1) / n - g0, -.155)], board, { side: sd }), { y0: fy - .07, k: .3 }); }
       add(mix(th.a, '#2a2030', .45), (g) => S.sweep(g, [at(0, -.155), at(1, -.155)], S.barSec(.066, .19, .004), { side: sd }), { y0: fy - .07, k: .3 });   // behind the gaps between the boards
       add(C.cream, (g) => S.sweep(g, [at(0, -.034), at(1, -.034)], cap, { side: sd }), { k: 0, r: .36 });
@@ -250,7 +281,7 @@ window.PutterGarden = function (THREE, S, E) {
     }
     for (const [x, z, y] of posts.values()) { lathe(C.cream, [[.056, GY - .02 - y], [.058, -.23], [.052, -.2], [.052, -.02], [.06, 0], [.056, .016], [.024, .024]], 14, x, y, z, { r: .36 }); ball(th.b, .05, x, y + .058, z, 14, { k: 0, r: .3 }); }
     // ---- loops
-    for (const L of H.L) { loop(L); for (let i = 0; i < 3; i++) chevron(L.x - L.dx * (.42 + i * .42), (x, z) => surfAt(H, x, z), L.z - L.dz * (.42 + i * .42), L.dx, L.dz, .17, '#ffe08a'); }
+    yield; for (const L of H.L) { loop(L); for (let i = 0; i < 3; i++) chevron(L.x - L.dx * (.42 + i * .42), (x, z) => surfAt(H, x, z), L.z - L.dz * (.42 + i * .42), L.dx, L.dz, .17, '#ffe08a'); }
     // ---- a slanted rail cuts off a corner: a flower bed in the part no ball can reach
     for (const w of H.W) if (!near(w.ax, w.bx) && !near(w.az, w.bz)) {
       const q = [[w.ax, w.bz], [w.bx, w.az]].find(([x, z]) => H.P.some((p) => (near(x, p.x0) || near(x, p.x1)) && (near(z, p.z0) || near(z, p.z1))) && !surfIn(H, x + (x - (w.ax + w.bx) / 2) * .2, z + (z - (w.az + w.bz) / 2) * .2)); if (!q) continue;
@@ -272,7 +303,7 @@ window.PutterGarden = function (THREE, S, E) {
     lathe(C.white, [[CUP_R + .016, .0008, 1], [CUP_R + .016, .003], [CUP_R + .004, .0045], [CUP_R - .004, 0], [CUP_R - .006, -.03]], 36, CX, H.cupY, CZ, { k: 0, r: .4 });
     { add('#ffffff', (q) => { const n = low ? 18 : 32, dep = [-.02, -.09, -.18, -.285]; q.S = []; for (let i = 0; i <= n; i++) { const a = i / n * TAU; dep.forEach((d, j) => { q.v(CX + sin(a) * (CUP_R - .006), H.cupY + d, CZ + cos(a) * (CUP_R - .006), -sin(a), .25, -cos(a)); q.S.push([.95, .6, .32, .16][j]); }); } for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { const v = i * 4 + j; q.q(v, v + 4, v + 5, v + 1); } const c = q.v(CX, H.cupY - .285, CZ, 0, 1, 0), o = q.n; q.S.push(.14); for (let i = 0; i <= n; i++) { q.v(CX + sin(i / n * TAU) * CUP_R, H.cupY - .285, CZ + cos(i / n * TAU) * CUP_R, 0, 1, 0); q.S.push(.1); } for (let i = 0; i < n; i++) q.t(c, o + i, o + i + 1); }, { k: 0, r: .6 }); }
     // ---- meshes
-    G.add(flat(felt, MAT.felt)); if (sand.length) G.add(flat(sand, MAT.sand)); if (paint.length) G.add(flat(paint, MAT.paint)); if (wallQ.length) { const m = flat(wallQ, MAT.wall); m.castShadow = true; G.add(m); }
+    yield; G.add(flat(felt, MAT.felt)); if (sand.length) G.add(flat(sand, MAT.sand)); if (paint.length) G.add(flat(paint, MAT.paint)); if (wallQ.length) { const m = flat(wallQ, MAT.wall); m.castShadow = true; G.add(m); }
     if (pond.length) { G.add(flat(pond.map((p) => p.s), MAT.paint)); const m = flat(water, MAT.water); m.geometry.deleteAttribute('color'); G.add(m); }
   }
 
@@ -322,10 +353,9 @@ window.PutterGarden = function (THREE, S, E) {
     for (const s of [-.28, .28]) rod(C.blue, P(mid + s, 0, ty), P(mid + s, 0, cy + rr + .02), .016, 6, f);
   }
   // lily pads with a flower or two, and a duck if there is room
-  let ducks = [];
   function lilies(x0, z0, x1, z1, wy, rs, G) {
     const n = max(2, Math.round((x1 - x0) * (z1 - z0) * 2.2)), used = []; const w = x1 - x0, l = z1 - z0;
-    if (min(w, l) > .55) { const X = lerp(x0, x1, .5), Z = lerp(z0, z1, .62), m = alone(() => duck(), -9); m.position.set(X, wy, Z); G.add(m); ducks.push({ m, x: X, z: Z, y: wy, rx: max(0, w / 2 - .3), rz: max(0, l * .3 - .25), p: rs() * 6 }); used.push([X, Z, .3]); }
+    if (min(w, l) > .55) { const X = lerp(x0, x1, .5), Z = lerp(z0, z1, .62), m = alone(() => duck(), -9); m.position.set(X, wy, Z); G.add(m); B.ducks.push({ m, x: X, z: Z, y: wy, rx: max(0, w / 2 - .3), rz: max(0, l * .3 - .25), p: rs() * 6 }); used.push([X, Z, .3]); }
     for (let i = 0; i < n * 4 && used.length < n + 1; i++) { const r = .055 + rs() * .05, X = lerp(x0 + .1 + r, x1 - .1 - r, rs()), Z = lerp(z0 + .1 + r, z1 - .1 - r, rs()); if (used.some((q) => hypot(X - q[0], Z - q[1]) < q[2] * .7 + r + .02)) continue; used.push([X, Z, r]); const a = rs() * TAU, m = low ? 7 : 14;
       add([C.leaf2, C.green, C.leaf3][i % 3], (g) => { const c = g.v(X, wy + .004, Z, 0, 1, 0), s = g.n; for (let j = 0; j <= m; j++) { const t = a + .28 + j / m * (TAU - .5); g.v(X + cos(t) * r, wy + .006, Z - sin(t) * r, cos(t) * .2, 1, -sin(t) * .2); } for (let j = 0; j < m; j++) g.t(c, s + j, s + j + 1); }, { k: 0, r: .5 });
       if (i % 3 === 0) { for (let j = 0; j < 6; j++) { const t = j / 6 * TAU; ball(j % 2 ? '#ffd3e0' : C.white, .017, X + cos(t) * .02, wy + .022, Z + sin(t) * .02, 6, { k: 0 }, 1.3); } ball(C.gold, .012, X, wy + .035, Z, 6, { k: 0 }); } }
@@ -484,7 +514,7 @@ window.PutterGarden = function (THREE, S, E) {
 
   // ---------- the people: turned wooden pegs. They watch the ball, and hop when one goes in ----------
   const DOLLS = [[C.blue, '#7a4a2c', 0], [C.red, '#2f2622', 1], [C.yellow, '#c9743a', 2], [C.purple, '#efd27a', 1], [C.teal, '#5a3524', 2]], SKIN = ['#f3cfa4', '#b87a4e', '#e4b184', '#8a5636', '#f6d9b6'];
-  const dollG = []; let dolls = [], cheer = 0;
+  const dollG = []; let cheer = 0;
   function doll(i) {
     return dollG[i] || (dollG[i] = alone(() => {
       const [a, hair, kind] = DOLLS[i], sk = SKIN[i], o = { r: .34 }; lathe(a, [[.12, 0], [.135, .015], [.13, .05], [.112, .2], [.085, .3], [.05, .345]], 20, 0, 0, 0, o); lathe(C.cream, [[.137, .03], [.138, .045], [.134, .06]], 20, 0, 0, 0, o); lathe(C.cream, [[.093, .275], [.09, .296], [.078, .318]], 20, 0, 0, 0, o); ball(sk, .1, 0, .43, 0, 20, { k: 0, r: .4 });
@@ -510,35 +540,110 @@ window.PutterGarden = function (THREE, S, E) {
   }
 
   // ---------- the world round every hole: sky, hills, clouds and far trees ----------
-  const HORIZON = '#d6ecf2', world = new THREE.Group(), LAWN = '#93c866';
-  {
+  // Things are drawn from the front to the back, so that nothing is painted and then covered: the hole and what stands round it, the far hills,
+  // the lawn, and the sky last of all, as far away as anything can be
+  const HORIZON = '#d6ecf2', world = new THREE.Group(), LAWN = '#93c866', LATER = { far: 2, lawn: 5, sky: 10 };
+  function* worldRound() {
     const g = new THREE.SphereGeometry(400, 24, 16), q = g.attributes.position, K = [], a = lin(HORIZON), b = lin('#86c6f0'), c = lin('#4a9ee2'); for (let i = 0; i < q.count; i++) { const y = q.getY(i) / 400, t = smooth(0, .3, y), u = smooth(.2, .95, y); for (let j = 0; j < 3; j++) K.push(lerp(lerp(a[j], b[j], t), c[j], u)); } g.setAttribute('color', new THREE.Float32BufferAttribute(K, 3));
-    const sky = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false })); sky.renderOrder = -1; world.add(sky);
+    const sky = new THREE.Mesh(g, MAT.sky); sky.renderOrder = LATER.sky; world.add(sky); yield;
     // the light the shiny things show: this sky, a pale lawn and a bright patch where the sun is
     const es = new THREE.Scene(), sg = g.clone(), fl = new THREE.Mesh(new THREE.CircleGeometry(300, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color('#aab38c').convertSRGBToLinear() })), sn = new THREE.Mesh(new THREE.SphereGeometry(26, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(9, 8, 6) })); sn.position.set(120, 210, -90); fl.rotation.x = -PI / 2; fl.position.y = -6; es.add(new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })), fl, sn);
-    const pm = new THREE.PMREMGenerator(renderer), tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; scene.environment = pm.fromScene(es, .03, .1, 900).texture; renderer.toneMapping = tm; pm.dispose(); sg.dispose();
-    const r = seeded(31), was = parts; parts = [];
+    const pm = new THREE.PMREMGenerator(renderer), tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; scene.environment = pm.fromScene(es, .03, .1, 900).texture; renderer.toneMapping = tm; pm.dispose(); sg.dispose(); yield;
+    yield* shadersFirst(); yield* pictures();
+    const r = seeded(31); parts = [];
     for (let i = 0; i < 11; i++) { const t = i / 11 * TAU + r() * .3, d = 78 + r() * 46, s = 20 + r() * 20; add(mix([C.leaf3, '#8fbf5e', C.leaf][i % 3], '#cfe6c0', .25), (g2) => { turn(g2, [[1, -.05], [.93, .05], [.74, .16], [.45, .25], [.18, .29], [0, .3]], low ? 20 : 36, {}); g2.move(0, { x: sin(t) * d, y: GY, z: cos(t) * d, sx: s * 1.5, sy: s * (.7 + r() * .5), sz: s }); }, { r: 1, k: 0 }); }
-    for (let i = 0; i < (low ? 40 : 96); i++) { const t = r() * TAU, d = 24 + r() * r() * 48, s = 1.1 + r() * 1.3; stand(sin(t) * d, GY, cos(t) * d, r() * 6, s, () => { const k = r(), n = r() < .5 ? C.leaf2 : C.leaf; if (k < .55) { rod(C.bark, [0, 0, 0], [0, .8, 0], .06, 5, DULL); farPuff(n, .52, 1.15, r); } else if (k < .8) add(C.leaf4, (q2) => { turn(q2, [[.42, .2], [.45, .24], [.2, .9], [0, 1.6]], 8, {}); }, LEAF); else farPuff(k < .92 ? '#f3a9bf' : n, .5, .35, r); }); }
+    yield;
+    for (let i = 0; i < (low ? 40 : 96); i++) { const t = r() * TAU, d = 24 + r() * r() * 48, s = 1.1 + r() * 1.3; stand(sin(t) * d, GY, cos(t) * d, r() * 6, s, () => { const k = r(), n = r() < .5 ? C.leaf2 : C.leaf; if (k < .55) { rod(C.bark, [0, 0, 0], [0, .8, 0], .06, 5, DULL); farPuff(n, .52, 1.15, r); } else if (k < .8) add(C.leaf4, (q2) => { turn(q2, [[.42, .2], [.45, .24], [.2, .9], [0, 1.6]], 8, {}); }, LEAF); else farPuff(k < .92 ? '#f3a9bf' : n, .5, .35, r); }); if (i % 6 === 5) yield; }
     function farPuff(hex, rr, y, r2) { add(hex, (g3) => { const ge = new THREE.IcosahedronGeometry(rr, 1), p = ge.attributes.position; for (let i = 0; i < p.count; i++) { g3.v(p.getX(i), y + p.getY(i) * .95, p.getZ(i), p.getX(i), p.getY(i), p.getZ(i)); if (i % 3 === 2) g3.t(i - 2, i - 1, i); } ge.dispose(); g3.soft(0); r2(); }, LEAF); }
-    const far = mesh(parts, MAT.solid, GY); far.castShadow = far.receiveShadow = false; world.add(far); parts = [];
-    for (let i = 0; i < 9; i++) { const t = i / 9 * TAU + r() * .4, d = 120 + r() * 60, y = 34 + r() * 26, s = 5 + r() * 4; for (let j = 0; j < 4; j++) { const st = parts.length; farPuff('#ffffff', s * (.62 + r() * .5), 0, r); parts[st].o = { r: 1, k: 0 }; parts[st].g.move(0, { x: sin(t) * d + cos(t) * (j - 1.5) * s * 1.05, y: y + (j === 1 || j === 2 ? s * .25 : 0), z: cos(t) * d - sin(t) * (j - 1.5) * s * 1.05, sy: .72 }); } }
-    const sky2 = mesh(parts, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false, emissive: '#b9cfe2', emissiveIntensity: .5 }), -99); sky2.castShadow = sky2.receiveShadow = false; world.add(sky2); parts = was;
+    const far = yield* meshing(parts, MAT.solid, GY); far.castShadow = far.receiveShadow = false; far.renderOrder = LATER.far; world.add(far); parts = [];
+    for (let i = 0; i < 9; i++) { const t = i / 9 * TAU + r() * .4, d = 120 + r() * 60, y = 34 + r() * 26, s = 5 + r() * 4; for (let j = 0; j < 4; j++) { const st = parts.length; farPuff('#ffffff', s * (.62 + r() * .5), 0, r); parts[st].o = { r: 1, k: 0 }; parts[st].g.move(0, { x: sin(t) * d + cos(t) * (j - 1.5) * s * 1.05, y: y + (j === 1 || j === 2 ? s * .25 : 0), z: cos(t) * d - sin(t) * (j - 1.5) * s * 1.05, sy: .72 }); } yield; }
+    const clouds = yield* meshing(parts, MAT.cloud, -99); clouds.castShadow = clouds.receiveShadow = false; clouds.renderOrder = LATER.far; world.add(clouds); parts = []; yield;
     // the lawn: close squares near the course for soft patches of colour, one wide ring out to the hills
-    const xs = [-420, -160, -60], N = low ? 24 : 44; for (let i = 0; i <= N; i++) xs.push(lerp(-30, 30, i / N)); xs.push(60, 160, 420); const lawn = flat([sheet(xs, xs, () => GY, LAWN, (x, z) => 1 + .07 * sin(x * .31 + 1) * sin(z * .27) + .05 * sin(x * .83 + z * .6) + .03 * sin(x * 1.9 - z * 1.3), null, null, 2.4)], MAT.lawn); world.add(lawn);
+    const xs = [-420, -160, -60], N = low ? 24 : 44; for (let i = 0; i <= N; i++) xs.push(lerp(-30, 30, i / N)); xs.push(60, 160, 420); const lawn = flat([sheet(xs, xs, () => GY, LAWN, (x, z) => 1 + .07 * sin(x * .31 + 1) * sin(z * .27) + .05 * sin(x * .83 + z * .6) + .03 * sin(x * 1.9 - z * 1.3), null, null, 2.4)], MAT.lawn); lawn.renderOrder = LATER.lawn; world.add(lawn);
+  }
+
+  function* pictures() { for (const [t, draw] of paints) { yield* draw(); t.needsUpdate = true; yield; } }
+
+  // ---------- shaders ----------
+  // The graphics chip takes a while over each of the couple of dozen shaders, so all of them are asked for before anything else is made, and it
+  // works through them meanwhile. three.js itself waits for each one as it asks, so here it is told that there is nothing to wait for yet (0
+  // uniforms) and looks properly the first time one is used. A shader that isn't on the list is only made later. The copies of the materials are
+  // kept, because three.js throws a shader away with the last material that used it: the flag's used to be made again on every hole.
+  let camera = null, more = [], hurry = false; const programs = [], kept = [];
+  function* shadersFirst() {
+    const gl = renderer.getContext(), ask = gl.getProgramParameter, pic = std({ map: T.blob }); let asking = false; pic.map = T.felt; const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.BackSide }), some = { isLight: true, castShadow: true, layers: { test: () => true }, color: new THREE.Color(), intensity: 0, distance: 0 };
+    const list = [...Object.values(MAT), pic, drops.material, ...more, depth].map((m) => (m.isMaterial ? [m] : m)); // [material, many copies in one mesh]
+    for (const [m0, many] of list) {
+      const m = m0.clone(), o = { material: m, isInstancedMesh: !!many || m0 === drops.material, instanceColor: m0 === drops.material ? drops.instanceColor : null, geometry: { attributes: { color: { itemSize: 3 } } }, receiveShadow: true }, was = new Set(renderer.info.programs), check = renderer.debug.checkShaderErrors, real = m0 !== depth, dot = real ? null : new THREE.WebGLRenderTarget(1, 1); if (dot) renderer.setRenderTarget(dot);   // (shadows go into a picture of their own, when three.js knows that some light makes them but not yet what kind)
+      if (m0.hasOwnProperty('onBeforeCompile')) m.onBeforeCompile = m0.onBeforeCompile; if (m0.hasOwnProperty('customProgramCacheKey')) m.customProgramCacheKey = m0.customProgramCacheKey; kept.push(m); asking = true;
+      gl.getProgramParameter = (p, n) => (n === gl.ACTIVE_UNIFORMS ? 0 : ask.call(gl, p, n)); renderer.debug.checkShaderErrors = false;
+      try { renderer.compile({ isScene: real, environment: scene.environment, fog: scene.fog, traverseVisible: (fn) => (real ? scene.traverseVisible(fn) : fn(some)), traverse: (fn) => fn(o) }, camera); } finally { asking = false; delete gl.getProgramParameter; renderer.debug.checkShaderErrors = check; if (dot) { renderer.setRenderTarget(null); dot.dispose(); } }
+      for (const p of renderer.info.programs) if (!was.has(p)) {
+        const none = p.getUniforms(), U = none.constructor; let u = null; programs.push(p);
+        p.getUniforms = () => { if (asking) return none; if (!u) { if (!gl.getProgramParameter(p.program, gl.LINK_STATUS) && !gl.isContextLost()) console.error('Shader:', gl.getProgramInfoLog(p.program)); u = new U(gl, p.program); } return u; };
+      }
+      yield;
+    }
+  }
+  const linked = () => { const gl = renderer.getContext(), par = gl.getExtension('KHR_parallel_shader_compile'); return !par || gl.isContextLost() || programs.every((p) => !p.program || gl.getProgramParameter(p.program, par.COMPLETION_STATUS_KHR)); };
+  // The very first hole: everything in the picture is drawn once into a single dot, a few things at a time, so that the graphics card has it all
+  // before there is anything to see. Then the first whole picture is as quick as any other
+  function* first(h) {
+    const gl = renderer.getContext(), till = performance.now() + 6000, sm = renderer.shadowMap, marks = [], G = h.group; while (!hurry && !linked() && performance.now() < till) yield 'wait';
+    if (hurry) return; const behind = (n) => { while (marks.length && (gl.isContextLost() || gl.getSyncParameter(marks[0], gl.SYNC_STATUS) === gl.SIGNALED)) gl.deleteSync(marks.shift()); return !hurry && marks.length > n; };
+    for (const [t] of paints) { renderer.initTexture(t); yield; }
+    let list = []; scene.add(G); world.position.copy(h.at); scene.traverse((o) => { if (o.isMesh && o.parent.visible) list.push([o, o.visible, o.frustumCulled, o.count]); }); const all = list; list = list.map((q) => q[0]).sort((a, b) => a.material.id - b.material.id); G.visible = world.visible = false;
+    try {
+      for (let i = 0; i < list.length && !hurry;) {
+        while (behind(1)) yield 'wait'; const some = [], seen = new Set(); let v = 0;
+        while (i < list.length && some.length < 12 && v < 4e4 && (seen.has(list[i].material) || seen.size < 3)) { const o = list[i++]; seen.add(o.material); some.push(o); v += o.geometry.attributes.position.count; }
+        for (const [o] of all) o.visible = false; for (const o of some) { o.visible = true; o.frustumCulled = false; if (o.isInstancedMesh && !o.count) o.count = 1; }
+        G.visible = world.visible = true; sm.autoUpdate = !marks.any; marks.any = 1; renderer.setScissor(0, 0, 1, 1); renderer.setScissorTest(true);
+        try { renderer.render(scene, camera); if (gl.fenceSync) marks.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)); gl.flush(); }
+        finally { renderer.setScissorTest(false); sm.autoUpdate = true; for (const [o, on, cull, n] of all) { o.visible = on; o.frustumCulled = cull; if (o.isInstancedMesh) o.count = n; } }
+        yield;
+      }
+      while (behind(0)) yield 'wait';
+    } finally { G.visible = world.visible = true; scene.remove(G); for (const q of marks) gl.deleteSync(q); }
+  }
+
+  // ---------- soft shadows the quick way ----------
+  // three.js looks up sixteen dots of the shadow picture for each dot on the screen and blends them. A graphics card can look up four at once and
+  // blend them itself, if it is given how far things are as a depth picture: the same blend from four looks. (Only where the browser has WebGL 2.)
+  if (renderer.capabilities.isWebGL2 && renderer.shadowMap.type === THREE.PCFSoftShadowMap && renderer.properties) {
+    const X = THREE.ShaderChunk, was = X.shadowmap_pars_fragment, one = 'uniform sampler2D directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];', end = 'float getShadow( sampler2D shadowMap,';
+    if (was.includes(one) && was.includes(end)) {
+      X.shadowmap_pars_fragment = was.replace(one, 'uniform highp sampler2DShadow directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];').replace(end, `float getShadow( highp sampler2DShadow shadowMap, vec2 shadowMapSize, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+        shadowCoord.xyz /= shadowCoord.w; shadowCoord.z += shadowBias; if ( any( lessThan( shadowCoord.xyz, vec3( 0. ) ) ) || any( greaterThan( shadowCoord.xyz, vec3( 1. ) ) ) ) return 1.;
+        vec2 px = 1. / shadowMapSize, f = fract( shadowCoord.xy * shadowMapSize + .5 ), uv = shadowCoord.xy - f * px, wa = 2. - f, wb = 1. + f, a = uv + px * ( 1. / wa - 1. ), b = uv + px * ( 1. + f / wb );
+        return ( wa.x * wa.y * texture( shadowMap, vec3( a, shadowCoord.z ) ) + wb.x * wa.y * texture( shadowMap, vec3( b.x, a.y, shadowCoord.z ) ) + wa.x * wb.y * texture( shadowMap, vec3( a.x, b.y, shadowCoord.z ) ) + wb.x * wb.y * texture( shadowMap, vec3( b, shadowCoord.z ) ) ) / 9.;
+      }
+      ` + end);
+      const gl = renderer.getContext(); let set = null;
+      // (the picture in colour that three.js makes with it is never looked at: taking it off gives 16 MB back)
+      const noColour = (map) => { const to = renderer.getRenderTarget(), had = map.texture; map.texture = map.colour; renderer.setRenderTarget(map); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, null, 0); renderer.setRenderTarget(to); gl.deleteTexture(renderer.properties.get(map.colour).__webglTexture); map.texture = had; };
+      const depthToo = () => { const sm = renderer.shadowMap, draw = sm.render; sm.render = (lights, sc, cam) => {
+        const S = lights.length === 1 && lights[0].isDirectionalLight ? lights[0].shadow : null; if (!S) return draw.call(sm, lights, sc, cam);
+        if (!S.map) { const { x, y } = S.mapSize; S.map = new THREE.WebGLRenderTarget(x, y, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat }); S.camera.updateProjectionMatrix(); S.map.depthTexture = new THREE.DepthTexture(x, y, THREE.UnsignedIntType, undefined, undefined, undefined, THREE.LinearFilter, THREE.LinearFilter); S.map.colour = S.map.texture; }
+        S.map.texture = S.map.colour; draw.call(sm, lights, sc, cam); S.map.texture = S.map.depthTexture;
+        const t = renderer.properties.get(S.map.depthTexture).__webglTexture; if (t && t !== set) { set = t; renderer.state.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); renderer.state.unbindTexture(); noColour(S.map); }
+      }; };
+      depthToo(); renderer.domElement.addEventListener('webglcontextrestored', depthToo);   // (three.js starts again with a new shadowMap when the browser gives the graphics card back)
+    }
   }
 
   // ---------- one hole ----------
-  let spin = [], tidy = [], flagM = null, wheelsets = [];
-  function build(H, number) {
-    const name = H.daily ? 'daily' : H.n, th = Object.assign({}, THEME[name] || THEME.daily), G = new THREE.Group(), movers = [], bumps = [], rnd = seeded([...H.n].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) + (H.daily | 0)); parts = []; ducks = []; spin = []; dolls = []; wheelsets = []; cheer = 0; for (const t of tidy) t.dispose(); tidy = [];
+  // cur: the one on show. A hole keeps everything of its own that moves or has to be thrown away with it
+  let cur = null; const NONE = { ducks: [], spin: [], dolls: [], wheels: [], flag: null };
+  const fresh = () => ({ group: null, movers: [], bumps: [], ducks: [], spin: [], dolls: [], wheels: [], tidy: [], flag: null, at: null });
+  function* making(H, number) {
+    const name = H.daily ? 'daily' : H.n, th = Object.assign({}, THEME[name] || THEME.daily), G = B.group = new THREE.Group(), { movers, bumps, spin, dolls, wheels: wheelsets, tidy } = B, rnd = seeded([...H.n].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) + (H.daily | 0)); B.at = new THREE.Vector3(H.cx, 0, H.cz); parts = [];
     if (H.daily) { const K = [C.red, C.blue, C.teal, C.purple, C.orange, C.green, C.pink], L = ['cottage', 'toadhouse', 'windmill', 'lighthouse', 'castle', 'tent', 'blocks'], z = H.bz1; th.a = K[floor(rnd() * K.length)]; th.b = rnd() < .5 ? C.yellow : C.gold; const i = floor(rnd() * L.length), j = (i + 1 + floor(rnd() * (L.length - 1))) % L.length; th.set = [[L[i], 4.6, z * .45, -PI / 2 - .2, 1], [L[j], -5, z * .72, PI / 2 + .2, .9], ['bunting', -2.2, z + 1.3, 2.2, z + 1.3]]; }
-    course(H, th, G); const onCourse = parts; parts = [];
-    world.position.set(H.cx, 0, H.cz);
+    yield* course(H, th, G); const onCourse = parts; parts = []; yield;
     // ---- what stands round it. `busy` holds circles nothing else may stand in
     const busy = [], clear = (x, z, r) => H.P.every((p) => hypot(max(p.x0 - x, 0, x - p.x1), max(p.z0 - z, 0, z - p.z1)) > r) && busy.every((b) => hypot(b[0] - x, b[1] - z) > b[2] + r), SIZE = { cottage: 1.25, toadhouse: 1.35, windmill: 1.2, lighthouse: 1.15, castle: 1.9, tent: 1.8, station: 1.9, train: 1.7, beach: 2, hut: .7, blocks: 1.3, books: 1.1, crayons: .7, ring: 1.5, boat: .85, shade: .9, palm: .5, signal: .3, balloons: .4, pinwheel: .3, bucket: .5 };
     for (const [k, x, z, ry, s, ex] of th.set) {
-      if (k === 'fence') { fence(x, z, ry, s); for (let t = 0; t <= 1; t += .25) busy.push([lerp(x, ry, t), lerp(z, s, t), .3]); continue; } if (k === 'bunting') { bunting(x, z, ry, s); busy.push([x, z, .3], [ry, s, .3]); continue; }
+      yield; if (k === 'fence') { fence(x, z, ry, s); for (let t = 0; t <= 1; t += .25) busy.push([lerp(x, ry, t), lerp(z, s, t), .3]); continue; } if (k === 'bunting') { bunting(x, z, ry, s); busy.push([x, z, .3], [ry, s, .3]); continue; }
       let mv = null; stand(x, GY, z, ry || 0, s || 1, () => { mv = TOWN[k](ex); }); busy.push([x, z, (SIZE[k] || 1) * (s || 1)]);
       if (mv && mv.sails) { const m = alone(mv.make), q = mv.sails, c = cos(ry || 0), n = sin(ry || 0); const g = new THREE.Group(); g.position.set(x + (q[0] * c + q[2] * n) * s, GY + q[1] * s, z + (q[2] * c - q[0] * n) * s); g.rotation.y = ry; g.scale.setScalar(s); g.add(m); G.add(g); spin.push([m, k === 'pinwheel' ? 2.2 : .55]); }
     }
@@ -548,36 +653,44 @@ window.PutterGarden = function (THREE, S, E) {
     const bz = H.tee[1] - .55; let west = 9; for (const p of H.P) if (bz >= p.z0 - .5 && bz <= p.z1 + .5) west = min(west, p.x0); const sx = west - .6; G.add(board(H, number, th, sx, bz + .1)); busy.push([sx, bz + .1, .45]);
     const edge = (z) => { let e = 9; for (const p of H.P) if (z > p.z0 - .9 && z < p.z1 + .9) e = min(e, p.x0); return e; }, pathX = (z) => { let s = 0, n = 0; for (let q = -1.6; q <= 1.6; q += .4) { const e = edge(clamp(z + q, H.bz0, H.bz1)); if (e < 9) { s += e; n++; } } return (n ? s / n : 0) - 1.45; };
     { let k = 0; for (let z = H.bz0 - 4; z < H.bz1 + 3; z += .43) { const x = pathX(z) + (k++ % 2 ? .1 : -.1) + (rnd() - .5) * .06, r = .165 + rnd() * .045; if (!clear(x, z, .24)) continue; const n = low ? 7 : 13, a = rnd() * 6, w = [1 + rnd() * .16, .9 + rnd() * .1]; add([C.stone, C.stone3, C.stone2][floor(rnd() * 3)], (g) => { const o = []; for (let i = 0; i < n; i++) { const t = i / n * TAU, q = r * (1 + .07 * sin(t * 3 + a) + .05 * sin(t * 2 - a)); o.push([cos(t) * q * w[0], sin(t) * q * w[1]]); } slab(g, o, S.lying(GY - .01, x, z), .034, .01, 0); }, { r: .95, k: 0 }); busy.push([x, z, .16]); if (k % 2) for (let i = 0; i < 3; i++) { const t = rnd() * TAU; blade(x + cos(t) * (r + .02), z + sin(t) * (r + .02), .05 + rnd() * .05, rnd); } } }
+    yield;
     // people along the path
     { const n = 4, off = floor(rnd() * 5); for (let i = 0; i < n; i++) { const z = lerp(H.tee[1] + 2.4, H.bz1 - .3, (i + rnd() * .5) / n), x = pathX(z) + .62; if (!clear(x, z, .22)) continue; const m = new THREE.Mesh(doll((i + off) % 5), MAT.solid); m.position.set(x, GY, z); m.scale.setScalar(1.15 + rnd() * .3); m.castShadow = m.receiveShadow = true; G.add(m); dolls.push({ m, p: rnd() * 6, a: PI / 2 }); busy.push([x, z, .2]); } }
     // flowers along the foot of the walls
     const outer = (x, z) => H.P.every((p) => !(x > p.x0 - .02 && x < p.x1 + .02 && z > p.z0 - .02 && z < p.z1 + .02));
-    for (const w of H.W) { const L = hypot(w.bx - w.ax, w.bz - w.az), nx = -(w.bz - w.az) / L, nz = (w.bx - w.ax) / L; for (let d = .15; d < L; d += low ? .5 : .3) for (const s of [-1, 1]) { const q = d + (rnd() - .5) * .2, x = lerp(w.ax, w.bx, q / L), z = lerp(w.az, w.bz, q / L), o = .13 + rnd() * .1, X = x + nx * s * o, Z = z + nz * s * o; if (!outer(X, Z) || !outer(x + nx * s * .08, z + nz * s * .08) || rnd() < .22) continue; if (rnd() < .4) flowers(X, Z, .1, low ? 2 : 4, rnd); else for (let i = 0; i < (low ? 3 : 8); i++) blade(X + (rnd() - .5) * .2, Z + (rnd() - .5) * .2, .07 + rnd() * .1, rnd); } }
+    for (const w of H.W) { yield; const L = hypot(w.bx - w.ax, w.bz - w.az), nx = -(w.bz - w.az) / L, nz = (w.bx - w.ax) / L; for (let d = .15; d < L; d += low ? .5 : .3) for (const s of [-1, 1]) { const q = d + (rnd() - .5) * .2, x = lerp(w.ax, w.bx, q / L), z = lerp(w.az, w.bz, q / L), o = .13 + rnd() * .1, X = x + nx * s * o, Z = z + nz * s * o; if (!outer(X, Z) || !outer(x + nx * s * .08, z + nz * s * .08) || rnd() < .22) continue; if (rnd() < .4) flowers(X, Z, .1, low ? 2 : 4, rnd); else for (let i = 0; i < (low ? 3 : 8); i++) blade(X + (rnd() - .5) * .2, Z + (rnd() - .5) * .2, .07 + rnd() * .1, rnd); } }
     // trees, bushes, toadstools and flower patches. Nothing tall right behind the tee, where the camera is
     const dir = Math.atan2(H.cup[0] - H.tee[0], H.cup[1] - H.tee[1]), back = (x, z) => { const X = x - H.tee[0], Z = z - H.tee[1], al = X * sin(dir) + Z * cos(dir), la = X * cos(dir) - Z * sin(dir); return al < 1 && abs(la) < 2.6 - al * .4; };
     const W = H.bx1 - H.bx0, D = H.bz1 - H.bz0, spot = (r, g0, g1) => { for (let i = 0; i < 30; i++) { const a = rnd() * TAU, d = g0 + rnd() * (g1 - g0), x = clamp(H.cx + cos(a) * 99, H.bx0 - d, H.bx1 + d), z = clamp(H.cz + sin(a) * 99, H.bz0 - d, H.bz1 + d), side = rnd() < W / (W + D) * .8, X = side ? H.bx0 - d + rnd() * (W + 2 * d) : x, Z = side ? z : H.bz0 - d + rnd() * (D + 2 * d); if (clear(X, Z, r + g0 * .5)) return [X, Z]; } return null; };
-    for (let i = 0; i < (low ? 16 : 26); i++) { const k = [0, 0, 1, 2, 3, 3, 2][floor(rnd() * 7)], s = .85 + rnd() * .55, p = spot(.75 * s, 2.0, 9); if (!p || back(...p)) continue; stand(p[0], GY, p[1], rnd() * 6, s, () => tree(k, rnd)); busy.push([...p, .55 * s]); }
-    for (let i = 0; i < (low ? 10 : 20); i++) { const s = .7 + rnd() * .5, p = spot(.36 * s, .9, 6); if (!p) continue; stand(p[0], GY, p[1], rnd() * 6, s, () => tree(4, rnd)); busy.push([...p, .34 * s]); }
+    for (let i = 0; i < (low ? 16 : 26); i++) { const k = [0, 0, 1, 2, 3, 3, 2][floor(rnd() * 7)], s = .85 + rnd() * .55, p = spot(.75 * s, 2.0, 9); if (!p || back(...p)) continue; stand(p[0], GY, p[1], rnd() * 6, s, () => tree(k, rnd)); busy.push([...p, .55 * s]); yield; }
+    for (let i = 0; i < (low ? 10 : 20); i++) { const s = .7 + rnd() * .5, p = spot(.36 * s, .9, 6); if (!p) continue; stand(p[0], GY, p[1], rnd() * 6, s, () => tree(4, rnd)); busy.push([...p, .34 * s]); if (i % 4 === 3) yield; }
     for (let i = 0; i < (low ? 8 : 16); i++) { const s = .5 + rnd() * .6, p = spot(.12, .5, 5); if (!p) continue; stand(p[0], GY, p[1], rnd() * 6, s, () => mushroom([C.red, C.orange, C.pink][floor(rnd() * 3)])); busy.push([...p, .12]); }
-    for (let i = 0; i < (low ? 22 : 54); i++) { const p = spot(.1, .35, 6); if (!p) continue; flowers(p[0], p[1], .16 + rnd() * .12, low ? 3 : 7, rnd); } for (let i = 0; i < (low ? 60 : 240); i++) { const p = spot(.02, .2, 6); if (!p) continue; for (let j = 0; j < 4; j++) blade(p[0] + (rnd() - .5) * .08, p[1] + (rnd() - .5) * .08, .05 + rnd() * .07, rnd); }
+    for (let i = 0; i < (low ? 22 : 54); i++) { const p = spot(.1, .35, 6); if (!p) continue; flowers(p[0], p[1], .16 + rnd() * .12, low ? 3 : 7, rnd); if (i % 8 === 7) yield; } for (let i = 0; i < (low ? 60 : 240); i++) { const p = spot(.02, .2, 6); if (!p) continue; for (let j = 0; j < 4; j++) blade(p[0] + (rnd() - .5) * .08, p[1] + (rnd() - .5) * .08, .05 + rnd() * .07, rnd); if (i % 40 === 39) yield; }
     const round = parts; parts = onCourse;
     // ---- flag
     const pole = [[.012, 0], [.012, 1.26], [.012, 1.26]]; const cx = H.cup[0], cz = H.cup[1]; lathe(C.white, pole, 10, cx, H.cupY - .28, cz, { k: 0, r: .3 }); for (let i = 0; i < 3; i++) lathe(th.a, [[.0128, .3 + i * .2], [.0128, .4 + i * .2]], 10, cx, H.cupY - .12, cz, { k: 0, r: .3 }); ball(C.gold, .024, cx, H.cupY + 1.0, cz, 10, { k: 0, r: .25 });
-    flagM = flag(H, number, th); flagM.position.set(cx, H.cupY + .84, cz); G.add(flagM);
+    yield; const flagM = B.flag = flag(H, number, th); flagM.position.set(cx, H.cupY + .84, cz); G.add(flagM); yield;
     // ---- meshes
-    G.add(mesh(parts, MAT.solid, GY), mesh(round.filter((p) => !p.o.soft), MAT.town, GY)); const sf = mesh(round.filter((p) => p.o.soft), MAT.soft, GY); sf.castShadow = false; G.add(sf); parts = [];
+    G.add(yield* meshing(parts, MAT.solid, GY)); yield; G.add(yield* meshing(round.filter((p) => !p.o.soft), MAT.town, GY)); yield; const sf = yield* meshing(round.filter((p) => p.o.soft), MAT.soft, GY); sf.castShadow = false; G.add(sf); parts = []; yield;
     for (const q of H.B) { const g = new THREE.Group(); g.position.set(q.x, q.y, q.z); const post = new THREE.Mesh(toadstool(q.r), bumpMat()); post.castShadow = post.receiveShadow = true; g.add(post); G.add(g); bumps.push({ q, g, post }); tidy.push(post.material); }
     for (const m of H.M) {
-      const g = new THREE.Group(); if (m.k === 'slide') { const len = m.ax ? m.w : m.l, wd = m.ax ? m.l : m.w, e = alone(() => engine(len, wd, th.b === C.gold ? C.blue : th.b, C.red), 0), t = new THREE.Group(); t.rotation.y = m.ax ? 0 : -PI / 2; t.add(e); const wg = alone(() => wheels(wd, C.red)).geometry; for (const x of [-len * .27, len * .27]) { const w = new THREE.Mesh(wg, MAT.solid); w.position.set(x, .07, 0); w.castShadow = true; t.add(w); wheelsets.push({ w, g, ax: m.ax }); } g.add(t); g.position.y = m.y0; }
+      yield; const g = new THREE.Group(); if (m.k === 'slide') { const len = m.ax ? m.w : m.l, wd = m.ax ? m.l : m.w, e = alone(() => engine(len, wd, th.b === C.gold ? C.blue : th.b, C.red), 0), t = new THREE.Group(); t.rotation.y = m.ax ? 0 : -PI / 2; t.add(e); const wg = alone(() => wheels(wd, C.red)).geometry; for (const x of [-len * .27, len * .27]) { const w = new THREE.Mesh(wg, MAT.solid); w.position.set(x, .07, 0); w.castShadow = true; t.add(w); wheelsets.push({ w, g, ax: m.ax }); } g.add(t); g.position.y = m.y0; }
       else if (m.k === 'mill') { g.add(alone(() => millSails(th), -9, MAT.town)); g.position.set(m.x, m.y0 + 1.15, m.z); }
       else { const s = alone(() => spinner(m, th)); g.add(s); g.position.set(m.x, m.y0, m.z); } G.add(g); movers.push({ m, mesh: g });
     }
     G.traverse((o) => { if (o.userData.tex) tidy.push(o.userData.tex, o.material); });
-    return { group: G, movers, bumps };
+    return B;
   }
   const bumpMat = () => { const m = MAT.solid.clone(); m.onBeforeCompile = MAT.solid.onBeforeCompile; m.emissive.set('#ff5a30'); m.emissiveIntensity = 0; return m; };
+  const hole = (H, number) => { const B = fresh(); return job(making(H, number), B); };
+  // puts a hole up in place of the one before. H: the one being played, which may be another copy than the shapes were made from
+  function show(h, H) {
+    if (cur) { scene.remove(cur.group); drop(cur); } cur = h; cheer = 0; h.movers.forEach((v, i) => { v.m = H.M[i]; }); h.bumps.forEach((v, i) => { v.q = H.B[i]; }); world.position.copy(h.at); scene.add(h.group);
+  }
   // a hole that is no longer played: everything but the shapes kept for next time
-  function drop(G) { G.traverse((o) => { if (o.geometry && !Object.values(toads).includes(o.geometry) && !dollG.includes(o.geometry)) o.geometry.dispose(); }); }
+  function drop(h) { const keep = new Set([...Object.values(toads), ...dollG]); if (h.group) h.group.traverse((o) => { if (o.geometry && !keep.has(o.geometry)) o.geometry.dispose(); }); for (const t of h.tidy) t.dispose(); }
+  // stop a job for good; a hole that was in it goes too
+  function stop(j) { if (!j.done) j.gen.return(); if (j.B) drop(j.B); }
 
   // ---------- balls ----------
   const ballG = new THREE.SphereGeometry(R, low ? 24 : 40, low ? 16 : 28), blobG = new THREE.PlaneGeometry(R * 3, R * 3), ax = new THREE.Vector3(), dq = new THREE.Quaternion();
@@ -596,6 +709,7 @@ window.PutterGarden = function (THREE, S, E) {
   let clock = 0; const lastW = new WeakMap();
   function tick(dt, b, playing) {
     eye.value.set(b.x, b.y, b.z, playing ? 1 : 0); clock += dt; time.value = clock; cheer = max(0, cheer - dt * .42);
+    const { flag: flagM, ducks, spin, dolls, wheels: wheelsets } = cur || NONE;
     if (flagM) { const q = flagM.geometry.attributes.position, B = flagM.userData.base; for (let i = 0; i < q.count; i++) { const x = B[i * 3], k = x / .46; q.array[i * 3 + 2] = k * .055 * sin(clock * 5.2 - x * 13); q.array[i * 3 + 1] = B[i * 3 + 1] - k * k * .02 + k * .008 * sin(clock * 4 - x * 9); } q.needsUpdate = true; flagM.rotation.y = -.35 + .22 * sin(clock * .7); }
     for (const d of ducks) { const t = clock * .28 + d.p; d.m.position.set(d.x + sin(t) * d.rx, d.y + .004 * sin(clock * 2.1 + d.p), d.z + cos(t * .7) * d.rz); d.m.rotation.y = Math.atan2(cos(t) * d.rx, -sin(t * .7) * .7 * d.rz) + .1 * sin(clock); d.m.rotation.z = .05 * sin(clock * 1.7 + d.p); }
     for (const [m, s] of spin) m.rotation.z -= dt * s;
@@ -604,5 +718,8 @@ window.PutterGarden = function (THREE, S, E) {
     if (drops.visible) { let any = 0; for (let i = 0; i < DN; i++) { const d = dv[i]; if (d.t > 0) { any = 1; d.t -= dt; d.b -= dt * (d.f ? 4.2 : 9); if (d.f) { d.a *= 1 - dt * .9; d.c *= 1 - dt * .9; d.b = max(d.b, -.9); } d.x += d.a * dt; d.y += d.b * dt; d.z += d.c * dt; } const s = d.t > 0 ? d.s * min(1, d.t * 4) : 0; dp.set(d.x, d.y, d.z); ds.set(s, d.f ? s * .25 : s, d.f ? s * .8 : s); dr.setFromAxisAngle(ax.set(.6, .5, .62), d.r + clock * 7); dm.compose(dp, dr, ds); drops.setMatrixAt(i, dm); } drops.instanceMatrix.needsUpdate = true; if (!any) drops.visible = false; }
   }
   scene.add(world, drops);
-  return { build, drop, light() { low = true; S.hi = false; }, ball: makeBall, paint: paintBall, roll, tick, cheer: hooray, splash, flag: () => flagM, HORIZON, water: T.water, world, MAT, C };
+  return {
+    prepare(cam, mats) { camera = cam; more = mats || []; return job(worldRound()); }, hole, first: (h) => job(first(h)), run, stop, show, drop,
+    light() { low = true; S.hi = false; }, get low() { return low; }, get clock() { return clock; }, ball: makeBall, paint: paintBall, roll, tick, cheer: hooray, splash, flag: () => (cur ? cur.flag : null), HORIZON, water: T.water, world, MAT, C
+  };
 };

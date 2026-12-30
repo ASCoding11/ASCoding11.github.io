@@ -31,14 +31,22 @@ less in that prompt, so never an Abyss answer or a Seafloor find): the same unde
 so on), or one edit away (a letter wrong, missing, extra, or two swapped) for five letters or more with the first
 letter right, or two edits from nine letters typed, each only when exactly one known answer is that close; a list's
 guard names (`q` in its rank data, written by `curate.js apply` from `tools/guard.js`: well-known names one or two
-letters from an answer, like Iceland next to Ireland) are never guessed.
+letters from an answer, like Iceland next to Ireland, and number words like "eighty nine" next to 81) are never
+guessed (`BY_HAND` in `guard.js` holds the few pairs its rules can't find, like "horse racing" next to the equestrian
+events). Two names are only treated as the same thing there when one answer has both as spellings, never through a
+chain of answers: with this many answers a chain joins nearly everything, and Australia was read as Austria.
+
+**A leading "a", "an" or "some"** (December 2026, `noArticle`): "a cat" is read as "cat" at every level, on word prompts
+too. It isn't part of `norm`, because answers start with those words ("A Star Is Born"): what was typed is always
+tried whole first, then without it, and only then by level A, so "a tv" is TV and not ATV. The tools that compare the lists' own answers load the
+game with `articles: false`, which leaves this out: there "A flat" must not become a spelling of "ballet flats".
 
 **C, "Did you mean …?" buttons** (`suggest`, at most two; the player has to press one): known answers one edit away
 (two from seven letters), and one deep answer with the first letter right, one edit away from seven letters typed
 (two from eleven), only when no other deep answer is that close, so a typo of a real deep answer isn't lost;
 pressing it gives the full score. So a slip next to an obscure answer is never turned into a deep score by itself,
-while every way of writing a real answer counts. Word prompts use `norm` only (a word one letter out is a different
-word) and offer familiar words one letter away as buttons; the Brawl uses levels A and B (it has no buttons).
+while every way of writing a real answer counts. Word prompts use `norm` only, less an "a" (a word one letter out is
+a different word) and offer familiar words one letter away as buttons; the Brawl uses levels A and B (it has no buttons).
 
 **The November 2026 expansion** (from 332 prompts and about 18,000 answers to 832 and about 52,000) wrote more
 answers and spellings into the existing lists and put every new list and prompt in the `EXPANSION` section at the
@@ -89,6 +97,21 @@ for another question and run `node tools/plan.js` (it refuses a day without one 
 fourth themed question or a wrong question text); never touch a day that has come, and leave a week before the day
 you change.
 
+**Rewording a question** keeps its position, so change its words in every place at once: the `p(...)` line, its lines in
+`tools/calendar.txt`, and the first line of its curated file when that is a `prompt:` file (`l-<list>@<position>.txt` or
+`p<position>.txt`), or `curate.js apply` refuses. Then run `node tools/plan.js` and `apply`. Leave alone the words of a
+question that is a Mainstream board (`mainstream/boards.js` finds it by its words), was asked in the last 30 days (Past
+dives) or is planned for the coming week. Check the new words both ways: what they let in and what they shut out.
+
+**Taking a question out** means putting a new one in its place, because saved dives and the calendar name questions by
+position. Change its `p(...)` line (new words, a new list) and its calendar lines, write the list's top 20 in
+`prompts.js` or `prompts-2.js` and the rest in `tools/curated/l-<list>.txt`, and delete the curated files that end in
+its old position. When no other question uses the old list, delete that list's line, curated file and bank files too.
+Then run `node tools/handbank.js`, `plan.js` and `apply`. The same dates and Mainstream rules as for rewording hold.
+
+**A letter-count filter** sees the spaces in a name, so "exactly nine letters" has to allow for one (positions 505 and 1405
+to 1407): a plain `^.........$` takes "sea otter", which has eight, and refuses "polar bear", which has nine.
+
 **Before the end of 2027** plan the next year with `node tools/plan.js fill 20280101 20281231 [dates file]`, which
 asks the questions rested longest first (a `later | 1402 1403` line in the dates file names hard ones to leave for
 last; 2027 left out the 67 most specialist ones, which Practice still asks).
@@ -123,6 +146,11 @@ its head is in, or after 6 s without it), then its tails in parallel (`extFull`)
 tail is still loading, the air clock stops and the hint says "Checking the deep answers…" until it is in, so a right
 answer is never called wrong for loading late. The answers are merged after the hand-written list the way `M()`
 does, so the hand-written answers keep their weights.
+
+**After a change with many `[drop]` lines** run `node tools/prune.js`, then `apply`: it takes the dropped names out of the
+bank files themselves, so a phone downloads neither the wrong name nor the line that removes it, and the list accepts
+exactly what it did. Keep the `[drop]` lines (the next full build brings the names back); until then `curate.js check`
+warns that there is nothing to drop, which is fine.
 
 **What people say (`tools/curated/`):** one file per list (`l-<list>.txt`) and per filtered prompt that needs its
 own (`l-<list>@<prompt number>.txt`), in our own words: written with model help and checked line by line against the
@@ -221,12 +249,14 @@ Daily prompts as practice (no streak, no database). 30 seconds of air per prompt
 in progress, so a reload resumes it), `last` (the finished dive, for reopening today's results; both carry `pts` and
 `rs`, each prompt's points and rarity, older saves without `rs` show tiers worked out from the points; both carry
 `picks`, the prompts that dive asked, so a bank update during the day can't change them; older saves without `picks`
-fall back to `picksFor`), `mute`, `room`, `rulesFrom` (below); the name is in `deepword-name` (party.js restores it
+fall back to `picksFor`; a dive finished after midnight in an old tab leaves the newer day's `today` and `last` alone),
+`mute`, `room`, `rulesFrom` (below); the name is in `deepword-name` (party.js restores it
 there). The best depth shown is the deepest Daily dated on or after `RULES_FROM` once there is one, else the stored
 `best`, which still only ever goes up. `RULES_FROM` is the device's first day on the six-value scoring, saved in
 `rulesFrom` the first time the new page runs: that day, or the next one when that day's Daily was already started or
 finished on the old page, so no Daily scored the old way counts, whatever day the update reaches the player.
-Practice serves random prompts and can be paused with Esc.
+Practice serves random prompts and can be paused: the Pause button at the top (`#pauseBtn`, practice only), Esc, or
+leaving the page while a prompt is open (`pauseAway`; not once the answer is up, when no air is used). The Daily never pauses.
 
 **Puffer Party button:** the menu has a Puffer Party group (`#pfGo`) under Blowfish Brawl that saves the name and
 opens `/e63334287a3deaa3/puffer-party/?from=dw`; Puffer Party then shows "‹ Deepword" as its Back pill. Puffer Party
@@ -241,7 +271,7 @@ the host also writes the round state as JSON in `rs` with host number `he`. The 
 highest `he` carrying a valid round state, else whoever joined first (`Net.elect`); it runs the phases (`lobby`,
 `count`, `round`, `reveal`, `over`), picks prompts from `brawlCandidates` (plain categories in round 1, then
 letters, word lengths, letter pairs and rhymes, each with enough answers for the room), fills the room to 4 with
-bots when the box is ticked (bots only say hand-written answers), except in a party launch (party.js's room `p` + 6
+bots when the box is ticked (bots only say hand-written answers, spelled the hand-written way: once a big answer list has loaded, `planBots` picks from `listEntries`, not from the merged entries, whose first spelling can be an obscure one from the list), except in a party launch (party.js's room `p` + 6
 characters, `isPartyRoom`), where the box is unticked and locked with "No bots in party games", the host writes
 `set: {bots: 0}` and adds no bots whatever `set` says, so a party of one waits in the lobby ("Waiting for your party
 to join."), and judges (`judge`: answers matched with levels A and B, in timestamp order, so the first sender keeps
@@ -249,7 +279,11 @@ an answer and later ones are duplicates; blank, invalid or duplicate puffs you, 
 left would pop at once nobody does). Rounds start at 10 s and lose 0.5 s a round down to 6 s. Guests rebuild every
 round state with `cleanRS` (known fields only, ids checked, numbers clamped, the prompt's list must exist and its
 filter must pass `safeRe`), so a new field must be added there too; names and answers are only ever set as text. A
-background tab keeps its node fresh, and if it's the host keeps the rounds moving, with a one-second timer.
+background tab keeps its node fresh, and if it's the host keeps the rounds moving, with a one-second timer. A page picks
+a host and runs the rounds only while it is in touch with the database (`Net.inTouch`: something it sent was answered
+in the last 8 s). Somebody whose phone locks, drops or reloads is in the match for another 15 s (`gone`, `AWAY_MS`): a
+round they miss is one puff, as for anyone. **Leave** writes `bye: 1` just before the entry goes, and that counts at
+once. A new host plans the bots' answers again for a round it takes over (`planBots`). The time in `a` is the sender's own; the host takes it as at most 3 s before the answer reached it (`aAt`).
 Leaderboards hooks: `BackRoomStats.max('depth', …)`, `add('dives', 1)` (finished Daily Dives) and
 `add('brawlwins', 1)`.
 
@@ -295,7 +329,11 @@ data and room state don't depend on any of this.
 near-black navy with two small steps cut from each corner (`--cut`), aqua marks depth and the main buttons, pink the
 current prompt, the points and the send button, and faint scan lines (`#scan`) lie over everything. The menu and the
 results are open pages over the water, with no card. The answer box sits right under the question, so a phone's
-keyboard never covers it.
+keyboard never covers it. With the keyboard up on a phone (`pointer:coarse` only), an upright dive puts
+Quit, the depth, the points and the round buttons in one row, and a sliver (220 px or less, or 300 on an upright
+phone) shows only the prompt, the box and the line under it, so "isn't on the list" and "Did you mean" are always in
+view: `low()` sets the class `.low` on `#app` from `visualViewport`, because an iPhone's keyboard covers the page
+without making it shorter.
 
 **Sending an answer:** nothing on screen says whether an answer counts until it is sent (Dive and Brawl;
 `clearCheck` only clears the last message while typing); a wrong one can be tried again while there is air. The
@@ -320,3 +358,30 @@ fish of whoever is out (a bot's shows the player's own). In a Brawl a player's o
 wear, checked by `kit.parse`) and `em` (the time of their last emote); neither is read by the rules, and only
 someone with the Locker sees them. The code between the `answers and scoring` markers doesn't know about any of
 this. `kitlooks.test.mjs` checks that a dive scores the same whatever is worn.
+
+**Deepword Unlimited (December 2026, owner request; built, NOT ON YET).** When it is on, everyone gets the Daily
+Dive free, once a day, and Practice and Past dives need Deepword Unlimited: $3.99, paid once, kept on the player's
+Google account. Puffer Party, the mode for playing with friends, stays free, and so does Blowfish Brawl
+(`BRAWL_FREE` in `index.html`). `deepword/pass.js` knows who has it and holds the page's switch (`OPEN`, false
+today: nobody is limited and nothing is asked of the server); its top comment says how it works. `startDive` is the
+one gate, and `#unlock` (`Unlock` in `index.html`) is the screen: sign in with Google, then Stripe's own page, then
+back here, where it waits for the webhook. The server side is `functions/_passes.js` (price and the server's
+switch), sold by `/api/checkout` and given by the webhook as an ordinary item
+(`entitlements/{uid}.items.deepword_unlimited`, a full refund or chargeback takes it back). The price goes to Stripe
+with each Checkout, so nothing is made in the Stripe dashboard.
+
+**To try it before it is on:** a captain, signed in on the site first, opens
+`/e63334287a3deaa3/deepword/?unlimited=preview`, which shows the limit in that tab and can buy (with a Stripe test
+key in Cloudflare: a test card); `?unlimited=off` ends the preview. For anyone else, signed out included, that
+address does nothing: no price, no screen, Practice stays open (`on()` in `pass.js`).
+
+**To turn it on,** after a real payment has worked with the live key: in one commit set `OPEN = true` in
+`deepword/pass.js` and `open: true` in `functions/_passes.js`, raise the `?v=` on pass.js's tag, add a What's new
+entry, and name unlimited play in the "Buying items" part of `terms/`. Tests: `node --test
+e63334287a3deaa3/shop/tests/pass.test.mjs` (it fails while the two switches or prices disagree), and
+`shop/tests/unlock.test.mjs` for the unlock screen bought start to finish in a browser. Browser storage:
+`deepword:pass` (the last yes and whose it is), `deepword:pass-paid` (when a payment was just made, so the pass
+isn't offered again while the webhook is on its way) and, for the tab, `deepword:pass-preview`.
+
+**The notch and messages on phones:** `#top`, `.screen` and the sideways `.hud` keep at least the phone's own side margins
+(`safe-area-inset-left/right`). `#toast` wraps on phones and, during a dive, sits at the bottom instead of over the question.

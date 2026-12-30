@@ -35,6 +35,45 @@ Yellow green
 Pineapple
 Sun yellow
 --- 30
+Beige
+Lemonade
+Wheat
+Khaki
+Taxi yellow
+Bumblebee
+Egg yolk
+Mango
+Straw
+Turmeric
+Cheese
+Custard
+Ochre
+Vanilla
+chartreuse
+Metallic gold
+White gold
+Dark gold
+Light gold
+Bronze gold
+Golden sand
+Sunset yellow
+Sunrise
+Electric yellow
+Pikachu yellow
+SpongeBob yellow
+Minion yellow
+Pee yellow
+Dijon
+Topaz
+Primrose
+Tennis ball yellow
+Pear
+Squash
+Popcorn
+Curry
+yellow
+Traffic light yellow
+Warm yellow
 
 [lure]
 Macaroni and cheese
@@ -51,3 +90,290 @@ Xanthic
 Maize
 Naples yellow
 Jonquil
+
+[add]
+# Third pass: paint and pigment names, gold alloys and finishes, team and flag golds, gems, flowers, foods and hair shades
+Yellow ochre|yellow ocher
+Raw sienna
+Lemon yellow
+Canary yellow
+Banana yellow
+Sunflower yellow
+Butter yellow
+Buttercup yellow
+Dandelion yellow
+Daffodil yellow
+Lemon lime
+Chartreuse yellow
+Greenish yellow
+Golden olive
+Olive gold
+Bronze gold|bronze
+Copper gold|copper
+Yellow gold
+Green gold
+24 karat gold|24k gold|24 carat gold
+18 karat gold|18k gold
+14 karat gold|14k gold
+10 karat gold|10k gold
+Gold glitter|glitter gold|glittery gold
+Golden glow
+Golden sand|sand|desert sand|sandy
+Golden oak
+Golden haze
+Golden cream
+Sunny yellow
+Moonlight yellow|moonlight|moon|moon yellow
+Fluorescent yellow
+Acid yellow
+Lime yellow
+Lemon ice
+Lemon sherbet
+Lemon twist
+Limoncello
+Citrus|citrus yellow
+French vanilla
+Vanilla cream
+Eggnog
+Honey gold
+Honey yellow
+Beeswax
+Candlelight
+Bumble bee yellow
+Forsythia
+Marigold orange
+Primrose yellow
+Straw yellow
+Straw gold
+Honey oak
+Amber glow
+Amber yellow
+Sulfur yellow|sulphur yellow
+Lead tin yellow
+Orpiment
+King's yellow
+Massicot
+Strontium yellow
+Barium yellow
+Cadmium lemon
+Cadmium yellow light
+Cadmium yellow medium
+Cadmium yellow deep
+Azo yellow
+Bismuth yellow
+Diarylide yellow
+Quinacridone gold
+Transparent yellow
+Isoindolinone yellow
+Yellow oxide
+Iron oxide yellow
+Mars yellow deep
+Turner's yellow
+Winsor yellow
+Winsor lemon
+Jaune brillant
+Naples yellow deep
+Naples yellow reddish
+Brilliant yellow
+Light yellow ochre
+Deep yellow
+Golden ochre
+Transparent gold ochre
+Steelers gold
+Packers gold
+Lakers gold|lakers yellow
+Notre Dame gold
+Georgia Tech gold
+Pitt gold
+UCLA gold
+Michigan maize
+Australia gold|green and gold
+Big Bird yellow|big bird
+SpongeBob yellow|spongebob|sponge bob
+Simpsons yellow|simpsons|bart simpson yellow|homer simpson yellow
+Pikachu yellow|pikachu
+Lego yellow
+Kodak yellow
+Ikea yellow|ikea
+McDonald's yellow|golden arches|mcdonalds
+Shell yellow
+DHL yellow
+Cat yellow|caterpillar yellow
+John Deere yellow
+Hi vis yellow|hi viz yellow
+Rubber duck yellow|rubber duck|rubber ducky|rubber ducky yellow|duck|duck yellow
+Sunshine yellow
+Chick yellow|baby chick yellow|chick|baby chick
+Caramel gold|caramel
+Brass gold
+Burnished brass
+Antique brass
+Polished brass
+Satin brass
+Champagne gold
+Pale champagne
+Platinum blonde
+Strawberry blonde
+Ash blonde
+Dirty blonde
+Sandy blonde
+Butter blonde|buttery blonde
+Bleach blonde
+Champagne blonde
+Flaxen
+Sand yellow
+Olive yellow
+Aurora yellow
+Sunset gold
+Jaundice yellow|jaundice
+Light goldenrod
+Light goldenrod yellow
+Pantone yellow
+Broom yellow
+Melon yellow
+Luminous yellow
+Pearl gold
+Aspen gold
+Straw hat
+Yolk
+Annatto
+Apricot yellow|apricot
+Colza yellow|rapeseed yellow|canola yellow
+Beige
+Ivory
+Tan
+Pee yellow|pee|urine yellow|urine
+Traffic light yellow|traffic light|stop light yellow|stoplight yellow|yellow light
+Buff
+Papaya whip
+Matte gold
+Gold|goldish
+Mustard|mustered|musterd|mustard color
+Lemon|lemony yellow
+Neon yellow|neon|fluorescent|flourescent yellow|florescent yellow|hi vis|hi viz|high vis yellow
+Light yellow|light
+Dark yellow|dark
+Bright yellow|bright
+Pastel yellow|pastel
+Pale yellow|pale
+Canary|canery
+Sunshine|sunny|sun shine
+Sunflower|sun flower
+Highlighter yellow|highlighter|highliter yellow
+Blonde|blonde hair|blond hair
+Maize|maize yellow
+Goldenrod|goldenrod yellow
+Jonquil|jonquil yellow
+Citron|citron yellow
+Parchment|parchment yellow
+Ochre|ochre yellow|ocher|oker
+Sunset yellow|sunset|sundown
+School bus yellow|school bus|bus
+Taxi yellow|taxi|taxi cab|new york taxi
+Jasmine yellow|jasmine
+Tulip yellow|tulip|yellow tulip
+Peach yellow|peach
+Bumblebee|bee
+Cheese|cheesy yellow|cheese yellow
+Tennis ball yellow|tennis ball
+Minion yellow|minion|minions
+Tweety yellow|tweety|tweety bird
+Manila yellow|manila|manilla
+Butternut|butternut squash
+Metallic gold|metallic|shiny gold|sparkly gold
+Harvest gold|harvest
+Daisy yellow|daisy|yellow daisy
+Pansy yellow|yellow pansy
+Mellow yellow|mellow
+Muted yellow|dull yellow
+Spicy mustard|brown mustard
+Dijon|dijon yellow
+Post-it yellow|post it|post it note yellow|sticky note
+Caution yellow|caution tape yellow
+Turmeric|tumeric
+Egg yolk|egg|yoke|egg yoke
+Macaroni and cheese|mac n cheese
+Popcorn|popcorn yellow
+Mango|mango yellow
+Saffron|safron
+Quince yellow|quince
+Goldfinch|gold finch
+Sulfur|sulfer
+Old gold|vintage gold
+Bright gold|vivid gold
+Pencil yellow|pencil|number 2 pencil yellow
+Legal pad yellow|legal pad
+Tuscan yellow|tuscany
+Naples yellow|naples
+Banana|ripe banana
+Lemon|meyer lemon|light lemon|pale lemon|lemon peel|lemon juice
+Goldfinch|goldfinch yellow
+Mimosa|mimosa yellow
+Mustard|yellow mustard|mustard seed
+Topaz|yellow topaz|golden topaz
+Sulfur|brimstone
+Citrine|citrine yellow
+Giallo modena|ferrari yellow
+Safety yellow|construction yellow|safety vest yellow|safety vest|high visibility yellow
+Traffic yellow|road line yellow|road yellow
+yellow|crayon yellow|crayola yellow
+Cheese|american cheese|nacho cheese|nacho cheese yellow
+Khaki|khaki yellow
+Lemon chiffon|chiffon
+Sunrise|sunrise yellow
+Hay|hay yellow|golden hay
+Harvest gold|harvest yellow|golden harvest
+Neon yellow|day glo yellow|dayglo|radioactive yellow
+Turmeric|turmeric yellow
+Honey|golden honey
+Bumblebee|bee yellow
+Pear|pear yellow
+Post-it yellow|sticky note yellow
+Corn|sweet corn yellow|sweetcorn
+Egg yolk|egg yolk yellow
+Macaroni and cheese|macaroni
+Squash|squash yellow|yellow squash
+Butterscotch|butterscotch yellow
+Gold|godl|glod
+Light yellow|lite yellow
+Bright yellow|brite yellow
+Canary|canarie
+Honey|hunny|hony
+Cream|creme
+Corn|conr
+
+[drop]
+goldenrod yellow
+citrus yellow
+wattle yellow
+mimosa yellow
+mustard seed
+golden topaz
+golden beryl
+yellow sapphire
+yellow diamond
+canary diamond
+spanish gold
+gorse yellow
+turmeric yellow
+cornmeal
+bee yellow
+honeysuckle
+honeysuckle yellow
+pear yellow
+golden syrup
+golden hour
+sticky note yellow
+golden milk
+sweet corn yellow
+egg yolk yellow
+macaroni
+vanilla bean
+quince yellow
+squash yellow
+polenta
+tulip yellow
+pansy yellow
+citrine yellow
+chamomile yellow
+butterscotch yellow

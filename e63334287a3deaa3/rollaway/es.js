@@ -17,6 +17,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   // how to play
   'The ball drops by itself': 'La bola cae sola', ' down a steep skyway, faster the steeper it gets. You only steer: ': ' por una autopista aérea empinada, más rápido cuanto más empinada. Tú solo giras: ',
   'down a steep skyway, faster the steeper it gets. You only steer:': 'por una autopista aérea empinada, más rápido cuanto más empinada. Tú solo giras:',
+  '. A controller works too.': '. También sirve un control.', 'Steer': 'Girar',
   'A and D or the arrow keys': 'A y D o las flechas', 'drag left and right anywhere': 'arrastra a izquierda y derecha en cualquier parte',
   "It's heavy.": 'Es pesada.', "Steering pushes it, it doesn't snap. Curves pull it outward unless the deck leans in.": 'Girar la empuja, no la teletransporta. Las curvas la tiran hacia afuera, salvo que el piso esté peraltado.',
   'Stay on the deck.': 'No te salgas de la pista.', 'Cyan edges are drops. Go over one, or touch anything striped in hot amber, and the run is over. Magenta rails are safe walls.': 'Los bordes cian son caídas. Si pasas uno o tocas algo con rayas ámbar, se acaba la carrera. Las barandas magenta son paredes seguras.',
@@ -26,10 +27,10 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Graphics': 'Gráficos', 'Auto': 'Auto', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Steering': 'Giro', 'Steering sensitivity': 'Sensibilidad del giro',
   'Touch': 'Táctil', 'Drag': 'Arrastrar', 'Hold sides': 'Mantener lados', 'Tilt to steer': 'Inclinar para girar', 'Mouse steering': 'Girar con el mouse',
   'Reduce effects': 'Menos efectos', 'Sound': 'Sonido', 'Volume': 'Volumen', 'Music': 'Música', 'Music volume': 'Volumen de la música', 'Effects': 'Efectos',
-  'Effects volume': 'Volumen de los efectos', 'Mute (M)': 'Silencio (M)', 'Done': 'Listo',
+  'Effects volume': 'Volumen de los efectos', 'Mute (M)': 'Silencio (M)', 'Mute': 'Silencio', 'Done': 'Listo',
   // pause and game over
   'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart': 'Reiniciar', 'Quit to title': 'Salir al inicio',
-  'Run over': 'Fin de la carrera', 'Daily drop over': 'Fin de la caída del día', 'Score': 'Puntaje', 'Best': 'Récord', 'Again': 'Otra vez', 'Title': 'Inicio',
+  'Run over': 'Fin de la carrera', 'Daily drop over': 'Fin de la caída del día', 'Score': 'Puntaje', 'Best': 'Récord', 'BEST': 'RÉCORD', 'Again': 'Otra vez', 'Title': 'Inicio',
   'Fell off the skyway': 'Se cayó de la autopista', 'Hit a pylon': 'Chocó con un pilón', 'Flattened by a slider': 'La aplastó un deslizador',
   'Knocked off by a hammer': 'La tiró un martillo', 'Caught by a crusher': 'La atrapó un aplastador', 'Swept by a rotor': 'La barrió un rotor', 'Hit a moving wall': 'Chocó con un muro móvil',
   'New ball: {n}': 'Bola nueva: {n}',

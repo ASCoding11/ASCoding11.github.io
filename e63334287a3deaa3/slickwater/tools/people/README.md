@@ -43,7 +43,8 @@ person's own head, so they need no files. See them: `tests/people.html?who=mara,
 ## Motion
 
 `moves.py` lists the clips `js/motion.js` plays and bakes them into `assets/people/moves.*` with Agent 00X's build scripts, for the same
-skeleton. Bump `MOVES_VERSION` in `js/chars.js` after a rebuild. See them: `tests/people.html?who=nym02,nyf07&act=sit,film&carry=bag,`,
+skeleton. Then pack them (`pack.js`: the same numbers in two fifths of the room; its top says how, also for Agent 00X's own library, `anim.pack`), and bump
+`MOVES_VERSION` in `js/chars.js`. `node tests/pack-check.js` tells whether all three are whole. See them: `tests/people.html?who=nym02,nyf07&act=sit,film&carry=bag,`,
 `&gait=cool,slow`, or any one clip held at a second with `&clip=wave@1.2`. In a street in the rain: `?street=les&crowd=100&sky=rain`.
 
 ## One character each: `roles.txt`

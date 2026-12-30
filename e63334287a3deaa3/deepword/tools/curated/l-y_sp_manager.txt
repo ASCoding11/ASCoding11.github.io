@@ -35,6 +35,9 @@ Roberto Mancini
 Claudio Ranieri
 Sarina Wiegman
 --- 30
+David Moyes
+Eddie Howe
+Arne Slot
 
 [gem]
 Johan Cruyff
@@ -44,3 +47,10 @@ Bill Shankly
 Vicente del Bosque
 Bora Milutinović
 Ange Postecoglou
+
+[add]
+Arne Slot
+Neil Warnock
+Pep Guardiola|pep
+Sam Allardyce|big sam
+Alex Ferguson|fergie

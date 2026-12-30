@@ -35,11 +35,145 @@ Dennis Johnson
 Malcolm Brogdon
 Blake Griffin
 --- 30
+Bill Walton
+Sam Jones
+Antoine Walker
+Dave Cowens
+Tom Heinsohn
+KC Jones
 
 [gem]
 Pete Maravich
-Dave Cowens
-Bill Walton
-KC Jones
 Dino Radja
 Tommy Heinsohn
+
+[add]
+Dominique Wilkins|dominique|nique|wilkins
+Marvin Barnes
+Gary Payton|the glove|payton
+Tony Allen|the grindfather
+Sebastian Telfair|telfair
+Shane Larkin|larkin
+Abdel Nader|nader
+Greg Monroe|monroe
+Jonathan Gibson
+Xavier Silas
+Enes Kanter|Enes Freedom|Enes Kanter Freedom|kanter
+Tristan Thompson
+Jeff Teague|teague
+Evan Fournier|fournier
+Luke Kornet|kornet|the kornet
+Aaron Nesmith|nesmith
+Josh Richardson|richardson
+Dennis Schroder|Dennis Schröder|schroder
+Juancho Hernangomez|hernangomez
+Bruno Fernando|fernando
+Sam Hauser|hauser
+Brodric Thomas
+Nik Stauskas|stauskas
+Malik Fitts|fitts
+Noah Vonleh|vonleh
+Mike Muscala|muscala
+Justin Jackson
+Mfiondu Kabengele|kabengele
+JD Davison|J.D. Davison|davison
+Oshae Brissett|brissett
+Svi Mykhailiuk|mykhailiuk
+Dalano Banton|banton
+Lamar Stevens|stevens
+Jaden Springer|springer
+Xavier Tillman|tillman
+Neemias Queta|queta|neemy
+Jordan Walsh|walsh
+Drew Peterson|peterson
+Baylor Scheierman|scheierman
+Torrey Craig|craig
+Anfernee Simons|simons
+Chris Boucher|boucher
+Luka Garza|garza
+Josh Minott|minott
+Matt Ryan|ryan
+C.J. Miles|CJ Miles|miles
+Rob Williams|Robert Williams
+Charles Bassey|bassey
+Al Butler|butler
+Jarell Eddie|eddie
+Warren Fenley|fenley
+Ron Harper Jr.|harper
+Michael Hawkins|hawkins
+Kelan Martin|martin
+Juwan Morgan
+Todd Mundt|mundt
+Stan Noszka|noszka
+Gary Phillips
+Bill Roberts
+Max Shulga|shulga
+John Simmons
+Charles Smith
+Larry Sykes|sykes
+John Tonje|tonje
+Moritz Wagner|wagner
+Amari Williams
+Richard Dickey|dickey
+Richard Mehen|mehen
+Richard Murphy
+Devin Carter|carter
+Mike Conley
+Mitchell Robinson
+Dennis Johnson|dj
+Isaiah Thomas|it|it4
+Kemba Walker|kemba
+Jrue Holiday|jrue
+Tacko Fall|tacko
+Brian Scalabrine|scal|white mamba|the white mamba
+Rasheed Wallace|sheed|rasheed
+Pete Maravich|pistol pete
+Larry Bird|larry legend|the hick from french lick
+Paul Pierce|the truth
+Kevin Garnett|the big ticket|big ticket
+Bob Cousy|cooz|houdini of the hardwood
+Robert Parish|the chief|chief
+Nate Archibald|tiny
+Ray Allen|jesus shuttlesworth|ray ray
+Shaquille O'Neal|shaquille
+Jayson Tatum|jt|the anomaly
+Jaylen Brown|jaylen|jb
+Al Horford|big al
+Kristaps Porzingis|kp|zinger|the unicorn
+Derrick White|d white
+Glen Davis|big baby davis
+Antoine Walker|employee number 8|toine
+Cedric Maxwell|cornbread
+Nate Robinson|kryptonate
+Reggie Lewis|reggie
+Paul George|pg|playoff p
+David Lee|lee
+Rick Fox|fox
+Marcus Morris Sr.|morris
+Jim Ard|ard
+Dan Dickau|dickau
+Chris Cenac Jr.|cenac
+Todd Day|day
+Allan Ray|ray
+Kyrie Irving|kyri
+Shaquille O'Neal|shaq oneal|shaqueal oneal|shaq o neil
+Rajon Rondo|playoff rondo
+Isaiah Thomas|isiah thomas
+Derrick White|derek white
+Jrue Holiday|drew holiday|true holiday|drew holliday
+Kristaps Porzingis|kristaps|christaps porzingis
+Robert Parish|rob parish
+Danny Ainge|daniel ainge
+Terry Rozier|rosier
+
+[drop]
+brad stevens
+frank vogel
+darius miles
+max strus
+qyntel woods
+yam madar
+marcus georges hunt
+walter lemon jr
+roshown mcleod
+brandon wallace

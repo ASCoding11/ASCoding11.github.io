@@ -381,7 +381,7 @@ Hallucigenia
 Sea scorpion|eurypterid
 Belemnite
 # ---- snails, slugs, clams and their kin
-Sea snail|marine snail
+Sea snail|marine snail|snail
 Triton|tritons trumpet|triton trumpet
 Murex
 Moon snail|necklace shell
@@ -1434,6 +1434,8 @@ Solar powered sea slug
 Sacoglossan
 Sea canary
 Snubfin
+Shellfish
+sea slug|slug
 
 [drop]
 # Not names of sea creatures: a stray translation, two words nobody uses, and a misspelt group name.
@@ -1441,5 +1443,3 @@ king lizard
 atlantians
 crimorans
 echuniderm
-
-[show]

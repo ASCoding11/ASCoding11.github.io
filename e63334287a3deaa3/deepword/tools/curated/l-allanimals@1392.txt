@@ -39,3 +39,6 @@ Krait
 northern gannet
 ring necked parakeet
 palm civet
+
+[drop]
+eagle

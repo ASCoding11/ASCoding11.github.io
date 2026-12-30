@@ -43,3 +43,25 @@ Bernhard Langer
 Fabian Cancellara
 Nino Schurter
 Timo Boll
+
+[drop]
+jean frederic chapuis
+andy soucek
+cory schneider
+zarley zalapski
+julius tocek
+
+[add]
+Boris Becker
+Alexander Zverev|zverev
+Martin Kaymer
+Jan Ullrich|ullrich
+Erik Zabel
+Michael Gross
+Franziska van Almsick
+Sven Hannawald
+Martin Schmitt
+Laura Dahlmeier
+Maria Höfl-Riesch|maria riesch
+Florian Wellbrock
+Tony Martin

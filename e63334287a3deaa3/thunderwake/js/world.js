@@ -13,7 +13,8 @@
  *   mat: 'stone' | 'plaster' | 'metal' | 'wood' | 'glass' | 'dirt' | 'water' | 'car' | 'cloth' (impact effects + sound)
  *   cover: true to make AI cover points along its sides. kind: free text ('house', 'wall', 'crate', ...).
  *   deck: true for a bridge or pier deck: the navigation grid stands on it even where the ground is far below.
- *   see: true for things sight lines pass (railings, foliage). nocol: true for boxes that only stop bullets.
+ *   see: true for things sight lines pass (railings, foliage). nocol: true for boxes that only stop bullets. slim: true for
+ *   thin posts: bodies walk round them, but throws, sight and the camera pass (see K.slim in kit.js).
  */
 (function () {
   'use strict';
@@ -256,7 +257,7 @@
       for (var gx = cx - 1; gx <= cx + 1; gx++) for (var gz = cz - 1; gz <= cz + 1; gz++) {
         var l = cellList(gx, gz); if (!l) continue;
         for (var k = 0; k < l.length; k++) {
-          var b = l[k]; if (b._st === _stamp || b.off) continue; b._st = _stamp;
+          var b = l[k]; if (b._st === _stamp || b.off || b.slim) continue; b._st = _stamp;
           if (opts && opts.skip && opts.skip(b)) continue;
           var h = rayBox(b, ox, oy, oz, dx, dy, dz, bt);
           if (h && h.t < bt && h.t >= 0) { bt = h.t; bb = b; bn = h.nl.slice(); }

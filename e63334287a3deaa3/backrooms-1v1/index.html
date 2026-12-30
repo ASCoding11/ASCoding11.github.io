@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -9,6 +11,7 @@
 <script src="/e63334287a3deaa3/gameshop.js" data-game="backrooms-1v1" data-name="Backrooms 1v1–4v4" data-items="br-outfit br-wrap br-build br-elim br-celebrate" data-locker="#lkOpen" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Backrooms 1v1–4v4</title>
+<meta name="description" content="Backrooms 1v1–4v4: Build walls and win the shootout in the yellow halls of Level 0, with friends or against a bot. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/backrooms-1v1/">
 <meta name="referrer" content="no-referrer">
@@ -131,6 +134,18 @@ button:disabled{opacity:.5;cursor:default}
 .overlay{position:absolute;inset:0;display:flex;align-items:center;overflow-y:auto}
 .menu{background:linear-gradient(90deg,rgba(18,15,6,.94) 0%,rgba(18,15,6,.82) 40%,rgba(18,15,6,.2) 78%,transparent 100%)}
 .menu-inner{width:min(560px,100%);padding-inline:clamp(16px,6vw,72px);padding-block:calc(56px + env(safe-area-inset-top,0px)) 32px;display:flex;flex-direction:column;gap:16px;margin-block:auto}
+.m-head{display:contents}
+/* phones held sideways: the title on the left, the ways into a match on the right, and a result that fits with its buttons */
+@media (orientation:landscape) and (max-height:520px){
+  #menu.menu{background:linear-gradient(90deg,rgba(18,15,6,.94) 0%,rgba(18,15,6,.88) 70%,rgba(18,15,6,.6) 100%)}
+  #menu .menu-inner{width:min(940px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;row-gap:12px;align-items:start;
+    padding-block:calc(14px + env(safe-area-inset-top,0px)) 14px;padding-inline:calc(16px + env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-right,0px))}
+  #menu .m-head{display:flex;flex-direction:column;gap:10px;grid-column:1;grid-row:1 / span 3}
+  #menu .menu-inner>*{grid-column:1 / -1} #menu .menu-inner>.m-head{grid-column:1} #menu .menu-inner>.group{grid-column:2;gap:8px}
+  #menu .m-head+.group{border-top:0;padding-top:0}
+  #menu .title{font-size:50px} #menu .lede{font-size:15px} #menu .group .row{gap:8px} #menu .group .row span,#menu .msg{font-size:13px!important} #menu .cta{font-size:17px;padding:8px 16px 7px}
+}
+@media (max-height:520px){#end .menu-inner{gap:6px;padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px}#end .title{font-size:44px!important}#end .result-score{font-size:44px;line-height:1}}
 .osd-line{font-family:var(--f-osd);font-size:22px;letter-spacing:.06em;display:flex;gap:16px;color:var(--ink-dim);flex-wrap:wrap}
 .osd-line .rec{color:var(--rec)}
 .title{margin:0;font-family:var(--f-osd);font-weight:400;font-size:clamp(60px,10vw,116px);line-height:.82;letter-spacing:.02em;color:#f6e7a6;text-shadow:3px 0 rgba(255,50,50,.55),-3px 0 rgba(40,200,255,.45);text-wrap:balance}
@@ -164,6 +179,7 @@ button:disabled{opacity:.5;cursor:default}
 .msg{margin:0;min-height:1.3em;font-size:15px;font-weight:600;color:var(--ink-dim)}
 .msg.err{color:#ff8a7a}
 .note{margin:0;color:#ff8a7a;font-size:15px;font-weight:600}
+body:not(.touch) .tOnly,body.touch .kbOnly{display:none!important}   /* the controls list: buttons on a touch screen, keys on a computer */
 .keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:0;font-size:15px}
 .keys div{display:flex;gap:10px;align-items:baseline;min-width:0}
 .keys dt{font-family:var(--f-osd);font-size:19px;color:var(--mustard);min-width:62px}
@@ -229,6 +245,7 @@ body.touch #touch{display:block}
 body.touch #keysMenu,body.touch #keysPause{display:none}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:rgba(0,0,0,.3);border:2px solid rgba(240,232,200,.6);pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(240,232,200,.85);border:2px solid var(--mustard)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 13px var(--f-hud);letter-spacing:.08em;padding:0;-webkit-user-select:none;user-select:none}
 .tb.on{border-color:var(--mustard);background:rgba(60,48,14,.9);color:var(--mustard)}
@@ -250,8 +267,10 @@ body.touch #vitals{left:calc(60px + env(safe-area-inset-left,0px));bottom:auto;t
 body.touch .bar .num{font-size:15px;width:30px}
 body.touch .bar .track{height:9px}
 body.touch #slots{pointer-events:auto;z-index:1;right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));max-width:none;flex-wrap:nowrap;gap:4px}
+body.touch #pause,body.touch #end{z-index:2}   /* over the gun slots */
+@media (orientation:landscape) and (max-width:900px){body.touch #vitals{width:118px} body.touch #slots .nm{letter-spacing:0} body.touch #hud #score{left:calc(184px + env(safe-area-inset-left,0px));transform:scale(.62)}}
 body.touch .slot{width:44px;height:42px;padding:3px 4px}
-body.touch .slot .k{display:none}
+body.touch .slot .k,body.pad .slot [data-kb]{display:none}
 body.touch .slot .nm{font-size:10px}
 body.touch .slot .am{font-size:10px}
 body.touch .slot.gap{margin-left:6px}
@@ -270,7 +289,7 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
   body.touch #find{left:auto;right:calc(10px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px))}
   body.touch #net{left:50%;transform:translateX(-50%);top:calc(170px + env(safe-area-inset-top,0px));max-width:calc(100vw - 32px);text-align:center}
   body.touch #hint{top:calc(198px + env(safe-area-inset-top,0px))}
-  body.touch #feed{top:calc(232px + env(safe-area-inset-top,0px))}
+  body.touch #feed{top:calc(286px + env(safe-area-inset-top,0px))}   /* clear of the two lines of the round banner */
 }
 @media (prefers-reduced-motion:reduce){.blink{animation:none}#banner.show{animation:none}#find i{transition:none}}
 </style>
@@ -312,9 +331,9 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
       <div class="slot" id="slot0"><span class="k" data-kb="rifle" data-kb-short>1</span><span class="nm">Rifle</span><span class="am" id="am0" data-noi18n>30</span></div>
       <div class="slot" id="slot1"><span class="k" data-kb="shotgun" data-kb-short>2</span><span class="nm">Shotgun</span><span class="am" id="am1" data-noi18n>5</span></div>
       <div class="slot" id="slot2"><span class="k" data-kb="sniper" data-kb-short>3</span><span class="nm">Sniper</span><span class="am" id="am2" data-noi18n>4</span></div>
-      <div class="slot build gap" id="slotwall"><span class="k" data-kb="wall" data-kb-short>Q</span><span class="nm">Wall</span><span class="am">∞</span></div>
-      <div class="slot build" id="slotfloor"><span class="k" data-kb="floor" data-kb-short>F</span><span class="nm">Floor</span><span class="am">∞</span></div>
-      <div class="slot build" id="slotramp"><span class="k" data-kb="ramp" data-kb-short>C</span><span class="nm">Ramp</span><span class="am">∞</span></div>
+      <div class="slot build gap" id="slotwall"><span class="k" data-kb="wall" data-kb-short>Q</span><span class="k" data-pad-key="lb" data-noi18n hidden></span><span class="nm">Wall</span><span class="am">∞</span></div>
+      <div class="slot build" id="slotfloor"><span class="k" data-kb="floor" data-kb-short>F</span><span class="k" data-pad-key="b" data-noi18n hidden></span><span class="nm">Floor</span><span class="am">∞</span></div>
+      <div class="slot build" id="slotramp"><span class="k" data-kb="ramp" data-kb-short>C</span><span class="k" data-pad-key="rb" data-noi18n hidden></span><span class="nm">Ramp</span><span class="am">∞</span></div>
     </div>
     <div id="touch" aria-hidden="true">
       <div id="tLook"></div>
@@ -333,12 +352,14 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
 
   <section id="menu" class="overlay menu">
     <div class="menu-inner">
+      <div class="m-head">
       <div class="osd-line"><span class="rec">● REC</span><span>CAM 01</span><span>LEVEL 0</span></div>
       <h1 class="title" data-noi18n>BACKROOMS<br><span>1v1–4v4</span></h1>
       <p class="lede">Up to eight people noclipped into Level 0, split into Red and Blue. Build cover, take height, and wipe out the other team before they get you.</p>
       <div class="field">
         <label class="label" for="name">Your name</label>
         <input class="text" id="name" maxlength="16" autocomplete="off" spellcheck="false" style="max-width:260px">
+      </div>
       </div>
 
       <div class="group">
@@ -375,7 +396,17 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
         <div class="row" style="align-items:center;gap:10px"><span class="label" style="margin:0">Language</span><div data-lang-toggle></div></div>
         <details class="ctrl">
           <summary>Controls</summary>
-          <dl class="keys">
+          <dl class="keys tOnly">
+            <div><dt>STICK</dt><dd>Move</dd></div>
+            <div><dt>DRAG</dt><dd>Right side of the screen: look around</dd></div>
+            <div><dt>FIRE</dt><dd>Shoot / place build</dd></div>
+            <div><dt>AIM</dt><dd>Tap to aim, tap again to stop</dd></div>
+            <div><dt>JUMP</dt><dd>Jump</dd></div>
+            <div><dt>RELOAD</dt><dd>Reload</dd></div>
+            <div><dt>NEXT ▸</dt><dd>When out: watch the next teammate</dd></div>
+            <div><dt>❚❚</dt><dd>Menu and invite link</dd></div>
+          </dl>
+          <dl class="keys kbOnly">
             <div><dt data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-case="upper">WASD</dt><dd>Move</dd></div>
             <div><dt data-kb="jump" data-kb-short data-kb-case="upper">SPACE</dt><dd>Jump</dd></div>
             <div><dt data-kb="fire" data-kb-short data-kb-case="upper">L-CLICK</dt><dd>Shoot / place build</dd></div>
@@ -426,6 +457,7 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
     <div class="menu-inner">
       <div class="osd-line"><span>❚❚ PAUSE</span><span id="pauseRoom"></span></div>
       <p class="lede" id="pauseMsg">The fluorescent hum keeps going without you.</p>
+      <div data-pad-list hidden></div>
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost-btn" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost-btn" id="keysPause" type="button">Controls</button><button class="ghost-btn" id="leave" type="button">Leave match</button></div>
       <p class="msg" id="inviteMsg"></p>
       <div data-lang-toggle style="margin:6px 0 10px"></div>
@@ -447,9 +479,10 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -1254,6 +1287,7 @@ function tryBuild(s,owner,team,quiet,by){
   const pc=makePiece(s,owner===player?myBuildTeam():owner===opp?'bot':team);
   if(LK)LK.piece(pc,owner||remotes.get(by));   // the builder's build skin (locker.js); by: another player's uid
   clearBodies(pc);
+  if(!online&&owner===player)opp.heardBuild=true;
   if(!quiet)sfxBuild(owner===player?1:1/(1+camera.position.distanceTo(pc.obj.position)*.08));
   if(online&&owner===player)Net.send({type:'b',k:s.kind,x:s.x,z:s.z,L:s.L,o:s.o||'',dir:s.dir||0,r:roundNo()});
   return true;
@@ -1740,7 +1774,7 @@ function newRound(){
   practiceMap();if(roundNo()>1)shiftFx();roundT=0;
   spawn(player,soloCell(0));spawn(opp,soloCell(1));
   player.wi=0;setGun(player.model,0);opp.wi=0;setGun(opp.model,0);
-  Object.assign(opp,{seen:0,lastSeen:99,path:null,repath:0,buildCd:0,hurt:false,rampT:0,breakT:0,switchCd:0});
+  Object.assign(opp,{seen:0,lastSeen:99,path:null,repath:0,buildCd:0,hurt:false,rampT:0,breakT:0,switchCd:0,ai:null,heardShot:false,heardBuild:false});
   mode='combat';phase='countdown';phaseT=1.5;
   setScores();
   banner(TX('ROUND {n}',{n:roundNo()}),score.you+' – '+score.opp,1.4);
@@ -1749,7 +1783,7 @@ function resetScores(){score={you:0,opp:0};matchTime=0;hud.feed.innerHTML='';fin
 function showHud(){state='playing';paused=false;$('osd').hidden=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('lobby').hidden=true;lobbyShown=false;$('hud').hidden=false;setScores()}
 
 function startPractice(){
-  initAudio();Net.leave();online=false;oppName='Entity';
+  initAudio();Net.leave(true);online=false;oppName='Entity';
   opp.present=true;player.present=true;player.team=undefined;setSuit(player.model,'me');
   resetScores();newRound();
   showHud();requestLock(true);
@@ -1770,6 +1804,8 @@ function endMatch(){
 }
 // "3 kills · 1 death · K/D 3.00"
 function kdLine(k,d){return TX('{k} kill'+(k===1?'':'s')+' · {d} death'+(d===1?'':'s')+' · K/D {r}',{k,d,r:kdStr(k,d)})}
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online)pauseGame()});
 function pauseGame(){if(state!=='playing'||paused||lobbyShown)return;
   // online and not playing this match (watching): Esc brings the lobby panel back instead
   if(online&&!activeOnline()){watchMode=false;showLobby();return}
@@ -1780,7 +1816,7 @@ function pauseGame(){if(state!=='playing'||paused||lobbyShown)return;
 function resumeGame(fromClick){if(!paused)return;$('pause').hidden=true;paused=false;requestLock(fromClick)}
 function toMenu(){
   const was=online;
-  Net.leave();online=false;state='menu';$('osd').hidden=true;paused=false;$('pause').hidden=true;$('end').hidden=true;$('hud').hidden=true;$('lobby').hidden=true;lobbyShown=false;$('menu').hidden=false;hideGhosts();hud.banner.hidden=true;
+  Net.leave(true);online=false;state='menu';$('osd').hidden=true;paused=false;$('pause').hidden=true;$('end').hidden=true;$('hud').hidden=true;$('lobby').hidden=true;lobbyShown=false;$('menu').hidden=false;hideGhosts();hud.banner.hidden=true;
   opp.present=true;player.present=true;player.team=undefined;setSuit(player.model,'me');
   if(was){practiceMap();spawn(player,soloCell(0));spawn(opp,soloCell(1))}
   if(document.pointerLockElement)document.exitPointerLock();showAd('adMenu')}
@@ -1856,6 +1892,7 @@ function playerShoot(){
     rays.push({o:mz.clone(),d:d2,max:L+.3});
   }
   const res=resolveShot(player,w,rays,0xfff6c8);
+  if(!online)opp.heardShot=true;
   sfxShot(w.id,1);
   if(online){
     const ev={type:'shot',w:player.wi,o:arr(mz).map(r2),e:res.ends.map(v=>arr(v).map(r2)),r:roundNo()};
@@ -2108,65 +2145,172 @@ function updatePlayer(dt){
 }
 
 /* ---------- practice bot ---------- */
+// The Entity knows only what a player in its place could: what is in front of it with a clear line (after its reaction
+// time), shots, building and running it can hear (a rough spot), and the direction a hit came from. The rules that
+// need nothing from the game are in this block, so tests/bots-check.js can run them on their own.
+// [BOT CHOICES
+const BB={
+  MEM:12,SHOT:45,BUILD:20,RUN:12,RUNV:5,LULL:20,WALLSHOT:4,HIT:2,LOW:60,FLEE:4,
+  TURN:{easy:4.5,normal:8,hard:12},   // how fast it turns, radians a second
+  // in front (120 degrees) or within 4 m, and a clear line
+  sees(o){return o.alive&&o.clear&&(o.d<4||o.cos>.5)},
+  // running means faster than walking while aiming (4.6 m/s), so an aiming approach is quiet
+  hears(o){if(o.shot&&o.d<BB.SHOT)return true;if(o.built&&o.d<BB.BUILD)return true;return o.speed>BB.RUNV&&o.d<BB.RUN},
+  // a sound places someone roughly: rougher the further off it was
+  rough(x,z,d,rnd){const e=Math.min(8,d*.15);return{x:x+(rnd()*2-1)*e,z:z+(rnd()*2-1)*e}},
+  // keep a new clue? A sighting always; a sound or hit does not overwrite a sighting from the last 1.5 s, and a sound
+  // close to the one already being followed is not a new one
+  take(m,n){if(!m||n.kind==='seen')return true;if(m.kind==='seen'&&n.t-m.t<1.5)return false;return m.done||n.kind==='felt'||n.t-m.t>1.5||Math.hypot(n.x-m.x,n.z-m.z)>8},
+  fresh(m,now){return!!m&&!m.done&&now-m.t<BB.MEM},
+  turn(yaw,want,rate,dt){let d=(want-yaw+Math.PI)%(Math.PI*2);if(d<0)d+=Math.PI*2;d-=Math.PI;const s=rate*dt;return yaw+Math.max(-s,Math.min(s,d))},
+  // what to do, most urgent first. hp: its own health and shield; theirs: what it believes the other has left, from the
+  // hits it has landed
+  choose(v){
+    if(v.fleeing)return'retreat';
+    if(!v.easy&&v.hp<BB.LOW&&v.hitAgo<BB.HIT&&v.hp<v.theirs&&v.fled<v.maxFlee&&v.cover)return'retreat';
+    if(!v.easy&&v.dry&&v.corner)return'cover';
+    if(v.noticed)return'fight';
+    if(v.mem)return v.mem.kind==='seen'?'search':'heard';
+    return'sweep';
+  },
+  lull(now,metAt){return now-metAt>BB.LULL}
+};
+// BOT CHOICES]
 function cellOf(p){return[clamp(Math.floor(p.x/4),0,N-1),clamp(Math.floor(p.z/4),0,N-1)]}
-function bfs(a,b){
+function bfs(a,b,avoid){
   if(a[0]===b[0]&&a[1]===b[1])return[];
   const prev=new Map(),q=[a],k=c=>c[0]*64+c[1];prev.set(k(a),null);
   while(q.length){const c=q.shift();const [x,z]=c;
     const nb=[];for(let i=0;i<4;i++)if(passV2(x,z,i))nb.push([x+DV[i][0],z+DV[i][1]]);
-    for(const n of nb){if(prev.has(k(n)))continue;prev.set(k(n),c);if(n[0]===b[0]&&n[1]===b[1]){const path=[n];let cur=c;while(cur&&!(cur[0]===a[0]&&cur[1]===a[1])){path.unshift(cur);cur=prev.get(k(cur))}return path}q.push(n)}
+    for(const n of nb){if(prev.has(k(n))||(avoid&&avoid.has(k(n))&&!(n[0]===b[0]&&n[1]===b[1])))continue;prev.set(k(n),c);if(n[0]===b[0]&&n[1]===b[1]){const path=[n];let cur=c;while(cur&&!(cur[0]===a[0]&&cur[1]===a[1])){path.unshift(cur);cur=prev.get(k(cur))}return path}q.push(n)}
   }
-  return null;
+  return avoid?bfs(a,b):null;   // no way round: the usual way
 }
 function dirFrom(ux,uz){return Math.abs(ux)>Math.abs(uz)?(ux>0?0:2):(uz>0?1:3)}
-function botShoot(target){
+// Cells within `steps` of the bot, nearest first
+function botCells(c,steps){
+  const seen=new Set([c[0]*64+c[1]]),out=[];let edge=[c];
+  for(let s=0;s<steps&&edge.length;s++){const next=[];for(const [x,z] of edge)for(let i=0;i<4;i++){if(!passV2(x,z,i))continue;const n=[x+DV[i][0],z+DV[i][1]],k=n[0]*64+n[1];if(seen.has(k))continue;seen.add(k);next.push(n);out.push(n)}edge=next}
+  return out;
+}
+// a cell close by that cannot be seen from the spot (where it last knew the other to be)
+function botCover(b,from,steps,far){
+  const eye=[from.x,from.y+1.7,from.z];let best=null,bd=1e9;
+  for(const [x,z] of botCells(cellOf(b.pos),steps)){
+    const cx=x*4+2,cz=z*4+2,dx=cx-eye[0],dy=b.pos.y+1.25-eye[1],dz=cz-eye[2],L=Math.hypot(dx,dy,dz)||1,near=Math.hypot(cx-b.pos.x,cz-b.pos.z);
+    if(near>far||near>=bd)continue;
+    const r=raycast(eye,[dx/L,dy/L,dz/L],L,b,false);if(r.hit&&r.t<L-.5){best={x:cx,y:b.pos.y,z:cz};bd=near}}
+  return best;
+}
+// the straight run between two points, as cells: the way it was just seen coming, to keep off when going back
+function botLane(a,z){const s=new Set(),n=Math.ceil(Math.hypot(z.x-a.x,z.z-a.z)/2);for(let i=1;i<n;i++){const c=cellOf({x:a.x+(z.x-a.x)*i/n,z:a.z+(z.z-a.z)*i/n});s.add(c[0]*64+c[1])}return s}
+// the next cell nobody has looked in this round, nearest first; all seen: start again
+function botSweep(ai,b){
+  for(const c of botCells(cellOf(b.pos),N*N))if(!ai.vis.has(c[0]*64+c[1]))return{x:c[0]*4+2,z:c[1]*4+2};
+  ai.vis.clear();return null;
+}
+// a new round: it knows where the other side starts, as any player does
+function botMind(){
+  const [cx,cz]=soloCell(0);
+  return{t:0,mem:{x:cx*4+2,y:0,z:cz*4+2,t:0,kind:'heard',done:false},hitAt:-99,metAt:0,dealt:0,fled:0,fleeTo:null,fleeUntil:-99,lane:null,goal:null,goalT:0,scanT:0,vis:new Set(),act:'',
+    n:{search:0,heard:0,cover:0,retreat:0,wallShot:0,sweep:0,lull:0}};
+}
+function botShoot(target,moving){
   const D=DIFF[diffKey],b=opp,w=WEAPONS[b.wi],mz=muzzleOf(b);
   const base=target.clone().sub(mz).normalize();
-  const ps=Math.hypot(player.vel.x,player.vel.z)/SPEED+(player.onGround?0:.5);
+  const ps=moving?Math.hypot(player.vel.x,player.vel.z)/SPEED+(player.onGround?0:.5):0;
   const aim=jitter(base,D.aim*(1+ps*.7));
   const rays=[];for(let i=0;i<w.pellets;i++)rays.push({o:mz.clone(),d:w.pellets>1?jitter(aim,w.hip*.9):aim,max:w.range});
+  const had=player.hp+player.shield;
   resolveShot(b,w,rays,0xff8a70);
+  if(b.ai){const hurtBy=had-player.hp-player.shield;if(hurtBy>0){b.ai.dealt+=hurtBy;b.ai.metAt=b.ai.t}}   // only what its own shot took off
   sfxShot(w.id,1/(1+camera.position.distanceTo(mz)*.06));
   b.ammo[b.wi]--;b.cd=w.rate*D.rate;
   if(b.ammo[b.wi]<=0)startReload(b);
 }
 function updateBot(dt){
-  const b=opp,p=player,D=DIFF[diffKey];
+  const b=opp,p=player,D=DIFF[diffKey],easy=diffKey==='easy';
   tickWeapon(b,dt);
   if(!b.alive)return;
   b.buildCd-=dt;b.repath-=dt;b.strafeT-=dt;b.switchCd-=dt;b.jumpCd-=dt;
-  const frozen=phase==='countdown';
-  const eye=b.pos.clone().add(new V3(0,1.7,0));
+  const ai=b.ai||(b.ai=botMind()),frozen=phase==='countdown';
+  const shot=b.heardShot,built=b.heardBuild,hurt=b.hurt;b.heardShot=b.heardBuild=b.hurt=false;
+  if(!frozen)ai.t+=dt;
+  const t=ai.t,eye=b.pos.clone().add(new V3(0,1.7,0));
   const chest=p.pos.clone().add(new V3(0,1.25,0));
   const toP=chest.clone().sub(eye),dist=toP.length(),dirP=toP.clone().divideScalar(dist||1);
+  // what it sees, hears and feels now. The other's position is used only through these
+  const hdT=Math.hypot(p.pos.x-b.pos.x,p.pos.z-b.pos.z)||1,cosT=(-Math.sin(b.yaw)*(p.pos.x-b.pos.x)-Math.cos(b.yaw)*(p.pos.z-b.pos.z))/hdT;
   let los=false;
-  if(p.alive){const r=raycast(arr(eye),arr(dirP),dist+1,b,true);los=!!(r.hit&&r.hit.kind==='ent')}
-  if(los){b.seen+=dt;b.lastSeen=0}else{b.seen=0;b.lastSeen+=dt}
-  if(b.switchCd<=0&&b.reloadT<=0){const want=dist<8.5?1:(dist>26&&diffKey!=='easy')?2:0;if(want!==b.wi){switchWeapon(b,want);b.switchCd=1.2}}
-  const hd=Math.hypot(p.pos.x-b.pos.x,p.pos.z-b.pos.z)||1,ux=(p.pos.x-b.pos.x)/hd,uz=(p.pos.z-b.pos.z)/hd;
-  let mx=0,mz=0;
+  if(p.alive&&!frozen&&BB.sees({alive:true,clear:true,d:dist,cos:cosT})){const r=raycast(arr(eye),arr(dirP),dist+1,b,true);los=BB.sees({alive:true,clear:!!(r.hit&&r.hit.kind==='ent'),d:dist,cos:cosT})}
+  // the moment someone comes into view it turns to that spot (not following them) while it takes them in
+  if(los){if(!b.seen)ai.glimpse={x:p.pos.x,y:p.pos.y,z:p.pos.z};b.seen+=dt;b.lastSeen=0}else{b.seen=0;b.lastSeen+=dt}
+  const noticed=los&&b.seen>D.react;
   if(!frozen&&p.alive){
-    if(los&&dist<22){
+    const clue=(kind,x,y,z)=>{const n={x,y,z,t,kind,done:false};if(BB.take(ai.mem,n)){ai.mem=n;ai.scanT=0}};
+    if(noticed){clue('seen',p.pos.x,p.pos.y,p.pos.z);ai.metAt=t}
+    else if(hurt){const a=yawTo(p.pos.x-b.pos.x,p.pos.z-b.pos.z)+(Math.random()-.5)*.3;   // the direction, not how far
+      clue('felt',clamp(b.pos.x-Math.sin(a)*12,2,W-2),b.pos.y,clamp(b.pos.z-Math.cos(a)*12,2,W-2))}
+    else if((shot||built||Math.hypot(p.vel.x,p.vel.z)>BB.RUNV)&&BB.hears({shot,built,speed:Math.hypot(p.vel.x,p.vel.z),d:hdT})){const s=BB.rough(p.pos.x,p.pos.z,hdT,Math.random);clue('heard',clamp(s.x,2,W-2),p.pos.y,clamp(s.z,2,W-2))}
+    if(hurt){ai.hitAt=t;ai.metAt=t}
+    if(BB.lull(t,ai.metAt)){const s=BB.rough(p.pos.x,p.pos.z,40,Math.random);ai.mem={x:clamp(s.x,2,W-2),y:p.pos.y,z:clamp(s.z,2,W-2),t,kind:'heard',done:false};ai.metAt=t;ai.scanT=0;ai.n.lull++}   // nobody has met in a while: it "hears" them
+  }
+  const mem=BB.fresh(ai.mem,t)?ai.mem:null;
+  // where it believes the other is: where it sees them, else the last clue
+  const spot=noticed?p.pos:los?ai.glimpse:mem;
+  const hd=spot?Math.hypot(spot.x-b.pos.x,spot.z-b.pos.z)||1:1,ux=spot?(spot.x-b.pos.x)/hd:0,uz=spot?(spot.z-b.pos.z)/hd:0;
+  const cell=cellOf(b.pos);ai.vis.add(cell[0]*64+cell[1]);
+  {const d=dirFrom(-Math.sin(b.yaw),-Math.cos(b.yaw));let [x,z]=cell;for(let i=0;i<3&&passV2(x,z,d);i++){x+=DV[d][0];z+=DV[d][1];ai.vis.add(x*64+z)}}
+  let mx=0,mz=0,act='',look=null;
+  if(!frozen&&p.alive){
+    const dry=b.ammo[b.wi]<=0||b.reloadT>0,hp=b.hp+b.shield,fleeing=t<ai.fleeUntil;
+    const low=!easy&&hp<BB.LOW&&spot&&!fleeing&&t-ai.hitAt<BB.HIT;
+    const cover=low?botCover(b,spot,3,13):null,corner=!easy&&dry&&spot&&!fleeing?botCover(b,spot,1,5):null;
+    act=BB.choose({easy,hp,theirs:150-ai.dealt,hitAgo:t-ai.hitAt,fleeing,fled:ai.fled,maxFlee:diffKey==='hard'?2:1,cover,corner,dry,noticed:los,mem});
+    // empty with no corner to step behind: Hard pulls out another loaded gun
+    if(diffKey==='hard'&&dry&&act==='fight'&&b.switchCd<=0){const g=[0,1,2].find(i=>i!==b.wi&&b.ammo[i]>0);if(g!==undefined){switchWeapon(b,g);b.switchCd=1.2}}
+    else if(b.switchCd<=0&&b.reloadT<=0){const want=!spot?0:hd<8.5?1:(hd>26&&!easy)?2:0;if(want!==b.wi){switchWeapon(b,want);b.switchCd=1.2}}
+    const walk=(to,avoid)=>{   // towards a place; false once there (or if there is no way)
+      if(!ai.goal||Math.hypot(ai.goal.x-to.x,ai.goal.z-to.z)>2){ai.goal={x:to.x,z:to.z};ai.goalT=t;b.repath=0}
+      if(t-ai.goalT>15)return false;
+      const g=cellOf(to);if(b.repath<=0){b.path=bfs(cellOf(b.pos),g,avoid);b.repath=.5}
+      if(!b.path)return false;
+      if(b.path.length){const [cx,cz]=b.path[0];const dx=cx*4+2-b.pos.x,dz=cz*4+2-b.pos.z,dd=Math.hypot(dx,dz);if(dd<.8)b.path.shift();if(dd>.05){mx=dx/dd;mz=dz/dd}return true}
+      const dx=to.x-b.pos.x,dz=to.z-b.pos.z,dd=Math.hypot(dx,dz);if(dd<1.2)return false;mx=dx/dd;mz=dz/dd;return true};
+    if(act==='retreat'){
+      if(!fleeing){ai.fled++;ai.n.retreat++;ai.fleeTo=cover;ai.fleeUntil=t+BB.FLEE;ai.lane=botLane(b.pos,spot);b.repath=0;
+        const [cx,cz]=cell,L=Math.max(0,Math.floor((b.pos.y+.4)/4));
+        if(b.buildCd<=0&&Math.random()<D.build&&tryBuild(wallSpec(cx,cz,dirFrom(ux,uz),L),b))b.buildCd=.45}
+      if(!walk(ai.fleeTo)){if(b.reloadT<=0)startReload(b);if(noticed||b.reloadT<=0)ai.fleeUntil=t}   // there: reload and go back
+      else if(noticed&&hd<6)ai.fleeUntil=t;                                                          // cornered: fight
+    }else if(act==='cover'){if(ai.act!=='cover')ai.n.cover++;startReload(b);walk(corner)}
+    else if(act==='fight'&&hd<22){
       const want=b.wi===1?3.5:b.wi===2?18:10;
-      const radial=dist>want+2?1:dist<want-2?-.6:0;
+      const radial=hd>want+2?1:hd<want-2?-.6:0;
       if(b.strafeT<=0||b.blocked){b.strafeDir=Math.random()<.5?-1:1;b.strafeT=.5+Math.random()*1.2}
-      mx=ux*radial-uz*b.strafeDir*.85;mz=uz*radial+ux*b.strafeDir*.85;
+      mx=ux*radial-uz*b.strafeDir*.85;mz=uz*radial+ux*b.strafeDir*.85;ai.goal=null;ai.lane=null;
       if(b.onGround&&b.jumpCd<=0&&Math.random()<dt*1.1){b.vel.y=JUMP;b.jumpCd=.6}
+    }else if(act==='fight'){walk(spot)}
+    else if(mem){
+      if(ai.act!==act)ai.n[act]++;
+      if(ai.scanT>0||!walk(mem,ai.lane)){   // there, and nobody: look both ways before moving on
+        ai.scanT+=dt;ai.lane=null;look=yawTo(ux,uz)+Math.sin(ai.scanT*4)*1.8;mx=mz=0;if(ai.scanT>1.4){mem.done=true;ai.scanT=0}}
     }else{
-      if(b.repath<=0){b.path=bfs(cellOf(b.pos),cellOf(p.pos));b.repath=.5}
-      if(b.path&&b.path.length){const [cx,cz]=b.path[0];const dx=cx*4+2-b.pos.x,dz=cz*4+2-b.pos.z,dd=Math.hypot(dx,dz);if(dd<.8)b.path.shift();else{mx=dx/dd;mz=dz/dd}}
-      else{mx=ux;mz=uz}
+      if(ai.act!=='sweep')ai.n.sweep++;
+      let g=ai.sweep;if(!g||ai.vis.has(cellOf(g)[0]*64+cellOf(g)[1]))g=ai.sweep=botSweep(ai,b);
+      if(g&&!walk(g)){ai.vis.add(cellOf(g)[0]*64+cellOf(g)[1]);ai.sweep=null}
     }
-    if(p.pos.y>b.pos.y+2.4&&hd<14&&b.buildCd<=0&&Math.random()<D.build*dt*4){
+    if(spot&&spot.y>b.pos.y+2.4&&hd<14&&b.buildCd<=0&&Math.random()<D.build*dt*4){
       const dir=dirFrom(ux,uz);
       const s={kind:'ramp',x:Math.floor((b.pos.x+DV[dir][0]*2.4)/4),z:Math.floor((b.pos.z+DV[dir][1]*2.4)/4),L:Math.round(b.pos.y/4),dir};
       if(tryBuild(s,b)){b.buildCd=.55;b.rampT=.9;b.rampDir=dir}
     }
-    if(b.hurt){b.hurt=false;
+    if(hurt&&spot&&act!=='retreat'){
       if(b.buildCd<=0&&Math.random()<D.build){const [cx,cz]=cellOf(b.pos);const L=Math.max(0,Math.floor((b.pos.y+.4)/4));const dir=dirFrom(ux,uz);
         if(tryBuild(wallSpec(cx,cz,dir,L),b)){b.buildCd=.45;if(diffKey==='hard'&&Math.random()<.5)tryBuild({kind:'ramp',x:cx,z:cz,L,dir},b)}}}
     if(b.rampT>0){b.rampT-=dt;mx=DV[b.rampDir][0];mz=DV[b.rampDir][1]}
   }
+  ai.act=act;
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
   const spd=SPEED*D.speed,k=Math.min(1,(b.onGround?12:3)*dt);
   b.vel.x+=(mx*spd-b.vel.x)*k;b.vel.z+=(mz*spd-b.vel.z)*k;
@@ -2174,10 +2318,13 @@ function updateBot(dt){
   b.stuckClock+=dt;
   if(b.stuckClock>.7){if(ml>.3&&b.pos.distanceTo(b.stuckPos)<.5){b.breakT=1.2;if(b.onGround)b.vel.y=JUMP;b.repath=0}b.stuckClock=0;b.stuckPos.copy(b.pos)}
   b.breakT-=dt;
-  let aimT=null;
+  let aimT=null,atThem=false;
   if(!frozen&&p.alive){
-    if(los&&b.seen>D.react)aimT=Math.random()<D.head?p.pos.clone().add(new V3(0,1.78,0)):chest;
-    else if(!los&&b.lastSeen<4&&dist<30&&diffKey!=='easy'){const r=raycast(arr(eye),arr(dirP),dist,b,true);if(r.hit&&r.hit.kind==='piece'&&r.t<28)aimT=eye.clone().addScaledVector(dirP,r.t)}
+    if(noticed&&(act!=='retreat'||hd<6||t>=ai.fleeUntil)){aimT=Math.random()<D.head?p.pos.clone().add(new V3(0,1.78,0)):chest;atThem=true}
+    // a build it saw them go behind: shoot at where it last saw them, not where they are now
+    else if(!los&&mem&&mem.kind==='seen'&&t-mem.t<BB.WALLSHOT&&!easy&&hd<30){const v=new V3(mem.x,mem.y+1.25,mem.z).sub(eye),L=v.length();v.divideScalar(L||1);
+      const r=raycast(arr(eye),arr(v),L,b,false);if(r.hit&&r.hit.kind==='piece'&&r.t<28){aimT=eye.clone().addScaledVector(v,r.t);if(!ai.wall)ai.n.wallShot++}}
+    ai.wall=!!aimT&&!atThem;
     if(!aimT&&b.breakT>0&&ml>.3){const fd=new V3(mx,0,mz).normalize();const o=eye.clone().add(new V3(0,-.4,0));const r=raycast(arr(o),arr(fd),3,b,false);if(r.hit&&r.hit.kind==='piece')aimT=o.addScaledVector(fd,r.t)
       // nothing straight ahead at chest height, but a build stopped it (the sill of a window, the side of a doorway, a
       // low hole): aim at the nearest part of the piece it walked into
@@ -2185,9 +2332,18 @@ function updateBot(dt){
         for(const k of b.bump.boxes){q.set(clamp(c.x,k.min[0],k.max[0]),clamp(c.y,k.min[1],k.max[1]),clamp(c.z,k.min[2],k.max[2]));const dq=q.distanceTo(c);if(dq<bd){bd=dq;aimT=q.clone()}}
         for(const k of b.bump.rps){q.set(clamp(c.x,k.ax0,k.ax1),0,clamp(c.z,k.az0,k.az1));q.y=rampH(k,q.x,q.z)-.1;const dq=q.distanceTo(c);if(dq<bd){bd=dq;aimT=q.clone()}}}}
   }
-  if(aimT){const dx=aimT.x-b.pos.x,dz=aimT.z-b.pos.z;b.yaw=yawTo(dx,dz);b.pitch=Math.atan2(aimT.y-(b.pos.y+1.38),Math.hypot(dx,dz))}
-  else if(ml>.2){b.yaw=yawTo(mx,mz);b.pitch*=.9}
-  if(aimT&&b.cd<=0&&b.reloadT<=0&&b.switchT<=0){if(b.ammo[b.wi]>0)botShoot(aimT);else startReload(b)}
+  // turning takes time; it fires only once it is facing what it shoots at
+  let want=null,pitch=null;
+  if(aimT){const dx=aimT.x-b.pos.x,dz=aimT.z-b.pos.z;want=yawTo(dx,dz);pitch=Math.atan2(aimT.y-(b.pos.y+1.38),Math.hypot(dx,dz))}
+  else if(los)want=yawTo(ux,uz);
+  else if(look!==null)want=look;
+  else if(spot&&t-ai.hitAt<1.2)want=yawTo(ux,uz);
+  else if(ml>.2){want=yawTo(mx,mz);
+    // at a corner or a junction, a look down each side
+    if(act!=='fight'){const d=dirFrom(mx,mz),c=cellOf(b.pos);if(passV2(c[0],c[1],(d+1)%4)||passV2(c[0],c[1],(d+3)%4))want+=Math.sin(t*5)*1.2}}
+  if(want!==null)b.yaw=BB.turn(b.yaw,want,BB.TURN[diffKey],dt);
+  if(pitch!==null)b.pitch=pitch;else if(ml>.2)b.pitch*=.9;
+  if(aimT&&Math.abs(wrapAng(want-b.yaw))<.2&&b.cd<=0&&b.reloadT<=0&&b.switchT<=0){if(b.ammo[b.wi]>0)botShoot(aimT,atThem);else startReload(b)}
 }
 
 /* ---------- online team play ---------- */
@@ -2202,7 +2358,7 @@ function updateBot(dt){
 //                  "uid;uid", rw round winner, mw match winner, fm 1 if won by forfeit, rz the host's team shuffle "n|uid:t;…"}
 //   events/<push>  shots (with the enemies they hit), builds and deaths; each is deleted after 5 s.
 function cleanName(n){return String(n||'').replace(/[<>]/g,'').trim().slice(0,16)||'Wanderer'}
-function parseRo(s){const m=new Map();if(typeof s==='string'&&s)for(const p of s.split(';')){const i=p.lastIndexOf(':');if(i<1)continue;const t=p.slice(i+1);if(t==='r'||t==='b')m.set(p.slice(0,i),t)}return m}
+function parseRo(s){const m=new Map();if(typeof s==='string'&&s)for(const p of s.split(';').slice(0,40)){const i=p.lastIndexOf(':');if(i<1)continue;const t=p.slice(i+1);if(t==='r'||t==='b')m.set(p.slice(0,i),t)}return m}
 const fmtRo=m=>[...m].map(([u,t])=>u+':'+t).join(';');
 function parseDd(s){return new Set(typeof s==='string'&&s?s.split(';').filter(Boolean):[])}
 function nameOf(uid){if(uid===Net.uid)return myName;const o=Net.others.get(uid);return o?cleanName(o.v.n):names.get(uid)||'Someone'}
@@ -2255,7 +2411,7 @@ function onNode(uid,v){
   const e=remotes.get(uid);if(e){e.name=cleanName(v.n);applyNode(e,v)}
 }
 function onNodeGone(uid){
-  const o=Net.others.get(uid);Net.others.delete(uid);lobbyDirty=true;
+  const o=Net.others.get(uid);Net.others.delete(uid);lobbyDirty=true;if(o&&!o.v.q)Net.gone.set(uid,performance.now());else Net.gone.delete(uid);
   if(o)feed(esc(TX('{n} left',{n:cleanName(o.v.n)})),'info');
   const e=remotes.get(uid);if(e){e.present=false;e.alive=false;e.model.visible=false}
 }
@@ -2287,7 +2443,7 @@ function onRound(r){
   if(typeof r.rz==='string'&&r.rz){const i=r.rz.indexOf('|'),v=r.rz.slice(0,i);if(v!==lastRz){lastRz=v;const t=parseRo(r.rz.slice(i+1)).get(Net.uid);if(t)setMyTeam(t)}}
   if(r.ph!=='lobby'){
     if(curMatch!==r.id){
-      curMatch=r.id;curRound=0;myKills=0;kills.clear();roster=parseRo(r.ro);matchTime=0;hud.feed.innerHTML='';watchMode=false;
+      curMatch=r.id;curRound=0;const h=here(r);myKills=h?h.k|0:0;kdm.m=r.id;kdm.d=h?h.d|0:0;kills.clear();roster=parseRo(r.ro);matchTime=0;hud.feed.innerHTML='';watchMode=false;
       for(const u of roster.keys())names.set(u,nameOf(u));
       syncRoster();
     }
@@ -2335,7 +2491,8 @@ function startOnlineRound(){
     if(roster.has(e.uid)){e.present=Net.live(e.uid,10000);spawn(e,cellFor(e.uid));e.wi=0;setGun(e.model,0)}
   }
   const t=roster.get(Net.uid);player.team=t;
-  if(t){player.present=true;setSuit(player.model,t);spawn(player,cellFor(Net.uid));player.wi=0;setGun(player.model,0);mode='combat'}
+  if(t){player.present=true;setSuit(player.model,t);spawn(player,cellFor(Net.uid));player.wi=0;setGun(player.model,0);mode='combat';
+    const h=here(RD);if(h&&h.r===curRound&&Array.isArray(h.at)){player.pos.set(+h.at[0]||0,+h.at[1]||0,+h.at[2]||0);player.hp=clamp(+h.hp||0,0,100);player.shield=clamp(+h.sh||0,0,100);if(!h.al){player.alive=false;player.dieT=3}}}   // reloaded in the middle of this round
   else{player.present=false;player.alive=false;player.model.visible=false}
   banner(TX('ROUND {n}',{n:curRound}),TX('Red {a} – {b} Blue',{a:RD.sr|0,b:RD.sb|0})+' · '+(t?TX("you're {t}",{t:TX(TEAM_NAME[t])}):TX('watching')),1.8);
   Net.publishSoon();
@@ -2358,6 +2515,14 @@ function killFeed(k,v,wi,head){
   const nm=u=>`<span class="${roster.get(u)||''}">${u===Net.uid?esc(TX('You')):esc(nameOf(u))}</span>`;
   feed((k?nm(k)+' <b>⟶</b> ':'')+nm(v)+tail,k===Net.uid?'you':v===Net.uid?'them':'info');
 }
+// A hit on you counts only if the gun it names could have made it: how much, from how far, and how often (with room to
+// spare for a slow line).
+function hitOk(from,gun,d){
+  const cap=gun.dmg*gun.pellets*gun.head+1;if(!from||!(d>0&&d<=cap)||from.pos.distanceTo(player.pos)>gun.range+15)return false;
+  const t=performance.now(),a=from.hb=(from.hb||[]).filter(h=>t-h[0]<1500);
+  if(a.reduce((s,h)=>s+h[1],0)+d>cap*(1.5/gun.rate+2))return false;
+  a.push([t,d]);return true;
+}
 function handleEvent(e){
   if(curMatch==null||e.m!==curMatch)return;
   const sameRound=e.r===curRound&&inPlay();
@@ -2366,10 +2531,12 @@ function handleEvent(e){
     const o=Array.isArray(e.o)?new V3(e.o[0],e.o[1],e.o[2]):null;const ends=Array.isArray(e.e)?e.e:[];
     if(o){for(const p of ends)if(Array.isArray(p)){const v=new V3(p[0],p[1],p[2]);addTracer(o,v,mate?0x9fd4ff:0xff8a70);spark(v)}
       const w=WEAPONS[e.w]||WEAPONS[0];sfxShot(w.id,1/(1+camera.position.distanceTo(o)*.06));muzzleFlash(remotes.get(e.by),WEAPONS.indexOf(w))}
-    if(!sameRound)return;
-    if(Array.isArray(e.pd))for(const it of e.pd)if(Array.isArray(it))damagePiece(pieces.get(String(it[0])),+it[1]||0);
+    // (not a shot from while their connection was down, at someone who has long moved on)
+    if(!sameRound||Net.now()-e.at>3000)return;
+    const gun=WEAPONS[e.w]||WEAPONS[0],top=gun.dmg*gun.pellets;   // the most one shot of it can do to a build
+    if(Array.isArray(e.pd))for(const it of e.pd.slice(0,12))if(Array.isArray(it))damagePiece(pieces.get(String(it[0])),clamp(+it[1]||0,0,Math.ceil(top*gun.build)));
     if(Array.isArray(e.hs)&&RD.ph==='fight'&&player.alive)for(const h of e.hs){
-      if(!Array.isArray(h)||h[0]!==Net.uid)continue;
+      if(!Array.isArray(h)||h[0]!==Net.uid||!hitOk(remotes.get(e.by),gun,+h[1]))continue;
       // no friendly fire: a hit only counts from someone on the other team of this match
       const st=roster.get(e.by),mt=roster.get(Net.uid);
       if(!st||!mt||st===mt)continue;
@@ -2391,7 +2558,9 @@ function handleEvent(e){
     editPiece(pc,e.ed);
   }else if(e.type==='bq'){
     // someone came in after the round began: the host sends them every piece standing, with its health, shape and team
-    if(sameRound&&Net.amHost)Net.send({type:'bs',r:curRound,to:String(e.by),p:[...pieces.values()].map(pc=>{const s=pc.spec;return[s.kind[0],s.x,s.z,s.L,s.kind==='wall'?s.o:s.dir|0,Math.ceil(pc.hp),pc.ed,pc.team||'-']})});
+    // (70 to a message: the relay takes 4 KB in one)
+    if(sameRound&&Net.amHost){const p=[...pieces.values()].map(pc=>{const s=pc.spec;return[s.kind[0],s.x,s.z,s.L,s.kind==='wall'?s.o:s.dir|0,Math.ceil(pc.hp),pc.ed,pc.team||'-']});
+      for(let i=0;i===0||i<p.length;i+=70)Net.send({type:'bs',r:curRound,to:String(e.by),p:p.slice(i,i+70)})}
   }else if(e.type==='bs'){
     if(e.to!==Net.uid)return;
     pieceAsk=null;
@@ -2417,6 +2586,13 @@ function handleEvent(e){
   }
 }
 
+// What you have in this match, kept for this tab only: a page that reloads carries on from there.
+const HERE='backrooms:here';
+function keepHere(){
+  if(!online||curMatch==null||!RD||!roster.has(Net.uid))return;const p=player;
+  try{sessionStorage.setItem(HERE,JSON.stringify({room:Net.room,m:curMatch,sd:RD.seed,r:curRound,k:myKills,d:kdm.m===curMatch?kdm.d:0,al:p.alive?1:0,hp:p.hp,sh:p.shield,at:[r2(p.pos.x),r2(p.pos.y),r2(p.pos.z)]}))}catch(e){}
+}
+function here(r){let h=null;try{h=JSON.parse(sessionStorage.getItem(HERE)||'null')}catch(e){}return h&&h.room===Net.room&&h.m===r.id&&h.sd===r.seed?h:null}
 // This match's deaths online (m: the match they belong to), for the K/D on the results screen; kills are myKills.
 const kdm={m:null,d:0};
 function kdStr(k,d){return (k/Math.max(1,d)).toFixed(2)}
@@ -2426,8 +2602,9 @@ function lobbyPatch(){return{ph:'lobby',rn:0,dd:'',ro:'',rw:'',mw:'',fm:0,pt:0,s
 function hostDuties(){
   const r=RD;if(!r||!Net.amHost||Net.txBusy)return;
   const now=Net.now();
-  // silent for 10 s: out for the round; disconnected, or silent for 20 s: gone (a team with nobody left forfeits)
-  const quiet=(u,ms)=>!Net.live(u,ms);
+  // silent for 10 s: out for the round; left, or silent for 20 s: gone (a team with nobody left forfeits)
+  // (whoever vanished without leaving from the menu may only be reloading: they get 10 s to come back)
+  const quiet=(u,ms)=>!Net.live(u,ms)&&!(performance.now()-Net.gone.get(u)<10000);
   // change the round node only if it's still the version this decision was based on
   const upd=fn=>Net.tx(cur=>{if(!cur||cur.id!==r.id||cur.ph!==r.ph||(cur.rn|0)!==(r.rn|0))return;const o=Object.assign({},cur,fn(cur));o.ends=Math.round(Net.now());return o});
   if(r.ph==='lobby'){
@@ -2597,7 +2774,9 @@ function onlineTick(){
   // If this browser itself froze for a while (busy tab, slow machine), everyone else's last update looks old:
   // give the queued updates a moment to arrive before judging who has gone quiet.
   const t=performance.now(),gap=t-(Net.lastTick||t);Net.lastTick=t;
-  if(gap>1500)Net.settleUntil=t+1500;
+  // The same while the server isn't answering us (a lost connection): the silence is ours, not theirs.
+  if(gap>1500||t-Net.heard>5000)Net.settleUntil=t+1500;
+  if(t-Net.keptT>1000){Net.keptT=t;keepHere()}
   const settled=t>=(Net.settleUntil||0);
   // wait until the room's players and round have loaded (a slow phone can take a while) and a moment more,
   // so we see who's already here before picking a host
@@ -2609,7 +2788,7 @@ function onlineTick(){
   // a player whose node stops updating counts as gone (and out for the round)
   if(settled)for(const e of remotes.values()){const p=roster.has(e.uid)&&Net.live(e.uid,10000);if(p!==e.present){e.present=p;if(!p){e.alive=false;e.model.visible=false}else e.alive=remoteAlive(e.uid)}}
   // quick match: if your opponent never shows up or leaves, go back to the queue
-  if(Net.quick&&state!=='menu'){
+  if(settled&&Net.quick&&state!=='menu'){
     if(liveHumans().length>=2){Net.aloneT=0;Net.hadMate=true}
     else if(!Net.aloneT)Net.aloneT=performance.now();
     else if(performance.now()-Net.aloneT>(Net.hadMate?5000:12000)){Net.aloneT=0;quickMatch(true);return}
@@ -2627,7 +2806,7 @@ function onlineTick(){
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,loaded:false,quick:false,j:0,joinT:0,joinedAt:0,others:new Map(),amHost:false,hostUid:null,
-  pubTimer:0,tickTimer:0,lastPub:0,soon:false,txBusy:false,roundErr:'',seen:new Set(),queueRef:null,queueTimer:0,searchTick:0,aloneT:0,hadMate:false,
+  pubTimer:0,tickTimer:0,lastPub:0,soon:false,txBusy:false,roundErr:'',seen:new Set(),queueRef:null,queueTimer:0,unqueue:0,searchTick:0,aloneT:0,hadMate:false,heard:0,keptT:0,gone:new Map(),
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -2664,10 +2843,10 @@ const Net={
     setMyTeam(info.r>info.b?'b':'r',true);   // start on the smaller team
     const roomRef=this.db.ref('rooms/'+room);
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),round:roomRef.child('round'),me:roomRef.child('players/'+this.uid)};
-    this.j=Math.round(this.now());this.joinT=this.now();this.joinedAt=performance.now();
+    this.j=Math.round(this.now());this.joinT=this.now();this.joinedAt=this.heard=performance.now();this.gone.clear();
     online=true;
-    try{await this.refs.me.set(this.stateOf())}
-    catch(e){online=false;this.refs=null;throw new Error('The database rules blocked the game. They need to allow rooms/br-… the same way they allow Rumble Karts rooms.')}
+    try{await (window.NetKeep&&NetKeep.enter?NetKeep.enter(this.refs,this.uid,this.stateOf(),MAX_ROOM,this.now(),LIVE_MS):this.refs.me.set(this.stateOf()))}
+    catch(e){online=false;this.refs=null;throw new Error(e.full?'That room is full ('+MAX_ROOM+' players). Pick another code.':'The database rules blocked the game. They need to allow rooms/br-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
     // an empty room (or one left over from an older version of the game) starts fresh in the lobby
     const now=Math.round(this.now());
@@ -2696,7 +2875,7 @@ const Net={
     const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v);
     if(!force&&key===this.lastKey&&t-(this.lastSent||0)<500)return;
     this.lastKey=key;this.lastSent=t;
-    this.refs.me.set(s).catch(()=>{});
+    this.refs.me.set(s).then(()=>{this.heard=performance.now()},()=>{});
   },
   publishSoon(){this.soon=true},
   // the host is the live player who has been in the room longest
@@ -2709,13 +2888,14 @@ const Net={
   send(e){
     if(!online||!this.refs)return;
     const ref=this.refs.events.push();this.seen.add(ref.key);
-    const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=curMatch;data.t=firebase.database.ServerValue.TIMESTAMP;
+    const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=curMatch;data.at=Math.round(this.now());data.t=firebase.database.ServerValue.TIMESTAMP;
     ref.set(data).catch(()=>{});
     setTimeout(()=>ref.remove().catch(()=>{}),5000);
   },
   // Quick match: everyone searching waits in rooms/br-queue; the two longest-waiting people pair up into a private room.
   async queue(onPaired){
     await this.init();
+    clearTimeout(this.unqueue);
     const q=this.db.ref('rooms/br-queue/players');
     this.queueRef=q.child(this.uid);
     const j=this.now();
@@ -2726,22 +2906,29 @@ const Net={
     this.queueTimer=setInterval(beat,3000);
     q.on('value',s=>{
       if(!this.queueRef)return;
-      const list=[];s.forEach(c=>{const v=c.val();if(v&&this.now()-(+v.ts||0)<12000)list.push({uid:c.key,j:+v.j||0})});
+      const list=[];let mate=null;s.forEach(c=>{const v=c.val();if(!v||this.now()-(+v.ts||0)>=12000)return;if(v.to===this.uid)mate={uid:c.key};else if(!v.to)list.push({uid:c.key,j:+v.j||0})});
       list.sort((a,b)=>a.j-b.j||(a.uid<b.uid?-1:1));
       const i=list.findIndex(x=>x.uid===this.uid);if(i<0)return;
-      const mate=i%2===0?list[i+1]:list[i-1];if(!mate)return;
+      mate=mate||(i%2===0?list[i+1]:list[i-1]);if(!mate)return;
       const [a,b]=[this.uid,mate.uid].sort();
-      this.leaveQueue();
+      this.leaveQueue(mate.uid);
       onPaired('br-q'+a.slice(0,8)+b.slice(0,8));
     });
   },
-  leaveQueue(){
+  // mate: who we're paired with. They may still be on their way into the queue, and must find us there to know it, so our
+  // entry stays a few seconds with their name on it.
+  leaveQueue(mate){
     clearInterval(this.queueTimer);
-    if(this.queueRef){try{this.db.ref('rooms/br-queue/players').off();this.queueRef.onDisconnect().cancel();this.queueRef.remove()}catch(e){}this.queueRef=null}
+    const q=this.queueRef;if(!q)return;this.queueRef=null;
+    const out=()=>{try{q.onDisconnect().cancel();q.remove().catch(()=>{})}catch(e){}};
+    try{this.db.ref('rooms/br-queue/players').off()}catch(e){}
+    if(mate){q.update({to:mate}).catch(()=>{});this.unqueue=setTimeout(out,4000)}else out();
   },
-  leave(){
+  // quit: from the menu. A page that is closed or reloaded goes without it, and gets a few seconds to come back.
+  // (q is the server's time because a plain value would be skipped when the remove comes right behind it.)
+  leave(quit){
     clearInterval(this.searchTick);this.leaveQueue();clearInterval(this.pubTimer);clearInterval(this.tickTimer);
-    if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.round.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.round.off();r.me.onDisconnect().cancel();if(quit)r.me.update({q:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});r.me.remove()}catch(e){}}
     this.refs=null;this.room=null;this.others.clear();this.amHost=false;this.hostUid=null;this.loaded=false;online=false;
     RD=null;curMatch=null;curRound=0;roster=new Map();clearRemotes();
   }
@@ -2760,19 +2947,19 @@ function prepOnline(){
 // In a room: the lobby panel first; the HUD takes over once the host starts a match.
 function showRoom(){state='playing';paused=false;$('osd').hidden=false;$('menu').hidden=true;$('end').hidden=true;$('pause').hidden=true;$('hud').hidden=true;setScores();showLobby();syncView()}
 async function joinPrivate(){
-  const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);
+  const typed=sanitizeRoom($('room').value),code=typed||randomRoom();$('room').value=code;store.set('room',code);
   busy(true);setMsg('Connecting…');
   try{
     Net.leave();prepOnline();
     await Net.joinRoom('br-'+code,false);
-    setMsg('');showRoom();
+    setMsg('');showRoom();if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.refs?Net.others.size:-1);
   }catch(err){Net.leave();setMsg(err.message||String(err),true)}
   finally{busy(false)}
 }
 async function quickMatch(again){
   busy(true);
   try{
-    Net.leave();prepOnline();
+    Net.leave(true);prepOnline();
     if(again){showRoom();$('lbStatus').textContent=TX('Back in the queue…')}else setMsg('Looking for an opponent…');
     let searching=0;
     const tick=setInterval(()=>{searching++;if(state==='menu')setMsg('Looking for an opponent… '+searching+'s');else $('lbStatus').textContent=TX('Looking for an opponent… {n}s',{n:searching})},1000);
@@ -2840,6 +3027,7 @@ function updateCamera(dt){
 let lastHud='';
 // The build hint from the current keys: " · click to place · Shift or 1 for your gun" with the defaults.
 function buildKeysText(){
+  if(PAD.on)return ' · '+TX('{k} to place',{k:PAD.name('rt')})+' · '+TX('{k} for your gun',{k:PAD.name('y')});
   const f=KB.keys('fire')[0],a=KB.keys('aim').find(c=>!/^Mouse/.test(c)),r=KB.keys('rifle')[0];
   const gun=[a,r].filter(Boolean).map(KB.name).join(TX(' or '));
   return (f?' · '+TX('{k} to place',{k:f==='Mouse0'?TX('click'):KB.name(f)}):'')+(gun?' · '+TX('{k} for your gun',{k:gun}):'');
@@ -2847,7 +3035,7 @@ function buildKeysText(){
 // The line of help while editing: the shape so far, then what to do next. The first time (until your first edit is
 // confirmed) it says it all in full.
 function editHintText(kn){
-  const nm=edName(edit.pc.spec.kind,edit.mask),fire=kn('fire')||TX('shoot'),ek=kn('edit')||TX('Edit'),rk=kn('reload')||TX('reload'),ak=KB.keys('aim').map(KB.name)[0]||TX('aim');
+  const nm=edName(edit.pc.spec.kind,edit.mask),fire=kn('fire')||TX('shoot'),ek=kn('edit')||TX('Edit'),rk=kn('reload')||TX('reload'),ak=PAD.on?kn('aim'):KB.keys('aim').map(KB.name)[0]||TX('aim');
   const v={s:nm,f:fire===TX('click')?TX('Click'):fire,e:ek,r:rk,a:ak};
   if(touchUI)return TX(editHold?(editHelp?'{s} · drag over the tiles · let go of Edit':'Keep holding Edit and drag a finger over the tiles you want open, then let go of Edit. Reset makes it whole.')
     :(editHelp?'{s} · tap tiles · Done · Reset':'Tap the tiles you want open (or aim and press Tile), then Done. Reset makes it whole, Cancel leaves it.'),v);
@@ -2867,7 +3055,7 @@ function updateHud(dt){
     for(let i=0;i<3;i++){$('slot'+i).classList.toggle('on',mode==='combat'&&p.wi===i);$('am'+i).textContent=(p.wi===i&&p.reloadT>0)?TX('reload'):p.ammo[i]+' / '+WEAPONS[i].mag}
     for(const t of ['wall','floor','ramp'])$('slot'+t).classList.toggle('on',mode==='build'&&buildType===t);
     // the line of help: a short note (why an edit can't start), the build or edit keys, or "edit this build" while the crosshair is on one of yours
-    const kn=id=>{const c=KB.keys(id)[0];return c?(c==='Mouse0'?TX('click'):KB.name(c)):''};
+    const kn=id=>{if(PAD.on)return PAD.name(PAD_KEY[id]);const c=KB.keys(id)[0];return c?(c==='Mouse0'?TX('click'):KB.name(c)):''};
     const ht=(editNote&&TX(editNote))||(mode==='build'?TX('Build · {t}',{t:TX(buildType)})+(touchUI?' · '+TX('tap Place · tap a gun to fight'):buildKeysText())
       :mode==='edit'?editHintText(kn)
       :editAim&&!touchUI&&kn('edit')?kn('edit')+' · '+TX(editRelease?'hold to edit this build':'edit this build'):'');
@@ -2935,9 +3123,9 @@ function updateHud(dt){
   let netTxt='';
   if(online&&inPlay()){
     const tgt=camTarget();
-    if(tgt&&tgt!==player)netTxt=TX('Watching {n}',{n:tgt.name})+(specCandidates().length>1?' · '+TX(touchUI?'tap Next for the next one':'click for the next one'):'');
+    if(tgt&&tgt!==player)netTxt=TX('Watching {n}',{n:tgt.name})+(specCandidates().length>1?' · '+TX(touchUI?'tap Next for the next one':PAD.on?'{k} for the next one':'click for the next one',{k:PAD.name('a')}):'');
     else if(RD.ph==='cd'&&activeOnline())netTxt=TX('Starting in {n}',{n:Math.max(1,Math.ceil((+RD.pt-Net.now())/1000))});
-    else if(activeOnline()&&player.alive&&!locked&&!fallback&&!touchUI)netTxt=TX('Click to play');
+    else if(activeOnline()&&player.alive&&!locked&&!fallback&&!touchUI&&!PAD.on)netTxt=TX('Click to play');
   }
   hud.net.hidden=!netTxt;if(netTxt&&hud.net.textContent!==netTxt)hud.net.textContent=netTxt;
 }
@@ -3004,6 +3192,7 @@ setupRails();
 let last=performance.now();
 function frame(now){
   const raw=Math.min(1,Math.max(0,(now-last)/1000)),dt=Math.min(.05,raw);last=now;
+  PAD.poll();   // before the step, so a press counts in this very frame
   const running=state==='playing'&&(!paused||online);
   editGuard();
   if(running&&!online){
@@ -3036,7 +3225,7 @@ const view=renderer.domElement;
 // Pointer lock only switches to drag-to-look when a request made straight from a click fails.
 let lockFromClick=false;
 function requestLock(fromClick){
-  if(fallback||locked||touchUI)return;
+  if(fallback||locked||touchUI||PAD.on)return;
   lockFromClick=!!fromClick;
   try{const r=view.requestPointerLock();if(r&&r.catch)r.catch(onLockError)}catch(e){onLockError()}
 }
@@ -3094,7 +3283,7 @@ addEventListener('keydown',e=>{
   pressCode(c,true,e.repeat);
 });
 addEventListener('keyup',e=>releaseCode(e.code));
-addEventListener('blur',clearInput);
+Controls.letGo(clearInput);
 
 // Touch controls. On a touch screen there's no pointer lock: the stick moves, dragging turns the view
 // (including while holding Fire), the slots along the top switch weapons or build pieces, and each button does what its key does.
@@ -3153,7 +3342,37 @@ tButton($('tNext'),()=>{if(isSpectating())cycleSpectate()});
   look.addEventListener('pointercancel',e=>taps.delete(e.pointerId));
 }
 [0,1,2].forEach(i=>tButton($('slot'+i),()=>{if(canAct()){switchWeapon(player,i);mode='combat'}}));
-['wall','floor','ramp'].forEach(t=>tButton($('slot'+t),()=>{if(!canAct())return;if(mode==='build'&&buildType===t)mode='combat';else{mode='build';buildType=t;player.reloadT=0;tAct.aim=false}}));
+function tBuild(t){if(!canAct())return;if(mode==='build'&&buildType===t)mode='combat';else{mode='build';buildType=t;player.reloadT=0;tAct.aim=false}}   // again: back to the gun
+['wall','floor','ramp'].forEach(t=>tButton($('slot'+t),()=>tBuild(t)));
+// Controllers (../controls.js): the sticks and buttons feed the same places as the touch controls. Edit is held like the
+// Edit key, and the right stick sweeps the tiles.
+const PAD_KEY={fire:'rt',aim:'lt',reload:'x',edit:'up'};
+const PAD=Controls.pad({
+  playing:()=>state==='playing'&&!paused&&!lobbyShown,
+  move:(x,y)=>{tMove.on=!!(x||y);tMove.x=x;tMove.y=y},
+  look:(x,y,dt)=>{
+    if(!canAct())return;
+    const k=sens*dt*Math.pow(camera.fov/72,.85)*(mode==='edit'?.55:1);
+    player.yaw-=x*3.4*k;player.pitch=clamp(player.pitch-y*2.3*k,-1.45,1.45);
+  },
+  buttons:{rt:'fire',lt:'aim',a:'jump',x:'reload',y:'gun',lb:'wall',b:'floor',rb:'ramp',up:'edit'},
+  labels:{fire:'Shoot / place build',aim:'Aim / scope',jump:'Jump',reload:'Reload',gun:'Next gun',wall:'Build a wall',floor:'Build a floor',ramp:'Build a ramp',edit:'Edit a build'},
+  press:(a,on)=>{
+    if(!on){if(a==='edit')editKeyUp('pad');else if(a in tAct)tAct[a]=false;return}
+    if(isSpectating()){if(a==='jump'||a==='fire')cycleSpectate();return}
+    if(!canAct())return;initAudio();
+    if(a==='fire'||a==='jump')tAct[a]=true;
+    else if(a==='aim'){if(mode==='edit')closeEdit();else{mode='combat';tAct.aim=true}}
+    else if(a==='reload'){if(mode==='edit')confirmEdit(true);else if(mode==='combat')startReload(player)}
+    else if(a==='gun'){if(mode==='combat')switchWeapon(player,(player.wi+1)%3);mode='combat'}   // (from building: the gun you had)
+    else if(a==='edit')editKey('pad');
+    else tBuild(a);
+  },
+  pause:()=>{if(document.pointerLockElement)document.exitPointerLock();else pauseGame()},
+  resume:()=>{if(paused&&!KB.busy())resumeGame()},
+  first:'#resume,#again,#startMatch,#play',
+  change:()=>{lastHud=''}
+});
 
 /* ---------- menu wiring ---------- */
 function setDiff(d){diffKey=d;for(const b of $('diffSeg').querySelectorAll('button'))b.setAttribute('aria-checked',String(b.dataset.d===d));store.set('diff',d)}
@@ -3196,7 +3415,11 @@ $('keysPause').addEventListener('click',()=>KB.open());
 if(touchUI)setTouchUI(true);
 // English / Español switched (lang.js): redo the words this page put together itself (fixed text switches by itself)
 document.addEventListener('backroom:lang',()=>{lastHud='';findSec=-2;for(const el of tagEls)el._t=null;if(state!=='menu')setScores();if(lobbyShown)lobbyDirty=true;if(state==='end'&&online&&RD)fillOnlineEnd()});
-addEventListener('pagehide',()=>Net.leave());
+// The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
+// says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
+// Shown again, we count as out of touch: everyone else played on, and may have a new host.
+addEventListener('pagehide',keepHere);
+addEventListener('pageshow',e=>{if(e.persisted)Net.heard=-1e9});
 
 // An invite opens this page with #br-<code>: fill in the room and point at the join button.
 const inv=/^#br-([a-z0-9-]{1,17})$/.exec(location.hash);

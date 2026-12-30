@@ -45,3 +45,11 @@ lice
 yeast
 hydra
 euglena
+
+[add]
+Fungus|fungi
+mold|mould
+plaque|tooth plaque
+muscle cells|muscle
+bug|insect|insects
+dollar bill|bank note|banknote

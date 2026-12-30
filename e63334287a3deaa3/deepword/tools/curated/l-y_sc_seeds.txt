@@ -45,3 +45,8 @@ okra
 vanilla bean
 coconut
 fig
+
+[add]
+sycamore maple seed|sycamore
+grass seed|grass
+bread|seeded bread

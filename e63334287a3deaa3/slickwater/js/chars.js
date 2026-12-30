@@ -3,7 +3,7 @@
  *
  * Assets (assets/people; licences in credits/people.md): the cast, the Bastion's guards, City Patrol, robbers and 44 New
  * Yorkers, one GLB each, made by tools/people, all on one 67-joint skeleton; and the motion library from Agent 00X
- * (anim.json + anim.bin). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
+ * (anim.json + anim.pack). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
  * the start; the rest come while the game runs (C.need asks for some at once), and a kind that is not there yet is a New Yorker until it is.
  *
  * Actor (1 unit = 1 m, feet at the origin, facing +Z, +X is the character's left):
@@ -12,7 +12,7 @@
  *       st.speed (m/s along the ground), st.dir (move direction relative to facing, rad, +left),
  *       st.strafe (0..1: facing the aim while moving any way vs. turning to the way of travel), st.ready (0..1: weapon or
  *       fists up, so the knees bend), st.stealth (0..1: crouched), st.sprint (0..1), st.turnRate (rad/s), st.accel
- *       (m/s^2 forward, for lean)
+ *       (m/s^2 forward, for lean), st.want (m/s they mean to reach; optional: a run then starts with a lean and a push)
  *   a.setIdle(name|null, fade)       what someone does standing or squatting still: null (their own way of standing),
  *                                    'chat' (talk, listen, phone: see CHAT), 'cower', 'hide' (down behind low cover) ...
  *   a.setUpper(name|null, fade)      what the hands do with the weapon: holdRifle (low ready), sprintRifle (port arms),
@@ -26,7 +26,7 @@
  *   a.setAim(pitch, yaw)             aim offset over the spine, neck and head (rad; yaw +left)
  *   a.hold(weaponObject|null)        a weapon in the right hand (barrel +Z, up +Y, origin at the grip; userData.gripL
  *                                    is where the left hand holds a long gun)
- *   a.flinch(dirX, dirZ, k)          a quick hit reaction (world direction the hit came FROM)
+ *   a.flinch(dirX, dirZ, k, part, point)   a quick hit reaction: world direction the hit came FROM, 'head' 'torso' 'arm' 'leg', where it landed
  *   a.die({...})                     falls: the clip that suits the way he was hit and moving, bent to the room there is
  *   a.update(dt)                     advance (once per rendered frame, after drive)
  *   a.say(seconds|text, mood), a.setMood(name, k) or a.mood(...), a.lookAt(point|null) or a.look(...)   the face (js/faces.js)
@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '14', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '15', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '6';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -89,7 +89,7 @@
   };
   // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Four small ones come with the game; the rest arrive while it runs, a different
   // handful each time, as many as the machine has room for (each is some 3 MB of pictures on the graphics card where they can be packed, js/squeeze.js, and 12 where not).
-  var FIRST = ['nym06', 'nyf13', 'nym09', 'nyf04'], ROOM = { low: 6, medium: 22, high: 44 }, ROOMY = { low: 14, medium: 40, high: 44 };
+  var FIRST = ['nym06', 'nyf13', 'nym09', 'nyf04'], ROOM = { low: 6, medium: 22, high: 44 }, ROOMY = { low: 14, medium: 40, high: 44 }, PHONE = { low: 10, medium: 24, high: 40 };
   (function () { for (var i = 1; i <= 44; i++) { var f = i > 25, n = (f ? 'nyf' : 'nym') + ('0' + (f ? i - 25 : i)).slice(-2); BODIES[n] = { own: 1, civ: true, fem: f, ny: 1, late: FIRST.indexOf(n) < 0, tints: [null] }; } })();
   KINDS.guest = KINDS.party = KINDS.waiter = FIRST.slice();
   var TINTS = [null, '#c9d6e8', '#ead9c4', '#b9b4ae', '#d8c0bd'];
@@ -98,10 +98,15 @@
   function addScript(src) {
     return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error(src)); }; document.head.appendChild(s); });
   }
-  function loadGLB(name, prog) {
+  // a body's file as it comes, asked for before anything can read it: those of the first picture are on their way while the decoder and the main thread are still busy
+  function file(name, prog) {
+    var url = (BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION;
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) { prog(name, b.byteLength, b.byteLength); return b; });
+  }
+  function loadGLB(name, prog, got) {
     return new Promise(function (res, rej) {
       var l = new T.GLTFLoader(); if (window.MeshoptDecoder) l.setMeshoptDecoder(window.MeshoptDecoder); if (RP.Squeeze) l.register(RP.Squeeze.model({ low: !!RP.R.q && !RP.R.q.shadow, small: BODIES[name].ny || BODIES[name].job || /^patrol/.test(name) ? 256 : 0 }));     // (small: crowd.js draws these from far off)
-      l.load((BODIES[name].own ? OWN : ASSETS) + name + '.glb?v=' + VERSION, res, function (e) { prog(name, e.loaded, e.total); }, rej);
+      (got || file(name, prog)).then(function (b) { l.parse(b, BODIES[name].own ? OWN : ASSETS, res, rej); }).catch(rej);
     });
   }
   // phones take the pictures at half size: a quarter of the memory, and nobody can tell on a screen that small (squeeze.js does it as it reads them; this is for a browser where it can't)
@@ -112,17 +117,17 @@
   }
   C.load = function (onProgress) {
     if (C._p) return C._p;
-    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 8.4e5 }; files.push(C.first()); lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
+    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 3.4e5 }; files.push(C.first()); if (!C._late) lateOnes(); files.forEach(function (n) { totals[n] = 2.5e5; });
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(Math.min(0.99, x / y)); }
-    C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
+    var got = files.map(function (n) { if (TEMPLATES[n]) return null; var f = file(n, prog); f.catch(function () {}); return f; }), moves = A.load(OWN + 'anim.pack', ANIM_VERSION, function (a, b) { prog('anim', a, b); }), roles = A.more(OWN + 'roles.pack', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); moves.catch(function () {});   // (what fails is told below)
+    C._p = (window.MeshoptDecoder ? Promise.resolve() : RP.retry(function () { return addScript(ASSETS + 'lib/meshopt_decoder.js'); })).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
-        return Promise.all(files.map(function (n) { return loadGLB(n, prog).then(function (g) { return template(n, g); }); })
-          .concat([A.load(ASSETS, ANIM_VERSION, function (a, b) { prog('anim', a, b); }).then(function () { return A.more(OWN + 'roles', ROLES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }); })]));
+        return Promise.all(files.map(function (n, i) { return TEMPLATES[n] || loadGLB(n, prog, got[i]).then(function (g) { return template(n, g); }); }).concat([moves, roles]));
       }).then(function () {
         setupLib();
         C.info.loaded = true; for (var k in seen) C.info.bytes += seen[k];
         return C;
-      }).catch(function (e) { C.info.errors.push(String(e && e.message || e)); throw e; });
+      }).catch(function (e) { C._p = null; C.info.errors.push(String(e && e.message || e)); throw e; });   // (asked again: js/sys.js soon)
     return C._p;
   };
 
@@ -173,9 +178,10 @@
   function lateOnes() {
     var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late && n !== C.first(); }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x, P = [];
     for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
-    ny.length = Math.min(ny.length, Math.max(0, ((RP.Squeeze && RP.Squeeze.can() ? ROOMY : ROOM)[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+    ny.length = Math.min(ny.length, Math.max(0, ((RP.Squeeze && RP.Squeeze.can() ? RP.touch ? PHONE : ROOMY : ROOM)[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+    C.coming = ny.slice();      // (js/crowd.js keeps room for these, not for all 44)
     function put(n, rank) { P.push(RP.sys.later('people:' + n, function () { return C.fetch(n).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }); }, rank)); }
-    P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
+    P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves.pack', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
     ny.forEach(function (n, i) { put(n, i < 6 ? 5 : 20); });
     all.forEach(function (n) { if (!BODIES[n].ny) put(n, n === 'mara' || n === 'jonah' ? 4 : /^patrol/.test(n) ? 40 : /^door/.test(n) ? 42 : /^rob/.test(n) ? 45 : RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[n] || 'odell nell dov fenn hale marlow'.indexOf(n) >= 0 ? 30 : 60); });
     C._late = Promise.all(P);
@@ -277,7 +283,7 @@
     '#ifdef OWN_HAIR',
     ' { float nl = dot(geometryNormal, directLight.direction); irradiance = clamp((nl + 0.35) / 1.35, 0.0, 1.0) * directLight.color; vec3 hv = normalize(directLight.direction + geometryViewDir);',
     '  vec3 t1 = normalize(hairT + geometryNormal * 0.10), t2 = normalize(hairT - geometryNormal * 0.16); float a = dot(t1, hv), b = dot(t2, hv), s1 = pow(sqrt(max(0.0, 1.0 - a * a)), 130.0), s2 = pow(sqrt(max(0.0, 1.0 - b * b)), 26.0);',
-    '  float lit = smoothstep(-0.05, 0.5, nl) * vMat.x * vMat.x;', '#ifdef DULL', '  lit *= DULL;', '#endif', '  reflectedLight.directSpecular += directLight.color * lit * (s1 * 0.030 * vec3(1.0) + s2 * 0.34 * (hairC + 0.010)); }',
+    '  float lit = smoothstep(-0.05, 0.5, nl) * vMat.x * vMat.x;', '#ifdef DULL', '  lit *= DULL;', '#endif', '  reflectedLight.directSpecular += directLight.color * lit * (s1 * 0.10 * vec3(1.0) + s2 * (0.34 * hairC + vec3(0.034, 0.029, 0.025))); }',
     '#endif'].join('\n')).split('directLight.color').join('lampC').replace('vec3 irradiance = dotNL * lampC;', 'float lampL = dot(directLight.color, vec3(0.3, 0.55, 0.15)), lampS = 1.0 - min(directLight.color.b, directLight.color.r) / max(max(directLight.color.r, directLight.color.b), 1e-4); vec3 lampC = mix(directLight.color, vec3(lampL * 1.04, lampL, lampL * 0.94), 0.62 * smoothstep(0.30, 0.62, lampS)); vec3 irradiance = dotNL * lampC;');
   // (a street lamp's light is so yellow that skin in it is orange on a screen; an eye that stands in that street gets used to it, so people are lit by a paler one)
   var PORE = null;
@@ -288,6 +294,10 @@
     PORE = new T.DataTexture(d, N, N, T.RGBAFormat); PORE.wrapS = PORE.wrapT = T.RepeatWrapping; PORE.generateMipmaps = true; PORE.minFilter = T.LinearMipmapLinearFilter; PORE.magFilter = T.LinearFilter; PORE.anisotropy = 4; PORE.needsUpdate = true; return PORE;
   }
   // the scalp painted on the head, where long hair lies over it: the hair's own colour without a shine, or the coarser heads show it as a pale cap with corners
+  // The hairline: the scalp's paint ended in one hard line across the forehead. Near its edge it is broken up into single hairs with skin between them.
+  // How near the edge is comes from the same picture seen small (a level where one point is about a centimetre of head)
+  var THINEDGE = ['', 'float streak(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7)), dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7)), dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7)))) * 43758.5453); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }',
+    'float thinEdge(vec2 uv, vec3 toP, out vec3 skin) { float w = float(textureSize(map, 0).x), l = max(0.0, log2(w / 128.0)); vec3 c = textureLod(map, uv, l).rgb; float k = dot(c - uSkinC, toP) / max(dot(toP, toP), 0.002), s = 0.7 * streak(uv * vec2(1500.0, 170.0)) + 0.3 * streak(uv * vec2(420.0, 60.0) + 7.0); skin = clamp((c - k * uPaintC) / max(1.0 - k, 0.2), uSkinC * 0.8, uSkinC * 1.7); return smoothstep(-0.16, 0.16, k - 0.44 - 0.36 * s); }'].join('\n');
   function scalpOf(root, hex) { var c = RP.col(hex); return new T.Vector4(c.r * 0.7, c.g * 0.7, c.b * 0.7, under(root) ? 1 : 0); }
   // (how far a point is painted: where its colour lies between this one's skin and the paint, build.py's tones. The picture's fourth number can't say it, squeeze.js drops that)
   // Eyebrows that met over the nose in one dark bar (it is in the faces' own pictures): how much of the skin comes back between them, from 0 to 1
@@ -301,8 +311,8 @@
       sh.uniforms.uCoat = { value: u.coatV || (u.coatV = new T.Vector4().fromArray(u.coat || [0.5, 0.5, 0.5, 0])) }; sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform vec4 uCoat; uniform vec4 uScalp; uniform vec3 uSkinC; uniform vec3 uPaintC; uniform float uEyes; uniform vec3 uBrow; uniform sampler2D uPore; varying vec4 vMat; varying float vRestY; varying float vRestX;\n' + C.DYE + sh.fragmentShader
         // (a shadow's soft edge is drawn with noise: on asphalt nobody sees it, on a chest under a chin it is a net of dots)
         .replace('#include <shadowmap_pars_fragment>', T.ShaderChunk.shadowmap_pars_fragment.split('interleavedGradientNoise( gl_FragCoord.xy ) * PI2').join('0.7'))
-        .replace('#include <lights_physical_pars_fragment>', OWNLIT)
-        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 toP = uPaintC - uSkinC; float cov = smoothstep(0.25, 0.90, dot(diffuseColor.rgb - uSkinC, toP) / max(dot(toP, toP), 0.002)); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb = dye(diffuseColor.rgb, uTint, uCoat, vMat.w * clothK, vRestY); if (uBrow.z > 0.0) { float bk = uBrow.z * skinK * (1.0 - eyeK) * smoothstep(0.018, 0.0085, abs(vRestX - uBrow.x)) * smoothstep(0.022, 0.011, abs(vRestY - uBrow.y)); diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, uSkinC), bk); } diffuseColor.rgb *= (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK); float scalpK = uScalp.w * skinK * (1.0 - eyeK) * cov * max(1.0 - smoothstep(0.02, 0.15, vMat.y), smoothstep(0.055, 0.065, vRestY - uEyes)); diffuseColor.rgb = mix(diffuseColor.rgb, uScalp.rgb, scalpK);')
+        .replace('#include <lights_physical_pars_fragment>', OWNLIT + THINEDGE)
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 toP = uPaintC - uSkinC; float cov = smoothstep(0.25, 0.90, dot(diffuseColor.rgb - uSkinC, toP) / max(dot(toP, toP), 0.002)); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb = dye(diffuseColor.rgb, uTint, uCoat, vMat.w * clothK, vRestY); if (uBrow.z > 0.0) { float bk = uBrow.z * skinK * (1.0 - eyeK) * smoothstep(0.018, 0.0085, abs(vRestX - uBrow.x)) * smoothstep(0.022, 0.011, abs(vRestY - uBrow.y)); diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, uSkinC), bk); } diffuseColor.rgb *= (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK); float headK = skinK * (1.0 - eyeK) * max(1.0 - smoothstep(0.02, 0.15, vMat.y), smoothstep(0.055, 0.065, vRestY - uEyes)); if (headK * cov > 0.01) { vec3 under; float bare = headK * cov * (1.0 - thinEdge(vMapUv, toP, under)); diffuseColor.rgb = mix(diffuseColor.rgb, under, bare); cov *= 1.0 - bare; } float scalpK = uScalp.w * headK * cov; diffuseColor.rgb = mix(diffuseColor.rgb, uScalp.rgb, scalpK);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y), mix(0.62, 0.36, vMat.y), skinK); float hairK = skinK * step(vMat.y, 0.02) * (1.0 - eyeK); roughnessFactor = mix(roughnessFactor, 0.9, hairK); \n#ifdef ROUND_EYE\n roughnessFactor = mix(roughnessFactor, 0.07, eyeK);\n#else\n roughnessFactor = mix(roughnessFactor, 0.34, eyeK); /* (the eyes of the lighter shapes are a few flat triangles: full gloss made white streaks of them) */\n#endif')
         // (the photographs' relief, taken as it is, turns cheeks to leather in a low light: on skin only its broader forms count, and steep ones less)
         .replace('#include <normal_fragment_maps>', T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale; if (skinK > 0.0) { vec2 sn = texture2D(normalMap, vNormalMapUv, 1.6).xy * 2.0 - 1.0; sn = mix(sn, mapN.xy, 0.22); mapN.xy = mix(mapN.xy, sn * 0.62 / (1.0 + 1.1 * length(sn)), skinK); }') + '\n#ifdef USE_NORMALMAP_TANGENTSPACE\n if (poreK > 0.0) normal = normalize(normal + tbn * vec3((pore.xy - 0.5) * 0.55 * poreK, 0.0));\n#endif')
@@ -329,7 +339,7 @@
   // the short coat under long hair: darker and duller than the strands over it, and its light runs down the head, or the crown is a pale cap with corners
   function under(root) { var u = null; root.traverse(function (o) { if (/^HairT/.test(o.name)) u = 'under'; }); return u; }
   function furOf(hex, curl) {
-    var k = hex + curl; if (STRANDM[k]) return STRANDM[k]; var m = new T.MeshStandardMaterial({ color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.5, roughness: 0.7, metalness: 0 }); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1; m.defines.DULL = '0.45'; m.defines.USE_UV = 1; m.defines.LEN0 = curl === 'curl' ? 0.78 : 0.5; m.defines.LOCKS = curl === 'curl' ? '0.34' : '0.20'; if (curl === 'curl') m.defines.CURL = 1; if (curl === 'under') { m.defines.UNDER = 1; m.defines.DULL = '0.16'; } if (RP.R.q && RP.R.q.msaa) { m.alphaToCoverage = true; m.alphaTest = 0; m.defines.SOFT = 1; }     // (locks: some stand out further than the next, or it is a helmet)
+    var k = hex + curl; if (STRANDM[k]) return STRANDM[k]; var m = new T.MeshStandardMaterial({ color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.5, roughness: 0.7, metalness: 0 }); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1; m.defines.DULL = '0.55'; m.defines.SKYSHEEN = curl === 'under' ? '0.5' : '1.0'; m.defines.USE_UV = 1; m.defines.LEN0 = curl === 'curl' ? 0.78 : 0.5; m.defines.LOCKS = curl === 'curl' ? '0.34' : '0.20'; if (curl === 'curl') m.defines.CURL = 1; if (curl === 'under') { m.defines.UNDER = 1; m.defines.DULL = '0.40'; } if (RP.R.q && RP.R.q.msaa) { m.alphaToCoverage = true; m.alphaTest = 0; m.defines.SOFT = 1; }     // (locks: some stand out further than the next, or it is a helmet)
    
     m.onBeforeCompile = function (sh) {
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
@@ -347,10 +357,10 @@
           '#endif',
           '  /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float rim = (vMat.y - 0.5) * 0.04 + (lock(q / 0.0045 + 31.0) - 0.5) * 0.005 + (lock(q / 0.0017 + 57.0) - 0.5) * 0.0025, inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), rim), cov = 0.0; if (inside <= 0.0) discard;',
           '#ifdef SOFT',
-          '  /* (from a metre on the edge thins out by how much of a pixel is hair, not by which pixels are: those looked bitten off) */ float soft = smoothstep(0.0004, 0.0011, px), thin = mix(1.0, smoothstep(-0.0035, 0.0045, rim), soft); inside = mix(inside, 1.02, soft); float k = cell / max(px, 1e-6);',
+          '  /* (from a metre on the edge thins out by how much of a pixel is hair, not by which pixels are: those looked bitten off) */ float soft = smoothstep(0.0004, 0.0011, px), thin = mix(1.0, smoothstep(-0.0035, 0.0125, rim + (lock(q / 0.0030 + 11.0) - 0.5) * 0.006), soft); inside = mix(inside, 1.02, soft); float k = cell / max(px, 1e-6);',
           '#endif',
           '  for (int i = -3; i <= 3; i++) for (int j = 0; j < 2; j++) { vec2 id = floor(p - furD * float(i) * 0.333 * (S + 0.3) + sd * (float(j) - 0.5) * 0.6); vec3 r = h3(id + 200.0); vec2 d = p - id - 0.2 - 0.6 * r.xy;',
-          '    float len = (mix(LEN0, 0.92, solid * 0.75) + (1.05 - mix(LEN0, 0.92, solid * 0.75)) * fract(r.z * 7.31)) * (1.0 - LOCKS * (1.0 - 0.6 * solid) * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)) + solid * 0.6; if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th + EDGE) {',
+          '    float len = (mix(LEN0, 0.92, solid * 0.75) + (1.05 - mix(LEN0, 0.92, solid * 0.75)) * fract(r.z * 7.31)) * mix(0.45, 1.0, smoothstep(-0.002, 0.016, rim)) * (1.0 - LOCKS * (1.0 - 0.6 * solid) * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)) + solid * 0.6; if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th + EDGE) {',
           '#ifdef CURL',
           '      cov = 1.0; /* (many thin layers one behind the other: half a hair in each lets the street through) */',
           '#elif defined(SOFT)',
@@ -370,14 +380,16 @@
           '#endif',
           '  float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix((0.30 + 0.75 * f) * (0.70 + 0.75 * furR), (0.46 + 0.34 * f) * (0.72 + 0.50 * furR), pale); diffuseColor.rgb = diffuseColor.rgb * (1.0 - 0.35 * solid * (1.0 - tuft) * float(LEN0 > 0.7)) + vec3(0.020, 0.0165, 0.014) * tuft * (0.4 + 0.6 * f);', '#ifdef UNDER', '  diffuseColor.rgb *= 0.66;', '#endif', '  hairC = diffuseColor.rgb; }'].join('\n'))
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); hairT = normalize(mix(hairT, dn / max(length(dn), 0.2), 0.85 * furS));\n#ifdef UNDER\n hairT = normalize(dn + normal * 0.02);\n#endif\n hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;')
+        // the sky on it: a band of light where a hair lies across the way up. Without it black hair is a hole in the picture on a grey day
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n{ vec3 up = (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz, hs = normalize(up + geometryViewDir), ts = normalize(hairT - geometryNormal * 0.12); float c = dot(ts, hs), sk = pow(max(0.0, 1.0 - c * c), 5.0) * smoothstep(-0.2, 0.8, dot(geometryNormal, up)) * vMat.x * vMat.x; reflectedLight.indirectSpecular += (irradiance + iblIrradiance) * RECIPROCAL_PI * sk * SKYSHEEN * (vec3(0.085, 0.088, 0.095) + hairC * 0.30); }');
     };
     m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; C.lit(m); return (STRANDM[k] = m);
   }
   function strandsOf(hex, fur) {
     if (fur) return furOf(hex, fur);
     if (STRANDM[hex]) return STRANDM[hex];
-    if (!STRANDS) { STRANDS = new T.TextureLoader().load(OWN + 'strands.webp?v=' + VERSION); STRANDS.flipY = false; STRANDS.anisotropy = 4; STRANDS.wrapS = STRANDS.wrapT = T.ClampToEdgeWrapping; }
+    if (!STRANDS) { STRANDS = new T.Texture(); RP.picture(OWN + 'strands.webp?v=' + VERSION).then(function (i) { STRANDS.image = i; STRANDS.needsUpdate = true; }, function (e) { console.warn('hair: ' + e.message); }); STRANDS.flipY = false; STRANDS.anisotropy = 4; STRANDS.wrapS = STRANDS.wrapT = T.ClampToEdgeWrapping; }
     var m = new T.MeshStandardMaterial({ map: STRANDS, color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.42, roughness: 0.62, metalness: 0 }); m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1;
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uRim = RP.R.rimU;
@@ -681,7 +693,7 @@
     this._upperName = null; this._upFade = 0.2;
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this._flinch = null; this._hit = null; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.visibleFlag = true; this.rag = null;
     this._faceway();
     this._snap = true; this.update(0); this._snap = false;
@@ -778,11 +790,33 @@
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
-  AP.flinch = function (fx, fz, k) {
-    // hit FROM direction (world): bend away from it
-    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
-    var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
+  // ---- a hit: the part it lands on is knocked along the shot and springs back. Every channel is a damped spring that a hit gives
+  // a speed, so a second hit adds to the first instead of starting over with a jump.
+  //   0 chest pitch, 1 chest roll, 2 chest twist, 3 head pitch, 4 head roll, 5 head turn (radians), 6 7 hips x z, 8 the knees give (metres), 9 10 upper arm l r
+  var _qh = new T.Quaternion(), HIT_W = [20, 20, 20, 16, 16, 16, 17, 17, 17, 18, 18], HIT_MAX = [0.4, 0.36, 0.5, 0.7, 0.55, 0.5, 0.09, 0.09, 0.1, 0.8, 0.8];
+  AP.flinch = function (fx, fz, k, part, point) {
+    if (this.dead || this.rag) return; var l = Math.hypot(fx, fz); if (!(l > 1e-5)) return;
+    var H = this._hit || (this._hit = { on: false, x: new Float32Array(11), v: new Float32Array(11) });
+    if (!H.on) { H.x.fill(0); H.v.fill(0); H.on = true; }
+    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), x = (fx * c - fz * s) / l, z = (fx * s + fz * c) / l, side = 0;   // (from the left +x, from the front +z)
+    if (point) { side = (point.x - this.root.position.x) * c - (point.z - this.root.position.z) * s; if (Math.abs(side) < 0.03) side = 0; }
+    side = Math.sign(side) || (Math.abs(x) > 0.3 ? Math.sign(x) : Math.random() < 0.5 ? 1 : -1);
+    k = 0.35 + 0.65 * Math.min(1.2, k); if (this.wince) this.wince(0.3 + 0.7 * k);
+    function hit(ch, much) { var top = HIT_MAX[ch] * HIT_W[ch] * 1.83; H.v[ch] = M.clamp(H.v[ch] + much * k * HIT_W[ch] * 1.83, -top, top); }   // (1.83: the speed that takes this spring just that far)
+    if (part === 'head') { hit(3, -z * 0.5); hit(4, x * 0.4); hit(5, side * z * 0.3); hit(0, -z * 0.12); hit(1, x * 0.1); hit(6, -x * 0.03); hit(7, -z * 0.03); }
+    else if (part === 'leg') { hit(8, 0.07); hit(1, -side * 0.16); hit(0, 0.15); hit(3, 0.1); hit(6, -x * 0.03); hit(7, -z * 0.03); }
+    else if (part === 'arm') { hit(2, side * z * 0.35); hit(1, x * 0.15); hit(0, z * 0.06); hit(side > 0 ? 9 : 10, z * 0.5); hit(6, -x * 0.03); hit(7, -z * 0.03); }
+    else { hit(0, z * 0.24); hit(1, x * 0.2); hit(2, side * z * 0.2); hit(3, z * 0.14); hit(4, -x * 0.12); hit(6, -x * 0.06); hit(7, -z * 0.06); hit(8, 0.02); }   // (folds over it, the hips go with it)
+  };
+  // where the springs are now. `free` is how much of the body is still its own
+  AP._hitStep = function (dt) {
+    var H = this._hit, n = Math.min(24, Math.ceil(dt * 120)), h = Math.min(dt, 0.2) / (n || 1), most = 0;
+    for (var i = 0; i < 11; i++) {
+      var w = HIT_W[i], x = H.x[i], v = H.v[i];
+      for (var j = 0; j < n; j++) { v += (-w * w * x - w * v) * h; x += v * h; }   // (half damped: a little past the middle on the way back, then still)
+      H.x[i] = x; H.v[i] = v; most = Math.max(most, Math.abs(x) / HIT_MAX[i], Math.abs(v) / (HIT_MAX[i] * w));
+    }
+    if (most < 0.01 || dt > 0.5) H.on = false;
   };
   // the ragdoll takes over: drop every layer
   AP.resetAnim = function () { this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
@@ -861,7 +895,7 @@
       clip = best || 'deathBack'; at = FALLS[clip] ? FALLS[clip].at[o.cover ? 0 : 1] * (o.cover || run ? 1 : 0) : 0;
     }
     this.setUpper(null, 0.12);
-    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._fl = 0; this._bolt = -1; this._lk = null;
+    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; if (this._hit) this._hit.on = false; this._bolt = -1; this._lk = null;
     this.st.speed = 0; this.st.sprint = 0; this.st.turnRate = 0;
     var dur = 2.4, sp = 0.92 + Math.random() * 0.16;
     if (!o.clip) dur = this.playFull(clip, { fade: at ? 0.16 : 0.1, hold: true, speed: sp, start: at }) - at / sp;
@@ -981,7 +1015,7 @@
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;
     if (cam) {
-      var d = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod; // (on Low the camera behind you sees the lighter one: 6,000 triangles, not 28,000; passers-by take theirs sooner than people who matter)
+      var d = this._camD = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod; // (on Low the camera behind you sees the lighter one: 6,000 triangles, not 28,000; passers-by take theirs sooner than people who matter)
       var light = this.isPlayer && RP.R.qname === 'low', near = light ? 3.1 : this.def.civ ? L[0] * 0.6 : L[0];
       var lvl = d < near * (this.lodLevel ? 1 : 1.1) || this.isPlayer && !light ? 0 : light ? 1 : d < L[1] ? 1 : 2;
       if (!lvl && this.def.civ && !this.isPlayer && d > 1.8 && !fineOne(this)) lvl = 1;
@@ -1125,13 +1159,15 @@
     this._slope = snap || s < 0.3 || this.airborne ? M.damp(this._slope || 0, 0, 8, dt) : M.damp(this._slope || 0, M.clamp(dy0 / Math.max(0.004, s * dt), -1.2, 1.2), 5, dt);
     var stairs = M.smooth((Math.abs(this._slope) - 0.2) / 0.3) * (this._slope < 0 ? 0.65 : 0.22);
     // the clips, speeds and cycle length of this frame's gait
+    // (whoever sets off at a run leans and pushes off at once, not only when the speed is there: st.want is how fast they mean to go)
+    var ahead = s > 0.05 && st.want > s + 0.3 ? Math.min(st.want, 6) - s : 0; this._ahead = snap ? 0 : M.damp(this._ahead || 0, ahead, 14, dt); var sb = s + this._ahead * 0.5;
     var gl = this._gl; gl.length = 0;
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
         k = SECS[i]; if (sw[k] < 0.001) continue;
-        _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2);
+        _gl2.length = 0; speedBlend(this._gait[g][k], sb / sc, _gl2);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
           gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
@@ -1148,7 +1184,7 @@
       this._k = snap ? kk : M.damp(this._k, kk, 8, dt); this._rate = rt;
       this._vb = vb;
     }
-    this._mW = snap ? mW : M.approach(this._mW, mW, 6, dt);
+    this._mW = snap ? mW : M.approach(this._mW, mW, 6 + 1.6 * this._ahead, dt);
     this._warp = snap ? warpT * D : M.dampAngle(this._warp, warpT * D, 10, dt);
     // aim offset
     var ka = snap ? 1 : 1 - Math.exp(-dt * 16);
@@ -1159,7 +1195,7 @@
     if (snap || dt <= 0 || dt > 0.12) { B.s = s; B.yaw = yaw; B.pitch = B.pv = B.roll = B.rv = B.dip = B.dv = B.look = B.a = B.w = 0; }
     else {
       var mixA = 1 - Math.exp(-dt * 40), n = Math.ceil(dt * 90), h = dt / n; B.a += (M.clamp((s - B.s) / dt, -14, 14) - B.a) * mixA; B.w += (M.clamp(M.wrap(yaw - B.yaw) / dt, -8, 8) - B.w) * mixA; B.s = s; B.yaw = yaw;
-      B.top = Math.max(s, (B.top || 0) - dt * 3.5); var big = 0.3 + 0.7 * M.smooth((B.top - 1.2) / 2.4), tp = M.clamp(B.a * (B.a > 0 ? 0.026 : 0.021) * big, -0.27, 0.30), tr = M.clamp(-B.w * s * 0.026, -0.34, 0.34), td = M.clamp((B.a < 0 ? -B.a * 0.0062 : B.a * 0.0036) * big + Math.abs(B.w) * (0.004 + s * 0.0022), 0, 0.09);
+      B.top = Math.max(s, ahead ? st.want * 0.9 : 0, (B.top || 0) - dt * 3.5); var big = 0.3 + 0.7 * M.smooth((B.top - 1.2) / 2.4), tp = M.clamp(B.a * (B.a > 0 ? 0.026 : 0.021) * big, -0.27, 0.30), tr = M.clamp(-B.w * s * 0.026, -0.34, 0.34), td = M.clamp((B.a < 0 ? -B.a * 0.0062 : B.a * 0.0036) * big + Math.abs(B.w) * (0.004 + s * 0.0022), 0, 0.09);
       for (i = 0; i < n; i++) {
         B.pv += ((tp - B.pitch) * 190 - B.pv * 13) * h; B.pitch += B.pv * h; B.rv += ((tr - B.roll) * 150 - B.rv * 15) * h; B.roll += B.rv * h; B.dv += ((td - B.dip) * 210 - B.dv * 17) * h; B.dip += B.dv * h;
       }
@@ -1311,12 +1347,12 @@
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
-    // flinch
-    if (this._fl > 0) {
-      this._fl = Math.max(0, this._fl - dt * 5);
-      var kf = Math.sin(this._fl * Math.PI) * 0.35, fv = this._flinch;
-      rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
-      if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
+    // a hit
+    var hs = this._hit; if (hs && hs.on) {
+      this._hitStep(dt); var hx = hs.x;
+      _qh.setFromAxisAngle(AXL, hx[0] * 0.5).premultiply(_q.setFromAxisAngle(AXF, hx[1] * 0.5)).premultiply(_q.setFromAxisAngle(UP, hx[2] * 0.5)); rotWorld(b.spine_02, _qh); rotWorld(b.spine_03, _qh);
+      _qh.setFromAxisAngle(AXL, hx[3] * 0.5).premultiply(_q.setFromAxisAngle(AXF, hx[4] * 0.5)).premultiply(_q.setFromAxisAngle(UP, hx[5] * 0.5)); rotWorld(b.neck_01, _qh); rotWorld(b.Head, _qh);
+      if (Math.abs(hx[9]) > 0.004) rotWorld(b.upperarm_l, _q.setFromAxisAngle(AXL, hx[9])); if (Math.abs(hx[10]) > 0.004) rotWorld(b.upperarm_r, _q.setFromAxisAngle(AXL, hx[10]));
     }
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
@@ -1349,7 +1385,7 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || (lod === 1 && RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free);
+    if (lod === 0 || lod === 1 && (this.isPlayer || this._camD < 16 || RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free); else this._fd = this._lk = this._fp = null;   // (on Low too for you and whoever is close: without it everybody slid along the pavement)
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
     this._phone();
@@ -1377,7 +1413,7 @@
   }
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
-    if (!RP.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    if (!RP.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = this._lk = this._fp = null; return; }   // (a foot that was down is let go, or it would be pulled back to where it stood before the jump)
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
@@ -1461,6 +1497,7 @@
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     var ms = this._mass; if (ms) { drop -= ms.dip; var fw = this._pitchLean * 0.3 * free * this.hs, si = -this._lean * 0.24 * free * this.hs; hx += AXF.x * fw + AXL.x * si; hz += AXF.z * fw + AXL.z * si; }   // (the weight goes ahead of the feet, or stays behind them)
+    var kh = this._hit; if (kh && kh.on) { hx += AXL.x * kh.x[6] + AXF.x * kh.x[7]; hz += AXL.z * kh.x[6] + AXF.z * kh.x[7]; drop -= Math.max(-0.01, kh.x[8]); }   // (knocked, and the feet stay)
     drop *= free;
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (!changed) return;
@@ -1852,7 +1889,8 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { this.gone = true; if (this.root.parent) this.root.parent.remove(this.root); };
+  // (each body has its bones' places in a small picture of its own on the card)
+  AP.dispose = function () { this.gone = true; if (this.root.parent) this.root.parent.remove(this.root); this.root.traverse(function (o) { if (o.isSkinnedMesh && o.skeleton && o.skeleton.boneTexture) { o.skeleton.boneTexture.dispose(); o.skeleton.boneTexture = null; } }); };
 
   // ------------------------------------------------------------------ sunglasses
   // two curved lenses, a bridge and the arms back to the ears, set on the body's own eyes (tools/chars measures them)

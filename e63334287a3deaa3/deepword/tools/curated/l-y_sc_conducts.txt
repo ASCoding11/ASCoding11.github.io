@@ -42,3 +42,7 @@ graphene
 tungsten
 blood
 lemon juice
+
+[add]
+tin foil|foil|aluminium foil
+water|rain|rain water

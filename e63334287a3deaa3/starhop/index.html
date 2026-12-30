@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0B1030">
@@ -279,7 +280,8 @@ const save = (() => {
   } catch (e) {}
   return d;
 })();
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+let kept = { shards: save.shards, perfects: save.perfects };   // as this tab last wrote or read them (keepRun)
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); kept = { shards: save.shards, perfects: save.perfects }; } catch (e) {} }
 function freshDaily() { const t = todayStr(); if (save.daily.date !== t) save.daily = { date: t, best: 0, bestNode: 0, tries: 0 }; }
 
 // ---------- zones ----------
@@ -887,7 +889,7 @@ function showOver() {
   G.state = 'over'; G.overAt = performance.now();
   $('#oCause').textContent = G.mode === 'daily' ? `Daily run · ${G.cause === 'mine' ? 'Hit a mine' : 'Lost in space'}` : G.cause === 'mine' ? 'Hit a mine' : 'Lost in space';
   $('#oScore').textContent = run.score;
-  const best = G.mode === 'daily' ? save.daily.best : save.best;
+  const best = +(G.mode === 'daily' ? save.daily.best : save.best) || 0;
   $('#oBest').innerHTML = run.score > run.startBest && run.score > 0 ? '<span class="newbest">New best</span>' : `${G.mode === 'daily' ? 'Today’s best' : 'Best'} ${best}`;
   $('#oMini').innerHTML = `<span>Hops <b>${run.hops}</b></span><span>Perfects <b>${run.perfects}</b></span><span>Best streak <b>${run.maxCombo}</b></span><span>Shards <b>+${run.shards}</b></span>`;
   $('#oMissions').innerHTML = missionsHtml(true);
@@ -897,7 +899,7 @@ function showOver() {
   const canRevive = G.mode !== 'daily' && !run.revived && run.hops >= 3;
   rv.hidden = !canRevive;
   rv.disabled = save.shards < REVIVE_COST;
-  $('#oReviveCost').innerHTML = `${SHARD_SVG} ${REVIVE_COST}` + (save.shards < REVIVE_COST ? ` · you have ${save.shards}` : '');
+  $('#oReviveCost').innerHTML = `${SHARD_SVG} ${REVIVE_COST}` + (save.shards < REVIVE_COST ? ` · you have ${+save.shards || 0}` : '');
   $('#btnShare').textContent = G.mode === 'daily' ? 'Share daily' : 'Share';
   showScreen('over'); showAd('adOver');
 }
@@ -922,16 +924,17 @@ function pause() { if (G.state !== 'play') return; G.state = 'paused'; $('#pScor
 function resume() { if (G.state !== 'paused') return; G.state = 'play'; showScreen(null); last = performance.now(); }
 function quitRun() { finalizeRun(); rollMissions(); run = null; G.state = 'idle'; showMenu(); }
 
-// The hangar shop is closed for now (the owner's call): skins can't be bought with shards, skins already owned stay yours to equip,
+// The hangar shop is closed for now (the owner's call): skins can't be bought with shards or seen in the hangar, skins already owned stay yours to equip,
 // and shards still add up. Set this to true to open buying again.
 const SHOP_OPEN = false;
+// While it is closed, only the skins a save owns are shown.
 function renderHangar() {
   $('#hShards').textContent = save.shards;
-  $('#skins').innerHTML = SKINS.map(k => {
+  $('#skins').innerHTML = SKINS.filter(k => SHOP_OPEN || save.owned.includes(k.id)).map(k => {
     const owned = save.owned.includes(k.id), eq = save.skin === k.id;
-    const st = eq ? '<span class="st">Equipped</span>' : owned ? '<span class="st">Equip</span>' : !SHOP_OPEN ? '<span class="st">Coming soon</span>' : `<span class="st cost">${SHARD_SVG}${k.cost}${save.shards >= k.cost ? ' · Unlock' : ''}</span>`;
+    const st = eq ? '<span class="st">Equipped</span>' : owned ? '<span class="st">Equip</span>' : `<span class="st cost">${SHARD_SVG}${k.cost}${save.shards >= k.cost ? ' · Unlock' : ''}</span>`;
     const glow = k.trail === 'rainbow' ? '#FFFFFF' : k.trail[0];
-    return `<button class="skin ${eq ? 'eq' : ''} ${owned ? '' : SHOP_OPEN && save.shards >= k.cost ? 'locked afford' : 'locked'}" data-id="${k.id}" style="--tr:${trailCss(k)};--b:${k.body};--g:${glow}"><span class="sw"></span><span class="nm">${k.name}</span>${st}</button>`;
+    return `<button class="skin ${eq ? 'eq' : ''} ${owned ? '' : save.shards >= k.cost ? 'locked afford' : 'locked'}" data-id="${k.id}" style="--tr:${trailCss(k)};--b:${k.body};--g:${glow}"><span class="sw"></span><span class="nm">${k.name}</span>${st}</button>`;
   }).join('');
 }
 $('#skins').addEventListener('click', e => {
@@ -986,7 +989,19 @@ click('#btnKeys', () => { sfx.click(); KB.open(); });
 click('#btnPauseKeys', () => { sfx.click(); KB.open(); });
 click('#btnResume', resume);
 click('#btnQuit', quitRun);
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+// a run left by closing the page, or putting it away, keeps its best and what it picked up too. Only that is written, into the
+// save as it is now: another tab may have done more since
+function keepRun() {
+  if (!run || !(G.state === 'play' || G.state === 'paused')) return;
+  try {
+    const o = JSON.parse(localStorage.getItem(SAVE_KEY)), was = JSON.stringify(o), b = G.mode !== 'daily' ? o : o.daily.date === save.daily.date ? o.daily : null;
+    if (b) { b.best = Math.max(b.best || 0, run.score); b.bestNode = Math.max(b.bestNode || 0, W.cur); }
+    for (const k of ['shards', 'perfects']) { o[k] = (o[k] || 0) + save[k] - kept[k]; kept[k] = save[k]; }
+    if (JSON.stringify(o) !== was) localStorage.setItem(SAVE_KEY, JSON.stringify(o));
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); keepRun(); } });
+addEventListener('pagehide', keepRun);
 
 // ---------- main loop ----------
 let last = performance.now();

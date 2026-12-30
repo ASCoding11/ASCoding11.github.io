@@ -96,7 +96,7 @@
     if (I.pressed('flaps')) { const first = P.tookOff && !P.grounded; if (first) P.tookOff = false; P.flapsIn = false; P.flapsWant = P.flapsWant > (first ? 0.2 : 0.6) ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? IW.t('Flaps {n}%', { n: Math.round(P.flapsWant * 100) }) : 'Flaps up'); }
     let roll = (k('rollR') - k('rollL')) + (k('rollR2') - k('rollL2')), pitch = k('pitchUp') - k('pitchDown'), yaw = k('yawR') - k('yawL');
     const manual = roll !== 0 || pitch !== 0;
-    const st = I.stick;
+    const st = IW.touch ? P.thumb() : I.stick;
     let mode = IW.touch ? S.fullStick ? 'stick' : 'turn' : S.control === 'direct' ? 'direct' : 'aim';
     if (mode === 'direct') {
       mouseStick.x = IW.clamp(mouseStick.x + I.mdx * 0.004 * S.sens, -1, 1); mouseStick.y = IW.clamp(mouseStick.y + I.mdy * 0.004 * S.sens * (S.invert ? -1 : 1), -1, 1);
@@ -108,7 +108,7 @@
     if (st.active || manual || yaw || HANDS.some(I.held) || Math.abs(mouseStick.x) + Math.abs(mouseStick.y) > 0.05 || !IW.touch && handAim.distanceToSquared(IW.camera.aim) > 1e-3) { P.hands = 0; handAim.copy(IW.camera.aim); } else P.hands += dt;
     const out = { pitch: 0, roll: 0, yaw: IW.clamp(yaw, -1, 1) };
     if (mode === 'turn') {
-      const ins = instructor(askTurn(IW.clamp(st.x + roll, -1, 1), IW.clamp(st.y + pitch, -1, 1), dt), out.yaw, st.y + pitch < -T.touch.deep); if (ins.avoid) levelY = null;
+      const ins = instructor(drawn(askTurn(IW.clamp(st.x + roll, -1, 1), IW.clamp(st.y + pitch, -1, 1), dt), st), out.yaw, st.y + pitch < -T.touch.deep); if (ins.avoid) levelY = null;
       else if (bankAsk != null) ins.roll = IW.clamp((bankAsk - bankAngle()) * 2.6 - P.w.r * 0.2, -1, 1);
       Object.assign(out, ins);
     } else if (mode === 'stick') {
@@ -186,6 +186,32 @@
     }
     return askAim.set(Math.sin(turnH) * Math.cos(e), Math.sin(e), Math.cos(turnH) * Math.cos(e));
   }
+  /* the thumb's stick while an enemy aircraft is close in front (not a ship: a bomb run needs its small corrections): its middle turns slower, so that a mark can be held on him; pushed all the way it is the whole stick */
+  const thumb = { x: 0, y: 0, active: false }; let nearT = 0, slowK = 1;
+  P.thumb = function () {
+    const s = I.stick, K = T.touch, f = P.fwd(tF); thumb.active = s.active;
+    if (IW.time - nearT >= 0.1 || IW.time < nearT) {
+      nearT = IW.time; const by = e => { if (!e.alive || e.team === 'blue' || e.falling) return false; const d = tB.copy(e.pos).sub(P.pos), l = d.length(); return l < K.near && d.dot(f) > Math.cos(K.cone + Math.min(0.5, 12 / l)) * l; };
+      const on = !P.grounded && P.state === 'fly' && (IW.units.planes.some(by)); slowK = IW.clamp(slowK + (on ? -0.2 : 0.2), K.slow, 1);
+    }
+    const c = v => v * (slowK + (1 - slowK) * Math.abs(v)); thumb.x = c(s.x); thumb.y = c(s.y); return thumb;
+  };
+  /* and with the thumb on the stick the nose is drawn a little towards where the guns have to point for the enemy aircraft nearest to it: less the further off he is and the
+     harder the stick is pushed, nothing outside the cone, and as much as Aim assist and the difficulty say. A mouse puts its circle on him and leaves it there; a thumb would have to hold the turn as well. */
+  const drawTo = new V3();
+  function drawn(v, st) {
+    const K = T.touch, push = Math.hypot(st.x, st.y), help = Math.min(1, IW.S.assist * IW.diff().assist); if (!st.active || P.grounded || P.gear > 0.5 || push > 0.9 || !(help > 0)) return v;
+    const f = P.fwd(tF); let best = K.cone;
+    for (const e of IW.units.planes) {
+      if (!e.alive || e.team === 'blue' || e.falling || e.pos.distanceToSquared(P.pos) > K.near * K.near) continue;
+      const t = IW.intercept(P.pos, e.pos, tA.copy(e.vel).sub(P.vel), T.guns.speed); if (!t) continue;
+      const d = tB.copy(e.pos).sub(P.pos).addScaledVector(tA, t); d.y += 0.5 * T.g * t * t; d.normalize(); const a = d.angleTo(f); if (a < best) { best = a; drawTo.copy(d); }
+    }
+    if (best >= K.cone) return v;
+    const sx = -IW.wrapPi(Math.atan2(drawTo.x, drawTo.z) - Math.atan2(f.x, f.z)), sy = Math.asin(IW.clamp(drawTo.y, -1, 1)) - Math.asin(IW.clamp(f.y, -1, 1)), away = Math.max(0, -(st.x * sx + st.y * sy) / (push * Math.hypot(sx, sy) + 1e-6)) * Math.min(1, push / 0.15);      // (a thumb that pushes away from him is after somebody else, or leaving: then he does not hold the nose)
+    const k = K.draw * help * Math.min(1, 2 * (1 - best / K.cone)) * (1 - 0.6 * push) * (1 - away); if (k > 0.2) { bankAsk = null; diveE = null; }
+    return v.lerp(drawTo.multiplyScalar(2).sub(f), k).normalize();      // (as far again past him as he is off the nose: she comes round a little behind what is asked)
+  }
   P.bank = bankAngle;
   function bankAngle() { tU.set(0, 1, 0).applyQuaternion(tq.copy(P.q).invert()); return Math.atan2(tU.x, tU.y); }
   function aoaLimit(p) {
@@ -223,11 +249,12 @@
   }
   /* PULL UP on the screen (hud.js): the same question, asked for a person. It is said while there is still time to read it and to pull no harder than most
      do: 1.6 s in a dive (less in a shallow one). Level or climbing only a hillside dead ahead is worth a warning, and later (0.7 s), or it would be up all the way through a valley */
-  let warnT = -1, warn = false, ahead = 0;      // (ahead: for how many looks in a row a hillside has been in the way. Three, 0.3 s, and seven in a hard turn: at the bend of a valley the path sweeps over a wall that the turn then clears)
+  let warnT = -1, warn = false, ahead = 0, keepT = -9;      // (ahead: for how many looks in a row a hillside has been in the way. Three, 0.3 s, and seven in a hard turn: at the bend of a valley the path sweeps over a wall that the turn then clears)
   P.pullUp = function () {
     const t = IW.mission.time; if (t >= warnT && t - warnT < 0.1) return warn; warnT = t;
     const dive = P.vel.y < -12; if (P.grounded || P.state !== 'fly' || P.finalDeck() || P.gear > 0.5 && P.pos.y - Math.max(0, IW.world.landAt(P.pos.x, P.pos.z)) < 60) return warn = false;
-    if (dive && mustPull(warn ? 34 : 22, IW.lerp(0.7, 1.6, IW.sstep(12, 45, -P.vel.y)), 0.6)) return warn = true;
+    if (dive && mustPull(warn ? 34 : 22, IW.lerp(0.7, 1.6, IW.sstep(12, 45, -P.vel.y)), 0.6)) { if (P.vel.y < -30) keepT = t + 1.2; return warn = true; }
+    if (t < keepT && keepT - t < 1.3 && IW.world.landAt(P.pos.x + P.vel.x * 2, P.pos.z + P.vel.z * 2) > 0) return warn = true;      // out of a steep dive among mountains: not "clear" the moment the nose is level, there is the next slope
     ahead = !dive && mustPull(4, 0.7, 0.7, true) ? ahead + 1 : 0; return warn = ahead > (Math.abs(bankAngle()) > 1 ? 6 : 2);
   };
   let pulling = false, holdP = 0, turnW = 0, lastPsi = 0; const aimW = new V3(), lastAim = new V3(0, 0, 1);      // turnW: how fast the flight path is turning (rad/s, left is plus); aimW: how fast the circle is
@@ -355,6 +382,7 @@
   }
 
   // ---------------------------------------------------------------- ground, decks and crashes
+  const NOSE = 16 * deg;      // a second: how quickly the nose comes down onto its wheel after touchdown
   function contact(dt, c) {
     const decks = IW.units.decks(), x = P.pos.x, z = P.pos.z;
     let deck = null, surf = -1e9;
@@ -404,7 +432,7 @@
     // sit level on the wheels: wings flat, nose between level and a rotation attitude
     const p = Math.asin(IW.clamp(fwd.y, -1, 1));
     const maxP = P.speed > F.rotateSpeed ? 14 * deg : 0;
-    if (p < -1 * deg || p > maxP) { const want = IW.clamp(p, -1 * deg, maxP); const yaw = Math.atan2(fwd.x, fwd.z); const roll = bankAngle(); P.q.setFromEuler(new THREE.Euler(-want, yaw, roll * 0.5, 'YXZ')); P.w.p = 0; }
+    if (p < -1 * deg || p > maxP) { const want = p > maxP ? Math.max(maxP, p - NOSE * dt) : -1 * deg; const yaw = Math.atan2(fwd.x, fwd.z); const roll = bankAngle(); P.q.setFromEuler(new THREE.Euler(-want, yaw, roll * Math.exp(-9 * dt), 'YXZ')); P.w.p = 0; }      // (the nose comes down as the speed goes, and the wings settle: both used to be flat from one frame to the next)
     // stopped on the deck: refuel, rearm and repair
     if (P.landed && Math.abs(along) < 1.2 && P.throttle < 0.05) startRearm(deck);
   }
@@ -539,13 +567,14 @@
     for (let i = 0; i <= 60; i++) { const t = i / 60, u = 1 - t; pts.push(new V3(l0.x, l0.y, l0.z).multiplyScalar(u * u * u).addScaledVector(c1, 3 * u * u * t).addScaledVector(c2, 3 * u * t * t).addScaledVector(F0, t * t * t)); }
     for (let i = 1; i <= 30; i++) pts.push(F0.clone().lerp(Tz, i / 30));
     const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + pts[i].distanceTo(pts[i - 1]));
-    path = { d, pts, len, s: 0, t: 0, cut: len[len.length - 1] > T.autoland.cut * 2 && (IW.mission.stats.autolands ? T.autoland.again : T.autoland.cut), v: P.vel.clone().sub(d.vel).length(), yaw: 0 };
+    const tan = pts.map((q, i) => pts[Math.min(i + 1, pts.length - 1)].clone().sub(pts[Math.max(i - 1, 0)]).normalize());      // where the path points at each of them
+    path = { d, pts, len, tan, s: 0, t: 0, q0: P.q.clone(), turn: 0, cut: len[len.length - 1] > T.autoland.cut * 2 && (IW.mission.stats.autolands ? T.autoland.again : T.autoland.cut), v: P.vel.clone().sub(d.vel).length(), yaw: null };
     P.state = 'autoland'; P.gearWant = 1; P.flapsWant = 1; P.autolanded = true;
     IW.hud.toast('Auto-land: on approach'); IW.emit('autoland'); return true;
   }
   function endAutoland() {
     cutFade(0); landHold = -99; P.state = 'fly'; P.autolanded = false; P.gearWant = I.pressed('gear') ? 0 : 1; P.flapsWant = 0.5; P.flapsIn = !P.gearWant; P.throttle = Math.max(P.throttle, 0.8);
-    IW.camera.reset(); if (IW.touchUI) IW.touchUI.syncThrottle(); IW.hud.toast('You have control');
+    IW.camera.reset(true); if (IW.touchUI) IW.touchUI.syncThrottle(); IW.hud.toast('You have control');
   }
   function autolandStep(dt) {
     const A = path, d = A.d, L = A.len[A.len.length - 1];
@@ -559,13 +588,14 @@
     const far = L - A.s > 2400; A.v = IW.damp(A.v, far ? 105 : T.autoland.speed - (A.s > L - 1700 ? 8 : 0), far ? 0.5 : 0.35, dt); A.s = Math.min(L, A.s + A.v * dt);
     let i = 1; while (i < A.len.length - 1 && A.len[i] < A.s) i++;
     const t = (A.s - A.len[i - 1]) / Math.max(0.01, A.len[i] - A.len[i - 1]);
-    const lp = A.pts[i - 1].clone().lerp(A.pts[i], t), tang = A.pts[i].clone().sub(A.pts[i - 1]).normalize();
+    const lp = A.pts[i - 1].clone().lerp(A.pts[i], t), tang = A.tan[i - 1].clone().lerp(A.tan[i], t).normalize();      // (the direction of the straight piece it is on changed all at once at every joint, and a wing dipped 34 degrees for one frame)
     P.pos.copy(d.toWorld(lp.x, lp.y, lp.z));
     const wt = d.dirToWorld(tang);
     P.vel.copy(wt).multiplyScalar(A.v).add(d.vel);
-    const yaw = Math.atan2(wt.x, wt.z), dy = IW.wrapPi(yaw - A.yaw) / dt; A.yaw = yaw;
-    const bank = IW.clamp(Math.atan(dy * A.v / T.g), -0.6, 0.6), pit = Math.asin(IW.clamp(wt.y, -1, 1)) + 4 * deg;
+    const yaw = Math.atan2(wt.x, wt.z), dy = A.yaw === null || cut ? 0 : IW.wrapPi(yaw - A.yaw) / dt; A.yaw = yaw; A.turn = cut ? 0 : IW.damp(A.turn, dy, 4, dt);
+    const bank = IW.clamp(Math.atan(A.turn * A.v / T.g), -0.6, 0.6), pit = Math.asin(IW.clamp(wt.y, -1, 1)) + 4 * deg;
     P.q.setFromEuler(new THREE.Euler(-pit, yaw, -bank, 'YXZ'));
+    if (cut) A.q0 = null; else if (A.q0 && A.t < 1.2) { const k = A.t / 1.2; P.q.copy(A.q0.clone().slerp(P.q, k * k * (3 - 2 * k))); }      // from however you were flying into the approach
     P.throttle = far ? 0.8 : 0.45; P.rpm = IW.damp(P.rpm, P.throttle, 1.5, dt); P.speed = A.v;
     if (cut) { P.prev.copy(P.pos); P.prevQ.copy(P.q); P.render.copy(P.pos); P.renderQ.copy(P.q); P.trailSt = {}; IW.camera.reset(); }
     if (A.s >= L - 0.5) {
@@ -606,7 +636,11 @@
   // ---------------------------------------------------------------- camera
   const C = IW.camera = { aim: new V3(0, 0, 1), look: { yaw: 0, pitch: 0 }, fov: T.cam.fov, pos: new V3() };
   let cy = 0, cp = 0, freeLook = false, chaseQ = new Q();
-  C.reset = function () {
+  /* who points the view changes in flight: the mouse, the nose (auto-land, rearming, the stick), the wreck. The view swings from the one to the other in SWING seconds
+     instead of jumping. seen: who it was; null after a cut (a new place), where it does jump. */
+  const SWING = 0.7, was = new V3(), swing = new Q(), none = new Q(), tqS = new Q(); let seen = null, swung = 1, upK = 0;
+  C.reset = function (stay) {      // stay: the same place in the same flight, no cut
+    if (!stay) { seen = null; swung = 1; }
     mouseStick.x = mouseStick.y = 0; I.mdx = I.mdy = 0; freeLook = false;
     const f = P.fwd(); cy = Math.atan2(f.x, f.z); cp = Math.asin(IW.clamp(f.y, -1, 1)) + (P.grounded ? 4 * deg : 0);
     C.aim.set(Math.sin(cy) * Math.cos(cp), Math.sin(cp), Math.cos(cy) * Math.cos(cp)); handAim.copy(C.aim);
@@ -630,6 +664,7 @@
     const holding = IW.input.held('look') || freeLook;
     if (!holding) { C.look.yaw = IW.damp(C.look.yaw, 0, 5, dt); C.look.pitch = IW.damp(C.look.pitch, 0, 5, dt); }
     const aimMode = !IW.touch && IW.S.control !== 'direct' && P.state !== 'autoland' && P.state !== 'rearm' && P.alive;
+    const who = aimMode ? 'aim' : P.state === 'dead' ? 'dead' : 'nose'; if (who === 'nose' && seen === 'aim') chaseQ.copy(P.renderQ);      // (nobody kept it up while the mouse pointed the view: it was where the nose had been at the last take-off)
     let dir;
     const f = new V3(0, 0, 1).applyQuaternion(P.renderQ);
     if (aimMode) dir = C.aim.clone();
@@ -644,11 +679,17 @@
       const by = Math.atan2(dir.x, dir.z) + C.look.yaw, bp = IW.clamp(Math.asin(IW.clamp(dir.y, -1, 1)) + C.look.pitch, -1.5, 1.5);
       dir = new V3(Math.sin(by) * Math.cos(bp), Math.sin(bp), Math.cos(by) * Math.cos(bp));
     }
+    if (who === 'dead' && seen) dir.copy(was.lerp(dir, 1 - Math.exp(-4 * dt)).normalize());      // after the wreck, wherever it goes
+    else {
+      if (seen && who !== seen) { swing.setFromUnitVectors(dir, was); swung = 0; }
+      if (swung < 1) { swung = Math.min(1, swung + dt / SWING); dir.applyQuaternion(tqS.copy(none).slerp(swing, 1 - swung * swung * (3 - 2 * swung))); }
+    }
+    upK = seen ? IW.damp(upK, aimMode ? 0 : 0.25, 5, dt) : aimMode ? 0 : 0.25; seen = who; was.copy(dir);
     let upW = new V3(0, 1, 0);
-    if (!aimMode) upW.lerp(new V3(0, 1, 0).applyQuaternion(P.renderQ), 0.25).normalize();
+    if (upK > 1e-3) upW.lerp(new V3(0, 1, 0).applyQuaternion(P.renderQ), upK).normalize();
     const side = new V3().crossVectors(dir, upW).normalize(), camUp = new V3().crossVectors(side, dir).normalize();
-    const dist = T.cam.dist + Math.min(6, P.speed * 0.02);
-    const want = R.clone().addScaledVector(dir, -dist).addScaledVector(camUp, T.cam.up);
+    const far = IW.touch && (innerHeight > innerWidth ? T.cam.tall : T.cam.side) || [T.cam.dist, T.cam.up], dist = far[0] + Math.min(6, P.speed * 0.02);
+    const want = R.clone().addScaledVector(dir, -dist).addScaledVector(camUp, far[1]);
     const gy = IW.world.groundAt(want.x, want.z) + 2; if (want.y < gy) want.y = gy;
     // on a ship the camera stays above her deck, and as far behind you as ever: with the circle pushed up it went down through the deck, and the picture was the black inside of the hull
     for (const d of IW.units.decks()) {

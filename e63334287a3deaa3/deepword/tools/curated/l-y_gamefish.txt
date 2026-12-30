@@ -43,3 +43,17 @@ Wahoo
 Sheepshead
 Barramundi
 Golden trout
+
+[add]
+Barbel
+Dace
+Gudgeon
+Plaice
+Sole
+Whiting
+Minnow
+Stickleback
+Dab
+Dogfish
+Coalfish|coley
+Eel|conger|conger eel

@@ -35,6 +35,16 @@ Hunan
 Yucatan
 Goa
 --- 30
+Yorkshire
+Cornwall
+Lancashire
+Somerset
+Lake District
+Norfolk
+Surrey
+Devon
+Kent
+Highlands
 
 [gem]
 Schleswig-Holstein
@@ -44,3 +54,41 @@ Rajasthan
 Aguascalientes
 Friuli Venezia Giulia
 Chubut
+
+[drop]
+wake island
+navassa island
+baker island
+howland island
+jarvis island
+johnston atoll
+kingman reef
+midway islands
+palmyra atoll
+
+[add]
+Yorkshire
+Cornwall
+Devon
+Kent
+Algarve|the Algarve
+Bengal
+Lake District
+Cotswolds|The Cotswolds
+Somerset
+Surrey
+Norfolk
+Suffolk
+Cumbria
+Lancashire
+Dorset
+Northumberland
+East Anglia
+Highlands|Scottish Highlands
+Fife
+Gwynedd
+Sussex
+Wiltshire
+Costa del Sol
+Dordogne
+Loire|Loire Valley

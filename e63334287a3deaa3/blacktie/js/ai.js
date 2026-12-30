@@ -388,7 +388,7 @@
     RP.G.civilians.forEach(function (c) {
       var a = c.actor; if (a.way && RP.Aboard.moving(a, dt)) return; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
       a.root.visible = !c.away && RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > (RP.R.q.shadow ? 0.9 : 1.6);   // (right in front of the camera they filled the screen; above Low they dissolve before that, chars.js)
-      a.setIdle(c.state === 'cower' || c.state === 'duck' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
+      a.setIdle(c.state === 'cower' || c.state === 'duck' ? 'cower' : c.pose || (c.talk && c.state === 'idle' ? 'chat' : null));   // (pose: a film's, js/cine.js)
       a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
       a.update(dt);
     });
@@ -472,7 +472,7 @@
     if (!at) { AL.reinfT = 3; return; }
     team.forEach(function (t, i) {
       var g = AI.spawnGuard(t, { x: at[i].x, z: at[i].z, y: at[i].y, yaw: Math.atan2(p.pos.x - at[i].x, p.pos.z - at[i].z) });
-      g.group = AL.groups; AI.alertGuard(g, AL.searchCentre || p.pos, false); g.react = 0.5;
+      g.group = AL.groups; AI.alertGuard(g, AL.searchCentre || p.pos, false); g.react = 0.5 * RP.diff().react;
       if (RP.Warm) RP.Warm(g);
     });
     AL.spawned += team.length; AL.groups++;

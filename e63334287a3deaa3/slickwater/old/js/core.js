@@ -116,7 +116,13 @@
   if (!(S.settings.music >= 0 && S.settings.music <= 1)) S.settings.music = DEF.music;
   if (['brine', 'bilge', 'ferry', 'off'].indexOf(S.settings.radio) < 0) S.settings.radio = DEF.radio;
   SW.settings = S.settings;
-  SW.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  /* The new Grand Burglary (one folder up) keeps its own fields in the same save (story, you, two, cars, phone, ...): what this version doesn't know stays as it is in there. */
+  const OURS = ['v', 'settings', 'missions', 'cash', 'hints', 'gold', 'left', 'orders', 'garage'];
+  SW.store = () => {
+    const out = Object.assign({}, S);
+    try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (isObj(o) && o.v === 1) for (const k in o) if (OURS.indexOf(k) < 0) out[k] = o[k]; } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) {}
+  };
   /* Touch controls only where a finger is the main pointer. A laptop or Chromebook with a touch screen has a trackpad
      or mouse as its main pointer: it gets the mouse and keyboard game and the High look. */
   SW.touch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch') && (!window.matchMedia || window.matchMedia('(pointer: coarse)').matches);

@@ -35,6 +35,11 @@ NCIS
 Supergirl
 Caillou
 --- 30
+House
+Pointless
+Dexter
+Taskmaster
+Euphoria
 
 [gem]
 Fringe
@@ -42,3 +47,15 @@ Zoboomafoo
 Lassie
 Gargoyles
 Pingu
+
+[add]
+House
+Dexter
+Taskmaster
+Pointless
+Eggheads
+Sherwood
+Shameless
+Skins
+Gladiators
+Euphoria

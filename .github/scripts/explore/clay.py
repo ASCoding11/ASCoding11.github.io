@@ -2,7 +2,7 @@
 # balls, bones and slabs that melt into one another, then roughened (folds, hair) and turned into a mesh.
 # Figures are modelled life size, in metres: x to the viewer's right, y up, z towards the viewer. Needs scikit-image and
 # fast-simplification.
-import numpy as np, json, gzip
+import numpy as np
 from scipy import ndimage as nd
 from skimage import measure
 _r=np.random.default_rng(7); _N=_r.random((48,48,48)).astype(np.float32)
@@ -90,13 +90,11 @@ def place(m,pos=(0,0,0),rot=None,scale=1.0):
     v,n,f=m; R=rotm(rot)
     if R is not None: v=v@R.T; n=n@R.T
     return v*np.array(scale)+np.array(pos),n,f
-def save(path,items):   # [(name, mesh, 1 for a plain copy)]: the file parts.js reads (EX.readMeshes). A mesh can carry a fourth column: how light each corner is, 0 to 1
-    L=[];body=[];
-    def pad(b,k): return b+b'\0'*(-len(b)%k)
+def save(path,items):   # [(name, mesh, 1 for a plain copy)]: the two files parts.js reads (EX.readMeshes), packed by meshpack.py. A mesh can carry a fourth column: how light each corner is, 0 to 1
+    import meshpack; L=[]
     for name,(v,n,f,*sh),lo in items:
-        s=float(np.abs(v).max()/32700); q=np.round(v/s).astype('<i2'); m=np.c_[np.clip(np.round(n*127),-127,127),np.clip(np.round(sh[0]*127),1,127) if sh else np.zeros(len(n))].astype('i1'); big=len(v)>65535
-        L.append(dict(n=name,v=len(v),t=len(f),s=round(s,9),**({'lo':1} if lo else {}))); body.append(pad(pad(q.tobytes(),4)+m.tobytes()+np.asarray(f).astype('<u4' if big else '<u2').tobytes(),8))
-    j=json.dumps(L,separators=(',',':')).encode(); d=pad(np.array([len(j)],'<u4').tobytes()+j,8)+b''.join(body); open(path,'wb').write(gzip.compress(d,9)); print(path,len(d)//1024,'KB, packed',len(gzip.compress(d,9))//1024,[(l['n'],l['t'],l.get('lo',0)) for l in L])
+        s=float(np.abs(v).max()/32700); L.append((name,round(s,9),np.round(v/s).astype('<i2'),np.c_[np.clip(np.round(n*127),-127,127),np.clip(np.round(sh[0]*127),1,127) if sh else np.zeros(len(n))].astype('i1'),f,lo))
+    meshpack.save(path,L)
 def look(mesh,out,yaw=0,pitch=0,size=700,zoom=None,cen=None,light=(-0.5,0.7,0.6)):   # a quick picture of a mesh, for checking
     from PIL import Image
     v,n,f=mesh; R=rotm((pitch,yaw,0)); p=(v-(cen if cen is not None else (v.max(0)+v.min(0))/2))@np.asarray(R); nn=n@np.asarray(R); k=size/(zoom or np.ptp(v,axis=0).max()*1.05); X=p[:,0]*k+size/2; Y=size/2-p[:,1]*k; Z=p[:,2]; zb=np.full((size,size),-1e9); im=np.zeros((size,size)); L=np.array(light)/np.linalg.norm(light)

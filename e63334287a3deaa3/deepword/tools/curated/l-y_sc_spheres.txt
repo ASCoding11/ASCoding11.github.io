@@ -45,3 +45,12 @@ cannonball
 rolled-up armadillo
 Magic 8 Ball
 dandelion puff
+
+[add]
+Aniseed ball
+Profiterole
+Scotch egg
+Christmas ornament|bauble|Christmas bauble|bauballs
+brussels sprout|sprout|brussel sprout
+malted milk ball|malt ball|Maltesers|Malteser
+yarn ball|ball of wool

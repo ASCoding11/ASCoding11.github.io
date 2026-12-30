@@ -43,3 +43,19 @@ collard greens
 rice pilaf
 ratatouille
 hasselback potatoes
+
+[add]
+Pigs in blankets
+Bread and butter
+Poppadoms|poppadom|papadum
+Onion bhaji|onion bhajis|onion bhajee
+New potatoes
+Halloumi|halloumi fries
+Chicken wings
+Prawn crackers
+Garlic mushrooms
+Greens
+Dough balls
+Nachos
+vegetables|veg
+broccoli|tenderstem broccoli|tenderstem

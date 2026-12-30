@@ -35,6 +35,7 @@ person
 grapes
 windshield
 --- 30
+peas
 
 [gem]
 Han Solo
@@ -45,3 +46,19 @@ Elsa's kingdom
 cookie dough
 bubble
 Otter Pop
+
+[add]
+Leftovers
+Dough
+Bank card|credit card|card
+Windscreen
+iPad
+Washing
+Soil
+Warts|verruca
+Wages|pay
+Pension
+French fries|chips
+fingers|your hands
+car engine|engine
+locks|car lock|car locks

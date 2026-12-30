@@ -478,8 +478,6 @@ kecleon
 dhelmise
 sigilyph
 
-[deep]
-
 [add]
 # ---- the one species the data only had as its four colour forms
 Squawkabilly|squakabilly
@@ -637,6 +635,87 @@ snorlax|gigantamax snorlax
 gengar|gigantamax gengar
 eevee|gigantamax eevee
 lapras|gigantamax lapras
+spritzee|shushup
+duraludon|juraldon
+elekid|eleki
+weedle|beedle
+magmar|boober
+jolteon|thunders
+cleffa|pii
+heracross|heracros
+magmortar|booburn
+suicune|suicoon|sweecoon
+seel|seal
+shinx|shinks
+shaymin|shaman|shamin
+snom|snome
+Sneasel|sneezel
+spearow|sparrow
+Spiritomb|spirit tomb
+meowth|meow
+mimikyu|mimic you|mimikue
+muk|muck
+meowscarada|miaoscarada|masquerade
+milotic|meloticc
+Mamoswine|mammoth swine
+pikachu|peekachu
+psyduck|side duck
+froakie|froakey|frokey
+starmie|starmy
+kadabra|cadabra
+koffing|coffing|coughing
+wailord|whalelord|whale lord
+Flaaffy|flaffy
+Slakoth|slackoth
+Azurill|azuril
+Pupitar|pupitarr
+umbreon|umbrian
+scyther|sither
+machamp|macho champ
+yveltal|evoltal|yvetel
+xerneas|zerneas
+sylveon|silvion
+eevee|eeve|evie|evee pokemon
+ditto|dito|ditoe
+squirtle|skwirtle
+rayquaza|raykwaza
+pikachu|pikchu
+caterpie|caterpy
+geodude|jeodude
+ponyta|poneeta
+chikorita|shikorita
+lugia|loogia
+treecko|treko
+mimikyu|mimicu|mimikyoo
+pichu|peechu
+dragonite|dragonight
+blastoise|blastoys|blast toys
+growlithe|growlife
+suicune|suikoon
+mewtwo|muetwo
+mew|mue|mewe
+meowth|miauth
+machamp|machomp
+munchlax|munchlacks
+mimikyu|mimikyew
+marill|merrill
+mankey|mankie
+muk|mukk
+Manaphy|manaphee
+magnemite|magnemight
+snivy|snivee|snivie
+sobble|sobel
+staryu|starryou
+sudowoodo|sudowudo|pseudowoodo
+suicune|suekune
+scizor|scissor|sizzor
+steelix|steelics|steelicks
+slowking|slo king
+serperior|superior
+glaceon|glacian
+ivysaur|ivysor
+chansey|chancy
+grookey|grookie|grukey
 
 [drop]
 # A glitch placeholder, not a Pokemon.
@@ -846,5 +925,3 @@ Lycanroc Midnight Form
 Lycanroc Dusk Form
 Toxtricity Low Key Form
 Toxtricity Amped Form
-
-[show]

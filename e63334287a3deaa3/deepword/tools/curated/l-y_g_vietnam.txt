@@ -33,3 +33,7 @@ Buon Ma Thuot
 Dong Hoi
 Kon Tum
 Lang Son
+
+[add]
+Ha Long|Halong Bay|Ha Long Bay
+Nam Đinh|Nam Dinh

@@ -35,6 +35,9 @@ watermelon
 kiwi
 macadamia nuts
 --- 30
+Pear
+Plum
+Tangerine
 
 [gem]
 tamarind
@@ -44,3 +47,11 @@ tomatillos
 tamales
 cacao
 escargot
+
+[add]
+Tangerine
+Papaya
+Pear
+Plum
+cacao|cocoa
+vanilla bean|vanilla

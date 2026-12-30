@@ -52,6 +52,8 @@
     return mat;
   };
 
+  GB.R.early.push(function () { var b = new Buf(); b.box(0, 0, 0, 1, 1, 1, [1, 1, 1], 0); var m = new T.Mesh(b.geo(), C.mat()); m.receiveShadow = true; return m; });
+
   // ------------------------------------------------------------------ writing triangles
   function Buf() { this.p = []; this.n = []; this.f = []; this.c = []; this.i = []; }
   // four corners counted round, a normal, the wall coordinates of each corner, style and kind
@@ -145,6 +147,19 @@
     for (var j = j0; j <= j1; j++) for (var k = k0; k <= k1; k++) for (var i = i0; i <= i1; i++) { if (!this.has(i, j, k)) continue; var X = this.x + i * CX, Y = this.y0 + j * CH, Z = this.z + k * CX, cx = M.clamp(p.x, X, X + CX), cy = M.clamp(p.y, Y, Y + CH), cz = M.clamp(p.z, Z, Z + CX), ex = p.x - cx, ey = p.y - cy, ez = p.z - cz, d2 = ex * ex + ey * ey + ez * ez; if (d2 >= r * r) continue; any = true; if (d2 > 1e-8) { var d = Math.sqrt(d2); push(ex / d, ey / d, ez / d, r - d, this.box, 'stone'); continue; }
       // inside a cell: out by the nearest side that is open
       var best = 1e9, bn = null, opt = [[1, 0, 0, X + CX - p.x], [-1, 0, 0, p.x - X], [0, 1, 0, Y + CH - p.y], [0, -1, 0, p.y - Y], [0, 0, 1, Z + CX - p.z], [0, 0, -1, p.z - Z]]; for (var q = 0; q < 6; q++) { var u = opt[q], cost = u[3] + (this.has(i + u[0], j + u[1], k + u[2]) ? 50 : 0); if (cost < best) { best = cost; bn = u; } } push(bn[0], bn[1], bn[2], bn[3] + r, this.box, 'stone'); } return any;
+  };
+
+  // the same question from someone on foot (world.js W.move): a standing circle of radius r between the heights y0 and y1. A hole is open, what still stands is a wall. The deepest wall
+  // pushes first (two cells side by side are one flat wall, not a corner between them), sideways only, and nobody is ever moved through a cell that stands to get them out.
+  var _wk = { x: 0, z: 0, pen: 0, top: 0 };
+  BP.wall = function (x, z, r, y0, y1) {
+    var i0 = Math.floor((x - r - this.x) / CX), i1 = Math.floor((x + r - this.x) / CX), k0 = Math.floor((z - r - this.z) / CX), k1 = Math.floor((z + r - this.z) / CX), j0 = Math.floor((y0 - this.y0) / CH), j1 = Math.ceil((y1 - this.y0) / CH) - 1, best = 1e-6, o = _wk;
+    for (var j = j0; j <= j1; j++) for (var k = k0; k <= k1; k++) for (var i = i0; i <= i1; i++) {
+      if (!this.has(i, j, k)) continue; var X = this.x + i * CX, Z = this.z + k * CX, ex = x - M.clamp(x, X, X + CX), ez = z - M.clamp(z, Z, Z + CX), d2 = ex * ex + ez * ez, d, pen, nx = 0, nz = 0; if (d2 >= r * r) continue;
+      if (d2 > 1e-8) { d = Math.sqrt(d2); pen = r - d; nx = ex / d; nz = ez / d; }
+      else { d = 1e9; if (!this.has(i + 1, j, k) && X + CX - x < d) { d = X + CX - x; nx = 1; nz = 0; } if (!this.has(i - 1, j, k) && x - X < d) { d = x - X; nx = -1; nz = 0; } if (!this.has(i, j, k + 1) && Z + CX - z < d) { d = Z + CX - z; nx = 0; nz = 1; } if (!this.has(i, j, k - 1) && z - Z < d) { d = z - Z; nx = 0; nz = -1; } if (d > 1e8) continue; pen = d + r; }
+      if (pen > best) { best = pen; o.x = nx; o.z = nz; o.pen = pen; o.top = this.y0 + (j + 1) * CH; }
+    } return best > 1e-6 ? o : null;
   };
 
   // ------------------------------------------------------------------ breaking

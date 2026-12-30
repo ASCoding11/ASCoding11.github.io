@@ -34,19 +34,12 @@ niger
 samoa
 burma
 
-[lure]
-
-[deep]
-# Nothing to write: Nauru and Aruba are deep because no said line names them.
-
 [gem]
 # Benin beside Nigeria, Gabon on the equator, and two Pacific island countries.
 gabon
 benin
 tonga
 palau
-
-[add]
 
 [drop]
 # Let through only by a spelling that is not a five-letter name of the country: "u s a" and "u a e" typed with
@@ -62,3 +55,10 @@ singapore
 nigeria
 bhutan
 morocco
+france
+russia
+greece
+iraq
+taiwan
+chad
+fiji

@@ -98,7 +98,7 @@ def page(pg, L):
     for l in range(len(col)):
         for s in (2048, 1024, 512):
             col[l].resize((s, s), Image.LANCZOS).save(f'{OUT}/p_{pg}{l}.{s}.webp', quality=80, method=5, exact=True)
-            if s > 512: nr[l].resize((s, s), Image.LANCZOS).save(f'{OUT}/p_{pg}{l}.{s}.nr.webp', quality=80, method=5, exact=True, alpha_quality=20)
+            if s == 1024: nr[l].resize((s, s), Image.LANCZOS).save(f'{OUT}/p_{pg}{l}.{s}.nr.webp', quality=80, method=5, exact=True, alpha_quality=20)   # the game asks for the relief at 1024 and at no other size (Pool in js/rooms.js)
 if __name__ == '__main__':
     for pg, L in PAGES.items():
         if len(sys.argv) > 2 and pg not in sys.argv[2:]: continue

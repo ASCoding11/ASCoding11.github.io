@@ -33,6 +33,10 @@ Whooping crane
 Dolphin
 Monkey
 Sea otter
+Shark
+--- 30
+Bee
+Red squirrel
 
 [gem]
 Vaquita
@@ -43,3 +47,12 @@ Okapi
 Gharial
 Hellbender
 Tasmanian devil
+
+[add]
+Red squirrel
+Water vole
+Bee|bees
+Shark|sharks
+California condor|condor
+Atlantic Puffin|puffin
+Hawksbill turtle|hawksbill

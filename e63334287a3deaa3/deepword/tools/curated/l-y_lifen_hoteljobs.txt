@@ -35,6 +35,63 @@ Tour guide
 Deckhand
 Baker
 --- 30
+Maintenance worker
+Repairman
+Electrician
+Plumber
+Engineer
+Gardener
+Barista
+Event planner
+Accountant
+Greeter
+Luggage handler
+Shuttle driver
+Parking attendant
+Personal trainer
+Yoga instructor
+Hairdresser
+Babysitter
+Activities director
+Navigator
+Ship's doctor
+Nurse
+Cabin steward
+Band member
+Piano player
+Comedian
+DJ
+Actor
+Photographer
+Cashier
+Bartender
+Butler
+Sous chef
+Room attendant
+Cruise ship crew
+Human resources manager
+Casino dealer
+Floor supervisor
+Spa worker
+Dance instructor
+Fitness instructor
+Driver
+Launderer
+Assistant manager
+Chauffeur
+Guest services agent
+Hotel worker
+Tennis coach
+Room cleaner
+Pool attendant
+Mechanic
+Custodian
+General manager
+Head chef
+Taxi driver
+Swim instructor
+IT technician
+Makeup artist
 
 [lure]
 Masseuse
@@ -51,3 +108,637 @@ Kids' club counselor
 Towel attendant
 Laundry attendant
 Stage manager
+
+[add]
+Housekeeper|housekeeping
+Bartender|barman|barmaid|bar staff|bar tender|bar man
+Sommelier|wine sommelier|wine steward
+Line cook
+Executive chef
+Head chef
+Chef de partie
+Commis chef
+Saucier
+Grill cook
+Fry cook
+Short-order cook
+Sushi chef
+Pizza chef
+Butcher
+Fishmonger
+Chocolatier
+Cake decorator
+Room service attendant
+Room service waiter
+Minibar attendant
+Turndown attendant
+Public area cleaner
+Houseman
+Linen attendant
+Seamstress
+Tailor
+Valet parker
+Bell attendant
+Luggage porter
+Guest relations manager
+Guest services agent|guest services|guest relations|customer service
+Guest experience manager
+Front office manager
+Rooms division manager
+Director of operations
+Hotel manager
+Resort manager
+Duty manager
+Revenue manager
+Director of sales
+Food and beverage manager
+Food and beverage director
+Restaurant manager
+Bar manager
+Beverage manager
+Catering manager|caterer|catering
+Wedding planner
+Wedding coordinator
+Spa manager
+Spa receptionist
+Spa therapist
+Massage therapist
+Beauty therapist
+Makeup artist
+Manicurist
+Pedicurist
+Reflexologist
+Acupuncturist
+Sauna attendant
+Pool bartender
+Cabana attendant
+Cabana boy
+Beach butler
+Butler
+Personal butler
+Housekeeping manager
+Executive housekeeper
+Laundry manager
+Dry cleaner
+Ironer|presser
+Steward|stewardess
+Chief steward
+Head waiter
+Maitre d'|maitre d
+Food runner
+Server assistant
+Hostess
+Counter attendant
+Snack bar attendant
+Deli worker
+Coffee shop attendant
+Bakery assistant
+Pantry cook
+Kitchen steward
+Pot washer
+Kitchen manager
+Purchasing manager
+Storekeeper
+Receiving clerk
+Inventory clerk
+Security manager
+Bouncer
+Loss prevention officer
+Night watchman
+Fire safety officer
+Maintenance manager
+Handyman
+HVAC technician
+Carpenter
+Locksmith
+Groundskeeper
+Landscaper
+Pool technician
+Golf pro
+Golf caddie|caddie|golf caddy
+Tennis pro
+Tennis coach|tennis instructor
+Ski instructor
+Scuba instructor|dive instructor
+Dive master
+Surf instructor
+Water sports instructor
+Kayak guide
+Fishing guide
+Boat driver
+Ferry operator
+Tender operator
+Bus driver|driver of the bus
+Courier
+Driver
+Switchboard operator
+Telephone operator
+Call center agent
+Reservations manager
+Booking agent
+Travel agent
+Shore excursion manager
+Port agent
+Cruise consultant
+Ticket agent
+Check-in agent
+Embarkation officer
+Immigration officer
+Customs officer
+Ship's purser|chief purser
+Hotel director (ship)|hotel director
+Ship's engineer
+Second engineer
+Third engineer
+Electrical officer|electro-technical officer
+Engine room worker|engine room rating
+Oiler
+Wiper
+Motorman
+Fitter
+Welder
+Boatswain|bosun
+Able seaman
+Ordinary seaman
+Quartermaster
+Helmsman
+Lookout
+Officer of the watch
+Chief officer
+Third officer
+Master|ship's master
+Commodore
+Pilot (harbor)|harbor pilot|pilot
+Environmental officer
+Medical officer
+Ship's nurse
+Paramedic
+Pharmacist
+Dentist
+Doctor
+Chaplain
+Priest
+Wedding officiant
+Videographer
+Social media manager
+Marketing coordinator
+Graphic designer
+Art director
+Art gallery manager
+Auctioneer
+Jeweler
+Watch salesperson
+Boutique manager
+Duty-free sales associate
+Retail associate|sales associate
+Perfume salesperson
+Casino dealer|croupier|dealer|card dealer|casino worker
+Blackjack dealer
+Poker dealer
+Pit boss
+Casino manager
+Slot attendant
+Casino cashier
+Cage cashier
+Bingo host
+Game show host
+Emcee|master of ceremonies|mc
+Activities coordinator
+Activities staff
+Youth counselor
+Teen counselor
+Camp counselor
+Nanny
+Childcare worker|child care|childcare
+Teacher
+Tutor
+Lecturer|guest lecturer
+Cooking instructor
+Art instructor
+Pilates instructor
+Spin instructor
+Zumba instructor
+Aerobics instructor
+Gym attendant
+Rock climbing instructor
+Surf simulator attendant
+Zip line operator
+Ride operator
+Lifeguard instructor
+Aquarium attendant
+Animal handler
+Falconer
+Horse wrangler|stable hand
+Riding instructor
+Naturalist
+Marine biologist
+Park ranger
+Astronomer
+Historian
+Storyteller
+Pianist
+Violinist
+Guitarist
+Drummer
+Saxophonist
+Organist
+Harpist
+Cellist
+String quartet member
+Jazz musician
+Lounge singer
+Opera singer
+Vocalist
+Show dancer
+Aerialist
+Trapeze artist
+Contortionist
+Ventriloquist
+Hypnotist
+Mime
+Clown
+Puppeteer
+Mascot
+Costume character
+Princess performer
+Stilt walker
+Fire dancer
+Hula dancer
+Steel drum player
+Mariachi
+Choreographer
+Show director
+Cruise director's assistant|assistant cruise director
+Production manager
+Stage hand|stagehand
+Rigger
+Lighting designer
+Sound engineer
+Audiovisual technician
+Projectionist
+Theater usher|usher
+Box office clerk
+Wardrobe assistant
+Hair and makeup artist
+Stylist
+Cosmetologist
+Dermatologist
+Hotel nurse
+Fitness manager
+Wellness coach
+Nutritionist
+Meditation teacher
+Hotel inspector
+Quality assurance manager
+Mystery shopper
+Auditor
+Bookkeeper
+Payroll clerk
+Finance director
+Controller
+Credit manager
+Accounts payable clerk
+Cashier supervisor
+Foreign exchange clerk|currency exchange clerk
+Recruiter
+Training manager
+HR assistant
+Administrative assistant
+Executive assistant
+Secretary
+Office manager
+Receptionist supervisor
+Mail clerk
+Messenger
+Bellboy
+Bellgirl
+Page boy
+Lift attendant
+Night auditor supervisor
+Night housekeeper
+Cleaner
+Custodian
+Pest control technician|exterminator|pest control
+Window cleaner
+Carpet cleaner
+Upholsterer
+Florist
+Flower arranger
+Decorator
+Ice sculptor
+Mixologist
+Barback
+Cocktail waitress|cocktail server
+Bar porter
+Beer sommelier|cicerone
+Tea sommelier
+Juice bar attendant
+Smoothie maker
+Crepe maker
+Omelet chef|omelette station cook
+Carving station chef
+Teppanyaki chef
+Tandoor chef
+Dim sum chef
+Barbecue pitmaster|pitmaster
+Banquet chef
+Banquet captain
+Banquet porter
+Conference coordinator
+Meeting planner
+Concierge assistant
+Chief concierge
+Clefs d'Or concierge
+Guest ambassador
+Loyalty manager
+Club lounge attendant
+Executive lounge host
+VIP host
+Franchise owner
+Area manager
+Regional manager
+Chief executive officer|CEO
+IT manager
+Systems administrator
+Network technician
+TV technician
+Ship's DJ
+Radio officer|radio operator officer
+Communications officer
+Navigation officer
+Safety trainer
+Security guard supervisor
+Gangway watchman|gangway security
+Deck steward
+Deck attendant
+Deck chair attendant
+Cabin attendant
+Stateroom attendant
+Suite attendant
+Suite concierge
+Butler supervisor
+Laundry master
+Laundry presser
+Head of housekeeping
+Assistant housekeeper
+Waste management worker|garbage handler
+Recycling attendant
+Incinerator operator
+Plumbing technician
+Refrigeration technician
+Elevator technician
+Deck painter
+Hairstylist
+Shoe shiner|shoeshine|shoe shine attendant
+Personal shopper
+Tour operator
+Excursion coordinator
+Shore guide
+Bus tour guide
+Cook
+Chef assistant|assistant chef
+Kitchen helper|kitchen assistant
+Galley steward
+Galley cook
+Crew cook
+Crew manager
+Crew purser
+Human resources director
+Ship's security officer
+Master-at-arms
+Bridge officer
+Captain's assistant
+Event staff
+Party planner
+Balloon artist
+Face painter
+Caricature artist
+Portrait artist
+Pianist (lounge)|piano bar player
+Cover band singer
+Karaoke host
+Dance host
+Gentleman host
+Beach attendant supervisor
+Kids club manager
+Waterpark attendant
+Slide dispatcher
+Arcade attendant
+Bowling alley attendant
+Cinema attendant
+Library attendant
+Ship's librarian|librarian
+Gift wrapper
+Newsstand clerk
+Medical receptionist
+Physical therapist
+Chiropractor
+Personal chef
+Private chef
+Room service order taker
+In-room dining manager
+Order taker
+Food delivery runner
+Bellman
+Night porter supervisor
+Luggage storage attendant
+Coat check attendant|coat check girl
+Restroom attendant|washroom attendant
+Laundry valet
+Valet manager
+Garage attendant
+Car wash attendant
+Fleet manager
+Hotel shuttle dispatcher|dispatcher
+Airport representative|airport rep
+Holiday rep|resort rep
+Animator (resort)|resort animator
+Entertainment manager|entertainment director
+Entertainment host
+Sports host
+Pool games host
+Fitness host
+Spa host
+Lobby ambassador
+Bell desk agent
+Key controller
+Night supervisor
+Hotel trainee|trainee
+Management trainee
+Intern
+Apprentice chef
+Culinary intern
+Pastry cook
+Baker's assistant
+Breakfast chef
+Room attendant supervisor
+Floor supervisor|supervisor
+Floor manager
+Linen room supervisor
+Uniform attendant
+Seamster
+Mechanic|ship mechanic
+Engine mechanic
+Marine engineer
+Fire officer|firefighter
+Fire patrolman
+Rescue boat crew
+Lifeboat commander
+Mooring crew
+Cargo officer
+Provision master
+Food storekeeper
+Bar storekeeper
+Hotel storekeeper
+Hotel accountant
+Night cashier
+Revenue analyst
+Sales coordinator
+Group sales manager
+Account manager
+Business center attendant
+Translator interpreter|interpreter
+Language teacher
+Cultural ambassador
+Destination expert
+Port lecturer
+Enrichment speaker
+Celebrity chef
+Guest entertainer
+Headliner
+Comedian host
+Illusionist
+Circus performer
+Gymnast
+Ice show skater
+Water show performer
+High diver
+Synchronized swimmer
+Singer-dancer
+Backup dancer
+Broadway performer
+Theater actor
+Musical director
+Bandleader
+Conductor
+Orchestra member
+DJ assistant
+Lighting technician
+Stage technician
+Pyrotechnician
+Special effects technician
+Fly operator
+Ship broadcast technician
+Photographer's assistant
+Photo lab technician
+Event photographer
+Wedding photographer
+Golf instructor
+Golf course superintendent
+Starter (golf)|golf starter
+Ranger (golf)|course ranger
+Pro shop attendant
+Tennis ball boy|ball boy
+Ski lift operator|lift operator
+Ski patrol|ski patroller
+Ski technician|ski tuner
+Snowboard instructor
+Snowmobile guide
+Mountain guide
+Hiking guide
+Bike tour guide
+Horse riding guide
+Safari guide
+Game ranger
+Tracker
+Yacht crew
+Marina attendant
+Dock hand|dockhand
+Water taxi driver
+Gondolier
+Snorkel guide
+Glass-bottom boat guide
+Submarine pilot
+Spa director
+Hammam attendant
+Steam room attendant
+Hot tub attendant
+Thermal pool attendant
+Ice cream scooper
+Candy shop clerk
+Wine bar host
+Wine cellar master|cellar master
+Tea server
+Tea master
+Afternoon tea server
+Barista trainer
+Breakfast host
+Buffet chef
+Room service chef
+Night cook
+Night chef
+Night baker
+Receptionist|front desk clerk|front desk agent|front desk person|front desk staff|front desk lady|reception
+Launderer|laundry|laundry person|laundry staff
+Captain|ship captain|skipper|cruise captain|ships captain|cruise ship captain|boat captain|captain of the ship
+Cruise ship crew|crew|crew member|crewman|ship crew|crewmate
+Chief engineer|ship engineer
+Deck officer|officer
+Cabin steward|cabin boy|cabin crew
+Band member|band|the band
+Entertainer|performer|entertainment
+Activities director|activity director|activities
+Tour guide|tour director
+Pool attendant|pool boy
+Esthetician|beautician|facialist
+Ship's doctor|ship doctor|medic
+Gift shop clerk|shop assistant|shop worker|gift shop
+Sales manager|sales
+Human resources manager|hr|human resources
+Event coordinator|event manager|events manager
+Reservation agent|reservations
+Kids' club counselor|kids club worker
+IT technician|it|it guy|tech support
+Dancer|ballroom dancer
+Character performer|mickey mouse
+Coat checker|coat check
+Buffet attendant|buffet server
+Kitchen porter|kitchen staff|kitchen worker
+Waiter|food server|wait staff
+Manager|boss
+Hotel worker|staff|worker|hotel staff
+Night manager|night clerk
+Electrician|ships electrician
+Plumber|ships plumber
+Photographer|ships photographer
+Owner|hotel owner
+Lifeguard|life guard|lifeguards
+Maid|maids|cleaning staff|cleaning person
+Chef|chefs
+Pool cleaner|pool guy
+Security guard|guard
+Masseuse|massage|massage person
+Gardener|gardening
+Bellhop|bell hop|luggage boy
+Navigator|navigation
+Repairman|repair man|repair guy
+Hairdresser|hair dresser
+Musician|musicians|music performer
+Sailor|sailors
+Singer|singers
+Luggage handler|luggage man|luggage carrier|bag carrier|baggage man
+Valet|valet driver
+Janitor|cleaners
+Personal trainer|gym trainer
+Maid|miad|mayd
+Chef|shef|chfe
+Captain|capten
+Owner|oner
+Host|hsot
+Cigar roller
+Cigar sommelier
+Humidor attendant
+
+[drop]
+ships captain
+cruise ship captain

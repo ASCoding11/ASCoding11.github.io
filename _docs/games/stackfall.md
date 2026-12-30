@@ -7,6 +7,9 @@ Firebase). The rules are two pure engines with no DOM in them, `Classic(opts)` a
 `update(ms, softDrop)` and the move, rotate, hardDrop and holdPiece calls; the view only reads their state, and they
 report sounds and effects through `onEvent`.
 
+**The notch:** sideways, `notch()` reads how far it reaches in from `#touch`'s padding, and `computeLayout` and `placeTouch`
+keep the buttons and the board clear of it. Without one it gives the usual 10 px.
+
 **Classic**: a 10 × 20 well plus 2 hidden rows, 7-bag randomizer (`makeBag`), SRS rotation with the published kick
 tables (`KICKS_UP`, one table for J/L/S/T/Z and one for I; `KICKS` is the same data converted to y-down), DAS 170 ms
 and ARR 50 ms, 500 ms lock delay that up to 15 moves or turns can reset (`LOCK_MS`, `MAX_RESETS`), gravity from the
@@ -34,6 +37,8 @@ or 5 or 6. Saved in this browser only: best scores in localStorage `stackfall:be
 (4 colours), `stackfall:best:sand5` and `stackfall:best:sand6`, plus `stackfall:sandColours`, `stackfall:mute` and
 the key bindings (`keybinds:stackfall`, via `keybinds.js`). At game over it reports
 `BackRoomStats.max('classic' | 'sand', score)` and `max('lines', lines)`; `stats.js` has no `READ` entry for it yet.
+A game left early (Restart, Back to modes, the tab hidden, the page closed) keeps and reports a new best the same way
+(`keepBest`). The saved best is read again before a new one is written, so a second open tab can't lower it.
 In an automated browser, `window.__sf` exposes both engines, the shape and kick tables, `state()`, `layout()` and
 `start(mode)` for the rule tests.
 
@@ -53,3 +58,15 @@ each piece its own ball); Sand's grains are never restyled; every board keeps th
 game's own (`MAX_INNER_L`); clear effects redraw the same particles in other shapes. What is picked is saved in this
 browser as `stackfall:look` (`{b, w, c}`, item numbers, 0 for the game's own); scores, saves and stats are
 untouched. The words are in `es.js`.
+
+**On a phone** (`pointer:coarse`): How to play opens at its top (the last button is focused without scrolling to it)
+and lists the on-screen buttons (`#tkeys`, the icons copied from `#touch`) instead of the keys. Controls, on the menu
+and the pause card, opens the same window at that list; the key settings stay behind its Change keys button for
+someone with a keyboard attached. A computer keeps the list of keys and the Controls panel.
+
+**Sand colour buttons (December 2026):** on a touch screen they are at least 40 by 38 px (`pointer:coarse`); a mouse keeps the small ones.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the board doesn't shake on a hard drop; the line-clear flash on the pieces and all timing stay the same (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.
+
+**Keys that never stick.** A Mac doesn't send the `keyup` of a letter or arrow pressed while Cmd is down, so letting go of Cmd lets go of
+every held key too (`letGo` in `index.html`), the same as leaving the window does.

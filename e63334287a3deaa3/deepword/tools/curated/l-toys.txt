@@ -182,6 +182,7 @@ sock monkey
 rag doll
 raggedy ann
 he-man
+Action Man
 
 [lure]
 # The "bet nobody says this" picks that lots of people say.
@@ -204,8 +205,6 @@ sea monkeys
 shrinky dinks
 kendama
 weebles
-
-[deep]
 
 [add]
 # plural spellings that belong to the singular answer
@@ -1551,7 +1550,7 @@ Star night light
 Skye toy
 Sarah and Duck toys
 Shaun the Sheep plush
-Sooty puppet
+Sooty puppet|Sooty
 Sweep puppet
 Spot the Dog plush
 Sylvester plush
@@ -3102,7 +3101,7 @@ Sock animals
 Softball bat
 Soldier figures
 Soldier costume
-Soldier set
+Soldier set|soldiers|soldier
 Solitaire board
 Sonic the Hedgehog figure
 Sorting bowls
@@ -3176,7 +3175,7 @@ Star links
 Star stickers
 Starfish plush
 Starter train set
-Steam train toy
+Steam train toy|steam train
 STEM kit
 STEM toys
 Stepping logs

@@ -45,3 +45,9 @@ George Weah
 Adriano
 Iván Zamorano
 Roberto Baggio
+
+[add]
+Sandro Tonali|Tonali
+Achraf Hakimi|hakimi|achraf
+Marco van Basten|Van Basten
+Lautaro Martínez|Lautaro

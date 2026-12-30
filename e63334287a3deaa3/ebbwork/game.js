@@ -38,6 +38,10 @@ var save={v:1,coins:0,gear:{rake:1,bucket:1,wrench:1},load:['rake','bucket','wre
 (function(){try{var o=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(o&&o.v===1){for(var k in o)if(k==='set'||k==='gear'||k==='jobs'||k==='seen'){for(var j in o[k])save[k][j]=o[k][j]}else save[k]=o[k]}}catch(e){}
   // a save from before the rebuilt start (no `seen` in it) already knows the depot: keep its gear bench open
   try{var raw=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(raw&&!raw.seen&&raw.jobs&&raw.jobs.yard&&raw.jobs.yard.stars)save.seen.shop=save.seen.shopSaid=1}catch(e){}
+  // A part that can't be read goes back to how a new player has it, and the rest stays: a bad look speed used to stop the drawing
+  var ok=function(n){return typeof n==='number'&&isFinite(n)&&n>=0};
+  if(!ok(save.coins))save.coins=0;if(!ok(save.set.sens))save.set.sens=1;if(!ok(save.set.vol))save.set.vol=0.8;if(typeof save.set.q!=='string')save.set.q='auto';
+  for(var id in save.jobs){var r=save.jobs[id];if(!r||typeof r!=='object'||Array.isArray(r))delete save.jobs[id];else{if(!ok(r.stars))r.stars=0;if(!ok(r.best))r.best=0;if(!ok(r.n))r.n=0}}
   if(!Array.isArray(save.load))save.load=['rake','bucket','wrench'];save.load=save.load.filter(function(t){return GEARBY[t]&&GEARBY[t].slot&&save.gear[t]})})();
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
 function slots(){return save.gear.rack?7:5}
@@ -60,9 +64,11 @@ function vanNeeded(){return owned().length>slots()}
 // ---------------------------------------------------------------- renderer, light and sky
 var touchUI=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
 function setTouch(on){touchUI=on;document.body.classList.toggle('touch',on)}
+function useTouch(on){setTouch(on);resize();inp.mx=inp.mz=0;inp.sprint=inp.crouch=false}
 setTouch(touchUI);
 var canvas=$('view');
 var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!touchUI,powerPreference:'high-performance'});
+renderer.debug.checkShaderErrors=location.hostname==='localhost'||location.hostname==='127.0.0.1';   // asking after each program makes the page wait for each in turn
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.localClippingEnabled=true; // the site is still, so its shadows are drawn once and again only when something is put down
 var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(74,1,0.06,320);
 camera.rotation.order='YXZ';scene.add(camera);
@@ -77,12 +83,12 @@ var torch=new THREE.PointLight(0xffe9c4,0,18,1);camera.add(torch);
 var autoLow=/CrOS/.test(navigator.userAgent),mirrorOff=false,slowN=0,fpsT=0,fpsN=0; // mirrorOff: the next step down after Low, for slow phones: the water stops mirroring the site and shows the sky
 function quality(){var q=save.set.q;return q==='auto'?(touchUI||autoLow?'low':'high'):q}
 // what everything is made of (surfaces.js): the graphics card draws the close-up pictures, one a frame, while the menu is up
+var still=false;   // nothing moves behind a panel, so one picture is drawn there and left up. still: it has been drawn
 function setLook(){var hi=quality()==='high';EWKit.K.hi=hi;EWSurf.U.uHiS.value=hi?1:0;EWSurf.init(renderer,!hi)}
-setLook();
-function resize(){var w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,quality()==='high'||touchUI?2:1); // phones ask for up to 2 so that ../autores.js, which can halve it, never takes them under 1
+function resize(){still=false;var w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,quality()==='high'||touchUI?2:1); // phones ask for up to 2 so that ../autores.js, which can halve it, never takes them under 1
   renderer.setPixelRatio(pr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?86:74;camera.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();
-function fitShadow(){if(!world)return;var dw=world.def.w,dh=world.def.h,r=Math.hypot(dw,dh)*0.5+3,c=sun.shadow.camera,s=quality()==='high'?2048:1024;
+addEventListener('resize',resize);resize();setLook();
+function fitShadow(w){w=w&&w.def?w:world;if(!w)return;still=false;var dw=w.def.w,dh=w.def.h,r=Math.hypot(dw,dh)*0.5+3,c=sun.shadow.camera,s=quality()==='high'?2048:1024;
   sun.target.position.set(dw/2,0,dh/2);sun.position.copy(sun.target.position).addScaledVector(SKY.sun,60);c.left=-r;c.right=r;c.top=r;c.bottom=-r;c.near=5;c.far=130;c.updateProjectionMatrix();
   if(sun.shadow.mapSize.x!==s){sun.shadow.mapSize.set(s,s);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}renderer.shadowMap.needsUpdate=true}
 
@@ -90,8 +96,12 @@ function fitShadow(){if(!world)return;var dw=world.def.w,dh=world.def.h,r=Math.h
 var noiseTex=(function(){var N=128,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
   function lay(ch,seed,oct){var waves=[];var r=(function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})(seed);
     for(var k=0;k<oct;k++){var f=1+Math.floor(r()*r()*14);waves.push([Math.round((r()-0.5)*2*f),Math.round((r()-0.5)*2*f),r()*6.283,1/(0.6+f*0.35)])}
-    var mn=1e9,mx=-1e9,buf=new Float32Array(N*N);for(var py=0;py<N;py++)for(var px=0;px<N;px++){var s=0;for(k=0;k<oct;k++){var w=waves[k];s+=Math.sin((px*w[0]+py*w[1])/N*6.283+w[2])*w[3]}buf[py*N+px]=s;if(s<mn)mn=s;if(s>mx)mx=s}
-    for(var i=0;i<N*N;i++)d[i*4+ch]=Math.round((buf[i]-mn)/(mx-mn)*255)}
+    var mn=1e9,mx=-1e9,buf=new Float64Array(N*N),i,n;
+    // a wave only depends on the whole number px*w0+py*w1, so each is worked out once for every such number and looked up
+    waves.forEach(function(w){var lo=127*(Math.min(0,w[0])+Math.min(0,w[1])),hi=127*(Math.max(0,w[0])+Math.max(0,w[1])),L=new Float64Array(hi-lo+1);for(n=lo;n<=hi;n++)L[n-lo]=Math.sin(n/N*6.283+w[2])*w[3];
+      for(var py=0;py<N;py++)for(var px=0;px<N;px++)buf[py*N+px]+=L[px*w[0]+py*w[1]-lo]});
+    for(i=0;i<N*N;i++){n=buf[i];if(n<mn)mn=n;if(n>mx)mx=n;buf[i]=Math.fround(n)}
+    for(i=0;i<N*N;i++)d[i*4+ch]=Math.round((buf[i]-mn)/(mx-mn)*255)}
   lay(0,11,26);lay(1,23,26);lay(2,37,40);for(var i=0;i<N*N;i++)d[i*4+3]=255;x.putImageData(im,0,0);
   var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
 
@@ -101,7 +111,7 @@ var U={uT:{value:0},uCam:{value:new THREE.Vector3()},uSun:{value:SKY.sun},uSunC:
   uNoSun:{value:0},uRipDbg:{value:0},uHi:{value:1},uDr:{value:[new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4()]}};
 U.tS=EWSurf.U.tS;
 var skyDome=new THREE.Mesh(new THREE.SphereGeometry(260,24,12),new THREE.ShaderMaterial({uniforms:U,side:THREE.BackSide,depthWrite:false,fog:false,
-  vertexShader:'varying vec3 vDir;void main(){vDir=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  vertexShader:'varying vec3 vDir;void main(){vDir=normalize(position);gl_Position=(projectionMatrix*modelViewMatrix*vec4(position,1.0)).xyww;}',
   fragmentShader:'precision highp float;precision highp sampler2DArray;uniform sampler2DArray tS;uniform float uT,uNoSun;uniform vec3 uSun,uSunC,uSky,uHor;varying vec3 vDir;'+
     'float bank(vec2 p){return texture(tS,vec3(p*0.115+vec2(uT*0.0011,0.0),18.0)).b*0.66+texture(tS,vec3(p*0.31-vec2(0.0,uT*0.0017),18.0)).a*0.34;}'+
     'void main(){vec3 d=normalize(vDir);float h=max(d.y,0.0);float sd=max(dot(d,uSun),0.0);vec3 c=mix(uHor,uSky,pow(h,0.55));c=mix(c,vec3(1.0,0.86,0.62),pow(sd,5.0)*0.55*(1.0-h*0.6));'+
@@ -109,7 +119,8 @@ var skyDome=new THREE.Mesh(new THREE.SphereGeometry(260,24,12),new THREE.ShaderM
     'vec2 uv=d.xz/(d.y+0.28);float n=bank(uv);float cl=smoothstep(0.50,0.64,n)*smoothstep(0.0,0.16,h);if(cl>0.0){vec2 to=normalize(uSun.xz+1e-4)*0.16;float th=max(0.0,bank(uv+to)-0.46)*0.9+max(0.0,n-0.52)*0.7;float li=exp(-th*5.0);'+
     'vec3 cc=mix(mix(uHor,uSky,0.5)*0.80+vec3(0.06),vec3(1.0,0.96,0.89),li);cc=mix(cc,vec3(1.0,0.83,0.6),pow(sd,3.0)*0.55*li);cc+=uSunC*pow(sd,9.0)*0.30*(1.0-cl);c=mix(c,cc,cl*(0.93-0.35*(1.0-smoothstep(0.02,0.30,h))));}'+
     'c+=(uSunC*pow(sd,260.0)*1.4+uSunC*pow(sd,22.0)*0.22)*(1.0-uNoSun);gl_FragColor=vec4(c,1.0);}'}));
-skyDome.renderOrder=-10;skyDome.frustumCulled=false;scene.add(skyDome);
+skyDome.renderOrder=10;skyDome.frustumCulled=false;   // drawn after every solid thing and as far off as can be (xyww), so it is only worked out where nothing hides it
+scene.add(skyDome);
 var FOGF='float fd=length(uCam-vW);gl_FragColor.rgb=mix(gl_FragColor.rgb,uFog,smoothstep(uFogN,uFogF,fd));';
 
 // The ground is three's own lit material (so it takes the sun's shadows and the torch) with a picture for each kind of
@@ -230,15 +241,38 @@ var world=null,def=null,lv=null,dynDirty=false,dynEnds=[];
 function rebuildDyn(){dynDirty=false;if(lv.dyn){lv.grp.remove(lv.dyn);EWLook.dispose(lv.dyn,[lv.mats.plain])}var d=EWLook.dyn(world,lv);lv.dyn=d.grp;dynEnds=d.ends;lv.grp.add(d.grp);renderer.shadowMap.needsUpdate=true}
 // A mirror picture of the site for the water to reflect: the scene drawn once more from under the water level. It is what
 // makes the water read as water, so every tier gets it: half the screen's resolution with smoothed edges every frame on
-// High, a third of it every other frame on Low.
-var reflN=0,reflSize=0,reflRT=null,reflCam=new THREE.PerspectiveCamera(),reflPlane=new THREE.Plane(new THREE.Vector3(0,1,0),1e4),waterH=0,waterHT=0; // the plane sits on the walls' materials all the time; it only bites during the mirror pass
+// High, a third of it every other frame on Low. It is only drawn when some water is in the picture, and on High only the
+// part of it the water can show (mirrorArea).
+var _db=new THREE.Vector2(),_vp=new THREE.Matrix4(),AR=new Float32Array(4),RC=new Float32Array(4);
+// where a box of the site lands in a picture, through the matrix e: r = [left, bottom, right, top], from -1 to 1 across
+// the picture. A corner behind the camera is cut off where its edges pass in front of it. False: all of it is behind
+var _cx=new Float64Array(8),_cy=new Float64Array(8),_cw=new Float64Array(8),EDGE=[0,1,2,3,4,5,6,7,0,2,1,3,4,6,5,7,0,4,1,5,2,6,3,7];
+function boxOn(e,x0,y0,z0,x1,y1,z1,r){var k,n=0,x,y,z,w,a=9,b=9,c=-9,d=-9;
+  for(k=0;k<8;k++){x=k&1?x1:x0;y=k&2?y1:y0;z=k&4?z1:z0;w=_cw[k]=e[3]*x+e[7]*y+e[11]*z+e[15];_cx[k]=e[0]*x+e[4]*y+e[8]*z+e[12];_cy[k]=e[1]*x+e[5]*y+e[9]*z+e[13];
+    if(w>0.05){n++;x=_cx[k]/w;y=_cy[k]/w;if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}}
+  if(!n)return false;
+  if(n<8)for(k=0;k<24;k+=2){var i=EDGE[k],j=EDGE[k+1];if(_cw[i]>0.05===_cw[j]>0.05)continue;var t=(0.05-_cw[i])/(_cw[j]-_cw[i]);x=(_cx[i]+(_cx[j]-_cx[i])*t)/0.05;y=(_cy[i]+(_cy[j]-_cy[i])*t)/0.05;if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}
+  r[0]=a;r[1]=b;r[2]=c;r[3]=d;return true}
+// the part of the mirror picture that the water in view can show, into AR: row by row of the site, from the wet stretch of
+// each row (lv.rowA to lv.rowB). False when no water is in view
+function mirrorArea(){var L=lv,H=L.H,z,any=false,m=_vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).elements,q=U.uReflVP.value.elements,y0=L.wetY0-0.15,y1=L.wetY1+0.15;AR[0]=AR[1]=9;AR[2]=AR[3]=-9;
+  for(z=0;z<H;z++){if(L.rowB[z]<0)continue;var x0=(L.rowA[z]-1)*CS,x1=(L.rowB[z]+2)*CS,za=(z-1)*CS,zb=(z+2)*CS;
+    if(!boxOn(m,x0,y0,za,x1,y1,zb,RC)||RC[0]>1||RC[2]<-1||RC[1]>1||RC[3]<-1)continue;
+    any=true;if(!boxOn(q,x0,y0,za,x1,y1,zb,RC)){AR[0]=AR[1]=-1;AR[2]=AR[3]=1;return true}
+    if(RC[0]<AR[0])AR[0]=RC[0];if(RC[1]<AR[1])AR[1]=RC[1];if(RC[2]>AR[2])AR[2]=RC[2];if(RC[3]>AR[3])AR[3]=RC[3]}
+  return any}
+var reflN=0,reflOk=false,reflSize=0,reflRT=null,reflCam=new THREE.PerspectiveCamera(),reflPlane=new THREE.Plane(new THREE.Vector3(0,1,0),1e4),waterH=0,waterHT=0; // the plane sits on the walls' materials all the time; it only bites during the mirror pass
 function renderReflection(){
-  if(!lv||(mirrorOff&&save.set.q==='auto')){U.uRefl.value=0;return}var hi=quality()==='high',db=renderer.getDrawingBufferSize(new THREE.Vector2()),f=hi?0.5:0.34,rw=Math.max(256,Math.round(db.x*f)),rh=Math.max(160,Math.round(db.y*f)),sz=rw*10000+rh;
-  if(!hi&&(reflN++&1)&&reflRT)return;
-  if(!reflRT||reflSize!==sz){if(reflRT)reflRT.dispose();reflRT=new THREE.WebGLRenderTarget(rw,rh);reflSize=sz;U.tR.value=reflRT.texture}
+  if(!lv||(mirrorOff&&save.set.q==='auto')){U.uRefl.value=0;return}var hi=quality()==='high',db=renderer.getDrawingBufferSize(_db),f=hi?0.5:0.34,rw=Math.max(256,Math.round(db.x*f)),rh=Math.max(160,Math.round(db.y*f)),sz=rw*10000+rh;
+  if(!reflRT||reflSize!==sz){if(reflRT)reflRT.dispose();reflRT=new THREE.WebGLRenderTarget(rw,rh);reflSize=sz;reflOk=false;U.tR.value=reflRT.texture}
+  if(!hi&&(reflN++&1)&&reflOk)return;
   reflCam.fov=camera.fov;reflCam.aspect=camera.aspect;reflCam.near=0.1;reflCam.far=320;reflCam.updateProjectionMatrix();
   reflCam.position.set(camera.position.x,2*waterH-camera.position.y,camera.position.z);reflCam.rotation.order='YXZ';reflCam.rotation.set(-camera.rotation.x,camera.rotation.y,0);reflCam.updateMatrixWorld(true);
   reflCam.matrixWorldInverse.copy(reflCam.matrixWorld).invert();U.uReflVP.value.multiplyMatrices(reflCam.projectionMatrix,reflCam.matrixWorldInverse);
+  camera.updateWorldMatrix(false,false);U.uRefl.value=1;reflOk=mirrorArea()||renderer.shadowMap.needsUpdate;if(!reflOk)return;   // (the sun's shadows are drawn along with this picture when they are due)
+  // the water reads up to 0.12 of the picture to either side of the place it stands (its waves), and never past the edge
+  if(hi){var ax=clamp(AR[0]*0.5+0.38,0,1),ay=clamp(AR[1]*0.5+0.38,0,1),px=Math.max(0,Math.floor(ax*rw)-2),py=Math.max(0,Math.floor(ay*rh)-2);
+    reflRT.scissor.set(px,py,Math.max(1,Math.min(rw,Math.ceil(clamp(AR[2]*0.5+0.62,0,1)*rw)+2)-px),Math.max(1,Math.min(rh,Math.ceil(clamp(AR[3]*0.5+0.62,0,1)*rh)+2)-py))}reflRT.scissorTest=hi;
   reflPlane.constant=-(waterH+0.02);lv.wm.visible=false;var hv=hands.root.visible;hands.root.visible=false;ghost.visible=false;fx.visible=false;U.uRefl.value=0;
   var tu=lv.tufts;if(tu)tu.visible=false;EWSurf.sky.cam.value.copy(reflCam.position);
   U.uNoSun.value=1;renderer.setRenderTarget(reflRT);renderer.render(scene,reflCam);renderer.setRenderTarget(null);U.uNoSun.value=0;
@@ -263,6 +297,8 @@ function updateWaterMesh(){
   var sl=lv.slope;for(z=0;z<H;z++)for(x=0;x<W;x++){i=z*W+x;if(wd[i]<=0.003){sl[i*2]=0;sl[i*2+1]=0;continue}
     var l=x>0&&wd[i-1]>0.003?i-1:i,r=x<W-1&&wd[i+1]>0.003?i+1:i,u=z>0&&wd[i-W]>0.003?i-W:i,dn=z<H-1&&wd[i+W]>0.003?i+W:i;
     sl[i*2]=r!==l?(wp[r*3+1]-wp[l*3+1])/((r-l)*CS):0;sl[i*2+1]=dn!==u?(wp[dn*3+1]-wp[u*3+1])/(((dn-u)/W)*CS):0}
+  if(!lv.rowA){lv.rowA=new Int16Array(H);lv.rowB=new Int16Array(H)}
+  var ya=1e9,yb=-1e9,ra=lv.rowA,rb=lv.rowB;for(z=0;z<H;z++){var r0=W,r1=-1;for(x=0;x<W;x++){i=z*W+x;var now=wd[i]>0.0015,was=pv[i*2+1]>0.0015;if(!now&&!was)continue;if(x<r0)r0=x;r1=x;if(now){y=wp[i*3+1];if(y<ya)ya=y;if(y>yb)yb=y}if(was){y=pv[i*2];if(y<ya)ya=y;if(y>yb)yb=y}}ra[z]=r0;rb[z]=r1}lv.wetY0=ya;lv.wetY1=yb;
   if(hw>0)waterHT=hs/hw;waterH+=(waterHT-waterH)*0.15;
   lv.wg.attributes.position.needsUpdate=true;lv.wg.attributes.aDepth.needsUpdate=true;lv.wg.attributes.aFlow.needsUpdate=true;lv.wg.attributes.aPrev.needsUpdate=true;lv.wg.attributes.aSlope.needsUpdate=true;lv.tg.attributes.aWet.needsUpdate=true;
   if(world.dirty.length){var seenV={};world.dirty.forEach(function(i){[i,i-1,i+1,i-W,i+W].forEach(function(k){if(k>=0&&k<S.n&&!seenV[k]){seenV[k]=1;lv.vert(k)}})});world.dirty.length=0;
@@ -342,11 +378,13 @@ function updateThings(dt,time){
   var S=world.S,k;
   for(k=0;k<lv.drains.length;k++){var o=lv.drains[k],d=o.d,dep=S.d[d.i];o.sw.position.y=o.gy+Math.max(0.03,dep*0.45+0.004);o.sw.rotation.z-=dt*(2.5+d.flow*45);o.sw.material.opacity=clamp(d.flow*11,0,0.9)*(dep>0.015?1:0);var ss=0.6+Math.min(1,d.flow*5)*0.6;o.sw.scale.set(ss,ss,1)}
   for(k=0;k<lv.valves.length;k++){lv.valves[k].wh.rotation.z=lv.valves[k].v.turn*Math.PI*3}
-  if(world.newDebris.length){world.newDebris.forEach(function(p){var fr=lv.debFree[p.k];if(!fr||!fr.length)return;p._m=lv.deb[p.k];p._j=fr.pop();var ci=world.cell(p.x,p.z);p.dy=ci>=0?S.g[ci]+S.bar[ci]:0;if(p.hop==null)p.hop=0});world.newDebris.length=0}
-  if(world.goneDebris.length){world.goneDebris.forEach(function(p){if(!p._m)return;dummy.position.set(0,-50,0);dummy.scale.setScalar(0.001);dummy.rotation.set(0,0,0);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix);lv.debFree[p.k].push(p._j);p._m=null});world.goneDebris.length=0}
-  var deb=world.debris;for(k=0;k<deb.length;k++){var p=deb[k],i=world.cell(p.x,p.z);if(i<0||!p._m)continue;var ty=S.g[i]+S.bar[i]+(p.fl?S.d[i]:0)+lv.debLift[p.k];p.dy+=(ty-p.dy)*Math.min(1,dt*10);if(p.hop>0)p.hop=Math.max(0,p.hop-dt*2.4);
+  if(world.newDebris.length){world.newDebris.forEach(function(p){var fr=lv.debFree[p.k];if(!fr||!fr.length)return;p._m=lv.deb[p.k];p._j=fr.pop();p._still=false;var ci=world.cell(p.x,p.z);p.dy=ci>=0?S.g[ci]+S.bar[ci]:0;if(p.hop==null)p.hop=0});world.newDebris.length=0}
+  if(world.goneDebris.length){world.goneDebris.forEach(function(p){if(!p._m)return;dummy.position.set(0,-50,0);dummy.scale.setScalar(0.001);dummy.rotation.set(0,0,0);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix);p._m._new=1;lv.debFree[p.k].push(p._j);p._m=null});world.goneDebris.length=0}
+  var deb=world.debris;for(k=0;k<deb.length;k++){var p=deb[k],i=world.cell(p.x,p.z);if(i<0||!p._m)continue;var ty=S.g[i]+S.bar[i]+(p.fl?S.d[i]:0)+lv.debLift[p.k];
+    if(p._still&&!p.fl&&!(p.hop>0)&&p.x===p._x&&p.z===p._z&&p.a===p._a&&Math.abs(ty-p.dy)<0.0005)continue;   // lying still, and drawn so
+    p._still=!p.fl&&!(p.hop>0);p._x=p.x;p._z=p.z;p._a=p.a;p._m._new=1;p.dy+=(ty-p.dy)*Math.min(1,dt*10);if(p.hop>0)p.hop=Math.max(0,p.hop-dt*2.4);
     var hp=p.hop>0?Math.sin(p.hop*Math.PI)*0.35:0;dummy.position.set(p.x,p.dy+hp,p.z);dummy.rotation.set((p.fl?Math.sin(time*1.7+k)*0.14:0)+hp*4,p.a,(p.fl?Math.cos(time*1.3+k)*0.14:0)+hp*3);dummy.scale.setScalar(p.sz*lv.debScale[p.k]);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix)}
-  for(k=0;k<lv.deb.length;k++)lv.deb[k].instanceMatrix.needsUpdate=true;
+  for(k=0;k<lv.deb.length;k++)if(lv.deb[k]._new){lv.deb[k]._new=0;lv.deb[k].instanceMatrix.needsUpdate=true}
   if(dynDirty)rebuildDyn();
 }
 
@@ -424,10 +462,10 @@ function buildBar(){var h=$('hot');h.innerHTML='';h.classList.toggle('one',bar.l
     b.innerHTML='<em>'+(k+1)+'</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+t.icon+'</svg><span>'+T(GEARBY[id].name)+'</span><u></u>';
     b.addEventListener('click',function(e){e.preventDefault();selectTool(k,true);canvas.focus()});h.appendChild(b)});if(bar.length)selectTool(Math.min(cur,bar.length-1))}
 function selectTool(k,say){if(k<0||k>=bar.length)return;cur=k;hosePump=null;var bs=$('hot').children;for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',i===k?'true':'false');
-  hands.show(bar[k]);$('tRot').hidden=bar[k]!=='sandbags';$('tAlt').hidden=!TOOLS[bar[k]].alt;sfx('tick',0.4);if(say&&tutK<0)toast(T(GEARBY[bar[k]].name)+': '+T(touchUI?TOOLS[bar[k]].ttip:TOOLS[bar[k]].tip),2.8)}
+  if(!todo)hands.show(bar[k]);$('tRot').hidden=bar[k]!=='sandbags';$('tAlt').hidden=!TOOLS[bar[k]].alt;sfx('tick',0.4);if(say&&tutK<0)toast(T(GEARBY[bar[k]].name)+': '+(PAD.on?padWords(T(TOOLS[bar[k]].ttip))+(bar[k]==='sandbags'?' · '+PAD.name('up')+': '+T('turn'):''):T(touchUI?TOOLS[bar[k]].ttip:TOOLS[bar[k]].tip)),2.8)}
 var hands=EWLook.hands(camera);
 // looks were put on or taken off in the Locker (which opens from the title only): the arms are made again, the rest when a site is drawn
-var LK=window.FloodLooks;LK.changed=function(){var v=hands.root.visible;camera.remove(hands.root);EWLook.dispose(hands.root,[]);hands=EWLook.hands(camera);hands.root.visible=v;if(bar.length)hands.show(bar[cur]);dynDirty=true};
+var LK=window.FloodLooks;LK.changed=function(){var v=hands.root.visible;camera.remove(hands.root);EWLook.dispose(hands.root,[]);hands=EWLook.hands(camera);hands.root.visible=v;if(bar.length)hands.show(bar[cur]);dynDirty=true;noSite()};
 // the outline that shows where something will go
 var ghost=new THREE.Group();scene.add(ghost);var ghostM=new THREE.MeshBasicMaterial({color:0x8fd66a,transparent:true,opacity:0.5,depthWrite:false}),ghostC=[];
 (function(){for(var k=0;k<3;k++){var m=new THREE.Mesh(new THREE.BoxGeometry(0.48,0.04,0.48),ghostM);m.visible=false;ghost.add(m);ghostC.push(m)}})();
@@ -452,7 +490,7 @@ function pumpWhy(p){return p.why==='off'?T('Switched off.'):p.why==='dead'?T('Pl
 // every stroke lands somewhere: this is what you see and hear where it does
 function hitFx(x,z,power,dirt){var i=world.cell(x,z);if(i<0)return;var S=world.S,dd=S.d[i],y=S.g[i]+S.bar[i]+dd;if(dd>0.02){splash(x,y,z,Math.round(6*power),0.9*power);ring(x,y,z,1.1*power,0.8);sfx('splash',0.35*power)}else if(dirt)splash(x,y,z,Math.round(7*power),0.8*power,true)}
 function useTool(alt){
-  var id=tool();if(cool>0||!id||state!=='play')return;updateAim(id==='pump'||id==='generator'||id==='sandbags'?3.4:TOOLS[id].reach||2.6);
+  var id=tool();if(cool>0||!id||state!=='play'||cover)return;updateAim(id==='pump'||id==='generator'||id==='sandbags'?3.4:TOOLS[id].reach||2.6);
   if(alt&&!TOOLS[id].alt)alt=false;
   if(id==='rake'){swing=0.42;swingKind=1;cool=0.42;var px=pl.x,pz=pl.z,dx=aim.dx,dz=aim.dz;setTimeout(function(){if(!world||state!=='play')return;var before=world.debris.map(function(p){return p.kick});var n=world.rake(px,pz,dx,dz,false);
       world.debris.forEach(function(p,k){if(p.kick>before[k]+0.1)p.hop=1});sfx(n?'rake':'swish',n?0.9:0.4);pl.kick=n?1:0.5;hitFx(px+dx*1.5,pz+dz*1.5,n?1.1:0.7)},130)}
@@ -463,7 +501,7 @@ function useTool(alt){
   else if(id==='shovel'){if(!aim.ok||Math.hypot(aim.x-pl.x,aim.z-pl.z)>2.7)return;cool=0.34;swing=0.42;swingKind=1;
     if(alt){if(world.pile(aim.x,aim.z)){sfx('dig',0.7);hitFx(aim.x,aim.z,0.8,true)}else toast(world.spoil>0?T('You cannot pile soil there.'):T('No soil to put back yet. Dig first.'),1.6)}
     else if(world.dig(aim.x,aim.z)){sfx('dig',0.9);hitFx(aim.x,aim.z,1,true);pl.kick=1}else{var ci=aim.i;toast(!world.soft[ci]?T('Too hard to dig. Try soil or grass.'):T('That is as deep as this trench will go.'),1.6);sfx('thud',0.4)}}
-  else if(id==='sack'){cool=0.45;swing=0.42;swingKind=2;if(!aim.ok)return;if(inv.sack<=0){toast(T('The sack is full.'),1.6);return}var got2=world.takeDebris(aim.x,aim.z,1.1,Math.min(6,inv.sack));got2.forEach(function(p){if(!p._m)return;dummy.position.set(0,-50,0);dummy.scale.setScalar(0.001);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix);if(lv.debFree[p.k])lv.debFree[p.k].push(p._j);p._m=null});inv.sack-=got2.length;sfx(got2.length?'rake':'swish',0.6);if(got2.length)hitFx(aim.x,aim.z,0.7)}
+  else if(id==='sack'){cool=0.45;swing=0.42;swingKind=2;if(!aim.ok)return;if(inv.sack<=0){toast(T('The sack is full.'),1.6);return}var got2=world.takeDebris(aim.x,aim.z,1.1,Math.min(6,inv.sack));got2.forEach(function(p){if(!p._m)return;dummy.position.set(0,-50,0);dummy.scale.setScalar(0.001);dummy.updateMatrix();p._m.setMatrixAt(p._j,dummy.matrix);p._m._new=1;if(lv.debFree[p.k])lv.debFree[p.k].push(p._j);p._m=null});inv.sack-=got2.length;sfx(got2.length?'rake':'swish',0.6);if(got2.length)hitFx(aim.x,aim.z,0.7)}
   else if(id==='sandbags'){cool=0.3;if(!aim.ok)return;
     if(alt){var bb=null,bd=1.3;world.barriers.forEach(function(b){var q=Math.hypot(b.x-aim.x,b.z-aim.z);if(q<bd){bd=q;bb=b}});if(bb){world.removeBarrier(bb);inv.sandbags++;dynDirty=true;sfx('thud',0.6)}}
     else if(inv.sandbags<=0)toast(T('No sandbags left. Pick a row up to move it.'),2);
@@ -539,7 +577,7 @@ function sfx(n,v){if(!AC||AC.state!=='running')return;v=v==null?1:v;
 }
 var SFX=window.EWSfx||{},AUD={nz:function(){if(AC)nz.apply(null,arguments)},tone:function(){if(AC)tone.apply(null,arguments)},get AC(){return AC},get out(){return master}};
 function audioTick(){if(!AC)return;var on=state==='play'&&world,now=AC.currentTime,tc=0.25;
-  function set(n,val){amb[n].g.gain.setTargetAtTime(val,now,tc)}
+  function set(n,val){var a=amb[n];if(val===a.v||(val>0&&Math.abs(val-a.v)<0.0004))return;a.v=val;a.g.gain.setTargetAtTime(val,now,tc)}   // sent only when it has changed by enough to hear
   if(!on){set('air',0);set('lap',0);set('flow',0);set('leak',0);set('pump',0);set('rain',0);set('wind',0);set('surf',0);set('hum',0);return}
   var fr=clamp(world.left/Math.max(1,world.start||1),0,1.2),A=def.amb?def.amb(world,pl,API)||{}:{},ri=world.cell(pl.x,pl.z),inside=ri>=0&&world.roof[ri];
   set('air',curEnv.air!=null?curEnv.air:0.05);set('rain',Math.max(A.rain||0,WX.rain)*(inside?0.045:0.11));set('wind',(A.wind||0)*0.09);set('surf',(A.surf||0)*0.16);set('hum',(A.hum||0)*0.05);set('lap',0.012+0.075*Math.sqrt(fr)+Math.min(0.08,pl.speed*pl.dep*0.12));
@@ -554,6 +592,10 @@ function audioTick(){if(!AC)return;var on=state==='play'&&world,now=AC.currentTi
 ['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){audioInit();if(AC&&AC.state==='suspended')AC.resume()},{passive:true})});
 
 // ---------------------------------------------------------------- HUD: one line of words at a time
+// the page is only touched when what it says changes
+function words(e,s){if(e._tx!==s){e._tx=s;e.textContent=s}}
+function hide(e,h){if(e.hidden!==h)e.hidden=h}
+function wide(e,w){if(e._w!==w){e._w=w;e.style.width=w}}
 var toastT=0,toastTx='';
 function toast(msg,secs){toastTx=msg;toastT=secs||3}
 function fmtTime(s){s=Math.floor(s);return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60}
@@ -585,11 +627,11 @@ function openJournal(){$('jTitle').textContent=def.name;$('jBrief').textContent=
 function hollowLeft(){var S=world.S,t=0;for(var z=26;z<31;z++)for(var x=11;x<17;x++){var i=z*world.W+x;if(Math.hypot((x+0.5)*0.5-7,(z+0.5)*0.5-14.2)<1.0)t+=S.d[i]}return t*0.25}
 var GUIDES={
   yard:[
-    {t:'Move with W A S D. Look with the mouse.',tt:'Left thumb walks. Drag to look.',ok:function(){return pl.walked>2.5}},
+    {t:'Move with WASD. Look with the mouse.',tt:'Left thumb walks. Drag to look.',tp:'Left stick walks. Right stick looks.',ok:function(){return pl.walked>2.5}},
     {t:'Rake the leaves off the drain',ok:function(){return world.drains[0].clear>0.85}},
     {t:'Water is still coming in. Shut it off at the tap',ok:function(){return !world.leaks[0].on}},
-    {give:'wrench',t:'Something is still dripping. Wrench: key 2',tt:'Something is still dripping. Use the wrench',ok:function(){return world.leaks[1].fixed}},
-    {give:'bucket',t:'One puddle has no way out. Bucket: key 3',tt:'One puddle has no way out. Use the bucket',ok:function(){return hollowLeft()<0.025}}
+    {give:'wrench',t:'Something is still dripping. Wrench: key 2',tt:'Something is still dripping. Use the wrench',tp:'Something is still dripping. Wrench: {rb}',ok:function(){return world.leaks[1].fixed}},
+    {give:'bucket',t:function(){return !touchUI&&!PAD.on?'One puddle has no way out. Bucket: key 3':PAD.on&&tool()!=='bucket'?'One puddle has no way out. Bucket: {rb}':bucketVol>=BUCKET*0.5?'The bucket is full. Tip it out by the drain':'One puddle has no way out. Use the bucket'},ok:function(){return hollowLeft()<0.025}}
   ]
 };
 var TUT=null,tutK=-1,depotSay='',stuck={t:0,f:1,said:0};
@@ -597,13 +639,13 @@ function tutStart(){var st=TUT&&TUT[tutK];if(st&&st.give&&bar.indexOf(st.give)<0
 var wasClear=[];
 function updateHud(dt){
   var fr=world.fraction(),k;
-  if(!def.depot){$('gaugeFill').style.width=clamp(fr*100,0,100).toFixed(1)+'%';$('pct').textContent=Math.round(fr*100)+'%';$('inflow').hidden=!(world.incoming()&&(tutK<0||def.id!=='yard'||tutK>=3))}
-  if(def.hud){var hs=def.hud(world,API),sp=$('story'),stx=hs==null?'':typeof hs==='string'?hs:hs.t;if(sp.textContent!==stx)sp.textContent=stx;sp.hidden=!stx;sp.classList.toggle('warn',!!(hs&&hs.warn))}
+  if(!def.depot){wide($('gaugeFill'),clamp(fr*100,0,100).toFixed(1)+'%');words($('pct'),Math.round(fr*100)+'%');hide($('inflow'),!(world.incoming()&&(tutK<0||def.id!=='yard'||tutK>=3)))}
+  if(def.hud){var hs=def.hud(world,API),sp=$('story'),stx=hs==null?'':typeof hs==='string'?hs:hs.t;words(sp,stx);hide(sp,!stx);sp.classList.toggle('warn',!!(hs&&hs.warn))}
   // a pipe that was holding (a leak with `at`) lets go
   world.leaks.forEach(function(l){if(l.at>0&&l.on&&!l._burst){l._burst=1;sfx('burst',1/(1+Math.hypot(l.x-pl.x,l.z-pl.z)*0.06));var by=world.groundAt(l.x,l.z)+l.y;splash(l.px,by,l.pz,22,1.3);if(tutK<0)toast(l.label?T('{p} has burst!',{p:T(l.label)}):T('A pipe has burst!'),3.5)}});
   if(scanT>0){scanT-=dt;if(scanT<=0)$('scanfx').classList.remove('on')}if(scanCool>0)scanCool-=dt;
   U.uScan.value+=((scanT>0?1:0)-U.uScan.value)*Math.min(1,dt*5);
-  var u=$('hot').children;for(k=0;k<bar.length;k++){var id=bar[k],tx='';if(id==='bucket')tx=bucketVol>0.001?Math.round(bucketVol*1000)+'L':'';else if(inv[id]!=null)tx=String(inv[id]);if(u[k].lastChild.textContent!==tx)u[k].lastChild.textContent=tx}
+  var u=$('hot').children;for(k=0;k<bar.length;k++){var id=bar[k],tx='';if(id==='bucket')tx=bucketVol>0.001?Math.round(bucketVol*1000)+'L':'';else if(inv[id]!=null)tx=String(inv[id]);var ul=u[k].lastChild;if(ul._tx!==tx){ul._tx=tx;ul.textContent=tx}}
   // things noticed
   world.drains.forEach(function(d,k){if(!seen['d'+k]&&Math.hypot(d.x-pl.x,d.z-pl.z)<3.4){seen['d'+k]=1;if(!def.depot&&tutK<0)toast(d.clear<0.5?T('A drain, buried in debris.'):T('A drain.'),3)}
     // the moment a blocked drain lets go
@@ -616,19 +658,19 @@ function updateHud(dt){
     if(world.t-stuck.t>40&&!world.incoming()&&!world.isDone()){stuck.said=1;toast(T('The water has stopped going down. Find where it stands in your trench and dig the high part deeper'),7)}}
   if(tutK>=0&&TUT[tutK].ok(API)){tutK++;sfx('good',0.8);if(tutK>=TUT.length){tutK=-1;if(def.id==='yard'){save.tut=1;persist()}}else tutStart()}
   if(toastT>0)toastT-=dt;
-  var tl=tutK>=0?TUT[tutK]:null,line=tl?T(typeof tl.t==='function'?tl.t(API):touchUI&&tl.tt?tl.tt:tl.t):toastT>0?toastTx:def.depot?depotSay:'',sy=$('say');
-  if(sy.textContent!==line){if(line){sy.textContent=line;sy.classList.remove('off');sy.classList.toggle('do',tutK>=0)}else sy.classList.add('off')}
+  var tl=tutK>=0?TUT[tutK]:null,line=tl?padWords(T(typeof tl.t==='function'?tl.t(API):PAD.on&&tl.tp?tl.tp:(touchUI||PAD.on)&&tl.tt?tl.tt:tl.t)):toastT>0?toastTx:def.depot?depotSay:'',sy=$('say');
+  if(sy._line!==line){sy._line=line;if(line){sy.textContent=line;sy.classList.remove('off');sy.classList.toggle('do',tutK>=0)}else sy.classList.add('off')}
   // prompt
-  focus=findFocus();var p=$('prompt'),tap=touchUI?T('Do'):'E',act=touchUI?T('Hold Do'):T('Hold E'),txt='';
+  focus=findFocus();var p=$('prompt'),tap=PAD.on?PAD.name('x'):touchUI?T('Do'):'E',act=PAD.on?T('Hold {k}',{k:tap}):touchUI?T('Hold Do'):T('Hold E'),press=PAD.on?T('Hold {k}',{k:PAD.name('rt')}):touchUI?T('Hold Use'):T('Hold click'),txt='';
   if(focus){var o=focus.o;
     if(focus.kind==='valve')txt=act+': '+(o.closed?T('open the tap'):T('shut the tap'));
-    else if(focus.kind==='leak')txt=tool()==='wrench'?(touchUI?T('Hold Use'):T('Hold click'))+': '+T('tighten the joint'):T('A dripping joint. It needs the wrench.');
+    else if(focus.kind==='leak')txt=tool()==='wrench'?press+': '+T('tighten the joint'):T('A dripping joint. It needs the wrench.');
     else if(focus.kind==='pump')txt=pumpWhy(o)+'  '+tap+': '+(o.on?T('switch off'):T('switch on'));
     else if(focus.kind==='station')txt=tap+': '+(o.kind==='board'?T('pick a job'):o.kind==='shop'?T('buy gear'):T('load the van'));
     else if(focus.kind==='fix'){var fl=typeof o.label==='function'?o.label(world,o):o.label;fl=fl?T(fl):'';
-      txt=o.tool&&tool()!==o.tool?(o.need?T(o.need):T('It needs the {t}.',{t:T(GEARBY[o.tool]?GEARBY[o.tool].name:o.tool)})):(o.tool?(touchUI?T('Hold Use'):T('Hold click')):o.hold>0?act:tap)+': '+fl}
-    $('promptTx').textContent=txt;p.hidden=!txt&&hold<=0;$('promptBar').hidden=hold<=0;$('promptBar').firstChild.style.width=clamp(hold,0,1)*100+'%'}else{p.hidden=true;hold=0}
-  $('cross').classList.toggle('act',!!focus);$('tAct').hidden=!(focus&&focus.kind!=='leak'&&!(focus.kind==='fix'&&focus.o.tool));
+      txt=o.tool&&tool()!==o.tool?(o.need?T(o.need):T('It needs the {t}.',{t:T(GEARBY[o.tool]?GEARBY[o.tool].name:o.tool)})):(o.tool?press:o.hold>0?act:tap)+': '+fl}
+    words($('promptTx'),txt);hide(p,!txt&&hold<=0);hide($('promptBar'),hold<=0);wide($('promptBar').firstChild,clamp(hold,0,1)*100+'%')}else{hide(p,true);hold=0}
+  $('cross').classList.toggle('act',!!focus);hide($('tAct'),!(focus&&focus.kind!=='leak'&&!(focus.kind==='fix'&&focus.o.tool)));
   if(focus&&focus.kind==='fix'&&!focus.o.tool&&!(focus.o.hold>0)&&inp.tap){inp.act=false;inp.tap=false;var fo=focus.o;if(fo.act)fo.act(world,fo,API);sfx(fo.sfxDone,0.8)}
   if(focus&&(inp.act||inp.tap)&&(focus.kind==='pump'||focus.kind==='station')){inp.act=false;if(focus.kind==='pump'){focus.o.on=!focus.o.on;sfx('tick',1)}else openStation(focus.o.kind)}
   // a fixture worked with a tool goes once per press: after it finishes, Use has to be let go before it starts again
@@ -642,17 +684,65 @@ function updateHud(dt){
 // ---------------------------------------------------------------- screens
 var state='menu',selJob=null,endT=0;
 var PANELS=['menu','pause','settings','how','journal','result','board','shop','van','storyCard'],backTo=null;
-function show(id){PANELS.forEach(function(p){$(p).hidden=p!==id});if(id&&document.pointerLockElement)document.exitPointerLock()}
+function show(id){PANELS.forEach(function(p){$(p).hidden=p!==id});still=false;if(id&&document.pointerLockElement)document.exitPointerLock()}
 function starsHtml(n){return'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s>'}
 function coinsTx(){$('coins').textContent=save.coins+' ◈'}
 function jobBy(id){return EWMaps.filter(function(m){return m.id===id})[0]}
+// Building a site takes a while, and so does everything the graphics card has to be told about it, so the page never does
+// it in one go. While the title is up, the site that Start opens is got ready a few milliseconds at a time (getReady, from
+// frame): the programs, the site itself, the tool in hand, the pictures of the surfaces, and one dot of the first picture,
+// which sends the graphics card everything. enter() takes whatever is done by then. The rest is done behind a plain cover,
+// in short pieces (getting), and no time passes in the game until the cover is gone. Nothing in here uses Math.random:
+// a site only depends on its own seed.
+var made=null,prep=null,todo=null,cover=0,asked=false,begun=false,fresh=false;   // made: the site got ready ahead. todo: the site entered, until it is all there. cover: how long the cover has been up, in seconds. fresh: it has just gone
+function siteKey(d){return[d.id,quality(),save.gear.hose2?1:0,save.gear.reel?1:0,window.BackRoomLang?BackRoomLang.get():''].join()}
+function firstSite(){return firstJob()?jobBy('yard'):EWMaps.depot}
+// one more part of site o: its world first, then the place, piece by piece, into o.lv
+function siteIn(o){if(!o.w){o.w=new EW.World(o.d,{hoseLen:save.gear.hose2?16:9,cableLen:save.gear.reel?18:8});o.it=EWLook.levelIn(o.w,{terrainMat:terrainMat,waterMat:waterMat,T:T,clip:reflPlane});return}
+  var r=o.it.next();if(r.done)o.lv=r.value}
+function forget(l){scene.remove(l.grp);EWLook.dispose(l.grp,[terrainMat,waterMat])}
+function noSite(){if(made&&made.lv)forget(made.lv);made=prep=null}
+function dress(){scene.add(lv.grp);lv.prev=new Float32Array(world.S.n*2);lv.wg.setAttribute('aPrev',new THREE.BufferAttribute(lv.prev,2));lv.slope=new Float32Array(world.S.n*2);lv.wg.setAttribute('aSlope',new THREE.BufferAttribute(lv.slope,2));lv.tg.setAttribute('aWd',lv.wg.attributes.aDepth);ripSetup()}
+function stand(){pl.x=world.spawn.x;pl.z=world.spawn.z;pl.y=world.groundAt(pl.x,pl.z);pl.yaw=world.spawn.yaw;pl.pitch=def.depot?0:-0.16;pl.vy=0;pl.ground=true;pl.walked=0;sway.lx=pl.yaw;sway.ly=pl.pitch}
+// The programs. ask: have the graphics card make the ones for what is in sight, side by side (all: for what is hidden too,
+// such as rain). begin: the same for what every place is made of, before there is a place, with a dot of each material
+function ask(all){asked=true;renderer.compile({traverse:function(f){if(all)scene.traverse(f);else scene.traverseVisible(f)},traverseVisible:function(){}},camera,scene)}
+function begin(d){begun=true;setEnv(d.env||d.sky);var g=new THREE.PlaneGeometry(0.01,0.01),M=EWLook.H.mats(reflPlane),P=new THREE.Group();
+  [terrainMat,waterMat,M.plain,M.win,M.leaf,EWSurf.skin({site:false})].forEach(function(m){P.add(new THREE.Mesh(g,m))});
+  [M.debris,M.leaf].forEach(function(m){var i=new THREE.InstancedMesh(g,m,1);i.setColorAt(0,SKY.fog);P.add(i)});
+  scene.add(P);ask();scene.remove(P);if(RIP.ok)renderer.compile(RIP.scene,RIP.cam);EWSurf.ask()}
+// true once every picture and program is there, so that a site can be drawn without waiting. ms: how long this may take
+function settled(ms){var t=performance.now(),P=renderer.info.programs,k,r;if(!asked)ask();
+  while((r=EWSurf.work()))if(r===1||performance.now()-t>ms)return false;
+  for(k=0;k<P.length;k++)if(!P[k].isReady())return false;
+  for(k=0;k<P.length;k++)if(!P[k]._met){if(performance.now()-t>ms)return false;P[k]._met=1;P[k].getUniforms()}   // three asks each program what it wants to be told, the first time it is used
+  return true}
+function* readying(o){
+  setLook();begin(o.d);yield 0;while(!o.lv){siteIn(o);yield 0}
+  if(!o.d.depot)while(hands.ahead(['rake']))yield 0;
+  world=o.w;lv=o.lv;def=o.d;dress();stand();rebuildDyn();updateWaterMesh();placeCamera();o.dressed=true;ask();world=lv=def=null;yield 1;
+  while(!settled(9))yield 1;
+  world=o.w;lv=o.lv;def=o.d;var m=hands.mods.rake,v=hands.root.visible;if(m)m.visible=hands.root.visible=true;fitShadow();U.uCam.value.copy(camera.position);
+  renderer.setScissor(0,0,1,1);renderer.setScissorTest(true);renderReflection();renderer.render(scene,camera);renderer.setScissorTest(false);if(m){m.visible=false;hands.root.visible=v}world=lv=def=null;yield 1;
+  var own=owned();while(hands.ahead(own))yield 0;ask(true);   // the other tools
+}
+function getReady(){
+  if(!prep){made={d:firstSite()};made.key=siteKey(made.d);prep=readying(made)}
+  else if(made.key!==siteKey(firstSite())){noSite();return}   // a new language or quality, or a captain's perks: that site won't do
+  if(made.done)return;var t=performance.now(),r;do r=prep.next();while(!r.done&&!r.value&&performance.now()-t<9);made.done=r.done;
+}
+// the site entered, once it is built: into the scene with it
+function place(){var o=todo;todo=null;lv=o.lv;if(!o.dressed)dress();lv.stations.forEach(function(s){s.g.visible=stationOn(s.s.kind)});
+  fitShadow();updateWaterMesh();if(!o.dressed)updateWaterMesh();if(bar.length)hands.show(bar[cur]);if(lv.story&&lv.story.enter)lv.story.enter(API);asked=false}
+function whole(){if(todo){while(!todo.lv)siteIn(todo);place()}}   // the rest of it at once, for whatever can't wait
+// behind the cover: a little more of it. True once the site is there and can be drawn without waiting
+function getting(){var t=performance.now();
+  while(todo){if(!todo.lv)siteIn(todo);else if(!bar.length||!hands.ahead(bar))place();if(performance.now()-t>25)return false}
+  return settled(25)}
 function enter(d){
-  if(lv){scene.remove(lv.grp);EWLook.dispose(lv.grp,[terrainMat,waterMat]);lv=null}
-  setLook();EWSurf.finish();def=d;setEnv(def.env||def.sky);
-  world=new EW.World(def,{hoseLen:save.gear.hose2?16:9,cableLen:save.gear.reel?18:8});lv=EWLook.level(world,{terrainMat:terrainMat,waterMat:waterMat,T:T,clip:reflPlane});scene.add(lv.grp);
-  lv.stations.forEach(function(s){s.g.visible=stationOn(s.s.kind)});
-  lv.prev=new Float32Array(world.S.n*2);lv.wg.setAttribute('aPrev',new THREE.BufferAttribute(lv.prev,2));lv.slope=new Float32Array(world.S.n*2);lv.wg.setAttribute('aSlope',new THREE.BufferAttribute(lv.slope,2));lv.tg.setAttribute('aWd',lv.wg.attributes.aDepth);ripSetup();
-  pl.x=world.spawn.x;pl.z=world.spawn.z;pl.y=world.groundAt(pl.x,pl.z);pl.yaw=world.spawn.yaw;pl.pitch=def.depot?0:-0.16;pl.vy=0;pl.ground=true;pl.walked=0;sway.lx=pl.yaw;sway.ly=pl.pitch;
+  var o=made;if(!o||o.key!==siteKey(d)){noSite();o={d:d}}made=prep=null;
+  if(lv){forget(lv);lv=null}
+  setLook();if(!begun)begin(d);def=d;setEnv(def.env||def.sky);if(!o.w)siteIn(o);world=o.w;todo=o;stand();
   var first=firstJob(),own=owned();
   bar=def.depot?[]:first?['rake']:vanNeeded()?save.load.filter(function(t){return save.gear[t]}):own;
   if(!def.depot&&captain()){var need=def.needs||[];bar=GEAR.filter(function(g){return g.slot&&(bar.indexOf(g.id)>=0||need.indexOf(g.id)>=0)}).map(function(g){return g.id})}
@@ -670,9 +760,9 @@ function enter(d){
   var newStories=def.depot&&EWMaps.stories.length>1&&starred('yard')&&!save.seen.storySaid&&!(shopOpen()&&!save.seen.shopSaid);
   depotSay=def.depot?(shopOpen()&&!save.seen.shopSaid?T('You have pay to spend. The gear bench is on the right'):newStories?T('Other places want a crew too. Their jobs are on the board, under the tabs'):T('Pick your next job from the board')):'';
   if(def.depot&&shopOpen()&&!save.seen.shopSaid){save.seen.shopSaid=1;persist()}else if(newStories){save.seen.storySaid=1;persist()}
-  fitShadow();updateWaterMesh();updateWaterMesh();for(var k=0;k<NF;k++)fleckSpawn(k);placeCamera();state='play';show(null);lockPointer();
+  for(var k=0;k<NF;k++)fleckSpawn(k);placeCamera();state='play';show(null);lockPointer();
   if(!def.depot&&tutK<0)toast(T(def.brief),4.5);
-  if(lv.story&&lv.story.enter)lv.story.enter(API);
+  if(o.lv)place();cover=!todo&&settled(9)?0:0.001;fresh=!cover;$('cover').hidden=!cover;
 }
 function finishJob(){
   state='result';var t=world.t,fr=world.fraction(),stars=1+(t<=def.par*1.6?1:0)+(t<=def.par&&fr<=0.015?1:0),r=save.jobs[def.id]||{stars:0,best:0,n:0},again=r.n>0,pay=Math.round(def.pay*(0.6+0.2*stars)*(again?0.5:1));
@@ -688,8 +778,8 @@ function resume(){if(state!=='pause')return;state='play';show(null);lockPointer(
 function toTitle(){state='menu';$('hud').hidden=true;show('menu')}
 function toDepot(){enter(EWMaps.depot)}
 function play(){if(firstJob()){selJob='yard';enter(jobBy('yard'))}else toDepot()}
-function lockPointer(){if(!touchUI&&canvas.requestPointerLock){try{var p=canvas.requestPointerLock();if(p&&p.catch)p.catch(function(){})}catch(e){}}canvas.focus()}
-document.addEventListener('pointerlockchange',function(){if(!document.pointerLockElement&&state==='play'&&!touchUI)pause()});
+function lockPointer(){if(!touchUI&&!PAD.on&&canvas.requestPointerLock){try{var p=canvas.requestPointerLock();if(p&&p.catch)p.catch(function(){})}catch(e){}}canvas.focus()}
+document.addEventListener('pointerlockchange',function(){if(!document.pointerLockElement&&state==='play'&&!touchUI&&!PAD.on)pause()});
 $('bStart').onclick=play;
 $('bResume').onclick=resume;$('bQuit').onclick=toDepot;$('bTitle').onclick=toTitle;$('bRestart').onclick=function(){enter(def)};
 $('bAgain').onclick=function(){enter(def)};$('bBack').onclick=toDepot;
@@ -708,7 +798,7 @@ function storyOpen(id){var js=EWMaps.jobsOf(id);return !!js.length&&unlocked(EWM
 function storyNew(id){var js=EWMaps.jobsOf(id);return id!=='storm'&&storyOpen(id)&&!(save.jobs[js[0].id]&&save.jobs[js[0].id].seen)}
 var tab='storm';
 function nextIn(id){var js=EWMaps.jobsOf(id);return js.filter(function(m){return unlocked(EWMaps.indexOf(m))&&!starred(m.id)})[0]||null}
-function openStation(kind){backTo='play';state='pause';if(kind==='board'){tab=save.seen.tab&&storyOpen(save.seen.tab)?save.seen.tab:selJob&&jobBy(selJob)?jobBy(selJob).story:'storm';
+function openStation(kind){whole();backTo='play';state='pause';if(kind==='board'){tab=save.seen.tab&&storyOpen(save.seen.tab)?save.seen.tab:selJob&&jobBy(selJob)?jobBy(selJob).story:'storm';
     var nxt=nextIn(tab);pick=selJob&&jobBy(selJob)&&jobBy(selJob).story===tab?selJob:(nxt||EWMaps.jobsOf(tab)[0]).id;if(nxt)pick=nxt.id;drawBoard();show('board')}else if(kind==='shop'){drawShop();show('shop')}else{drawVan();show('van')}}
 function drawTabs(){var h=$('storyTabs');h.hidden=EWMaps.stories.length<2;if(h.hidden)return;h.innerHTML='';
   EWMaps.stories.forEach(function(st){var open=storyOpen(st.id),b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',st.id===tab?'true':'false');b.disabled=!open;b.style.setProperty('--sc',st.col||'#ff8a1f');
@@ -731,7 +821,7 @@ $('bScBack').onclick=function(){show('board')};
 function drawShop(){$('shopCoins').textContent=save.coins+' ◈';var h=$('gearList');h.innerHTML='';GEAR.forEach(function(g){if(!g.price)return;var d=document.createElement('div');d.className='gi';var own=save.gear[g.id],locked=g.need&&!save.gear[g.need];
     d.innerHTML='<b>'+esc(T(g.name))+'</b><small>'+esc(T(g.desc))+(locked?' '+esc(T('Needs: {g}.',{g:T(GEARBY[g.need].name)})):'')+'</small>';
     if(own){var s=document.createElement('span');s.className='own';s.textContent=T('Owned');d.appendChild(s)}else{var b=document.createElement('button');b.className='btn';b.setAttribute('data-noi18n','');b.textContent=g.price+' ◈';b.disabled=locked||save.coins<g.price;
-      b.onclick=function(){if(save.coins<g.price)return;save.coins-=g.price;save.gear[g.id]=1;if(g.slot&&save.load.length<slots())save.load.push(g.id);persist();sfx('buy',1);coinsTx();drawShop();lv.stations.forEach(function(s){s.g.visible=stationOn(s.s.kind)})};d.appendChild(b)}
+      b.onclick=function(){if(save.coins<g.price)return;save.coins-=g.price;save.gear[g.id]=1;if(g.slot&&save.load.length<slots())save.load.push(g.id);persist();sfx('buy',1);coinsTx();drawShop();lv.stations.forEach(function(s){s.g.visible=stationOn(s.s.kind)});still=false};d.appendChild(b)}
     h.appendChild(d)})}
 function drawVan(){var m=selJob?jobBy(selJob):null;$('vanJob').textContent=m?T('Going to: {j}. Room for {n} kinds of tool.',{j:m.name,n:slots()}):T('No job taken yet. Pick one from the job board first.');
   var h=$('loadList');h.innerHTML='';GEAR.forEach(function(g){if(!g.slot||!save.gear[g.id])return;var on=save.load.indexOf(g.id)>=0,b=document.createElement('button');b.className='gi'+(on?' sel':'');b.setAttribute('aria-pressed',on?'true':'false');
@@ -752,6 +842,7 @@ if(window.BackRoomCaptains){if(BackRoomCaptains.onChange)BackRoomCaptains.onChan
 // ---------------------------------------------------------------- keyboard and mouse
 addEventListener('keydown',function(e){
   if(e.target&&e.target.tagName==='INPUT')return;keys[e.code]=true;
+  if(touchUI&&/^Key[WASD]$/.test(e.code))useTouch(false); // a laptop with a touch screen: back to the keys after a tap on the screen
   if(state==='play'){
     if(e.code==='Space'){inp.jump=true;e.preventDefault()}
     else if(e.code==='Tab'||e.code==='KeyJ'){e.preventDefault();if(!def.depot&&!firstJob())openSub('journal')}
@@ -765,32 +856,65 @@ addEventListener('keydown',function(e){
   }
 });
 addEventListener('keyup',function(e){keys[e.code]=false;if(e.code==='KeyE')inp.act=false});
-addEventListener('blur',function(){keys={};useHeld=altHeld=false;inp.act=false});
-document.addEventListener('mousemove',function(e){if(document.pointerLockElement!==canvas||state!=='play')return;var s=0.0022*save.set.sens;pl.yaw-=e.movementX*s;pl.pitch=clamp(pl.pitch-e.movementY*s*(save.set.inv?-1:1),-1.5,1.5)});
+Controls.letGo(function(){keys={};useHeld=altHeld=false;inp.act=false});
+addEventListener('blur',function(){if(!touchUI)pause()});
+document.addEventListener('mousemove',function(e){if(document.pointerLockElement!==canvas||state!=='play'||cover)return;var s=0.0022*save.set.sens;pl.yaw-=e.movementX*s;pl.pitch=clamp(pl.pitch-e.movementY*s*(save.set.inv?-1:1),-1.5,1.5)});
 canvas.addEventListener('mousedown',function(e){if(touchUI||state!=='play')return;if(document.pointerLockElement!==canvas){lockPointer();return}
   if(e.button===0){useHeld=true;useTool(false)}else if(e.button===2){altHeld=true;useTool(true)}});
 addEventListener('mouseup',function(e){if(e.button===0)useHeld=false;else if(e.button===2)altHeld=false});
 canvas.addEventListener('contextmenu',function(e){e.preventDefault()});
 canvas.addEventListener('wheel',function(e){if(state!=='play'||bar.length<2)return;e.preventDefault();selectTool((cur+(e.deltaY>0?1:-1)+bar.length)%bar.length,true)},{passive:false});
-function readKeys(){if(touchUI)return;inp.mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);inp.mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+function readKeys(){if(PAD.on){inp.mx=stickX;inp.mz=-stickY;inp.sprint=running;return}if(touchUI)return;inp.mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);inp.mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
   inp.sprint=!!(keys.ShiftLeft||keys.ShiftRight);inp.crouch=!!(keys.KeyC||keys.ControlLeft)}
+
+// ---------------------------------------------------------------- controllers (../controls.js), read at the top of every frame
+var stickX=0,stickY=0,running=false;
+// the touch hints say Use and Alt, the names of the buttons on the screen: a controller has its own names for them
+function padWords(s){return !PAD.on?s:s.replace(/\b([Hh]old|[Mm]antén|then|y) (Use|Usar)\b/g,function(m,a){return a+' '+PAD.name('rt')}).replace(/\b(Use|Usar):/g,PAD.name('rt')+':').replace(/\bAlt:/g,PAD.name('lt')+':').replace('{rb}',PAD.name('rb'))}
+function useDown(){useHeld=true;if(tool())useTool(false);else{inp.act=true;inp.tap=true;if(def.depot&&!focus)toast(PAD.on?T('Walk up to the job board, then press {k}',{k:PAD.name('x')}):T('Walk up to the job board, then tap Do'),3)}}
+function useUp(){useHeld=false;if(!tool())inp.act=false}
+var PAD=Controls.pad({
+  playing:function(){return state==='play'},
+  move:function(x,y){stickX=x;stickY=y;if(!x&&!y)running=false}, // letting go of the stick ends the run
+  look:function(x,y,dt){pl.yaw-=x*3.2*save.set.sens*dt;pl.pitch=clamp(pl.pitch-y*2.2*save.set.sens*dt*(save.set.inv?-1:1),-1.5,1.5)},
+  buttons:{rt:'use',lt:'alt',a:'jump',x:'act',b:'crouch',y:'scan',ls:'run',lb:'prev',rb:'next',up:'turn',view:'journal'},
+  press:function(k,on){
+    if(k==='use'){if(on)useDown();else useUp()}
+    else if(k==='alt'){altHeld=on;if(on)useTool(true)}
+    else if(k==='act'){inp.act=on;if(on)inp.tap=true}
+    else if(!on)return;
+    else if(k==='jump')inp.jump=true;else if(k==='crouch')inp.crouch=!inp.crouch;else if(k==='run')running=!running;else if(k==='scan')scan();
+    else if(k==='turn'){rot=(rot+1)%4;sfx('tick',0.5)}
+    else if(k==='journal'){if(!def.depot&&!firstJob())openSub('journal')}
+    else if(bar.length>1)selectTool((cur+(k==='next'?1:-1)+bar.length)%bar.length,true);
+  },
+  labels:{move:'Walk',use:'Use your tool',alt:'Pick up, or put soil back',act:'Hold to turn a tap',jump:'Jump',crouch:'Crouch',run:'Run',prev:'Change tool',next:'Change tool',turn:'Turn the sandbags',scan:'Scan (after the first job)',journal:'Journal'},
+  pause:pause,resume:resume,
+  back:function(){if(!$('pause').hidden)resume();else if(!$('storyCard').hidden)show('board');else if(!$('result').hidden)toDepot();else if($('menu').hidden)closeSub();else return false},
+  first:'#bStart, #bResume, #bTake, #bScGo, #bGo, #bBack',
+  change:function(on){stickX=stickY=0;running=false;inp.mx=inp.mz=0;inp.sprint=inp.crouch=false;if(on){audioInit();if(document.pointerLockElement)document.exitPointerLock()}}
+});
 
 // ---------------------------------------------------------------- touch
 (function(){
   var stick=$('stick'),nub=stick.firstElementChild,sid=null,sx=0,sy=0,lid=null,lx=0,ly=0;
-  addEventListener('touchstart',function(){if(!touchUI){setTouch(true);resize();if(state==='play')buildBar()}},{passive:true,once:true});
+  addEventListener('touchstart',function(){if(!touchUI)useTouch(true)},{passive:true});
+  function look(dx,dy){var s=0.0052*save.set.sens;pl.yaw-=dx*s;pl.pitch=clamp(pl.pitch-dy*s*(save.set.inv?-1:1),-1.5,1.5)}
   function setStick(dx,dy){var m=Math.hypot(dx,dy),mx=46;inp.sprint=m>mx*1.3;if(m>mx){dx*=mx/m;dy*=mx/m}nub.style.transform='translate('+dx+'px,'+dy+'px)';inp.mx=dx/mx;inp.mz=-dy/mx}
   canvas.addEventListener('touchstart',function(e){if(state!=='play')return;e.preventDefault();for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];
       if(sid===null&&t.clientX<innerWidth*0.42&&t.clientY>innerHeight*0.38){sid=t.identifier;sx=t.clientX;sy=t.clientY;stick.style.left=(sx-59)+'px';stick.style.top=(sy-59)+'px';stick.style.bottom='auto';setStick(0,0)}
       else if(lid===null){lid=t.identifier;lx=t.clientX;ly=t.clientY}}},{passive:false});
   canvas.addEventListener('touchmove',function(e){e.preventDefault();for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];
       if(t.identifier===sid)setStick(t.clientX-sx,t.clientY-sy);
-      else if(t.identifier===lid){var s=0.0052*save.set.sens;pl.yaw-=(t.clientX-lx)*s;pl.pitch=clamp(pl.pitch-(t.clientY-ly)*s*(save.set.inv?-1:1),-1.5,1.5);lx=t.clientX;ly=t.clientY}}},{passive:false});
+      else if(t.identifier===lid){look(t.clientX-lx,t.clientY-ly);lx=t.clientX;ly=t.clientY}}},{passive:false});
   function end(e){for(var k=0;k<e.changedTouches.length;k++){var t=e.changedTouches[k];if(t.identifier===sid){sid=null;setStick(0,0);stick.style.left='';stick.style.top='';stick.style.bottom=''}else if(t.identifier===lid)lid=null}}
   canvas.addEventListener('touchend',end);canvas.addEventListener('touchcancel',end);
-  function btn(id,down,up){var b=$(id);b.addEventListener('touchstart',function(e){e.preventDefault();b.classList.add('on');down()},{passive:false});
+  function btn(id,down,up){var b=$(id);b.addEventListener('touchstart',function(e){e.preventDefault();b.classList.add('on');down(e.changedTouches[0])},{passive:false});
     function u(e){e.preventDefault();b.classList.remove('on');if(up)up()}b.addEventListener('touchend',u,{passive:false});b.addEventListener('touchcancel',u,{passive:false})}
-  btn('tUse',function(){useHeld=true;useTool(false)},function(){useHeld=false});
+  // with no tool in hand (the depot) Use does what Do does, or says where to go
+  var ux=0,uy=0;btn('tUse',function(t){ux=t.clientX;uy=t.clientY;useDown()},useUp);
+  // the thumb that holds Use can slide to look, so you can rake along a row without letting go
+  $('tUse').addEventListener('touchmove',function(e){var t=e.targetTouches[0];if(!t||state!=='play')return;e.preventDefault();look(t.clientX-ux,t.clientY-uy);ux=t.clientX;uy=t.clientY},{passive:false});
   btn('tAlt',function(){altHeld=true;useTool(true)},function(){altHeld=false});
   btn('tJump',function(){inp.jump=true});
   btn('tAct',function(){inp.act=true;inp.tap=true},function(){inp.act=false});
@@ -801,17 +925,19 @@ function readKeys(){if(touchUI)return;inp.mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys
 // Passed to a story's look update, tools, fixtures, tasks, HUD line, sounds and guide. See README.md (Flood Crew, Stories).
 var API={get world(){return world},get def(){return def},get lv(){return lv},pl:pl,get inv(){return inv},get bar(){return bar},aim:aim,inp:inp,WX:WX,U:U,
   scene:scene,camera:camera,renderer:renderer,THREE:THREE,T:T,toast:toast,sfx:sfx,ring:ring,splash:splash,drop:drop,rip:rip,hitFx:hitFx,updateAim:updateAim,
-  tool:tool,get held(){return useHeld},get touch(){return touchUI},quality:quality,setEnv:setEnv,mixEnv:mixEnv,envs:ENVS,note:function(t){if(notes.indexOf(t)<0)notes.push(t)},
+  tool:tool,get held(){return useHeld},get touch(){return touchUI||PAD.on},quality:quality,setEnv:setEnv,mixEnv:mixEnv,envs:ENVS,note:function(t){if(notes.indexOf(t)<0)notes.push(t)},
   give:function(id,n){if(bar.indexOf(id)<0&&GEARBY[id]){bar.push(id);buildBar();hands.root.visible=true;$('hot').hidden=false}if(n!=null)inv[id]=n},
   placed:function(){dynDirty=true},shadows:function(){renderer.shadowMap.needsUpdate=true},swing:function(t,kind){swing=t;swingKind=kind||1},cool:function(t){cool=t},kick:function(v){pl.kick=v},
   get scanning(){return scanT>0},seen:function(k){return !!seen[k]},see:function(k){seen[k]=1},starred:starred};
 // ---------------------------------------------------------------- the loop
-var last=performance.now(),acc=0,STEP=1/30,simMs=0;
+var last=performance.now(),acc=0,STEP=1/30,simMs=0,resting=false;
+renderer.domElement.addEventListener('webglcontextrestored',function(){still=false});
 function frame(now){
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame);PAD.poll();
   var dt=Math.min(0.25,(now-last)/1000);last=now; // a slow frame is caught up (to a quarter of a second) rather than played in slow motion
-  if(!world){if(!document.hidden)EWSurf.work();return}
   if(document.hidden)return;
+  if(!world){getReady();return}
+  if(cover){cover+=dt;if(!resting){resting=true;if(window.AutoRes)AutoRes.hold(true)}if(!getting()&&cover<9)return;whole();EWSurf.finish();cover=0;$('cover').hidden=true;fresh=true}
   if(state==='play'){
     readKeys();var ox=pl.x,oz=pl.z,mn=Math.ceil(dt/0.04),mk;for(mk=0;mk<mn;mk++)movePlayer(dt/mn); // walk in short steps so a slow frame cannot carry you through a wall
     wade(dt,(pl.x-ox)/Math.max(dt,1e-3),(pl.z-oz)/Math.max(dt,1e-3));
@@ -820,9 +946,13 @@ function frame(now){
     var hid=tool();if(useHeld&&(hid==='rake'||hid==='shovel'||hid==='squeegee'||(hid&&TOOLS[hid].auto)))useTool(false);
     updateThings(dt,now/1000);updateFx(dt,now/1000);updateWeather(dt);if(lv.story&&lv.story.update)lv.story.update(dt,now/1000,API);updateGhost();animView(dt);if(LK.tick)LK.tick(dt,pl,fx,hands.root);updateHud(dt);
     if(!def.depot&&state==='play'&&tutK<0&&world.isDone()){endT+=dt;if(endT>2.2)finishJob()}else endT=0;
+    // the first moment of a place can change its light (Canal Street Station), which takes other programs: those are waited for behind the cover too
+    if(fresh){fresh=false;ask();if(!settled(25)){cover=0.001;$('cover').hidden=false;return}ask(true)}
   }
   audioTick();
-  if(state==='menu')return;
+  // behind a panel nothing moves: one picture is drawn, and the graphics card rests until the panel closes or the window changes
+  if(state!=='play'){if(!resting){resting=true;if(window.AutoRes)AutoRes.hold(true)}if(state==='menu'||still)return;still=true}
+  else if(resting){resting=false;if(window.AutoRes)AutoRes.hold(false)}
   // On Auto, when frames stay poor for nine seconds: first High drops to Low, then Low drops the mirror pass. It never steps back up.
   if(state==='play'&&save.set.q==='auto'&&!mirrorOff){fpsT+=dt;fpsN++;if(fpsT>=3){var fps=fpsN/fpsT;fpsT=0;fpsN=0;slowN=fps<(quality()==='high'?34:27)?slowN+1:0;if(slowN>=3){slowN=0;if(quality()==='high'){autoLow=true;resize();fitShadow()}else mirrorOff=true}}}
   U.uT.value=EWSurf.U.uClk.value=now/1000;U.uCam.value.copy(camera.position);EWSurf.sky.cam.value.copy(camera.position);EWSurf.tick(dt);skyDome.position.copy(camera.position);if(state==='play')ripStep(dt);renderReflection();
@@ -830,8 +960,8 @@ function frame(now){
 }
 show('menu');requestAnimationFrame(frame);
 // for tests and tuning from the console
-window.__ew={ff:function(sec){for(var k=0;k<sec*30;k++)world.step(STEP);updateWaterMesh()},get world(){return world},get lv(){return lv},pl:pl,inp:inp,save:save,persist:persist,
+window.__ew={ff:function(sec){whole();for(var k=0;k<sec*30;k++)world.step(STEP);updateWaterMesh()},get world(){return world},get lv(){whole();return lv},pl:pl,inp:inp,save:save,persist:persist,
   start:function(id){if(id!=='depot')selJob=id;enter(id==='depot'?EWMaps.depot:jobBy(id))},get state(){return state},get simMs(){return simMs},renderer:renderer,scan:scan,use:useTool,select:selectTool,
   get bar(){return bar},get inv(){return inv},get aim(){return aim},setRot:function(r){rot=r},rest:function(){cool=0},open:openStation,get tut(){return tutK},quality:quality,RIP:RIP,rip:rip,U:U,get mirrorOff(){return mirrorOff},
-  api:API,get def(){return def},stories:EWMaps.stories,setEnv:setEnv,mixEnv:mixEnv,WX:WX,get focus(){return focus},get hold(){return hold},act:function(on){inp.act=on;if(on)inp.tap=true}};
+  api:API,get def(){return def},stories:EWMaps.stories,setEnv:setEnv,mixEnv:mixEnv,WX:WX,get covered(){return !!cover},get focus(){return focus},get hold(){return hold},act:function(on){inp.act=on;if(on)inp.tap=true}};
 })();

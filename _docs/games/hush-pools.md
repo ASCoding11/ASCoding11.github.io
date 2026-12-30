@@ -6,16 +6,30 @@ Dark Splash (formerly Blackwade; Back Room, Horror section; first released as Hu
 prefix `hp`, the `hushpools:` storage keys and the stats, Elo and leaderboard id `hush-pools` all keep that name on
 purpose, so invite links, saved progress, coins, upgrades and ratings carry over), an original co-op horror obby for
 1 to 4 players in flooded pool halls that were shut and left dark for decades (`index.html` for the game and
-`figures.js` for the models, three.js r128 with `../autores.js`, `../modelkit.js`, `../netsmooth.js` for teammates,
+`figures.js` for the models, `real.js` for the photo-real swimmers, the site's three.js r187 (`/lib/three/r187/`, which
+lights and colours as r128 did) with `../autores.js`, `../modelkit.js`, `../netsmooth.js` for teammates,
 Web Audio, Firebase Realtime Database rooms under `rooms/hp-<code>`, same project and rules as Rumble Karts; invite
 links go through the home page as `#hp-<code>`; Quick match uses `hp-pub-1` to `hp-pub-6`; rooms hold up to 4). The
-name, the monster, the rooms, the art and the sounds are all our own (everything is drawn and synthesised in code;
-no image or sound files).
+name, the monster, the rooms, the art and the sounds are all our own (everything is drawn and synthesised in code,
+with no image or sound files, except the swimmers' bodies and faces, which come from `../peoplekit`).
 
 **Models** (`figures.js`, `DarkFigures(THREE, …)`): shapes only; every position, pose value and rule stays in
-`index.html`. Swimmers are `MK.human` people in wetsuits, swim caps and goggles; the suit is painted pink and
-`teamMask` turns that into "the player's own colour" (`S.cm.color`), and skin tone and eyes come from the colour, so
-they match in every browser. `S.pose(o, dt)` has poses for standing, walking, creeping, wading, jumping, landing,
+`index.html`. Swimmers are the site's photo-real people (`real.js`, below) in wetsuits, swim caps and goggles. Until
+their files have come, and for good if they are blocked or take over 12 s, they are the built ones: `MK.human` people
+whose suit is painted pink, which `teamMask` turns into "the player's own colour" (`S.cm.color`), with skin tone and
+eyes picked from the colour.
+
+**Photo-real swimmers** (`real.js`, `DarkReal(THREE, MK)`; `_docs/site/peoplekit.md`): one bare body (`swim`) and eight heads, one for each player colour (`FACES`), so faces match in every browser.
+The wetsuit, and an outfit's shirt, shorts, hem, sleeves, gloves, socks and the cap, are painted on him by where a point
+is on the figure as modelled, keeping the body's creases; the pale strips and belt of the plain suit are paint too. The
+material is the game's own `wet`, so lamps, rim, team colour and the Locker's glow are unchanged. Goggles, hats, shoes
+and loose cloth are still made by the old code round the old figure, then moved onto this body joint by joint
+(`retarget`; `BACKOUT` and `FRONTOUT` keep them clear of the chest and back, and `puff` is how loose a shirt and trousers hang). Under a hat that covers the whole crown
+(`hair: 'bald'`) the cap is painted too, so no hair comes through. Plain swimmers are barefoot. Phones and Low load the
+half-size files. The files are asked for when the page opens (`FIG.real.load`); the menu's warm-up waits for them unless
+somebody presses Play, and if they land after that, `upgrade()` builds and compiles the new swimmers a step a frame and
+swaps them in. Rules, hit boxes, poses and what is sent to the room don't change.
+ `S.pose(o, dt)` has poses for standing, walking, creeping, wading, jumping, landing,
 floating (down) and being held. The monster is one skinned mesh of about 40,000 triangles whose bones are the same
 pivots `poseMonster` has always turned (hip, knee, ankle, torso, neck, head, jaw, arms, fingers, hair), so the way
 it moves is unchanged; keep `headP`'s face where it is, because the scare camera aims at (0, 0.13, 0.19) in it.
@@ -23,6 +37,52 @@ Everything uses the `wet` material: painted colour and gloss, the working lamps 
 `FLESH` adds blotches and veins. The ladder, lifebuoy, valve, stones, thrown things, pipe joints and light trays are
 `FIG.props`, drawn with one shared material (`FMAT`); a room's light trays are hidden when it is more than 20 m
 away. Touch screens get simpler shapes.
+
+**Built behind the menu (December 2026).** The opening script makes only the rules' world (`buildWorld`). `warming()`
+then makes the level's meshes (`levelSteps`; `buildLevel` runs the same steps at once), your swimmer (`spare`, used by
+the first Play only if colour and look still match), sends one thing of every kind to the graphics card (`firstDraw`,
+into a 4-dot picture) so its shader is ready, and last the monster (`FIG.monsterSteps`). Behind the menu that is about
+10 ms a frame. Once a button needs it (`whenBuilt`, which every Play button goes through; the menu says "Loading the
+pools…") it runs 45 ms at a time by `MessageChannel`, not once a frame, and doesn't wait for the graphics card. The
+lobby has no monster, so the player goes in as soon as the rest stands (`playable`) and the monster follows (`tail`:
+2 ms a frame, 6 on a slow one, from one second after going in; if a run needs it sooner it is made at once).
+`ensureWorld` finishes whatever is left of the level, so nothing can meet half of one. Only one thing of each kind is
+sent ahead on purpose: sending everything added 18 MB of memory. Of the eight faces only your own goes ahead (`R.textures(colour)`);
+a friend's goes when they turn up, and faces nobody wears never do. The monster is made once and put back to its start
+pose (`newPose`) for every new world, and the last level's materials are let go after the new one has been drawn
+(`oldMats`), so their shaders aren't made again.
+`__hp.W` is null until the level stands. `G.simT` counts the seconds played, for the speed check.
+
+**A slow screen (December 2026):** alone and in a room, one frame moves the game on by up to 0.15 s (`MOST`), in steps of at
+most 0.05 s (`TICK`, `playStep`), so down to 7 frames a second it keeps real time, and at 20 or more nothing differs. In a
+room the host works out speed from the stamps on the reports, and three steps stamped at once would look like a sprint or a
+cheat, so a report carries the moment its own step ends. `Net.played` is that moment: `playFrame` sets it before every step,
+counting back from when the picture began (not from when it ran, which varies on a slow computer). `Net.at()` gives it to
+whatever stamps something, so nothing is stamped later than a step still to come; it falls back to the real time in a hidden tab or when the two are more than a second apart. A landing partway through a
+step passes how much of the step was left (`late`). Stamps always rise (`Net.sent`), since the host skips a report no newer
+than the last; when the room's clock is put back a little they go on at nine tenths of their real spacing until it has caught
+up, because the host would hear reports squeezed together as running. A message without a place (chat, a marked spot, an item)
+keeps the last report's stamp (`Net.same`), or the host would take it for a report that you stood still and hear you as
+quieter than you are. The host judges its own player every step too, but sends the run once a frame, after the last step
+(`pubDue`), so its place, clock and stamp agree. A guest works out the run's clock from the host's stamp, so moving tiles are
+where the host has them. A slow computer now sends as often as a fast one; the fields sent, and what the host does with
+them, haven't changed.
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
+**Paused means paused (December 2026):** alone, the pause menu, and Party, Settings and How noise works opened during a run, stop
+the run (`halted()`, asked in the frame loop), and a computer tab in the background waits too. Online the host has to keep going.
+Behind those panels (alone, in the lobby too) nothing is drawn again unless something changes the picture (`dirty`, set by
+a click, a setting, a new size), and `AutoRes` is held meanwhile. Behind the pause menu and How noise works, and in a
+solo game in a hidden tab, the sound engine is suspended (`hushSound`); Settings and Party keep it, so you hear what you
+change.
+
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): left stick walks, right stick looks, A jumps (and changes who you
+watch while down), X is E, RT aims while held and throws when let go, B and pressing the left stick turn creeping and running on and off
+(running ends when the stick rests), LB and RB change item, the d-pad pings, View opens the party. Words with a key in them go through
+`eKey()`, and signs in the level that name keys are drawn again when the player picks up a controller (`keySigns`, `padSigns()`): only the
+picture changes. Pausing while aiming never throws.
 
 **Look:** dark on purpose, but the way across must read on a dim laptop: the mist is a dim green-grey (`FOG`), a
 cold fill (hemisphere and ambient light) keeps tiles, edges and the monster visible, and real light comes only from
@@ -38,7 +98,8 @@ exactly `TUNING.edgeMargin` wide and a worn, cleaner middle. The water (`WATER`)
 glints and, now and then, something pale under the surface (off with Reduced motion); light cones fall from working
 panels (`CONE_MAT`, off on Low graphics, fading when the camera is close so they never wash over the screen). The
 dressing (pipes, ladders, lifebuoys, broken tile, rubbish on the water) is a few instanced meshes seeded from the
-difficulty, the same in every browser. Ambience adds far-off clanks and pipe groans, never anything that sounds like
+difficulty, the same in every browser. The camera stays in front of walls and pillars (`camFree`); closer to you than
+about 1.15 m your own swimmer isn't drawn until it is 1.35 m away again (`G.camIn`), or it would fill the screen. Ambience adds far-off clanks and pipe groans, never anything that sounds like
 a splash. Players hop between floating tiles across nine big, misty halls of knee-deep water while one tall, blind,
 very fast monster hunts them **by sound only**. The water is shallow (you wade, slowly and noisily, and can always
 jump back out; nobody drowns), and the mist (`FOG_NEAR`/`FOG_FAR` in the renderer, about 15 m in the halls, clear in
@@ -105,7 +166,10 @@ caught well before the far door unless they get out and go quiet. Memory fades o
 around tiles and pillars on a 0.5 m grid (`gridPath`). A rush takes anyone within 2 m at the end of it, so the way
 to survive one is to be far away or to get moving the moment you hear its shriek; otherwise it only takes someone
 who has just made a noise right next to it (walking into someone makes a bump that counts), so standing still and
-quiet beside a wandering monster is safe. Being grabbed shows a short face-to-face scare (a hard cut to its face
+quiet beside a wandering monster is safe. While it drifts, brushing against someone who hasn't moved half a metre
+(`stillMove`) or made a noise for a second (`stillFor`) isn't a bump: `hostSense` keeps `P.movT`, when they last moved
+themselves. Riding a floating tile counts as still; a turning plank carries you too far, so there it can still bump you,
+and so can a monster that has come to look at a noise (1). Being grabbed shows a short face-to-face scare (a hard cut to its face
 lunging at you, a red strobe and a distorted screech, then black with TAKEN; no blood), with a gentler version in
 Settings.
 
@@ -119,7 +183,10 @@ sideways), Memory Bridge (six rows of three tiles: the safe one in each row ligh
 you), Crushing Walls (one lane in three is safe, shown by a green light) and the Maintenance Lock: two red valves
 (hold E, loud) raise the water and a stair, four number pillars give the keypad code, and the door out opens.
 Everything that moves is worked out from the run's clock and seed (`updateDyn`, `plankAngle`, `moverPos`,
-`crushOut`, `memLit`), so every browser agrees without sending it.
+`crushOut`, `memLit`), so every browser agrees without sending it. A moving tile or a turning plank carries you by how far
+it has gone since your own last step (`p.gx`, `gy`, `gz` in `stepPlayer`), never by its own last move (`b.dx`): tiles and
+players don't take the same number of steps in a picture, and adding the tile's move on each of yours slid you off in one to
+two seconds. A jump of more than a metre (or a radian) is a jump in time, and carries nobody.
 
 **Items** (1–5): pebbles (6 to start, 3 more from each grey stone pile every 20 s; they skip on the water), bottles
 (loud, with an echo), wind-up toys (rattle for 8 s), flares (stun the monster for 5 s if it's within 6 m, and free
@@ -140,14 +207,20 @@ checkpoints and coins, and checks speed and floating; `hostAct` checks every thr
 rope; `hostStep` runs the monsters, items, valves, revives and the exit) and publishes it as JSON in its own node's
 `rs` about 10 times a second (`encodeRS`; clients check every value in `decodeRS`). Players move themselves (so
 jumps feel instant) and the host moves them only by teleport (`tp`), after a fall, a too-fast move, a revive or a
-checkpoint retry. If the host leaves, the next player rebuilds the run from the last snapshot (`stateFromRS`) and
-carries on. Someone who drops out keeps their place for 60 s (`TUNING.rejoin`) and the menu offers Rejoin
+checkpoint retry. If the host leaves, the next player rebuilds the run from the last snapshot (`stateFromRS`; it says how far each player's `ac` was handled, so a throw made while there was no host still counts, once, wherever the player is by then) and
+carries on. (A host on an older page doesn't say; then every action so far counts as done, so nothing is thrown or used twice.) A page the
+server has stopped answering, or that has just woken up or joined, neither makes itself host nor runs the run until it
+has been answered again for a moment (`Net.sure`), so somebody coming back never pulls the party into an old run. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. Someone who drops out keeps their place for 60 s (`TUNING.rejoin`) and the menu offers Rejoin
 (`hushpools:last`). `?dev=1` adds a fake-lag slider to Settings for testing.
 
 **Saved in this browser** (localStorage, all `hushpools:`): `name`, `set` (settings: sensitivity, field of view,
 volumes, gentler scare, invert, graphics, dev lag, and `tips`, the tips already shown), `save` (coins, upgrade
 levels, items owned (at most 3 of each), Normal and Hard escapes, best time), `last` (the room of a run in progress,
-for Rejoin). Items you take into a run leave the shelf and whatever you didn't use comes back after it.
+for Rejoin). Items you take into a run leave the shelf and whatever you didn't use comes back after it. The host is
+another player's page, so your own page keeps count too: it counts your throws (`packLeft`: the host can give a refused
+throw back, but not take more than you used), and it banks no more coins than a run pays, and online no more than one
+whole Hard run for each minute in the room (`coinsDue`).
 
 **Coins** (no real money anywhere): 10 a room cleared and 50 for the escape, times the difficulty's factor; the
 lobby's Equipment stall sells bottles 15, toys 25, flares 30 and ropes 25, and the Upgrades stall has six upgrades
@@ -156,13 +229,17 @@ rope reach once you've owned that item). **stats.js:** `add('escapes')`, `min('f
 only), `add('revives')`, `add('rooms')` and `add('hard')`; the Leaderboards show Elo, Fastest escape, Escapes and
 Rescues (see elo.js for how a co-op escape is rated).
 
+**Finding the start ring on a phone (December 2026):** the ring is 17 m from where you start, across the lobby pool, so touch
+screens get a "START HERE" marker over it with the distance (`place('go', …)`), and the ring glows through the fog. In the
+pool, the hint box says how to climb out: push the stick at the edge and tap JUMP. Computers are as they were.
+
 **Touch:** shown only on touch screens (`body.touch`): a stick on the left, drag anywhere else to look, and Jump, E,
 Throw (hold to aim), Run, Creep and Ping buttons; the HUD rearranges itself for an upright or sideways phone.
 
 **Looks:** `locker.js` (`window.SplashLooks`) draws every item in `../shop/catalog/hush-pools.js` (15 outfits, 12
 heads, 10 lights and 10 charms) and opens the game's Locker (the Locker button beside Settings on the menu, from
 `../lockerkit.js`; captains only while payments are off). `DarkFigures.swimmer(colour, me, look)` builds the suit as
-usual and then hands its parts to `SplashLooks.suit`, which swaps the suit's painting, the head and the loose cloth;
+usual (painted on the photo-real body when there is one) and then hands its parts to `SplashLooks.suit`, which swaps the suit's painting, the head and the loose cloth;
 with no look it builds exactly the plain swimmer. Cloth (capes, coats, the gown) is made of flat squares hung on the
 same bones as the body, and `SplashLooks.carry` hangs the light and the charm from the hips, where they swing as you
 move. An outfit always keeps the player's own colour as its main colour (paint it with `own` or `TM(f)`, never mixed
@@ -185,3 +262,16 @@ landing spots, also kept outside the repo.
 **The shop is open** (`SHOP_OPEN = true` above `buyUpgrade`): it was closed in 1.65.1 with the cosmetic shops and
 reopened straight after, because equipment and upgrades are how you progress here. `false` closes it again
 (`buyItem` and `buyUpgrade` refuse and the buttons say "Coming soon"; what a save owns is kept).
+
+**Phones (December 2026):** the stick rests in the corner (`#stick`) and jumps to the thumb (`.held`). The level's signs
+name keys, and `signTex()` swaps them for the touch buttons on a phone; only the picture changes, so every browser still
+builds the same level. The keypad shows the numbers you snapped (`#kpHave`, touch only) and is two columns sideways. In
+the lobby you start facing the glowing ring.
+
+**The Menu button on a touch screen (December 2026):** it looks 47 by 25 px but takes a tap up to 12 px around it (`#clock button::after`).
+Keep that space free if the top right corner changes.
+
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`); text built in code goes through
+`LT()`, and so do the painted signs. Every sign is kept in `keySigns` so `backroom:lang` can redraw it when the language changes.
+Player names, chat and the text at the top that changes during a run are `data-noi18n`. A new room, sign or stall needs its line in
+`es.js`. The default name "Swimmer" stays in English because it is saved and sent to the others in the room.

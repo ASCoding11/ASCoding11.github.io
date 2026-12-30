@@ -890,7 +890,7 @@
     name: 'Millbrook',
     premise: 'An old mill\'s water garden: let the brook carry the leaves to its nets.',
     intro: 'The old mill garden opens at the weekend, and its brook is choked with leaves.',
-    introDo: function (touch) { return touch ? 'Hold Rake to push leaves into the race: the water carries them to the mill net' : 'Hold the left mouse button to push leaves into the race: the water carries them to the mill net'; },
+    introDo: function (touch, pad) { return pad ? 'Hold {k} to push leaves into the race: the water carries them to the mill net' : touch ? 'Hold Rake to push leaves into the race: the water carries them to the mill net' : 'Hold the left mouse button to push leaves into the race: the water carries them to the mill net'; },
     card: { color: '#3f6b6a' },
     grid: { x0: -21, z0: -15, w: 160, h: 124 },
     grounds: [
@@ -1087,6 +1087,7 @@
     'An old mill\'s water garden: let the brook carry the leaves to its nets.': 'El jardín de agua de un viejo molino: deja que el arroyo lleve las hojas hasta sus redes.',
     'The old mill garden opens at the weekend, and its brook is choked with leaves.': 'El jardín del viejo molino abre el fin de semana, y su arroyo está tapado de hojas.',
     'Hold the left mouse button to push leaves into the race: the water carries them to the mill net': 'Mantén el botón izquierdo del mouse para empujar hojas al canal: el agua las lleva hasta la red del molino',
+    'Hold {k} to push leaves into the race: the water carries them to the mill net': 'Mantén {k} para empujar hojas al canal: el agua las lleva hasta la red del molino',
     'Hold Rake to push leaves into the race: the water carries them to the mill net': 'Mantén Rastrillo para empujar hojas al canal: el agua las lleva hasta la red del molino',
     'Mill Yard': 'Patio del molino', 'Willow Bank': 'Orilla de los sauces', 'Lily Ponds': 'Estanques de nenúfares', 'The Weir': 'La presa',
     'Clear channels': 'Canales despejados', 'Every current runs 30% faster': 'Todas las corrientes van un 30% más rápido',

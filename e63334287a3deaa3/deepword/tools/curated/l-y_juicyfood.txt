@@ -42,3 +42,6 @@ juicy lucy
 lychee
 asian pear
 popping boba
+
+[add]
+clementines|easy peeler|easy peelers

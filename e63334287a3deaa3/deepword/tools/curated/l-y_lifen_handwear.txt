@@ -54,3 +54,18 @@ Corsage
 Muff
 Wrist brace
 Mood ring
+
+[add]
+Knuckle duster|brass knuckles
+Wicket keeping gloves
+Nail polish|nail varnish
+Bandage|plaster
+Oven mitts|oven gloves|oven glove
+Rubber gloves|marigolds
+Hair tie|hair bobble|bobble
+Lotion|hand cream
+Puppet|glove puppet
+Wrist brace|wrist support
+Sling|arm sling
+Wristband|identity band
+Slap bracelet|slap band

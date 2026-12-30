@@ -2,8 +2,9 @@ list: countries_no_a
 # Curated answers for the list "countries_no_a" (bank file l-countries_no_a.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   370 | Name a country with no letter A in its name
-# A closed set: the 31 countries whose everyday English name has no A, and four more whose other standard name
-# has none (Côte d'Ivoire, Timor-Leste, the Kyrgyz Republic, the Holy See). A spelling added here must itself be
+# A closed set: the 32 countries whose everyday English name has no A (Niue is one), four more whose other standard
+# name has none (Côte d'Ivoire, Timor-Leste, the Kyrgyz Republic, the Holy See), and the countries whose own name
+# for themselves has none (the last block below). A spelling added here must itself be
 # free of the letter A unless it is a plain misspelling: "Britain", "Ivory Coast" and "Czechia" are other names
 # WITH an A and must stay refused.
 # Then: node tools/curate.js check countries_no_a
@@ -42,19 +43,12 @@ benin
 seychelles
 burundi
 
-[lure]
-# None: a closed set (see the note at Liechtenstein).
-
 [gem]
 # Two small countries almost nobody thinks of, and two that only work under the name on their own passports.
 comoros
 lesotho
 Côte d'Ivoire
 Timor-Leste
-
-[deep]
-# The Republic of the Congo (the smaller Congo, weight 1), the Kyrgyz Republic and the Holy See are deep too (90)
-# without a line here. With the four gems that is seven of the 35 in the Abyss.
 
 [add]
 # Countries that have no A under their other standard name. Their everyday names (Ivory Coast, East Timor,
@@ -71,7 +65,7 @@ czech republic|czech rep
 philippines|republic of the philippines
 greece|hellenic republic
 sweden|sverige
-belgium|belgique|belgie
+belgium|belgique|belgie|belgien
 lesotho|lesuto|lesutu|lesotu|lesothu|leshoto|lestho|kingdom of lesotho
 comoros|comores|comoro|comorros|commoros|cormoros|union of the comoros
 cyprus|republic of cyprus
@@ -88,9 +82,27 @@ Schweiz|suisse
 Österreich|osterreich|oesterreich
 Éire|eire
 Eesti
-
-[drop]
-# Nothing came from data: all 31 answers were written by hand, and every one is right.
-
-[show]
-# No changes.
+Misr
+Zhongguo|zhong guo
+Slovensko
+Česko|cesko
+Shqipëri|shqiperi
+Lëtzebuerg|letzebuerg
+Kypros
+Kıbrıs|kibris
+Chosŏn|choson
+Niue
+lesotho|losotho|lesotto
+benin|beneen
+comoros|komoros|camoros|comoras
+seychelles|seychels
+mexico|meksico
+egypt|egpt
+greece|grees
+chile|chilly|chillie|shile
+fiji|figi|feeji
+cyprus|syprus
+congo|kongo
+kosovo|cosovo
+belize|baleze
+seychelles|seshells

@@ -29,6 +29,8 @@ Red-winged blackbird
 Catbird
 Bunting
 Tanager
+Blue tit
+Skylark
 
 [gem]
 Superb lyrebird

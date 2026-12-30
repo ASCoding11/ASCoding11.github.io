@@ -7,7 +7,8 @@ shooter in Level 0 of the Backrooms (Three.js). Practice is you against the Enti
 browser. Online rooms hold up to 8 players split into Red and Blue (1v1 to 4v4, uneven teams like 4v3 are allowed
 and never filled with bots) in the Firebase Realtime Database under `rooms/br-…` (same project and rules as Rumble
 Karts; invite links go through the home page as `#br-<code>`). Quick match waits in `rooms/br-queue/players` and
-pairs two people into a `br-q…` room for a 1v1. Each player writes only their own node `players/<uid>`: `n`, `c`,
+pairs two people into a `br-q…` room for a 1v1: whoever sees the pair first writes the other's id in its own queue
+entry (`to`) and leaves it there for 4 s, so the other always finds it, however slow their line. Each player writes only their own node `players/<uid>`: `n`, `c`,
 `x`, `z`, `h` and `ts` always (the shared rules expect that shape), plus height, pitch, health, shield, weapon, a
 dead flag, the match `m` and round `rd` the position belongs to, the team picked in the lobby `t`, kills this match
 `k`, join time `j`, `mv`, the newest map version the page can build (3), and `ev`, set to 1 by a page that can edit
@@ -24,11 +25,18 @@ in it (see Editing builds). The host writes with transactions guarded on `id`, `
 the time of writing because the rules cap how far ahead it can be. Shots, builds and deaths go through
 `events/<push>` (deleted after 5 s): the shooter's rays pass through teammates and the shot lists only the enemies
 it hit; the victim applies damage only from someone on the other team of the same match, and reports its own death
-naming the last shooter, which gives the kill credit. A round ends when one team has nobody left: dead, or silent
-for 10 s (a closed tab removes its node at once). A team with nobody left in the room (disconnected, or silent for
-20 s) forfeits the match. A host whose own tab has just frozen waits a moment for the queued updates before judging
-anyone. Players who join mid-match wait in the lobby or watch until the next one, and dead players watch a living
+naming the last shooter, which gives the kill credit. A hit counts only for what the gun it names can do, from as far
+as it reaches and as often as it fires (`hitOk`), and not more than 3 s after it was sent (`at`). A round ends when one
+team has nobody left: dead, or silent for 10 s. A team with nobody left in the room (left, or silent for 20 s) forfeits
+the match. Leaving from the menu says so (`q`) and counts at once; whoever vanishes without that may only be
+reloading and gets 10 s to come back, and finds their place, health and score kept for the tab (`backrooms:here` in
+sessionStorage). A host whose own tab has just frozen, or that the server has stopped answering, waits until it has
+been answered again for a moment before judging anyone. The page doesn't leave the room itself when it closes: `netrelay.js` says goodbye, and joins again if the
+browser shows the page again (Back and Forward), which then counts as out of touch. Players who join mid-match wait in the lobby or watch until the next one, and dead players watch a living
 teammate (click, or tap Next on a touch screen, for the next one).
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
 
 **Find tags:** once a round's fight has run for 1 minute 30 seconds (`FIND_AT`), every 15 seconds (`FIND_EVERY`) a
 name tag shows over every living player for 2 seconds (`FIND_SHOW`), through walls, with how far away they are, so
@@ -43,6 +51,19 @@ phone, under the health bars sideways and in the top right corner upright) count
 first flash of a match adds one line to the feed. The tags are the same HTML labels as the ordinary name tags (a
 fixed size on screen, so readable far away and not huge up close), so they add no draw calls. An older copy of the
 page in the room just never shows them.
+
+**How the Entity chooses (December 2026):** practice only; nothing online uses it. It knows what a player in its
+place could: someone in front of it (120°, or within 4 m) with a clear line, after its reaction time; shots within
+45 m, building within 20 m and running within 12 m, each as a rough spot; and the direction a hit came from. Before
+its reaction time is up it only turns towards the spot where you came into view. Walking while aiming is quiet. It
+remembers a clue for 12 seconds and knows your starting corner. Its choices, most urgent first (`BB` in `index.html`,
+the block `[BOT CHOICES`): break away when badly hurt and losing (Normal once a round, Hard twice), reload round a
+corner, fight, search where it last saw you, look into a sound, then sweep parts of the maze it hasn't seen. If nobody
+has met for 20 seconds it is told a rough spot, so a round always ends. It shoots builds only where it saw you go.
+Easy never retreats, takes cover to reload or shoots through builds. Aim, reaction time, damage and speed (`DIFF`) are as before; turning now takes
+time (`BB.TURN`). `node e63334287a3deaa3/backrooms-1v1/tests/bots-check.js` tests the rules: run it after any change.
+Measured with a scripted player, old to new: rounds won on Easy 90% to 93%, Normal 28% to about 38%, Hard about the
+same; rounds are 10–16% longer.
 
 **Maps:** every round is a new, randomly generated Level 0, in practice and online, on a grid of 4 m cells with
 walls on the cell edges and posts on the corners (`layoutV3`, map version 3). Every map is built the same way, so
@@ -130,7 +151,8 @@ shapes both ways round (shots straight and slanted through every tile from both 
 thrown and jumping bodies), all 15 floor shapes and all 15 ramp shapes in all four directions, at 60, 30 and 20
 frames a second, and whole pieces compared number for number with the page before editing. Online an edit travels as
 the build message for that spot again with `ed` added, the host answers anyone who comes into a round late (`bq`)
-with every piece standing, its health, shape and team (`bs`), and only the team that built a piece may reshape it (a
+with every piece standing, its health, shape and team (`bs`, 70 pieces to a message, because the relay takes 4 KB in
+one), and only the team that built a piece may reshape it (a
 message from anyone else is ignored). A page from before editing ignores a build for a spot that is taken, so it
 would keep the whole piece; to keep a mixed room agreeing on the shapes, every page says in its player node whether
 it can edit (`ev`), and the host turns editing on for a match (`ed: 1` in the round node, written like `mv`) only if
@@ -142,10 +164,15 @@ move, jump, shoot / place, aim (Shift and right click), the three guns, reload, 
 each), Edit (G), the arrow keys that look around when the mouse can't be locked, and pause (P; Esc is fixed).
 Clicking to watch the next teammate stays on the left mouse button, and the mouse wheel still switches guns. On
 touch screens it has a move stick, drag-to-look, Fire/Place, Jump, Aim, Reload, Edit and pause buttons, with the
-weapon and build slots as buttons along the top; while you watch, those give way to a Next button, and the lobby,
+weapon and build slots as buttons along the top (a thumb up to 26 px beside the stick counts); while you watch, those give way to a Next button, and the lobby,
 pause and results screens are plain buttons that fit a phone either way up. Each browser is trusted for its own
 health and hits, so it isn't cheat-proof. A test hook (`window.__br`) exists only when `navigator.webdriver` is set
 (its `findShift` moves the find-tag clock forward so a test need not wait a minute and a half).
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): RT shoots or places, LT aims while held (and cancels an edit), A jumps, X reloads
+(or resets an edit), LB wall, B floor, RB ramp (the same one again goes back to the gun), Y the gun you had, then the next one. D-pad up is Edit: held, the
+right stick sweeps the tiles, slower than normal looking, and letting go confirms. A or RT watches the next teammate when you are out. The
+hint line and the build slots show the names on the player's own controller. The mouse is never caught while a controller is in use.
 
 **The look is blocky on purpose:** box people, box guns and plain rooms. Owner decision, December 2026: a more
 detailed version (rounded suits, fitted-out rooms) was tried for a day and taken out again, so don't refine the
@@ -212,3 +239,13 @@ while an effect plays. During Turkey Week an outfit with its own hat hides the p
 **Spanish** (lang.js): its words are in `backrooms-1v1/es.js`, text it puts together (banners, lobby, help line,
 results) goes through `TX()`, HUD parts that change during play are `data-noi18n`, and only team and room keys go
 over the network, never words.
+
+**Phones held sideways (December 2026):** under 520 px tall the start screen is two columns, the title and name
+(`.m-head`, which is `display:contents` everywhere else) on the left and the ways into a match on the right, and the
+result is packed so Rematch and Menu fit. The pause and result screens sit above the gun slots.
+
+**Sideways phones, the top row (December 2026):** up to 900 px wide the health bars are 118 px (they end at 178 px, the score box
+starts at 184) and the slot names have no letter spacing, so SHOTGUN fits its 44 px box. Keep both if the row changes.
+
+**Two controls lists (December 2026):** the menu's Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and
+one for keys (`dl.keys.kbOnly`). When a control changes, change both.

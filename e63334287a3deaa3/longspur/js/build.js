@@ -15,7 +15,7 @@
 (function () {
 'use strict';
 const LS = window.LS, T = LS.T, MK = LS.MK, { clamp, lerp } = LS, gfx = LS.gfx, land = LS.land, col = LS.col;
-const town = LS.town = { shops: [], spots: {}, fires: [], lamps: [] };
+const town = LS.town = { loose: [], shops: [], spots: {}, fires: [], lamps: [] };
 const rgb = (h) => (Array.isArray(h) ? h : MK.rgb(h));
 const spot = (k, x, y, z, a, more) => { (town.spots[k] = town.spots[k] || []).push(Object.assign({ x, y, z, a: a || 0 }, more)); };
 
@@ -131,8 +131,20 @@ function fence(pts, rails, h, closed) { const c = rgb(PALE); for (let i = 0; i <
       at((x + x2) / 2, (y + y2) / 2, (z + z2) / 2, ang); for (let r = 0; r < rails; r++) box('wood', 0, h * (0.32 + 0.62 * r / Math.max(1, rails - 1)), 0, L / n + 0.1, 0.1, 0.045, shade(c, 0.9 + 0.2 * rnd())); }
     col.box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L / 2, 0.09, ang, land.h(a[0], a[1]) - 1, land.h(a[0], a[1]) + h, 'wood'); }
   if (!closed) { const e = pts[pts.length - 1]; at(e[0], land.h(e[0], e[1]), e[1], 0); box('wood', 0, h / 2 - 0.2, 0, 0.13, h + 0.4, 0.13, c, true); } }
-function barrel(x, z, y) { at(x, y == null ? land.h(x, z) : y, z, rnd() * 6); const c = rgb('#7d6248'); cyl('wood', 0, 0.45, 0, 0.3, 0.3, 0.9, 10, c); for (const h of [0.14, 0.45, 0.76]) cyl('wood', 0, h, 0, 0.315, 0.315, 0.045, 10, rgb(IRON)); col.circle(x, z, 0.32, (y == null ? land.h(x, z) : y) - 0.5, (y == null ? land.h(x, z) : y) + 0.95, 'wood'); }
-function crate(x, z, s, y, rot) { const y0 = y == null ? land.h(x, z) : y; at(x, y0, z, rot == null ? rnd() * 6 : rot); const c = rgb('#93795c'); box('wood', 0, s / 2, 0, s, s, s, c); for (const sx of [-1, 1]) { box('wood', sx * (s / 2 - 0.04), s / 2, 0, 0.1, s + 0.03, s + 0.03, shade(c, 0.8), true); } col.box(x, z, s / 2, s / 2, tf.a, y0 - 0.5, y0 + s, 'wood'); return y0 + s; }
+// Barrels and crates are not part of the town's big meshes: each can be shot, knocked over and rolled about (loose.js draws
+// and moves them). town.loose: { kind, x, y (of its underside), z, a, s (size of a crate), col (what stops people and bullets) }
+function barrel(x, z, y) { const y0 = y == null ? land.h(x, z) : y; town.loose.push({ kind: 'barrel', x, y: y0, z, a: rnd() * 6, s: 1, col: col.circle(x, z, 0.33, y0 - 0.5, y0 + 0.92, 'wood') }); return y0 + 0.9; }
+function crate(x, z, s, y, rot) { const y0 = y == null ? land.h(x, z) : y, a = rot == null ? rnd() * 6 : rot; town.loose.push({ kind: 'crate', x, y: y0, z, a, s, col: col.box(x, z, s / 2, s / 2, a, y0 - (y == null ? 0.5 : 0), y0 + s, 'wood') }); return y0 + s; }
+function bottles(x, y, z, n) { for (let k = 0; k < n; k++) { const a = rnd() * 6, r = n > 1 ? 0.13 + rnd() * 0.05 : rnd() * 0.08, b = k * LS.TAU / n + rnd() * 0.6; town.loose.push({ kind: 'bottle', x: x + Math.cos(b) * r, y, z: z + Math.sin(b) * r, a, s: 1, col: null }); } }
+// their shapes, about the middle of each: a barrel 0.9 m tall with a belly, and a crate 1 m each way with corner posts and battens
+town.looseShapes = function () {
+  const keep = bufs, out = {}, took = () => { const g = geometry(bufs.wood); bufs = {}; return g; }; bufs = {}; at(0, 0, 0, 0);
+  const c = rgb('#7d6248'), end = shade(c, 0.86), R = [0.262, 0.302, 0.318, 0.302, 0.262], n = 14; for (let k = 0; k < 4; k++) cyl('wood', 0, -0.3375 + k * 0.225, 0, R[k], R[k + 1], 0.225, n, c);
+  for (const sg of [-1, 1]) for (let k = 0; k < n; k++) { const a = k / n * LS.TAU, b = (k + 1) / n * LS.TAU, p = (t) => [Math.cos(t) * 0.25, sg * 0.425, Math.sin(t) * 0.25]; if (sg > 0) tri('wood', [0, 0.425, 0], p(b), p(a), end); else tri('wood', [0, -0.425, 0], p(a), p(b), end); }
+  for (const [h, r] of [[-0.39, 0.279], [-0.2, 0.311], [0.2, 0.311], [0.39, 0.279]]) cyl('wood', 0, h, 0, r, r, 0.045, n, rgb(IRON)); out.barrel = took();
+  const w = rgb('#93795c'), d = shade(w, 0.78); box('wood', 0, 0, 0, 0.95, 0.95, 0.95, w); for (const x of [-1, 1]) for (const z of [-1, 1]) box('wood', x * 0.455, 0, z * 0.455, 0.09, 1, 0.09, d, true); for (const y of [-1, 1]) for (const s of [-1, 1]) { box('wood', 0, y * 0.45, s * 0.47, 0.82, 0.1, 0.06, d); box('wood', s * 0.47, y * 0.45, 0, 0.06, 0.1, 0.82, d); } out.crate = took();
+  bufs = keep; return out;
+};
 function hitch(x, z, a, len) { const y = land.h(x, z); at(x, y, z, a); const c = rgb(WOOD); for (const sx of [-1, 1]) box('wood', sx * len / 2, 0.45, 0, 0.14, 1.3, 0.14, c, true); cyl('wood', 0, 1.02, 0, 0.055, 0.055, len + 0.3, 6, c, 'x'); col.box(x, z, len / 2, 0.1, a, y - 0.5, y + 1.1, 'wood'); spot('hitch', wx(0, 1.5), y, wz(0, 1.5), a + Math.PI); }
 function trough(x, z, a) { const y = land.h(x, z); at(x, y, z, a); const c = rgb(WOOD); box('wood', 0, 0.3, 0, 2.2, 0.5, 0.7, c); quad('glass', [-1.0, 0.5, 0.28], [1.0, 0.5, 0.28], [1.0, 0.5, -0.28], [-1.0, 0.5, -0.28], [1, 1, 1], [0, 0, 1, 1]); col.box(x, z, 1.1, 0.35, a, y - 0.5, y + 0.6, 'wood'); }
 function lamp(x, z) { const y = land.h(x, z); at(x, y, z, 0); box('wood', 0, 1.5, 0, 0.12, 3.4, 0.12, rgb(DARK), true); box('wood', 0.25, 3.05, 0, 0.6, 0.06, 0.06, rgb(IRON)); box('lit', 0.5, 2.78, 0, 0.2, 0.3, 0.2, [1, 1, 1]); box('wood', 0.5, 2.96, 0, 0.26, 0.05, 0.26, rgb(IRON)); col.circle(x, z, 0.1, y - 0.5, y + 3, 'wood'); town.lamps.push({ x: x + 0.5, y: y + 2.78, z }); }
@@ -181,8 +193,8 @@ function longspur() {
   for (let x = -110; x <= 114; x += 28) { lamp(x, -5.6); lamp(x + 14, 5.6); }
   for (const h of [[-98, -4.6, 0], [-52, -4.6, 0], [-28, -4.6, 0], [-4, -4.6, 0], [58, -4.6, 0], [-60, 4.6, 0], [-22, 4.6, 0], [84, 4.9, 0], [96, 4.9, 0]]) hitch(h[0], h[1], h[2], 3.2);
   trough(-40, -4.4, 0); trough(72, 4.6, 0); trough(18, -4.4, 0); well(40, 26); wagon(-76, 3.2, 0.15); wagon(102, 1.5, -0.3); wagon(52, -30, 1.3);
-  for (const b of [[-63, -5.3], [-62.2, -5.9], [-15, -5.5], [8, -5.6], [61, -5.5], [-45, 5.5], [-8, 5.6], [66, 5.6], [91, 5.2]]) barrel(b[0], b[1]);
-  for (const c of [[-68, -5.6, 0.8], [-67, -5.3, 0.6], [-30, 5.6, 0.7], [12, 5.5, 0.9], [13, 5.6, 0.6], [79, -5.5, 0.8]]) crate(c[0], c[1], c[2]);
+  for (const b of [[-63, -4.95], [-62.2, -4.85], [-15, -5.5], [8, -5.6], [61, -4.9], [-45, 5.5], [-8, 5.6], [66, 5.6], [91, 5.2]]) { const top = barrel(b[0], b[1]); if (Math.abs(b[0]) % 2) bottles(b[0], top, b[1], 2); }
+  for (const c of [[-68, -4.7, 0.8], [-67, -4.8, 0.6], [-30, 5.6, 0.7], [12, 5.5, 0.9], [13, 5.6, 0.6], [79, -4.7, 0.8]]) { const top = crate(c[0], c[1], c[2]); if (c[2] > 0.75) crate(c[0] + 0.05, c[1], c[2] * 0.62, top); }
   fence([[86, 28], [86, 46], [112, 46], [112, 28]], 3, 1.4, true);   // the livery's corral
   for (const p of [[-100, -6.2, 0], [-50, -6.4, 0], [-20, -6.4, 0], [56, -6.4, 0], [-46, 6.4, Math.PI], [-12, 6.4, Math.PI], [70, 6.3, Math.PI]]) spot('street', p[0], land.h(p[0], p[1]), p[1], p[2]);
   spot('sheriff', -113.5 + 4.5, land.h(-109, -5) + BASE, -7.2, 0); spot('start', -84, land.h(-84, 1), 1.5, 1.6); spot('stable', 99, land.h(99, 36), 37, 0);
@@ -191,7 +203,7 @@ function depot() {
   const p = land.P.depot, tr = land.trails.find((t) => t.rail); let best = null, bd = 1e9; for (const q of tr.pts) { const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; best = q; } }
   const s = building({ x: p.x, z: best.z + 9.5, a: Math.PI, w: 17, d: 7.5, style: 'gable', col: '#c9a650', trim: '#6b3a2a', roof: '#4d443c', sign: 'LONGSPUR', porch: 3.2, lit: 0.6, pitch: 0.36, shop: 'depot' });
   at(p.x, best.y + 0.05, best.z + 3.4, 0); box('wood', 0, 0.1, 0, 30, 0.9, 4.2, rgb('#806b57')); col.floor(p.x, best.z + 3.4, 15, 2.1, 0, best.y + 0.55, 'wood');
-  tower(p.x + 30, best.z + 9, true); for (const c of [[-8, 4.2, 0.9], [-6.8, 4.4, 0.7], [-7.6, 3.4, 0.6], [9, 4.3, 0.9]]) crate(p.x + c[0], best.z + c[1], c[2], best.y + 0.55); barrel(p.x + 11, best.z + 4.1, best.y + 0.55); barrel(p.x + 11.8, best.z + 4.5, best.y + 0.55);
+  tower(p.x + 30, best.z + 9, true); for (const c of [[-8, 4.2, 0.9], [-6.8, 4.4, 0.7], [-7.6, 3.4, 0.6], [9, 4.3, 0.9]]) { const top = crate(p.x + c[0], best.z + c[1], c[2], best.y + 0.55); if (c[2] > 0.8) crate(p.x + c[0], best.z + c[1], 0.55, top); } barrel(p.x + 11, best.z + 4.1, best.y + 0.55); barrel(p.x + 11.8, best.z + 4.5, best.y + 0.55);
   hitch(p.x - 4, best.z + 21, 0, 3.2); lamp(p.x - 12, best.z + 6.2); lamp(p.x + 12, best.z + 6.2); spot('depot', p.x, best.y + 0.6, best.z + 3.6, Math.PI); town.rail = { x: p.x, y: best.y, z: best.z };
 }
 function ranch() {
@@ -212,15 +224,15 @@ function mine() {
   const up = land.h(px + ax * 6, pz + az * 6) - land.h(px, pz); for (const s of [-1.5, 1.5]) box('wood', s, 1.3, 0.4, 0.34, 3.0, 0.34, w, true); box('wood', 0, 2.75, 0.4, 3.9, 0.36, 0.4, w); quad('glass', [-1.4, -0.2, 0.3], [1.4, -0.2, 0.3], [1.4, 2.6, 0.3], [-1.4, 2.6, 0.3], [0.02, 0.02, 0.02], [0.99, 0.99, 0.995, 0.995]); for (let k = 0; k < 3; k++) { box('wood', 0, 2.9 + k * 0.05, -1.5 - k * 2, 4.4, 0.3, 0.3, w); for (const s of [-1.9, 1.9]) box('wood', s, 1.2, -1.5 - k * 2, 0.3, 3.2 + up * 0.3, 0.3, w, true); }
   col.box(px + ax * 1.2, pz + az * 1.2, 2.2, 1.2, ang, land.h(px, pz) - 2, land.h(px, pz) + 4, 'wood'); spot('mine', wx(0, 3), land.h(wx(0, 3), wz(0, 3)), wz(0, 3), ang);
   building({ x: x - 14, z: z + 10, a: 0.4, w: 9, d: 7, style: 'gable', col: '#8b7a66', porch: 1.8, sign: 'PEWTER MINE CO.', lit: 0.4, shop: 'mine' }); building({ x: x + 16, z: z + 16, a: -0.3, w: 7, d: 6, style: 'gable', col: '#7a6652', porch: 0, board: 1 });
-  for (let k = 0; k < 6; k++) crate(x + 4 + (k % 3) * 1.05, z + 4 + Math.floor(k / 3) * 1.05, 0.9, null, 0.2); barrel(x - 4, z + 6); barrel(x - 4.8, z + 6.5); wagon(x + 2, z + 18, 1.1); lamp(x - 6, z + 2); hitch(x - 20, z + 22, 0.4, 3);
+  for (let k = 0; k < 6; k++) { const cx = x + 4 + (k % 3) * 1.05, cz = z + 4 + Math.floor(k / 3) * 1.05, top = crate(cx, cz, 0.9, null, 0.2); if (k % 2) crate(cx, cz, 0.6, top); } barrel(x - 4, z + 6); barrel(x - 4.8, z + 6.5); wagon(x + 2, z + 18, 1.1); lamp(x - 6, z + 2); hitch(x - 20, z + 22, 0.4, 3);
   spot('pay', x - 9, land.h(x - 9, z + 14), z + 14.5, 0.4);
 }
 function hideout() {
   const p = land.P.hideout, x = p.x, z = p.z;
   building({ x: x - 18, z: z - 16, a: 0.5, w: 8, d: 6, style: 'gable', col: '#6f5d4b', trim: '#8a765f', porch: 1.6, board: 1, lit: 0.6 }); building({ x: x + 20, z: z - 20, a: -0.4, w: 7, d: 6, style: 'gable', col: '#74624f', trim: '#8a765f', porch: 0, board: 1, lit: 0.5 }); building({ x: x + 4, z: z - 34, a: 0, w: 10, d: 7, style: 'gable', col: '#66564a', trim: '#8a765f', porch: 2, board: 1, lit: 0.7, sign: 'KEEP OUT' });
   campfire(x, z - 4); tent(x - 26, z + 8, 0.9, 1.1); tent(x + 26, z + 6, -0.7, 1); wagon(x + 14, z + 14, 0.3);
-  for (const c of [[-8, -12, 1], [-6.9, -12.4, 0.8], [10, -10, 1], [11.1, -9.7, 0.7], [-14, 10, 0.9], [22, -2, 1], [-30, -6, 1]]) { const top = crate(x + c[0], z + c[1], c[2]); spot('cover', x + c[0], top - c[2], z + c[1], 0); }
-  for (const b of [[6, 8], [-3, 12], [-20, -2], [16, -14]]) barrel(x + b[0], z + b[1]);
+  for (const c of [[-8, -12, 1], [-6.9, -12.4, 0.8], [10, -10, 1], [11.1, -9.7, 0.7], [-14, 10, 0.9], [22, -2, 1], [-30, -6, 1]]) { const top = crate(x + c[0], z + c[1], c[2]); if (c[2] === 1) bottles(x + c[0], top, z + c[1], 3); spot('cover', x + c[0], top - c[2], z + c[1], 0); }
+  for (const b of [[6, 8], [-3, 12], [-20, -2], [16, -14]]) bottles(x + b[0], barrel(x + b[0], z + b[1]), z + b[1], 1);
   fence([[x + 30, z + 22], [x + 46, z + 22], [x + 46, z + 38], [x + 30, z + 38]], 3, 1.4, true); hitch(x - 4, z + 20, 0, 3);
   // a lookout over the way in
   const lx = x + 44, lz = z + 6, ly = land.h(lx, lz); at(lx, ly, lz, 0.6); for (const sx of [-1, 1]) for (const sz of [-1, 1]) box('wood', sx * 1.1, 2.2, sz * 1.1, 0.18, 4.8, 0.18, rgb(WOOD), true); box('wood', 0, 4.3, 0, 2.8, 0.12, 2.8, rgb(WOOD)); for (const s of [-1.3, 1.3]) box('wood', s, 4.85, 0, 0.08, 1, 2.8, rgb(WOOD)); col.box(lx, lz, 1.3, 1.3, 0.6, ly - 1, ly + 4.4, 'wood');
@@ -235,7 +247,7 @@ function station() {
 }
 function camp(id, kind) {
   const p = land.P[id], x = p.x, z = p.z; campfire(x, z); tent(x - 5.5, z - 3, 0.8, 1); tent(x + 5, z - 4.5, -0.6, 1); if (kind) tent(x + 1, z + 7, 2.9, 0.9);
-  for (const c of [[-3, 4.5, 0.8], [4.5, 3.5, 0.9], [-7.5, 2, 0.7]]) { const top = crate(x + c[0], z + c[1], c[2]); spot('cover:' + id, x + c[0], top - c[2], z + c[1], 0); } barrel(x + 7.5, z + 0.5); hitch(x - 2, z - 10, 0.2, 2.8);
+  for (const c of [[-3, 4.5, 0.8], [4.5, 3.5, 0.9], [-7.5, 2, 0.7]]) { const top = crate(x + c[0], z + c[1], c[2]); if (c[2] > 0.75) bottles(x + c[0], top, z + c[1], 2); spot('cover:' + id, x + c[0], top - c[2], z + c[1], 0); } barrel(x + 7.5, z + 0.5); hitch(x - 2, z - 10, 0.2, 2.8);
   for (const g of [[-2.5, 1.5], [3, -1], [0.5, 4], [-6, -6], [8, 5]]) spot('camp:' + id, x + g[0], land.h(x + g[0], z + g[1]), z + g[1], Math.atan2(-g[0], -g[1]));
 }
 
@@ -259,8 +271,9 @@ function panePic(glow) { return gfx.pic(512, 128, (g) => { const r = LS.rand(57)
       else { g.beginPath(); g.rect(0, 70, 128, 58); cloth(glow ? '#f0bd78' : '#bdb49c', 10); g.fillStyle = glow ? '#7a4f26' : '#4c4336'; g.fillRect(0, 68, 128, 3); }
       if (!glow) { const s = g.createLinearGradient(0, 128, 128, 0); s.addColorStop(0.3, 'rgba(150,180,210,0)'); s.addColorStop(0.5, 'rgba(150,180,210,0.13)'); s.addColorStop(0.62, 'rgba(150,180,210,0)'); g.fillStyle = s; g.fillRect(0, 0, 128, 128); }
       g.restore(); } }); }
+function geometry(b) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(b.p), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(b.n), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(b.c), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(b.u), 2)); g.setIndex(b.i); g.computeBoundingSphere(); return g; }
 function flush(name) {
-  for (const m in bufs) { const b = bufs[m]; if (!b.i.length) continue; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(b.p), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(b.n), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(b.c), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(b.u), 2)); g.setIndex(b.i); g.computeBoundingSphere();
+  for (const m in bufs) { const b = bufs[m]; if (!b.i.length) continue; const g = geometry(b);
     const mesh = new T.Mesh(g, mats[m]); mesh.matrixAutoUpdate = false; mesh.castShadow = m === 'wood'; mesh.receiveShadow = true; mesh.name = name + ':' + m; gfx.scene.add(mesh); town.tris = (town.tris || 0) + b.i.length / 3; }
   bufs = {};
 }

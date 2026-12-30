@@ -42,3 +42,8 @@ Burrowing owl
 Mole cricket
 Bilby
 Star-nosed mole
+
+[add]
+Wolverine
+Lizard
+Dung beetle|beetle

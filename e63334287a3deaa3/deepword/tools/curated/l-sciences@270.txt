@@ -1,0 +1,28 @@
+prompt: 270 | Name a branch of science
+
+[drop]
+gymnastics
+athletics
+ceramics
+phonics
+aerobics
+civics
+graphics
+acrobatics
+calisthenics
+dramatics
+classics
+poetics
+dialectics
+business ethics
+media ethics
+eurhythmics
+rhythmics
+ethics
+metaphysics
+aesthetics
+animatronics
+apologetics
+global politics
+medical ethics
+analytics

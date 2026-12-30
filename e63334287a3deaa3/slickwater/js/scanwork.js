@@ -3,6 +3,7 @@
  * somebody plays already. A file holds three squares one above the other: the colour; the direction with the roughness; the height.
  */
 'use strict';
+importScripts('again.js');
 var c = null, x = null;
 onmessage = function (e) {
   var d = e.data, N = d.N;

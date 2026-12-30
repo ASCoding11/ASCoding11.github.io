@@ -304,7 +304,8 @@
     c.buckleK = 0; c.flingK = 0; c.lookYaw = 0; c.lookTo = 0; c.blinkT = 0.5 + Math.random() * 3; c.blinkS = 1; c.blinkK = 0;
     c.alertT = 0; c.alertK = 0; c.runArmK = 0; c.gSpd = 0; c.easeK = 0; c.tallK = 0; c.band = [0, 0, 0, 0]; c.bandArm = -1; c.bandP = 0; c.scanT = Math.random() * 0.3; c.gS = 0; c.gH = 0; c.mir = 0; c.gaitK = 0; c.standK = 1; c.hipH = D.HIP; c.stillT = 0; c.gKeep = false; c.pss = 0; c.pth = 0; c.accF = 0; c.accR = 0; c.leapF = -1; c.wasStand = true; c.airTop = null; c.landK = 0; c.landT = 9; c.hardK = 0; c.hardH = 0; c.hardDip = 0; c.hardDrop = 0; c.hardHand = 0;
     c.grip = [0, 0];          // how firmly each hand (right, left) is closed round the weapon: body.js turns the fist to suit
-    c.clWas = false; c.clWasP = V(); c.outO = V(); c.outT = 9;     // (climbing out at the top: see CL.out)
+    c.upY = c.upO = 0; c.upT = 9; c.upD = 0.24; c.riseY = null;     // (going up a step: see stepUp)
+    c.clWas = false; c.clWasP = V(); c.outO = V(); c.outT = 9; c.outD = CL.out; c.turnO = 0; c.clWasY = c.dYaw = c.yaw || 0; c.drO = V(); c.drP = V(); c.cyH = [{}, {}];     // (climbing out at the top: see CL.out)
   };
   Rig.PART_MULT = { head: 1.35, torso: 1, arm: 0.85, leg: 0.8, body: 1 };
 
@@ -462,14 +463,18 @@
   };
   // is anyone near enough that this contender would have their guard up?
   // where a bot's head turns: to the nearest contender or animal in view, or, standing about with nobody near, a look round
+  // (never to someone hidden in a bush or behind something, or its head would give away what it doesn't know. `mark`: who
+  // it is after, whom it may know about all the same. Only the page that runs the bots has that: everywhere else the
+  // bush and the clear view decide alone)
+  const mark = c => (c.owned && c.ai && c.ai.target) || null;
   function lookFor(c) {
-    const M = HK.Match;
+    const M = HK.Match, after = mark(c);
     let best = 14 * 14, rel = null;
     const chk = o => {
       const dx = o.pos.x - c.pos.x, dz = o.pos.z - c.pos.z, d2 = dx * dx + dz * dz;
-      if (d2 < best && d2 > 0.04) { const r = HK.angDiff(Math.atan2(dx, dz), c.yaw); if (Math.abs(r) < 1.9) { best = d2; rel = r; } }
+      if (d2 < best && d2 > 0.04) { const r = HK.angDiff(Math.atan2(dx, dz), c.yaw); if (Math.abs(r) < 1.9 && (!o.isChar || o === after || HK.World.clear(c.eye, o.eye, 0))) { best = d2; rel = r; } }
     };
-    if (M && M.chars) { for (const o of M.chars) if (o !== c && o.alive && !o.hidden) chk(o); for (const o of M.animals || []) if (o.alive && !o.hidden) chk(o); }
+    if (M && M.chars) { for (const o of M.chars) if (o !== c && o.alive && !o.hidden && (!o.concealed || o === after)) chk(o); for (const o of M.animals || []) if (o.alive && !o.hidden) chk(o); }
     if (rel != null) return clamp(rel, -1.05, 1.05);
     if (c.stillT < 1.2) return 0;
     if (Math.random() < 0.12) return (Math.random() * 2 - 1) * 0.8;
@@ -478,10 +483,11 @@
   function wary(c) {
     const M = HK.Match;
     if (!M || M.phase !== 'play') return false;
+    const after = mark(c);
     for (const o of M.chars) {
-      if (o === c || !o.alive || o.hidden) continue;
+      if (o === c || !o.alive || o.hidden || (c.isBot && o.concealed && o !== after)) continue;
       const dx = o.pos.x - c.pos.x, dz = o.pos.z - c.pos.z;
-      if (dx * dx + dz * dz < 42 && Math.abs(o.pos.y - c.pos.y) < 3) return true;
+      if (dx * dx + dz * dz < 42 && Math.abs(o.pos.y - c.pos.y) < 3 && (!c.isBot || o === after || HK.World.clear(c.eye, o.eye, 0))) return true;
     }
     for (const o of M.animals) {
       if (!o.alive || !HOSTILE[o.kind]) continue;
@@ -987,7 +993,54 @@
   // where a badly hurt contender's free hand holds their side, from the chest joint (x out to its side, y up, z
   // forward), and which way its elbow points (px out, py up, pz forward)
   Rig.HURT = { x: 0.165, y: -0.1, z: 0.02, px: 0.8, py: -0.3, pz: -0.5 };
+  // where the hand goes for what is being picked up: to it, or toward it as far as that arm goes (sent all the way to something a
+  // stride off, the arm was straight two frames after it set out)
+  function pickTo(c, sh) {
+    _pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]).sub(sh); const l = _pk.length(), mx = D.UA + D.FA;
+    if (l > mx) _pk.multiplyScalar(mx / l); return _pk.add(sh);
+  }
+  // Where a hand or a foot is to be (x), when it turns out to be somewhere else from one step to the next, both against the
+  // body (at) and over the ground: more than 12 cm from where it was heading is carried (jx, jy, jz) and let go over a tenth of
+  // a second or so. Once, and then whatever it is doing now is how it goes (jw). on: false while it has to be exactly where it
+  // is put (a blow: where a blade goes decides what it hits).
+  function carry(o, x, at, dt, on) {
+    const nx = x.x - at.x, ny = x.y - at.y, nz = x.z - at.z;
+    if (o.n > 1) {
+      const ax = nx - o.x - o.vx, ay = ny - o.y - o.vy, az = nz - o.z - o.vz, bx = ax + at.x - o.px - o.qx, by = ay + at.y - o.py - o.qy, bz = az + at.z - o.pz - o.qz, a = Math.hypot(ax, ay, az);
+      if (on && !o.jw && a > 0.12 && a < 1.2 && Math.hypot(bx, by, bz) > 0.12) { o.jx -= ax; o.jy -= ay; o.jz -= az; o.jw = true; }
+      else { o.jw = false; o.vx = nx - o.x; o.vy = ny - o.y; o.vz = nz - o.z; }
+      o.qx = at.x - o.px; o.qy = at.y - o.py; o.qz = at.z - o.pz;
+    } else { o.n = (o.n || 0) + 1; o.vx = o.vy = o.vz = o.qx = o.qy = o.qz = o.jx = o.jy = o.jz = 0; }
+    o.x = nx; o.y = ny; o.z = nz; o.px = at.x; o.py = at.y; o.pz = at.z;
+    if (!on) { o.jx = o.jy = o.jz = 0; return; }
+    const k = Math.exp(-15 * dt); o.jx *= k; o.jy *= k; o.jz *= k; x.x += o.jx; x.y += o.jy; x.z += o.jz;
+  }
+  // Going up a step (the stone in the middle, a rock, a log): entity.js puts them on top in one simulation step, up to 55 cm,
+  // which threw the whole body, and the camera with it, up half a metre between two frames. What is drawn goes up over about
+  // a quarter of a second instead: c.upY, how far below where they are the hips are drawn (0 when nothing is going on), and
+  // each foot by itself (f.up, in the feet below), the leading one first. Only what is drawn: pos is never touched.
+  function stepUp(c, dt) {
+    const rise = c.riseY == null ? 0 : c.pos.y - c.riseY;
+    c.riseY = c.pos.y;
+    if (rise > 0.12 && rise < 0.9 && c.alive && !c.climb && !c.clWas && c.swimK < 0.3) {
+      c.upO = c.upY - rise; c.upT = 0; c.upD = lerp(0.34, 0.23, clamp(Math.hypot(c.vel.x, c.vel.z) / 6, 0, 1));
+      for (let i = 0; i < 2; i++) c.fp[i].up = (c.fp[i].up || 0) - rise;
+    } else if (Math.abs(rise) >= 0.9 || c.climb) c.upT = 9;
+    c.upT += dt; c.upY = c.upT < c.upD ? c.upO * (1 - smooth(0, c.upD, c.upT)) : 0;
+    // taking hold of a trunk, and stepping off the top of a climb onto the perch (a pull up on the last holds and a step up
+    // onto the limb), go the same way: entity.js puts them there in one step, and the body is drawn going over from where it
+    // was, eased over CL.out seconds
+    if (!!c.climb !== c.clWas && c.alive && c.clWasP.distanceToSquared(c.pos) < 6 && (c.climb || c.pos.y - c.clWasP.y > 0.3)) { c.outT = 0; c.outO.subVectors(c.clWasP, c.pos).add(c.drO); c.outD = c.climb ? 0.26 : CL.out; c.turnO = c.climb ? HK.angDiff(c.clWasY, c.yaw) : 0; }
+    c.clWas = !!c.climb; c.clWasY = c.yaw; c.clWasP.copy(c.pos);
+    // drO: how far from where they are the body is drawn, all told, and drP the same a step ago (Rig.draw and the camera go
+    // from one to the other between steps)
+    c.drP.copy(c.drO); c.drO.set(0, c.upY, 0);
+    if (c.outT < c.outD) { c.outT += dt; c.drO.addScaledVector(c.outO, 1 - smooth(0, c.outD, c.outT)); }
+    // (and turning to face the trunk: dYaw, which way the body is drawn facing)
+    c.dYaw = c.yaw + (c.outT < c.outD ? c.turnO * (1 - smooth(0, c.outD, c.outT)) : 0);
+  }
   Rig.solve = function (c, dt) {
+    stepUp(c, dt);
     const J = c.J, fr = c.fr, up = c.up, cls = Rig.clsOf(c.item), def = Rig.defOf(c.item), a = c.act, damp = HK.damp;
     c.animT += dt;
     if (c.swimK > 0.01 || c.swimMv > 0) {
@@ -1015,7 +1068,7 @@
       else if (!c.nockd && c.arrowsN > 0 && c.bowK > 0.3) { c.rlD = 0; c.rlP = BOW_FT; }
       if (p0 < BOW_NOCK && c.rlP >= BOW_NOCK && c.arrowsN > 0) c.nockd = true;
     }
-    const sy = Math.sin(c.yaw), cy = Math.cos(c.yaw);
+    const sy = Math.sin(c.dYaw), cy = Math.cos(c.dYaw);
     F.set(sy, 0, cy); R.set(-cy, 0, sy);
     // ---- the last one standing (WIN): no longer wary of anything; the celebration starts once they stand still ----
     const MT = HK.Match, won = c.alive && !!MT && MT.phase === 'end' && MT.winner === c.id;
@@ -1143,7 +1196,11 @@
       const po = c.pickL === (m > 0);
       pickReach(armed ? PICK_A : po ? PICK_L : PICK, po ? -1 : 1, lr * m, dx * F.x + dz * F.z, at[1] - c.pos.y, c.crouchK, c.pickP || (c.pickP = new Float64Array(NP)));
     }
-    c.pickK = damp(c.pickK || 0, a.type === 'pickup' ? 1 : 0, a.type === 'pickup' ? 28 : 13, dt);
+    // (it sets off gently and gets there gently, with the hand on it by PICK_GRAB: going most of the way in the first frame,
+    // as a plain ease does, threw the head, the shoulders and the arm 20 to 60 cm between two frames)
+    c.pickS = clamp((c.pickS || 0) + dt / (a.type === 'pickup' ? PICK_GRAB - 0.01 : -0.24), 0, 1); c.pickK = smooth(0, 1, c.pickS);
+    // (the same for the pose below, whatever it is turning into: poseT is how long it has been on its way there)
+    const pw0 = a.type + cls; if (c.poseW !== pw0) { c.poseW = pw0; c.poseT = 0; } c.poseT += dt;
     fidget(c, cls, a, dt);
     if (clipDriven) {
       if (a.t < 0.09 && a.type !== 'recoil') mix(a.from, tmpPose, smooth(0, 0.09, a.t), up); else up.set(tmpPose);
@@ -1152,7 +1209,7 @@
       if (a.type === 'guard') { tp = guardPose(c, cls, tmpPose); rate = 24; }
       else if (a.type === 'stagger') { tp = STAGGER; rate = 12; }
       else if (eating) { tp = !eatP ? (shouldered(c, cls) && SHOULDER[cls]) || IDLE[cls] || IDLE.item : wrap ? WRAP : EAT; rate = 10; }
-      else if (a.type === 'pickup') { tp = c.pickP || PICK; rate = 24; }
+      else if (a.type === 'pickup') { tp = c.pickP || PICK; rate = 38; }
       else if (c.pickK > 0.02) rate = 13 - 5 * c.pickK;     // (getting up again from a pickup: down quickly, up less so)
       if (c.winUp > 0.001 && a.type === 'idle') { tp = winPose(c, cls, tp); rate = 20; }
       if (c.setK > 0.001 && cls === 'fist' && a.type === 'idle') { mix(tp, SET_P, c.setK, setP); tp = setP; }
@@ -1170,7 +1227,7 @@
         tgt[TW] += -0.95 * k * m; tgt[HY] += (-0.6 * m - tgt[HY]) * k; tgt[fl] += (0.2 - tgt[fl]) * k; tgt[fr2] += (-0.16 - tgt[fr2]) * k; tgt[SW] += (0.04 - tgt[SW]) * k; tgt[HD] += (0.03 - tgt[HD]) * k;
       }
       if (c.fid) fidgetPose(c, cls, m, tgt);
-      const k = 1 - Math.exp(-rate * dt);
+      const k = 1 - Math.exp(-rate * smooth(0, 0.085, c.poseT) * dt);
       for (let i = 0; i < NP; i++) up[i] += (tgt[i] - up[i]) * k;
     }
     c.combatK = damp(c.combatK, acting ? 1 : 0, 8, dt);
@@ -1223,7 +1280,7 @@
     if (blow) advL = (Rig.CLIP_INFO[a.clip].adv || 0) * (a.heavy ? 1.15 : 1) * (1 - clamp((a.t - a.w) / (a.r * 0.85), 0, 1));     // how far the blow has yet to carry the body
     for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, f = fp[i], side = s * (0.105 + fpose[SW] + 0.05 * c.crouchK), fw = (i ? fwL : fwR) + advL;
-      f.dx = c.pos.x + R.x * side + F.x * fw; f.dz = c.pos.z + R.z * side + F.z * fw; f.dyaw = c.yaw + hy * 0.6;
+      f.dx = c.pos.x + R.x * side + F.x * fw; f.dz = c.pos.z + R.z * side + F.z * fw; f.dyaw = c.dYaw + hy * 0.6;
       f.err = Math.hypot(f.dx - f.x, f.dz - f.z) + 0.2 * Math.abs(HK.angDiff(f.dyaw, f.yaw));
     }
     if (pw > 0.5 && fp[0].ok) {
@@ -1424,7 +1481,13 @@
       // shown (and so does its height), so handing over either way doesn't make it jump
       if (pw < 0.5) { f.x = t3.x; f.z = t3.z; f.lift = lift; f.yaw = f.dyaw; f.k = -1; }
       if (stand && !c.onPlat) { const gy = W.h(t3.x, t3.z); t3.y = clamp(gy, c.pos.y - 0.28, c.pos.y + 0.28); }
-      t3.y += D.ANKLE + lift + airLift;
+      // (a step, stepUp: a foot over the top of something they can step onto goes up onto it before the body does, and one
+      // still behind its edge stays down there until it comes over)
+      const gUp = stand ? clamp(W.support(t3.x, t3.z, c.pos.y + 0.02) - t3.y, c.upT < 0.6 ? -0.56 : 0, 0.56) : 0;
+      f.up = Math.abs(gUp - (f.up || 0)) < 0.002 ? gUp : damp(f.up || 0, gUp, 15, dt);
+      t3.y += D.ANKLE + lift + airLift + f.up;
+      // (stopping dead, taking off or being knocked about can still put a foot somewhere else at once)
+      carry(f.cy || (f.cy = {}), t3, c.pos, dt, true);
       ft.copy(t3);
     }
     // ---- standing at ease: now and then the weight goes onto one leg ----
@@ -1481,7 +1544,7 @@
     const hipH0 = hipH, hz = up[HZ] * c.standK - WIND.back * c.windK - LAND.back * hardDip, hpx = c.pos.x + F.x * hz + R.x * 0.035 * ws, hpz = c.pos.z + F.z * hz + R.z * 0.035 * ws;
     if (c.standK > 0.5) for (let i = 0; i < 2; i++) {
       const s = i ? -1 : 1, ft = i ? J.ftL : J.ftR, ddx = ft.x - (hpx + R.x * s * D.HIPW), ddz = ft.z - (hpz + R.z * s * D.HIPW);
-      const lim = ft.y - c.pos.y + 0.04 - s * tip + Math.sqrt(Math.max(0.09, legX2 - ddx * ddx - ddz * ddz));
+      const lim = ft.y - c.pos.y - c.upY + 0.04 - s * tip + Math.sqrt(Math.max(0.09, legX2 - ddx * ddx - ddz * ddz));
       // a stride never drags the hips down far: the leg just stretches (or the foot leaves the ground) instead, and
       // nor does a foot left behind as they stop, which steps in once they are standing
       if (lim < hipH) hipH = Math.max(lim, hipH0 - 0.035 - 0.5 * smooth(0.5, 1, 1 - c.gaitK));
@@ -1490,14 +1553,9 @@
     hipH = seat ? lerp(c.hipH, SIT.hip, sitK) + 0.02 * backK - (dB ? 0.03 * df.knock : 0) : dF ? lerp(c.hipH, FALL.kneeY + D.TH * Math.cos(dPh), df.a) - 0.025 * df.knock : lerp(c.hipH - 0.32 * c.buckleK, 0.17, c.lieK); hipH = lerp(hipH, lerp(0.8, 1.08, c.swimMv) + 0.018 * Math.sin(2 * c.swimPh) + c.swimDy, c.swimK); hipH = lerp(hipH, 0.9, c.climbK);
     // (climbing: where the hands and feet hold the bark, and the hips in close to it)
     const clOn = c.climbK > 0.01 ? climbHolds(c, dt) : (c.cl && (c.cl.ok = false), false);
-    J.hips.set(hpx, (df.on ? dGy : c.pos.y) + hipH, hpz);
+    J.hips.set(hpx, (df.on ? dGy : c.pos.y) + hipH, hpz).add(c.drO);     // (drO: stepUp)
     if (c.sitZ) J.hips.addScaledVector(F, -c.sitZ);
     if (c.climbK > 0) J.hips.addScaledVector(F, (clOn ? c.cl.shift : -0.12) * c.climbK);
-    // stepping off the top of a climb onto the perch (entity.js puts them up there in one step), the body is drawn
-    // rising from where it was, eased over CL.out seconds: a pull up on the last holds and a step up onto the limb
-    if (c.clWas && !c.climb && c.alive && c.pos.y - c.clWasP.y > 0.3) { c.outT = 0; c.outO.subVectors(c.clWasP, c.pos); }
-    c.clWas = !!c.climb; if (c.climb) c.clWasP.copy(c.pos);
-    if (c.outT < CL.out) { c.outT += dt; J.hips.addScaledVector(c.outO, 1 - smooth(0, CL.out, c.outT)); }
     // ---- pelvis and legs ----
     const chy = Math.cos(hy), shy = Math.sin(hy), pF = fr.pF, pR = fr.pR;
     pF.copy(Fb).multiplyScalar(chy).addScaledVector(R, -shy);
@@ -1536,17 +1594,24 @@
         }
         t3.lerp(t1, bodyMode);
       }
+      // (taking hold of a trunk, the feet come over to it with the body as it is drawn: stepUp)
+      if (c.climb && c.outT < c.outD) t3.addScaledVector(c.outO, 1 - smooth(0, c.outD, c.outT));
       // climbing, on its hold on the bark (climbHolds: 2 the right foot, 3 the left)
       if (c.climbK > 0.01) {
         if (clOn) t1.copy(c.cl.at[2 + i]); else t1.copy(hj).addScaledVector(Ub, -0.62).addScaledVector(Fb, 0.36).addScaledVector(R, s * 0.05);
         t3.lerp(t1, c.climbK);
       }
+      // (getting on or off the bark, or falling off it)
+      carry(f.cz || (f.cz = {}), t3, c.pos, dt, c.alive);
       // which way the foot points: the way it was planted, or with the pelvis when it is not carrying weight
       const ky = pw * (1 - bodyMode);
       fd.set(Math.sin(f.yaw) * ky, 0, Math.cos(f.yaw) * ky).addScaledVector(pF, 1 - ky).normalize();
       // (climbing, the toes to the bark, turned out a little, and the knees out to the sides)
       if (clOn) fd.lerp(t1.copy(F).multiplyScalar(0.94).addScaledVector(R, s * 0.34), c.climbK).normalize();
-      pole.copy(fd).addScaledVector(pR, s * 0.18).addScaledVector(Ub, 0.25 * bodyMode);
+      // (which way the knee bends turns with the leg: a thigh well out in front has its knee above it, not ahead of it. Held
+      // straight ahead, it lay along a leg stretched forward out of a crouch, and the knee flipped over from frame to frame)
+      const lgF = (t3.x - hj.x) * fd.x + (t3.z - hj.z) * fd.z, lgD = Math.max(0.05, hj.y - t3.y), lgL = Math.hypot(lgF, lgD), lgK = 1 - bodyMode;
+      pole.copy(fd).multiplyScalar(lerp(1, lgD / lgL, lgK)).addScaledVector(U, lgK * lgF / lgL).addScaledVector(pR, s * 0.18).addScaledVector(Ub, 0.25 * bodyMode);
       if (seat) pole.lerp(t1.copy(F).addScaledVector(U, 0.8).addScaledVector(R, s * 0.12), dB ? smooth(0, 0.4, df.a) : smooth(0, 0.2, c.lieK));     // (the knees up)
       if (dB && s !== df.kv) pole.lerp(t1.copy(R).multiplyScalar(s * 0.9).addScaledVector(U, 0.45), smooth(0.4, 1, df.b));     // (left bent, falling out to the side)
       if (dF) pole.copy(Fb).addScaledVector(pR, s * 0.12);     // (forward and down onto the ground)
@@ -1623,6 +1688,7 @@
     J.head.copy(J.neck).addScaledVector(fr.hu, D.HEAD);
     c.eye.copy(J.head).addScaledVector(fr.hu, 0.03);
     // ---- hands ----
+    const calm = a.type !== 'attack' && a.type !== 'recoil' && a.type !== 'throw' && a.type !== 'draw' && a.type !== 'loose';     // (carry: not during a blow or a shot)
     const shK = clamp(up[SHO], 0, 1);     // (an axe on the shoulder: SHOULDER)
     // (which hand picks something up, and the other hand's share of eating: pickL and eatLK/eatRK are the left and
     // right hands themselves, and here it goes by the leading hand and the other, the left leading with c.mir)
@@ -1668,7 +1734,7 @@
     hand.copy(J.chest).addScaledVector(crP, up[HR] + (0.07 * airA - armI(-sg)) * swk + 0.03 * snk).addScaledVector(cu, hu2 + (armU(-sg) + 0.14 * airA) * swk + 0.1 * snk).addScaledVector(cf, hf2 + (0.05 * airA + armF(-sg)) * swk + 0.15 * snk);
     if (c.kickK > 0.001) hand.addScaledVector(c.kick, c.kickK);
     if (jolt !== 0) hand.addScaledVector(cf, -0.07 * jolt * jW[2] * c.flinchF).addScaledVector(cr, -0.06 * jolt * jW[2] * c.flinchSide).addScaledVector(cu, 0.03 * jolt * jW[2]);
-    if (c.pickAt && !pkO && c.pickK > 0.01) hand.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
+    if (c.pickAt && !pkO && c.pickK > 0.01) hand.lerp(pickTo(c, shP), c.pickK);
     // (sneaking, a weapon in hand is carried flatter, pointing ahead: crouched that low, a sword's tip or a spear's butt
     // would otherwise drag on the ground; a bow stays upright)
     dirW.set(0, 0, 0).addScaledVector(crP, up[DR]).addScaledVector(cu, du2).addScaledVector(cf, df2).addScaledVector(F, cls === 'bow' ? 0 : 0.9 * snk * (1 - shK)).normalize();
@@ -1742,6 +1808,7 @@
         if (hand.y < wTop) hand.y += (wTop - hand.y) * wa;
         pole.lerp(_eo.copy(crP).multiplyScalar(0.75).addScaledVector(cu, -0.3).addScaledVector(cf, -0.55), 0.7 * wa);
       }
+      carry(c.cyH[m > 0 ? 0 : 1], hand, J.chest, dt, calm);
       ik(shP, hand, D.UA, D.FA, pole, elP, haP);
       // what is in the hand (something being carried stays in the right hand whichever fist is thrown)
       if (m < 0 && cls === 'item') { wp.pos.copy(J.haR); fistHit = true; }
@@ -1823,7 +1890,7 @@
         t3.lerp(tg, c.sheathK);
       }
       if (jolt !== 0) t3.addScaledVector(cf, -0.07 * jolt * jW[2] * c.flinchF).addScaledVector(cr, -0.06 * jolt * jW[2] * c.flinchSide).addScaledVector(cu, 0.03 * jolt * jW[2]);
-      if (c.pickAt && pkO && c.pickK > 0.01) t3.lerp(_pk.set(c.pickAt[0], c.pickAt[1] + PICK_UP, c.pickAt[2]), c.pickK);
+      if (c.pickAt && pkO && c.pickK > 0.01) t3.lerp(pickTo(c, shS), c.pickK);
       // badly hurt, a free hand holds the hurt side: pressed to the front of it, the forearm across it (not while it
       // holds anything, a bow or a weapon held in both hands, steadies a scabbard, fights, eats or picks something up)
       const hk = c.hurtK * (1 - c.winUp) * (1 - lg) * (1 - c.sheathK) * (1 - c.combatK) * (1 - eO) * (pkO ? 1 - c.pickK : 1) * (1 - bodyMode) * (1 - c.climbK);
@@ -1859,6 +1926,7 @@
       if (c.swimK > 0.25) { const k = smooth(0.25, 0.6, c.swimK); swimArm(c, -m, shS, _swT, _swP); t3.lerp(_swT, k); pole.lerp(_swP, k); }
       if (clk > 0) pole.lerp(t2.copy(crP).multiplyScalar(-0.8).addScaledVector(cu, -0.5).addScaledVector(cf, -0.25), clk);
       if (df.on) deadArm(c, df, -1, shS, crP, cu, cf, t3, pole);
+      carry(c.cyH[m > 0 ? 1 : 0], t3, J.chest, dt, calm);
       ik(shS, t3, D.UA, D.FA, pole, elS, haS);
     }
     // ---- archery: a bow drawn or aimed (c.bowK; c.aimK, how far the arms are given over to it). Both arms go from
@@ -1931,8 +1999,26 @@
       wp.b0.copy(wp.pos).addScaledVector(wp.dir, def.b[0]); wp.b1.copy(wp.pos).addScaledVector(wp.dir, def.b[1]);
     }
     fr.R.copy(R); fr.Ub.copy(Ub); fr.Fb.copy(Fb); fr.cr.copy(cr); fr.cu.copy(cu); fr.cf.copy(cf);
+    swivel(c, 0, J.shR, J.elR, J.haR, dt); swivel(c, 1, J.shL, J.elL, J.haL, dt); swivel(c, 2, J.hjR, J.knR, J.ftR, dt); swivel(c, 3, J.hjL, J.knL, J.ftL, dt);
     hands(c, cls, a, dt);
   };
+  // An elbow or a knee goes round the line from the shoulder to the hand (the hip to the foot) no faster than SWIV radians a
+  // second. With the arm nearly along the way its elbow is pushed, that way changes from one side to the other in one frame,
+  // and the elbow went 20 to 40 cm with it. c.sw: which way each pointed last step, against the way they face.
+  const SWIV = 17, _sv0 = V(), _sv1 = V(), _sv2 = V(), _sv3 = V();
+  function swivel(c, i, S, E, H, dt) {
+    const w = (c.sw || (c.sw = [V(), V(), V(), V()]))[i], sy = Math.sin(c.dYaw), cy = Math.cos(c.dYaw);
+    _sv0.subVectors(H, S); const L = _sv0.length(); if (L < 1e-4) return; _sv0.multiplyScalar(1 / L);
+    _sv1.subVectors(E, S); const al = _sv1.dot(_sv0); _sv1.addScaledVector(_sv0, -al); const rad = _sv1.length(); if (rad < 0.004) return; _sv1.multiplyScalar(1 / rad);
+    if (w.lengthSq() > 0.5) {
+      _sv2.set(-cy * w.x + sy * w.z, w.y, sy * w.x + cy * w.z).addScaledVector(_sv0, -(_sv0.x * (-cy * w.x + sy * w.z) + _sv0.y * w.y + _sv0.z * (sy * w.x + cy * w.z)));
+      if (_sv2.lengthSq() > 0.02) {
+        _sv2.normalize(); const an = Math.atan2(_sv3.crossVectors(_sv2, _sv1).dot(_sv0), _sv2.dot(_sv1)), mx = SWIV * dt;
+        if (Math.abs(an) > mx) { _sv3.crossVectors(_sv0, _sv2); const g = Math.sign(an) * mx; _sv1.copy(_sv2).multiplyScalar(Math.cos(g)).addScaledVector(_sv3, Math.sin(g)); E.copy(S).addScaledVector(_sv0, al).addScaledVector(_sv1, rad); }
+      }
+    }
+    w.set(-cy * _sv1.x + sy * _sv1.z, _sv1.y, sy * _sv1.x + cy * _sv1.z);
+  }
 
   // ------------------------------------------------------------------ animals
   const AN = Rig.ANIMALS = {
@@ -2501,7 +2587,7 @@
       if (c.hidden) continue;
       const d2 = c.pos.distanceToSquared(cam);
       if (d2 > 260 * 260) continue;
-      if (c.ppos) _off.subVectors(c.pos, c.ppos).multiplyScalar(k); else _off.set(0, 0, 0);
+      if (c.ppos) { _off.subVectors(c.pos, c.ppos); if (c.drO) _off.add(c.drO).sub(c.drP); _off.multiplyScalar(k); } else _off.set(0, 0, 0);
       if (_off.lengthSq() > 1) _off.set(0, 0, 0);
       _d2 = d2;
       drawHuman(c, d2 < hd);

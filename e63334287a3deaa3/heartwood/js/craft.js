@@ -308,6 +308,7 @@
     g.setAttribute('color', new THREE.BufferAttribute(paint(this, pal, new Float32Array(this.kk.length * 3)), 3)); g.userData.shape = this;
     return g;
   };
+  S.paint = function (pal, arr) { return paint(this, pal, arr); };   // the colours alone, into a list of your own (folk.js)
   S.repaint = function (g, pal) { paint(this, pal, g.attributes.color.array); g.attributes.color.needsUpdate = true; return g; };
   // o: { pal, kind, glow, mat (a material of its own), shadow: false }
   S.mesh = function (o) {

@@ -10,9 +10,10 @@
   var q = [], cur = null, times = {}; TW.LINES = TW.LINES || {};
   TW.line = function (id) { return TW.LINES[id] || ['', id]; };
   TW.say = function (id, o) {
-    o = o || {}; var l = TW.LINES[id], h = { id: id, done: false, o: o }; if (!l) { console.warn('no line ' + id); h.done = true; return h; }
+    o = o || {}; var l = TW.LINES[id], h = { id: id, done: false, o: o }; if (!l) { console.warn('no line ' + id); h.done = true; return h; } if (TW.G.skipping) { h.done = true; return h; }
     if (o.once && times[id]) { h.done = true; return h; } if (o.gap && times[id] && TW.G.time - times[id] < o.gap) { h.done = true; return h; } if (o.soft && (cur || q.length)) { h.done = true; return h; } times[id] = TW.G.time || .001; if (o.now) TW.hush(); q.push(h); if (!cur) next(); return h;
   };
+  TW.saying = function () { return cur; };      // (the line that plays now: { id, t, dur, clip })
   TW.hush = function () { if (cur) { if (cur.clip) cur.clip.stop(); cur.done = true; cur = null; } q.forEach(function (h) { h.done = true; }); q = []; TW.talking = false; if (TW.Hud && TW.Hud.sub) TW.Hud.sub(null); };
   function next() {
     cur = q.shift() || null; TW.talking = !!cur; if (!cur) { if (TW.Hud) TW.Hud.sub(null); TW.nowWho = null; TW.emit('line', null, null); return; } var l = TW.LINES[cur.id], w = WHO[l[0]] || ['', '#fff'], s = TW.T(l[1]); cur.t = 0; cur.dur = Math.max(1.3, .55 + s.length * .055); cur.clip = TW.Audio && TW.Audio.voice ? TW.Audio.voice(cur.id, l[0]) : null; if (cur.clip && cur.clip.dur) cur.dur = cur.clip.dur + .22; if (TW.Hud) TW.Hud.sub(TW.T(w[0]), s, w[1]); TW.nowWho = l[0]; TW.emit('line', cur.id, l[0]);

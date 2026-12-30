@@ -35,6 +35,8 @@ potatoes
 cupcakes
 french toast
 --- 30
+Stuffed marrow
+Filled chocolates
 
 [gem]
 grape leaves
@@ -44,3 +46,16 @@ pierogi
 chicken cordon bleu
 turducken
 chicken kiev
+
+[add]
+Stuffed marrow|marrow
+Cream bun|cream buns
+Custard cream|custard creams
+Filled chocolates
+donuts|doughnut
+grape leaves|vine leaves
+Stuffed potato skins|potato skins
+stuffed tomatoes|tomatoes
+Stuffed goose|goose
+potatoes|jacket potato|filled jacket potato
+pita pocket|pitta|stuffed pitta|pitta bread

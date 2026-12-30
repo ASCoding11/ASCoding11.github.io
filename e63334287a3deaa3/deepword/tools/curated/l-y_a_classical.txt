@@ -43,3 +43,8 @@ Pictures at an Exhibition
 Coppélia
 Hansel and Gretel
 Minute Waltz
+
+[add]
+The Marriage of Figaro|Figaro
+Pomp and Circumstance|Land of Hope and Glory
+Peer Gynt|Hall of the Mountain King

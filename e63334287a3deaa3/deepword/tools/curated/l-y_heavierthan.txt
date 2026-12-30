@@ -45,3 +45,9 @@ Elephant seal
 Bluefin tuna
 Manta ray
 Yak
+
+[add]
+Tuna
+Marlin
+Panda|giant panda
+Ocean sunfish|sunfish

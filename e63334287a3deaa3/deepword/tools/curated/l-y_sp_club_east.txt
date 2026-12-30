@@ -39,3 +39,29 @@ Rapid București
 Rijeka
 Levski Sofia
 Aris
+
+[drop]
+budapesti
+
+[add]
+Zenit Saint Petersburg|zenit
+Spartak Moscow
+CSKA Moscow
+Lokomotiv Moscow
+Dynamo Moscow|dinamo moscow
+NK Maribor|maribor
+FK Vardar|vardar
+Qarabağ|qarabag
+Sheriff Tiraspol|sheriff
+BATE Borisov|bate
+Dinamo Tbilisi|dynamo tbilisi
+AEK Athens|aek
+Raków Częstochowa|rakow
+Jagiellonia Białystok|jagiellonia
+NK Osijek|osijek
+FC Zorya Luhansk|zorya
+Steaua București|steaua
+FC Dinamo Bucharest|dinamo bucharest
+CFR Cluj|cluj
+FK Sarajevo|sarajevo
+FK Željezničar Sarajevo|zeljeznicar

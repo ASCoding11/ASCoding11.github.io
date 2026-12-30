@@ -81,6 +81,14 @@ day, b: {<folder>: {<stat>: best}}, tc: {<folder>: seconds this browser ever cou
 id, g, d}, hw: [[uid, {<folder>: seconds}]…] (last committed totals, 4 accounts), v1, lk, lkd}`), `lbs:dev` (this
 browser's device id) and `lbs:uid` (the account it last published under).
 
+**The connection (December 2026).** Firebase allows a limited number of connections at once for the whole site (100 on its free
+plan), so a page keeps one only while it uses it. The hidden side frame that saves play time goes offline 5 seconds after each
+save (`rest()`) and back online for the next one (`wake()`); while `BackRoomStats.conn()` has lent it to the leaderboards or a
+game's records it stays open for 45 seconds (`LEND_MS`), so call `conn()` again before each new read instead of keeping what it
+gave you. When stats.js borrows a relay game's own database object, `netrelay.js` does the same for it (its notes). A save made
+while the page closes may now need to connect first and not finish; the batch then waits in the browser for the next publish, as
+it always did when the page was not connected.
+
 **Before this version** the browser kept running totals in `lbs:v1` (`{g: {<folder>: {s, <stat>}}, d, ds, dy}`),
 shared by every account used in that browser; on the first load of this version its bests become `b` and its seconds
 are folded in once, into the account in `lbs:uid` keeping the larger (the old rule), or added to the first account
@@ -99,18 +107,18 @@ being the account's total over every device), `d` (play seconds per day per game
 the time in any further games that day goes into one `_` entry for all of them (`DAY_REST`; before it, a ninth
 game's time was simply left out of `d`), so a day's total is complete for the Leaderboards' This week board even
 when it isn't split by game past the first eight; at most 24 hours a day, `_` included; the oldest days are dropped
-until the whole node fits in 7,000 characters, under leaderboard.js's 8,000 limit), `q`
+until the whole node fits in 14,000 characters, under leaderboard.js's 16,000 limit), `q`
 (`{<device id>: last batch id}`, the 12 most recent devices), `lg` (`{<folder>: seconds}`, the totals as they stood
 when this version first wrote the node: "legacy" time, which may overlap between accounts used in one browser, so a
 merge keeps the larger of it instead of adding), `al` (`{<uid>: ms}`, anonymous accounts merged into this one, at
 most 8), `to` (on an anonymous account's node: the account it was merged into) and, only when the account it
 publishes under is a Google sign-in (not anonymous: the hub page's `account.js` sign-in that party.js reuses, or the
-game's own Firebase user), `ga: 1` and `gn` (the Google display name, 40 characters, never the email or photo URL);
+game's own Firebase user), `ga: 1` (who it is only goes in `ge`, below, because anyone signed in can read the node);
 `av`, the player's edited avatar as a code (see `avatar.js`; taken from this browser's `avatar:v1` when it is for
 this account, else kept as the node has it); and `nt`, the colour of their name tile (`'t1:<index>'` or `'t0'`, see
 `avatar.js`; taken from this browser's `nametile:v1` only when it is for this account and the account is a Google
-sign-in, else kept as the node has it). The admin page reads `d`, `ga` and `gn` (it skips `_`, which isn't a game);
-the Leaderboards read `d` for This week and ignore `ga` and `gn`. Older copies of stats.js still open somewhere drop
+sign-in, else kept as the node has it). The admin page reads `d`, `ga` and `ge` (it skips `_`, which isn't a game);
+the Leaderboards read `d` for This week and ignore `ga` and `ge`. Older copies of stats.js still open somewhere drop
 `_` when they next write the node (their `cleanDays` doesn't know it), which only loses that overflow time from `d`,
 never from the totals. The node is never removed on disconnect, because it is the player's entry; clearing the
 browser doesn't wipe it either (only unsent seconds live in the browser). The older version overwrote the whole
@@ -124,7 +132,13 @@ the anonymous user the hub page had and, the moment a Google sign-in arrives on 
 `data-lib` and calls `BackRoomStatsLib.link()`: it writes `to: <Google uid>` on the anonymous node while it can
 still act as that account (a second Firebase app in memory, given that user with `updateCurrentUser`), then the
 Google node merges it in its next transaction (time counted since batches is added, legacy time keeps the larger,
-bests the better, `al[<anon uid>]` set; done once, and remembered in `lbs:v2` as `lk`/`lkd`). leaderboard.js leaves
+bests the better, `al[<anon uid>]` set; done once, and remembered in `lbs:v2` as `lk`/`lkd`). The top bar's
+`account.js` does the first half for a Google sign-in on any page: it remembers the anonymous user it had, asks for
+that user's token before the switch is over, and with two plain web requests to the database reads the entry,
+notes it in `lk` and only then writes `to` on it; `signIn()` waits for that, 1.5 s at most. It writes nothing when the entry has no play time, already belongs to
+another account, or `lbs:v2` can't be read (so the note couldn't be kept), and a failure never gets in the way of
+signing in. The second half is the next publish of any game, or `mergeLinks(P, G)` when a hub page opens.
+Tests: `_tests/signin-hours.test.js`. leaderboard.js leaves
 an entry out only when both sides agree, so nobody can hide someone else's. Entries split before this version can't
 be linked this way (the anonymous sign-in is gone from the browser); the admin page suggests them and can merge
 them. Firebase: inside the home, phone or party layer it borrows that page's sign-in (`window.parent.Party`), so
@@ -139,10 +153,15 @@ game: load stats.js in the game with its folder name, then either add a reader t
 already saves or add a one-line hook where it happens, and give the game a row in `GAMES` in leaderboard.js. A test
 hook (`window.__lbs`) exists only when `navigator.webdriver` is set.
 
-**Email (`ge`):** on a Google account, each publish carries the account's email sealed to the admin key
-(`adminkey.js`'s `BackRoomSeal` of `{ k: 'ge', e, u: uid }`, about 200 characters, loaded only when there's
-something to seal), sealed once per account in each browser (localStorage `lbs:ge`) and otherwise kept as the node
-has it; only the admin page opens it. Never on anonymous accounts, and never in the clear.
+**Email and Google name (`ge`):** on a Google account, each publish carries the account's email and display name sealed
+to the admin key (`adminkey.js`'s `BackRoomSeal` of `{ k: 'ge', e, g, u: uid }`, about 250 characters, loaded only when
+there's something to seal), sealed once per account and name in each browser (localStorage `lbs:ge2`: the uid and a hash of the name) and otherwise kept
+as the node has it; only the admin page opens it. Never on anonymous accounts, and never in the clear. Until December 25,
+2026 the display name was in the node in the clear, as `gn`: it goes with that player's next publish, so nodes of people
+who haven't played since still have it (only they, or an owner in the Firebase console, can change them).
+An account with no display name is called by a name it typed or a game saved, else Player, never by its email (the same in
+social.js, party.js, aisles.js and account-nudge.js).
+`_tests/private-names.test.js` checks that no name or email is readable.
 
 **Miles kept across a records reset (`sx`):** before a game's retired record names are dropped (Slipstream's season
 1), each write folds them into `sx` on the node, `{ slipstream: { l: { <track>: best lap }, r: race records } }`,

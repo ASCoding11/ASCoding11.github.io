@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" data-look="project"> <!-- inside a project: the look the apps share (stage/, see README) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0808">
+<title>Test Me: turn your notes into a quiz</title>
+<meta name="description" content="Paste notes with terms and definitions and get quizzed on them. What you miss comes back until you know it. Free, no account, no AI.">
+<link rel="canonical" href="https://ascoding11.github.io/test-me/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="Test Me: turn your notes into a quiz">
+<meta property="og:description" content="Paste notes with terms and definitions and get quizzed on them. What you miss comes back until you know it. Free, no account, no AI.">
+<meta property="og:url" content="https://ascoding11.github.io/test-me/">
+<meta property="og:image" content="https://ascoding11.github.io/test-me/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ascoding11.github.io/test-me/preview.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Test me",
+ "url": "https://ascoding11.github.io/test-me/",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "description": "Paste notes with terms and definitions and get quizzed on them. What you miss comes back until you know it. Free, no account, no AI.",
+ "author": {"@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/"}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
+<script src="/stage/theme.js?v=20261230b"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="/stage/site.css?v=20261230b">
+<link rel="stylesheet" href="/stage/pages.css?v=20261230b">
+<style>
+:root{--warn:#9A5B00; --warn-bg:#FFF4DE; --track:#E3E8E1; --good-bg:#E4F4EA}
+/* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
+@media screen{:root:not([data-theme="light"]){--warn:#F2B35B; --warn-bg:#2E2618; --track:#353940; --good-bg:#14271C}}
+button{font:inherit;color:inherit}
+button.btn{cursor:pointer;color:var(--ink)}
+button.btn.primary{color:var(--accent-ink)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+@media (pointer:coarse){.btn.sm{min-height:44px}}
+.btn.ghost{background:none}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--panel-2)}.btn.danger:hover{color:var(--down)}}
+.btn:disabled{opacity:.5;cursor:default}
+.hide{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--ink-2)}
+.small{font-size:14px;color:var(--ink-2)}
+/* once there is work in it the page is a tool, not an introduction: the header shrinks */
+body.in-use header .kicker,body.in-use header .intro{display:none}
+body.in-use header{padding-top:20px;padding-bottom:20px}
+body.in-use header h1{font-size:clamp(30px,3.4vw,42px);margin:0}
+body.in-use .lead>.actions{margin-top:0}
+@media (min-width:900px){body.in-use .lead>.actions{justify-content:flex-end}}
+#app{display:flex;flex-direction:column}
+.sec{padding-top:44px}
+.sec>h2{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.sec>h2 .sub{font-size:15px;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--ink-2)}
+.sec>h2 .end{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sec>h2 .btn{font-stretch:100%;letter-spacing:0}
+.card{background:var(--panel);border-radius:var(--r-big);padding:clamp(18px,2.6vw,30px);min-width:0}
+.card h3{font-weight:680;font-size:20px;line-height:1.2;margin:0 0 6px}
+.card p{margin:0 0 12px;color:var(--ink-2)}
+.card p:last-child{margin-bottom:0}
+.stackd{display:flex;flex-direction:column;gap:18px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--warn-bg);border-radius:var(--r-card);padding:14px 18px;margin-bottom:16px;font-size:15px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
+input[type=text],input[type=date],select,textarea{font:inherit;font-size:15px;font-weight:400;background:var(--panel-2);border:1px solid transparent;border-radius:var(--r-field);padding:9px 13px;color:var(--ink);min-height:44px;min-width:0;width:100%}
+textarea{resize:vertical;line-height:1.55}
+/* iPhones zoom the page in when a box's text is under 16px */
+@media (pointer:coarse){input[type=text],input[type=date],select,textarea{font-size:16px}}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;cursor:pointer}
+.msg{font-size:14px;padding:12px 16px;border-radius:var(--r-field);background:var(--panel-2);margin:12px 0 0}
+.msg.warn{background:var(--warn-bg);color:var(--ink)}
+.msg:empty{display:none}
+.chip{display:inline-block;font-size:12.5px;font-weight:550;background:var(--panel-2);border:1px solid transparent;border-radius:999px;padding:2px 11px;color:var(--ink-2);white-space:nowrap}
+.chip.good{color:var(--up);border-color:var(--up)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.chip.bad{color:var(--down);border-color:var(--down)}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--ink-2);font-size:20px;line-height:1;flex:0 0 auto}
+@media (hover:hover) and (pointer:fine){.x:hover{background:var(--panel-2);color:var(--ink)}}
+@media (pointer:coarse){.x{width:44px;height:44px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel);border-radius:var(--r-card);padding:18px 20px;min-width:0}
+.stat .k{font-size:13px;font-weight:550;color:var(--ink-2)}
+.stat .v{font-stretch:125%;font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.stat .v small{font-size:.6em;color:var(--ink-2)}
+.stat .s{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.stat.bad .v{color:var(--down)} .stat.warn .v{color:var(--warn)} .stat.good .v{color:var(--up)}
+details.box{border-radius:var(--r-field);background:var(--panel-2);margin-top:12px}
+details.box>summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:14px;min-height:44px}
+details.box>div{padding:0 14px 14px}
+.toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;max-width:calc(100vw - 32px);margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-size:15px}
+.toast button{background:none;border:1px solid currentColor;border-radius:999px;padding:6px 12px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap;min-height:36px}
+@media (max-width:899px){body.in-use .lead>.actions{margin-top:14px}} /* phone header gap */
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+.picks button{border:0;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--panel);cursor:pointer;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--ground);font-weight:650}
+#hO{overflow-wrap:anywhere}
+#secOne,#secRound,#secNew{scroll-margin-top:90px}
+.go{display:flex;gap:14px 22px;flex-wrap:wrap;align-items:flex-end}
+.go .btn.primary{margin-left:auto}
+.go label.f{width:190px}
+@media (max-width:640px){.go .btn.primary{margin-left:0;width:100%}.go label.f,.go>div{width:100%}}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:0;border-radius:999px;background:var(--panel-2);min-height:44px;padding:8px 15px;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true]{font-weight:680;color:var(--ground);background:var(--ink)}
+.lbl{font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 4px}
+.cards{display:flex;flex-direction:column;gap:14px}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:start}
+.cd textarea,.manage .btn.sm{background:var(--panel)}
+.cd textarea{min-height:44px;resize:vertical}
+.cd .st{grid-column:1/-1;font-size:13px;color:var(--ink-2);margin:-2px 0 0}
+@media (max-width:640px){.cd{grid-template-columns:minmax(0,1fr) auto}.cd .def{grid-column:1/-1;order:3}.cd .st{order:4}.cd{padding-bottom:14px}}
+.quiz{max-width:760px;margin:0 auto;width:100%}
+.bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden;margin:0 0 16px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.quiz .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:15px;color:var(--ink-2)}
+.quiz .ask{font-size:clamp(20px,2.4vw,26px);line-height:1.4;font-weight:560;color:var(--ink);margin:6px 0 20px;overflow-wrap:anywhere;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opts button{border:2px solid transparent;border-radius:var(--r-field);background:var(--panel-2);min-height:52px;padding:12px 16px;text-align:left;font-size:16.5px;cursor:pointer;overflow-wrap:anywhere}
+.opts button:disabled{cursor:default;color:var(--ink-2)}
+.opts button.ok{border-color:var(--up);color:var(--ink);font-weight:650}
+.opts button.no{border-color:var(--down);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.opts button:not(:disabled):hover{border-color:var(--accent)}}
+.typed{display:flex;gap:10px;flex-wrap:wrap}
+.typed input{flex:1 1 240px;width:auto;font-size:18px;min-height:52px}
+.told{margin-top:18px;padding:16px 18px;border-radius:var(--r-field);background:var(--panel-2)}
+.told .r{font-weight:700;font-size:18px;margin:0 0 4px;color:var(--ink)}
+.told.good .r{color:var(--up)} .told.bad .r{color:var(--down)}
+.told p{overflow-wrap:anywhere;margin:0 0 6px}
+.told b{color:var(--ink)}
+.told .acts{margin-top:14px;align-items:center}
+.missed{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-direction:column;gap:12px}
+.missed li{overflow-wrap:anywhere} .missed span{color:var(--ink-2)}
+.manage{margin-top:18px}
+.unread{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+</style>
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="../">ASCoding</a>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering</a></nav>
+  </div>
+<main>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Before the test</p>
+      <h1>Test me</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Paste notes with terms and definitions and get quizzed on them. What you miss comes back in the same round, then again on later days, until you know it. No AI: it only asks what's in your notes.</p>
+      <div class="actions"><button class="btn primary" type="button" data-act="new" id="bNew">Add notes</button><button class="btn ghost" type="button" data-act="sample" id="bSample">Try it with an example</button></div>
+    </div>
+  </header>
+
+  <noscript><p class="msg warn">Test me needs JavaScript turned on.</p></noscript>
+
+  <div id="app">
+    <section class="sec hide" id="secPick" aria-label="Your sets">
+      <div class="banner hide" id="exBar"><span><b>This is an example.</b> Try anything you like: nothing here is saved.</span><button class="btn sm" type="button" data-act="mine">Use my own notes</button></div>
+      <div class="picks" id="picks"></div>
+    </section>
+
+    <section class="sec" id="secNew" aria-labelledby="hN">
+      <h2 id="hN">Start with your notes</h2>
+      <div class="card">
+        <label class="f" id="lTitle">What it's for<input type="text" id="nTitle" maxlength="120" autocomplete="off" placeholder="Biology unit 3"></label>
+        <label class="f" style="margin-top:14px">Notes<textarea id="nText" rows="9" maxlength="60000" placeholder="Mitosis: when a cell divides into two matching cells&#10;Osmosis - water moving through a membrane&#10;What is the powerhouse of the cell? The mitochondria"></textarea></label>
+        <div id="nSeen" role="status"></div>
+        <div class="acts" style="margin-top:14px"><button class="btn primary" type="button" data-act="make" id="bMake">Make the cards</button><button class="btn ghost" type="button" data-act="cancel" id="bCancel">Cancel</button></div>
+        <p class="small" style="margin:14px 0 0">Works best with one term per line, then a colon or dash and what it means. Two-column tables, questions with answers, and lists copied from Quizlet work too. Long paragraphs don't.</p>
+      </div>
+    </section>
+
+    <section class="sec hide" id="secOne" aria-labelledby="hO">
+      <h2 id="hO"><span id="oTitle"></span></h2>
+      <div class="stats" id="stats"></div>
+      <div class="card go">
+        <div><p class="lbl" id="lMode">How to ask</p><div class="seg" role="group" aria-labelledby="lMode" id="modes"></div></div>
+        <label class="f">Test date, if there is one<input type="date" id="oExam"></label>
+        <button class="btn primary" type="button" data-act="go" id="bGo">Test me</button>
+      </div>
+      <p class="small" id="modeSay" style="margin:12px 0 0"></p>
+      <details class="box manage" id="boxCards"><summary id="sumCards">Cards</summary><div>
+        <div class="cards" id="cards"></div>
+        <div class="acts" style="margin-top:16px"><button class="btn sm" type="button" data-act="add-card">Add a card</button><button class="btn sm" type="button" data-act="more">Add more notes</button></div>
+      </div></details>
+      <details class="box"><summary>Rename, start over or delete</summary><div>
+        <label class="f">What it's for<input type="text" id="oName" maxlength="120" autocomplete="off"></label>
+        <div class="acts" style="margin-top:12px"><button class="btn sm" type="button" data-act="reset">Forget my progress</button><button class="btn sm danger" type="button" data-act="del">Delete this set</button></div>
+      </div></details>
+    </section>
+
+    <section class="sec hide" id="secRound" aria-label="Quiz"><div class="quiz" id="quiz"></div></section>
+
+    <section class="sec" id="secData" aria-labelledby="hD">
+      <h2 id="hD">Your data</h2>
+      <div class="card">
+        <p>Your cards and progress are saved in this browser on this device only. There's no account, and we never see your notes. Clearing your browser's data erases them, so keep a backup of anything you need.</p>
+        <div class="acts"><button class="btn sm" type="button" data-act="backup">Download a backup</button><button class="btn sm" type="button" data-act="restore">Restore a backup</button><button class="btn sm danger" type="button" data-act="erase">Erase everything</button></div>
+        <input type="file" id="file" accept=".json,application/json" class="hide" aria-label="Backup file">
+      </div>
+    </section>
+  </div>
+</main>
+
+  <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const str = (v, n) => typeof v === 'string' ? v.slice(0, n || 300) : typeof v === 'number' && isFinite(v) ? String(v) : '';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const KEY = 'test-me:v1';
+/* ---- reading: start: notes into cards, and checking an answer. Tested in _tests/test-me.test.js. No regex lookbehind: older iPhones can't load it. */
+const tidy = s => String(s).replace(/[\u00a0\u2000-\u200a\u202f]/g, ' ').replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\*\*|__|`/g, '').replace(/ +/g, ' ').trim();
+const BUL = /^\s*(?:[-*•◦▪●○‣–—]|\(?\d{1,3}[.)]|[a-zA-Z][.)])\s+/;
+const wc = s => (s.match(/\S+/g) || []).length;
+const NOTERM = /^(?:it|its|this|that|these|those|they|there|he|she|we|you|i|here|what|when|where|which|who|how|why|if|because|so|but|and|or|then|also|one|some|many|most|each|all|for|in|on|at|as|by|after|before|during|note|remember|example|e\.g|i\.e|my|our|his|her|their)\b/i;
+const HEADROW = /^(?:terms?|words?|vocab(?:ulary)?|names?|concepts?|questions?|spanish|french|key terms?)$/i;
+const okT = t => t && t.length <= 90 && wc(t) <= 10 && /[\p{L}\p{N}]/u.test(t);
+const cap = s => s.replace(/[\s;,]+$/, '');
+function pair(line, soft){   // one line into [term, meaning], or null
+  if (line.includes('\t')) { const c = line.split('\t').map(tidy).filter(Boolean); return c.length > 1 ? [c[0].replace(/:$/, ''), c.slice(1).join('; ')] : null; }
+  const l = tidy(line); let m;
+  if ((m = l.match(/^(?:q(?:uestion)?\s*\d*\s*[.:)]\s*)?(.{4,300}?\?)\s+(?:a(?:nswer)?\s*[.:)]\s*|[-–—:=]\s*)?(\S.*)$/i)) && !m[2].includes('?')) return [m[1], m[2]];
+  if (/^[^:]{4,}\?$/.test(l)) return null;
+  // the first divider on the line wins
+  m = l.match(/^(.+?)(?:\s*:\s+|:(?=[^\s\d/:])|\s+[-–—=→⇒]+>?\s+|[–—](?=[^\s\d])|(?:-)\s+(?=\S))(\S.*)$/);
+  if (m && okT(m[1].trim()) && !/^(?:https?|note|notes|remember|example|examples|e\.g\.?|due|homework|hw|tip|chapter \d+|unit \d+|page \d+|section [\d.]+)$/i.test(m[1].trim())) return [m[1].trim(), m[2].trim()];
+  if (soft && (m = l.match(/^(?:(?:the|an?)\s+)?(.{2,60}?)\s+(is|are|was|were|means|refers to|is when|is defined as|is called)\s+(?!not\b|also\b|called\b|very\b)(\S.*)$/i)) && !NOTERM.test(m[1]) && wc(m[1]) <= 5 && wc(m[3]) >= 3 && !/[,;.?!]/.test(m[1])) return [m[1], m[3]];
+  return null;
+}
+function readNotes(text){
+  const raw = String(text).slice(0, 60000).split(/\r?\n/), out = [], left = [], ls = raw.map(r => {
+    const ind = /^(?:\s{2,}|\t)/.test(r) && !/^\t*[^\t]+\t+\S/.test(r.trim() + ''), bul = BUL.test(r), head = /^\s*#{1,6}\s/.test(r);
+    const t = r.replace(/^\s*#{1,6}\s+/, '').replace(BUL, '').replace(/^\s+|\s+$/g, '').replace(/^q(?:uestion)?\s*\d*\s*[.:)]\s*(?=.*\?)/i, '');
+    return { t, ind, bul, head, blank: !t.trim() };
+  });
+  let lastAt = -9;
+  const add = (t, d, i) => { t = cap(tidy(t)); d = cap(tidy(d)); if (!t || !d || !/[\p{L}\p{N}]/u.test(d)) return false; out.push({ t: t.slice(0, 300), d: d.slice(0, 800) }); lastAt = i; return true; };
+  for (let i = 0; i < ls.length; i++) {
+    const l = ls[i]; if (l.blank || /^[-_=*\s]+$/.test(l.t)) continue;
+    if (l.head) { continue; }
+    const p = pair(l.t, true), nx = ls[i + 1], prev = out[out.length - 1];
+    if (p) { if (l.t.includes('\t') && HEADROW.test(p[0])) continue; if (add(p[0], p[1], i)) continue; }
+    // a question with its answer on the next line
+    if (/\?$/.test(tidy(l.t)) && nx && !nx.blank && !/\?$/.test(nx.t)) { add(l.t, nx.t.replace(/^\s*a(?:ns(?:wer)?)?\s*[.:)]\s*/i, ''), i + 1); i++; continue; }
+    // "Term:" with its points listed underneath, unless those lines are cards themselves: then it's a heading
+    if (/:$/.test(l.t)) {
+      const got = []; let j = i + 1; while (j < ls.length && !ls[j].blank && !ls[j].head && !/:$/.test(ls[j].t) && !pair(ls[j].t)) got.push(tidy(ls[j++].t));
+      const heading = j < ls.length && !ls[j].blank && !ls[j].head && pair(ls[j].t);
+      if (got.length && !heading && okT(l.t.slice(0, -1))) { add(l.t.slice(0, -1), got.join('; '), j - 1); i = j - 1; }
+      continue;
+    }
+    // a line that carries on the meaning above it
+    if (prev && lastAt === i - 1 && (l.ind || /^[a-z(]/.test(l.t))) { prev.d = (prev.d + (l.bul ? '; ' : ' ') + tidy(l.t)).slice(0, 800); lastAt = i; continue; }
+    // two lines on their own: a term, then what it means
+    if ((i === 0 || ls[i - 1].blank || ls[i - 1].head) && nx && !nx.blank && !nx.head && (!ls[i + 2] || ls[i + 2].blank) && okT(l.t) && wc(l.t) <= 6 && !/[.!]$/.test(l.t) && !l.bul && !pair(nx.t)) { add(l.t, nx.t, i + 1); i++; continue; }
+    left.push(tidy(l.t));
+  }
+  const by = new Map(), cards = [];   // the same term twice is one card
+  for (const c of out) { const k = norm(c.t), h = by.get(k); if (!h) { by.set(k, c); cards.push(c); } else if (!norm(h.d).includes(norm(c.d))) h.d = (h.d + '; ' + c.d).slice(0, 800); }
+  return { cards: cards.slice(0, 400), left };
+}
+const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+const base = s => { const l = tidy(s).toLowerCase().replace(/[’']/g, ''), k = l.replace(/[−–]/g, '-').replace(/-(?!\d)|[^\p{L}\p{N}\p{M}+#\-]/gu, ' ').replace(/ +/g, ' ').trim(); return k || l; };
+const norm = s => { const k = flat(base(s)), n = k.replace(/^(?:the|an?|to) (?=\S)/, ''); return n; };
+function near(a, b){   // one slip: a letter wrong, missing, extra, or two swapped
+  if (a === b) return true; const d = a.length - b.length; if (Math.abs(d) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  if (d === 0) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return d > 0 ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+function forms(ans){   // every way of writing the answer that counts
+  const s = new Set([ans]), m = ans.match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/);
+  if (m) { const o = tidy(m[1] + ' ' + m[3]); if (o) s.add(o); if (/^[A-Z0-9.\-+]{2,8}$/.test(m[2]) || /^[A-Z0-9.\-+]{2,8}$/.test(o)) s.add(m[2]); }
+  for (const f of [...s]) for (const p of f.split(/\s*(?:\/|;|\bor\b)\s*/)) if (p.length > 1) s.add(p);
+  return [...s];
+}
+/* 'yes', 'close' (one slip or a missing accent: counted, and shown) or 'no' */
+function check(ans, typed, others){
+  const t = norm(typed); if (!t) return 'no'; const f = forms(ans);
+  if (f.some(x => base(x).replace(/^(?:the|an?|to) (?=\S)/, '') === base(typed).replace(/^(?:the|an?|to) (?=\S)/, ''))) return 'yes';
+  if (f.some(x => norm(x) === t)) return 'close';
+  if ((others || []).some(o => forms(o).some(x => norm(x) === t))) return 'no';
+  return f.some(x => { const n = norm(x); return n.length >= 5 && n.replace(/\D/g, '') === t.replace(/\D/g, '') && !/\d/.test(n) && near(n, t); }) ? 'close' : 'no';
+}
+const short = s => s.length <= 45 && wc(s) <= 5;
+function hideTerm(d, t){   // the meaning shouldn't give the term away
+  let o = d; for (const f of forms(t)) { const w = f.trim(); if (w.length < 3) continue; const re = new RegExp('(^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:e?s)?(?![\\p{L}\\p{N}])', 'giu'); o = o.replace(re, '$1_____'); }
+  return /[\p{L}\p{N}]/u.test(o.replace(/_____/g, '')) ? o : d;
+}
+/* what to ask for a card: the shorter side is the answer when it's short enough to type, otherwise think of it and check yourself */
+function ask(c, mode){
+  if (mode === 'flip') return { q: c.t, a: c.d, self: true };
+  if (/\?$/.test(c.t)) return short(c.d) ? { q: c.t, a: c.d, side: 'd' } : { q: c.t, a: c.d, self: true };
+  return short(c.t) ? { q: hideTerm(c.d, c.t), a: c.t, side: 't' } : { q: c.t, a: c.d, self: true };
+}
+/* ---- reading: end */
+/* ---- timing: start: when a card comes back. Days are whole local days. */
+const GAP = [0, 1, 3, 7, 14, 30], KNOW = 3;
+const dueOn = (c, exam) => !c.n ? 0 : exam && c.due >= exam && c.last < exam ? Math.max(exam - 1, c.last + 1) : c.due;   // always once more before the test
+const isDue = (c, exam, day) => dueOn(c, exam) <= day;
+function graded(c, right, day, exam){   // the first try in a round is the one that counts
+  const o = Object.assign({}, c, { n: c.n + 1, last: day }), was = !c.n || isDue(c, exam, day);
+  if (!right) { o.miss = c.miss + 1; o.box = c.box > 2 ? 1 : 0; o.due = day + 1; }
+  else if (was) { o.box = Math.min(GAP.length - 1, c.box + 1); o.due = day + GAP[o.box]; }
+  return o;   // right again before it's due changes nothing: cramming isn't remembering
+}
+function pickRound(cards, day, exam, size){
+  const due = cards.filter(c => c.n && isDue(c, exam, day)).sort((a, b) => a.box - b.box || a.due - b.due), fresh = cards.filter(c => !c.n);
+  let l = due.slice(0, size); l = l.concat(fresh.slice(0, size - l.length));
+  return l.length ? l : cards.slice().sort((a, b) => a.box - b.box || b.miss - a.miss || a.last - b.last).slice(0, size);
+}
+/* ---- timing: end */
+const okId = v => typeof v === 'string' && /^[\w-]{1,40}$/.test(v);
+const cleanCard = c => { c = c && typeof c === 'object' ? c : {}; const n = (v, hi) => Number.isInteger(v) && v >= 0 && v <= hi ? v : 0; return { id: okId(c.id) ? c.id : uid(), t: str(c.t, 300), d: str(c.d, 800), box: n(c.box, GAP.length - 1), due: n(c.due, 1e6), last: n(c.last, 1e6), n: n(c.n, 1e6), miss: n(c.miss, 1e6) }; };
+const MODES = { mix: ['Mixed', 'New cards give you choices. Once you’ve had one right, you type it.'], type: ['Type it', 'Harder, and it sticks better. One small spelling slip still counts.'], flip: ['Flip', 'See the term, say what it means, then check yourself. Best for long answers.'] };
+const cleanSet = s => { s = s && typeof s === 'object' ? s : {}; const ids = new Set(); return { id: okId(s.id) ? s.id : uid(), at: Number.isFinite(s.at) ? s.at : 1, title: str(s.title, 120), mode: Object.prototype.hasOwnProperty.call(MODES, s.mode) ? s.mode : 'mix', exam: Number.isInteger(s.exam) && s.exam > 0 && s.exam < 1e6 ? s.exam : 0, cards: (Array.isArray(s.cards) ? s.cards : []).slice(0, 1000).map(cleanCard).map(c => { if (ids.has(c.id)) c.id = uid(); ids.add(c.id); return c; }) }; };
+function clean(o){
+  const g = {}; if (o.gone && typeof o.gone === 'object') for (const k in o.gone) if (/^[\w-]{1,40}$/.test(k) && Number.isFinite(o.gone[k])) g[k] = o.gone[k];
+  return { v: 1, sets: (Array.isArray(o.sets) ? o.sets : []).slice(0, 200).map(cleanSet), gone: g, setAt: Number.isFinite(o.setAt) ? o.setAt : 0 };
+}
+const fresh = () => clean({ sets: [] });
+/* ---------------------------------------------------------------- saving: this browser only.
+   Two tabs can be open at once: each sets entry carries `at`, when it last changed, and `gone` remembers what was deleted, so a save
+   keeps the newer copy of each one instead of writing over the other tab's work. */
+const parse = raw => { try { const o = JSON.parse(raw); return o && typeof o === 'object' && o.v === 1 && Array.isArray(o.sets) ? clean(o) : null; } catch (e) { return null; } };
+function merge(a, b){   // b wins a tie
+  const gone = Object.assign({}, a.gone, b.gone), m = new Map();
+  for (const o of [a, b]) for (const c of o.sets) { const h = m.get(c.id); if (!h || c.at >= h.at) m.set(c.id, c); }
+  for (const id in a.gone) if (b.gone[id] > 0) gone[id] = Math.max(a.gone[id], b.gone[id]);
+  const order = [...b.sets, ...a.sets].map(c => c.id), base = b.setAt >= a.setAt ? b : a;
+  return Object.assign({}, base, { gone, sets: [...new Set(order)].map(id => m.get(id)).filter(c => !(gone[c.id] >= c.at)) });
+}
+let S = null, last = null, saveOk = true;
+const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+function load(){
+  last = read(); S = last ? parse(last) : null;
+  if (last && !S) {   // unreadable: keep a copy before anything is written over it
+    try { localStorage.setItem(KEY + ':unread', last); } catch (e) {}
+    const raw = last; setTimeout(() => toast('Your saved work couldn’t be read. A copy is kept.', 'Download it', () => download('test-me-unread.txt', raw, 'text/plain')), 300);
+  }
+  S = S || fresh();
+}
+function save(){
+  if (S.example) return false;   // the example is never saved, so it can't replace real work
+  const now = read(), theirs = now && now !== last ? parse(now) : null;
+  if (theirs) S = merge(theirs, S);
+  const raw = JSON.stringify(S);
+  try { localStorage.setItem(KEY, raw); last = raw; saveOk = true; }
+  catch (e) { if (saveOk) toast('This browser isn’t letting the page save. Download a backup before you close it.', 'Download', backup); saveOk = false; }
+  return !!theirs;
+}
+const backup = () => download('test-me-backup-' + new Date().toLocaleDateString('en-CA') + '.json', JSON.stringify(S), 'application/json');
+function download(name, text, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+let toastT = 0;
+function toast(msg, act, fn){
+  document.querySelectorAll('.toast').forEach(t => t.remove()); clearTimeout(toastT);
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+  const s = document.createElement('span'); s.textContent = msg; t.append(s);
+  if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act; b.onclick = () => { t.remove(); fn(); }; t.append(b); }
+  document.body.append(t); toastT = setTimeout(() => t.remove(), act ? 9000 : 4000);
+}
+function restore(file){
+  const r = new FileReader();
+  r.onload = () => {
+    const o = parse(String(r.result));
+    if (!o) { toast('That file isn’t a Test me backup.'); return; }
+    if (S.example) load();
+    const was = JSON.stringify(S), stamp = Date.now();
+    o.sets.forEach(c => { c.at = Math.max(stamp, (S.gone[c.id] || 0) + 1); }); o.setAt = stamp; o.gone = {};
+    S = merge(S, o); save(); draw();
+    toast('Backup restored.', 'Undo', () => { const p = parse(was); p.sets.forEach(c => { c.at = Date.now(); }); S.sets.forEach(c => { if (!p.sets.some(q => q.id === c.id)) p.gone[c.id] = Date.now(); }); p.setAt = Date.now(); S = p; save(); draw(); });
+  };
+  r.readAsText(file);
+}
+window.addEventListener('storage', e => {
+  if (S.example) return;
+  if (e.key !== KEY && e.key !== null) return;
+  const now = read(), theirs = now && now !== last ? parse(now) : null;
+  if (theirs) { S = merge(theirs, S); last = now; draw(); } else if (!now) { last = null; S = fresh(); draw(); }
+});
+
+const toDay = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), today = () => toDay(new Date());
+const dayStr = n => n ? new Date(n * 864e5).toISOString().slice(0, 10) : '';
+const SIZE = 10;
+let cur = '', making = '', R = null, openCards = false;   // making: '' | 'new' | 'more'. R: the round being played, never saved
+const all = () => S.sets.slice().sort((a, b) => b.at - a.at);
+const C = () => S.sets.find(s => s.id === cur);
+const touch = c => { c.at = Math.max(Date.now(), c.at + 1); };
+const done = f => { const c = C(); if (c) touch(c); save(); draw(f); };
+const start = () => { if (S.example) { load(); cur = ''; } };
+const usable = c => c.cards.filter(k => k.t.trim() && k.d.trim());
+const examOf = c => c.exam > today() ? c.exam : 0;
+const putBack = raw => () => { const o = cleanSet(JSON.parse(raw)), i = S.sets.findIndex(s => s.id === o.id); o.at = Math.max(Date.now(), i >= 0 ? S.sets[i].at + 1 : 0, (S.gone[o.id] || 0) + 1); if (i >= 0) S.sets[i] = o; else S.sets.push(o); cur = o.id; making = ''; R = null; save(); draw(); };
+const inDays = n => n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`;
+/* ---------------------------------------------------------------- drawing */
+function draw(focus){
+  const a = document.activeElement, keep = focus || (a && a.id && $('#app').contains(a) ? a.id : ''), sel = !focus && a && a.selectionStart;
+  if (cur && !C()) { cur = ''; R = null; if (making === 'more') making = 'new'; }
+  if (!cur && making !== 'new' && S.sets.length) cur = all()[0].id;
+  const c = C(), any = S.sets.length > 0, one = c && !making && !R;
+  document.body.classList.toggle('in-use', any || !!making);
+  $('#exBar').classList.toggle('hide', !S.example); $('#bSample').classList.toggle('hide', any); $('#bCancel').classList.toggle('hide', !any); $('#bNew').classList.toggle('hide', !!R);
+  $('#secPick').classList.toggle('hide', !any || (!!R && !S.example)); $('#secNew').classList.toggle('hide', !!(c && !making) || !!R); $('#secOne').classList.toggle('hide', !one); $('#secRound').classList.toggle('hide', !R); $('#secData').classList.toggle('hide', !!R);
+  $('#hN').textContent = making === 'more' ? `Add notes to ${c.title || 'Untitled'}` : 'Start with your notes'; $('#lTitle').classList.toggle('hide', making === 'more'); $('#bMake').textContent = making === 'more' ? 'Add the cards' : 'Make the cards';
+  $('#picks').innerHTML = !R && (S.sets.length > 1 || making) ? all().map(k => `<button type="button" data-pick="${k.id}" id="pk-${k.id}" aria-pressed="${k.id === cur && !making}">${esc(k.title || 'Untitled')}</button>`).join('') : '';
+  if (one) drawSet(c, a);
+  const el = keep && document.getElementById(keep); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel != null) try { el.setSelectionRange(sel, sel); } catch (x) {} }
+}
+function drawSet(c, a){
+  $('#oTitle').textContent = c.title || 'Untitled'; if (a !== $('#oName')) $('#oName').value = c.title; if (a !== $('#oExam')) $('#oExam').value = dayStr(c.exam);
+  $('#modes').innerHTML = Object.keys(MODES).map(m => `<button type="button" data-mode="${m}" id="mo-${m}" aria-pressed="${c.mode === m}">${MODES[m][0]}</button>`).join(''); $('#modeSay').textContent = MODES[c.mode][1];
+  const l = usable(c), day = today(), ex = examOf(c), nw = l.filter(k => !k.n).length, due = l.filter(k => k.n && isDue(k, ex, day)).length, know = l.filter(k => k.box >= KNOW).length, learn = l.length - nw - know, next = l.length ? Math.min(...l.map(k => dueOn(k, ex))) - day : 0;
+  const st = (k, v, s, cl) => `<div class="stat ${cl || ''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  $('#stats').innerHTML = st('Ready to ask', nw + due, nw + due ? [due && `${due} back again`, nw && `${nw} new`].filter(Boolean).join(', ') : l.length ? `Next ones ${inDays(next)}` : 'Add a card first', '') +
+    st('Know well', `${know}<small> of ${l.length}</small>`, 'right on several days', l.length && know === l.length ? 'good' : '') +
+    st('Still learning', learn, learn ? 'they’ll come back' : 'nothing yet', learn ? 'warn' : '') +
+    st('Test', !c.exam ? '–' : c.exam < day ? 'Done' : c.exam === day ? 'Today' : plural(c.exam - day, 'day'), !c.exam ? 'No date set' : c.exam < day ? 'That date has passed' : 'Everything comes back before it', c.exam && c.exam - day >= 0 && c.exam - day < 3 ? 'bad' : '');
+  $('#bGo').textContent = nw + due ? 'Test me' : 'Practice anyway'; $('#bGo').disabled = !l.length;
+  $('#sumCards').textContent = `See and fix the cards (${c.cards.length})`; if ($('#boxCards').open !== openCards) $('#boxCards').open = openCards;
+  $('#cards').innerHTML = openCards ? c.cards.map(k => `<div class="cd" data-id="${k.id}"><textarea rows="${k.t.length > 26 ? 2 : 1}" data-t="t" id="t-${k.id}" maxlength="300" aria-label="Term">${esc(k.t)}</textarea><textarea class="def" rows="${k.d.length > 90 ? 3 : 1}" data-t="d" id="d-${k.id}" maxlength="800" aria-label="What it means">${esc(k.d)}</textarea><button class="x" type="button" data-do="del" aria-label="Remove ${esc(k.t || 'this card')}">×</button>${!k.t.trim() || !k.d.trim() ? '<p class="st">Needs both sides before it’s asked.</p>' : k.n ? `<p class="st">${k.box >= KNOW ? 'Known well' : 'Learning'}. Asked ${plural(k.n, 'time')}, missed ${k.miss}. ${dueOn(k, ex) <= day ? 'Ready now' : 'Back ' + inDays(dueOn(k, ex) - day)}.</p>` : ''}</div>`).join('') : '';
+}
+/* ---------------------------------------------------------------- a round */
+const mixUp = l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+function begin(){
+  const c = C(), l = pickRound(usable(c), today(), examOf(c), SIZE); if (!l.length) return;
+  R = { set: c.id, q: mixUp(l.map(k => k.id)), total: l.length, right: new Set(), first: {}, miss: [], told: null, now: null }; draw(); nextQ();
+}
+const card = id => { const c = S.sets.find(s => s.id === R.set); return c && usable(c).find(k => k.id === id); };
+function nextQ(){
+  while (R.q.length && !card(R.q[0])) { R.total--; R.q.shift(); }   // removed in another tab
+  R.told = null; if (!R.q.length) { finish(); return; }
+  const c = C(), k = card(R.q[0]), w = ask(k, c.mode); w.id = k.id;
+  if (!w.self && c.mode === 'mix' && !k.box) {
+    const seen = new Set([norm(w.a)]), o = [];
+    for (const x of mixUp(usable(c))) { const y = ask(x, 'mix'); if (x.id !== k.id && y.side === w.side && !seen.has(norm(y.a)) && norm(x.d) !== norm(k.d) && norm(x.t) !== norm(k.t)) { seen.add(norm(y.a)); o.push(y.a); } if (o.length === 3) break; }
+    if (o.length > 1) w.opts = mixUp([w.a, ...o]);
+  }
+  R.now = w; drawQ(); const f = $('#quiz [data-first]'); if (f) f.focus({ preventScroll: true }); if ($('#secRound').getBoundingClientRect().top < 0) $('#secRound').scrollIntoView();
+}
+function drawQ(){
+  const w = R.now, t = R.told, again = w.id in R.first && !t || (t && t.again), n = R.right.size;
+  let h = `<div class="top"><span>${n} of ${R.total} done${again ? ' · one you missed' : ''}</span><button class="btn sm ghost" type="button" data-act="stop">Stop</button></div><div class="bar"><i style="width:${R.total ? n / R.total * 100 : 0}%"></i></div><div class="card"><p class="small" id="qSay">${w.self ? 'Say the answer in your head, then check' : w.opts ? 'Pick the answer' : w.side === 't' ? 'Type the term' : 'Type the answer'}</p><p class="ask" id="qAsk"${w.self ? '' : ' tabindex="-1"'}>${esc(w.q)}</p>`;
+  if (w.opts) h += `<div class="opts" role="group" aria-labelledby="qAsk">${w.opts.map((o, i) => `<button type="button" data-opt="${i}"${i ? '' : ' data-first'}${t ? ` disabled class="${o === w.a ? 'ok' : t.i === i ? 'no' : ''}"` : ''}>${esc(o)}</button>`).join('')}</div>`;
+  else if (!w.self && !t) h += '<form class="typed" id="qForm"><input type="text" id="qIn" data-first aria-labelledby="qSay qAsk" maxlength="200" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn primary" type="submit">Check</button><button class="btn ghost" type="button" data-act="dunno">I don’t know</button></form>';
+  else if (w.self && !t) h += '<div class="acts"><button class="btn primary" type="button" data-act="show" data-first>Show the answer</button></div>';
+  if (t) {
+    const nxt = `<button class="btn primary" type="button" data-act="next" id="bNext">${t.right || !R.q.length ? 'Next' : 'Got it, next'}</button>`;
+    if (t.peek) h += `<div class="told"><p><b>${esc(w.a)}</b></p><div class="acts"><button class="btn primary" type="button" data-act="had" data-first>I had it</button><button class="btn" type="button" data-act="missed">I missed it</button></div></div>`;
+    else h += `<div class="told ${t.right ? 'good' : 'bad'}" role="status"><p class="r">${t.right ? (t.close ? 'Right, but check the spelling' : 'Right') : 'Not this time'}</p>${t.right && !t.close ? '' : w.self ? '' : `${t.typed ? `<p>You ${w.opts ? 'picked' : 'typed'}: ${esc(t.typed)}</p>` : ''}<p>Answer: <b>${esc(w.a)}</b></p>`}${t.also ? `<p>${esc(t.also)}</p>` : ''}${t.right ? '' : '<p>You’ll see it again before this round ends.</p>'}<div class="acts">${nxt}${w.opts || w.self || (!t.typed && !t.right) ? '' : `<button class="btn ghost" type="button" data-act="flipmark">${t.right ? 'Count it as missed' : 'I was right'}</button>`}</div></div>`;
+  }
+  $('#quiz').innerHTML = h + '</div>';
+}
+function mark(right, x){   // records it; only the first try in a round moves the card
+  const c = C(), i = c.cards.findIndex(k => k.id === R.now.id); if (i < 0) { R.q.shift(); nextQ(); return; }
+  const id = R.now.id, again = x && x.redo ? x.again : id in R.first;
+  if (!again) { if (!(x && x.redo)) R.first[id] = JSON.stringify(c.cards[i]); const was = cleanCard(JSON.parse(R.first[id])); c.cards[i] = Object.assign(graded(was, right, today(), examOf(c)), { t: c.cards[i].t, d: c.cards[i].d }); touch(c); save(); }
+  if (!(x && x.redo)) R.q.shift(); else { R.q = R.q.filter(q => q !== id); R.right.delete(id); }
+  if (right) { R.right.add(id); if (!again) R.miss = R.miss.filter(q => q !== id); } else { if (!R.miss.includes(id)) R.miss.push(id); R.q.splice(Math.min(3, R.q.length), 0, id); }
+  R.told = Object.assign({ right, again }, x); drawQ(); $('#bNext').focus({ preventScroll: true });
+  const b = $('#bNext').getBoundingClientRect(); if (b.bottom > innerHeight) $('#bNext').scrollIntoView({ block: 'nearest' });
+}
+function answer(typed, i){
+  const w = R.now, c = C(), k = card(w.id); if (R.told || !k) return;
+  if (w.opts) { const y = typed === w.a, o = !y && usable(c).find(x => ask(x, 'mix').a === typed); mark(y, { typed, i, also: o ? `${o.t}: ${o.d}` : '' }); return; }
+  const twin = x => norm(x.d) === norm(k.d) && w.side === 't';   // two terms with the same meaning: either is right
+  const r = usable(c).some(x => x !== k && twin(x) && check(x.t, typed) !== 'no') ? 'yes' : check(w.a, typed, usable(c).filter(x => x !== k && !twin(x)).map(x => ask(x, 'mix')).filter(x => x.side === w.side).map(x => x.a)); mark(r !== 'no', { typed, close: r === 'close' });
+}
+function finish(){
+  const n = Object.keys(R.first).length, m = R.miss.map(card).filter(Boolean), c = C(), l = c ? usable(c) : [], left = l.filter(k => isDue(k, examOf(c), today())).length;
+  const nx = l.length ? Math.min(...l.map(k => dueOn(k, examOf(c)))) - today() : 0;
+  $('#quiz').innerHTML = `<div class="card"><h3 id="fin" tabindex="-1">${n - m.length} of ${n} right first time</h3><p>${m.length ? `You missed ${m.length === 1 ? 'this one' : 'these'}. ${m.length === 1 ? 'It’ll' : 'They’ll'} come back tomorrow.` : 'Nothing missed.'}</p>${m.length ? `<ul class="missed">${m.map(k => `<li><b>${esc(k.t)}</b><br><span>${esc(k.d)}</span></li>`).join('')}</ul>` : ''}<p>${left ? `${plural(left, 'card')} still to ask today.` : l.length ? `That’s everything for today. The next ones come back ${inDays(nx)}: a gap is what makes them stick.` : ''}</p><div class="acts">${left ? '<button class="btn primary" type="button" data-act="again">Next round</button>' : ''}<button class="btn${left ? '' : ' primary'}" type="button" data-act="stop">Back to the set</button></div></div>`;
+  R.over = true; $('#fin').focus({ preventScroll: true });
+}
+/* ---------------------------------------------------------------- pressing things */
+function seen(){
+  const v = $('#nText').value, r = readNotes(v), n = r.cards.length;
+  $('#nSeen').innerHTML = !v.trim() ? '' : `<p class="small" style="margin:10px 0 0">${n ? `Found ${plural(n, 'card')}. First: <b>${esc(r.cards[0].t.slice(0, 80))}</b>: ${esc(r.cards[0].d.slice(0, 120))}` : 'No terms found yet. Put a colon or dash between each term and what it means.'}</p>${n && r.left.length ? `<p class="small" style="margin:8px 0 0">${plural(r.left.length, 'line')} not used, because there’s no clear term and meaning:</p><ul class="unread">${r.left.slice(0, 4).map(l => `<li>${esc(l.slice(0, 110))}</li>`).join('')}${r.left.length > 4 ? `<li>and ${r.left.length - 4} more</li>` : ''}</ul>` : ''}`;
+  return r;
+}
+let seenT = 0; $('#nText').addEventListener('input', () => { clearTimeout(seenT); seenT = setTimeout(seen, 200); });
+$('#nText').addEventListener('paste', ev => {
+  const html = ev.clipboardData && ev.clipboardData.getData('text/html'); if (!html || !/<table/i.test(html)) return;
+  const doc = new DOMParser().parseFromString(html, 'text/html'), t = doc.querySelector('table'); if (!t || t.rows.length < 2 || t.querySelector('table')) return;
+  const rows = [...t.rows].map(r => [...r.cells].map(c => { c.querySelectorAll('br,p,li,div').forEach(e => e.after(' ')); return c.textContent.replace(/\s+/g, ' ').trim(); })); if (!rows.some(r => r.length > 1)) return;
+  // only when the table is all there is: otherwise the plain text keeps the rest
+  if (doc.body.textContent.replace(/\s+/g, '').length > t.textContent.replace(/\s+/g, '').length + 40) return;
+  ev.preventDefault(); const e = $('#nText'), s = rows.map(r => r.join('\t')).join('\n'); e.setRangeText(s, e.selectionStart, e.selectionEnd, 'end'); seen();
+});
+const closeNew = () => { making = ''; $('#nText').value = $('#nTitle').value = ''; $('#nSeen').innerHTML = ''; };
+$('#app').addEventListener('click', ev => {
+  const c = C(), g = s => ev.target.closest(s); let b;
+  if ((b = g('[data-pick]'))) { cur = b.dataset.pick; making = ''; openCards = false; draw(); return; }
+  if ((b = g('[data-mode]'))) { c.mode = b.dataset.mode; done(); return; }
+  if ((b = g('[data-opt]'))) { answer(R.now.opts[+b.dataset.opt], +b.dataset.opt); return; }
+  if ((b = g('[data-do=del]'))) { const was = JSON.stringify(c), id = b.closest('.cd').dataset.id; c.cards = c.cards.filter(k => k.id !== id); done(); toast('Card removed.', 'Undo', putBack(was)); }
+});
+$('#app').addEventListener('submit', ev => { ev.preventDefault(); const v = $('#qIn').value; if (!v.trim()) { $('#qIn').focus(); return; } answer(v.trim()); });
+$('#boxCards').addEventListener('toggle', () => { if (openCards === $('#boxCards').open) return; openCards = $('#boxCards').open; draw(); });
+$('#app').addEventListener('input', ev => {
+  const e = ev.target, c = C(); if (!c || R) return;
+  if (e.id === 'oName') { c.title = e.value; touch(c); if (save()) draw(); $('#oTitle').textContent = c.title || 'Untitled'; const p = $('#pk-' + c.id); if (p) p.textContent = c.title || 'Untitled'; }
+  else if (e.dataset.t) { const k = c.cards.find(x => x.id === e.closest('.cd').dataset.id); if (k) { k[e.dataset.t] = e.value; touch(c); if (save()) draw(); } }
+});
+$('#app').addEventListener('change', ev => {
+  const e = ev.target, c = C(); if (!c || R) return;
+  if (e.id === 'oExam') { const m = e.value.match(/^(\d{4})-(\d\d)-(\d\d)$/); c.exam = m ? toDay(new Date(+m[1], m[2] - 1, +m[3])) : 0; done(); } else if (e.dataset.t) setTimeout(draw);
+});
+document.addEventListener('keydown', ev => {
+  if (!R || R.over || ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat) return;
+  if (R.now.opts && !R.told && /^[1-4]$/.test(ev.key)) { const o = R.now.opts[ev.key - 1]; if (o) { ev.preventDefault(); answer(o, ev.key - 1); } }
+});
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return; const c = C(), was = c && JSON.stringify(c);
+  switch (b.dataset.act) {
+    case 'new': start(); making = 'new'; draw(); $('#nTitle').focus(); break;
+    case 'more': making = 'more'; draw(); $('#secNew').scrollIntoView(); $('#nText').focus({ preventScroll: true }); break;
+    case 'cancel': closeNew(); draw(); break;
+    case 'make': {
+      const r = seen(), raw = $('#nText').value, title = $('#nTitle').value.trim(); if (!r.cards.length) { $('#nText').focus(); toast(raw.trim() ? 'No terms found. Put a colon or dash after each term.' : 'Paste your notes first.'); return; }
+      if (making === 'more' && c) {
+        const have = new Set(c.cards.map(k => norm(k.t))), l = r.cards.filter(k => !have.has(norm(k.t))); c.cards.push(...l.map(cleanCard)); closeNew(); openCards = true; done(); $('#secOne').scrollIntoView();
+        toast(`${plural(l.length, 'card')} added${l.length < r.cards.length ? `, ${r.cards.length - l.length} already here` : ''}.`, 'Undo', putBack(was)); break;
+      }
+      start(); const k = cleanSet({ at: Date.now(), title: title || 'Untitled', cards: r.cards }); S.sets.push(k); cur = k.id; openCards = false; closeNew(); save(); draw(); $('#secOne').scrollIntoView();
+      toast(`${plural(r.cards.length, 'card')} ready.`, 'Undo', () => { S.sets = S.sets.filter(x => x.id !== k.id); S.gone[k.id] = Math.max(Date.now(), k.at) + 1; cur = ''; R = null; making = 'new'; save(); $('#nText').value = raw; $('#nTitle').value = title; draw(); seen(); }); break;
+    }
+    case 'add-card': { const k = cleanCard({}); c.cards.push(k); done('t-' + k.id); $('#t-' + k.id).scrollIntoView({ block: 'nearest' }); break; }
+    case 'reset': c.cards = c.cards.map(k => cleanCard({ id: k.id, t: k.t, d: k.d })); done(); toast('Progress cleared. Every card is new again.', 'Undo', putBack(was)); break;
+    case 'del': S.sets = S.sets.filter(x => x !== c); S.gone[c.id] = Math.max(Date.now(), c.at); cur = ''; save(); draw(); scrollTo(0, 0); toast(`Deleted ${c.title || 'it'}.`, 'Undo', putBack(was)); break;
+    case 'go': case 'again': begin(); $('#secRound').scrollIntoView(); break;
+    case 'stop': R = null; draw('bGo'); scrollTo(0, 0); break;
+    case 'next': nextQ(); break;
+    case 'dunno': mark(false, {}); break;
+    case 'show': R.told = { peek: true, again: R.now.id in R.first }; drawQ(); $('#quiz [data-first]').focus({ preventScroll: true }); break;
+    case 'had': case 'missed': mark(b.dataset.act === 'had', {}); nextQ(); break;
+    case 'flipmark': mark(!R.told.right, { redo: true, again: R.told.again, typed: R.told.typed }); break;
+    case 'sample': sample(); break;
+    case 'mine': load(); cur = ''; R = null; closeNew(); draw(); break;
+    case 'backup': if (S.example) { toast('This is the example, so there’s nothing of yours to back up.'); return; } backup(); break;
+    case 'restore': $('#file').click(); break;
+    case 'erase': {
+      start(); if (!S.sets.length) { draw(); toast('There’s nothing saved here.'); return; }
+      const all = JSON.stringify(S); S.sets.forEach(e => { S.gone[e.id] = Math.max(Date.now(), e.at); }); S.sets = []; cur = ''; closeNew(); save(); draw();
+      toast('Everything is erased.', 'Undo', () => { const p = parse(all), t = Date.now() + 1; p.sets.forEach(e => { e.at = Math.max(t, e.at + 1); }); p.setAt = t; S = p; save(); draw(); });
+    }
+  }
+});
+$('#file').addEventListener('change', e => { if (e.target.files[0]) restore(e.target.files[0]); e.target.value = ''; });
+function sample(){
+  S = Object.assign(fresh(), { example: true }); R = null; making = ''; openCards = false; const d = today();
+  const p = (t, m, box, due, n, miss) => ({ t, d: m, box: box || 0, due: due ? d + due : 0, last: n ? d - 1 : 0, n: n || 0, miss: miss || 0 });
+  const k = cleanSet({ at: 1, title: 'Biology: cells', exam: d + 6, cards: [
+    p('Mitosis', 'When a cell divides into two cells that match the original', 3, 5, 4, 1), p('Osmosis', 'Water moving through a membrane toward the side with more dissolved in it', 3, 4, 3), p('Ribosome', 'The part of a cell that builds proteins', 2, 2, 3, 1),
+    p('Diffusion', 'Particles spreading from where there are many to where there are few', 1, -1, 2, 1), Object.assign(p('Meiosis', 'Cell division that makes sex cells with half the usual chromosomes', 0, 0, 3, 3), { due: d }), p('Cell wall', 'The stiff outer layer that plant cells have and animal cells don’t'),
+    p('Chloroplast', 'Where a plant cell turns sunlight into sugar'), p('Nucleus', 'Holds the cell’s DNA'), p('ATP (adenosine triphosphate)', 'The molecule cells use to carry energy'), p('What does a selectively permeable membrane do?', 'It lets some things through and keeps others out, which is how a cell controls what comes in')] });
+  S.sets.push(k); cur = k.id; draw(); window.scrollTo(0, 0);
+}
+load(); draw();
+/* a page left open overnight has a new day's cards */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !R) draw(); });
+const hash = () => { if (location.hash === '#sample') { history.replaceState(null, '', location.pathname); sample(); } };
+addEventListener('hashchange', hash); hash();
+})();
+</script>
+<script src="/offline.js" data-note="Offline · Test me still works on this device" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
+<script src="/analytics/tracker.js" data-site="test-me" defer></script>
+<script src="/account/account.js" defer></script>
+</body>
+</html>

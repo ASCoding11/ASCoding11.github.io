@@ -92,11 +92,14 @@ def shop(R, s, z0, z1, k, floor):   # one front: glass, a name, what stands in i
                 elif m == 1: R.box(x - .06, .02 + hh, -.78, .2, .3, .14, 'leather', c, yaw=.3, bevel=.03); R.box(x + .14, .02 + hh, -.66, .14, .12, .12, 'paint', '#e9e4d8', bevel=.01)
                 else: [R.box(x + (r.random() - .5) * .05, .02 + hh + q * .07, -.75, .3, .065, .22, 'paint', ('#22303a', '#a43a2c', '#d8a23c')[(q + i) % 3], yaw=(r.random() - .5) * .3, bevel=.004) for q in range(4)]
 def gallery(R):   # the upper storey: its floor's edge, a glass rail
-    zs = lines(-H + .4, H - .4, 57); f = lambda o, y: (lambda z: (w(z) + o, y)); strip(R, f(3.7, Y1), f(-.25, Y1), zs, (0, 1), 'marble', WH2); strip(R, f(-.25, Y1 - .5), f(-.25, Y1), zs, (1, 0), 'paint', WH); strip(R, f(1.4, Y1 - .5), f(-.25, Y1 - .5), zs, (0, -1), 'paint', WH)
+    zs = lines(-H + .4, H - .4, 57); zf = lines(-ZB, ZB, 41); f = lambda o, y: (lambda z: (w(z) + o, y)); strip(R, f(3.7, Y1), f(-.25, Y1), zf, (0, 1), 'marble', WH2); strip(R, f(-.25, Y1 - .5), f(-.25, Y1), zf, (1, 0), 'paint', WH); strip(R, f(1.4, Y1 - .5), f(-.25, Y1 - .5), zf, (0, -1), 'paint', WH)
     for s in (-1, 1):
-        L = [z for z in np.arange(-ZB + 2.2, ZB - 2, 2.0)]
+        L = lines(-ZB, ZB, 38)
         for a, b in zip(L[:-1], L[1:]): p, q = (s * (w(a) - .15), a), (s * (w(b) - .15), b); R.glass((p[0], Y1 + .05, p[1]), (q[0], Y1 + .05, q[1]), (q[0], Y1 + 1.05, q[1]), (p[0], Y1 + 1.05, p[1]))
         R.tube([(s * (w(z) - .15), Y1 + 1.08, z) for z in L], .035, 'paint', '#f4f6f4', n=6, caps=False)
+        for a, b in zip(lines(-ZB, ZB, 20)[:-1], lines(-ZB, ZB, 20)[1:]):   # to stand on, and to be stopped by
+            m, k = (w(a) + w(b)) / 2, math.atan2(s * (w(b) - w(a)), b - a); d = math.hypot(w(b) - w(a), b - a)
+            R.solid(s * (m + 1.72), Y1 - .4, (a + b) / 2, 3.95, .4, d + .3, k, 'stone'); R.solid(s * (m - .15), Y1 - .7, (a + b) / 2, .16, 1.75, d + .05, k, 'glass', cover=True)
     strip(R, f(3.7, Y1 + 4.0), f(3.7, Y2 + .6), zs, (1, 0), 'paint', WH2); strip(R, f(3.7, Y2 + .5), f(1.9, Y2 + .5), zs, (0, -1), 'paint', WH2)   # (the ceiling behind the ribs' feet)
 def back(z): W = w(z); S = spine(z); return np.array([(W + 3.0, Y2 + .6), (W + 3.1, Y2 + (S - Y2) * .28), (W * .86 + 2.5, Y2 + (S - Y2) * .58), (W * .5 + 2.4, Y2 + (S - Y2) * .86), (1.9, S + .6)])   # where the glass is, behind the ribs
 def shell(R):
@@ -127,13 +130,21 @@ def shell(R):
     with R.part('day', (0, 0, 0), kind='thing'):
         glass(True); [R.grid(G, np.broadcast_to((0, 0, -1. * e), G.shape), U, 'paper', None, print_='pane', glow=.8) for G, U, e in R.G2]
 def balcony(R, e):   # e: -1 the way in, 1 the far end. A bow of a balcony at the street's height, stairs down both walls, a passage under it
-    n = 11; t = np.linspace(-1, 1, n); W = w(ZB) + .2; zf = lambda q: e * (ZB - 5.2 * (1 - q * q)); E = [(q * W, zf(q)) for q in t]; back = [(e * -1 * 0 + x, z) for x, z in [(w(z_) + .3, e * z_) for z_ in (41, 45, 49, H)] + [(-w(z_) - .3, e * z_) for z_ in (H, 49, 45, 41)]]
-    P = E + back; R.poly(P, Y1, 'terrazzo', '#e4e7e4'); R.poly(P, Y1 - .7, 'paint', WH, up=False)
+    n = 11; t = np.linspace(-.7, .7, n); W = w(ZB) + .2; A = w(ZB); E = [(q * W, e * (ZB - 5.2 * (1 - q * q))) for q in t]; S1 = [(w(35.6) - 4, e * 35.6), (A - 4, e * ZB)]; flip = lambda L: [(-x, z) for x, z in L[::-1]]
+    far = [(A + .3, e * ZB)] + [(w(z_) + .3, e * z_) for z_ in (41, 45, 49, H)]; P = E + S1 + far + flip(E[-1:] + S1 + far)[:-1]; R.poly(P, Y1, 'terrazzo', '#e4e7e4'); R.poly(P, Y1 - .7, 'paint', WH, up=False)
     X = np.array(E); G = np.array([[(x, y, z) for x, z in E] for y in (Y1 - .7, Y1 + .02)]); N = np.array([[(x * .25 / W, 0, -e * 1.0) for x, z in E]] * 2); c = np.cross(G[0, 6] - G[0, 5], G[1, 5] - G[0, 5]); U = np.stack(np.meshgrid(np.linspace(0, 6, n), [0, .3]), -1)
     if np.dot(c, (0, 0, -e)) < 0: G, N, U = G[:, ::-1], N[:, ::-1], U[:, ::-1]
-    R.grid(G, N, U, 'paint', WH); G2 = G.copy(); G2[1, :, 1] = Y1 + 1.0; G2[0, :, 1] = Y1; [both(R, [G2[0, i], G2[0, i + 1], G2[1, i + 1], G2[1, i]]) for i in range(1, n - 2)]
-    for a, b in zip(E[1:-2], E[2:-1]): mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; R.solid(mx, Y1 - .7, mz, math.hypot(b[0] - a[0], b[1] - a[1]) + .1, 1.7, .22, math.atan2(-(b[1] - a[1]), b[0] - a[0]), 'stone', cover=True)
-    R.tube([(x, Y1 + 1.04, z) for x, z in E[1:-1]], .05, 'paint', '#f4f6f4', n=6); [R.solid(0, Y1 - .4, e * z, 2 * w(z) + 1.4, .4, d, 0, 'stone') for z, d in ((35.6, 2.9), (38.5, 3.0), (41.5, 3), (44.5, 3), (47.5, 3), (50.8, 3.6))]
+    R.grid(G, N, U, 'paint', WH); G2 = G.copy(); G2[1, :, 1] = Y1 + 1.0; G2[0, :, 1] = Y1; [both(R, [G2[0, i], G2[0, i + 1], G2[1, i + 1], G2[1, i]]) for i in range(n - 1)]
+    ways = [[(s * x, z) for x, z in L] for s in (-1, 1) for L in (E[-1:] + S1[:1], S1, [(A - 4, e * ZB), (A - 1.63, e * ZB)], [(A - 1.63, e * ZB), (A - .15, e * ZB)])]   # beside the stairs; the third is where one steps onto them: no rail
+    for i, (a, b) in enumerate(ways):
+        mouth = i % 4 == 2; m = np.array([(a[0] + b[0]) / 2, Y1, (a[1] + b[1]) / 2]); q = np.array([b[1] - a[1], 0, a[0] - b[0]]); q = q * np.sign(np.dot(q, m - (0, Y1, e * 45))); top = Y1 if mouth else Y1 + .02
+        face(R, [(a[0], Y1 - .7, a[1]), (b[0], Y1 - .7, b[1]), (b[0], top, b[1]), (a[0], top, a[1])], m + q * 20, tint=WH)
+        if not mouth: both(R, [(a[0], Y1, a[1]), (b[0], Y1, b[1]), (b[0], Y1 + 1.0, b[1]), (a[0], Y1 + 1.0, a[1])])
+        if i % 4 == 3: R.tube([(a[0], Y1 + 1.04, a[1]), (b[0], Y1 + 1.04, b[1])], .05, 'paint', '#f4f6f4', n=6)
+    for a, b in list(zip(E[:-1], E[1:])) + [q for i, q in enumerate(ways) if i % 4 != 2]: mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2; R.solid(mx, Y1 - .7, mz, math.hypot(b[0] - a[0], b[1] - a[1]) + .1, 1.7, .22, math.atan2(-(b[1] - a[1]), b[0] - a[0]), 'stone', cover=True)
+    R.tube([(x, Y1 + 1.04, z) for x, z in flip(S1) + E + S1], .05, 'paint', '#f4f6f4', n=6)
+    bow = [(u, u + .4, W * math.sqrt(max(0, 1 - (ZB - u - .4) / 5.2))) for u in np.arange(31.8, 34, .4)]   # the floor under one's feet: the bow in slices, then between the stairs, then wall to wall
+    for a, b, h in bow + [(34.2, 36, 7.75), (36, ZB + .05, 7.5)] + [(z, z + 3, w(z) + 1.5) for z in (37, 40, 43, 46, 49)]: R.solid(0, Y1 - .4, e * (a + b) / 2, 2 * h, .4, b - a, 0, 'stone')
     m = 27; r_ = Y1 / m; g = (ZB - ZS) / m
     for s in (-1, 1):   # stairs along the wall
         for i in range(m): z = ZB - (i + .5) * g; y = Y1 - (i + 1) * r_; x = w(z) - 2.75; R.box(s * x, 0 if i % 3 == 5 else max(0, y - .35), e * z, 2.1, r_ + min(y, .35), g + .02, 'marble', WH2 if i % 2 else '#d5dada', bevel=.01, skip='b'); R.solid(s * x, 0, e * z, 2.1, y + r_, g + .02, 0, 'stone')
@@ -141,7 +152,7 @@ def balcony(R, e):   # e: -1 the way in, 1 the far end. A bow of a balcony at th
     # the end: glass doors to the street above, a passage below
     zd = 48.6; W = w(zd) + .4
     with R.frame(0, 0, e * zd, PI if e > 0 else 0):
-        R.quad((-W - .6, Y1, 0), (W + .6, Y1, 0), (W + .6, Y1 + 4.4, 0), (-W - .6, Y1 + 4.4, 0), 'paint', WH2); [R.box(x, Y1, .08, .09, 3.0, .12, 'steel', '#aab2b4', bevel=.005, skip='bn') for x in (-2.2, -1.1, 0, 1.1, 2.2)]; R.box(0, Y1 + 3.0, .08, 4.6, .22, .14, 'steel', '#aab2b4', bevel=.005, skip='n'); R.decal(sign(256, 170, '#dfe9ea', []), (-2.16, Y1 + .02, .03), (2.16, Y1 + .02, .03), (2.16, Y1 + 3.0, .03), (-2.16, Y1 + 3.0, .03), key='street', size=(16, 12), glow=.35); [R.box(x + q * .1, Y1 + 1.0, .17, .03, .5, .04, 'steel', '#8a9294', bevel=.005) for x in (-1.1, 1.1) for q in (-1, 1)]; wallpic(R, sign(420, 56, WH2, [('CHURCH STREET' if e < 0 else 'GREENWICH STREET', 'Oswald', '#22303a', .5, .62)]), 0, Y1 + 3.6, .02, 3.6, .48, 0, key=f'st{e}', size=(280, 38)); R.solid(0, Y1, -.15, 2 * W + 2, 5, .3, 0, 'glass')
+        R.quad((-W - 1.4, Y1, 0), (W + 1.4, Y1, 0), (W + 1.4, Y1 + 4.4, 0), (-W - 1.4, Y1 + 4.4, 0), 'paint', WH2); [R.box(x, Y1, .08, .09, 3.0, .12, 'steel', '#aab2b4', bevel=.005, skip='bn') for x in (-2.2, -1.1, 0, 1.1, 2.2)]; R.box(0, Y1 + 3.0, .08, 4.6, .22, .14, 'steel', '#aab2b4', bevel=.005, skip='n'); R.decal(sign(256, 170, '#dfe9ea', []), (-2.16, Y1 + .02, .03), (2.16, Y1 + .02, .03), (2.16, Y1 + 3.0, .03), (-2.16, Y1 + 3.0, .03), key='street', size=(16, 12), glow=.35); [R.box(x + q * .1, Y1 + 1.0, .17, .03, .5, .04, 'steel', '#8a9294', bevel=.005) for x in (-1.1, 1.1) for q in (-1, 1)]; wallpic(R, sign(420, 56, WH2, [('CHURCH STREET' if e < 0 else 'GREENWICH STREET', 'Oswald', '#22303a', .5, .62)]), 0, Y1 + 3.6, .02, 3.6, .48, 0, key=f'st{e}', size=(280, 38)); R.solid(0, Y1, -.15, 2 * W + 2, 5, .3, 0, 'glass')
     zp = 42.0; W = w(zp) + 1.2
     with R.frame(0, 0, e * zp, PI if e > 0 else 0):
         R.quad((-W, 0, 0), (W, 0, 0), (W, Y1 - .7, 0), (-W, Y1 - .7, 0), 'tile' if 'tile' in SURF else 'paint', WH2); R.solid(0, 0, -.15, 2 * W, 4.6, .3, 0, 'stone'); [wallpic(R, poster(k), x, 1.9, .02, 1.5, 2.3, 0, key=f'po{k % 3}', size=(150, 230), glow=.25) for k, x in enumerate((-5.4, -3.4, 3.4, 5.4))]
@@ -175,18 +186,21 @@ def make():
     R.inside = (np.array([-W0, .05, -H + 2]), np.array([W0, 38, H - 2])); R.probe = (0, 5.0, 0); R.roof = [(40, [(-W0 - 2, -H - 1), (W0 + 2, -H - 1), (W0 + 2, H + 1), (-W0 - 2, H + 1)])]
     for k in range(8): R.prints[f'in{k}'] = (inside(k), (230, 146))
     R.prints['pane'] = (panes(), (32, 200)); sk = Image.new('RGB', (128, 32), '#bfe0f4'); d = ImageDraw.Draw(sk); [d.ellipse([x, y, x + 30, y + 12], fill='#eaf5fb') for x, y in ((8, 4), (50, 16), (88, 6))]; R.prints['sky'] = (sk.filter(ImageFilter.GaussianBlur(4)), (128, 32))
-    # the floor: long slabs of pale marble
-    zs = np.linspace(-43, 43, 30); out = [(w(z) + 1.4, z) for z in zs]; R.poly(out + [(-x, z) for x, z in out[::-1]], 0, 'terrazzo', '#f3f6f7'); R.solid(0, -.4, 0, 2 * W0, .4, 2 * H, 0, 'stone'); [R.quad((-w(z) - .6, .003, z + .02), (w(z) + .6, .003, z + .02), (w(z) + .6, .003, z - .02), (-w(z) - .6, .003, z - .02), 'marble', '#b4bab8') for z in np.arange(-34, 34.5, 4)]
+    # the floor: pale marble (the picture has the slabs in it, so no joints of our own: they would cut across them)
+    zs = np.linspace(-43, 43, 30); out = [(w(z) + 1.4, z) for z in zs]; R.poly(out + [(-x, z) for x, z in out[::-1]], 0, 'marble', '#f3f0ea'); R.solid(0, -.4, 0, 2 * W0, .4, 2 * H, 0, 'stone')
     [post(R, s, z) for s in (-1, 1) for z in np.linspace(-H + 1.1, H - 1.1, NP)[7:-7]]; gallery(R); shell(R)
     cuts = [(-36, -25), (-25, -12), (-12, 0), (0, 12), (12, 25), (25, 36)]
     for s in (-1, 1): [shop(R, s, a, b, (0 if s > 0 and i == 3 else 1 + (i * 3 + (s > 0) * 2) % 7), 0) for i, (a, b) in enumerate(cuts)]; [shop(R, s, a, b, 1 + (i * 5 + (s > 0) * 3 + 2) % 7, 1) for i, (a, b) in enumerate(cuts)]
     for s in (-1, 1):   # what closes the ends behind the last shops, and light along both storeys
         for e in (-1, 1):
-            face(R, [(s * x, y, e * 36.02) for x, y in ((w(36) - .2, 0), (w(36) + 3.8, 0), (w(36) + 3.8, Y2 + .6), (w(36) - .2, Y2 + .6))], (0, 3, 0))
-            for a, b, y0, y1, o in ((36, 39, 0, Y1, .3), (39, 42.1, 0, Y1, .3), (36, 40, Y1, Y2 + .7, 1.4), (40, 44, Y1, Y2 + .7, 1.4), (44, 48.7, Y1, Y2 + .7, 1.4)): face(R, [(s * (w(a) + o), y0, e * a), (s * (w(b) + o), y0, e * b), (s * (w(b) + o), y1, e * b), (s * (w(a) + o), y1, e * a)], (0, 6, e * 30))
-            face(R, [(s * (w(36) + .2), Y1 + .01, e * 36), (s * (w(36) + 1.5), Y1 + .01, e * 36), (s * (w(48.7) + 1.5), Y1 + .01, e * 48.7), (s * (w(48.7) + .2), Y1 + .01, e * 48.7)], (0, 40, e * 42), 'terrazzo', '#e4e7e4'); R.solid(s * (w(39) + .5), 0, e * 39, .3, 5, 7, 0, 'stone'); R.solid(s * (w(42) + .5), Y1, e * 42, .4, 4, 13, -s * e * .32, 'stone')
+            R.solid(s * (w(36) + 1.8), 0, e * 36.12, 4, Y1 - .05, .2, 0, 'stone'); R.solid(s * (w(36) + 2.46), Y1, e * 36.12, 2.68, 6, .2, 0, 'stone')
+            [face(R, [(s * (w(36) + x), y, e * 36.02) for x, y in ((x0, y0), (3.8, y0), (3.8, y1), (x0, y1))], (0, 3, 0)) for x0, y0, y1 in ((-.2, 0, Y1 - .01), (1.12, Y1, Y2 + .6))]
+            for a, b, y0, y1, o in ((36, 39, 0, Y1, .3), (39, 42.1, 0, Y1, .3), (36, 40, Y1, Y2 + .7, 1.12), (40, 44, Y1, Y2 + .7, 1.12), (44, 48.7, Y1, Y2 + .7, 1.12)): face(R, [(s * (w(a) + o), y0, e * a), (s * (w(b) + o), y0, e * b), (s * (w(b) + o), y1, e * b), (s * (w(a) + o), y1, e * a)], (0, 6, e * 30))
+            for a, b in ((ZB, 40), (40, 44), (44, 48.7)): face(R, [(s * (w(a) + .1), Y1 + .01, e * a), (s * (w(a) + 1.42), Y1 + .01, e * a), (s * (w(b) + 1.42), Y1 + .01, e * b), (s * (w(b) + .1), Y1 + .01, e * b)], (0, 40, e * 42), 'terrazzo', '#e4e7e4')
+            for a, b in ((36, 40), (40, 44), (44, 48.7)): R.solid(s * ((w(a) + w(b)) / 2 + 1.28), Y1, e * (a + b) / 2, .3, 6, math.hypot(b - a, w(b) - w(a)) + .1, math.atan2(s * (w(b) - w(a)), e * (b - a)), 'stone')
+            R.solid(s * (w(39) + .5), 0, e * 39, .3, 5, 7, 0, 'stone')
         for z in np.arange(-33, 34, 5.5): R.spot((s * (w(z) - .2), Y1 - .6, z), (-s * .15, -1, 0), 6.5, '#ffe9c8', 78, .7, .1, 'A' if int(z) % 2 else 'B'); R.spot((s * (w(z) + 1.8), Y2 + .1, z), (0, -1, 0), 4.5, '#ffe9c8', 78, .7, .1); R.spot((s * (w(z) + .4), Y2 + .4, z), (-s * .25, 1, 0), 15, '#fff4e4', 48, .7, .1, 'B' if int(z) % 2 else 'A')
-        for a, b in ((-36, -25), (-25, -12), (-12, 0), (0, 12), (12, 25), (25, 36)): L = math.hypot(b - a, w(b) - w(a)); R.solid(s * ((w(a) + w(b)) / 2 + 1.5), 0, (a + b) / 2, .3, 5, L, -s * math.atan2(w(b) - w(a), b - a) * -1, 'stone')
+        for a, b in ((-36, -25), (-25, -12), (-12, 0), (0, 12), (12, 25), (25, 36)): L = math.hypot(b - a, w(b) - w(a)); R.solid(s * ((w(a) + w(b)) / 2 + 1.5), 0, (a + b) / 2, .3, 5, L, -s * math.atan2(w(b) - w(a), b - a) * -1, 'stone'); R.solid(s * ((w(a) + w(b)) / 2 + 3.8), Y1, (a + b) / 2, .3, Y2 - Y1, L, s * math.atan2(w(b) - w(a), b - a), 'stone')   # the shop fronts of both floors
     balcony(R, -1); balcony(R, 1); cart(R); benches(R); cases(R)
     for n_, x, y, z, q in (('front', 0, Y1, -47.2, 0), ('mouth', 0, Y1, -36.5, 0), ('west', 0, Y1, 47.2, PI), ('trains', 0, 0, 40.6, 0), ('look', 0, Y1, -33.4, 0), ('floor', 0, 0, -20, 0), ('middle', 0, 0, 0, 0), ('clerk', 11.4, 0, 4.9, -PI / 2), ('counter', 3.4, 0, -3.7, PI), ('barista', 3.4, 0, -6.0, 0), ('bench', -4.5, 0, 8.1, PI), ('end', 0, 0, 30, 0)): R.point(n_, x, y, z, q)
     return R

@@ -6,6 +6,8 @@
  *        hi: finer edges (off on phones)    glow: the round glow picture    arena(material): adds the arena's light
  *        (skyline.js) to a material, so a fighter takes on the neon it stands next to
  *   F.fighter(look, wear)      a jointed block figure: { root, legs, arms, head, torso, gunHolder, hold(type), bend(l, r), redo(look, wear), free() }
+ *        F.fighter(look, wear, false, true): everything but the shapes and the clothes, which come a part at a time from step(), or all at once from build() (a match
+ *        starts with ten of them, so index.html makes a part or two a frame); until then it stands there unseen
  *   F.gun(def, rarity, { skin, show })   a gun: a group with userData.muzzle (and userData.spinner on a minigun)
  *   F.hands(look, type, wear)  the player's own two arms, as they hold a gun of this type on screen
  *   F.flag(colour), F.core()   the capture-the-flag flag and the storm core
@@ -255,35 +257,51 @@ window.BSFighters = function (X) {
   // =====================================================================
   //  A fighter
   // =====================================================================
-  function fighter(look, wear, show) {
+  function fighter(look, wear, show, later) {
     const root = new THREE.Group(), torso = new THREE.Group(), head = new THREE.Group(), legs = [], arms = [], gunHolder = new THREE.Group();
     torso.position.y = 0.8; root.add(torso); head.position.y = 0.8; torso.add(head);
     for (const s of [-1, 1]) { const p = new THREE.Group(); p.position.set(0.16 * s, 0.8, 0); root.add(p); legs.push(p); const a = new THREE.Group(); a.position.set(0.43 * s, 0.7, 0); torso.add(a); arms.push(a); }
     gunHolder.position.set(...HAND); gunHolder.rotation.x = -PI / 2; arms[1].add(gunHolder);
-    const mat = show ? make({ rim: 0.3, keep: true, map: null, more: {} }, false) : make({ rim: 0.5, rimColor: '#a8b8ff', env: 0.55 }, true);
-    const M = { body: new THREE.Mesh(undefined, mat), head: new THREE.Mesh(undefined, mat), l: new THREE.Mesh(undefined, mat), r: new THREE.Mesh(undefined, mat), a: new THREE.Mesh(undefined, mat), b: new THREE.Mesh(undefined, mat) };
-    torso.add(M.body); head.add(M.head); legs[0].add(M.l); legs[1].add(M.r); arms[0].add(M.a); arms[1].add(M.b); for (const k in M) M[k].userData.char = true;
-    let L = look, W = wear, kind = '', type = 'ar';
+    const skin = () => show ? make({ rim: 0.3, keep: true, map: null, more: {} }, false) : make({ rim: 0.5, rimColor: '#a8b8ff', env: 0.55 }, true);
+    // the legs have a material of their own: they bend (a morph) and nothing else does, and one material that goes back and forth between
+    // the two makes three.js work out its shader again for every mesh of every frame
+    const mat = skin(), matL = skin();
+    const M = { body: new THREE.Mesh(undefined, mat), head: new THREE.Mesh(undefined, mat), l: new THREE.Mesh(undefined, matL), r: new THREE.Mesh(undefined, matL), a: new THREE.Mesh(undefined, mat), b: new THREE.Mesh(undefined, mat) };
+    torso.add(M.body); head.add(M.head); legs[0].add(M.l); legs[1].add(M.r); arms[0].add(M.a); arms[1].add(M.b); for (const k in M) { M[k].userData.char = true; M[k].visible = false; }
+    let L = look, W = wear, kind = '', type = 'ar', built = false; const held = new Map();   // held: the left arm for each kind of gun carried lately, so changing guns makes nothing new
     // each part keeps the way to make it: fine for near by, and plain, made the first time this fighter is seen from far off
     const made = {}, O = () => W && W.outfit; let far = false;
-    const pick = (k) => { const e = made[k]; M[k].geometry = far && hi ? e.plain || (e.plain = plain(e.fn)) : e.fine || (e.fine = e.fn()); }, drop = (k) => { const e = made[k]; if (e) { if (e.fine) e.fine.dispose(); if (e.plain) e.plain.dispose(); } }, put = (k, fn) => { drop(k); made[k] = { fn }; pick(k); };
+    const pick = (k) => { const e = made[k]; M[k].geometry = far && hi ? e.plain || (e.plain = plain(e.fn)) : e.fine || (e.fine = e.fn()); }, scrap = (e) => { if (e.fine) e.fine.dispose(); if (e.plain) e.plain.dispose(); }, drop = (k) => { if (made[k]) scrap(made[k]); }, put = (k, fn) => { drop(k); made[k] = { fn }; pick(k); };
+    const letGo = () => { if (made.a && ![...held.values()].includes(made.a)) scrap(made.a); for (const e of held.values()) scrap(e); held.clear(); made.a = null; };
     const leftTo = (t) => { const h = HOLD[t] || HOLD.ar; return [0.86 + HAND[0] + h[0] * GS - 0.02, HAND[1] + h[2] * GS, HAND[2] - h[1] * GS]; };   // from the right arm's space to the left one's
+    const leg = (k, i) => { put(k, () => kneeMorph(MK.join(legParts(L, i, O())))); M[k].updateMorphTargets(); }; let at = 0;
+    const parts = [
+      () => { if (mat.map) mat.map.dispose(); mat.map = matL.map = atlas(L, W); mat.needsUpdate = matL.needsUpdate = true; },
+      () => put('body', () => MK.join(torsoParts(L, O()))), () => put('head', () => MK.join(headParts(L, W))), () => leg('l', -1), () => leg('r', 1),
+      () => put('b', () => MK.join(arm(L, 1, [HAND[0], HAND[1] + 0.03 * GS, HAND[2] + 0.065 * GS], O())))
+    ];
     const api = {
       root, legs, arms, head, torso, gunHolder, mat,
       // the left hand moves to where this kind of gun is held
-      hold(t) { const k = t === 'pistol' || t === 'blaster' ? 'two' : String((HOLD[t] || HOLD.ar)); if (k === kind) return; kind = k; type = t; put('a', () => MK.join(arm(L, -1, leftTo(t), O()))); },
-      rest() { kind = 'rest'; put('a', () => MK.join(arm(L, -1, [-0.05, -0.64, -0.1], O()))); put('b', () => MK.join(arm(L, 1, [0.05, -0.64, -0.1], O()))); },   // hands by the sides, for pictures
-      distant(v) { if (v === far) return; far = v; for (const k in M) pick(k); },   // seen from a long way off: fewer triangles
-      bend(l, r) { for (const [m, v] of [[M.l, l], [M.r, r]]) if (m.morphTargetInfluences) m.morphTargetInfluences[0] = v; },
-      redo(l, w) {
-        L = l; W = w; if (mat.map) mat.map.dispose(); mat.map = atlas(L, W); mat.needsUpdate = true;
-        put('body', () => MK.join(torsoParts(L, O()))); put('head', () => MK.join(headParts(L, W)));
-        ['l', 'r'].forEach((k, i) => { put(k, () => kneeMorph(MK.join(legParts(L, i ? 1 : -1, O())))); M[k].updateMorphTargets(); });
-        const g = HAND; put('b', () => MK.join(arm(L, 1, [g[0], g[1] + 0.03 * GS, g[2] + 0.065 * GS], O()))); kind = ''; api.hold(type);
+      hold(t) {
+        const k = t === 'pistol' || t === 'blaster' ? 'two' : String((HOLD[t] || HOLD.ar)); if (k === kind) return; type = t; if (!built) return; kind = k;
+        let e = held.get(k); held.delete(k); if (!e) e = { fn: () => MK.join(arm(L, -1, leftTo(t), O())) }; if (made.a && !held.size) scrap(made.a); held.set(k, e); made.a = e; pick('a');
+        if (held.size > 4) { const [old, x] = held.entries().next().value; held.delete(old); scrap(x); }
       },
-      free() { for (const k in M) drop(k); if (mat.map) mat.map.dispose(); mat.dispose(); }
+      rest() { kind = 'rest'; letGo(); put('a', () => MK.join(arm(L, -1, [-0.05, -0.64, -0.1], O()))); put('b', () => MK.join(arm(L, 1, [0.05, -0.64, -0.1], O()))); },   // hands by the sides, for pictures
+      distant(v) { if (v === far) return; far = v; if (built) for (const k in M) pick(k); },   // seen from a long way off: fewer triangles
+      bend(l, r) { const a = M.l.morphTargetInfluences, b = M.r.morphTargetInfluences; if (a) a[0] = l; if (b) b[0] = r; },
+      get built() { return built; },
+      // one more part of a fighter that was asked for `later`; true once it is whole, and only then is it drawn
+      step() {
+        if (built) return true; if (at < parts.length) { parts[at++](); return false; }
+        built = true; for (const k in M) { M[k].visible = true; if (made[k]) pick(k); } kind = ''; api.hold(type); return true;
+      },
+      build() { while (!api.step()); },
+      redo(l, w) { L = l; W = w; at = 0; if (!built) return; letGo(); for (const f of parts) f(); kind = ''; api.hold(type); },
+      free() { letGo(); for (const k in M) drop(k); if (mat.map) mat.map.dispose(); mat.dispose(); matL.dispose(); }
     };
-    api.redo(look, wear); return api;
+    if (!later) api.build(); return api;
   }
 
   // =====================================================================
@@ -434,6 +452,13 @@ window.BSFighters = function (X) {
       fragmentShader: 'varying vec3 vN, vV; varying float vY; uniform float uT; void main(){ float f = abs(dot(normalize(vN), normalize(vV))); float a = (0.1 + 0.5 * f * f) * exp(-vY * 0.045) * (0.8 + 0.2 * sin(vY * 1.6 - uT * 9.0)); gl_FragColor = vec4(vec3(1.0, 0.76, 0.2) * a, 1.0); }' })); beam.position.y = 30; g.add(beam);
     return { group: g, cube, rings: [r1, r2] };
   }
+  // one small piece in each material a match uses, so index.html can have the shaders made ready while the menu is up
+  function warm() {
+    const g = new THREE.Group(), f = fighter({ skin: '#ffffff', hair: '#000000', shirt: '#ffffff', shirt2: '#ffffff', pants: '#ffffff', shoes: '#ffffff', eyes: '#000000', gear: 0, gearColor: '#ffffff', shirtStyle: 0 }, null, false, true), dot = document.createElement('canvas'); dot.width = dot.height = 1;
+    const bit = () => { const b = paint(MK.cube(0.01, 0.01, 0.01, 0), '#ffffff', CLOTH); b.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(48), 2)); return MK.join([b]); }, map = new THREE.CanvasTexture(dot); map.colorSpace = THREE.SRGBColorSpace;
+    f.legs.concat(f.torso).forEach((o, i) => { const m = o.children.find((x) => x.isMesh); m.material.map = map; m.geometry = i < 2 ? kneeMorph(bit()) : bit(); m.updateMorphTargets(); g.add(m); });
+    const b = paint(MK.cube(0.01, 0.01, 0.01, 0), '#ffffff', CLOTH); g.add(new THREE.Mesh(b, gunGame)); const own = new THREE.Mesh(b, gunShow); return { group: g, own };
+  }
   function face(look, size, patch) { const c = cv(size, size); drawFace(c.getContext('2d'), size, look, patch); return c; }
-  return { fighter, gun, hands, flag, core, face, GS, time: flagT, gunShow, HOLD };
+  return { fighter, gun, hands, flag, core, face, warm, GS, time: flagT, gunShow, HOLD };
 };

@@ -35,6 +35,10 @@ creme brulee
 octopus
 cheese
 --- 30
+Dessert
+Potatoes
+Vegetables
+Roast beef
 
 [gem]
 foie gras
@@ -45,3 +49,29 @@ croquembouche
 jordan almonds
 coq au vin
 amuse-bouche
+
+[drop]
+body sushi
+
+[add]
+Roast beef
+Pork belly
+Potatoes|potato
+Dauphinoise potatoes|dauphinoise
+Roast potatoes|roasties
+Vegetables|veg|veggies
+Dessert|pudding
+Strawberries
+Pheasant
+Cod
+Turbot
+Stuffed chicken
+Olives
+Roast dinner|sunday roast
+Trifle
+Sticky toffee pudding
+Melon
+steak|fillet steak
+duck confit|confit
+chicken|chicken breast
+shrimp|Prawn cocktail

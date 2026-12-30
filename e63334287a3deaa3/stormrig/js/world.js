@@ -32,7 +32,7 @@
     return gx >= GX0 && gz >= GZ0 && gx < GX0 + GW && gz < GZ0 + GH ? (gz - GZ0) * GW + (gx - GX0) : -1;
   }
   W.reset = function (bounds) {
-    W.boxes = []; W.bounds = bounds;   // {x0, z0, x1, z1}
+    W.boxes = []; W.deep = null; W.road = false; W.bounds = bounds;   // {x0, z0, x1, z1}
     GX0 = Math.floor(bounds.x0 / CELL) - 2; GZ0 = Math.floor(bounds.z0 / CELL) - 2;
     GW = Math.ceil(bounds.x1 / CELL) + 2 - GX0; GH = Math.ceil(bounds.z1 / CELL) + 2 - GZ0;
     GRID = new Array(GW * GH);
@@ -41,8 +41,8 @@
       get: function (t, k) { var i = keyIdx(k); return i < 0 ? undefined : GRID[i]; },
       set: function (t, k, v) { var i = keyIdx(k); if (i >= 0) GRID[i] = v; return true; }
     });
-    W.hf = null; W.coverPts = []; W.coverGrid = {}; W.nav = null; W.water = -1e9; W.zones = [];
-    W._q = 0; W.cave = null; W.vols = [];
+    W.hf = null; W.coverPts = []; W.coverGrid = {}; W.nav = null; W.water = -1e9; W.zones = []; W.floors = null;
+    W._q = 0; W.cave = null; W.vols = []; W.skin = null;
   };
 
   // ------------------------------------------------------------------ boxes
@@ -90,6 +90,27 @@
   };
 
   // ------------------------------------------------------------------ terrain heightfield
+  // Cobbles that are drawn over ground which is lower than they are (the coast's height map is coarse and is kept down round the
+  // streets, and the boxes under them leave wedges): the drawn triangles themselves are floor. `t` is nine numbers a triangle.
+  var FC = 4, FL = function (i, k) { return (i + 8192) * 16384 + k + 8192; };
+  W.setFloors = function (t, land) {
+    W.floors = null; if (!t || !t.length) return; var g = new Map(), a, v, rock = t.length;
+    if (land) {   // the drawn hill, where it stands clear of the height map: anywhere else that already holds you
+      var keep = [], B = W.bounds; for (a = 0; a < land.length; a += 9) if (land[a] > B.x0 && land[a] < B.x1 && land[a + 2] > B.z0 && land[a + 2] < B.z1) for (v = a; v < a + 9; v += 3) if (land[v + 1] > W.terrainH(land[v], land[v + 2]) + .35) { for (v = a; v < a + 9; v++) keep.push(land[v]); break; }
+      var all = new Float32Array(rock + keep.length); all.set(t); all.set(keep, rock); t = all;
+    }
+    for (a = 0; a < t.length; a += 9) for (var i = Math.floor(Math.min(t[a], t[a + 3], t[a + 6]) / FC); i <= Math.floor(Math.max(t[a], t[a + 3], t[a + 6]) / FC); i++) for (var k = Math.floor(Math.min(t[a + 2], t[a + 5], t[a + 8]) / FC); k <= Math.floor(Math.max(t[a + 2], t[a + 5], t[a + 8]) / FC); k++) { var key = FL(i, k), l = g.get(key); if (!l) g.set(key, l = []); l.push(a); }
+    W.floors = { t: t, g: g, rock: rock, hit: 0 };   // (the cobbles first, the rock from `rock` on; `hit`: where the last answer was)
+  };
+  function floorAt(x, z, top) {   // the highest of them at (x, z) that is not above `top`
+    var F = W.floors, l = F.g.get(FL(Math.floor(x / FC), Math.floor(z / FC))), best = -1e9; if (!l) return best;
+    for (var n = 0; n < l.length; n++) {
+      var t = F.t, a = l[n], d = (t[a + 5] - t[a + 8]) * (t[a] - t[a + 6]) + (t[a + 6] - t[a + 3]) * (t[a + 2] - t[a + 8]); if (!d) continue;
+      var p = ((t[a + 5] - t[a + 8]) * (x - t[a + 6]) + (t[a + 6] - t[a + 3]) * (z - t[a + 8])) / d, q = ((t[a + 8] - t[a + 2]) * (x - t[a + 6]) + (t[a] - t[a + 6]) * (z - t[a + 8])) / d, r = 1 - p - q; if (p < -1e-4 || q < -1e-4 || r < -1e-4) continue;
+      var y = p * t[a + 1] + q * t[a + 4] + r * t[a + 7]; if (y > best && y <= top) { best = y; F.hit = a; }
+    }
+    return best;
+  }
   W.setTerrain = function (hf) { W.hf = hf; };   // {x0, z0, cell, nx, nz, h: Float32Array}
   W.terrainH = function (x, z) {
     var hf = W.hf; if (!hf) return 0;
@@ -117,6 +138,26 @@
   var _gRing = [], _gI = 0;
   for (var _gk = 0; _gk < 64; _gk++) _gRing.push(new GroundHit());
   var _nb = [], _l = { x: 0, z: 0 }, _w = { x: 0, z: 0 }; _nb._raw = true;
+  // the raised paving round the harbour square is drawn but is not in what stops you: a man there is drawn that much higher (foes.js, chars.js);
+  // where he is, what he collides with and how he aims are as before. [x0, x1, z0, z1, rise]
+  var PAVED = [[414.92, 416.3, 730.52, 752.1, .13], [455.72, 457.1, 730.02, 752.1, .13], [414.92, 430.2, 750.72, 752.1, .13], [435.82, 457.1, 750.72, 752.1, .13], [377, 415, 717.05, 718.6, .1], [457, 486, 717.05, 718.6, .1]];
+  W.paved = function (x, z, y) { if (y < 3.1 || y > 3.32) return 0; for (var i = 0; i < PAVED.length; i++) { var q = PAVED[i]; if (x >= q[0] && x <= q[1] && z >= q[2] && z <= q[3]) return q[4]; } return 0; };
+  // How far up (or down) to draw something whose soles are at (x, y, z), so that it stands on what is drawn there: the raised paving,
+  // and the rock of the hills, which is a finer shape than what stops you (W.skin, mat.js: the drawn rock's own height) and lies as much
+  // as 40 cm over it or under it. All of the difference at the ground and just over it, none 60 cm up, so nothing coming down jumps.
+  // Where he is, what he collides with and what hits him stay as they were. `stands` for somebody's own feet: on a slope what stops
+  // him can hold him a hand's breadth clear of the ground, and he is drawn down onto it too (a joint of a fallen man is not).
+  W.rise = function (x, y, z, stands) {
+    var r = 0, i, q, d;
+    if (y >= 3.1 && y <= 3.85) { for (i = 0; i < PAVED.length; i++) { q = PAVED[i]; d = Math.hypot(Math.max(q[0] - x, 0, x - q[1]), Math.max(q[2] - z, 0, z - q[3])); if (d < .2) r = Math.max(r, q[4] * (1 - d / .2)); } r *= M.sat(1 - (y - 3.25) / .6); }
+    if (!W.skin) return r;
+    var g = W.ground(x, z, y + .3, .25), gy = g.y, box = g.box || g.floor, k = M.sat(1 - (y - gy - .2) / .4); if (!k || y < gy - .7) return r;
+    var t = W.skin(x, z, gy - .9, gy + .9); if (t === null) return r;
+    d = t - (stands ? y : gy); if (box && d < 0) return r;   // (on a floor, rock under it is nothing to him)
+    d *= k * M.sat((.85 - Math.abs(d)) / .3); return Math.abs(d) > Math.abs(r) ? d : r;
+  };
+  // (the drawn rock has ledges that what you stand on does not: a figure walking over one takes it in a few frames, not at once)
+  W.riseTo = function (was, x, y, z, dt) { var r = W.rise(x, y, z, true); return was == null || Math.abs(r - was) > .6 ? r : M.damp(was, r, 18, dt); };
   W.ground = function (x, z, yRef, step, out) {
     if (!out) { out = _gRing[_gI]; _gI = (_gI + 1) & 63; }
     step = step == null ? TUN.stepUp : step;
@@ -128,10 +169,12 @@
       var top = topAt(b, _l.z);
       if (top <= yRef + step && top > best) { best = top; bb = b; }
     }
+    var onF = false; if (W.floors) { var fy = floorAt(x, z, yRef + step); if (fy > best) { best = fy; bb = null; onF = true; } }
     // the top of a carved rock is ground too
     var vm = null, y0 = Math.min(yRef + step, 110), vh = W.vols.length && y0 > best + 0.25 ? volRay(x, y0, z, 0, -1, 0, y0 - best) : null;
-    if (vh) { best = y0 - vh.t; bb = null; vm = vh.ny > 0.8 && best > 7 ? 'grass' : 'stone'; }
-    out.y = best; out.box = bb; out.water = best < W.water;
+    if (vh) { best = y0 - vh.t; bb = null; vm = vh.ny > 0.8 && best > 7 ? 'grass' : 'stone'; onF = false; }
+    if (onF) vm = W.floors.hit < W.floors.rock ? 'stone' : best > 7 ? 'grass' : 'stone';
+    out.y = best; out.box = bb; out.floor = onF; out.water = best < W.water;
     if (out instanceof GroundHit) { out._x = x; out._z = z; out._m = vm; }
     else out.mat = vm || (bb ? bb.mat : (W.surfaceMat ? W.surfaceMat(x, z) : 'dirt'));
     return out;
@@ -266,7 +309,7 @@
     }
     // terrain: adaptive march, then bisection
     var tt0 = 0, prevT = 0, hitT = -1, ch = null;
-    if (W.cave) { ch = caveRay(ox, oy, oz, dx, dy, dz, bt); if (ch) { bt = ch.t; bb = null; } }
+    if (W.cave) { ch = caveRay(ox, oy, oz, dx, dy, dz, bt, opts && opts.into || 0); if (ch) { bt = ch.t; bb = null; } }
     else while (tt0 < bt) {
       var yy = oy + dy * tt0, hh = W.terrainH(ox + dx * tt0, oz + dz * tt0);
       if (yy < hh) { hitT = tt0; break; }
@@ -305,7 +348,7 @@
     var h = W.ray(ax, ay, az, dx / L, dy / L, dz / L, L - 0.05, { noWater: true, skip: skipSoft });
     return !h;
   };
-  function skipSoft(b) { return b.see; }   // see-through boxes (railings, foliage) don't block sight
+  function skipSoft(b) { return b.see || b.lattice; }   // see-through boxes (railings, foliage, the ironwork of the storm masts) don't block sight
 
   // ------------------------------------------------------------------ navigation grid (1 m cells) + A*
   var NAV_RISE = 0.72;   // m between neighbouring cells that can still be walked: stepped lanes and stairs climb about 0.6 per metre
@@ -393,25 +436,25 @@
     return y == null ? -1 : W.navSnap(x, z, maxR);
   };
   // A* on the grid; returns [{x,z,y}, ...] smoothed with line-of-walk checks, or null
-  var heap = [], gScore = null, came = null, closedS = null, stampA = 0;
-  W.path = function (ax, az, bx, bz, maxNodes, ay) {
-    var N = W.nav; if (!N) return null;
+  var hf = new Float64Array(4096), hc = new Int32Array(4096), hn = 0, gScore = null, came = null, closedS = null, seenS = null, stampA = 0;
+  function push(c, f) { if (hn === hf.length) { var a = hf, b = hc; hf = new Float64Array(hn * 2); hf.set(a); hc = new Int32Array(hn * 2); hc.set(b); } var i = hn++; while (i > 0) { var p = (i - 1) >> 1; if (hf[p] <= f) break; hf[i] = hf[p]; hc[i] = hc[p]; i = p; } hf[i] = f; hc[i] = c; }
+  function pop() { var top = hc[0], f = hf[--hn], c = hc[hn], i = 0; for (;;) { var m = 2 * i + 1; if (m >= hn) break; if (m + 1 < hn && hf[m + 1] < hf[m]) m++; if (hf[m] >= f) break; hf[i] = hf[m]; hc[i] = hc[m]; i = m; } hf[i] = f; hc[i] = c; return top; }
+  var DX = [1, -1, 0, 0, 1, 1, -1, -1], DZ = [0, 0, 1, -1, 1, -1, 1, -1], DC = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
+  // wide (metres): keep that far from walls, edges and water where there is room for it. The way shown to the player is asked for like that; the people know their way
+  W.path = function (ax, az, bx, bz, maxNodes, ay, wide) {
+    var N = W.nav; if (!N) return null; var room = wide ? N.room || (N.room = elbow(N)) : null;
     var s = W.navSnap(ax, az, 4, ay), g = W.navSnap(bx, bz, 8);
     if (s < 0 || g < 0) return null;
     var n = N.nx * N.nz;
-    if (!gScore || gScore.length !== n) { gScore = new Float32Array(n); came = new Int32Array(n); closedS = new Uint32Array(n); }
+    if (!gScore || gScore.length !== n) { gScore = new Float32Array(n); came = new Int32Array(n); closedS = new Uint32Array(n); seenS = new Uint32Array(n); stampA = 0; }
     stampA++;
     var gx = g % N.nx, gz = (g / N.nx) | 0;
-    heap.length = 0;
+    hn = 0;
     function hfun(c) { var x = c % N.nx, z = (c / N.nx) | 0, dx = Math.abs(x - gx), dz = Math.abs(z - gz); return (dx + dz) + (1.414 - 2) * Math.min(dx, dz); }
-    function push(c, f) { heap.push([f, c]); var i = heap.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } }
-    function pop() { var top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m; } } return top; }
-    var visit = new Map();
-    gScore[s] = 0; visit.set(s, stampA); came[s] = -1; push(s, hfun(s));
+    gScore[s] = 0; seenS[s] = stampA; came[s] = -1; push(s, hfun(s));
     var expanded = 0, found = false, max = maxNodes || 9000;
-    var DX = [1, -1, 0, 0, 1, 1, -1, -1], DZ = [0, 0, 1, -1, 1, -1, 1, -1], DC = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
-    while (heap.length && expanded < max) {
-      var cur = pop()[1];
+    while (hn && expanded < max) {
+      var cur = pop();
       if (closedS[cur] === stampA) continue;
       closedS[cur] = stampA; expanded++;
       if (cur === g) { found = true; break; }
@@ -421,9 +464,9 @@
         var nc = z * N.nx + x; if (!N.ok[nc] || closedS[nc] === stampA) continue;
         if (!riseOk(cur, nc) || !edgeOk(cur, nc, k)) continue;
         if (k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx])) continue;   // no corner cutting
-        var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5;
-        if (visit.get(nc) === stampA && ng >= gScore[nc]) continue;
-        visit.set(nc, stampA); gScore[nc] = ng; came[nc] = cur; push(nc, ng + hfun(nc) * 1.05);
+        var ng = gScore[cur] + DC[k] * (room && room[nc] < wide ? 1 + 3 * (1 - room[nc] / wide) : 1) + Math.max(0, N.h[nc] - ch) * 0.5;
+        if (seenS[nc] === stampA && ng >= gScore[nc]) continue;
+        seenS[nc] = stampA; gScore[nc] = ng; came[nc] = cur; push(nc, ng + hfun(nc) * 1.05);
       }
     }
     if (!found) return null;
@@ -433,12 +476,25 @@
     var out = [], last = 0;
     out.push(cellPt(cells[0]));
     for (var i = 2; i < cells.length; i++) {
-      if (!walkLine(cells[last], cells[i])) { last = i - 1; out.push(cellPt(cells[last])); }
+      if (!walkLine(cells[last], cells[i]) || room && !roomy(cells, last, i, room, wide)) { last = i - 1; out.push(cellPt(cells[last])); }
     }
     out.push(cellPt(cells[cells.length - 1]));
     out.snapped = s !== W.navCell(ax, az);   // the walker's own cell was too near a wall: walk to out[0] first (it was skipped, and the walk from where they stood to out[1] could cut through the end of a balustrade)
     return out;
   };
+  // How far it is from the middle of every cell to the nearest place nobody can stand on, or to a ledge: metres, up to three
+  function elbow(N) {
+    var nx = N.nx, nz = N.nz, r = new Float32Array(nx * nz), s = N.cell, d = s * 1.414, i, j, c; for (c = 0; c < r.length; c++) r[c] = N.ok[c] ? 3 : 0;
+    for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) { c = j * nx + i; if (!N.ok[c]) continue; if (i + 1 < nx && N.ok[c + 1] && !riseOk(c, c + 1)) r[c] = r[c + 1] = Math.min(r[c], s * .5); if (j + 1 < nz && N.ok[c + nx] && !riseOk(c, c + nx)) { r[c] = Math.min(r[c], s * .5); r[c + nx] = s * .5; } }
+    for (j = 0; j < nz; j++) for (i = 0; i < nx; i++) { c = j * nx + i; if (i) r[c] = Math.min(r[c], r[c - 1] + s); if (j) { r[c] = Math.min(r[c], r[c - nx] + s); if (i) r[c] = Math.min(r[c], r[c - nx - 1] + d); if (i + 1 < nx) r[c] = Math.min(r[c], r[c - nx + 1] + d); } }
+    for (j = nz - 1; j >= 0; j--) for (i = nx - 1; i >= 0; i--) { c = j * nx + i; if (i + 1 < nx) r[c] = Math.min(r[c], r[c + 1] + s); if (j + 1 < nz) { r[c] = Math.min(r[c], r[c + nx] + s); if (i) r[c] = Math.min(r[c], r[c + nx - 1] + d); if (i + 1 < nx) r[c] = Math.min(r[c], r[c + nx + 1] + d); } }
+    return r;
+  }
+  // a straight cut from one cell of a way to a later one may not be any tighter than the way itself was in between
+  function roomy(cells, a, b, room, wide) {
+    var N = W.nav, least = wide, i; for (i = a; i <= b; i++) least = Math.min(least, room[cells[i]]); var p = cells[a], q = cells[b], x0 = p % N.nx, z0 = (p / N.nx) | 0, x1 = q % N.nx, z1 = (q / N.nx) | 0, n = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)) * 2);
+    for (i = 1; i < n; i++) if (room[Math.round(z0 + (z1 - z0) * i / n) * N.nx + Math.round(x0 + (x1 - x0) * i / n)] < least - .01) return false; return true;
+  }
   // a rise between neighbouring cells is fine on stairs (several small steps in a metre) but not at a ledge the walker
   // can't step onto (a slab edge on rising ground reads as a gentle slope in the cell heights): such edges are walked
   // once with the real mover (W.move, the player's radius and step) and the answer is cached per edge
@@ -539,10 +595,11 @@
     return hit;
   }
   var _ch = { t: 0, nx: 0, ny: 0, nz: 0 };
-  function caveRay(ox, oy, oz, dx, dy, dz, maxT) {
-    var t = 0, hl = Math.hypot(dx, dz), h = _ch;
+  // into: so many metres it may go on in the rock of a wall (the eye's way back in a tall hall: rock is only seen from inside). Not out into the next tunnel, though: there the way to the wall grows longer again
+  function caveRay(ox, oy, oz, dx, dy, dz, maxT, into) {
+    var t = 0, hl = Math.hypot(dx, dz), h = _ch, deep = 0;
     for (var k = 0; k < 140 && t < maxT; k++) {
-      var x = ox + dx * t, y = oy + dy * t, z = oz + dz * t, d = W.caveD(x, z), f = y - W.terrainH(x, z), c = W.ceiling(x, z) - y, m = Math.min(d, f, c);
+      var x = ox + dx * t, y = oy + dy * t, z = oz + dz * t, d = W.caveD(x, z), f = y - W.terrainH(x, z), c = into && d < .3 ? 99 : W.ceiling(x, z) - y, m; if (d < 0 && into) { if (d > deep + .1) into = -d; else deep = Math.min(deep, d); } d += into; m = Math.min(d, f, c);
       if (m < 0.02) {
         if (t <= 0.001) return null;
         h.t = t; h.nx = h.ny = h.nz = 0; if (m === f) h.ny = 1; else if (m === c) h.ny = -1; else { var gx = W.caveD(x + 0.2, z) - W.caveD(x - 0.2, z), gz = W.caveD(x, z + 0.2) - W.caveD(x, z - 0.2), l = Math.hypot(gx, gz) || 1; h.nx = gx / l; h.nz = gz / l; } return h;

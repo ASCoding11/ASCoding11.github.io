@@ -10,7 +10,8 @@ hoop, a jump shot timed by letting go at the top of the jump, dunks, blocks and 
 
 **Modes**: Vs Bot (four levels, Easy, Normal, Hard and Expert, with your win–loss record against each), 2 Players
 (P1 on A/D, W or Space to shoot, S to steal, Q to dash, E for Heat; P2 on the arrows (or J, L, I, K), U or / to
-dash, O or . for Heat; or two controllers, the first one P1; every key can be changed under Change keys) and
+dash, O or . for Heat; or two controllers through [controls.js](../site/controls.md), the first one P1, each picking their own
+baller; every key can be changed under Change keys) and
 Practice (no clock and no defender, the ball comes back after every shot, and a count of jump shots made in a row;
 layups and dunks don't count toward it), with a Free / Shootout switch on its card: **Shootout** (December 2026) is
 60 seconds of practice in which jump shots score 2 inside the arc and 3 behind it, layups and dunks score nothing,
@@ -196,7 +197,9 @@ adding up to 20 and then fits them to the limits. The creator fits on a screen w
 SE turned sideways (568 × 320; smaller buttons below 420 and 360 px tall); on short upright phones the panel
 scrolls. Every overlay keeps clear of a notch (`env(safe-area-inset-*)` on `.ov`). The pick grid shows eight across
 (four across on a narrow screen, eight on a short sideways one), heroes first with a HERO badge and a tint of their
-power's colour, and the selected hero's power is described in his slot; the online lobby picker shows four across
+power's colour, and the selected hero's power is described in his slot (for anyone else, his two best skills in
+words, `bestAt()`; a phone's cards have no skill bars). Where the cards do have bars, a line under them says what the
+short names stand for (`#statKey`). The online lobby picker shows four across
 (eight on a short sideways screen).
 
 **Street Tour** (December 2026; `TOURS`, `openTour()`, `#tour`): twelve stops through the six courts, each against a
@@ -326,9 +329,26 @@ with a local relay and a simulated network (60 ms + up to 20 ms each way): from 
 baller moving on its own screen went from about 500 ms to about 55 ms (about 1 s to 55 ms at 120 ms + up to 80 ms),
 the host sees the guest about 200 ms after the press (two trips through the relay), and the host sends about 10
 KB/s. Online, Esc opens the pause menu but the match runs on (Restart is hidden; Menu leaves the room); Rematch and
-Change ballers go back to the lobby. If the other player's node goes quiet for 8 s the match ends and the lobby says
-they left. If the host's tab is hidden, the match stops for both until it comes back. Online games don't count for
+Change ballers go back to the lobby. A hidden host tab keeps the match running on a timer, and the host lets go of the
+guest's keys when nothing has been heard for 1.5 s. Online games don't count for
 the record against bots or the Leaderboards.
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`NET.mate`, `G.me`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+first thing it writes to the room, because a guest who sees the host without the match goes back to the lobby. The
+possession that was on starts again with the same score and clock (`R.resume()`); a free throw that was due still comes,
+and a match that was already won, or whose clock had run out, ends. A shot in the air when the page goes is played out
+first, so one at the buzzer counts. The match stands still until the room has the host again and the guest is there too,
+so it also outlasts a guest whose connection drops during that reload. A guest on a page from before December 2026 may be
+in the lobby by then; a new match can start there. A guest can also give up just as the host is coming back and still
+has the match: a host who sees them in the room without it for 5 s (`OUT_MS`) goes to the lobby too. After 45 s (`WAIT_MS`), or at once when the other player leaves on
+purpose (`bye: 1` in their node just before it goes; a closed tab can't be told from a reload, so that one is waited
+for), you are back in the lobby. Somebody else who comes into the room meanwhile can't take a seat or touch the match,
+and is told the room is full. A page from before December 2026 still ends the match by itself after a few seconds, and
+sends no `bye`.
 
 **House rules online**: each node also carries `rv` (`RULES_V`, now 3); the host adds `to, one, make, foul` to `cf`
 and `m` only when the other player's node has 2 or more (`roomRules()`), so with a copy of the page from before them
@@ -350,7 +370,8 @@ rec: { easy, normal, hard, expert: [wins, losses] }, best, help, lastMode, pm, s
 }`, where `to` is 0 (timed) or 11, 15 or 21, `one`, `make`, `foul` and `tips` are switches and `tl` counts how often
 each tip has been followed (all added in December 2026; an older save loads with `to` 0, 1s and 2s and Make it take
 it off, Fouls on, and Tips off if it already has three games against bots), `pm` is the Practice switch (0 Free, 1
-Shootout) and `sbest` the best Shootout score, both added in December 2026; older saves without them load as 0;
+Shootout) and `sbest` the best Shootout score (saved with the basket that passes it, so leaving early keeps it), both
+added in December 2026; older saves without them load as 0;
 `c1`/`c2` of 9 means your own baller, 10 to 15 a hero), `rimshot:custom` (your own baller from Create player:
 `{ v: 1, made, n, sk, hr, hc, bd, kit, num, st: { spd, jmp, sht, hnd, def, phy } }`, the look fields being indexes
 into `MKL` in the page; added in December 2026), `rimshot:tour` (the Street Tour:
@@ -366,6 +387,9 @@ practice streak (10 or more).
 and HEAT (POWER for a hero); upright they sit in a band under the court, sideways in a column past the baseline.
 They are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone); online they
 work for either seat.
+The results (`#over`) put the score and the buttons left of the box score from 700 px wide, and from 560 px on a
+screen under 420 px tall, where the table is also tighter, so a small phone on its side shows Rematch and Menu with no
+scrolling (12 rows at 640 × 300, with free throws and fouls).
 
 **Looks** (`rimshot/locker.js`, the shared Locker, fetched only for someone who may see it): 60 pairs of shoes,
 jerseys, balls, courts, celebrations and accessories, drawn with `look2d.js` through the `LKS` hooks in `index.html`
@@ -388,3 +412,5 @@ its words are in `rimshot/es.js` (lang.js); the ballers' names stay as they are.
 the rooms fall back to Firebase had ended up inside the comment on the line above it, so if `colyseus.js`,
 `netrelay.js` or `netrelay-config.js` failed to load (a dropped request on bad Wi-Fi) Play in room failed outright;
 it is its own line again, and a two-window test with those three files blocked now joins and plays over Firebase.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the court doesn't shake and the full-screen arena flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

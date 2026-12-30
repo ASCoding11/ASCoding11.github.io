@@ -119,7 +119,7 @@ Cross pendant
 Star of David
 Hamsa
 Evil eye bracelet|evil eye necklace|nazar
-Saint medal|saint christopher medal|miraculous medal
+Saint medal|saint christopher medal|miraculous medal|st christopher|saint christopher
 Scapular
 Mezuzah pendant
 Om pendant
@@ -2916,3 +2916,4 @@ Ethnic bangle
 Ethnic anklet
 Ethnic cuff
 Ethnic brooch
+Sovereign ring|sovereign

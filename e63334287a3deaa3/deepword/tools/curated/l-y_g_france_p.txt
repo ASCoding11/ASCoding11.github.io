@@ -44,3 +44,52 @@ Chamonix
 Etretat
 Rocamadour
 Colmar
+
+[drop]
+dyle
+forets
+bouches de lelbe
+sambre et meuse
+zuyderzee
+mont tonnerre
+ourthe
+ems occidental
+bouches du weser
+deux nethes
+jemmape
+rhin et moselle
+apennins
+yssel superieur
+rome
+arno
+po
+bouches de la meuse
+bouches de lescaut
+bouches de lyssel
+ems superieur
+ems oriental
+meuse inferieure
+simplon
+lippe
+doire
+ombrone
+marengo
+genes
+stura
+sesia
+taro
+
+[add]
+South of France
+Val d'Isere
+Courchevel
+Gascony
+Roscoff
+D-Day beaches
+Millau Viaduct
+Moulin Rouge
+Boulogne-sur-Mer|Boulogne
+Dunkirk|Dunkerque
+Languedoc-Roussillon|Languedoc
+Saint-Malo|St Malo
+Verdon Gorge|Gorges du Verdon

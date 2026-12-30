@@ -1,7 +1,8 @@
 # Wet Paint credits
 
 Every outside asset in this game, where it came from and why it is free to use. Everything else (the characters, their
-clothes and movement, the building, furniture, posters, signs, icons and sounds) is made in code in `js/`.
+clothes and movement, the building, furniture, posters, signs, icons and sounds) is made in code in `js/`. The shape of the
+run is measured from a captured one (see Movement below).
 
 ## Paintings (`art/*.webp`)
 
@@ -156,3 +157,8 @@ reads, with sizes, frames and Spanish titles, is `js/works.js`: a new painting n
 
 **Baloo 2** (titles) by Ek Type and **Nunito** (everything else) by Vernon Adams, Cyreal and Jacques Le Bailly, both from
 Google Fonts under the SIL Open Font License 1.1.
+
+## Movement
+
+The run's arm swing, elbows and footwork (`RUN` in `js/figure.js`) are small tables measured from `Jog_Fwd_Loop` in the
+**Universal Animation Library** by Quaternius, https://quaternius.com/ (CC0), as it is in `../motionkit/` (`runGame`).

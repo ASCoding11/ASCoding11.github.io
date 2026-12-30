@@ -35,6 +35,12 @@ Lacoste
 Hot Topic
 Aeropostale
 --- 30
+Marks & Spencer
+JD Sports
+Primark
+Next
+New Look
+River Island
 
 [lure]
 Converse
@@ -53,3 +59,15 @@ J.Crew
 Gymboree
 Duluth Trading Company
 Life is Good
+
+[add]
+Topman
+F&F|f and f
+Monsoon
+Moss Bros
+Oasis
+Warehouse
+Trapstar
+Stone Island
+Marks & Spencer|m and s|m&s
+JD Sports|jd

@@ -127,8 +127,13 @@
 
   // ------------------------------------------------------------------ turned pieces
   var LAT = {};
-  // (on Low with little more than half the sides, and only the corners of the profile that show)
-  function lathe(name, P, n) { return LAT[name] || (LAT[name] = K.quiet(function () { return new T.LatheGeometry((B.lite ? plainer(P) : P).map(function (p) { return new T.Vector2(p[0], p[1]); }), B.lite ? Math.max(6, Math.round((n || 10) * 0.57)) : n || 10); })); }
+  // (on Low with little more than half the sides, and only the corners of the profile that show. Kept by name AND profile: two
+  // pieces that share a name each get their own shape; without a profile it is the last one made under that name)
+  function lathe(name, P, n) {
+    if (!P) return LAT[name];
+    var k = name + '|' + (n || 10), i; for (i = 0; i < P.length; i++) k += '|' + P[i][0] + ',' + P[i][1];
+    return LAT[name] = LAT[k] || (LAT[k] = K.quiet(function () { return new T.LatheGeometry((B.lite ? plainer(P) : P).map(function (p) { return new T.Vector2(p[0], p[1]); }), B.lite ? Math.max(6, Math.round((n || 10) * 0.57)) : n || 10); }));
+  }
   function plainer(P) {
     var r = 1e-6, lo = 1e9, hi = -1e9, keep = [0, P.length - 1]; P.forEach(function (p) { r = Math.max(r, Math.abs(p[0])); lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }); var h = hi - lo || 1;
     (function cut(a, b) {
@@ -303,7 +308,7 @@
     B.geo('roof', K.hipGeo(31.4, 23.4, 5), 47, yN + 0.72, zc, 0, 1, 1, 1, WHITE, { cls: 'shell' });
     [frame(47, zc, 0, 11, 0, 1), frame(47, zc, 0, -11, 0, -1), frame(47, zc, 15, 0, 1, 0)].forEach(function (F, k) {
       var w = k < 2 ? 15 : 11, n = k < 2 ? 6 : 4, s = 2 * w / n, j;
-      for (j = 0; j <= n; j++) fbox('stucco', F, -w + j * s + (j ? j === n ? -0.42 : 0 : 0.42), yT + 0.9, 0.84, 17, 0.22, C('#f4efe4'), 'detail', 0, { uvs: 3 });
+      for (j = 0; j <= n; j++) { u = -w + j * s + (j ? j === n ? -0.42 : 0 : 0.42); fbox('stucco', F, u, yT + 0.9, 0.84, 17, 0.22, C('#f4efe4'), 'detail', 0, { uvs: 3 }); fbox('dressed', F, u, yT, 1.06, 0.94, 0.33, C('#e9e0d0'), 'detail', 0, { uvs: 1.5 }); }
       for (j = 0; j < n; j++) { u = -w + (j + 0.5) * s; O.add(F, u, yT + 10, 1.35, 4.2, 'lead', { rise: 0.675, edge: 1, deep: 0.5, wall: nl }); O.add(F, u, yT + 2.9, 1.0, 2.6, j === 1 && k === 0 ? 'blind' : 'lead', { rise: 0.5, edge: 1, deep: 0.45, wall: nl }); for (var q = 0; q < 4; q++) K.rib('stucco', F, u + (q - 1.5) * 1.02, yN - 0.95, 0.82, 0.41, 0.12, 0.2, C('#f4efe4'), { n: 6 }); }
     });
     K.cupola(59, yT + 18.4, zc, 4.4, { n: 12, h: 3.5, dh: 4.0, mat: st, wall: '#ece4d5', trim: '#f6f1e6', win: [0.8, 1.7] });
@@ -413,6 +418,8 @@
   // treads with a rounded edge, laid in long slabs; a sloping parapet down either side between piers with urns. g: how
   // far down the parapets go
   K.greatStair = function (x0, x1, z0, z1, y0, y1, g) {
+    // how far back on a tread, and how light it is there (no lighter than the paving below: in the low sun paler stone is one white slope)
+    var TREAD = B.lite ? [[0, 0.9], [0.17, 0.52], [1, 0.26]] : [[0, 0.92], [0.1, 0.8], [0.16, 0.5], [0.72, 0.42], [1, 0.2]];
     var n = Math.round((y1 - y0) / 0.174), run = (x1 - x0) / n, rise = (y1 - y0) / n, m = RP.R.qname === 'low' ? 1 : Math.round((z1 - z0) / 1.5), base = C('#efe9de'), i, j, k, us = 2, wall = tone('#cdc3b1', 1);
     // (the riser leans out to meet the nosing, and each tread runs on a little under the next riser: seen from below, or
     // where one row's joints fall between the next row's, no light gets through)
@@ -425,7 +432,11 @@
           if (w && m < 2) return; var a = p[0], b = p[1], c = (B.lite ? [0.32, 0.52, 0.94, 0.5] : [0.5, 0.68, 1, 0.76]).map(function (v) { return tint.clone().multiplyScalar(v * p[2]); }), u = hs * 1.3;
           B.quad(h, V3(x, y - 0.02, a), V3(x, y - 0.02, b), V3(f, e, b), V3(f, e, a), [a / us + u, o, b / us + u, o, b / us + u, o + 0.07, a / us + u, o + 0.07], c[0], c[0], c[1], c[1]);
           B.quad(h, V3(f, e, a), V3(f, e, b), V3(n1, top, b), V3(n1, top, a), [a / us + u, o, b / us + u, o, b / us + u, o + 0.02, a / us + u, o + 0.02], c[2]);
-          B.quad(h, V3(n1, top, b), V3(bk, top, b), V3(bk, top, a), V3(n1, top, a), [b / us + u, o, b / us + u, o + 0.18, a / us + u, o + 0.18, a / us + u, o], c[2], c[3], c[3], c[2]);
+          // the tread: its edge worn pale, duller behind, and dirt along the foot of the next riser. From the top of the steps nothing else tells one from the next
+          TREAD.forEach(function (t, k) {
+            if (!k) return; var s = TREAD[k - 1], p0 = n1 + (bk - n1) * s[0], p1 = n1 + (bk - n1) * t[0], v0 = o + 0.18 * s[0], v1 = o + 0.18 * t[0], c0 = tint.clone().multiplyScalar(s[1] * p[2]), c1 = tint.clone().multiplyScalar(t[1] * p[2]);
+            B.quad(h, V3(p0, top, b), V3(p1, top, b), V3(p1, top, a), V3(p0, top, a), [b / us + u, v0, b / us + u, v1, a / us + u, v1, a / us + u, v0], c0, c1, c1, c0);
+          });
         });
       }
     }
@@ -559,7 +570,7 @@
     var F = frame(x, z, -0.44, 0, -1, 0), wd = C('#8a5d3c'), dk = C('#5f3f2a'), brass = C('#b08a3e'), n = 6, s = len / n, i, k, r = RP.M.rng(77), top = y + 1.2;
     B.box('wood', x, y, z, 0.88, 1.12, len - 0.12, 0, { col: dk, uvs: 0.9, cls: 'shell', ao: 0.35 });
     for (i = 0; i <= n; i++) fbox('wood', F, -len / 2 + 0.12 + i * (len - 0.24) / n, y, 0.16, 1.12, 0.06, wd, 'detail', 0, { uvs: 0.8, ao: 0.2 });
-    fbox('wood', F, 0, y, len - 0.12, 0.16, 0.05, wd, 'detail', 0, { uvs: 0.8 }); fbox('wood', F, 0, y + 0.96, len - 0.12, 0.16, 0.08, wd, 'detail', 0, { uvs: 0.8, bottom: true });
+    fbox('board', F, 0, y, len - 0.12, 0.16, 0.05, wd, 'detail', 0, { uvs: 0.8 }); fbox('board', F, 0, y + 0.96, len - 0.12, 0.16, 0.08, wd, 'detail', 0, { uvs: 0.8, bottom: true });
     for (i = 0; i < n; i++) fbox('wood', F, (i + 0.5 - n / 2) * s, y + 0.27, s - 0.42, 0.58, 0.025, wd, 'detail', 0, { uvs: 0.8, bottom: true });
     K.run('dressed', K.rect(x, z, 0.98, len + 0.04), y + 1.1, [[0, 0], [0.03, 0.02], [0.05, 0.06], [0.08, 0.075], [0.08, 0.115], [0.065, 0.125], [-0.6, 0.125]], C('#f4f0ea'), { cls: 'shell' }); B.quad(B.bucket('dressed', x, z, 'shell'), V3(x - 0.5, top + 0.026, z + len / 2), V3(x + 0.5, top + 0.026, z + len / 2), V3(x + 0.5, top + 0.026, z - len / 2), V3(x - 0.5, top + 0.026, z - len / 2), [0, 0, 1, 0, 1, 4, 0, 4], C('#f4f0ea'));
     B.geo('metal', B.geos.beam, x - 0.66, y + 0.17, z - len / 2 + 0.1, 0, 0.045, 0.045, len - 0.2, brass, { cls: 'detail' }); for (i = 0; i < 4; i++) B.box('metal', x - 0.56, y + 0.15, z - len / 2 + 0.4 + i * (len - 0.8) / 3, 0.2, 0.04, 0.04, 0, { col: brass, ao: 0, cls: 'detail' });
@@ -569,5 +580,5 @@
     B.geo('metal', lathe('bucket', [[0.8, 0], [0.84, 0.04], [1, 1.5], [1.06, 1.54], [1, 1.56], [0.94, 1.5], [0.78, 0.2], [0, 0.2]], 18), x - 0.12, top, z + 1.05, 0, 0.13, 0.15, 0.13, C('#d9d4c8'), { cls: 'detail' }); for (i = 0; i < 3; i++) B.geo('glass', lathe('bottle', bottle, 9), x - 0.12 + Math.sin(i * 2.1) * 0.05, top + 0.08, z + 1.05 + Math.cos(i * 2.1) * 0.05, i, 0.036, 0.04, 0.036, C('#2f4f34'), { cls: 'detail', pitch: 0.2 });
     B.geo('majolica', B.geos.hemi, x - 0.15, top + 0.13, z - 1.5, 0, 0.36, -0.26, 0.36, WHITE, { cls: 'detail', uScale: 4, vScale: 1 }); for (i = 0; i < 9; i++) { var a = i * 2.4, q = i < 6 ? 0.1 : 0.04; B.geo('paint', B.geos.sphere, x - 0.15 + Math.cos(a) * q, top + (i < 6 ? 0.13 : 0.18), z - 1.5 + Math.sin(a) * q, a, 0.085, 0.075, 0.075, C('#f0cb3a'), { cls: 'detail' }); }
   };
-  K.mason = { frame: frame, arc: arc, soffit: soffit, jamb: jamb, lathe: lathe, fit: fit, PLINTH: PLINTH, STRING: STRING, CORNICE: CORNICE };   // for rooms.js, roads.js
+  K.mason = { frame: frame, arc: arc, soffit: soffit, jamb: jamb, lathe: lathe, fit: fit, tone: tone, seen: seen, rect: rect, lunette: lunette, ring: ring, pilaster: pilaster, urn: urn, PLINTH: PLINTH, STRING: STRING, CORNICE: CORNICE };   // for rooms.js, roads.js, court.js
 })();

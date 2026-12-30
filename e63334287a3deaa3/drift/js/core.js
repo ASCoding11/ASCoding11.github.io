@@ -41,19 +41,23 @@
     { id: 'wgt', n: 'Weight', about: 'Lighter: quicker to swing and to stop', base: 1100 }
   ];
   const partPrice = (car, part, lvl) => { const p = PARTS.find((q) => q.id === part), k = 1 + carOf(car).price / 40000; return Math.round(p.base * k * [1, 2.1, 3.8, 6.2][lvl] / 50) * 50; };
+  /* How quick the whole garage is (December 2026: about 15% faster round every place than at first). A corner taken 15%
+   * quicker needs about a third more grip, and the engine, brakes and gears to match; `swing` makes the cars that much
+   * harder to turn, so a slide still builds, swaps and gets away from you in the same time as before. */
+  const QUICK = { grip: 1.30, punch: 1.70, swing: 1.22, gear: 1.13, scrub: 0.20 };
   const TUNE0 = { lock: 1, power: 1, bias: 0 };   // lock 0.6..1 of the kit's angle, power 0.5..1, bias -1 (more rear grip) .. 1 (looser rear)
 
   function spec(id, up, tune) {
     const c = carOf(id), u = Object.assign({ eng: 0, tur: 0, tyr: 0, ang: 0, wgt: 0 }, up), t = Object.assign({}, TUNE0, tune), lv = (k) => clamp(u[k] | 0, 0, 4);
     const m = c.m * (1 - 0.035 * lv('wgt')), g = 1 + 0.03 * lv('tyr'), bias = clamp(t.bias, -1, 1) * 0.06;
     const s = {
-      id: c.id, m, L: c.L, a: c.L * (1 - c.f), b: c.L * c.f, cg: c.cg, Iz: m * Math.pow(c.kz * c.L, 2), rw: 0.33,
-      muF: c.muF * g * (1 + bias * 0.5), muR: c.muR * g * (1 - bias), kw: c.kw * (1 + 0.11 * lv('eng')) * clamp(t.power, 0.5, 1) * 1000, red: c.red,
+      id: c.id, m, L: c.L, a: c.L * (1 - c.f), b: c.L * c.f, cg: c.cg, Iz: m * Math.pow(c.kz * c.L, 2) * QUICK.swing, rw: 0.33,
+      muF: c.muF * QUICK.grip * g * (1 + bias * 0.5), muR: c.muR * QUICK.grip * g * (1 - bias), kw: c.kw * QUICK.punch * (1 + 0.11 * lv('eng')) * clamp(t.power, 0.5, 1) * 1000, red: c.red,
       lock: (c.lock + 3.5 * lv('ang')) * clamp(t.lock, 0.6, 1) * RAD, boost: c.boost + 0.09 * lv('tur'), lag: lv('tur') || c.lag ? Math.max(0.25, c.lag || 0.4) + 0.08 * lv('tur') : 0,
       drag: 0.42, len: 4.3, cyl: c.cyl
     };
-    // six gears: first runs out at about 55 km/h, top at the car's top speed for its power
-    const top = Math.cbrt(s.kw / 0.52), g1 = 15.5; s.gears = [0, 1, 2, 3, 4, 5].map((i) => g1 * Math.pow(Math.max(top * 1.05, 46) / g1, i / 5)); // m/s at the redline
+    // six gears: first runs out at about 63 km/h, top well past anything a place has room for
+    const top = Math.cbrt(s.kw / QUICK.punch / 0.52) * QUICK.gear, g1 = 17.5; s.gears = [0, 1, 2, 3, 4, 5].map((i) => g1 * Math.pow(Math.max(top * 1.05, 46) / g1, i / 5)); // m/s at the redline
     return s;
   }
 
@@ -135,7 +139,7 @@
     c.FyR = FyR;
     // ---- add it up
     const air = s.drag * v, roll = v > 0.2 ? 0.012 * Fz / v : 0, gx = c.grade * G * s.m;
-    const scrub = 0.155 * s.m * slide * Math.abs(Math.sin(a)) * Math.min(1.6, v / 18) * mu;                 // sliding costs speed, so a held drift settles instead of running away
+    const scrub = QUICK.scrub * s.m * slide * Math.abs(Math.sin(a)) * Math.min(1.6, v / 18) * mu;                 // sliding costs speed, so a held drift settles instead of running away
     const Fx = FxF + FxR - (air + roll + scrub) * vf - gx, Fy = FyF + FyR - (air + roll + scrub) * vs;
     const ax = Fx / s.m, ay = Fy / s.m; c.ax += (ax - c.ax) * dt * 9; c.ay += (ay - c.ay) * dt * 10;
     c.ayW = (c.ayW || 0) + ((v > 1 ? (ay * vf - ax * vs) / v : 0) - (c.ayW || 0)) * dt * 12;
@@ -177,7 +181,7 @@
   }
 
   /* ---------- scoring ---------- */
-  const SC = { on: 10 * RAD, keep: 7 * RAD, spin: 112 * RAD, vmin: 6.2, grace: 1.7, max: 8, crash: 4.2 };
+  const SC = { on: 10 * RAD, keep: 7 * RAD, spin: 112 * RAD, vmin: 6.8, grace: 1.7, max: 8, crash: 4.8, tap: 1.4, v0: 21.5 };
   function newScore() { return { total: 0, chain: 0, mult: 1, t: 0, on: false, ang: 0, dir: 0, held: 0, len: 0, links: 0, clips: 0, best: 0, longest: 0, clipN: 0, lost: 0, banks: 0, rate: 0, wall: 0, tan: 0, ev: [], cd: {}, hist: 0, T: 0 }; }
   /* o: { env, near: metres to the closest other car that is sliding too (or null) } events: link, clip, wall, tandem, bank, lose, tap */
   function score(S, c, dt, o) {
@@ -186,14 +190,14 @@
     S.ang = a;
     if (S.chain > 0 || S.t > 0) {
       if (c.hitV > SC.crash) { lose(S, 'crash'); S.on = false; return; }
-      if (c.hitV > 1.2 && S.T - (S.tapT || -9) > 0.8) { S.tapT = S.T; if (S.mult > 1) { S.mult = Math.max(1, S.mult - 1); ev('tap', 0); } }
+      if (c.hitV > SC.tap && S.T - (S.tapT || -9) > 0.8) { S.tapT = S.T; if (S.mult > 1) { S.mult = Math.max(1, S.mult - 1); ev('tap', 0); } }
       if (a > SC.spin && v > 2.5) { S.spinT = (S.spinT || 0) + dt; if (S.spinT > 0.12) { lose(S, 'spin'); S.on = false; return; } } else S.spinT = 0;
     }
     if (good) {
       const d = c.slip > 0 ? 1 : -1; if (!S.on) { S.on = true; if (S.t <= 0) { S.dir = 0; S.len = 0; S.links = 0; S.t0 = S.T; } }
       if (d !== S.dir && a > 14 * RAD) { if (S.dir && S.held > 0.35) { S.links++; S.mult = Math.min(SC.max, S.mult + 0.5); ev('link', S.links); } S.dir = d; S.held = 0; }
       S.held += dt; S.len += dt; S.t = SC.grace;
-      const deg = a / RAD, fa = Math.pow(clamp((deg - 6) / 44, 0, 1), 0.85) * 1.55, fv = clamp(v / 17, 0.3, 2.1);
+      const deg = a / RAD, fa = Math.pow(clamp((deg - 6) / 44, 0, 1), 0.85) * 1.55, fv = clamp(v / SC.v0, 0.3, 2.1);
       S.rate = 100 * fa * fv * (env.pts || 1); let k = 1;
       // close to a wall with the tail out
       const sh = Math.sin(c.h), ch = Math.cos(c.h); S.wall = 0;
@@ -232,6 +236,12 @@
       (sg > 0 ? E.VL : E.VR)[i] = w;
     }
     sm(E.VL, 6); sm(E.VR, 6);
+    // a race circuit laid out in a yard: the barriers stand in front of whatever is there already, never inside it
+    if (def.fence) for (const [V, sg] of [[E.VL, 1], [E.VR, -1]]) {
+      const F = def.fence, inside = (x, z) => { if (F.rim) { if (Math.hypot(x, z) > F.rim(Math.atan2(x, z))) return true; } else if (x < F.box[0] || x > F.box[1] || z < F.box[2] || z > F.box[3]) return true; for (const q of F.solids) { const dx = x - q.x, dz = z - q.z; if (q.r) { if (dx * dx + dz * dz < q.r * q.r) return true; } else { const c = Math.cos(q.a || 0), n = Math.sin(q.a || 0); if (Math.abs(dx * c - dz * n) < q.w / 2 && Math.abs(dx * n + dz * c) < q.d / 2) return true; } } return false; };
+      const M = new Float64Array(N); for (let i = 0; i < N; i++) { let w = 0; while (w < V[i] && !inside(E.X[i] + E.TZ[i] * sg * w, E.Z[i] - E.TX[i] * sg * w)) w += 0.25; M[i] = w < V[i] ? w - 0.7 : V[i]; }
+      for (let i = 0; i < N; i++) { let w = V[i]; for (let q = -4; q <= 4; q++) w = Math.min(w, M[(i + q + N) % N] + Math.max(0, Math.abs(q) - 2) * 0.35); V[i] = w; } sm(V, 2); for (let i = 0; i < N; i++) V[i] = Math.min(V[i], M[i]);
+    }
     E.nearest = (x, z) => { let b = 0, bd = 1e18; for (let i = 0; i < N; i++) { const dx = x - E.X[i], dz = z - E.Z[i], d = dx * dx + dz * dz; if (d < bd) { bd = d; b = i; } } return b; };
     E.track = (x, z, i) => { for (let g = 0; g < 40; g++) { const f = (x - E.X[i]) * E.TX[i] + (z - E.Z[i]) * E.TZ[i]; if (f > ds * 0.6) i = (i + 1) % N; else if (f < -ds * 0.6) i = (i + N - 1) % N; else break; } return i; };
     E.lat = (x, z, i) => (x - E.X[i]) * E.TZ[i] - (z - E.Z[i]) * E.TX[i];               // metres left of the middle
@@ -242,7 +252,7 @@
       const i = c.idx = E.track(c.x, c.z, c.idx), j = (i + 1) % N, k = (i + N - 1) % N, f = ((c.x - E.X[i]) * E.TX[i] + (c.z - E.Z[i]) * E.TZ[i]) / ds;
       c.y = f >= 0 ? lerp(E.Y[i], E.Y[j], Math.min(f, 1)) : lerp(E.Y[i], E.Y[k], Math.min(-f, 1));
       const g = (E.Y[j] - E.Y[k]) / (2 * ds); c.grade = g * (Math.sin(c.h) * E.TX[i] + Math.cos(c.h) * E.TZ[i]); c.hill = g;
-      const l = E.lat(c.x, c.z, i); c.off = Math.abs(l) > E.W[i] + 0.9; c.mu = c.off ? (def.offMu || 0.62) : 1;
+      const l = E.lat(c.x, c.z, i); c.off = !def.fence && Math.abs(l) > E.W[i] + 0.9; c.mu = c.off ? (def.offMu || 0.62) : 1;
     };
     // solid things, in 12 m squares
     const grid = new Map(), CELL = 12, key = (a, b) => (a + 500) * 1000 + b + 500;
@@ -277,11 +287,11 @@
     o = Object.assign({ pace: 1, ang: 1 }, o); const v = c.v, ds = env.ds, N = env.n, i = c.idx, inp = { steer: 0, thr: 1, brk: 0, hb: 0, key: true, help: o.help == null ? 0.8 : o.help };
     const look = clamp(6 + v * 0.62, 8, 26), q = env.at((i * ds + look), 0), course = v > 2 ? Math.atan2(c.vx, c.vz) : c.h, to = Math.atan2(q.x - c.x, q.z - c.z), e = wrap(to - course);
     // the slowest corner within braking distance sets the speed
-    let vt = 60; for (let d = 0; d < 60; d += 4) { const k = Math.abs(env.K[(i + Math.round(d / ds)) % N]), vc = Math.sqrt(8.6 * env.mu * o.pace / Math.max(k, 0.004)); vt = Math.min(vt, Math.sqrt(vc * vc + 2 * 5.0 * env.mu * d)); }
-    const kA = env.K[(i + Math.round((v * 0.75 + 3) / ds)) % N], sl = c.slip, sliding = Math.abs(sl) > 11 * RAD;
+    let vt = 60; for (let d = 0; d < 90; d += 4) { const k = Math.abs(env.K[(i + Math.round(d / ds)) % N]), vc = Math.sqrt(10.6 * env.mu * o.pace / Math.max(k, 0.004)); vt = Math.min(vt, Math.sqrt(vc * vc + 2 * 5.5 * env.mu * d)); }
+    const kA = env.K[(i + Math.round((v * 0.66 + 3) / ds)) % N], sl = c.slip, sliding = Math.abs(sl) > 11 * RAD;
     st.t = (st.t || 0) + DT; if (st.hb > 0) st.hb -= DT;
     if (sliding) { const d = sl > 0 ? 1 : -1, w = e * d; inp.steer = w > 0.10 ? d : w < -0.06 ? -d : 0; if (Math.abs(sl) > 48 * RAD && w < 0.3) inp.steer = 0; if (v > vt * 1.12) inp.thr = 0; }
-    else { inp.steer = e > 0.05 ? 1 : e < -0.05 ? -1 : 0; if (v > vt * 1.06) { inp.thr = 0; inp.brk = v > vt * 1.2 ? 1 : 0; } if (Math.abs(kA) > 0.011 && v > 8 && !(st.hb > -0.6)) { st.hb = 0.32; st.d = Math.sign(kA); } }
+    else { inp.steer = e > 0.05 ? 1 : e < -0.05 ? -1 : 0; if (v > vt * 1.06) { inp.thr = 0; inp.brk = v > vt * 1.2 ? 1 : 0; } if (Math.abs(kA) > 0.011 && v > 8 && !(st.hb > -0.6)) { st.hb = 0.27; st.d = Math.sign(kA); } }
     if (st.hb > 0) { inp.hb = 1; inp.steer = st.d; } else if (st.hb == null) st.hb = -1; if (st.hb <= 0) st.hb = Math.max(st.hb - DT, -2);
     if (v < 1.5) { st.stuck = (st.stuck || 0) + DT; } else st.stuck = 0; if (st.stuck > 1.6) { st.stuck = 0; const s = env.at(i * ds, 0); place(c, s.x, s.z, s.h, env); st.resets = (st.resets || 0) + 1; }
     return inp;
@@ -294,9 +304,9 @@
    * hangs back from the ones before it, or goes round, so two never sit in the same spot. */
   const BOTN = ['Mags', 'Otto', 'Pim', 'Reza', 'Tully', 'Jonah', 'Wren', 'Suki', 'Dov', 'Ines', 'Kofi', 'Lark', 'Benno', 'Yara', 'Huck', 'Mika'];
   function makeBot(env, seed, k, secs, prev) { // prev: the bots made before this one, which it keeps clear of
-    const r = rand(hash(seed + ':' + k)), skill = 0.35 + 0.65 * r(), N = env.n, ds = env.ds, V = new Float64Array(N), aL = lerp(6.2, 9.0, skill) * Math.pow(env.mu, 0.8), vmax = lerp(20, 27, skill) * Math.pow(env.mu, 0.3);
+    const r = rand(hash(seed + ':' + k)), skill = 0.35 + 0.65 * r(), N = env.n, ds = env.ds, V = new Float64Array(N), aL = lerp(8.1, 11.7, skill) * Math.pow(env.mu, 0.8), vmax = lerp(23, 31, skill) * Math.pow(env.mu, 0.3);
     for (let i = 0; i < N; i++) V[i] = Math.min(vmax, Math.sqrt(aL / Math.max(0.004, Math.abs(env.K[i]))));
-    for (let p = 0; p < 2; p++) { for (let i = N * 2 - 1; i >= 0; i--) { const a = i % N, b = (i + 1) % N; V[a] = Math.min(V[a], Math.sqrt(V[b] * V[b] + 2 * 5.5 * env.mu * ds)); } for (let i = 0; i < N * 2; i++) { const a = i % N, b = (i + 1) % N; V[b] = Math.min(V[b], Math.sqrt(V[a] * V[a] + 2 * 4.2 * env.mu * ds)); } }
+    for (let p = 0; p < 2; p++) { for (let i = N * 2 - 1; i >= 0; i--) { const a = i % N, b = (i + 1) % N; V[a] = Math.min(V[a], Math.sqrt(V[b] * V[b] + 2 * 7.1 * env.mu * ds)); } for (let i = 0; i < N * 2; i++) { const a = i % N, b = (i + 1) % N; V[b] = Math.min(V[b], Math.sqrt(V[a] * V[a] + 2 * 5.4 * env.mu * ds)); } }
     const F = 10, M = Math.ceil(secs * F) + 1, D = { s: new Float32Array(M), l: new Float32Array(M), a: new Float32Array(M), v: new Float32Array(M), p: new Uint32Array(M), c: new Float32Array(M), m: new Float32Array(M) };
     const S = newScore(), car = newCar(spec('sprig')), O = {}; let s = env.start(k + 1).i * ds, v = 0, ang = 0, va = 0, wob = r() * 9, slipT = 14 + r() * 40, lat = (k % 2 ? -1 : 1) * 2.2, fail = 0, cash = 5; const lane = (r() - 0.5) * 2.4, quiet = { hit: () => false, clips: env.clips, mu: env.mu, pts: env.pts };
     for (let j = 0; j < M; j++) {
@@ -307,7 +317,7 @@
         const lim = P.v[j] > 6 ? 9 : 24; if (gap > -9 && gap < lim && Math.abs(gap) < best) { best = Math.abs(gap); const w = env.W[Math.floor(s / ds) % N] - 1.6, side = lat >= pl ? 1 : -1; away = pl + side * 3.4; if (Math.abs(away) > w) away = pl - side * 3.4; }
       }
       for (let q = 0; q < 10; q++) {
-        const dt = 0.01, i = Math.floor(s / ds) % N, vt = Math.min(cap, V[i] * (fail > 0 ? 0.25 : 1)); v += clamp(vt - v, -7 * dt, 5.5 * env.mu * dt * lerp(0.8, 1.15, skill)); s = (s + v * dt) % env.len;
+        const dt = 0.01, i = Math.floor(s / ds) % N, vt = Math.min(cap, V[i] * (fail > 0 ? 0.25 : 1)); v += clamp(vt - v, -9 * dt, 7 * env.mu * dt * lerp(0.8, 1.15, skill)); s = (s + v * dt) % env.len;
         const kk = env.K[(i + Math.round(v * 0.45 / ds)) % N], need = clamp(kk * v * v / (aL + 0.01), -1, 1), tgt = fail > 0 ? 2.3 * Math.sign(ang || 1) * (fail > 0.9 ? 1 : 0.1) : Math.abs(need) < 0.13 ? ang * 0.35 : Math.sign(need) * lerp(0.32, 0.86, skill) * Math.pow(Math.abs(need), 0.45) * (1 + 0.10 * Math.sin(t * 1.7 + wob));
         va += ((tgt - ang) * 26 - va * 8.4) * dt; ang += va * dt; const wantL = clamp(-Math.sign(kk) * Math.min(1, Math.abs(kk) * 45) * (env.W[i] - 3) * -0.55 + lane, -env.W[i] + 2.2, env.W[i] - 2.2); lat += away == null ? clamp(wantL - lat, -2.2 * dt, 2.2 * dt) : clamp(clamp(away, -env.W[i] + 1.5, env.W[i] - 1.5) - lat, -4.5 * dt, 4.5 * dt);
         if (fail > 0) fail -= dt; slipT -= dt; if (slipT <= 0 && Math.abs(ang) > 0.4) { slipT = lerp(18, 60, skill) * (0.6 + r()); fail = 1.5; }
@@ -323,6 +333,6 @@
   }
   function makeBots(env, seed, n, secs) { const L = []; for (let k = 0; k < n; k++) L.push(makeBot(env, seed, k, secs, L.slice())); return L; }
 
-  root.DR = { DT, G, RAD, clamp, lerp, smooth, wrap, rand, hash, CARS, carOf, PARTS, partPrice, TUNE0, spec, newCar, place, step, collide, SC, newScore, score, bank, lose, buildEnv, autopilot, makeBot, makeBots, PLACES: [] };
+  root.DR = { DT, G, RAD, clamp, lerp, smooth, wrap, rand, hash, CARS, carOf, PARTS, partPrice, TUNE0, spec, newCar, place, step, collide, SC, newScore, score, bank, lose, buildEnv, autopilot, makeBot, makeBots, NAMES: BOTN, PLACES: [] };
   if (typeof module !== 'undefined') module.exports = root.DR;
 })(typeof window !== 'undefined' ? window : globalThis);

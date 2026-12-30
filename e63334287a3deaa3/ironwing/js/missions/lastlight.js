@@ -12,7 +12,7 @@
   const HOME = new V3(0, 900, -4000), ALT = 950, NAMES = ['Heron One', 'Heron Two', 'Heron Three', 'Heron Four', 'Heron Five', 'Heron Six'], SECOND = ['Heron Seven', 'Heron Eight', 'Heron Nine', 'Heron Ten'];
   let G = null, had = null;
   IW.missions.register({
-    id: 'lastlight', num: 9, strike: true, regular: { aiAim: 0.62, aiTurn: 0.6, seek: 0.8 }, veteran: { aiAim: 0.63, aiTurn: 0.61, aaAim: 0.61, dmgTaken: 0.66, hitYou: 2, hitWing: 0.9 }, title: 'Last Light', kind: 'Fleet strike', mood: 'dusk', aircraft: 'jet',
+    id: 'lastlight', num: 9, strike: true, regular: Object.assign({}, IW.GENTLE, { dmgTaken: 0.6, aaAim: 0.52 }), veteran: { aiAim: 0.63, aiTurn: 0.61, aaAim: 0.61, dmgTaken: 0.66, hitYou: 2, hitWing: 0.9 }, title: 'Last Light', kind: 'Fleet strike', mood: 'dusk', aircraft: 'jet',
     line: 'The Hadrun is in the open and the sun is going down. Sink her.',
     briefing: [
       'Skarn is dark and the Hadrun has run for open water. She is thirteen kilometres north of us, steaming west into the sunset with a cruiser and three destroyers. Tonight she is in reach. Tomorrow she will not be.',
@@ -88,7 +88,7 @@
       M.obj('cap', 'Clear the fighters over the Hadrun', { count: () => U.alive('cap') + ' left', marker: () => U.byTag('cap').filter(e => e.alive) });
       if (cp >= 1) { M.done('cap'); M.say('Heron One', cp >= 2 ? 'She is hurt. Finish her, Whistler.' : 'Sky is clear. Herons are running in.'); if (cp >= 2) M.flags.scramble = 1; }
       else {
-        cap(3, 'ejet', new V3(300, 1300, -600)); cap(3, 'raider', new V3(-500, 1000, 300));
+        cap(3, 'ejet', new V3(300, 1300, -600)); cap(M.diff > 1 ? 3 : 2, 'raider', new V3(-500, 1000, 300));
         M.say('Hale', 'Whistler flight, burners. The Herons are two minutes behind us: her fighters have to be gone by then.');
         M.when(() => had.alive && P.pos.distanceTo(had.pos) < 7000, () => M.say('Hale', U.byTag('cap').some(e => e.jet && e.alive) ? 'There she is, against the sun. Wraiths coming up!' : 'There she is, against the sun.'));
         // (she may be sunk before her fighters are: then nobody is running in any more)

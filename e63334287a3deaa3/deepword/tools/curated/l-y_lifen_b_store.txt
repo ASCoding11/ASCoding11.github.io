@@ -35,6 +35,31 @@ Barnes & Noble
 Dollar Tree
 Spencer's
 --- 30
+Tesco
+Asda
+Sainsbury's
+Morrisons
+Aldi
+Lidl
+Next
+Superdrug
+River Island
+New Look
+Argos
+Currys
+WH Smith
+Sports Direct
+JD Sports
+Game
+Primark
+Boots
+Marks & Spencer
+John Lewis
+Waterstones
+Waitrose
+Matalan
+HMV
+Smyths
 
 [lure]
 Auntie Anne's
@@ -54,3 +79,38 @@ Yankee Candle
 Build-A-Bear
 Things Remembered
 Lord & Taylor
+
+[drop]
+eaton family
+
+[add]
+Tesco
+Asda
+Sainsbury's|sainsburys
+Morrisons
+Aldi
+Lidl
+Waitrose
+Next
+Superdrug
+River Island
+New Look
+Argos
+Currys
+WH Smith|whsmith|tgjones|tg jones
+Waterstones
+The Works
+Clintons
+Card Factory
+The Range
+Wilko
+Matalan
+Sports Direct
+JD Sports|jd
+Game
+HMV
+Smyths|smyths toys
+The Entertainer
+Decathlon
+Holland and Barrett|holland & barrett
+Specsavers

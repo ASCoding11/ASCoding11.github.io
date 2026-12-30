@@ -165,8 +165,6 @@ paavo nurmi
 wilma rudolph
 bob beamon
 
-[deep]
-
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Pau Gasol
@@ -181,7 +179,7 @@ Arturo Rodríguez|Arturo Rodriguez
 Francis Bell
 Kagiso Rabada
 # Stars of 2025 and 2026 and others the data missed (checked December 2026).
-Shai Gilgeous-Alexander|sga|shai gilgeous alexander
+Shai Gilgeous-Alexander|sga|shai gilgeous alexander|shai
 Gout Gout
 Ilia Malinin
 Alysa Liu

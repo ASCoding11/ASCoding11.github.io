@@ -117,7 +117,6 @@ Microwave turntable
 Cake turntable|cake stand
 Pottery wheel
 Spinning jenny
-Loom
 Sewing machine
 Hard disk|hdd
 Computer fan|cpu fan
@@ -931,7 +930,7 @@ Magnetar
 White dwarf
 Saturn's rings
 Mars moons
-Room when you're dizzy|spinning room
+Room when you're dizzy|spinning room|room
 Rotating hairbrush
 Oral-B toothbrush
 Circle skirt|twirl skirt
@@ -1237,3 +1236,4 @@ Valtryek
 L-Drago
 Spryzen
 Bakugan Dragonoid
+Mixer|food mixer

@@ -1,7 +1,7 @@
 /* Poopdle: Spanish words for this game (see /e63334287a3deaa3/lang.js). The ladder words stay English: it's an English word game. */
 window.BackRoomLang && BackRoomLang.add({
   '‹ Back': '‹ Volver', 'word ladder': 'escalera de palabras', 'Statistics': 'Estadísticas', 'Privacy': 'Privacidad', 'Daily': 'Diario', 'Daily #{n}': 'Diario #{n}',
-  'Unlimited': 'Ilimitado', 'Mode': 'Modo', 'Start': 'Inicio', 'Goal': 'Meta', 'Start: {w}': 'Inicio: {w}', 'Goal: {w}': 'Meta: {w}', '{n}: {w}': '{n}: {w}', 'empty': 'vacío',
+  'Unlimited': 'Ilimitado', 'Mode': 'Modo', 'Start': 'Inicio', 'Goal': 'Meta', 'Start: {w}': 'Inicio: {w}', 'Goal: {w}': 'Meta: {w}', '{n}: {w}': '{n}: {w}', '{n}: empty': '{n}: vacío', 'empty': 'vacío',
   'Your word ladder': 'Tu escalera de palabras', 'Type a word and press Enter': 'Escribe una palabra (en inglés) y presiona Enter',
   '↩ Undo': '↩ Deshacer', '💡 Hint': '💡 Pista', '🏳 Give up': '🏳 Rendirse', 'Sure? Tap again': '¿Seguro?', 'Undo': 'Deshacer', 'Hint': 'Pista',
   "<p>Turn today's start word into <b>POOP</b>, one letter at a time. Every step has to be a real four-letter word.</p>":

@@ -55,3 +55,7 @@ Jupiter
 Black hole
 Aircraft carrier
 Colossal squid
+
+[add]
+Redwood tree|redwood
+Truck|Lorry

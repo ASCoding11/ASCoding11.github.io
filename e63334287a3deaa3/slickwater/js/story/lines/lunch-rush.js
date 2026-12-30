@@ -349,6 +349,8 @@ winnie: Sit! You're making the street look busy.
   > ¡Siéntate! Haces que la calle se vea ocupada.
 
 == towel story
+! Mara hides in a barber's chair, under a hot towel. A guard comes in looking for her.
+  > Mara se esconde en la silla de un barbero, bajo una toalla caliente. Entra un guardia a buscarla.
 winnie: Chin up. Hot towel. No talking.
   > Barbilla arriba. Toalla caliente. No hables.
 [do towel]
@@ -396,6 +398,8 @@ guard: Sorry, sir.
 [go after]
 
 == after story
+! The barber knew their father. He paid her ahead to help his children, once each. Mara may ask for one thing.
+  > La barbera conocía a su padre. Él le pagó por adelantado para ayudar a sus hijos, una vez a cada uno. Mara puede pedir una cosa.
 [do gone]
 [wait 0.9]
 [do light]
@@ -462,6 +466,10 @@ winnie: That's the other one? You got the ears.
 [do done]
 
 == end story
+! Next is the briefcase of Hale's lawyer. They will take it at his wedding.
+  > Lo siguiente es el maletín del abogado de Hale. Se lo van a quitar en su boda.
+! Nell bakes the cake, and wants a van for it. Jonah drives.
+  > Nell hace el pastel y a cambio quiere una camioneta. Jonah maneja.
 mara: Nell. What does a wedding cake cost?
   > Nell. ¿Cuánto cuesta un pastel de bodas?
 nell phone: For you? A van.

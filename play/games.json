@@ -5,6 +5,7 @@
   "name": "Shell Crackers",
   "cat": "Shooter",
   "players": "1 to 8, online or against bots",
+  "search": "free online egg shooter game",
   "tag": "A first-person egg shooter with free-for-all and capture the flag.",
   "about": "Shell Crackers is a fast first-person shooter where every player is an egg with a gun. Fight across blocky maps of grass, sand and snow in a free-for-all, or team up and steal the other side's flag. Weapons kick up dust and shell, and the yolk bomb goes off in a burst of orange.",
   "how": [
@@ -24,6 +25,7 @@
   "name": "Sky Duel",
   "cat": "Shooter",
   "players": "1 to 8, online or against bots",
+  "search": "free online plane dogfight game",
   "tag": "Arcade dogfights over hills, lakes and red-rock canyons.",
   "about": "Sky Duel is an original arcade dogfighting game. Fly one of four planes, Puffin, Swift, Heron or Dart, over a 6 km map of green hills, lakes, sharp peaks and a canyon-cut plateau. Play a 1v1 duel, a free-for-all or 2v2, first to the kill target or most kills when the clock runs out.",
   "how": [
@@ -43,6 +45,7 @@
   "name": "Long Hunt",
   "cat": "Shooter",
   "players": "1",
+  "search": "free sniper hunting game in your browser",
   "tag": "A long-range hunting game: read the wind, hold your breath and make the shot.",
   "about": "Long Hunt is a single-player sniper game about patience. You sit in a hide with a scoped rifle and look out over a valley, a dry plain, a snowy ridge or a marsh. Find the right animal, check the range at the top of the scope, allow for bullet drop and wind, then hold your breath and fire. Animals graze, look up and run when they hear a shot, so every miss makes the next one harder. There are 20 hunts in four places, plus Open Season, a three-minute score run.",
   "how": [
@@ -64,6 +67,7 @@
   "name": "Battle Royale",
   "cat": "Shooter",
   "players": "Up to 30 online, or practice with bots",
+  "search": "free browser game, up to 30 players online",
   "tag": "A third-person battle royale on Gullrock Isle: drop, loot, build, win.",
   "about": "Battle Royale is a third-person last-one-standing game for up to 30 players. Everyone rides the Drifter, a big blue cargo plane, across Gullrock Isle and jumps whenever they like. Glide down onto roofs, hillsides or the shore, then loot, build cover and fight until one player is left. The flight path changes every match.",
   "how": [
@@ -83,6 +87,7 @@
   "name": "Bed Battles",
   "cat": "Fighting",
   "players": "1 to 8, online in teams",
+  "search": "free online bed defense game with teams",
   "tag": "Defend your team's bed on floating sky islands and break everyone else's.",
   "about": "Bed Battles is an original team bed-defence game set on blocky floating islands above the clouds. Four teams of pajama-wearing sleepers each guard a bed on their own island. While your bed stands you come back after a fall; once it is broken, your next fall is your last. Collect resources at your forge, buy blocks and gear at your stall, and bridge across to the other islands.",
   "how": [
@@ -102,6 +107,7 @@
   "name": "Chromaflage",
   "cat": "Party",
   "players": "Up to 8 online",
+  "search": "free online paint hide-and-seek game",
   "tag": "Paint your own body to blend in, then hide in plain sight.",
   "about": "Chromaflage is paint-yourself hide and seek. Hiders get a paint studio with a brush, a fill tool and an eyedropper that picks up the real colour of any surface. Paint yourself to match a wall or a sofa, then crouch under a table, lie under a bed or stick flat to a wall. Seekers tag hiders with an ink blaster, but every miss uses up ink.",
   "how": [
@@ -121,6 +127,7 @@
   "name": "Props vs Hunters",
   "cat": "Party",
   "players": "Up to 16 online",
+  "search": "free online prop hunt game",
   "tag": "Props vs Hunters: turn into a cup or a sofa and hope nobody notices.",
   "about": "Props vs Hunters is a prop hunt game. Props aim at any object on the map and turn into an exact copy of it. Hunters wait in a closed room during the hide time, then search with a rifle. Small disguises are harder to spot but slower to move, and big ones are faster but stand out.",
   "how": [
@@ -140,6 +147,7 @@
   "name": "Tower Defense",
   "cat": "Arcade",
   "players": "1 to 4, co-op online",
+  "search": "free online co-op strategy game",
   "tag": "Co-op tower defense: keep the Gloom away from the lantern.",
   "about": "Tower Defense is our own co-op strategy game. Waves of the Gloom walk a road across a floating island toward your lantern, and every one that reaches it costs lives. Build towers on the grass, upgrade them, and plan for fast Skitters, armoured Shellbacks, flying Duskmoths and a boss every tenth wave. Play alone or with up to three friends.",
   "how": [
@@ -159,6 +167,7 @@
   "name": "Smash Dudes",
   "cat": "Fighting",
   "players": "1 to 4, local, online or against computer players",
+  "search": "free online platform fighting game",
   "tag": "A platform fighter: every hit raises your damage, until you fly off the screen.",
   "about": "Smash Dudes is an original platform fighter with six fighters and its own stages. Nobody has a health bar. Every hit adds to your damage percent, and the higher it gets, the further the next hit launches you. Get knocked off the screen and you are out. Each fighter has its own weight, speed, jumps and four special moves.",
   "how": [
@@ -178,6 +187,7 @@
   "name": "Slipstream",
   "cat": "Racing",
   "players": "Up to 22 cars, online or against bots",
+  "search": "free online open-wheel racing game",
   "tag": "Open-wheel racing on a full 22-car grid.",
   "about": "Slipstream is a 3D open-wheel racer. Line up on a 22-car grid with friends and bots, and race for the win and the fastest lap. Bots drive the same car you do, braking late in clean air and more carefully in traffic. Going off the track only costs time, but cutting a corner to gain time adds a 2.5 second penalty. A Grand Prix weekend adds two qualifying laps that set the grid, and Grand Prix races of 10 laps or more bring soft, medium and hard tyres and a pit stop. The championship runs over 5, 10 or all 26 circuits with points for the top ten.",
   "how": [
@@ -199,6 +209,7 @@
   "name": "Rampline",
   "cat": "Racing",
   "players": "1, with online leaderboards",
+  "search": "free stunt racing game with a track builder",
   "tag": "A stunt time-trial racer with loops, ramps and a track builder.",
   "about": "Rampline is a low-poly stunt time-trial racer. It is one small car, one track and the clock. Drive 30 built-in tracks in four tiers, from Green to Black, full of loops, wall rides, kickers and big ramps. Then build your own tracks in the editor and share them, or race the tracks other players publish.",
   "how": [
@@ -218,6 +229,7 @@
   "name": "Sloped",
   "cat": "Obby",
   "players": "1",
+  "search": "free endless rolling ball game",
   "tag": "An endless downhill runner: steer a chrome ball down a skyway at night.",
   "about": "Sloped is an endless single-player runner. A heavy chrome ball rolls on its own down a steep skyway of lit panels plunging through a city at night. You only steer. Steeper stretches really are faster, flat shelves slow you down, and speed pads and brake strips change your pace. Roll over an edge or touch a hazard and the run ends.",
   "how": [
@@ -237,6 +249,7 @@
   "name": "Flip Rider",
   "cat": "Racing",
   "players": "1",
+  "search": "free one-button stunt bike game",
   "tag": "A one-button stunt bike game in a neon city.",
   "about": "Flip Rider is a side-view stunt bike game played with one button. On the ground, holding the button is the gas. In the air, holding it spins the bike backwards, and letting go stops the spin. Land within a few degrees of the slope to keep riding; land too far off and you crash. Unlock bikes in the garage as you go.",
   "how": [
@@ -256,6 +269,7 @@
   "name": "Spire",
   "cat": "Obby",
   "players": "Up to 12 online, or solo",
+  "search": "free online tower parkour game",
   "tag": "Race up a tower of random obby sections.",
   "about": "Spire is a parkour race up a tower stacked from random sections. Every round builds a new tower of moving platforms, crumbling blocks, bouncy pads, conveyors, trusses to climb, slippery ice, launch pads and wind. Race other players to the top, or climb it on your own.",
   "how": [
@@ -275,6 +289,7 @@
   "name": "Turbo Trail",
   "cat": "Obby",
   "players": "Up to 12 online, or solo",
+  "search": "free online speedrun obby game",
   "tag": "A speedrun obby: 25 short levels across five worlds.",
   "about": "Turbo Trail is a speedrun obby with 25 short levels, each about 6 to 12 seconds at gold pace. Run through five worlds, Candy Coast, Neon City, Lava Forge, Frost Peaks and Star Drift, each with its own look. Levels have speed pads, jump pads, climbing walls, ice, low gravity and parts that blink or crumble.",
   "how": [
@@ -294,6 +309,7 @@
   "name": "Escapade",
   "cat": "Obby",
   "players": "Up to 12 online, or solo",
+  "search": "free online escape room obby game",
   "tag": "A 3D escape-room obby: 48 levels, each with one way out.",
   "about": "Escapade is an escape-room obby with six worlds of eight levels each. Every level is a themed set of rooms with one way out: a detention room, a lab, a library, a clock tower, an ice cave, a flooded mine, a sunken ship and more. Later worlds add swimming with an air bar, minecarts, rising water and lava, and dark rooms you need a lantern for.",
   "how": [
@@ -313,6 +329,7 @@
   "name": "Updraft",
   "cat": "Obby",
   "players": "Online or solo",
+  "search": "free online climbing game with one checkpoint",
   "tag": "Climb from a city street to 6,000 m with one checkpoint.",
   "about": "Updraft is a third-person climbing game on one continuous course. Start on a city street and climb through Scrapyard Streets, giant floating everyday objects, Cloud Isles, the Edge of Space and on to the Crown at 3,000 m. Past a gate on the Crown is another world that climbs to 6,000 m. There is only one checkpoint, so a missed jump means falling until something catches you.",
   "how": [
@@ -332,6 +349,7 @@
   "name": "Tumble Trials",
   "cat": "Obby",
   "players": "Up to 16, online or with bots",
+  "search": "free online knockout party game",
   "tag": "A knockout party show: races, survival rounds and a final for the crown.",
   "about": "Tumble Trials is a knockout party show for 16 contestants. A show is two to four rounds and a final. Races qualify the first few across the line, and survival rounds keep whoever is still standing. Each show mixes the rounds differently, so no two shows are the same. Bots fill empty places, so you can always play a full show.",
   "how": [
@@ -351,6 +369,7 @@
   "name": "Rimshot",
   "cat": "Sports",
   "players": "1 or 2, local or online",
+  "search": "free 1v1 basketball game, 2 players or online",
   "tag": "One-on-one arcade basketball at a single hoop.",
   "about": "Rimshot is one-on-one basketball at a single hoop in side view. Pick one of nine ballers or six superheroes and play against a bot (Easy to Expert), a friend on the same computer, or a player online. Time your jump shot by letting go at the top of the jump, step back to make room, drive in for dunks, and block and steal on defence. Matches last 45, 60 or 90 seconds, or go to 11, 15 or 21, and a twelve-stop Street Tour takes you through all six courts.",
   "how": [
@@ -370,6 +389,7 @@
   "name": "Putt Putt",
   "cat": "Sports",
   "players": "1 to 8, online or solo",
+  "search": "free online mini golf game with friends",
   "tag": "Online mini golf in a toy-town garden.",
   "about": "Putt Putt is online mini golf for up to eight players. The course is eighteen holes in a toy-town garden, played as a front nine, a back nine or the full round: ramps, loops, bumpers, sliding gates, pipes, a windmill, slanted rails, a narrow bridge, sand and ponds. Online, everyone plays the same hole of the front nine at the same time and sees each other's balls roll. Two to four people can also share one device and pass it round.",
   "how": [
@@ -389,6 +409,7 @@
   "name": "Golf Tour",
   "cat": "Sports",
   "players": "1",
+  "search": "free 18-hole golf game in your browser",
   "tag": "Full-length golf on five original 18-hole courses, with tournaments and match play.",
   "about": "Golf Tour is a full-length golf game, not mini golf. You carry a 14-club bag and play real par 3, 4 and 5 holes on five original 18-hole courses, all par 72: Saltmere Links on the windy coast, Pinecrown in the mountains where the ball flies further, Redrock Canyon in the desert, Gullcrest Bluffs on the sea cliffs and Peachwood Glen among tall pines. Play stroke play, Stableford or match play, or enter a tournament against 39 computer golfers with a live leaderboard, a cut and sudden death. Doglegs, water, creeks and bunkers make every hole a decision.",
   "how": [
@@ -400,7 +421,7 @@
   "tips": [
    "Playing to the fat part of the fairway beats going for every pin.",
    "Check the mini-map before a tee shot on a dogleg.",
-    "Hit a few balls on the practice ground to learn how far each club really carries."
+   "Hit a few balls on the practice ground to learn how far each club really carries."
   ]
  },
  {
@@ -409,6 +430,7 @@
   "name": "Blitzline",
   "cat": "Sports",
   "players": "1, against the computer",
+  "search": "free 3D American football game",
   "tag": "Eleven-on-eleven American football under stadium lights.",
   "about": "Blitzline is original American football, eleven on eleven, in 3D. Pick from six teams, such as the Saltmarsh Gulls and the Volt City Meteors, win the toss and play four quarters on a real clock, with kickoffs, punts, timeouts, penalties and overtime. Call one of 21 plays from five formations, such as Quick Slants, Four Verts or an Outside Run, and choose from eight defenses. A touchdown is 6, then you kick for 1 or go for 2; a field goal is 3, and you have four downs to gain ten yards.",
   "how": [
@@ -428,6 +450,7 @@
   "name": "Fastbreak",
   "cat": "Sports",
   "players": "1, against the computer",
+  "search": "free 3D basketball game, 5 on 5",
   "tag": "Five-on-five, full-court basketball with real rules.",
   "about": "Fastbreak is original full-court basketball in 3D, seen from the sideline: five on five, or three on three. Choose from six teams, like the Riverton Foxes and the Neon Vipers, and play four quarters with a 24-second shot clock, fouls, free throws and timeouts. Shots fly on a real arc and bounce off the rim, and a shot let go in the green part of the meter goes in unless it is blocked.",
   "how": [
@@ -447,6 +470,7 @@
   "name": "Glidepuck",
   "cat": "Sports",
   "players": "1 or 2, local or online",
+  "search": "free air hockey game for 1 or 2 players",
   "tag": "Air hockey seen from above.",
   "about": "Glidepuck is air hockey for one player against a bot (Easy to Expert), two players online, or two players on one computer or one touch screen lying flat between them. There is also a ladder of eight rivals, each with a style of their own, and practice for shooting and saving. A face-off opens the match, games go to 7 (or 5 in Quick mode), and a match can be one game or a best of three, five or seven, with the players changing ends in between. You have seven seconds to send the puck back over the centre line before it goes to the other player.",
   "how": [
@@ -468,6 +492,7 @@
   "name": "Tank Duel",
   "cat": "Fighting",
   "players": "1 or 2, local or online",
+  "search": "free 2 player tank game",
   "tag": "A top-down tank duel on six hand-made arenas.",
   "about": "Tank Duel is a top-down battle on a one-screen arena. Play a bot (Easy to Expert), a friend on the same computer, or a player online. Pick one of six hand-made arenas, or Mixed for a different one each round, play first to 3, 5 or 7 rounds, and turn pickups on or off.",
   "how": [
@@ -487,6 +512,7 @@
   "name": "Sumo Duel",
   "cat": "Fighting",
   "players": "1 or 2, local or online",
+  "search": "free 2 player sumo wrestling game",
   "tag": "A sumo wrestling duel: push them out of the ring or put them on the floor.",
   "about": "Sumo Duel is a sumo wrestling duel in a round ring. Pick one of six animal wrestlers and a ring in a courtyard, on an ice floe or on a rooftop. You lose a bout by leaving the ring or by touching the floor with anything but your feet. A match is first to 3 bouts, or first to 2 in Quick mode, and a tournament is 15 bouts: win 8 and you move up a rank.",
   "how": [
@@ -509,6 +535,7 @@
   "name": "Sandspike",
   "cat": "Sports",
   "players": "1 or 2, local or online",
+  "search": "free 2 player beach volleyball game",
   "tag": "Beach volleyball in side view, two a side or one-on-one.",
   "about": "Sandspike is beach volleyball, two a side or one-on-one. Play doubles with a computer partner against two bots (Easy to Expert), team up with or play against a friend on the same computer, or go one-on-one with a bot or a friend online. Matches are Quick (first to 7), Standard (first to 15) or a full best of three, always win by 2, on a beach at noon, at sunset or at night under floodlights.",
   "how": [
@@ -529,6 +556,7 @@
   "name": "Gridpop",
   "cat": "Puzzle",
   "players": "1",
+  "search": "free 8 by 8 block puzzle game",
   "tag": "A block-placement puzzle on an 8 by 8 board.",
   "about": "Gridpop is a calm block puzzle. Three pieces sit in the tray; drag each onto the 8 by 8 board. Fill a whole row or column to clear it. Clear several lines at once for a bigger score, and keep clearing to build a combo. The game ends when none of the pieces left can fit anywhere. Your game saves after every move.",
   "how": [
@@ -548,6 +576,7 @@
   "name": "Stackfall",
   "cat": "Puzzle",
   "players": "1",
+  "search": "free falling block puzzle game",
   "tag": "Falling blocks, two ways: Classic and Sand.",
   "about": "Stackfall is a falling-block puzzle with two modes. Classic is the familiar well with hold, a five-piece preview, T-spins and back-to-back bonuses. Sand is something new: each piece crumbles into grains when it lands, and you clear lines by connecting one colour of sand from wall to wall.",
   "how": [
@@ -567,6 +596,7 @@
   "name": "Deepword",
   "cat": "Puzzle",
   "players": "1 daily, or up to 12 in Blowfish Brawl",
+  "search": "free daily word game, rarest answer wins",
   "tag": "A daily word game where the rarest right answer wins.",
   "about": "Deepword is a daily \"rarest answer\" word game. Each prompt asks for something in a category, like a fruit or a capital city, and the best score goes to a correct answer few people would think of. There are over 3,000 prompts, many with a thousand or more right answers, and a new set of eight every day. Blowfish Brawl is the multiplayer mode for up to 12.",
   "how": [
@@ -586,6 +616,7 @@
   "name": "Puffer Party",
   "cat": "Party",
   "players": "2 to 12 online",
+  "search": "free online word game with friends",
   "tag": "Hot-potato word game: answer before the pufferfish pops.",
   "about": "Puffer Party is a hot-potato category game. Players take turns around the ring while a pufferfish fuse counts down. When it is your turn, type an answer that fits the category and hasn't been said yet. The fuse gets shorter after every answer. There are over 160 categories, from foods to \"words starting with X\".",
   "how": [
@@ -605,6 +636,7 @@
   "name": "Scribble Live",
   "cat": "Party",
   "players": "2 to 12 online",
+  "search": "free online draw and guess game",
   "tag": "Draw a word, and guess everyone else's drawings.",
   "about": "Scribble Live is an original draw-and-guess party game. Each turn one player picks a word and draws it while everyone else types guesses in the chat. Guess sooner to score more; the artist scores for every player who gets it. Join a public room with Play, or make a private room and set the rounds, draw time and hints.",
   "how": [
@@ -624,6 +656,7 @@
   "name": "Stringwatch",
   "cat": "Horror",
   "players": "1",
+  "search": "free night shift horror game",
   "tag": "Survive five night shifts in a closed puppet theatre.",
   "about": "Stringwatch is an original night-shift survival horror game. You sit in the projection booth of the Halloway Marionette Theatre, closed in 1962, from midnight to 6 AM. Four puppets move through the building. Watch them on eight cameras, use the hall lights and steel shutters, and crank the generator when the battery runs low. Every tool uses power, and when the power runs out you are in trouble.",
   "how": [
@@ -643,6 +676,7 @@
   "name": "Dark Splash",
   "cat": "Horror",
   "players": "1 to 4, co-op online",
+  "search": "free online co-op horror game",
   "tag": "A co-op horror obby in flooded, abandoned pool halls.",
   "about": "Dark Splash is an original co-op horror obby for up to four players. Cross dark, flooded pool halls that were shut for decades, using the few lights that still work. Something is in the water. Jump the gaps, avoid the deep end, and get your team across to the next door.",
   "how": [
@@ -662,6 +696,7 @@
   "name": "Leaf Sweep",
   "cat": "Arcade",
   "players": "1",
+  "search": "free relaxing leaf clearing game",
   "tag": "A calm game about clearing autumn leaves from walled gardens.",
   "about": "Leaf Sweep is a calm first-person game about clearing autumn leaves out of walled gardens. You start with only your hands in a small front yard. Earn acorns for every patch you clear, buy better tools like a rake and a leaf blower, and open the gates to new gardens. Three more stories are set in other places.",
   "how": [
@@ -681,6 +716,7 @@
   "name": "Flood Crew",
   "cat": "Arcade",
   "players": "1",
+  "search": "free water drainage game",
   "tag": "Work out why each place flooded, and get it dry.",
   "about": "Flood Crew is a first-person flood-drainage game. Each job is a flooded place, and you work out why it flooded and fix it. The water is a real simulation: it flows downhill, keeps its momentum round corners and pools in low spots. Use pumps, sandbags, barriers and a shovel to clear it.",
   "how": [
@@ -700,6 +736,7 @@
   "name": "Slither Snake",
   "cat": "Arcade",
   "players": "Up to 10 people plus bots, online",
+  "search": "free online multiplayer snake game",
   "tag": "A snake arena: eat, grow and cut off the others.",
   "about": "Slither Snake is an online snake arena. Eat food to grow longer, and make other snakes crash into your body. If your head touches another snake, you are out and leave food behind. Rooms hold ten players, and bots fill the arena to twelve so it is never empty.",
   "how": [
@@ -719,6 +756,7 @@
   "name": "Asteroid Run",
   "cat": "Obby",
   "players": "1",
+  "search": "free 3D space tunnel runner game",
   "tag": "Run through tile tunnels in space, and run up the walls.",
   "about": "Asteroid Run is a fast runner through tunnels of tiles floating in space. You run forward on your own and only sidestep and jump. Run off the side of the floor and you go up the wall, with gravity turning with you, so the wall becomes the floor. That is the main trick: a wall is often the way round a hole.",
   "how": [
@@ -738,6 +776,7 @@
   "name": "Geometry Run",
   "cat": "Arcade",
   "players": "1",
+  "search": "free one-button rhythm game",
   "tag": "A one-button rhythm runner on a neon disco stage.",
   "about": "Geometry Run is a one-button rhythm runner. You are a square of light on a neon disco stage, moving to the beat. Jump over red-orange sparks, land on blocks, and collect the three gold discs in each level. Make your own levels and share them as codes.",
   "how": [
@@ -757,6 +796,7 @@
   "name": "Trivium",
   "cat": "Puzzle",
   "players": "1, or live contests with friends",
+  "search": "free online trivia game with a daily quiz",
   "tag": "A trivia game: a daily ten, categories, Survival and a 60-second Blitz.",
   "about": "Trivium is a trivia game with several ways to play. Answer the Daily ten, pick a category for Quick play, see how long you last in Survival, or answer as many as you can in a 60-second Blitz. Host a live contest for a class or friends and see everyone's scores.",
   "how": [
@@ -776,6 +816,7 @@
   "name": "Lokop",
   "cat": "Fighting",
   "players": "2, local or online",
+  "search": "free 2 player sword fighting game",
   "tag": "An 8-bit sword tug-of-war: one touch of a blade wins.",
   "about": "Lokop is an 8-bit side-on sword duel for two. One touch of a blade is a kill, unless the other blade is held at the same height in the way. Hold your sword low, middle or high, parry, disarm, throw your sword, and push your way across the screen toward your side's goal.",
   "how": [
@@ -787,6 +828,70 @@
   "tips": [
    "Moving your sword across theirs disarms them.",
    "A high guard stops thrown swords."
+  ]
+ },
+ {
+  "slug": "keyed-up",
+  "folder": "keyed-up",
+  "name": "Keyed Up",
+  "cat": "Racing",
+  "players": "2 to 8 online, or solo",
+  "search": "free online typing race game",
+  "tag": "Typing race: type the passage to drive your car, and see who is fastest.",
+  "about": "Keyed Up is a typing race. Everyone gets the same passage, and each letter you type correctly drives your keycap car a little further across the desk. A one-minute typing test measures your words per minute and gives you a handicap, so a slower typist can start further along and still win a fair race.",
+  "how": [
+   "Make a room and send your friends the invite link, or practice against computer racers.",
+   "When the count reaches GO, type the passage you see. A wrong letter turns red: press Backspace and fix it.",
+   "The first car over the finish line wins. Your words per minute and accuracy show at the end."
+  ],
+  "controls": "Type on a keyboard, or tap the passage to use your phone's keyboard.",
+  "tips": [
+   "Read one or two words ahead of the one you are typing.",
+   "Slow down a little if you keep making mistakes: fixing them costs more time than typing carefully.",
+   "Take the typing test again now and then to see your slowest keys."
+  ]
+ },
+ {
+  "slug": "slide-squad",
+  "folder": "drift",
+  "name": "Slide Squad",
+  "cat": "Racing",
+  "players": "1, or up to 8 online",
+  "tag": "3D drift racing: slide to charge your boost, then blast past your rivals.",
+  "about": "Slide Squad is a 3D drift racing game. Race five rivals on six circuits, from a mountain pass to a frozen lake, and use every bend to slide: sliding fills the boost bar, and boost gets you past. A cup is three or six races against the same five people, with points for every finish. If you would rather drift for points, a score run gives you two minutes to link slides into one long chain, with medals and goals in every place. Credits you earn by driving buy ten different cars, parts, paint and coloured smoke. Online, up to eight people battle for the most points or just drive around together.",
+  "how": [
+   "New to drifting? Press Learn to slide for a two-minute lesson in an empty car park.",
+   "To start a slide, turn in and tap the handbrake, or lift off, turn hard and get back on the gas.",
+   "Stay on the gas to hold the slide. Steer into the bend for more angle and away from it for less.",
+   "In a score run, straighten up to bank your points. Spin or hit something hard and the chain is lost.",
+   "In a race, hold boost on the straights to get past."
+  ],
+  "controls": "Arrow keys or WASD to drive, Space for the handbrake and Shift or E to boost. Every key can be changed in Settings. A gamepad works too, and touch controls appear on phones.",
+  "tips": [
+   "Swapping from one side to the other raises your multiplier, so link left and right bends together.",
+   "Sitting right behind another car also fills your boost.",
+   "Steering help starts at 80%. Turn it down in Settings as you get better.",
+   "The frozen lake is the slipperiest place: brake early and steer gently."
+  ]
+ },
+ {
+  "slug": "crosswind",
+  "folder": "crosswind",
+  "name": "Crosswind",
+  "cat": "Arcade",
+  "players": "1",
+  "tag": "A realistic flight simulator: learn to fly, then land an airliner.",
+  "about": "Crosswind is an original flight simulator that runs in your browser. Fly a four-seat trainer, a bush plane or a twin-jet airliner along the made-up Merrin Coast, with working cockpit instruments, four airfields, a city, snowy mountains and weather you choose. Eight lessons take you from your first takeoff to an instrument approach, and six challenges score how well you land when things get difficult.",
+  "how": [
+   "Hold full power, keep the nose on the centreline and ease back when you reach flying speed.",
+   "To turn, bank gently and add a little back pressure to hold your height.",
+   "To land, slow down, lower the flaps, aim at the start of the runway and raise the nose just before you touch."
+  ],
+  "controls": "Arrow keys for the nose and wings, plus keys for power, flaps, gear, brakes and views (shown as you fly). A mouse or a controller works too, and touch controls appear on phones.",
+  "tips": [
+   "Start with Flight school on Easy: it tells you the next thing to do and which key does it.",
+   "If the wings stop lifting, push the nose down first, then add power.",
+   "Land into the wind. It shortens your landing and keeps you straight."
   ]
  }
 ]

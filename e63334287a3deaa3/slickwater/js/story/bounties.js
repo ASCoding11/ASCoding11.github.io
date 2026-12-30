@@ -57,7 +57,7 @@
         }
         if (!(K.near(home(), 14) && sp < 1.5 && !T.busy(1))) return false; K.meter(null); return true;
       }, fail: function () { var v = K.car0(); return v && v.dead ? b.lost : null; } });
-    steps.push({ id: 'end', sights: false, text: '', at: null,
+    steps.push({ id: 'end', sights: false, text: '', film: ['nell', who], at: null,
       enter: function (mm) { delete T.as[who]; K.lock(true); var c = K.curb('diner'), n = K.spot('street', 'diner', 2, 6.2), h = K.spot('street2', 'diner', 3.9, 5); K.person(mm, who, h); K.meet(mm, 'nell', n, 2.4, c.yaw, -0.7); K.face(mm.men[who], n); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
       check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } });
     K.mission({ id: b.id, num: 0, title: b.title, kind: 'side', people: ['nell', b.body], giver: 'nell', at: b.at, needs: b.needs, pay: b.pay, blurb: b.blurb, steps: steps, clear: function (mm) { delete T.as[who]; }, medals: b.medals || [] });

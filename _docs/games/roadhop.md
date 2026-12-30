@@ -55,7 +55,8 @@ rules, plus `ch` (character), `j` (joined), `k` (its last 7 hops with times), `v
 (the bots' hops). Others are shown by replaying whole hops a moment late (`../netsmooth.js` picks how late), not by
 moving to a position. Each player's own browser decides their fate; a shove (Last one standing) is a request the
 pushed player's browser carries out. The host is whoever has been in the room longest; if they leave, the next one
-takes over the bots (`adopt()`). Rounds with another person in them are rated (`../elo.js`).
+takes over the bots (`adopt()`). A bot that is pushed drops the hops it had planned (`stepBot`, when `p.ns` changes)
+and thinks again from its new tile. Rounds with another person in them are rated (`../elo.js`).
 
 **Daily course**: the seed is the UTC date. The ranking is one node each in `rooms/cr-d<YYYYMMDD>/players/<uid>`
 with `s` (rows), `ch` and `rp` (the whole run as seed and presses); every score shown is checked by playing the run
@@ -69,6 +70,11 @@ straight into the next one.
 **Testing**: while `RH_PREVIEW` is true, Characters has an "Unlock everything" switch (`TR` in `game.js`, saved as
 `roadhop:tester`): every character, and which world runs, bot rounds and 2 players start in. Nothing is saved or
 ranked while it is on; it goes when the game opens.
+
+A run that is left before its end (Menu, or the page closed) keeps its best too (`keepBest()`), and a best of today that
+never reached the ranking goes out again when the game opens or the next daily run starts (`resend()`, `sv.day.sent`).
+Every save first takes over a better best, and a better best of today, that another tab has saved (`catchUp()`), and
+`N.postDay` leaves a better row of the same player on the ranking alone, as long as that row can still be played back.
 
 **Saved in this browser**: `roadhop:save` (`v`, `coins`, `own`, `ch`, `best`, `runs`, `rows`, `worlds`, `wins`, `n`,
 `mis`, `done`, `day`, `streak`, `lastDay`, `set`, `lvl`, `mode`, `seen`), `roadhop:name`, `roadhop:posted`, keys

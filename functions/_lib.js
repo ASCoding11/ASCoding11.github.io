@@ -113,14 +113,20 @@ function form(obj, prefix, out) {
   }
   return out.join('&');
 }
-export async function stripe(env, method, path, params, fetchFn) {
+// once: an idempotency key, so asking twice does it once (Stripe remembers the key, and the answer, for a day or so).
+export async function stripe(env, method, path, params, fetchFn, once) {
   fetchFn = fetchFn || fetch;
   const url = 'https://api.stripe.com/v1/' + path + (method === 'GET' && params ? '?' + form(params) : '');
-  const r = await fetchFn(url, { method, headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY,
-    'Content-Type': 'application/x-www-form-urlencoded' }, body: method === 'GET' ? undefined : form(params || {}) });
+  const r = await fetchFn(url, { method, headers: Object.assign({ Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY,
+    'Content-Type': 'application/x-www-form-urlencoded' }, once ? { 'Idempotency-Key': once } : {}), body: method === 'GET' ? undefined : form(params || {}) });
   const data = await r.json();
-  if (!r.ok) throw new Error((data.error && data.error.message) || 'Stripe error ' + r.status);
+  if (!r.ok) throw Object.assign(new Error((data.error && data.error.message) || 'Stripe error ' + r.status), { status: r.status });
   return data;
+}
+// A finished Stripe page whose payment didn't come through after all (from a bank account, that can take days to show).
+export async function payFailed(env, s) {
+  if (s.payment_status !== 'unpaid' || !s.payment_intent) return false;
+  return ['requires_payment_method', 'canceled'].includes((await stripe(env, 'GET', 'payment_intents/' + s.payment_intent)).status);
 }
 // Checks the Stripe-Signature header against the raw body. Returns the parsed event, or null.
 export async function stripeEvent(request, raw, secret, nowSec) {

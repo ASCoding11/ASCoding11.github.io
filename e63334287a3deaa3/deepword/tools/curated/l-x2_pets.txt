@@ -36,6 +36,7 @@ Dug
 Courage
 Marie
 --- 30
+Gromit
 
 [gem]
 Asta
@@ -170,7 +171,7 @@ B-Dawg
 Comet
 Bandit Jonny Quest
 Seymour
-Snowball II
+Snowball II|Snowball
 Snowball V
 Coco
 Laddie
@@ -670,3 +671,5 @@ Stickeen
 Boxer
 Montmorency
 Kojak
+Santa Paws
+Pochita

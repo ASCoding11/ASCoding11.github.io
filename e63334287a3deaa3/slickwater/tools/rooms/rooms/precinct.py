@@ -3,6 +3,7 @@ interview room and the evidence cage; more stairs to the roof door. The story's 
 the notebook is on the second floor, between a trumpet and a wig."""
 from kit import *; from stuff import *; from grand import *; from art import ovoid, hang
 from front import *
+from dress import *
 X0, X1 = -9.0, 9.0; H = 4.65; C0 = 3.7; UP = 4.1; C1 = 3.3; TOP = 10.6; ZH = 9.0; ZC = 11.15; ZE = 15.5; Z2 = 18.4; ZI = 9.65; ZG = 13.7; XS = 7.15; XI = -3.1
 GRN = '#4d6a5a'; CRM = '#d6cfb4'; OAK = '#7a4d2c'; BLU = '#2b3a55'; LIN = '#77705c'
 def desk(R, x, z, yaw, seed=1, lamp=False):   # a detective's: steel, untidy
@@ -20,7 +21,7 @@ def notice(w, h, seed):   # a cork board full of paper
 def make():
     R = Room('precinct', at=(-475.68, 783.555, PI), props=['garage', 'home', 'food'], h=TOP, name='City Patrol, 35th Street'); r = R.rng
     R.hole = dict(w=18.19, h=H); R.side(12.13, 0, 0, 6.05, H); R.inside = (np.array([X0 + .05, .05, .35]), np.array([14.85, TOP - .05, Z2 - .05])); R.probe = (0, 2.0, 5.0)
-    two = dict(dado=(1.35, 'paint', GRN, '#33463c')); W = ('paint', CRM); st = lambda x, z, y=C0, **k: strip(R, x, y, z, k.pop('yaw', 0), 1.2, k.pop('E', 16), '#eef2e6', **k)
+    two = dict(dado=(1.35, 'paint', GRN, '#33463c')); trim = dict(two, skirt=(.14, '#26352d'), crown=(.12, '#c4bda2')); W = ('paint', CRM); st = lambda x, z, y=C0, **k: strip(R, x, y, z, k.pop('yaw', 0), 1.2, k.pop('E', 16), '#eef2e6', **k)
     # ---- the front: old limestone, green lamps, bars on the windows
     wins = [(-8.0, -5.6), (-4.6, -2.4), (2.4, 4.6), (5.4, 6.9)]; front(R, X0, X1, H, C0, wins, (-1.3, 1.3), W, ('out:marble', '#c9bfa4'), '#7f7866', (1.0, 3.5), namesign('CITY  PATROL  ·  35TH  STREET', 1500, 90, '#3a4438', '#e8dfc0', 'Oswald', .8), '#3a4438', '#33463c', 'paint', '#33463c', n=2, rows=2, edge=(-9.09, 9.09), **two)
     for a, b in wins: [R.tube([(a + (b - a) * i / 9, 1.0, -.05), (a + (b - a) * i / 9, 3.5, -.05)], .012, 'out:iron', '#23262a', n=6, caps=False) for i in range(10)]; [R.box((a + b) / 2, y, -.05, b - a, .04, .02, 'out:iron', '#23262a', bevel=0) for y in (1.35, 3.1)]
@@ -29,8 +30,8 @@ def make():
     im = sign(130, 150, BLU, [('CITY', 'Oswald', '#e8dfc0', .28, .2), ('PATROL', 'Oswald', '#e8dfc0', .52, .2), ('always open', 'PlayfairDisplay', '#e2c27c', .8, .12)], '#e2c27c'); f = R.decal(im, (-2.35 + .0, 1.5, -.075), (-2.35 - .0 - .001, 1.5, -.075), (-2.351, 1.51, -.075), (-2.35, 1.51, -.075), size=(65, 75)) if False else None
     bay(R, 9.45, 14.9, H, C0, (10.0, 14.2), '#8a6a56', link='bay', sign=sign(420, 60, '#e4c23a', [('PATROL CARS ONLY · YES, YOU', 'Oswald', '#1c1c1c', .5, .56)], '#1c1c1c'), sh_h=3.4)
     # ---- the public hall
-    pas = (1.4, 2.9); R.wall((X0, .3), (X0, ZH), *W, h=C0, **two); R.wall((X1, ZH + 2.0), (X1, .3), *W, h=C0, th=.4, holes=[(.35, 1.45, 0, 2.2)], jamb=('steel', None), back=('brickwall', '#96705e'), **two); R.wall((X0, ZH), (X1, ZH), *W, h=C0, holes=[(pas[0] - X0, pas[1] - X0, 0, 2.6)], jamb=('oak', OAK), back=W, **two)
-    R.poly([(X0, .02), (X1, .02), (X1, ZH + .15), (X0, ZH + .15)], 0, 'terrazzo', '#b8b09a'); R.poly([(X0, .3), (XS, .3), (XS, ZH), (X0, ZH)], C0, 'plaster', '#d9d4c2', up=False); [beam(R, (x, .4), (x, ZH), C0, .2, .22, '#cfc9b4') for x in (-4.6, .1, 4.8)]
+    pas = (1.4, 2.9); R.wall((X0, .3), (X0, ZH), *W, h=C0, **trim); R.wall((X1, ZH + 2.0), (X1, .3), *W, h=C0, th=.4, holes=[(.35, 1.45, 0, 2.2)], jamb=('steel', None), back=('brickwall', '#96705e'), **trim); R.wall((X0, ZH), (X1, ZH), *W, h=C0, holes=[(pas[0] - X0, pas[1] - X0, 0, 2.6)], jamb=('oak', OAK), back=W, **trim)
+    ringfloor(R, [(X0, .02), (X1, .02), (X1, ZH + .15), (X0, ZH + .15)], (X0 + .45, .75, XS - .3, ZH - .45), .3, 'terrazzo', '#b8b09a', '#5d7264', strips=1.5); R.poly([(X0, .3), (XS, .3), (XS, ZH), (X0, ZH)], C0, 'plaster', '#d9d4c2', up=False); [beam(R, (x, .4), (x, ZH), C0, .2, .22, '#cfc9b4') for x in (-4.6, .1, 4.8)]
     [pendant(R, x, C0, z, .75, .2, '#33463c', 2.4, '#ffe9c4', shape='globe') for x in (-6.9, -2.3, 2.5) for z in (2.4, 6.0)]
     # the desk: a step up, oak, a brass rail, and the sergeant looking down
     dx, dz = -3.6, 6.1; R.box(dx, 0, dz + .95, 6.0, .3, 2.6, 'oak', '#5c3a22', bevel=.01, solid='wood'); R.box(dx, .3, dz, 6.0, 1.05, .45, 'oak', OAK, bevel=.01, solid='wood', cover=True); R.box(dx, 1.35, dz - .02, 6.2, .06, .62, 'oak', '#5c3a22', bevel=.012); [R.box(dx - 2.5 + i, .42, dz - .235, .82, .78, .025, 'oak', '#8a5a34', bevel=.008) for i in range(6)]; R.box(dx, 0, dz - .24, 6.0, .3, .03, 'oak', '#5c3a22', bevel=0)
@@ -41,6 +42,24 @@ def make():
     cabinet(R, -7.9, ZH, PI, 3); books(R, -7.9, 1.32, ZH - .28, PI, 1.1, 5); bl = lambda x, z, y, L: (R.box(x, .42, z, L, .05, .42, 'oak', OAK, yaw=y, bevel=.01), R.box(x + .2 * math.sin(y + PI), .5, z + .2 * math.cos(y + PI), L, .45, .035, 'oak', OAK, yaw=y, bevel=.01), [R.box(x + s * (L / 2 - .12) * math.cos(y), 0, z - s * (L / 2 - .12) * math.sin(y), .06, .42, .4, 'oak', '#5c3a22', yaw=y, bevel=.005) for s in (-1, 1)], R.solid(x, 0, z, L, .9, .45, y, 'wood', cover=True))
     bl(-8.7, 2.7, PI / 2, 2.6); bl(4.2, 1.0 - .35 + .1, 0, 2.2); wallpic(R, notice(520, 300, 3), X0, 2.15, 2.7, 1.9, 1.1, PI / 2, size=(320, 184)); wallpic(R, notice(300, 340, 8), 4.6, 1.9, ZH, 1.0, 1.1, PI, size=(150, 170)); im = sign(300, 400, '#f1ead6', [('HAVE YOU SEEN', 'Oswald', '#222222', .12, .1), ('THIS GULL?', 'Oswald', '#8e1c1a', .25, .13), ('brass, gilded, heavy', 'CourierPrime', '#222222', .8, .06), ('answers to nothing', 'CourierPrime', '#222222', .89, .06)], '#222222'); d = ImageDraw.Draw(im); d.polygon([(60, 240), (150, 215), (205, 170), (235, 172), (250, 185), (225, 195), (200, 245), (130, 270)], fill='#b98a34'); d.line([160, 262, 160, 300], fill='#8a6426', width=6); wallpic(R, im, 6.1, 1.85, ZH, .55, .75, PI, size=(130, 172))
     R.prop('potted_plant_04', -8.55, 0, 5.2, 1.2, s=1.3); R.prop('metal_trash_can', 6.6, 0, 1.0, .3); R.prop('korean_fire_extinguisher_01', X0 + .2, 0, 4.6, PI / 2); radiator(R, -6.8, .32, 0, 1.6); stain(R, tracks(200, 512, 4, .3), .4, 3.4, 1.8, 5.5)
+    # ---- what forty years of never throwing anything away leaves in the hall
+    for a, b in (((X0, .3), (X0, ZH)), ((X0, ZH), (dx - .73, ZH)), ((dx + .73, ZH), (1.4, ZH)), ((2.9, ZH), (XS, ZH))):   # the rail that pictures hang from
+        (ax, az), (bx, bz) = a, b; al = ax == bx; c = ((ax + bx) / 2 + (.02 if al else 0), (az + bz) / 2 - (0 if al else .02)); R.box(c[0], 2.86, c[1], .035 if al else abs(bx - ax), .06, abs(bz - az) if al else .035, 'oak', OAK, skip='', bevel=.006)
+    mat(R, 0, 1.15, 2.4, 1.2); stain(R, tracks(200, 512, 14, .34), -1.7, 3.2, 1.5, 4.6, .62); stain(R, tracks(200, 512, 15, .3), 1.5, 5.2, 1.5, 7.4, -.16); stain(R, blob(256, 256, 8, .3), 2.1, 8.4, 1.8, 1.2); stain(R, blob(256, 256, 9, .26), -7.9, 2.7, 1.3, 2.7)
+    floorsign(R, 'WAIT HERE', dx, 4.35, 1.9, .3, PI); R.box(dx, .001, 4.62, 3.4, .003, .06, 'paint', '#c9a83c')
+    who = [('CAPT. A. MULDOON', '1951 TO LUNCH', 'cap'), ('CAPT. R. FENWICK', 'STILL ON HOLIDAY', 'cap'), ('CAPT. O. PRYCE', 'LOST THE KEYS', None), ('CAPT. L. BASSO', 'FOUND THE KEYS', 'cap'), ('CAPT. M. ILES', 'LOST THEM AGAIN', None)]
+    for k, (a, b, c) in enumerate(who): picture(R, portrait(a, b, 30 + k, c), -8.42 + k * .66, 2.32 + .012 * (k % 3 - 1), ZH, .42, .62, PI, frame='#2c2018', mat=.03, size=(244, 364), key='cap%d' % k)
+    picture(R, beatmap(768, 560, 5, 'BEAT MAP', 'PINS ARE BICYCLES'), X0, 2.12, 6.55, 1.55, 1.12, PI / 2, frame='#5a3a22', mat=0, size=(768, 560), key='beat')
+    pigeonholes(R, X0, 1.42, 8.15, PI / 2, 6, 6, seed=4, tint=OAK)
+    pipes(R, (X0 + .1, 3.32, ZH - .1), (1.2, 3.32, ZH - .1), .045, 'paint', '#d9d2ba', y1=None); pipes(R, (X0 + .1, 0, ZH - .1), (X0 + .1, 3.32, ZH - .1), .045, 'paint', '#d9d2ba')
+    for x, d in ((-7.4, .7), (-6.2, 1.15), (-4.05, .45), (-2.95, .9), (2.95, 1.3), (4.05, .55), (5.78, .8), (6.52, .75)): blind(R, x, 3.5, .33, 1.06 if x < 5 else .7, d, 0)
+    picture(R, rules(360, 500, 'HOUSE RULES', ['Take a number.', 'Keep the number.', 'Do not ask about', 'the number.', '', 'No horses.']), -1.86, 1.95, .3, .5, .7, 0, frame='#2c2018', mat=.02, size=(360, 500), key='rules1')
+    picture(R, rules(360, 500, 'LOST PROPERTY', ['Umbrellas: 214', 'Left shoes: 38', 'Tubas: 1', '', 'If it is yours,', 'prove it.'], bar='#6a2f26'), 1.84, 1.95, .3, .5, .7, 0, frame='#2c2018', mat=.02, size=(360, 500), key='rules2')
+    watercooler(R, 3.28, 8.72, PI); flagpole(R, -.15, 8.66, PI); R.solid(-.15, 0, 8.66, .3, 2.4, .3)
+    for x, y, z, w, h, d, yw, lb in ((.62, 0, 8.66, .5, .34, .4, .06, 'EVIDENCE'), (.66, .34, 8.68, .46, .3, .38, -.09, 'EVIDENCE 2'), (.6, .64, 8.66, .42, .26, .34, .16, 'NOT EVIDENCE')): cardbox(R, x, y, z, w, h, d, yw, label=lb)
+    R.solid(.63, 0, 8.67, .52, .9, .42)
+    bl(-3.5, .75, 0, 2.0); newspaper(R, -3.05, .47, .74, .4); newspaper(R, -8.68, .47, 2.1, 1.9, 'QUEUE ENTERS 3RD DAY'); fedora(R, 4.75, .47, .74, .5); mug(R, -8.62, .47, 3.3, '#e8e2d0', True); umbrellas(R, -1.62, 1.0)
+    T = 1.41; bell(R, dx - .15, T, dz - .28); stamps(R, dx + 1.35, T, dz - .1, .3); mug(R, dx - 1.35, T, dz - .12, '#2f4a3c', True); paperstack(R, dx - 2.45, T, dz + .02, .22, .3, .11, .12, 3); paperstack(R, dx + 2.4, T, dz - .02, .22, .3, .06, -.2, 5); typewriter(R, dx - 1.0, T, dz + .22, PI)
     # ---- the corridor and the cells
     R.wall((X0, ZH + .15), (X0, ZE), 'paint', CRM, h=C0, solid='stone', **two); CP = [(X0, ZH + .15), (X1, ZH + .15), (X1, ZE), (X0, ZE)]; R.poly(CP, 0, 'smoothfloor', '#8f8c80'); R.poly(CP, C0, 'plaster', '#cfcab6', up=False); [st(x, ZH + 1.1, yaw=0) for x in (-7, -3.4, .4, 4.2, 7.6)]; im = sign(260, 80, '#2b3a55', [('CELLS ←', 'Oswald', '#e8dfc0', .5, .56)]); wallpic(R, im, 4.0, 2.3, ZH + .15, .8, .25, 0, size=(130, 40))
     xs = [X0, -6.05, -3.1, -.15]; R.wall((X0, ZE), (-.15, ZE), 'whitetiles', '#d8dcd2', h=C0, solid='stone'); R.wall((-.0, ZE), (-.0, ZC), 'paint', CRM, h=C0, th=.001, solid=None)

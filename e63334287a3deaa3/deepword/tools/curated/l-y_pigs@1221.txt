@@ -1,0 +1,4 @@
+prompt: 1221 | Name a kind of pig, wild or farm
+
+[drop]
+miss piggy

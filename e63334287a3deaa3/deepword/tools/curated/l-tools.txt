@@ -1728,6 +1728,672 @@ jumar
 chalk brush
 brush stick
 
+Saddle square
+Safety knife
+Safety cutter
+Sanding disc
+Sanding belt
+Sanding drum
+Sanding pad
+Sanding wheel
+Sash clamp
+Sash cord
+Saw bench
+Saw gauge
+Saw blade guard
+Saw table|table saw
+Scaffold tower
+Scale rule
+Scalpel blade
+Scorp
+Scotch eye auger
+Scraper blade
+Scratch stock
+Screen roller|spline roller
+Screw jack
+Screw clamp
+Screw starter
+Screw plate
+Screw pitch gauge
+Scribing compass
+Scrub brush handle
+Scutch comb
+Sculpting tool
+Sculpture knife
+Seam roller tool
+Sealing iron
+Seed planter
+Seed sower
+Seeder
+Setting out tool
+Shaft puller
+Sharpening steel|honing steel
+Sharpening jig
+Shave hook
+Shaving brush
+Sheet metal punch
+Sheetrock knife
+Sheetrock saw
+Shim
+Shingle ripper
+Shingle remover
+Shop knife
+Shop broom
+Short handle shovel
+Shrink wrap gun
+Side cutting pliers
+Side grinder
+Sidewalk edger
+Sifter
+Single cut file
+Skimmer
+Skimming float
+Skinning knife
+Skew knife
+Slab saw
+Slate cutter
+Slate ripper
+Slick
+Slide caliper
+Sliding T bevel
+Slitting saw
+Slurry pump
+Snake|drain snake|plumbers snake
+Snow rake
+Snow pusher
+Socket driver
+Soft hammer
+Soil auger
+Soil probe
+Soldering torch
+Sorting tray
+Spade drill
+Spanner set
+Spark tester
+Spatula trowel
+Spear
+Speed square
+Spokeshave knife
+Sponge mop
+Spoon bit
+Spoon gouge
+Spot remover
+Spray nozzle
+Square nose shovel
+Squaring tool
+Stake
+Stake driver
+Staple puller
+Star drill
+Steel brush
+Steel square
+Steel tape
+Stencil knife
+Stiletto
+Stone chisel
+Stone saw
+Stonemason chisel
+Straight snips
+Stripping tool
+Stud driver
+Stump remover
+Stylus
+Sweeper
+Swing saw
+Slingshot
+Sail needle
+Sanding stick
+Shoe brush
+Shuttle
+Spindle whorl
+Stitching pony
+Straight razor
+Safety razor
+Shaver
+Saw chain
+Stihl saw
+Spin tool
+Speed wrench
+Star wrench
+Splined socket
+Spinner handle
+Socket adapter
+Slip wrench
+Seal puller
+Seal driver
+Spring hook
+Spring tool
+Stethoscope for mechanics|mechanics stethoscope
+Smoke tester
+Stud remover
+Spot weld cutter
+Sandblasting cabinet
+Steam iron
+Sewing kit
+Skirt marker
+Shears for fabric
+Scallop scissors
+Seam gauge
+Shaping tool
+Stippling brush
+Spatter brush
+Sponge roller
+Stamp pad
+Stencil cutter
+Sketching pencil
+Spokewrench
+Seat post tool
+Spoke tool
+Shifter cable cutter
+Schrader valve tool
+Shock pump
+Spirit burner
+Stirring rod
+Scoop
+Sediment sieve
+Seismograph
+Spectrometer
+Spectrophotometer
+Sphygmomanometer
+Speculum
+Splint
+Suture needle
+Surgical scissors
+Surgical stapler
+Suction pump
+Saw for bone|bone saw
+Sonar
+Sounding line
+Sounding rod
+Spyglass
+Spotting scope
+Snorkel
+Spear fishing gun
+Spinning rod
+Spinning reel
+Split shot pliers
+Scaling knife
+Shucking knife
+Steak knife
+Serrated knife
+Slicer
+Strainer spoon
+Sieve spoon
+Sauce whisk
+Scale for kitchen|kitchen scale
+Spice grinder
+Spice mill
+Sushi knife
+Smoker
+Steamer
+Sharpening rod
+Sugar thermometer
+Skimmer ladle
+Spider strainer
+Scraper for dough|dough scraper|bench scraper
+Silicone spatula
+Spreader
+Spreading knife
+Shovel for snow
+Sod lifter
+Sod roller
+Soil sifter
+Soil scoop
+Spading shovel
+Sprinkler head
+Spray wand
+Shredder chipper
+Stone hammer
+Spalling hammer
+Scraper flint
+Spindle drill
+Scissor lift table
+Sump pump
+Submersible pump
+Steam generator
+Stud punch
+Spring punch
+Slotting tool
+Spotting drill
+Spiral flute tap
+Screw tap
+Stock and die
+Sinker drill bit
+Step drill
+Saw drill
+Straight bit
+Spiral bit
+Slot cutter
+Shoulder bit
+Surfacing bit
+Stagger tooth bit
+Saw tooth bit
+Sledge hammer drill
+Stucco trowel
+Slicker
+Steel float
+Splitter
+Stone splitter wedge
+Swing blade
+Spud bar
+Steel bar
+Sheet pile driver
+Shovel excavator|steam shovel
+Steamroller
+Skidder
+Scraper tractor
+Sheepsfoot roller
+Sledge drive
+Seed broadcaster
+Sprayer pump
+Shearing shears|sheep shears
+Shearing clippers
+Scraper for horses|sweat scraper
+Shedding blade
+Shoeing hammer
+Shoeing box
+Smithing hammer
+Swage hammer
+Set hammer
+Slack tub
+Scroll jig
+Spring fuller
+Swage tool
+Shears for metal
+Sheet metal folder
+Shrinking hammer
+Stretching hammer
+Spoon hammer
+Spotting hammer
+Shot bag
+Scrap cutter
+Steel cutter
+Saw horse bracket
+Stair gauge
+Stair jig
+Stud welder gun
+Sheet lifter
+Shingle cutter
+Seam crimper
+Siding removal tool
+Siding cutter
+Shelf pin jig
+Spacer
+Shim tool
+Stone lifter
+Slab lifter
+Survey stake
+Surveyor's transit|transit
+Survey rod
+Stadia rod
+Staff gauge
+Stud punch tool
+Ski wax iron
+Ski scraper
+Skate sharpener
+Skate key
+Spoke wrench for skates
+Stick tape
+Saw for ice
+Shovel for avalanche|avalanche shovel
+Signal flare
+Swiss card
+Spork
+Saw for pruning|pruning saw
+Shrub shears
+Shear hook
+Sickle bar mower
+Spring tine rake
+Soil rake
+Strawberry fork
+Soil blocker
+Soil thermometer
+Sprinkler can
+Spray can paint
+Spray foam gun
+Sealant applicator
+Scraper tool
+Solvent trap
+Stripping pad
+Steel scraper
+Sanding screen
+Sanding pole
+Skimming blade
+Spray rig
+Smoothing iron
+Sad iron
+Slicking iron
+Saddler's knife
+Saddle stitching tool
+Skiving machine
+Strap cutter
+Stitch groover
+Stitch marking wheel
+Stitching chisel
+Swivel cutter
+Spool knitter
+Sock loom
+Spinning drop spindle|drop spindle
+Shuttle loom
+Scutching knife
+Sail palm
+Seam ripper tool
+Sewing gauge
+Shuttle hook
+Snap press
+Stud setter
+Snap fastener tool
+Shank button tool
+Screwdriver for glasses
+Screw extractor set
+
+Saw rasp
+Saw file guide
+Saw sharpener
+Scraper bar
+Scrub plane blade
+Screwdriver bit holder
+Screw driver drill
+Screwgun bit
+Scribe knife
+Scribe awl
+Scythe stone
+Sickle mower
+Sledge splitter
+Slaghammer
+Slate hammer
+Slaters hammer
+Slip stone
+Slotting saw
+Socket rail
+Socket organizer
+Soldering tip
+Soldering wick|solder wick
+Solder paste
+Spanner key
+Spade fork
+Spade shovel
+Spud
+Spud wrench
+Spline tool
+Spline roller tool
+Split ring pliers
+Spoon chisel
+Spoon knife
+Spring compressor tool
+Spring pliers
+Spring loaded punch
+Square drive
+Squeeze clamp
+Squeeze bottle
+Stabila level
+Staging plank
+Staking hammer
+Stanley plane
+Staple tacker
+Steel hammer
+Steel pry bar
+Step drill bit
+Stippler
+Stone file
+Stone rasp
+Stone trowel
+Stoning tool
+Straight claw hammer
+Straight pein hammer
+Straight shank drill
+Strap hinge jig
+Striking hammer
+Striking wrench
+String level
+Stripping chisel
+Stud wall jig
+Surface plate
+Surveyor's compass
+Swage block tool
+Swing arm saw
+Swivel vise
+Sash plane
+Sash saw
+Scraper card|card scraper
+Scraper burnisher
+Scratch brush
+Scroll chuck
+Shaving knife
+Shoulder knife
+Side axe
+Side rebate plane
+Skew block plane
+Slick chisel
+Slotting plane
+Smoothing file
+Snipe bill plane
+Socket chisel
+Spill plane
+Spindle gouge
+Spoon bit gouge
+Stair saw
+Stop chamfer plane
+Straight gouge
+Strike block plane
+Sun plane
+Sloyd axe
+Skinning axe
+Spike maul
+Spike driver
+Shovel plow
+Seed fiddle
+Sweep rake
+Stone fork
+Sugar beet fork
+Slash hook
+Slasher
+Splitting froe
+Shake froe
+Spar hammer
+Spile
+Sap spout
+Saw buck
+Snap cutter
+Soil corer
+Sampling probe
+Stake puller
+Spike puller
+Sod cutter blade
+Shingle froe
+Shingle hatchet
+Siding nail gun
+Spray painter
+Stain sprayer
+Stucco sprayer
+Sandpaper block
+Sander polisher
+Scrubber dryer
+Steam mop
+Stain remover
+Stud pull
+Socket bit
+Security screwdriver
+Square screwdriver
+Stubby wrench
+Swivel socket
+Spark plug puller
+Steering wheel puller
+Sway bar tool
+Strut compressor
+Shock absorber tool
+Spring spreader
+Starter tester
+Smoke detector tester
+Soil pH meter
+Sound level meter
+Stud welder kit
+Seam welder
+Spool gun
+Stick electrode holder
+Shielding gas regulator
+Slag chipper
+Spatter shield
+Spark lighter|striker
+Saw kerf gauge
+Story pole
+Story stick
+Shelf jig
+Saw guide
+Sawhorse clamp
+Saw track
+Steel stake
+Snap ring tool
+Seal installer
+Spanner wrench set
+Sledge drill
+Shovel scoop
+Scoop shovel
+Sharpshooter shovel
+Spoon shovel
+Sand shovel
+Sand scoop
+Sand sifter
+Sand rake
+Seashell scoop
+Snow brush
+Snow scraper|ice scraper
+Snowplow
+Salt spreader
+Skid loader
+Stump cutter
+Sawdust collector
+Shop dust collector
+Spindle lathe
+Swing lathe
+Spinning lathe
+Shaping machine
+Slotting machine
+Scroll bender
+Sheet roller
+Sheet bender
+Sheet cutter
+Shrink tube heater
+Shrink sleeve
+Sight glass
+Sight level
+Siphon
+Siphon pump
+Slide gauge
+Stamping die
+Steel stamp
+Stud anchor setter
+Screw anchor tool
+Setting punch
+Slotted spanner
+Sliding square
+Speed clamp
+Strap ratchet
+Sail hook
+Sailmaker's needle
+Seam awl
+Sewing bird
+Sewing clamp
+Shuttle needle
+Skein winder
+Swift
+Spinning wheel bobbin
+Stitch holder
+Stitch counter
+Scutcher
+Snath
+Scythe snath
+Sharpening file
+Slip stone sharpener
+Spoke shave blade
+Stone polisher
+Saw tooth setter
+Saw jointer
+Saw clamp
+Sod knife
+Sole cutter
+Sole knife
+Sole press
+Shoe stand
+Shoemaker's hammer
+Shoemaker's awl
+Shoe pincers
+Skiver
+Strop paste
+Stone hone
+Straight peen
+Sledge pick
+Stone pick
+Stonemason's hammer
+Stone splitting hammer
+Stone point
+Stone pitching tool
+Stonemason's trowel
+Stone carving chisel
+Sculptor's mallet
+Sculpting knife
+Sculpting loop
+Sculpting rib
+Slab roller
+Slip trailer
+Sgraffito tool
+Sponge stick
+Scoring tool
+Stylus tool
+Silk screen
+Screen printing squeegee
+Squeegee for screen printing
+Spray booth
+Shading pencil
+Sable brush
+Stencil sheet
+Stamp carving tool
+Stylus pen
+Soft brush
+Sanding paper
+Silicone sealant
+Sealant
+Spackling tool
+Stucco hawk
+Skim trowel
+Square trowel
+Step ladder platform
+Scaffold plank
+Scaffold clamp
+Safety line
+Shock absorbing lanyard
+Safety net
+Safety cone
+Signal cone
+Sign post driver
+Shot blaster
+Shot peener
+Sander grinder
+Scabbler
+Scarifier
+Screed machine
+Spirit gauge
+Slump cone
+Soil compactor
+Sheepsfoot compactor
+Stone saw blade
+Spud wrench tool
+Sounding hammer
+Spike bar
+Spot light
+Spotlight
+Strobe light
+Stand light
+Stud locator
+Signal tester
+Spark gap tester
+Soldering helping hand
+Screw sorter
+Spare blade
+Stamping set
+Sheet saw
+Sabre saw blade
+
 [drop]
 # Data rows that are the same tool as another answer: dropped so that their names (spellings under [add])
 # score with the tool they belong to instead of each paying 90.

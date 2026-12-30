@@ -32,7 +32,7 @@
     if (el.tagName === 'SELECT') { var n = M.clamp(el.selectedIndex + d, 0, el.options.length - 1); if (n !== el.selectedIndex) { el.selectedIndex = n; el.dispatchEvent(new Event('change', { bubbles: true })); } return true; }
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; } return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #photoDone, #missionsBack, #credBack, #setBack, #ctlBack, #mapBack, #subDone, #pResume, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #photoDone, #missionsBack, #credBack, #repBack, #setBack, #ctlBack, #mapBack, #subDone, #pResume, #noteOk'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false, x: false, y: false };
   function menuPad(dt) {
     if (RP.Photo && RP.Photo.on) { mp.b = true; return; }   // (js/photo.js reads the controller itself)
@@ -59,8 +59,9 @@
   function offer() { var on = Game().saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; var w = $('goOnWhere'); $('btnGoOn').after(w); $('btnPlay').classList.remove('sure'); w.textContent = on ? why() || where() : ''; w.classList.toggle('why', on && !!why()); w.hidden = !on; }
   // under Continue: who, where or in which job, how many jobs are done, the money
   // back after the graphics card gave up (js/main.js): said once, until you play
-  var WHY = { stop: 'The graphics card stopped for a moment. Your place is saved.', low: 'The graphics card ran out of room, so the picture is simpler now. Your place is saved.' };
-  function why() { var k = null; try { k = sessionStorage.getItem('slickwater:why'); } catch (e) {} return k && WHY[k] ? RP.t(WHY[k]) : ''; }
+  var WHY = { stop: 'The graphics card stopped for a moment. Your place is saved.', low: 'The graphics card ran out of room, so the picture is simpler now. Your place is saved.',
+    out: 'The browser closed the game to free memory. Your place is saved.', less: 'The browser closed the game to free memory. Low graphics need less (Settings).' };   // (the last two: js/report.js knows)
+  function why() { var k = null; try { k = sessionStorage.getItem('slickwater:why'); } catch (e) {} if (!k && RP.Report && RP.Report.out()) k = RP.R.qname === 'low' ? 'out' : 'less'; return k && WHY[k] ? RP.t(WHY[k]) : ''; }
   function where() {
     var y = RP.save.you || {}, S = RP.save.story || {}, job = S.cur && RP.missions.list[S.cur.id], n = 0, all = RP.missions.order.length, z = RP.Gps.zone(y.x, y.z); for (var k in S.done || {}) if (RP.missions.list[k]) n++;
     return [y.who === 'mara' ? 'Mara' : 'Jonah', job ? RP.t(job.title) : z && RP.t(z), RP.t('{n} of {m} jobs', { n: n, m: all }), '$' + RP.Cash.n.toLocaleString('en-US')].filter(Boolean).join(' · ');
@@ -90,7 +91,7 @@
     $('jobMedals').innerHTML = (d.medals || []).map(function (m) { var w = RP.t(m.text), k = w.indexOf(': '), won = wonOf(id, m); return '<li' + (won ? ' class="on"' : '') + '>' + medal(won) + '<span><b>' + esc(k > 0 ? w.slice(0, k) : w) + '</b>' + (k > 0 ? ' ' + esc(w.charAt(k + 2).toUpperCase() + w.slice(k + 3)) : won ? '' : ' ' + esc(RP.t('Find out'))) + '</span></li>'; }).join('');
   }
   function playJob() {
-    var id = picked, at = id && RP.Run.place(RP.missions.list[id].at); if (!at) return; RP.Audio.init(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); }
+    var id = picked, at = id && RP.Run.place(RP.missions.list[id].at); if (!at) return; RP.Audio.init(); Game().told(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); }
     showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, wait: RP.Run.cast(id), then: function () { Game().sound(); RP.Run.start(id, 0); } });
   }
   // the title's dial turns until the number of the line you are on stands under the mark
@@ -111,6 +112,8 @@
     $('noteOk').onclick = function () { try { localStorage.setItem('slickwater:note', '2'); } catch (e) {} showScreen('title'); };
     if (RP.touch) { $('tPause').addEventListener('click', function () { Game().pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
     $('btnCredits').onclick = function () { RP.Credits.draw(); showScreen('credits'); $('credBody').scrollTop = 0; }; $('credBack').onclick = function () { showScreen('settings'); $('btnCredits').focus(); };
+    $('btnReport').onclick = function () { RP.Report.draw(); $('repCopy').textContent = RP.t('Copy'); showScreen('report'); }; $('repBack').onclick = function () { showScreen('settings'); $('btnReport').focus(); };
+    $('repCopy').onclick = function () { var b = this; if (navigator.clipboard) navigator.clipboard.writeText(RP.Report.text()).then(function () { b.textContent = RP.t('Copied'); }, function () { b.textContent = RP.t('Take a picture instead'); }); else b.textContent = RP.t('Take a picture instead'); };
     $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== RP.R.qname) { if (G.running) Game().keep(); RP.R.setQuality(qWant); return; } showScreen(setFrom); };
   }
   // the controls of the device in hand first, the others a tab away
@@ -139,7 +142,7 @@
   // ------------------------------------------------------------------ Controls
   // [action, words, more words]; '=' in front: fixed, with what is printed on it
   var KEYS = [
-    ['Moving', [['up', 'Forward', 'Twice, holding the second time: sprint'], ['down', 'Backward'], ['left', 'Left'], ['right', 'Right'], ['sprint', 'Sprint', 'While held'], ['walk', 'Walk slowly'], ['jump', 'Jump, vault, climb', 'Dodge in a fist fight, roll while aiming'], ['stealth', 'Sneak', 'Behind a guard who hasn\'t seen you: take them down'], ['cover', 'Take cover', 'Aim to lean out, or fire without aiming'], ['interact', 'Use, pick up, swap']]],
+    ['Moving', [['up', 'Forward', 'Twice, holding the second time: sprint'], ['down', 'Backward'], ['left', 'Left'], ['right', 'Right'], ['sprint', 'Sprint', 'Forward twice does this. Or set a key to hold'], ['walk', 'Walk slowly'], ['jump', 'Jump, vault, climb', 'Dodge in a fist fight, roll while aiming'], ['stealth', 'Sneak', 'Behind a guard who hasn\'t seen you: take them down'], ['cover', 'Take cover', 'Aim to lean out, or fire without aiming'], ['interact', 'Use, pick up, swap']]],
     ['Fighting', [['aim', 'Aim', 'A quick tap of the right button keeps you aiming'], ['fire', 'Fire, or strike'], ['reload', 'Reload', 'With a full magazine: hit with the gun'], ['melee', 'Hit with what you hold', 'Sneaking, with nobody in reach: whistle, and they come to look'], ['throw', 'Throw', 'Again to set off a sticky charge'], ['wheel', 'Weapons', 'Hold to choose, tap for the one before'], ['prev', 'The weapon before'], ['drop', 'Drop the weapon']]],
     ['Driving', [['enter', 'Get in or out'], ['horn', 'Horn'], ['radio', 'Radio: next station', 'With Shift: the one before'], ['*', 'You drive with the keys you walk with. Jump is the handbrake, Sneak looks back while you hold it, and First person changes the view: behind the car, further back, close, from the seat.']]],
     ['Everything else', [['switch', 'Change over: Mara or Jonah'], ['phone', 'Phone'], ['map', 'Map'], ['camera', 'First person'], ['pause', 'Pause', 'Esc always works too']]]

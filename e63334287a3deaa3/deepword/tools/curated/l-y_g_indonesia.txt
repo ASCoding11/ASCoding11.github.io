@@ -34,3 +34,6 @@ Bukittinggi
 Jayapura
 Surakarta
 Sabang
+
+[add]
+Jambi City|Jambi

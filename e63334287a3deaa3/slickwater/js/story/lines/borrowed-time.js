@@ -2,6 +2,11 @@
 RP.Talk.write('borrowed-time', `
 # --- 0:00. Black; then Jonah under the dashboard
 == open story
+! You are Jonah. Your father, Walter, has died, and his funeral is today.
+  > Eres Jonah. Tu padre, Walter, murió, y hoy es su funeral.
+! The Duchess is his old car. He wanted one last ride in it, but the police have it in their tow pound.
+  > La Duquesa es su auto viejo. Quería un último paseo en él, pero la policía lo tiene en su corralón.
+[do who]
 odell phone: Where are you?
   > ¿Dónde estás?
 jonah: Traffic.
@@ -387,6 +392,10 @@ odell phone: Not with a siren behind you. This is a funeral.
 
 # --- the garage
 == arrive story
+! Jonah gets the Duchess to the garage in time for the funeral.
+  > Jonah llega al taller con la Duquesa a tiempo para el funeral.
+! His sister Mara is there. They haven't spoken for six years.
+  > Ahí está su hermana Mara. Llevan seis años sin hablarse.
 [wait 0.8]
 odell: You brought her back in one piece.
   > La trajiste en una pieza.
@@ -417,6 +426,8 @@ mara: Six years of it?
   > Trajiste tu propia silla
 * What's that you're holding? -> what
   > ¿Qué traes en las manos?
+! Walter's ashes are in a coffee tin. They put him in his car and take him for his last ride.
+  > Las cenizas de Walter están en una lata de café. Lo suben a su auto y le dan su último paseo.
 [wait 0.6]
 {?!asked} jonah: What's that?
   > ¿Qué es eso?

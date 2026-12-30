@@ -7,7 +7,7 @@
  *   const W = BSSkyline({ THREE, MK, hi, renderer })
  *   W.tower(t), W.parapet(...), W.lamp(...), W.crate(...), W.vent(...), W.barrier(...), W.pillar(...), W.sign(...),
  *   W.fort(...), W.pad(...), W.plinth(...), W.corePlinth(...), W.bridge(b, w, h), W.billboard(...)     the arena, piece by piece
- *   W.city(list), W.sky(), W.finish(scene)     then everything is joined and the two light pictures are made
+ *   W.city(list), yield* W.finish(scene)       then everything is joined and the two light pictures are made (a generator: see finish)
  *   W.tick(time, flash)     every frame       W.arena(material)     lights a moving thing the way the arena is lit
  *
  * Light. There are no lamps in the three.js sense. Every neon tube, lamp and sign paints its colour into one small picture of
@@ -30,28 +30,45 @@ window.BSSkyline = function (X) {
   // =====================================================================
   // four kinds of noise in one picture that repeats: R concrete, G scratched metal, B rain streaks (long up and down), A broad patches
   function detail() {
-    const N = 256, D = new Uint8Array(N * N * 4), R = MK.rand(99), grid = (gx, gy) => { const g = new Float32Array(gx * gy); for (let i = 0; i < g.length; i++) g[i] = R(); return (x, y) => { const u = x / N * gx, v = y / N * gy, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, s = a * a * (3 - 2 * a), t = b * b * (3 - 2 * b), q = (p, r) => g[((r % gy) + gy) % gy * gx + ((p % gx) + gx) % gx]; return lerp(lerp(q(i, j), q(i + 1, j), s), lerp(q(i, j + 1), q(i + 1, j + 1), s), t); }; };
-    const a = grid(8, 8), b = grid(20, 20), c = grid(64, 64), d = grid(4, 4), e = grid(9, 9), s1 = grid(40, 3), s2 = grid(110, 5), m1 = grid(6, 90), m2 = grid(90, 6);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = (y * N + x) * 4, f = R(); const con = 0.42 * a(x, y) + 0.28 * b(x, y) + 0.18 * c(x, y) + 0.12 * f, met = 0.5 + (m1(x, y) - 0.5) * 0.35 + (m2(x, y) - 0.5) * 0.35 + (f - 0.5) * 0.12 + (e(x, y) - 0.5) * 0.4, str = 0.6 * s1(x, y) + 0.4 * s2(x, y), pat = 0.65 * d(x, y) + 0.35 * e(x, y); D[i] = con * 255; D[i + 1] = clamp(met, 0, 1) * 255; D[i + 2] = str * 255; D[i + 3] = pat * 255; }
+    const N = 256, D = new Uint8Array(N * N * 4), R = MK.rand(99), grid = (gx, gy) => { const g = new Float32Array(gx * gy); for (let i = 0; i < g.length; i++) g[i] = R(); return { g, gx, gy, row: new Float64Array(N) }; };
+    const a = grid(8, 8), b = grid(20, 20), c = grid(64, 64), d = grid(4, 4), e = grid(9, 9), s1 = grid(40, 3), s2 = grid(110, 5), m1 = grid(6, 90), m2 = grid(90, 6), all = [a, b, c, d, e, s1, s2, m1, m2];
+    for (const k of all) { k.i0 = new Int32Array(N); k.i1 = new Int32Array(N); k.s = new Float64Array(N); for (let x = 0; x < N; x++) { const u = x / N * k.gx, i = Math.floor(u), f = u - i; k.i0[x] = i % k.gx; k.i1[x] = (i + 1) % k.gx; k.s[x] = f * f * (3 - 2 * f); } }
+    for (let y = 0; y < N; y++) {
+      for (const k of all) { const v = y / N * k.gy, j = Math.floor(v), f = v - j, t = f * f * (3 - 2 * f), A = (j % k.gy) * k.gx, B = ((j + 1) % k.gy) * k.gx, { g, i0, i1, s, row } = k; for (let x = 0; x < N; x++) row[x] = lerp(lerp(g[A + i0[x]], g[A + i1[x]], s[x]), lerp(g[B + i0[x]], g[B + i1[x]], s[x]), t); }
+      for (let x = 0; x < N; x++) { const i = (y * N + x) * 4, f = R(); const con = 0.42 * a.row[x] + 0.28 * b.row[x] + 0.18 * c.row[x] + 0.12 * f, met = 0.5 + (m1.row[x] - 0.5) * 0.35 + (m2.row[x] - 0.5) * 0.35 + (f - 0.5) * 0.12 + (e.row[x] - 0.5) * 0.4, str = 0.6 * s1.row[x] + 0.4 * s2.row[x], pat = 0.65 * d.row[x] + 0.35 * e.row[x]; D[i] = con * 255; D[i + 1] = clamp(met, 0, 1) * 255; D[i + 2] = str * 255; D[i + 3] = pat * 255; }
+    }
     const t = new THREE.DataTexture(D, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = hi ? 4 : 1; t.needsUpdate = true; return t;
   }
   U.tDet.value = detail();
   const lines = [], spots = [], feet = [], roofs = [], covers = [];   // what goes into the two pictures
   const glowLine = (ax, az, bx, bz, col, k, r) => lines.push([ax, az, bx, bz, col, k, r]), glowSpot = (x, z, r, col, k) => spots.push([x, z, r, col, k]);
   const foot = (x, z, w, d, yaw, r, k) => feet.push([x, z, w, d, yaw, r || 0.35, k == null ? 0.75 : k]);
-  function pictures() {
+  // The shade at the foot of things: each one is a box (w x d, turned by yaw) blurred by a normal curve, worked out dot by dot and multiplied in.
+  // (Drawn as canvas shadows this was hundreds of blurs over a picture four times as wide, by far the slowest thing in starting the game.)
+  function shade(px, S) {
+    const N = 512, T = new Float32Array(N + 2); for (let i = 0; i <= N + 1; i++) { const x = (i / N) * 8 - 4, a = Math.abs(x) / Math.SQRT2, t = 1 / (1 + 0.3275911 * a), e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a); T[i] = x < 0 ? 0.5 - e / 2 : 0.5 + e / 2; }
+    const cdf = (x) => { if (x <= -4) return 0; if (x >= 4) return 1; const u = (x + 4) * (N / 8), i = u | 0; return T[i] + (T[i + 1] - T[i]) * (u - i); };
+    const R = new Float32Array(PX * PX); for (let i = 0; i < R.length; i++) R[i] = px[i * 4];
+    for (const [x, z, w, d, yaw, r, k] of feet) {
+      const q = Math.sqrt((r * S * 0.8) ** 2 + 1 / 12), hw = (w + r * 0.5) * S / 2, hd = (d + r * 0.5) * S / 2, cx = (x + HALF) * S, cy = (z + HALF) * S, c = Math.cos(yaw), s = Math.sin(yaw), m = 1 - Math.round(255 * (1 - k)) / 255, far = 3.2 * q, ex = Math.abs(c) * (hw + far) + Math.abs(s) * (hd + far), ey = Math.abs(s) * (hw + far) + Math.abs(c) * (hd + far);
+      const x0 = Math.max(0, Math.floor(cx - ex)), x1 = Math.min(PX - 1, Math.ceil(cx + ex)), y0 = Math.max(0, Math.floor(cy - ey)), y1 = Math.min(PX - 1, Math.ceil(cy + ey));
+      for (let j = y0; j <= y1; j++) { const dy = j + 0.5 - cy; for (let i = x0, o = j * PX + x0; i <= x1; i++, o++) { const dx = i + 0.5 - cx, a = Math.abs(c * dx - s * dy), b = Math.abs(s * dx + c * dy); if (a > hw + far || b > hd + far) continue; R[o] *= 1 - m * (cdf((hw - a) / q) - cdf((-hw - a) / q)) * (cdf((hd - b) / q) - cdf((-hd - b) / q)); } }
+    }
+    for (let i = 0; i < R.length; i++) px[i * 4] = Math.round(R[i]);
+  }
+  function* pictures() {
     const S = PX / (HALF * 2), at = (v) => (v + HALF) * S, done = (c) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; return t; };
-    let c = cv(PX, PX), g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, PX, PX); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-    for (const [ax, az, bx, bz, col, k, r] of lines) { g.strokeStyle = col; for (const [w, a] of [[1, 0.1], [0.72, 0.1], [0.48, 0.12], [0.28, 0.14], [0.13, 0.16]]) { g.globalAlpha = a * k; g.lineWidth = r * 2 * w * S; g.beginPath(); g.moveTo(at(ax), at(az)); g.lineTo(at(bx) + 0.01, at(bz)); g.stroke(); } }
+    let c = cv(PX, PX), g = c.getContext('2d', { willReadFrequently: true }), n = 0; g.fillStyle = '#000'; g.fillRect(0, 0, PX, PX); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    for (const [ax, az, bx, bz, col, k, r] of lines) { g.strokeStyle = col; for (const [w, a] of [[1, 0.1], [0.72, 0.1], [0.48, 0.12], [0.28, 0.14], [0.13, 0.16]]) { g.globalAlpha = a * k; g.lineWidth = r * 2 * w * S; g.beginPath(); g.moveTo(at(ax), at(az)); g.lineTo(at(bx) + 0.01, at(bz)); g.stroke(); } if (++n % 24 === 0) { g.getImageData(0, 0, 1, 1); yield; } }
     g.globalAlpha = 1; for (const [x, z, r, col, k] of spots) { const q = g.createRadialGradient(at(x), at(z), 0, at(x), at(z), r * S), n = new THREE.Color(col), f = (a) => { const h = n.getHexString(); return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; }; q.addColorStop(0, f(k)); q.addColorStop(0.25, f(k * 0.62)); q.addColorStop(0.55, f(k * 0.22)); q.addColorStop(1, f(0)); g.fillStyle = q; g.fillRect(at(x - r), at(z - r), r * 2 * S, r * 2 * S); }
-    U.tLit.value = done(c); lit = g.getImageData(0, 0, PX, PX).data;
+    g.getImageData(0, 0, 1, 1); yield;
+    U.tLit.value = done(c); lit = g.getImageData(0, 0, PX, PX).data; yield;
     // R: shade at the foot of things. G: where rain lands (roofs that no bridge covers). B: where the puddles are
-    c = cv(PX, PX); g = c.getContext('2d'); g.fillStyle = 'rgb(255,0,0)'; g.fillRect(0, 0, PX, PX); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgb(0,255,0)'; for (const [x, z, h] of roofs) g.fillRect(at(x - h), at(z - h), h * 2 * S, h * 2 * S); g.globalCompositeOperation = 'multiply';
-    const rect = (x, z, w, d, yaw, dx) => { g.save(); g.translate(at(x) - (dx || 0), at(z)); g.rotate(-yaw); g.fillRect(-w / 2 * S, -d / 2 * S, w * S, d * S); g.restore(); };
+    c = cv(PX, PX); g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = 'rgb(255,0,0)'; g.fillRect(0, 0, PX, PX); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgb(0,255,0)'; for (const [x, z, h] of roofs) g.fillRect(at(x - h), at(z - h), h * 2 * S, h * 2 * S); g.globalCompositeOperation = 'multiply';
+    const rect = (x, z, w, d, yaw) => { g.save(); g.translate(at(x), at(z)); g.rotate(-yaw); g.fillRect(-w / 2 * S, -d / 2 * S, w * S, d * S); g.restore(); };
     g.fillStyle = 'rgb(255,0,255)'; for (const [x, z, w, d, yaw] of covers) rect(x, z, w, d, yaw);
-    for (const [x, z, w, d, yaw, r, k] of feet) { g.shadowColor = `rgb(${Math.round(255 * (1 - k))},255,255)`; g.shadowBlur = r * S * 1.6; g.shadowOffsetX = PX * 3; g.fillStyle = '#000'; rect(x, z, w + r * 0.5, d + r * 0.5, yaw, PX * 3); }
-    g.shadowColor = 'transparent'; g.globalCompositeOperation = 'lighter'; for (const [x, z, w, d, yaw] of puddles) { g.save(); g.translate(at(x), at(z)); g.rotate(-yaw); g.scale(w / 2 * S * 1.25, d / 2 * S * 1.25); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, 'rgb(0,0,255)'); q.addColorStop(0.45, 'rgb(0,0,215)'); q.addColorStop(1, 'rgb(0,0,0)'); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); }
-    U.tOcc.value = done(c);
+    g.globalCompositeOperation = 'lighter'; for (const [x, z, w, d, yaw] of puddles) { g.save(); g.translate(at(x), at(z)); g.rotate(-yaw); g.scale(w / 2 * S * 1.25, d / 2 * S * 1.25); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, 'rgb(0,0,255)'); q.addColorStop(0.45, 'rgb(0,0,215)'); q.addColorStop(1, 'rgb(0,0,0)'); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); }
+    const im = g.getImageData(0, 0, PX, PX); yield; shade(im.data, S); g.putImageData(im, 0, 0); U.tOcc.value = done(c); yield;
   }
 
   // =====================================================================
@@ -358,16 +375,17 @@ window.BSSkyline = function (X) {
     g.globalCompositeOperation = 'destination-out'; const R = MK.rand(5); for (let i = 0; i < 260; i++) { g.globalAlpha = 0.3 + R() * 0.6; g.beginPath(); g.arc(R() * 256, 150 + R() * 45, R() * 2.2, 0, 7); g.fill(); } const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
   }
   let root = null, mir = null, lit = null, pointH = null; const mirrored = [];
-  function finish(scene) {
-    pictures(); const signTex = new THREE.CanvasTexture(signC); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4; const signM = new THREE.MeshBasicMaterial({ map: signTex, fog: false }), farM = new THREE.MeshBasicMaterial({ map: signTex });
+  // Everything is joined up a part at a time: each `yield` is a place where the page may draw and answer a tap. A yielded promise is waited for.
+  function* finish(scene) {
+    yield* pictures(); const signTex = new THREE.CanvasTexture(signC); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4; const signM = new THREE.MeshBasicMaterial({ map: signTex, fog: false }), farM = new THREE.MeshBasicMaterial({ map: signTex });
     root = new THREE.Group(); mir = new THREE.Group(); mir.scale.y = -1; root.add(mir); scene.add(root); const put = (geo, mat, m, ro) => { const a = new THREE.Mesh(geo, mat); if (ro) a.renderOrder = ro; root.add(a); if (m) { const b = new THREE.Mesh(geo, mat); mir.add(b); if (mat === solidMat) mirrored.push([m, b]); } return a; };
-    for (const g of groups) { if (g.solid.length) put(join(g.solid), solidMat, g.mirror); if (g.glow.length) put(MK.join(g.glow), glowMat, g.mirror); if (g.sign.length) put(plain(g.sign), signM, g.mirror); }
+    for (const g of groups) { if (g.solid.length) put(join(g.solid), solidMat, g.mirror); if (g.glow.length) put(MK.join(g.glow), glowMat, g.mirror); if (g.sign.length) put(plain(g.sign), signM, g.mirror); yield; }
     if (farSigns.length) put(plain(farSigns), farM);
     for (const [x, z, h] of roofs) {
       const f = new THREE.PlaneGeometry(h * 2, h * 2); f.rotateX(-PI / 2); f.translate(x, 0, z); put(f, floorMat, false, 1); const w = new THREE.BoxGeometry(h * 2 - 0.02, 9, h * 2 - 0.02); w.translate(x, -4.52, z); const m = put(w, wellMat); m.renderOrder = -1; }
     // the towers' sides
     const sh = facades.map(([x, z, h, i]) => { const g = new THREE.BoxGeometry(h * 2, 320, h * 2); g.translate(x, -160.64, z); const s = new Float32Array(96); for (let k = 0; k < 24; k++) s.set([0.13 + i * 0.17, 0.2 + (i % 3) * 0.35, 0.7, 0.2], k * 4); g.setAttribute('seed', new THREE.BufferAttribute(s, 4)); const I = Array.from(g.index.array); I.splice(12, 6); g.setIndex(I); return g; }); put(plain(sh, [['seed', 4]]), shaftM);   // no lid: the mirror is in there
-    if (cityBox.length) { const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), cityM, cityBox.length), sd = new Float32Array(cityBox.length * 4), M = new THREE.Matrix4(); cityBox.forEach((b, i) => { im.setMatrixAt(i, M.makeScale(b[3], b[4], b[5]).setPosition(b[0], b[1], b[2])); sd.set(b[6], i * 4); }); im.geometry.setAttribute('seed', new THREE.InstancedBufferAttribute(sd, 4)); im.frustumCulled = false; root.add(im); }
+    if (cityBox.length) { const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), cityM, cityBox.length), sd = new Float32Array(cityBox.length * 4), M = new THREE.Matrix4(); cityBox.forEach((b, i) => { im.setMatrixAt(i, M.makeScale(b[3], b[4], b[5]).setPosition(b[0], b[1], b[2])); sd.set(b[6], i * 4); }); im.geometry.setAttribute('seed', new THREE.InstancedBufferAttribute(sd, 4)); im.frustumCulled = false; root.add(im); yield; }
     if (glassG.length) put(plain(glassG, [['cell', 2], ['tint', 3]]), glassMat, false, 2);
     if (marks.length) { const g = marks.map(([k, x, z, w, d, yaw, col]) => { const p = new THREE.PlaneGeometry(w, d), uv = p.attributes.uv, r = k === 'ring' ? [0, 0.5, 0.5, 1] : [0, 1 - 184 / 256, 1, 1 - 160 / 256], c = srgb(col), t = new Float32Array(12); for (let i = 0; i < 4; i++) { uv.setXY(i, lerp(r[0], r[2], uv.getX(i)), lerp(r[1], r[3], uv.getY(i))); t.set(c, i * 3); } p.setAttribute('color', new THREE.BufferAttribute(t, 3)); p.rotateX(-PI / 2); p.rotateY(yaw); p.translate(x, 0.014, z); return p; }); put(plain(g, [['color', 3]]), new THREE.MeshBasicMaterial({ map: markTex(), vertexColors: true, transparent: true, depthWrite: false, opacity: 0.8 }), false, 3); }
     // halos: one quad each, turned to face the camera and brought towards it, clear of whatever holds the lamp
@@ -383,7 +401,15 @@ window.BSSkyline = function (X) {
       fragmentShader: 'varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0, a = max(0.0, 1.0 - d); gl_FragColor = vec4(vC * (a * a * 0.7 + pow(a, 6.0)), 1.0); }' })); cars.frustumCulled = false; cars.renderOrder = 4; root.add(cars);
     const sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), skyMat); root.add(sky); pointH = splash.material.uniforms.uH;
     // what shines in the wet floors and the metal: the arena itself, seen once from above its middle
-    const rt = new THREE.WebGLCubeRenderTarget(hi ? 128 : 64, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), cc = new THREE.CubeCamera(0.1, 1600, rt); cc.position.set(0, 4.5, 8); scene.add(cc); fogTo(scene); mir.visible = false; const ac = renderer.autoClear; renderer.autoClear = true; cc.update(renderer, scene); renderer.autoClear = ac; mir.visible = true; scene.remove(cc); const pm = new THREE.PMREMGenerator(renderer); const env = pm.fromCubemap(rt.texture).texture; pm.dispose(); rt.dispose(); scene.environment = env; return env;
+    const rt = new THREE.WebGLCubeRenderTarget(hi ? 128 : 64, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), cc = new THREE.CubeCamera(0.1, 1600, rt); cc.position.set(0, 4.5, 8); scene.add(cc); fogTo(scene); mir.visible = false; root.updateMatrixWorld(true);
+    // the shaders are made ready side by side, with the page still alive, instead of one after another by the first picture
+    const ready = () => renderer.compileAsync ? renderer.compileAsync(scene, cc.children[0]).catch(() => { }) : null;
+    renderer.setRenderTarget(rt); const wait = ready(); renderer.setRenderTarget(null); yield wait;
+    // CubeCamera.update, one side at a time
+    cc.updateMatrixWorld(); if (cc.coordinateSystem !== renderer.coordinateSystem) { cc.coordinateSystem = renderer.coordinateSystem; cc.updateCoordinateSystem(); }
+    for (let k = 0; k < 6; k++) { const ac = renderer.autoClear; renderer.autoClear = true; rt.texture.generateMipmaps = k === 5; renderer.setRenderTarget(rt, k); renderer.render(scene, cc.children[k]); renderer.setRenderTarget(null); renderer.autoClear = ac; yield; }
+    rt.texture.needsPMREMUpdate = true; mir.visible = true; scene.remove(cc); const pm = new THREE.PMREMGenerator(renderer); const env = pm.fromCubemap(rt.texture).texture; pm.dispose(); rt.dispose(); scene.environment = env;
+    root.updateMatrixWorld(true); root.matrixWorldAutoUpdate = false; yield;   // none of it moves (index.html's scene.matrixAutoUpdate = false goes with this)
   }
   function fogTo(scene) { if (!scene.fog) return; for (const m of [cityM, shaftM]) { m.uniforms.fogColor.value.copy(scene.fog.color); m.uniforms.fogDensity.value = scene.fog.density; } }
   // the light where a person stands, for the gun in the player's own hands

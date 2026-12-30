@@ -31,6 +31,8 @@ Cardinal
 Hunters Creek
 Archer City
 Parkersburg
+Kingston
+Queensland
 
 [gem]
 Archer
@@ -40,3 +42,27 @@ Captain Cook
 Sawyer
 Weaverville
 Slaterville
+
+[drop]
+monkey junction
+monkeys eyebrow
+
+[add]
+Kingston
+King's Lynn
+Kingsbridge
+Queensland
+Queenstown
+Princeton
+Princes Risborough
+Earls Court
+Earlsdon
+Lord Howe Island
+Knightsbridge
+Knighton
+Nuneaton
+Governors Island
+Kingsland
+Queensbury
+Queensferry
+Regent's Park

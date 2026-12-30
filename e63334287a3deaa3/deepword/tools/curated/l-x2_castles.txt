@@ -62,7 +62,7 @@ Corvin Castle
 [add]
 # ---- England
 Bamburgh
-Lindisfarne Castle
+Lindisfarne Castle|Lindisfarne
 Dunstanburgh Castle
 Warkworth Castle
 Raby Castle
@@ -2924,3 +2924,6 @@ Prince Eric's Castle|Prince Erics Castle
 Corona Castle
 Evil Queen's Castle|Evil Queens Castle
 Maleficent's Castle|Maleficents Castle
+Windsor Castle|Windsor
+Holyrood Palace|Holyrood
+Himeji Castle|Himeji

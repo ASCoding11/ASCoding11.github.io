@@ -31,12 +31,6 @@ bahrain
 belize
 burma
 
-[lure]
-# Bhutan and Burkina Faso are the list's own lures: the two "clever" B countries pay 30 here.
-
-[deep]
-# Nothing to write: Aruba is deep because no said line names it.
-
 [gem]
 # Two small African countries, the sultanate on Borneo, the mountain state between France and
 # Spain, and a two-island country in the Caribbean.
@@ -46,8 +40,7 @@ brunei
 andorra
 antigua and barbuda
 
-[add]
-
 [drop]
 # Let through only by "arab emirates", which is the United Arab Emirates with its first word missing.
 united arab emirates
+el salvador

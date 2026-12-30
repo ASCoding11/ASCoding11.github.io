@@ -27,9 +27,18 @@ Carrion beetle
 Crappie
 Pygmy hippo
 Scottish terrier
+puppy
 
 [gem]
 Mudskipper
 Dipper
 Whippoorwill
 Barrelfish
+
+[drop]
+leopard
+giraffe
+gorilla
+capybara
+cassowary
+slow loris

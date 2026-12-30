@@ -35,6 +35,8 @@ water
 limestone
 ruby
 --- 30
+pencil
+camera
 
 [gem]
 streak plate
@@ -45,3 +47,19 @@ vinegar
 petrified wood
 thunder egg
 drill core
+
+[add]
+Hi vis|hi vis jacket
+Minerals
+Clinometer
+hammer|geological hammer
+goggles|safety glasses
+sample bags|specimen bags|bag
+boots|walking boots
+steel nail|nail
+rock tumbler|tumbler
+flashlight|torch
+hydrochloric acid|acid bottle|bottle of acid
+shovel|spade
+backpack|rucksack
+egg carton|egg box

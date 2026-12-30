@@ -177,9 +177,55 @@ Corlears Hook
 Seward Park
 Kleindeutschland|little germany
 Meatpacking District|gansevoort market
-
-[drop]
-# (nothing: the six answers from data are all real parts of Manhattan)
+# More: historic districts and pockets, the 19th-century names and nicknames, and the islands in the borough.
+Little Dominican Republic|quisqueya heights
+SoHa|south harlem
+Fort Washington
+Jumel Terrace
+Carmansville
+Harlem Heights
+Harsenville
+Seneca Village
+Astor Row
+Penn South
+Riverside South
+Manhattan West
+Columbus Circle
+Gramercy Park
+Washington Square
+Tompkins Square
+Mulberry Bend
+Little Africa
+Hell's Hundred Acres|hells hundred acres
+Beekman Swamp|the swamp
+Washington Market
+Newspaper Row|printing house square
+Automobile Row
+Millionaires' Row|millionaires row
+Restaurant Row
+Silicon Alley
+Photo District
+Gold Coast
+Canvas Town
+Bellevue South
+Lower Midtown
+Sutton Place South
+Union Square South
+Lincoln Center
+Dimes Square
+Spanish Harlem|spaha
+Gramercy|gramacy|grammercy|gramercy manhattan
+Battery Park City|battery|the battery
+Meatpacking District|meat packing|meatpacking distric
+Alphabet City|alphabet
+Roosevelt Island|rosevelt island
+Stuyvesant Town|stuyvesant|stuytown
+Morningside Heights|morning side heights
+Strivers' Row|strivers|stivers row
+Loisaida|loisada|losaida
+Kleindeutschland|klein deutschland
+Harlem|arlem
+Chelsea|chelsy|shelsea
 
 [show]
 # The old official name of Hell's Kitchen; say so, so the player sees why it counts.

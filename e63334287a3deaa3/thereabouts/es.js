@@ -7,8 +7,8 @@ window.BackRoomLang && BackRoomLang.add({
     'Played': 'Jugadas', 'Win %': '% ganadas', 'Current streak': 'Racha actual', 'Max streak': 'Racha máxima', 'Distribution': 'Distribución', 'Next puzzle in': 'Próximo en',
     'Share': 'Compartir', 'Copied! Paste it anywhere.': '¡Copiado! Pégalo donde quieras.', "Couldn't copy, sorry": 'No se pudo copiar, perdón', '(unlimited)': '(ilimitado)', '(preview)': '(adelanto)',
     'Next in {t}': 'Próximo en {t}', 'Language': 'Idioma',
-    "A new puzzle every day at midnight, your time, the same for everyone. Unlimited mode gives you random ones from the whole collection that don't count towards your stats. Every puzzle was written for this site. Answers were checked against the sources listed under each one on 16 November 2026. ·":
-      'Un desafío nuevo cada día a la medianoche de tu hora, el mismo para todos. El modo Ilimitado te da preguntas al azar de toda la colección que no cuentan para tus estadísticas. Cada pregunta se escribió para este sitio. Las respuestas se revisaron con las fuentes que figuran debajo de cada una el 16 de noviembre de 2026. Las preguntas y los cálculos están en inglés. ·',
+    "A new puzzle every day at midnight, your time, the same for everyone. Unlimited mode gives you random ones from the whole collection that don't count towards your stats. Every puzzle was written for this site.":
+      'Un desafío nuevo cada día a la medianoche de tu hora, el mismo para todos. El modo Ilimitado te da preguntas al azar de toda la colección que no cuentan para tus estadísticas. Cada pregunta se escribió para este sitio; las preguntas y los cálculos están en inglés.',
     'Answers were checked against the sources listed under each one on {d}.': 'Las respuestas se revisaron con las fuentes que figuran debajo de cada una el {d}.',
     'three estimates a day': 'tres estimaciones por día', 'Calculator': 'Calculadora', 'Hide': 'Ocultar', 'Show': 'Mostrar', 'Earlier sums': 'Cuentas anteriores', 'Sum': 'Cuenta',
     'Use this as my guess ↑': 'Usar esto como mi respuesta ↑', 'Past days': 'Días anteriores',

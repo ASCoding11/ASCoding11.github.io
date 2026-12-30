@@ -31,7 +31,7 @@
   'use strict';
   if (window.WP_LOCKED || !window.WP || !window.WP.museum) return;
   var WP = window.WP, N = WP.net, M = WP.museum, MAP = WP.MAP, L = window.BackRoomLang, job = M.job, crowd = M.crowd, pos = M.pos, PI = Math.PI;
-  var WRONG = 3, LOCK = 8, RUN = 3.7, SHUTS = [0, 480, 420, 360, 360, 330, 300, 300], SOON = 9000, VISITORS = 40, START = 30, QUIET = 45, ANIMS = [null, 'sketch', 'kneel', 'reach', 'caught', 'cheer'];
+  var WRONG = 3, LOCK = 8, RUN = 4.07, SHUTS = [0, 480, 420, 360, 360, 330, 300, 300], SOON = 9000, VISITORS = 40, START = 30, QUIET = 45, ANIMS = [null, 'sketch', 'kneel', 'reach', 'caught', 'cheer'];
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -215,6 +215,8 @@
       if (best && MAP.at(p.x, p.z) && job.witness(best, p.id, a === 'kneel' ? 'paint' : a === 'reach' ? 'swap' : 'sketch', MAP.at(p.x, p.z))) b.told = a + b.at;
     }
   }
+  // nobody else on their side is here just now (two on one line drop together: neither is a reason to give up the other)
+  function lastOf(id) { for (var k in R.r.sides) if (k !== id && R.r.sides[k] === R.r.sides[id] && !R.st.gone[k] && !R.missing[k]) return false; return true; }
   // once a second, by whoever has been here longest: who has gone, and is it over?
   function look() {
     // without an answer from the server it is you who has gone, not everybody else: say nothing about them, least of all later, when the line is back
@@ -226,7 +228,8 @@
       if (on) { if (R.off[id] > 1) job.toast(fill('{name} is back.', { name: nameOf(id) })); delete R.off[id]; } else if ((R.off[id] = (R.off[id] || 0) + 1) === 2) job.toast(fill('{name} lost the connection.', { name: nameOf(id) }), true);
     }
     if (!first || !first.me) { R.missing = {}; return; }
-    for (id in R.r.sides) { if (id === N.uid || R.st.gone[id]) continue; if (here.some(function (p) { return p.uid === id && p.rid === R.id; })) { R.missing[id] = 0; continue; } if ((R.missing[id] = (R.missing[id] || 0) + 1) > 12) { R.missing[id] = 0; say({ k: 'gn', p: id }); } }
+    for (id in R.r.sides) { if (id === N.uid || R.st.gone[id]) continue; if (here.some(function (p) { return p.uid === id && p.rid === R.id; })) { R.missing[id] = 0; continue; } if ((R.missing[id] = (R.missing[id] || 0) + 1) > (lastOf(id) ? 60 : 12)) {   // (the last thief or guard there is gets a minute: the round would be over for everybody, and a phone call takes that long)
+        R.missing[id] = 0; say({ k: 'gn', p: id }); } }
   }
   function finish() {
     if (R.done) return; R.done = true; var o = R.st.over, won = o.win === R.side; job.arrests = WRONG - R.st.wrong; job.finish(); if (won) job.pose = { anim: 'cheer', yaw: null }; WP.sound.play(won ? 'away' : 'caught'); job.toast(o.win === 't' ? 'The thieves win!' : 'The guards win!', !won);

@@ -35,6 +35,37 @@ manhattan bagel
 bagel shop
 sprinkles
 --- 30
+costa
+pret a manger
+au bon pain
+Randy's
+Mrs. Fields
+Great American Cookies
+Magnolia Bakery
+Winchell's Donuts
+Wetzel's Pretzels
+Greggs
+caffe nero
+Seattle's best
+La Madeleine
+Noah's
+Levain
+Gloria Jean's
+Great Harvest
+Central Perk
+milk bar
+Daylight donuts
+gong cha
+kung fu tea
+new york bagel
+Perkins
+mister donut
+Café
+tully's
+la colombe
+Atlanta Bread Company
+Donut King
+Cosi
 
 [gem]
 philz
@@ -45,3 +76,513 @@ pj's
 stan's
 honey dew
 yum yum
+
+[add]
+# ---- United States
+Ellianos Coffee|ellianos
+Kaldi's Coffee|kaldis coffee|kaldis|kaldi s
+Joe Coffee
+Birch Coffee
+Think Coffee
+Bucks County Coffee
+Beans & Brews|beans and brews
+Groundwork Coffee
+Verve Coffee|verve
+Ritual Coffee
+Sightglass Coffee
+Four Barrel Coffee
+Equator Coffees
+Klatch Coffee
+Cuvee Coffee
+Common Grounds
+Barnie's Coffee|barnies coffee
+Pavement Coffeehouse
+George Howell Coffee
+Espresso Royale
+Kahwa Coffee
+Flour Bakery
+Atlanta Bread Company|atlanta bread
+Kneaders Bakery|kneaders
+Specialty's Café & Bakery|specialtys
+Wildflower Bread Company
+La Brea Bakery
+Tartine
+Bouchon Bakery
+Lady M
+Smallcakes
+Kolache Factory
+Ben's Soft Pretzels|bens soft pretzels
+Philly Pretzel Factory
+Cookies by Design
+Cheryl's Cookies|cheryls cookies
+Dirty Dough
+Twisted Sugar
+Cinnaholic
+Western Bagel
+Bagel Brothers
+Goldberg's Bagels|goldbergs bagels
+Bosa Donuts
+Jack's Donuts|jacks donuts
+Donut Palace
+Donut Connection
+Glazed and Confused
+The Salty Donut|salty donut|the salty|salty donuts
+Donut Bar
+Sugar Shack Donuts|sugar shack
+Peace Love and Little Donuts
+Mojo Donuts
+Amy's Donuts|amys donuts
+Sidecar Doughnuts|sidecar|sidecar donuts
+# ---- United Kingdom and Ireland
+Coffee#1|coffee number one|coffee 1
+Department of Coffee and Social Affairs
+Grind
+Warrens Bakery
+Cooplands
+Percy Ingle
+Thomas the Baker
+Firkins
+Sayers
+Ole & Steen|ole and steen
+Lola's Cupcakes|lolas cupcakes
+Hummingbird Bakery
+EAT.|eat
+Millie's Cookies|millies cookies
+Ben's Cookies|bens cookies
+Wenzel's Bakery|wenzels
+West Cornwall Pasty Company|west cornwall pasty co
+Crussh
+Doughnut Time
+Crosstown Doughnuts
+Dum Dum Donutterie
+Bewley's|bewleys
+Cafe Sol
+Butlers Chocolate Cafe|butlers
+# ---- Europe
+Ladurée|laduree
+Pierre Hermé|pierre herme
+Maison Kayser|eric kayser
+Boulangerie Ange
+Marie Blachère|marie blachere
+Columbus Café|columbus cafe|columbus coffee
+Le Fournil de Pierre
+La Mie Câline|la mie caline
+Pomme de Pain
+Lenôtre|lenotre
+Fauchon
+Kamps
+Le Crobag
+Ditsch
+Back-Factory|back factory
+BackWerk|backwerk
+Coffee Fellows
+Balzac Coffee
+Einstein Kaffee
+Bäckerei Junge|junge
+Steinecke
+Anker
+Ströck|strock
+Aida
+Der Mann
+Sprüngli|sprungli
+Brezelkönig|brezelkonig
+Bakker Bart
+Bagels & Beans|bagels and beans
+Coffee Company
+Simon Lévelt|simon levelt
+Doppio Espresso
+Panos
+Exki
+Espresso House
+Wayne's Coffee|waynes coffee
+Baresso
+Lagkagehuset
+Fazer Café|fazer cafe
+Arnolds
+Granier
+Rodilla
+Pans & Company|pans and company
+Viena Capellanes
+Santagloria
+Manolo Bakes
+Segafredo Zanetti Espresso|segafredo
+Arnold Coffee
+A Padaria Portuguesa|padaria portuguesa
+Everest
+Grigoris
+Simit Sarayı|simit sarayi
+Kahve Dünyası|kahve dunyasi
+MADO|mado
+Shokoladnitsa
+Coffee Like
+Cofix
+Arcaffe
+Roladin
+Landwer
+# ---- Middle East, Africa and India
+Barn's|barns
+Dr. Cafe|dr cafe
+Half Million
+Chaayos
+Third Wave Coffee
+Blue Tokai
+Theobroma
+Karachi Bakery
+Chai Sutta Bar
+MBA Chai Wala
+Mad Over Donuts
+Vida e Caffè|vida e caffe
+Seattle Coffee Company
+Mugg & Bean|mugg and bean
+Bootlegger Coffee
+Tomoca
+Art Caffé|art caffe
+# ---- Asia and Australia
+Saint Marc Café|saint marc cafe
+Kohikan
+Café de Crié|cafe de crie
+Pronto
+Beck's Coffee Shop|becks coffee
+Ginza Renoir|renoir
+Pompadour
+Vie de France
+Little Mermaid
+Beard Papa's|beard papa
+The Venti
+Chagee
+Maan Coffee
+Holiland
+BreadTalk|bread talk
+Christine Bakery
+Maxim's Cakes|maxims cakes
+Cama Café|cama cafe
+Wu Pao Chun Bakery
+Kopi Kenangan
+Janji Jiwa
+Toast Box
+Ya Kun Kaya Toast|ya kun
+Killiney Kopitiam|killiney
+Phúc Long|phuc long
+The Coffee House
+Cộng Cà Phê|cong caphe|cong ca phe
+Inthanin
+Black Canyon Coffee
+Figaro Coffee
+Pan de Manila
+Julie's Bakeshop|julies bakeshop
+French Baker
+Conti's|contis
+Breadtop
+Wild Bean Cafe
+Degani
+Robert Harris
+Mojo Coffee
+# ---- the Americas
+Oma
+Tostao
+Café Martínez|cafe martinez
+Havanna
+Bonafide
+Cielito Querido Café|cielito querido
+Punta del Cielo
+The Italian Coffee Company|italian coffee
+El Globo
+Casa do Pão de Queijo|casa do pao de queijo
+Fran's Café|frans cafe
+Café Dépôt|cafe depot
+Presse Café|presse cafe
+Williams Fresh Café|williams fresh cafe
+COBS Bread|cobs
+Au Pain Doré|au pain dore
+Kettleman's Bagel|kettlemans
+Crumbs Bake Shop|crumbs
+Pretzel Time
+Chesapeake Bagel Bakery
+Zaro's Family Bakery|zaros
+Hot Breads
+Cake Box
+Bettys|bettys tea rooms
+Konditor & Cook|konditor
+Benugo
+Pumpkin Café|pumpkin cafe
+Délice de France|delice de france
+Puccino's|puccinos
+illy Caffè|illy
+Coffee Planet
+Hostess Bakery Outlet
+Entenmann's Bakery Outlet|entenmanns outlet|entenmanns|entenmann s|entemanns|entenmans
+Pepperidge Farm Thrift Store
+Flowers Bakery Outlet
+Caffè Vergnano|caffe vergnano
+Hokkaido Baked Cheese Tart
+Pablo cheese tart|pablo
+Bake Cheese Tart
+Saint Honore Cake Shop
+Tai Cheong Bakery
+Kimuraya
+Hokuo
+Yamazaki Bakery
+Parlor Doughnuts|parlor donuts|parlor doughnut|parlor donut
+PopUp Bagels|popup bagels|pop up bagels|pop up bagel|popup bagel
+Apollo Bagels|apollo bagel
+Great American Bagel|the great american bagel
+Nestle Toll House Cafe|toll house cafe|nestle toll house|toll house|nestle tollhouse
+Marie Callender's|marie callenders|marie calenders
+Carlo's Bakery|carlos bakery|cake boss|carlos bake shop|cake boss bakery
+Better Buzz|better buzz coffee
+Compass Coffee|compass
+Stone Creek Coffee|stone creek
+Java Detour|java detour coffee
+Heav'nly Donuts|heavenly donuts|heavnly donuts
+Kane's Donuts|kanes donuts|kane s
+Holtman's Donuts|holtmans|holtmans donuts|holtman s
+Do-Rite Donuts|do rite donuts|do rite
+Junior's|juniors|juniors cheesecake|junior s cheesecake
+SusieCakes|susie cakes|susiecake
+Baked by Melissa|baked by mellisa
+Amy's Bread|amys bread
+Orwashers|orwashers bakery
+Teavana
+DavidsTea|david s tea|davids tea
+Bagel Nash
+Mochas & Javas|mochas and javas
+Square Donuts|square donut
+Rise|rise biscuits|rise biscuits and donuts|rise southern biscuits
+Pinkbox Doughnuts|pinkbox|pinkbox donuts|pink box|pink box donuts
+tully's|tullys coffee|tullys coffee corporation
+gloria jean's|gloria jeans coffees
+colectivo|colectivo coffee roasters|colectivo coffee
+dunn brothers|dunn brothers coffee|dunn bros cofee|dunn bros|dunn bros coffee
+Paul|paul bakery
+85c|85c bakery|85 c bakery cafe|85 degrees bakery|85 degrees cafe
+j.co|jco donuts|jco donuts and coffee
+southern maid|southern maid donuts
+top pot|top pot doughnuts
+st-viateur|st viateur bagel
+diedrich|diedrich coffee
+ziggi's|ziggis coffee
+blue bottle|blue bottle coffee
+krispy kreme|krispy kreme uk|krispy cream|crispy cream|crispy creme|krispy creme donuts|krispy kreme donuts|krispy kremes|krispy kreme doughnuts|crispy kreme|crispy kream|krispie cream|krispi kreme
+starbucks|original starbucks|starbucks reserve|starbacks|starbuks|starbux|starbucks coffee|star buck|starbocks|sbux|starbuks coffee|starsbucks
+costa|costa express|costa cafe
+perkins|perkins restaurant and bakery
+Coco's Bakery|cocos bakery restaurant
+Angel-in-us|angel in us coffee
+country style|country style donuts
+Big Apple|big apple donuts and coffee|big apple donuts
+Barista|barista coffee
+dunkin'|dunkin doughnuts|dunken donuts|dunkins|dunkin dounuts|dunkin donut|dunkin doughnut|duncan donuts|dunkin coffee|dunken|dunkindonuts|dunk in donuts|duncan
+dutch bros|dutch brow|dutch bro|dutch brothers coffee|dutch bro s|dutchbros
+panera|panara|panera breads|panera bred|panerra|panera s|st louis bread co|st louis bread company|st louis bread|paneras|bread co
+tim hortons|tim hortens|tim horten|tim hortins|timmy hos|timmy ho s|timmies coffee|tim hortans|timmy s|tim hortons coffee|tim hortons donuts
+einstein bros|einstein brothers bagels|einsteins|einstein|einstein s|einstein bagel|einstein brothers|einstine bagels|einstien bagels|einstien bros|einstein bro s bagels
+caribou|cariboo|caribou coffe|cariboo coffee|carribou|carribou coffee|caribu coffee|caribu|caribo|karibou
+peet's|peets coffe|pete s coffee|petes coffee|peat s|pete s|peats coffee|peats|peets s
+crumbl|crumbl cookies|crumbl cookie|crumble cookies|crumble cookie|crumble|crumbles|crumbel|crumbel cookies|crumbi|krumbl
+cinnabon|cinnabons|cinnibon|cinabun|cinnobon|cinnabon s|cinnebon|cinnamonbon|cinna bon
+shipley|shipleys donuts|shipley doughnuts|shippley donuts|shipley do nut
+bruegger's|breuggers|brugers|bruggers|bruegers|bruegers bagels|bruggers bagels|breuggers bagels|bruegger bagels
+voodoo|voodoo doughnuts|vodoo donuts|voodo donuts|voo doo donuts|voodoo donut
+black rifle|black riffle|black rifle coffee company
+scooter's|scooter coffee|scooters coffe
+insomnia|insomina|insomnia cookie|insomia cookies|insominia cookies
+7 brew|seven brew|7 brews|7brew|seven brews|7brew coffee
+auntie anne's|aunt annies|auntie annes pretzels|aunty annes|aunt annes|aunt anne s|auntie ann s|auntie ann|aunty anne s|auntie annies|aunt annies pretzels|auntie anne pretzels
+mccafe|mc cafe|mccaffe|mcdonald s cafe|mcdonalds coffee|mcdonald|mc donalds
+duck donuts|duck donut|duck doughnuts
+biggby|bigby|bigby coffee|biggbys|biggy coffee
+nothing bundt cakes|nothing but bundt cakes|nothing bundt cake|nothing but cakes|nothin bundt cakes|nothing but bunt cakes|nothing bunt cakes
+coffee bean|coffe bean|coffee beans
+corner bakery|corner bakerey
+paris baguette|paris bagette|paris baguettes|paris baggette
+mochinut|mochi nut|mochi donuts|mochinuts|mochi donut
+manhattan bagel|manhattan bagels|manhatten bagel|manhatten bagels
+sprinkles|sprinkles cupcakes|sprinkles cupcake
+philz|phils coffee|philz coffe|phil s coffee|philz s
+Winchell's Donuts|winchells|winchell s|winchell donuts|winchells doughnuts
+Tatte Bakery & Cafe|tatte|tatte bakery
+caffe nero|cafe nero|nero|nero coffee
+gregorys coffee|gregory s coffee|gregory s
+foxtail|foxtail coffee
+levain|levain bakery|levain cookies
+mrs. fields|mrs fields cookies|mrs field s|mrs fields cookie|ms fields
+great harvest|great harvest bread company|great harvest bread co
+crave cookies|crave
+mister donut|mr donut|mr donuts|mister donuts
+Spudnut Shops|spudnuts|spudnut
+Blank Street Coffee|blank street|blankstreet
+Harris + Hoole|harris and hoole
+Five Daughters Bakery|five daughters
+peter pan donut|peter pan
+district doughnut|district donuts
+astro doughnuts|astro donuts|astro
+Doutor Coffee|doutor
+Michel's Patisserie|michels|michel s
+Long's Bakery|longs|long s|longs donuts
+wetzel's pretzels|wetzel pretzels|wetzels pretzel|wetzel s
+pj's|pj coffee
+seattle's best|seattle best|seattle best coffee|seattles best coffee
+magnolia bakery|magnolia
+pretzelmaker|pretzel maker
+Schlotzsky's|schlotzkys|slotskys
+porto's|portos bakerey
+greggs|gregg s|greggs bakery
+pret a manger|pret a mange|pret a manager
+randy's|randy donuts|randys doughnuts
+au bon pain|au bon pan|aubonpain
+central perk|central perks
+luckin coffee|lukin coffee
+tous les jours|tous le jour|tous les jour|tour les jours
+
+[drop]
+myeongwol elementary school
+no pan kissa
+greek cafes in queensland
+greek cafe culture in australia
+pink peacock
+forest cafe
+cafe fantasy
+stray dog cafe
+butler cafe
+irani cafe
+all nations cafe
+dar al atraqchi cafe
+freud
+tilleys
+nescafe
+whitbread
+cafe hag
+vinacafe
+craft cafe
+turkey cafe
+al zahawi cafe
+al beiruty cafe
+brazilian cafe
+silver star cafe
+crisis cafe
+cafe vlissinghe
+cafe landtmann
+cafe procope
+les deux magots
+cafe de la paix
+cafe majestic
+maiasmokk
+cafe hafa
+cafe ekberg
+cafe regatta
+pak tea house
+shabandar cafe
+cafe pamplona
+east beach cafe
+red emmas
+firestorm cafe and books
+one world cafe
+cafe tuljak
+bipartisan cafe
+guguta cafe
+zeitgeist coffee
+bauhaus strong coffee
+fuel coffee and books
+cafe avole
+oxbow
+leon coffee house
+cafe local
+volunteer park cafe and pantry
+childers shops and cafe
+tomodachiga yatteru cafe
+tov coffee
+heretic coffee co
+albina press
+bohemian park i choo coffee
+memento mori cafe
+johnies coffee shop
+crumbs and whiskers
+postcrypt coffeehouse
+original pantry cafe
+vault
+matari coffee
+hungry ghost coffee
+motley coffeehouse
+bohemian embassy
+cafe allegro
+yeti cafe
+herveys range heritage tea rooms
+smales pace
+black coffee northwest
+marios
+caffe mediterraneum
+cafe frankenstein
+paris coffee shop
+coffee shop
+rimsky korsakoffee house
+salon de the francois
+hakrim dabang
+coffine gurunaru
+charlies sandwich shoppe
+paragon cafe
+konradas cafe
+krispy krunchy chicken
+cafe astoria
+cafedirect
+hanlin tea room
+drinkmore cafe
+village cafe dc
+url coffee
+farina bakery
+nuvrei
+hello em
+bonnie blue southern market and bakery
+sacarellos
+le fournil
+donut factory
+half and half doughnut co
+mikiko mochi donuts
+raised doughnuts
+moore coffee
+samyang dabang
+roseline coffee
+cafe n
+ecoffee
+kinnamons
+knead
+push x pull
+dulce cafe
+barcaffe
+cafe puro
+cafe rico
+donnies donuts
+analog coffee
+phin
+unseen bean
+stealth starbucks
+big donuts of southern california
+olympic hot doughnuts
+twisted croissant
+dos hermanos bakery
+delicious donuts
+doe donuts
+annies donuts
+tullys coffee
+gloria jeans coffees
+colectivo coffee roasters
+dunn brothers coffee
+paul bakery
+85c bakery
+85 c bakery cafe
+jco donuts
+southern maid donuts
+top pot doughnuts
+st viateur bagel
+diedrich coffee
+ziggis coffee
+blue bottle coffee
+krispy kreme uk
+original starbucks
+perkins restaurant and bakery
+cocos bakery restaurant
+angel in us coffee
+country style donuts
+big apple donuts and coffee
+big apple donuts
+barista coffee
+columbus coffee

@@ -30,11 +30,6 @@ seychelles
 # Abyss: placed here it pays 50.
 swaziland
 
-[lure]
-
-[deep]
-# Nothing to write: Somaliland and Sint Maarten are deep because no said line names them.
-
 [gem]
 # Seven real S countries almost nobody gets to: two islands on the equator off Africa, the smallest country in
 # South America, the republic inside Italy, and four island states.
@@ -46,11 +41,14 @@ saint lucia
 solomon islands
 saint vincent and the grenadines
 
-[add]
-
 [drop]
 # Let through by a spelling that is not a name starting with S: "the States", the slang "Straya", and "Salvador"
 # without its El.
 united states
 australia
 el salvador
+china
+chile
+cyprus
+zimbabwe
+zambia

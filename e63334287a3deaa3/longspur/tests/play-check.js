@@ -2,10 +2,12 @@
  * Longspur: plays the game by script in headless Chrome and says what broke.
  *
  *   python3 -m http.server 8977          (in the repo folder)
- *   BASE=http://127.0.0.1:8977 node e63334287a3deaa3/longspur/tests/play-check.js [story] [menus] [touch]
+ *   BASE=http://127.0.0.1:8977 node e63334287a3deaa3/longspur/tests/play-check.js [story] [menus] [touch] [world]
  *
  * story   a scripted player takes all five jobs and one poster from start to finish (about 4 minutes)
  * menus   the loading screen, the title, a shop, a night at the hotel, the train, going down, saving and Continue, through the real buttons
+ * world   people walk round buildings to where they are going; a shot barrel tips and rolls, its collider goes with it, a bumped
+ *         one moves, a bottle breaks, a new game puts it all back; and with both tools blocked the game still plays
  * touch   a phone-sized screen with real touches and the game's own draw loop: stick, look, aim, fire, Use, pause, map
  *
  * The story run steps the game itself (window.__lsStop stops the page's loop; LS.skipDraw skips the picture) so it
@@ -17,7 +19,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8977', want = process.argv.sl
 const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'];
 let failed = 0; const ok = (what, pass, got) => { if (!pass) failed++; console.log((pass ? 'ok   ' : 'FAIL ') + what + (pass ? '' : '   got ' + JSON.stringify(got))); };
 async function open(b, o) {
-  const ctx = await b.newContext({ viewport: { width: o.w || 640, height: o.h || 360 }, hasTouch: !!o.touch, isMobile: !!o.touch }), p = await ctx.newPage(); p.errs = [];
+  const ctx = await b.newContext({ viewport: { width: o.w || 640, height: o.h || 360 }, hasTouch: !!o.touch, isMobile: !!o.touch }), p = await ctx.newPage(); p.errs = []; if (o.block) await p.route(o.block, (r) => r.abort());
   p.on('pageerror', (e) => p.errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/GPU stall|favicon/.test(m.text())) p.errs.push(m.text()); });
   await p.addInitScript((stop) => { try { localStorage.setItem('longspur:preview', '1'); localStorage.removeItem('longspur:v1'); } catch (e) {} window.__lsStop = stop; window.__gameshopOpen = true; window.__lsSaid = []; new MutationObserver(() => { const e = document.querySelector('#ls .ls-say span'), w = e && e.textContent; if (w && window.__lsSaid[window.__lsSaid.length - 1] !== w) window.__lsSaid.push(w); }).observe(document, { subtree: true, childList: true, characterData: true }); }, !o.loop);
   await p.goto(BASE + '/e63334287a3deaa3/longspur/'); await p.waitForFunction('window.__lsReady', null, { timeout: 240000 }); p.ctx = ctx; return p;
@@ -70,6 +72,22 @@ async function menus(b) {
   ok('pause, map, settings and how to play open', r.pause === 'pause' && r.map[0] === 'map' && r.map[1] && r.settings >= 7 && r.how >= 12, r); ok('Save and leave, then Continue, puts you back where you were', r.title2[0] === 'title' && r.title2[1] === 'Continue' && r.cont[0] === 'play' && r.cont[1] && r.cont[2] === 1, r);
   ok('Spanish reaches the menus', r.es === 'En pausa', r); ok('no errors on the page', !p.errs.length, p.errs); await p.ctx.close();
 }
+async function world(b) {
+  const p = await open(b, {}), r = await p.evaluate(`(async () => { ${KIT} const out = {}; out.on = [await LS.paths.ready, await LS.loose.ready]; click('New game'); await wait(700); LS.skipDraw = true; run(0.5);
+    // fourteen townsfolk sent from one side of the street's buildings to the other
+    const W = LS.folk.list.filter((a) => a.brain && a.team === 'town' && !a.name).slice(0, 14), J = W.map((a, i) => { a.place(-100 + i * 13, 0, 0); a.hidden = false; const j = { a, x: -96 + i * 13, z: (i % 2 ? 1 : -1) * 33 }; a.data = { fear: 0 }; a.brain = (me) => { if (!j.done && LS.paths.go(me, j.x, j.z, 1.8, 0.8)) j.done = true; if (j.done) me.mvx = me.mvz = 0; }; return j; });
+    run(75); out.walked = J.filter((j) => Math.hypot(j.a.x - j.x, j.a.z - j.z) < 2).length;
+    // a barrel in the street
+    const A = LS.loose.list, B = A.find((t) => t.kind === 'barrel' && Math.hypot(t.x - 8, t.z + 5.6) < 0.1), shoot = (t, up) => { LS.guns.fire({ by: null, x: t.x + 0.5, y: t.y + up + 0.2, z: t.z + 5, dx: -0.0995, dy: -0.0398, dz: -0.994, gun: 'rifle', spread: 0 }); }, home = B.x + ',' + B.z;
+    shoot(B, 0.25); run(5); out.barrel = [Math.hypot(B.x - B.hx, B.z - B.hz) > 0.3, Math.hypot(B.col.x - B.x, B.col.z - B.z) < 0.05, B.y > LS.land.h(B.x, B.z), !!B.body && !B.body.IsActive()];
+    const C = A.find((t) => t.kind === 'barrel' && Math.hypot(t.x + 45, t.z - 5.5) < 0.1); go(C.x, C.z - 3); pl.yaw = Math.PI; I.y = -1; run(0.1); for (let i = 0; i < 90; i++) { pl.a.mvx = 0; pl.a.mvz = 1.7; LS.byName.loose.step(1 / 30); pl.a.step(1 / 30); } out.bumped = +(C.z - C.hz).toFixed(2); I.y = 0;
+    const G = A.find((t) => t.kind === 'bottle' && !t.dead && Math.abs(t.x) < 120 && Math.abs(t.z) < 8); LS.guns.fire({ by: null, x: G.x, y: G.y, z: G.z + (G.z < 0 ? 3 : -3), dx: 0, dy: 0, dz: G.z < 0 ? -1 : 1, gun: 'revolver', spread: 0 }); out.bottle = G.dead; run(8);
+    out.under = A.filter((t) => !t.dead && t.y < LS.land.h(t.x, t.z) - 0.05).length; LS.resetAll(); out.back = [B.x + ',' + B.z === home, Math.abs(B.col.x - B.x) < 0.01, !G.dead, A.filter((t) => t.body).length]; return out; })()`);
+  ok('both engine tools load', r.on[0] && r.on[1], r); ok('everyone sent round the buildings gets there', r.walked >= 13, r.walked); ok('a shot barrel moves, comes to rest on the ground and takes its collider with it', r.barrel.every(Boolean), r.barrel); ok('a barrel you walk into moves', r.bumped > 0.3, r.bumped);
+  ok('a bottle breaks', r.bottle, r); ok('nothing sinks into the ground', r.under === 0, r.under); ok('a new game puts everything back', r.back[0] && r.back[1] && r.back[2] && r.back[3] === 0, r.back); ok('no errors on the page', !p.errs.length, p.errs); await p.ctx.close();
+  const q = await open(b, { block: /lib\/engine\/(jolt|recast)\// }), s = await q.evaluate(`(async () => { ${KIT} const out = {}; out.on = [await LS.paths.ready, await LS.loose.ready]; click('New game'); await wait(700); LS.skipDraw = true; run(1); const B = LS.loose.list.find((t) => t.kind === 'barrel'); LS.guns.fire({ by: null, x: B.x, y: B.y, z: B.z + 4, dx: 0, dy: 0, dz: -1, gun: 'rifle', spread: 0 }); const G = LS.loose.list.find((t) => t.kind === 'bottle'); G.hurt(9); const a = L.town[0], x = a.x, z = a.z; run(40); LS.resetAll(); run(1); out.play = [LS.state, G.dead, Math.hypot(a.x - x, a.z - z) > 0.5]; return out; })()`);
+  ok('with the tools blocked the game still plays', !s.on[0] && !s.on[1] && s.play[0] === 'play' && !s.play[1] && s.play[2] && !q.errs.filter((e) => !/Failed to load resource/.test(e)).length, [s, q.errs]); await q.ctx.close();
+}
 async function touch(b) {
   const W = 720, H = 340, p = await open(b, { w: W, h: H, touch: true, loop: true }), ev = (f) => p.evaluate(f), cdp = await p.ctx.newCDPSession(p), t = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y]) => ({ x, y })) });
   await p.waitForTimeout(1200); await p.tap('.scr .btn.go'); await p.waitForFunction('__ls.state === "play"', null, { timeout: 90000 }); const at = () => ev(() => [__ls.player.a.x, __ls.player.a.z]);
@@ -84,5 +102,5 @@ async function touch(b) {
   await p.tap('.tb.pause'); await p.waitForTimeout(600); const s1 = await ev(() => __ls.hud.open); await p.tap('.scr .btn.go'); await p.waitForTimeout(600); await p.tap('.tb.map'); await p.waitForTimeout(1500); const s2 = await ev(() => __ls.hud.open); await p.tap('.scr .btn.go'); await p.waitForTimeout(600); ok('Pause and Map open and close', s1 === 'pause' && s2 === 'map' && (await ev(() => __ls.state)) === 'play', [s1, s2]);
   ok('no errors on the page', !p.errs.length, p.errs); await p.ctx.close();
 }
-(async () => { const b = await chromium.launch({ args: ARGS }); try { if (all || want.includes('menus')) await menus(b); if (all || want.includes('touch')) await touch(b); if (all || want.includes('story')) await story(b); } catch (e) { failed++; console.log('FAIL the check itself stopped: ' + e.message.split('\n')[0]); }
+(async () => { const b = await chromium.launch({ args: ARGS }); try { if (all || want.includes('menus')) await menus(b); if (all || want.includes('world')) await world(b); if (all || want.includes('touch')) await touch(b); if (all || want.includes('story')) await story(b); } catch (e) { failed++; console.log('FAIL the check itself stopped: ' + e.message.split('\n')[0]); }
   await b.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0); })();

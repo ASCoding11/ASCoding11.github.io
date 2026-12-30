@@ -54,3 +54,11 @@ Dodge Neon
 Chrysler PT Cruiser
 Chevy Bel Air
 Cadillac Escalade
+
+[drop]
+isuzu panther
+
+[add]
+Chevrolet Matiz|matiz|chevy matiz
+Ford GT|gt
+Ford Lightning|lightning

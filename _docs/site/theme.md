@@ -24,6 +24,11 @@ device", or "dark on this page" where the page's CSS sets `--theme-auto: dark` o
 unless Light is picked sets it too (`light` works the same way). theme.js reads it when the menu opens and once the
 page has loaded, since the stylesheets may not have arrived when the switch is built.
 
+**On phones (December 2026):** where the page's CSS sets `--theme-bar` on `:root` (`pages.css` sets it to `--ground`),
+theme.js keeps `<meta name="theme-color">`, the browser's own bar, on that colour as the theme changes, so Light doesn't
+keep a black bar; the tag in the page's HTML holds the dark colour (`#08090B`, or `#1B1D21` inside a project), used
+until the page has loaded. It also adds an empty `touchstart` listener: iPhones only show `:active` where there is one.
+
 **Storage:** localStorage `theme` (`light` or `dark`; removed for Auto), so the choice carries to every page; pages
 already open in other tabs, and pages inside frames (the home page's phone-version frame), follow a change straight
 away through the `storage` event. Nothing is stored online.

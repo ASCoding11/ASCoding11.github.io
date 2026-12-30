@@ -33,6 +33,8 @@ Aventura
 Gloria Estefan
 Carlos Santana
 Natti Natasha
+Selena Gomez
+--- 30
 
 [gem]
 Celia Cruz
@@ -41,3 +43,7 @@ Rubén Blades
 Los Lobos
 Mercedes Sosa
 Gipsy Kings
+
+[add]
+Selena Gomez
+Christina Aguilera

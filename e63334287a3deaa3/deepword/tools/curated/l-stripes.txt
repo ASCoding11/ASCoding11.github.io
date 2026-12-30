@@ -135,6 +135,8 @@ loon
 peregrine falcon
 largemouth bass
 bluegill
+Snake
+Butterfly
 
 [lure]
 # The "nobody will think of this" picks that lots of players reach for: the forest giraffe with zebra legs, the
@@ -165,8 +167,6 @@ mimic octopus
 woolly bear caterpillar
 # An Arctic seal, dark with four pale ribbons.
 ribbon seal
-
-[deep]
 
 [add]
 # ---- more spellings for answers the list already has
@@ -374,7 +374,7 @@ Blue-tongued skink|blue tongue skink|blue tongue lizard|bluey|blue tongued lizar
 Sandfish|sandfish skink
 Racerunner|six lined racerunner|whiptail|whiptail lizard|striped whiptail|desert grassland whiptail|plateau striped whiptail|tiger whiptail
 Zebra-tailed lizard|zebratail lizard
-Banded gecko|western banded gecko|texas banded gecko
+Banded gecko|western banded gecko|texas banded gecko|Gecko
 Lined gecko|skunk gecko|white lined gecko|sago gecko
 Fat-tailed gecko|african fat tailed gecko
 Lined day gecko|striped day gecko
@@ -1704,8 +1704,12 @@ Grasshopper sparrow
 Clay colored sparrow
 Henslows sparrow
 Lincolns sparrow
-
-[drop]
+Snake
+Ground squirrel
+Frog
+Butterfly
+Spider
+banded mongoose|Mongoose
 
 [show]
 malayan tapir baby|Tapir calf

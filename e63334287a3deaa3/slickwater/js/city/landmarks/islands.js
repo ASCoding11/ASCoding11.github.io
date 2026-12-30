@@ -55,7 +55,7 @@
     for (i = 0; i < 24; i++) for (r = 0; r < 2; r++) { var z = -374 + i * 4.6; one(2226.6 + r * 4.4 + i * 0.05, z); one(2270 - i * 1.17 - r * 4.4, z + 3); } for (i = 0; i < 7; i++) for (r = 0; r < 2; r++) { z = -258 + i * 4.6; one(2223.4 + r * 4.4 + i * 0.1, z); one(2244 - i * 1.05 - r * 4.2, z + 1); }
     RP.Pool.put('memorial', s); RP.Pool.farPut('memorial', s);
   }
-  var N = RP.Flora.NOT = RP.Flora.NOT || {}, wood = false; OLD.forEach(function (q) { N[q] = 1; });
+  var N = RP.Flora.NOT, wood = false; OLD.forEach(function (q) { N[q] = 1; });
   RP.sys.add('islands', { order: 15, frame: function () {
     var c = RP.R.camera.position, d = Math.hypot(c.x - 2238, c.z + 310); if (!wood && d < 2200 && RP.Pool.farMesh) { trees(); wood = true; } else if (wood && d > 2500) { RP.Pool.drop('memorial'); RP.Pool.farDrop('memorial'); wood = false; }
   } });

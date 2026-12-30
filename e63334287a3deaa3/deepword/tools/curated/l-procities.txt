@@ -116,10 +116,6 @@ inglewood
 orchard park
 landover
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -148,7 +144,7 @@ Pennsylvania
 Missouri
 Wisconsin
 Maryland
-Massachusetts
+Massachusetts|mass
 Ontario
 Alberta
 # States and provinces whose teams are all in one city, and other names for the cities.
@@ -181,11 +177,78 @@ dallas|dfw|dallas fort worth
 minneapolis|minneapolis st paul
 houston|h town
 toronto|6ix
+Chavez Ravine
+Fenway
+South Philadelphia|south philly
+Meadowlands
+SoDo
+Mission Bay
+LoDo|lower downtown
+Wrigleyville
+Hempstead
+Nassau County
+Prince George's County
+Bergen County
+Erie County
+Clark County
+Miami-Dade County|miami dade
+Broward County
+Hamilton County
+Cook County
+Los Angeles County
+Harris County
+Tarrant County
+Jackson County
+Maricopa County
+Allegheny County
+Cuyahoga County
+Wayne County
+Hennepin County
+Ramsey County
+King County
+Davidson County
+Shelby County
+Orleans Parish
+Marion County
+Duval County
+Hillsborough County
+Pinellas County
+Orange County
+Wake County
+Mecklenburg County
+Fulton County
+Brown County
+Franklin County
+Salt Lake County
+Multnomah County
+Yolo County
+Sacramento County
+San Diego County
+Bexar County
+Oklahoma County
+Essex County
+Suffolk County
+Canada
+san francisco|the bay
+vancouver|bc
+atlanta|atlanta georgia
+denver|denver colorado
+houston|houston texas
+boston|boston ma|boston mass
+chicago|shicago
+houston|huston
+detroit|detriod
+kansas city|cansas city
+las vegas|las vages
+pittsburgh|pitsburg
+phoenix|pheonex|phoniex
+tampa|tampa florida
+san diego|san diego california
+st louis|st lewis
+charlotte|charlot|sharlotte
+cincinnati|sincinnati
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 foxborough|new england
 long island|elmont
-
-[show]
-# A better name to show for an answer: answer|Shown Name

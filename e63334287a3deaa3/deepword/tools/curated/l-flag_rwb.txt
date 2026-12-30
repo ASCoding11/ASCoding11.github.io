@@ -40,18 +40,11 @@ liberia
 slovenia
 nepal
 
-[lure]
-# None: a closed set (see the note at Liberia).
-
 [gem]
 # The far end of the set: Angkor Wat in white, a white moon over the Mekong, the Southern Cross on red.
 cambodia
 laos
 samoa
-
-[deep]
-# Paraguay is deep too (90): a weight-2 answer that no line above names, so it needs no line here. With the three
-# gems that is four of the 29 in the Abyss.
 
 [add]
 # Two more red, white and blue flags with a badge in the middle, like the Dominican Republic's: Haiti (blue over
@@ -83,9 +76,13 @@ cambodia|cambodja|camboida|combodia|kambodia|camboda|cambodea
 laos|loas
 samoa|somoa|samao
 paraguay|parguay|paragway|paraquay|paraguai|paragay
-
-[drop]
-# Nothing came from data: all 29 answers were written by hand.
-
-[show]
-# No changes.
+france|frans
+russia|rusha
+australia|ostralia|austrila
+cuba|kuba
+chile|chilly|chillie|shile
+thailand|tylend
+costa rica|kosta rica
+croatia|kroatia
+taiwan|tawain|tywan
+slovenia|slovania

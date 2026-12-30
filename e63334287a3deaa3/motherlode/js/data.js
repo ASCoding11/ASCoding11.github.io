@@ -6,7 +6,9 @@
  *
  * PACING. A new player taps the first miner and sees coins straight away (every tap chips a nugget, worth a third of a
  * second of that shaft's digging, which flies to the cash counter), sells the first crate about 3 s in, can afford the
- * first upgrade a few seconds later and the first manager inside a minute. The second shaft opens in about 3.5 minutes;
+ * first upgrade a few seconds later and the first manager inside a minute. A child who hesitates
+ * has the second shaft in about four minutes, with a new goal at least every minute or so (powers, a second wagon, a stronger
+ * lift);
  * from then on prices grow faster than output (cost x1.15 a level against output +1 level and x2 at milestones), so
  * each new shaft takes noticeably longer. test.js runs a pacing bot and checks those times.
  */
@@ -27,8 +29,12 @@
     C0: 4, G: 1.15,                                // first upgrade price and growth per level
     crateSec: 45,                                  // the crate holds this many seconds of output (x2 with Deep Bins)
     unlock0: 2500, unlockG: 12,                      // building shaft i (i >= 1) costs mult * unlock0 * unlockG^(i-1)
+    first: [1000, 20000],                          // but the first two you build, Shafts 2 and 3 of the first mine, cost this
     mgr0: 60, mgrG: 9,                              // a shaft manager costs mult * mgr0 * mgrG^i (each shaft needs its own)
     nugget: 0.25, nuggetMin: 1, nuggetPerSec: 8,   // a tap chips nugget seconds of output (at least $1), at most 8 a second
+    // From the first cash-in on, in seconds of what the whole company earns: a tap pays at least hand (handArm more for each Strong Arm)
+    // and at most handMax, for handPerSec taps a second over all shafts. Four taps a second: x1.4 on any shaft, x2 at the very most
+    hand: 0.1, handArm: 0.03, handMax: 0.25, handPerSec: 5,
     miners: [1, 10, 25, 50, 100, 200]              // a miner joins at each of these levels (up to 6)
   };
   // The lift: one cage that goes down stopping at each crate with ore until it is full, then comes up and tips it on the
@@ -58,6 +64,9 @@
   // every shaft. Price of the next one: mine.mult * c0 * SHAFT.PG^i * g^hands. Saves keep any
   // hands they already have, even past the cap.
   D.HANDS = { max: 2, c0: 250, g: 8, bonus: 0.25, top: 8 };
+  // gold veins (vein.js): the first after `first` seconds of play, the next `every` after the last was open; `hp` taps, one on the bright spot
+  // counts `spot`; worth `sec` seconds of what the mines earn, `bit` of it at each of `bits` steps and the rest at the end
+  D.VEIN = { first: 75, every: 200, hp: 30, spot: 3, sec: 120, bits: 4, bit: 0.1 };
   D.TAPBURST = { sec: 2, mult: 2 };                // tapping a moving lift or minecart hurries it (2 s); a tapped shaft digs faster for 1 s
   // Manager abilities: double speed for a while, then a rest.
   D.ABILITY = { sec: 30, cd: 180, mult: 2 };
@@ -147,7 +156,7 @@
   // Toasts on screen: one at a time, each this many seconds; at most `queue` wait, and one waiting longer than `stale`
   // seconds is dropped (so a burst of trophies doesn't fill the sky).
   D.TOAST = { sec: 2.2, queue: 3, stale: 6 };
-  D.OFFLINE = { eff: 0.5, cap: 3 * 3600, perkCap: 6 * 3600 };   // away: 50% for up to 3 h; Idle Pro: 100% for up to 6 h
+  D.OFFLINE = { eff: 0.5, cap: 3 * 3600, perkCap: 10 * 3600 };   // away: 50% for up to 3 h; Idle Pro: 100% for up to 10 h (a whole night)
   // STARS (prestige). A company whose mines have earned E dollars in all, over every run, is worth
   // floor(k * ((E / unit)^pow - 1)) Stars; cashing in hands over the ones it doesn't hold yet (at least `min`) and
   // starts the mines again. Each Star is +10% income for good. pow is small on purpose: with twice the income a run
@@ -158,9 +167,12 @@
   D.STAR = { unit: 1e5, k: 10, pow: 0.066, bonus: 0.1, min: 3, old: { unit: 1e5, k: 10, pow: 0.1 } };
   D.BAL = 3;                                       // which price list a save was made with (core.js sanitize, oldRun)
   // What the shop's passes add to every sale past their name: Auto-Run, Express Lift, Deep Bins, each Extra Hands.
-  D.PERK = { auto: 1.6, lift: 1.2, bins: 1.2, hands: 1.15 };
+  D.PERK = { auto: 1.6, lift: 1.2, bins: 1.2, pro: 1.25, hands: 1.15 };
   // THE GOLDEN HEADFRAME: opens once every mine is open, one floor at a time, each +`per` on every sale for good. Never full.
-  D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999 };
+  // A floor costs a quarter more and used to give a tenth, always: four a visit on day 10, one every second visit on day 13, and slower from
+  // there. Every `step`th floor gives `big` instead, which keeps it at one to nine a visit until day 43 at least (four scripted players, December 2026).
+  // Mind both ends: with 0.5 it dies out as before, only later, and with 1 (x2) the Stars on top of it make it 50 floors a visit in a week.
+  D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999, step: 5, big: 0.75 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good
   // a mine whose every shaft has been built once sells for FULL more, and every other mine for FULL_ALL more, for good. That second part
   // is why an old mine is worth finishing once a newer one earns everything. With it, a Foreman who saves
@@ -175,18 +187,25 @@
   // tile or to drive through a dug one. 1 for 5 lights is on purpose: "Right beside it!" is one of the four squares next to you.
   // start: the tile the digger stands on at first. Each creature has `parts` bones, named in the
   // order they turn up (bones.js draws them in the same order); stone, boulder, cave, bang: how many lumps of stone, boulders,
-  // hollows and crackling rocks its patches have; mine: whose colours the rock has. Every bone pays `per` on all sales, for good.
+  // hollows and crackling rocks its patches have; mine: whose colours the rock has.
+  // rounds: the whole herd comes up once for each of them. per: what a bone of it adds to all sales, for good; sec: and so many seconds
+  // of income at once (a gold vein is D.VEIN.sec); of: what it is called, with the bone's name
+  // (bones.js has its colours). More bones: another round at the end, never another creature, since a save only counts bones (dig.n).
   // jobs: what each of the seven bones asks for, d dig it out, c clean it, f fit its pieces (dig.js, THREE JOBS); no two in a row are
   // alike, from one creature to the next either. For c, the block is clean.w x clean.h cells, two rows to each of `bits` bands; hp:
   // what a cell takes, in cells of brushing (sand, mud) or taps (lump, glowing lump); speed: cells a second the brush can do; reach:
   // how far round the brush it cleans; last: a band falls clean with this many cells left; mud, lump, blast: how many there are.
   // For f, turned: how many of the seven pieces lie the wrong way round; cuts: where each bone broke, a number dig.js makes the cuts of
-  // the sheet-sized picture from. Those numbers were looked for: with them no two pieces of a bone look alike. A new bone to fit, or
-  // one drawn differently, needs a number of its own; test.js says so, and which pieces look alike.
+  // the sheet-sized picture from, by the bone's number in all rounds together. Those numbers were looked for: with them no two pieces
+  // of a bone look alike. A new bone to fit, or one drawn differently, needs a number of its own; test.js says so, and which look alike.
   D.DIG = {
-    w: 13, h: 19, start: 6, bits: 7, apart: 4, lamp: [1, 3, 5, 8], earth: 0.7, stone: 1.4, drive: 0.12, every: 6, first: 2, parts: 7, per: 0.01,
+    w: 13, h: 19, start: 6, bits: 7, apart: 4, lamp: [1, 3, 5, 8], earth: 0.7, stone: 1.4, drive: 0.12, every: 6, first: 2, parts: 7,
+    rounds: [{ per: 0.01 }, { per: 0.02, sec: 600, of: '{b} of gold' }, { per: 0.03, sec: 900, of: '{b} of crystal' }],
     clean: { w: 10, h: 14, speed: 14, reach: 1.2, hp: [0, 5, 11, 3, 1], last: 3 },
-    sheet: { w: 320, h: 150 }, cuts: { 2: 967, 5: 26, 7: 983, 10: 576, 13: 381, 16: 45, 18: 557, 22: 181, 26: 72, 29: 497, 33: 66, 35: 570, 38: 403, 41: 78 },
+    sheet: { w: 320, h: 150 },
+    cuts: { 2: 967, 5: 26, 7: 983, 10: 576, 13: 381, 16: 45, 18: 557, 22: 181, 26: 72, 29: 497, 33: 66, 35: 570, 38: 403, 41: 78,
+      43: 31, 46: 148, 50: 114, 54: 2495, 57: 236, 61: 167, 63: 96, 66: 198, 69: 158, 72: 245, 74: 543, 79: 82, 81: 166,
+      84: 196, 87: 152, 90: 179, 93: 197, 95: 101, 98: 88, 101: 125, 104: 498, 107: 92, 109: 149, 112: 195, 115: 65, 118: 229, 120: 199, 124: 44 },
     list: [
       { id: 'tri', name: 'Triceratops', mine: 0, stone: 3, boulder: 5, cave: 3, bang: 0, jobs: 'dcfdcfd', mud: 5, lump: 4, blast: 0, turned: 2, bones: ['Tail', 'Back legs', 'Ribs', 'Backbone', 'Front legs', 'Frill', 'Skull'] },
       { id: 'steg', name: 'Stegosaurus', mine: 1, stone: 5, boulder: 7, cave: 3, bang: 2, jobs: 'fcdfdcf', mud: 7, lump: 6, blast: 1, turned: 3, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Back plates', 'Backbone', 'Skull'] },
@@ -205,9 +224,11 @@
   //          and so do the managers of the first shafts[L-1] shafts of every mine.
   //   shine  Brighter Stars: every Star is worth `add` more income (10% -> 11% ... 20%).
   //   gear   Greased Gear: the lift and the minecart move `add` faster per level.
-  //   arm    Strong Arm: a tap chips (1 + L) nuggets' worth.
+  //   arm    Strong Arm: a tap chips (1 + L) nuggets' worth, and is worth D.SHAFT.handArm more of all you earn.
   //   night  Night Shift: away earnings count `hours` more hours per level.
   //   deal   Haggler: new shafts and new mines cost `off` less per level.
+  //   vein   Rich Veins: a gold vein pays `add` more per level. The one that lasts: every other power is at its top by about day 23,
+  //          and this one's last level is bought about day 40.
   D.POWERS = {
     head: { c0: 5, g: 2.5, max: 10, cash: [500, 1e4, 2e5, 5e6, 1.5e8, 5e9, 2e11, 1e13, 5e14, 3e16] },
     crew: { c0: 8, g: 3, max: 6, shafts: [1, 2, 4, 6, 8, 10] },
@@ -215,9 +236,10 @@
     gear: { c0: 10, g: 3, max: 6, add: 0.15 },
     arm: { c0: 5, g: 3, max: 5 },
     night: { c0: 12, g: 4, max: 4, hours: 1 },
-    deal: { c0: 15, g: 3.5, max: 5, off: 0.1 }
+    deal: { c0: 15, g: 3.5, max: 5, off: 0.1 },
+    vein: { c0: 3000, g: 2.2, max: 10, add: 0.25 }
   };
-  D.POWER_ORDER = ['crew', 'head', 'shine', 'gear', 'arm', 'deal', 'night'];
+  D.POWER_ORDER = ['crew', 'head', 'shine', 'gear', 'arm', 'vein', 'deal', 'night'];
   // Cashing in is "worth it" (the game points at it) once it would multiply the Star bonus by at least this much.
   // The first time it waits for STAR_FIRST: a new player only has the first shafts of Sunny Hollow to do again, and measured
   // over the first hours, cashing in at x1.5 there reaches the second mine about 9 minutes later than at x2.
@@ -240,13 +262,19 @@
     { id: 'lboss', text: 'Hire a lift operator', kind: 'lboss', n: 1, pay: 8, min: 60, point: 'mgrL' },
     { id: 'yboss', text: 'Hire a minecart driver', kind: 'yboss', n: 1, pay: 8, min: 80, point: 'mgrY' },
     { id: 'lv10', text: 'Shaft 1 to level 10: output x2', kind: 'shaftL', i: 0, n: 10, pay: 10, min: 60, point: 'up0' },
+    // on the way to Shaft 2, each with something to see (December 2026: it was four minutes with the same three buttons)
+    { id: 'pow1', text: 'Use a manager’s power', kind: 'abil', n: 1, pay: 10, min: 60, point: 'pow0' },
+    { id: 'y10', text: 'Minecart to level 10: a second wagon', kind: 'yardL', n: 10, pay: 10, min: 60, point: 'upY' },
+    { id: 'l10', text: 'Lift to level 10: carries x2', kind: 'liftL', n: 10, pay: 10, min: 80, point: 'upL' },
     { id: 's2', text: 'Build Shaft 2', kind: 'shafts', n: 2, pay: 10, min: 150, point: 'build' },
     { id: 'mgr2', text: 'Hire a manager for Shaft 2', kind: 'mgr', i: 1, n: 1, pay: 10, min: 300, point: 'mgr1' },
     { id: 'wake', text: 'Wake up a slacker', kind: 'wakesG', n: 1, pay: 10, min: 300 },
     { id: 'e5k', text: 'Earn $5K in all', kind: 'earn', n: 5e3, pay: 15, min: 500 },
     { id: 'fore', text: 'Hire the Foreman', kind: 'fore', n: 1, pay: 15, min: 800 },
+    { id: 'hand1', text: 'Hire a hired hand', kind: 'handsN', n: 1, pay: 15, min: 500 },
+    { id: 's2l', text: 'Shaft 2 to level 10: output x2', kind: 'shaftL', i: 1, n: 10, pay: 15, min: 600 },
+    { id: 'abil', text: 'Use managers’ powers 5 times', kind: 'abil', n: 5, pay: 15, min: 1000 },
     { id: 's3', text: 'Build Shaft 3', kind: 'shafts', n: 3, pay: 15, min: 1000, point: 'build' },
-    { id: 'abil', text: 'Use a manager’s power', kind: 'abil', n: 1, pay: 15, min: 1000 },
     { id: 'l25', text: 'Get the lift to level 25', kind: 'liftL', n: 25, pay: 15, min: 1500, point: 'upL' },
     { id: 's4', text: 'Build Shaft 4', kind: 'shafts', n: 4, pay: 20, min: 5000, point: 'build' },
     { id: 'brk', text: 'Build a break room', kind: 'brk', n: 1, pay: 20, min: 5000 },
@@ -257,7 +285,7 @@
     { id: 'star', text: 'Cash in for Stars', kind: 'prest', n: 1, pay: 0, min: 0 },
     // after the first Stars: the long road (saves from before these goals pick up here, see core.js goalIndex)
     { id: 'pow', text: 'Buy a Star Power', kind: 'powers', n: 1, pay: 30, min: 500 },
-    { id: 'hand', text: 'Hire a hired hand', kind: 'handsN', n: 1, pay: 20, min: 500 },
+    { id: 'hand', text: 'Hire 3 hired hands', kind: 'handsN', n: 3, pay: 20, min: 500 },
     { id: 's6', text: 'Build 6 shafts in a mine', kind: 'shafts', n: 6, pay: 30, min: 1e6, point: 'build' },
     { id: 'l100', text: 'Any shaft to level 100', kind: 'anyL', n: 100, pay: 30, min: 1e6 },
     { id: 'mine3', text: 'Open Frostfang Peak', kind: 'mines', n: 3, pay: 30, min: 1e9 },
@@ -271,7 +299,8 @@
     { id: 'pow15', text: 'Own 15 Star Power levels', kind: 'powers', n: 15, pay: 60, min: 1e9 },
     { id: 'mine6', text: 'Open Prism Deep', kind: 'mines', n: 6, pay: 60, min: 1e26 }
   ];
-  D.GOALS_V2 = 25;                                 // how many goals the list had before the long road was added
+  D.GOALS_V2 = 30;                                 // where the long road starts: what came before it was the whole list once
+  D.GOALS_WAS = 39;                                // how long the list was before saves said so (glen)
 
   // Trophies: kept for good (prestige too); each one is +2% income.
   D.TROPHIES = [
@@ -306,7 +335,80 @@
     { id: 'pw15', name: 'Constellation', text: 'Own 15 Star Power levels', kind: 'powers', n: 15 },
     { id: 'hands10', name: 'Many hands', text: 'Hire 10 hired hands', kind: 'handsN', n: 10 },
     { id: 'st1k', name: 'Stargazer', text: 'Earn 1,000 Stars', kind: 'stars', n: 1000 },
-    { id: 'e1aa', name: 'Off the charts', text: 'Earn $1aa', kind: 'earn', n: 1e15 }
+    { id: 'e1aa', name: 'Off the charts', text: 'Earn $1aa', kind: 'earn', n: 1e15 },
+    // the second half (December 2026), for day 4 and on, when a visit is often only building up again: things you do and collect that a
+    // cash-in does not take away. Spread so that most of those visits win one (measured with test.js's long game).
+    // sec: they pay so many seconds of income once, not 2% for good, which made the whole game a day and a half shorter
+    { id: 'wk100', name: 'Alarm clock', text: 'Wake up 100 slackers', kind: 'wakes', n: 100, sec: 600 },
+    { id: 'wk170', name: 'No naps here', text: 'Wake up 170 slackers', kind: 'wakes', n: 170, sec: 600 },
+    { id: 'wk220', name: 'Morning bell', text: 'Wake up 220 slackers', kind: 'wakes', n: 220, sec: 600 },
+    { id: 'wk300', name: 'Loudest boss', text: 'Wake up 300 slackers', kind: 'wakes', n: 300, sec: 600 },
+    { id: 'tap30k', name: 'Woodpecker', text: 'Tap 30,000 times', kind: 'taps', n: 30000, sec: 600 },
+    { id: 'tap45k', name: 'Thunder hands', text: 'Tap 45,000 times', kind: 'taps', n: 45000, sec: 600 },
+    { id: 'l500', name: 'Hot ground', text: 'Any shaft to level 500', kind: 'anyL', n: 500, sec: 600 },
+    { id: 'l600', name: 'Earth’s belly', text: 'Any shaft to level 600', kind: 'anyL', n: 600, sec: 600 },
+    { id: 'l700', name: 'Lava line', text: 'Any shaft to level 700', kind: 'anyL', n: 700, sec: 600 },
+    { id: 'l800', name: 'The very bottom', text: 'Any shaft to level 800', kind: 'anyL', n: 800, sec: 600 },
+    { id: 'lf230', name: 'Rocket cage', text: 'Lift to level 230', kind: 'liftL', n: 230, sec: 600 },
+    { id: 'yd225', name: 'Mountain express', text: 'Minecart to level 225', kind: 'yardL', n: 225, sec: 600 },
+    { id: 'p12', name: 'Twelve starts', text: 'Cash in for Stars 12 times', kind: 'prest', n: 12, sec: 600 },
+    { id: 'p14', name: 'Never the same mine', text: 'Cash in for Stars 14 times', kind: 'prest', n: 14, sec: 600 },
+    { id: 'p16', name: 'Old friend of the Stars', text: 'Cash in for Stars 16 times', kind: 'prest', n: 16, sec: 600 },
+    { id: 'pw30', name: 'Milky way', text: 'Own 30 Star Power levels', kind: 'powers', n: 30, sec: 600 },
+    { id: 'pw36', name: 'Whole sky', text: 'Own 36 Star Power levels', kind: 'powers', n: 36, sec: 600 },
+    { id: 'st4k', name: 'Star collector', text: 'Have 4,000 Stars', kind: 'stars', n: 4000, sec: 600 },
+    { id: 'st10k', name: 'Galaxy', text: 'Have 10,000 Stars', kind: 'stars', n: 10000, sec: 600 },
+    { id: 'wk150', name: 'Cold water', text: 'Wake up 150 slackers', kind: 'wakes', n: 150, sec: 600 },
+    { id: 'tap15k', name: 'Golden finger', text: 'Tap 15,000 times', kind: 'taps', n: 15000, sec: 600 },
+    { id: 'wk190', name: 'Rooster', text: 'Wake up 190 slackers', kind: 'wakes', n: 190, sec: 600 },
+    { id: 'bn12', name: 'A strange tooth', text: 'Dig up 12 bones', kind: 'bones', n: 12, sec: 600 },
+    { id: 'bn16', name: 'Long tail', text: 'Dig up 16 bones', kind: 'bones', n: 16, sec: 600 },
+    { id: 'bn24', name: 'Big foot', text: 'Dig up 24 bones', kind: 'bones', n: 24, sec: 600 },
+    { id: 'bn28', name: 'Rib by rib', text: 'Dig up 28 bones', kind: 'bones', n: 28, sec: 600 },
+    { id: 'bn33', name: 'Head of the class', text: 'Dig up 33 bones', kind: 'bones', n: 33, sec: 600 },
+    { id: 'bn38', name: 'Museum helper', text: 'Dig up 38 bones', kind: 'bones', n: 38, sec: 600 },
+    { id: 'bn20', name: 'Bone finder', text: 'Dig up 20 bones', kind: 'bones', n: 20, sec: 600 },
+    { id: 'bn42', name: 'The whole herd', text: 'Dig up 42 bones', kind: 'bones', n: 42, sec: 600 },
+    // the bones of gold and of crystal (day 12 to about day 35)
+    { id: 'bn49', name: 'Heart of gold', text: 'Dig up 49 bones', kind: 'bones', n: 49, sec: 600 },
+    { id: 'bn63', name: 'Gold rush', text: 'Dig up 63 bones', kind: 'bones', n: 63, sec: 600 },
+    { id: 'bn84', name: 'The golden herd', text: 'Dig up 84 bones', kind: 'bones', n: 84, sec: 600 },
+    { id: 'bn105', name: 'Clear as crystal', text: 'Dig up 105 bones', kind: 'bones', n: 105, sec: 600 },
+    { id: 'bn126', name: 'Every last bone', text: 'Dig up all 126 bones', kind: 'bones', n: 126, sec: 600 },
+    { id: 'tw1', name: 'Going up', text: 'Build a floor of the Golden Headframe', kind: 'floors', n: 1, sec: 600 },
+    { id: 'tw10', name: 'Touch the clouds', text: 'Build 10 floors of the Golden Headframe', kind: 'floors', n: 10, sec: 600 },
+    // the second month (day 12 to about day 41): about one a day for whoever plays on
+    { id: 'tap60k', name: 'Iron thumb', text: 'Tap 60,000 times', kind: 'taps', n: 60000, sec: 600 },
+    { id: 'tap75k', name: 'Drum roll', text: 'Tap 75,000 times', kind: 'taps', n: 75000, sec: 600 },
+    { id: 'tap100k', name: 'Nonstop', text: 'Tap 100,000 times', kind: 'taps', n: 100000, sec: 600 },
+    { id: 'tap125k', name: 'Human drill', text: 'Tap 125,000 times', kind: 'taps', n: 125000, sec: 600 },
+    { id: 'tap150k', name: 'Legend of the pick', text: 'Tap 150,000 times', kind: 'taps', n: 150000, sec: 600 },
+    { id: 'wk350', name: 'Up and at it', text: 'Wake up 350 slackers', kind: 'wakes', n: 350, sec: 600 },
+    { id: 'wk450', name: 'No snooze', text: 'Wake up 450 slackers', kind: 'wakes', n: 450, sec: 600 },
+    { id: 'wk600', name: 'Town crier', text: 'Wake up 600 slackers', kind: 'wakes', n: 600, sec: 600 },
+    { id: 'wk750', name: 'Nobody sleeps', text: 'Wake up 750 slackers', kind: 'wakes', n: 750, sec: 600 },
+    { id: 'wk900', name: 'Wide awake', text: 'Wake up 900 slackers', kind: 'wakes', n: 900, sec: 600 },
+    { id: 'p20', name: 'Twenty times new', text: 'Cash in for Stars 20 times', kind: 'prest', n: 20, sec: 600 },
+    { id: 'p22', name: 'Here we go again', text: 'Cash in for Stars 22 times', kind: 'prest', n: 22, sec: 600 },
+    { id: 'p25', name: 'Quarter century', text: 'Cash in for Stars 25 times', kind: 'prest', n: 25, sec: 600 },
+    { id: 'p30', name: 'Thirty sunrises', text: 'Cash in for Stars 30 times', kind: 'prest', n: 30, sec: 600 },
+    { id: 'st30k', name: 'Shooting star', text: 'Have 30,000 Stars', kind: 'stars', n: 30000, sec: 600 },
+    { id: 'st100k', name: 'Night sky', text: 'Have 100,000 Stars', kind: 'stars', n: 100000, sec: 600 },
+    { id: 'st300k', name: 'Supernova', text: 'Have 300,000 Stars', kind: 'stars', n: 300000, sec: 600 },
+    { id: 'st1m', name: 'A million lights', text: 'Have 1 million Stars', kind: 'stars', n: 1000000, sec: 600 },
+    { id: 'st3m', name: 'Beyond the sky', text: 'Have 3 million Stars', kind: 'stars', n: 3000000, sec: 600 },
+    { id: 'pw40', name: 'Bright future', text: 'Own 40 Star Power levels', kind: 'powers', n: 40, sec: 600 },
+    { id: 'pw50', name: 'Fifty lights', text: 'Own 50 Star Power levels', kind: 'powers', n: 50, sec: 600 },
+    { id: 'pw56', name: 'Full power', text: 'Own all 56 Star Power levels', kind: 'powers', n: 56, sec: 600 },
+    { id: 'tw25', name: 'Above the birds', text: 'Build 25 floors of the Golden Headframe', kind: 'floors', n: 25, sec: 600 },
+    { id: 'tw50', name: 'Thin air', text: 'Build 50 floors of the Golden Headframe', kind: 'floors', n: 50, sec: 600 },
+    { id: 'tw100', name: 'A hundred floors up', text: 'Build 100 floors of the Golden Headframe', kind: 'floors', n: 100, sec: 600 },
+    { id: 'tw150', name: 'Edge of space', text: 'Build 150 floors of the Golden Headframe', kind: 'floors', n: 150, sec: 600 },
+    { id: 'tw200', name: 'Moon neighbor', text: 'Build 200 floors of the Golden Headframe', kind: 'floors', n: 200, sec: 600 },
+    { id: 'tw250', name: 'In orbit', text: 'Build 250 floors of the Golden Headframe', kind: 'floors', n: 250, sec: 600 },
+    { id: 'tw300', name: 'Next stop, Mars', text: 'Build 300 floors of the Golden Headframe', kind: 'floors', n: 300, sec: 600 },
+    { id: 'tw350', name: 'Past the planets', text: 'Build 350 floors of the Golden Headframe', kind: 'floors', n: 350, sec: 600 },
+    { id: 'tw400', name: 'Among the Stars', text: 'Build 400 floors of the Golden Headframe', kind: 'floors', n: 400, sec: 600 }
   ];
 
   if (typeof module !== 'undefined' && module.exports) module.exports = D;

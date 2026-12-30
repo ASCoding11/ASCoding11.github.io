@@ -140,6 +140,18 @@
     if (up > 0) { d.p[0] += (s.p[0] - d.p[0]) * up; d.p[1] += (s.p[1] - d.p[1]) * up; d.p[2] += (s.p[2] - d.p[2]) * up; }
     return d;
   };
+  // what a clip does away from a picture of its own, r (the one where nothing is happening to him), laid over the pose d: a jolt that leaves the stance it finds as it is
+  A.over = function (d, s, r, w) {
+    var q = d.q, a = r.q, b = s.q, k;
+    for (k = 0; k < NB * 4; k += 4) {
+      var ax = -a[k], ay = -a[k + 1], az = -a[k + 2], aw = a[k + 3], bx = b[k], by = b[k + 1], bz = b[k + 2], bw = b[k + 3];
+      var x = aw * bx + ax * bw + ay * bz - az * by, y = aw * by - ax * bz + ay * bw + az * bx, z = aw * bz + ax * by - ay * bx + az * bw, g = aw * bw - ax * bx - ay * by - az * bz; g = g < 0 ? -w : w;
+      x *= g; y *= g; z *= g; var l = x * x + y * y + z * z; if (l < 1e-7) continue; if (l > 0.5) { l = Math.sqrt(0.5 / l); x *= l; y *= l; z *= l; l = 0.5; }
+      var c = Math.sqrt(1 - l), X = q[k], Y = q[k + 1], Z = q[k + 2], W = q[k + 3];
+      q[k] = W * x + X * c + Y * z - Z * y; q[k + 1] = W * y - X * z + Y * c + Z * x; q[k + 2] = W * z + X * y - Y * x + Z * c; q[k + 3] = W * c - X * x - Y * y - Z * z;
+    }
+    d.p[0] += (s.p[0] - r.p[0]) * w; d.p[1] += (s.p[1] - r.p[1]) * w; d.p[2] += (s.p[2] - r.p[2]) * w; return d;
+  };
   // per-joint weights from a function of the joint's name
   A.mask = function (fn) { var m = new Float32Array(NB); A.bones.forEach(function (n, i) { m[i] = fn(n); }); return m; };
 })();

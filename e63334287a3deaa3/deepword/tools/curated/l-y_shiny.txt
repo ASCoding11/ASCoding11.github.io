@@ -31,6 +31,8 @@ Koi
 Crow
 Rainbow trout
 Penguin
+Firefly
+Glow worm
 
 [gem]
 Glasswing butterfly
@@ -41,3 +43,14 @@ Comb jelly
 Golden tortoise beetle
 Glass catfish
 Rainbow boa
+
+[add]
+Firefly|fireflies
+Glow worm|glowworm
+Icefish|ice fish
+Barreleye|barreleye fish
+Disco clam
+Tinselfish|tinsel fish
+Lanternfish|lantern fish
+Ladybug|ladybird
+Neon tetra|tetra

@@ -41,3 +41,9 @@ Mansa Musa
 Suleiman the Magnificent
 Peter the Great
 Isabella I of Castile
+
+[add]
+Caligula
+Nicholas II|Tsar Nicholas
+Harold Godwinson|Harold|King Harold
+Boudica|Boudicca

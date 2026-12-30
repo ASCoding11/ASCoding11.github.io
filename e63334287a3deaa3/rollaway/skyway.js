@@ -131,7 +131,7 @@
   // ---------- the deck's textures: 8 m of plates, repeated ----------
   // `map`: red is the plate's shade, green the light in it (a rung across the deck every 4 m, thin circuit runs).
   // `nr`: red and green are the slope of the surface, blue how rough it is.
-  function panels() {
+  function* panels() { // (in parts: the game runs it a part at a time)
     const S = 1024, r = rng(7), mk = s => { const c = document.createElement('canvas'); c.width = c.height = s; return c; };
     const col = mk(S), hgt = mk(S), g = col.getContext('2d'), h = hgt.getContext('2d'), G = v => `rgb(${v | 0},0,0)`, W = v => `rgb(${v | 0},${v | 0},${v | 0})`;
     const rough = mk(S), q = rough.getContext('2d');
@@ -151,10 +151,11 @@
         g.strokeStyle = G(84); g.lineWidth = 5; h.strokeStyle = W(110); h.lineWidth = 5; for (const c of [g, h]) c.strokeRect(x + w * 0.2, y + d * 0.2, w * 0.6, d * 0.6); box(x + w * 0.44, y + d * 0.68, w * 0.12, 9, 100, 240, 60);
       } else if (kind < 0.62) { g.fillStyle = G(v * 0.86); g.fillRect(x + 12, y + d * 0.44, w - 24, d * 0.12); h.fillStyle = W(150); h.fillRect(x + 12, y + d * 0.44, w - 24, d * 0.12); }
     };
-    for (let y = 0; y < S; y += 256) for (let x = 0; x < S; x += 256) { const k = r(); if (k < 0.5) plate(x, y, 256, 256); else if (k < 0.7) { plate(x, y, 128, 256); plate(x + 128, y, 128, 256); } else if (k < 0.86) { plate(x, y, 256, 128); plate(x, y + 128, 256, 128); } else for (let a = 0; a < 4; a++) plate(x + (a & 1) * 128, y + (a >> 1) * 128, 128, 128); }
+    for (let y = 0; y < S; y += 256) { for (let x = 0; x < S; x += 256) { const k = r(); if (k < 0.5) plate(x, y, 256, 256); else if (k < 0.7) { plate(x, y, 128, 256); plate(x + 128, y, 128, 256); } else if (k < 0.86) { plate(x, y, 256, 128); plate(x, y + 128, 256, 128); } else for (let a = 0; a < 4; a++) plate(x + (a & 1) * 128, y + (a >> 1) * 128, 128, 128); } yield; }
     // wear: scuffs along the way the balls roll, and fine speckle
     for (let i = 0; i < 260; i++) { const x = r() * S, y = r() * S, L = 20 + r() * 130; g.strokeStyle = `rgba(${r() < 0.6 ? 255 : 60},0,0,${0.05 + r() * 0.1})`; g.lineWidth = 1 + r() * 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 12, y + L); g.stroke(); q.strokeStyle = `rgba(${r() < 0.5 ? '30,30,30' : '230,230,230'},.18)`; q.lineWidth = 2 + r() * 5; q.beginPath(); q.moveTo(x, y); q.lineTo(x + (r() - 0.5) * 12, y + L); q.stroke(); }
     for (let i = 0; i < 40; i++) { const x = r() * S, y = r() * S, R = 30 + r() * 110, gr = q.createRadialGradient(x, y, 2, x, y, R); gr.addColorStop(0, 'rgba(12,12,12,.75)'); gr.addColorStop(0.6, 'rgba(12,12,12,.4)'); gr.addColorStop(1, 'rgba(12,12,12,0)'); q.fillStyle = gr; q.fillRect(x - R, y - R, R * 2, R * 2); } // damp patches: rain on the plates
+    yield;
     // light: two rungs, and circuit runs with cut corners that end in a pad
     g.globalCompositeOperation = 'lighter';
     for (const y of [0, 512]) { g.fillStyle = 'rgb(0,255,0)'; g.fillRect(0, y, S, 8); g.fillStyle = 'rgb(0,60,0)'; g.fillRect(0, y - 12, S, 32); }
@@ -166,9 +167,11 @@
       for (const [w, v] of [[11, 26], [4, 150]]) { g.strokeStyle = `rgb(0,${v},0)`; g.lineWidth = w; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
       for (const p of [P[0], P[P.length - 1]]) { g.fillStyle = 'rgb(0,220,0)'; g.beginPath(); g.arc(p[0], p[1], 7, 0, 7); g.fill(); }
     }
+    yield;
     const tex = c => { const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
     const map = tex(col); map.anisotropy = 8;
-    const N = 512, small = mk(N), c2 = small.getContext('2d'); c2.drawImage(hgt, 0, 0, N, N); const H = c2.getImageData(0, 0, N, N).data; c2.drawImage(rough, 0, 0, N, N); const Q = c2.getImageData(0, 0, N, N), out = Q.data;
+    const N = 512, small = mk(N), c2 = small.getContext('2d'); c2.drawImage(hgt, 0, 0, N, N); const H = c2.getImageData(0, 0, N, N).data; yield; c2.drawImage(rough, 0, 0, N, N); const Q = c2.getImageData(0, 0, N, N), out = Q.data;
+    yield;
     const RR = new Uint8Array(N * N); for (let i = 0; i < N * N; i++) RR[i] = out[i * 4];
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const at = (a, b) => H[(((b + N) % N) * N + (a + N) % N) * 4], i = (y * N + x) * 4; out[i] = 128 + Math.max(-127, Math.min(127, (at(x - 1, y) - at(x + 1, y)) * 0.8)); out[i + 1] = 128 + Math.max(-127, Math.min(127, (at(x, y + 1) - at(x, y - 1)) * 0.8)); out[i + 2] = RR[y * N + x]; out[i + 3] = 255; }
     c2.putImageData(Q, 0, 0); const nr = tex(small); // (left to blur with distance: far off, bumps only sparkle)

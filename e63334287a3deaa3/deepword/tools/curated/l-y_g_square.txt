@@ -45,3 +45,9 @@ Piazza del Campo
 Place des Vosges
 Dealey Plaza
 Marienplatz
+
+[add]
+Exchange Square
+Centenary Square
+Jemaa el-Fnaa|jemaa el fna
+Place Vendome|vendome

@@ -45,3 +45,9 @@ Meadowlark
 Saiga antelope
 Maned wolf
 Giant anteater
+
+[drop]
+grass klipfish
+
+[add]
+Giant anteater|anteater

@@ -1,6 +1,6 @@
 """Surfaces of the rooms (floors, walls, cloth, metal): Poly Haven scans (CC0) and a few made here from numbers.
 
-  python surfs.py WORK [name ...]      writes assets/rooms/tex/s_<name>.{1024,512,256}.webp, .nr.webp and surfs.json (metres a tile, mean colour)
+  python surfs.py WORK [name ...]      writes assets/rooms/tex/s_<name>.{1024,512,256}.webp, .{512,256}.nr.webp and surfs.json (metres a tile, mean colour)
 
 Colour: sRGB, with its crevices darkened. nr: red, green: normal (y up the wall) · blue: roughness · alpha: 64 + metal * 189.
 A surface's tint in a room is the average colour it should have, so one scan of plaster serves for every painted wall.
@@ -54,10 +54,15 @@ def made():   # name: (metres, colour 0..1 sRGB, height -> normal, roughness, me
     M['quarry'] = (1.2, np.where((d < .0035)[..., None], st(.46 + .08 * f) * [1, .9, .78], np.array([.66, .33, .22]) * k + np.array([.05, .02, 0]) * (rnd(i, 7) - .5)[..., None]), nrm(e * 2.2 + blur(noise(18, 4, 10), 4) * 2, .5) + np.stack([(v - .5) * .035, (rnd(i, 8) - .5) * .035, 0 * g], -1), np.where(d < .0035, .85, .20 + .22 * w + .10 * v), 0)
     M['rug'] = (1.0, st(.55 + .3 * noise(15, 3, 100) + .1 * g), nrm(noise(15, 3, 100), 3), .98, 0); M['corkboard'] = (.6, st(.50 + .35 * noise(16, 4, 40)) * [1, .76, .52], nrm(noise(16, 4, 40), 3), .95, 0)
     return M
+def relief(im, to):
+    # A shiny, nearly smooth surface is kept without loss: packed the usual way its relief is only the packing's own 16-pixel blocks, and chrome showed each one as a tile of a mosaic
+    a = np.asarray(im).copy(); faint = a[..., :2].std((0, 1)).mean() < 5 and a[..., 2].mean() < 150
+    if faint: a[..., 2] = a[..., 2] // 4 * 4 + 2; Image.fromarray(a, 'RGBA').save(to, lossless=True, method=6, exact=True)
+    else: im.save(to, quality=78, method=5, exact=True, alpha_quality=20)
 def save(n, col, nr, sz, tab):
     for s in (1024, 512, 256):
         c = col.resize((s, s), Image.LANCZOS); c.save(f'{OUT}/s_{n}.{s}.webp', quality=80, method=5)
-        nr.resize((s, s), Image.LANCZOS).save(f'{OUT}/s_{n}.{s}.nr.webp', quality=78, method=5, exact=True, alpha_quality=20)
+        if s < 1024: relief(nr.resize((s, s), Image.LANCZOS), f'{OUT}/s_{n}.{s}.nr.webp')   # (rooms.js never asks for more)
     a = (np.asarray(col).astype(float) / 255) ** 2.2; q = np.asarray(nr).astype(float) / 255; tab[n] = [round(float(sz), 3)] + [round(float(v), 4) for v in a.mean((0, 1))] + [round(float(q[..., 2].mean()), 3), round(float((q[..., 3].mean() * 255 - 64) / 189), 2)]
 def ph(n):
     a = PH[n]; j = json.load(open(get(f'https://api.polyhaven.com/files/{a}', f'{WORK}/src/s/{a}.json'))); info = json.load(open(get(f'https://api.polyhaven.com/info/{a}', f'{WORK}/src/s/{a}.info.json')))

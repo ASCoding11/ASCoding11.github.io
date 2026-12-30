@@ -4,16 +4,17 @@ The light is followed about by path (embree): lamps of group A (open, awake) and
 their own picture, so the game can mix them (Q below: samples). Flat things from the kit get a light map, scanned things a colour at each corner, and people and
 loose things a 3D grid; the shiny ones mirror a small picture of the whole room.
 
-<id>.bin: gzip( u32 length + JSON head + the arrays head.a names, each on a multiple of 4 ). js/rooms.js reads it.
+<id>.bin: packs.py writes it (a JSON head and the arrays it names) and js/rooms.js reads it. The arrays:
   S (surfaces), O (lit by the street), K (pictures; P: those lit by the street): 24 bytes a corner: i16x3 position /512 m, u8 layer, u8 glow | i8x3 normal, i8 - | i16x2 uv /1024 | u16x2 light map | u8x3 tint (square root), u8 -
   V (scanned things): 28 bytes: the same 16 (uv: u16x2 of the sheet), u8x4 light A, u8x4 light B (rgb + shared exponent), normal's fourth: daylight 0..127
 """
-import multiprocessing, sys, os, json, gzip, io, math, time, importlib.util
+import multiprocessing, sys, os, io, math, time, importlib.util, packs
 import numpy as np, embreex.rtcore_scene as rs
 from embreex.mesh_construction import TriangleMesh
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit; from kit import *
+from even import even
 OUT = os.path.join(HERE, '../../assets/rooms')
 Q = dict(ts=.075, lamp=14, gather=128, bounce=3, portal=40, vol=512, env=1)
 QUICK = dict(ts=.12, lamp=2, gather=32, bounce=2, portal=10, vol=64, env=1)
@@ -259,7 +260,7 @@ def pack(B):
         w, h = f.lm; s = B.start[id(f)]; x, y = f.at; sl = (slice(y, y + h), slice(x, x + w)); l = B.L[s:s + w * h].reshape(h, w, 7); m[0][sl] = l[..., :3]; m[1][sl] = l[..., 3:6]; m[2][sl] = l[..., 6:]; d = B.D[s:s + w * h]; tx, no = B.ST[s:s + w * h], B.SN[s:s + w * h]; tx = tx - no * (tx * no).sum(1, keepdims=True); tx /= np.maximum(np.linalg.norm(tx, axis=1, keepdims=True), 1e-9); ty = np.cross(no, tx); m[3][sl] = np.stack([(d * tx).sum(1), (d * ty).sum(1), 0 * d[:, 0]], 1).reshape(h, w, 3) * .5 + .5
     head['lmk'] = []
     for i in (0, 1): v = m[i][m[i] > .002]; k = float(np.clip(np.percentile(v, 99.8) if len(v) else 1, .3, 8)); head['lmk'].append(round(k, 3)); m[i] = np.cbrt(m[i].clip(0, k) / k)
-    m[2] = np.sqrt(m[2].clip(0, 1)); r = np.random.default_rng(1).random(m.shape) - .5; im = (m * 255 + r * .8).round().clip(0, 255).astype(np.uint8)
+    m[2] = np.sqrt(m[2].clip(0, 1)); even(m, [(*f.at, *f.lm) for f in B.LF]); r = np.random.default_rng(1).random(m.shape) - .5; im = (m * 255 + r * .8).round().clip(0, 255).astype(np.uint8)
     b = io.BytesIO(); Image.fromarray(im.reshape(-1, B.W, 3)).save(b, 'WEBP', quality=95, method=5, use_sharp_yuv=True); lmw = b.getvalue()
     b = io.BytesIO(); R.sheet.save(b, 'WEBP', quality=86, method=5); shw = b.getvalue(); head['print'] = list(R.sheet.size)
     vol = B.vol; head['vol'] = dict(lo=[round(float(x), 3) for x in B.vlo], hi=[round(float(x), 3) for x in B.vhi], n=[int(x) for x in B.vdim]); mx = float(np.abs(vol).max()); head['vol']['m'] = mx
@@ -280,11 +281,8 @@ def pack(B):
         U = unary_union([c[1].buffer(.3, join_style=2) for c in ce])
         for h in head.get('fronts') or []: c_, s_ = math.cos(h['yaw']), math.sin(h['yaw']); K = lambda x, z: (h['x'] + x * c_ + z * s_, h['z'] - x * s_ + z * c_); U = U.intersection(Polygon([K(-60, .02), K(60, .02), K(60, 90), K(-60, 90)]))
         head['roof'] = dict(y=round(max(c[0] for c in ce) + .3, 3), p=[[[round(x, 2), round(z, 2)] for x, z in list(g.exterior.coords)[:-1]] for g in (U.geoms if hasattr(U, 'geoms') else [U])])
-    head['a'] = []; body = b''
-    for k, a in arr.items():
-        d = a.tobytes(); head['a'].append([k, len(body), len(d)]); body += d + b'\0' * (-len(d) % 4)
-    j = json.dumps(head, separators=(',', ':')).encode(); j += b' ' * (-(len(j) + 4) % 4); raw = len(j).to_bytes(4, 'little') + j + body; z = gzip.compress(raw, 9, mtime=0); os.makedirs(OUT, exist_ok=True); open(f'{OUT}/{R.id}.bin', 'wb').write(z)
-    tri = sum(len(arr[k + 'i']) for k in 'SOPKVD') // 3; print(f"  {R.id}.bin {len(z) / 1024:.0f} KB (light map {len(lmw) // 1024}, pictures {len(shw) // 1024}) · {tri} triangles: " + ' '.join(f"{k} {len(arr[k + 'i']) // 3}" for k in 'SOPKVD') + f" · {len(R.solids)} solids, {len(R.parts) - 1} parts, sheets {head['sheets']}, {len(surf)} surfaces, vol {head['vol']['n']}")
+    os.makedirs(OUT, exist_ok=True); z = packs.write(f'{OUT}/{R.id}.bin', head, {k: a.tobytes() for k, a in arr.items()})
+    tri = sum(len(arr[k + 'i']) for k in 'SOPKVD') // 3; print(f"  {R.id}.bin {z / 1024:.0f} KB (light map {len(lmw) // 1024}, pictures {len(shw) // 1024}) · {tri} triangles: " + ' '.join(f"{k} {len(arr[k + 'i']) // 3}" for k in 'SOPKVD') + f" · {len(R.solids)} solids, {len(R.parts) - 1} parts, sheets {head['sheets']}, {len(surf)} surfaces, vol {head['vol']['n']}")
 def sheet(R):   # the room's own pictures on one sheet, tallest first
     L = sorted(R.prints.items(), key=lambda k: -k[1][1][1]); S = 1024
     if sum(k[1][1][0] * k[1][1][1] for k in L) > 700000: S = 2048

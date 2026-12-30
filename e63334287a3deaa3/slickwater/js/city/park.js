@@ -189,7 +189,7 @@
     G.mesh.visible = any; if (!any) return; var ax = Math.round(cx / 64) * 64, az = Math.round(cz / 64) * 64, c = G.c; G.mesh.position.set(ax, 0, az); G.mesh.updateMatrix(); G.mesh.updateMatrixWorld(true);
     U.uO.value.set(Math.floor((cx - ax) / c) - G.n / 2, Math.floor((cz - az) / c) - G.n / 2, ((ax / c) % 1600 + 1600) % 1600, ((az / c) % 1600 + 1600) % 1600); U.uE.value.x = cx; U.uE.value.y = cz; var p = RP.G && RP.G.player; if (p && p.pos) U.uHero.value.copy(p.pos); else U.uHero.value.y = -99;
   }
-  K.frame = function () { K.work(RP.CityLight && RP.CityLight.now ? 1000 : K.MS); lawnFrame(); };
+  K.frame = function () { if (jobs.length) RP.sys.bit('park', function () { K.work(RP.CityLight && RP.CityLight.now ? 1000 : K.MS); }); lawnFrame(); };
   K.tile = tile; K.drop = drop;
   K.init = function () { lawn(); var C = RP.City; C.on('tile', function (t) { tile(t); K.stale(); }); C.on('drop', drop); C.on('near', near); C.on('far', far); };
 })();

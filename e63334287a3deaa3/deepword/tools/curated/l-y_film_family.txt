@@ -35,6 +35,9 @@ Spy Kids
 Cheaper by the Dozen
 Wonka
 --- 30
+The Grinch
+Harry Potter
+The Greatest Showman
 
 [gem]
 The Borrowers
@@ -43,3 +46,13 @@ The Iron Giant
 Mousehunt
 Ernest & Celestine
 Swallows and Amazons
+
+[add]
+The Grinch|How the Grinch Stole Christmas
+Harry Potter|Harry Potter films
+The Greatest Showman
+Hook
+The Railway Children
+Willy Wonka & the Chocolate Factory|Willy Wonka
+E.T. the Extra-Terrestrial|ET
+Oliver Twist|Oliver

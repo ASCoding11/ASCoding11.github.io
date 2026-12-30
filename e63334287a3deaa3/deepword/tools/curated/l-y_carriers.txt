@@ -39,3 +39,7 @@ Dzo
 Belgian draft
 Moose
 Giant tortoise
+
+[add]
+Dog|guide dog|sheepdog|sheep dog
+Horse|war horse

@@ -35,6 +35,8 @@ Donovan Bailey
 Linford Christie
 Maurice Greene
 --- 30
+Justin Gatlin
+Sally Gunnell
 
 [gem]
 Wyomia Tyus
@@ -44,3 +46,15 @@ Bob Hayes
 Betty Robinson
 Merlene Ottey
 Su Bingtian
+
+[add]
+Justin Gatlin|Gatlin
+Marion Jones
+Daryll Neita|Neita
+Sally Gunnell
+Kriss Akabusi
+Kathy Cook
+Harry Aikines-Aryeetey|Harry Aikines
+Jeremiah Azu
+Louie Hinchliffe
+Amy Hunt

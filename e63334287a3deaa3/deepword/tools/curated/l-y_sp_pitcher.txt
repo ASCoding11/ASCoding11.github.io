@@ -33,6 +33,11 @@ Madison Bumgarner
 Tyler Glasnow
 Andy Pettitte
 Roki Sasaki
+David Price
+--- 30
+Yu Darvish
+Tom Seaver
+Zack Greinke
 
 [gem]
 Walter Johnson
@@ -41,3 +46,11 @@ Fernando Valenzuela
 Hideo Nomo
 Mark Fidrych
 Rollie Fingers
+
+[add]
+Tom Seaver|Seaver
+Zack Greinke|Greinke
+Trevor Bauer
+David Price
+Whitey Ford
+Yu Darvish|Darvish

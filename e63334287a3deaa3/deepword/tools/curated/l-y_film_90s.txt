@@ -35,6 +35,17 @@ The Hunchback of Notre Dame
 Home Alone 2: Lost in New York
 Cool Runnings
 --- 30
+The Matrix
+Pretty Woman
+Pulp Fiction
+Ghost
+Speed
+Scream
+Fight Club
+The Shawshank Redemption
+Saving Private Ryan
+Schindler's List
+Goodfellas
 
 [gem]
 The Iron Giant
@@ -43,3 +54,25 @@ October Sky
 The Rocketeer
 FernGully: The Last Rainforest
 My Girl
+
+[add]
+The Matrix|Matrix
+Pulp Fiction
+The Full Monty|Full Monty
+Trainspotting
+Braveheart
+Pretty Woman
+Ghost
+Saving Private Ryan
+Schindler's List
+Ace Ventura: Pet Detective|Ace Ventura
+Speed
+American Pie
+Fight Club
+Se7en|Seven
+The Shawshank Redemption|Shawshank Redemption|Shawshank
+Goodfellas
+Terminator 2: Judgment Day|Terminator 2
+Shakespeare in Love
+Scream
+Good Will Hunting

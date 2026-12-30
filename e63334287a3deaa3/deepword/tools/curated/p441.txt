@@ -33,6 +33,8 @@ topsoil
 oceanic crust
 continental crust
 subsoil
+Strata
+Cloud layer
 
 [lure]
 # The "clever" picks lots of people reach for: the soft layer the plates ride on and three of the "spheres".
@@ -52,9 +54,83 @@ heaviside layer
 regolith
 humus
 
-[deep]
-
 [add]
+F layer
+F1 layer
+F2 layer
+E layer|kennelly heaviside layer
+Sporadic E layer|sporadic e
+Van Allen belts|van allen radiation belt|radiation belts
+Inner Van Allen belt
+Outer Van Allen belt
+Ozonosphere
+Magnetopause
+Magnetosheath
+Bow shock
+Magnetotail
+Plasmapause
+Boundary layer|atmospheric boundary layer
+Free troposphere|free atmosphere
+Inversion layer|temperature inversion
+Marine layer
+Saharan air layer
+Mixed layer
+Residual layer
+Nocturnal boundary layer
+Surface layer
+Ekman layer
+Junge layer|stratospheric aerosol layer
+Airglow layer
+Upper atmosphere
+Lower atmosphere
+Middle atmosphere
+Karman line
+Anthroposphere
+Technosphere
+Sial
+Sima
+Barysphere|centrosphere
+Upper crust
+Lower crust
+Middle crust
+Lithospheric mantle
+Sedimentary layer|sedimentary rock layer|sediment layer
+Sediment
+Basement rock|crystalline basement
+Saprolite
+Hardpan
+Caliche
+Clay layer|clay
+Leaf litter|litter layer|O horizon
+A horizon
+B horizon
+C horizon
+R horizon
+Water table
+Groundwater
+Vadose zone|unsaturated zone
+Phreatic zone|saturated zone
+Capillary fringe
+Sea ice
+Core mantle boundary
+Inner core boundary
+Ultra low velocity zone
+410 km discontinuity
+660 km discontinuity
+Repetti discontinuity
+Thermocline
+Halocline
+Pycnocline
+Sunlight zone|epipelagic zone
+Twilight zone|mesopelagic zone
+Midnight zone|bathypelagic zone
+Abyssal zone|abyssopelagic zone
+Hadal zone|hadopelagic zone
+Ocean floor|seabed
+Iridium layer|K Pg boundary
+Noctilucent cloud layer|polar mesospheric clouds
+Protonosphere
+Loess
 # ---- more spellings for answers the list already has
 crust|earths crust|the crust|outer crust|krust|crust layer|surface|earths surface
 mantle|earths mantle|mantel|the mantle|mantle layer|mantal
@@ -97,7 +173,7 @@ Conrad discontinuity|conrad boundary
 Innermost inner core|inner inner core|innermost core
 Low-velocity zone|low velocity zone|lvz
 Mesospheric mantle|mesosphere of the mantle
-Strata|stratum|rock strata|rock layers|sedimentary layers|sediment|sedimentary rock|sedimentary layer|layers of rock
+Strata|stratum|rock strata|rock layers|sediment|sedimentary rock|sedimentary layer|layers of rock
 Aquifer|aquifers|groundwater layer|water bearing rock
 Permafrost|permafrost layer|frozen ground|active layer
 # ---- the layers of soil
@@ -110,7 +186,7 @@ Pedosphere|soil sphere|pedosfere
 Thermopause|thermo pause
 Exobase|exopause|critical level
 Turbopause|homopause
-Homosphere|homosfere
+Homosphere|homosfere|turbosphere
 Heterosphere|heterosfere
 Planetary boundary layer|boundary layer|atmospheric boundary layer|pbl|surface layer|friction layer
 Heaviside layer|kennelly heaviside layer|e layer|e region|kennelly heaviside|heavyside layer
@@ -121,8 +197,21 @@ Sodium layer|mesospheric sodium layer
 Geocorona|geo corona
 Chemosphere|chemosfere
 Neutrosphere
-
-[drop]
+Cloud layer|clouds|cloud cover
+Peat|peat layer
+Noosphere
+Solum
+atmosphere|sky|the sky|air
+crust|ground|the ground|land
+hydrosphere|sea|the sea|water
+bedrock|rock|rocks
+inner core|middle core|center core|inside core
+mantle|middle mantle
+stratosphere|stratisphere|stratusphere
+troposphere|trophosphere|tropisphere
+thermosphere|thermisphere
+core|coar
+oceanic crust|oshianic crust
 
 [show]
 moho|Moho

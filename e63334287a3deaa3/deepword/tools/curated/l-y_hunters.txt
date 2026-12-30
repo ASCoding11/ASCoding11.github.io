@@ -33,6 +33,9 @@ Panther
 Komodo dragon
 Praying mantis
 Lynx
+Frog
+--- 30
+T rex
 
 [gem]
 Fossa
@@ -43,3 +46,10 @@ Stoat
 Harpy eagle
 African wild dog
 Caracal
+
+[add]
+Frog
+Toad
+Meerkat
+T rex|t-rex
+Ladybug|Ladybird

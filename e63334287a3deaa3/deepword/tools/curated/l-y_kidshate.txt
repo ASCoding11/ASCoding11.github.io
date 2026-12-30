@@ -45,3 +45,22 @@ blue cheese
 parsnips
 turnips
 rutabaga
+
+[add]
+Kidneys|kidney
+Oily fish
+Seafood
+Cheese
+Porridge
+Rice pudding
+Semolina
+Tapioca
+Gristle|fat|fatty meat
+Baked beans
+Broad beans|broad bean
+Banana|bananas
+Custard|skin on custard
+Sauce|sauces
+Pâté|pate
+vegetables|greens|veg
+corn|sweetcorn

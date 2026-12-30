@@ -95,6 +95,8 @@ sable
 human
 bongo
 nyala
+hound
+swine
 
 [gem]
 # India's whistling wild dog, the night bird that looks like a broken branch, the steppe antelope with the
@@ -108,3 +110,20 @@ indri
 saola
 kiang
 hinny
+
+[drop]
+cheetah
+cougar
+orca
+ganges river dolphin
+v pug
+tyrannosaurus rex
+frog
+parrot
+moth
+pigeon
+toucan
+mullet
+thrips
+gibbon
+grub

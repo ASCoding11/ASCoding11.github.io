@@ -117,6 +117,7 @@ unchanged.
 
 **Storage:** localStorage `ebbwork:v1` only: `{v, coins, gear, load, jobs: {<id>: {stars, best, n, seen}}, set:
 {sens, vol, q, inv}, tut}`; keep `v: 1` and these names working if you change it. Nothing is sent anywhere.
+A part of the save that can't be read goes back to how a new player has it as the game opens, and the rest stays.
 
 **Drawing:** the ground and the water are each one mesh with a vertex at every cell centre. The ground
 (`terrainMat`) is three's own lit material with our patterns added in `onBeforeCompile` (grain, paving joints, and
@@ -146,41 +147,70 @@ Splashes, rings, drops and the pale flecks that ride the current are small pools
 `fleckSpawn`). The scene is drawn once more upside down into a picture (`renderReflection`) so the water mirrors the
 buildings and sky: half the screen's resolution every frame on High, a third of it (at least 256 × 160) every other
 frame on Low; the sun's disc is left out of that pass (`uNoSun`) because a mirrored sun clipped to white blotches,
-and the water adds its own sharp sun glint instead. On Low the water also skips its two finest pattern layers, the
-silt layer and two of the four ripple reads (`uHi`). Low gets it too because without it the water did not read as
-water on a phone. The walls' materials carry one clipping plane all the time (it only bites during the mirror pass),
-because switching the renderer's planes on and off each frame made three re-check every material. Graphics: Phones
-ask for a pixel ratio of up to 2 on any setting, so that `../autores.js`, which can halve it, never takes them under 1.
-Auto starts High on computers and Low on touch screens and Chromebooks, and steps down to Low for the rest of the
-visit if frames stay under about 34 a second for nine seconds, after `../autores.js` has had its chance to lower the
-resolution (`quality`, `autoLow`); it never steps back up by itself. On Low there is one more step for slow phones:
-if frames stay under about 27 a second for nine seconds, the mirror pass is switched off for the visit (`mirrorOff`)
-and the water shows the sky only.
+and the water adds its own sharp sun glint instead. That picture is skipped when no water is in view, and on High
+only the part of it the water can show is drawn (`mirrorArea`, from the wet stretch of each row of the site, with a
+margin for the waves; if the water shader ever reads further than 0.12 of the picture to the side, widen it there).
+On Low the water also skips its two finest pattern layers, the silt layer and two of the four ripple reads (`uHi`).
+Low gets it too because without it the water did not read as water on a phone. The walls' materials carry one
+clipping plane all the time (it only bites during the mirror pass), because switching the renderer's planes on and
+off each frame made three re-check every material. Graphics: Phones ask for a pixel ratio of up to 2 on any setting,
+so that `../autores.js`, which can halve it, never takes them under 1. Auto starts High on computers and Low on
+touch screens and Chromebooks, and steps down to Low for the rest of the visit if frames stay under about 34 a
+second for nine seconds, after `../autores.js` has had its chance to lower the resolution (`quality`, `autoLow`); it
+never steps back up by itself. On Low there is one more step for slow phones: if frames stay under about 27 a second
+for nine seconds, the mirror pass is switched off for the visit (`mirrorOff`) and the water shows the sky only.
+
+**What keeps it fast (Dec 2026).** The biggest waste in a picture was the sky, painted over the whole screen
+and then covered up. So:
+
+- The sky is drawn after every solid thing (`renderOrder` 10, a story's own sky 11) and pushed to the far end in its
+  shader (`.xyww`), so it only costs where it shows. Hands come first (-5), then walls (0), then the ground (5). A new
+  sky dome needs the same two things.
+- Behind a panel nothing moves, so one picture is drawn and then none until the panel closes (`still` in `frame`).
+  Anything that changes what is seen behind an open panel must set `still=false`.
+- While the title is up, `getReady` gets the site that Start opens ready a few milliseconds at a time: the graphics
+  card's programs, the site, the rake, the surface pictures and one dot of a first picture, then the other tools.
+  `enter()` uses it if it is still the right one (`siteKey`) and otherwise builds the site itself. What is not ready
+  yet is done in short pieces behind a plain cover (`#cover`, `getting`), and no time passes in the game until the
+  cover goes (`__ew.covered`). `__ew.world` is there straight after `start(id)`; reading `__ew.lv` or calling `ff()`
+  finishes the site at once. Some places change their light in their first moment (Canal Street Station), which takes
+  other programs: `fresh` waits for those behind the cover too.
+- Nothing in getting ready may use `Math.random`. A site depends only on its own seed, so building it early changes
+  nothing a player meets.
+- The nine tools are made when first wanted (`need`, `ahead` in `hands.js`), not all at the start.
+- In a `Batch`, corners that triangles share are stored once: `i` holds three point numbers for each triangle, so code
+  that pushes its own points must push their numbers into `i` too.
+- Debris that lies still, words on screen that have not changed and sound levels that have not moved are left alone.
+- three only checks the programs for errors on localhost, because asking makes the page wait for each one in turn.
+
+`core.js` was not touched: old and new were run side by side in all 19 places with the same moves and gave the same
+water, drains, debris and player position at every sample.
 
 **Models and surfaces (rebuilt Dec 2026):** scripts load in the order three.js, `../autores.js`, `../modelkit.js`
 and `../carkit.js` (the site's shared model makers), `core.js`, `surfaces.js`, `kit.js`, `things.js`, `hands.js`,
 `models.js`, the stories, `game.js`. `surfaces.js` (`EWSurf`) draws 20 close-up pictures in code on the graphics
-card when the page opens (`LAY`: brick, board, timber, slate, paint, render, grass, stone, soil, road, gravel, sand,
-snow, metal, rubble, bark, cloth, cobble, cloud, tile), each with its bumps and how shiny it is, kept as the layers
-of one texture array, so one material (`skin`) covers every wall and prop and a whole place still costs few draw
-calls. Each point of a model says which picture it wants (`aL`), its colour tints the picture, and walls darken
-towards the ground and by the water line. The ground has a material of its own (`earth`), which mixes the pictures
-where two kinds of ground meet; leaves (`leaf`) are cards with see-through edges that sway; and window glass
-(`pane`) is one flat face with a room worked out behind it in the shader: curtains, a picture on the wall, or, for a
-shop, shelves of what it sells (the kind number: 0 a home, 0.33 a launderette, 0.42 loaves, 0.46 fruit, 0.50 mixed
-goods, 0.54 a cafe, 0.58 clothes, 0.62 tins, 0.66 books, 1 a bare room), with how lit it is beside it. `kit.js`
-(`EWKit`) is the shape maker: `Batch` puts rounded boxes, pipes, turned shapes, plates and leaf clumps into merged
-meshes (brick, wood, roof, plain, glass, win, leaf), and `K.hi` says whether to use the fuller shapes. `things.js`
-(`EWThings`) draws each kind of block a map declares (`thing()`: houses with sash windows, sills, gutters and
-chimneys, the Pell Street shop fronts, fences, hedges, sheds, bins, the van and cars from `../carkit.js`),
-decorations (`deco()`), and the pumps, generator, sandbags and drain grates. `hands.js` makes the gloved hands and
-all nine tools with real grips, and `models.js` puts a place together (`level`), draws leaves and litter as
-instanced meshes, and rebuilds the things the player puts down together when they change (`EWLook.dyn`). None of it
-touches `core.js`: depths, ground, barriers and solid cells were compared with the old version in all 19 places
-after using every tool and are the same. High draws 50,000 to 215,000 triangles in 11 to 37 draw calls; Low uses the
-plainer shapes, half-size pictures and no bumps (45,000 to 80,000). The Low or High shapes are chosen when a job
-starts, so a change in the pause menu shows fully from the next job. To check a change, look at `yard`, `street`,
-`quay`, `chapel`, `arches`, `metro` and `pumphouse` on both settings.
+card, one at a time while the title is up (`EWSurf.work`; `finish` draws the rest at once) (`LAY`: brick, board,
+timber, slate, paint, render, grass, stone, soil, road, gravel, sand, snow, metal, rubble, bark, cloth, cobble,
+cloud, tile), each with its bumps and how shiny it is, kept as the layers of one texture array, so one material
+(`skin`) covers every wall and prop and a whole place still costs few draw calls. Each point of a model says which
+picture it wants (`aL`), its colour tints the picture, and walls darken towards the ground and by the water line.
+The ground has a material of its own (`earth`), which mixes the pictures where two kinds of ground meet; leaves
+(`leaf`) are cards with see-through edges that sway; and window glass (`pane`) is one flat face with a room worked
+out behind it in the shader: curtains, a picture on the wall, or, for a shop, shelves of what it sells (the kind
+number: 0 a home, 0.33 a launderette, 0.42 loaves, 0.46 fruit, 0.50 mixed goods, 0.54 a cafe, 0.58 clothes, 0.62
+tins, 0.66 books, 1 a bare room), with how lit it is beside it. `kit.js` (`EWKit`) is the shape maker: `Batch` puts
+rounded boxes, pipes, turned shapes, plates and leaf clumps into merged meshes (brick, wood, roof, plain, glass,
+win, leaf), and `K.hi` says whether to use the fuller shapes. `things.js` (`EWThings`) draws each kind of block a
+map declares (`thing()`: houses with sash windows, sills, gutters and chimneys, the Pell Street shop fronts, fences,
+hedges, sheds, bins, the van and cars from `../carkit.js`), decorations (`deco()`), and the pumps, generator,
+sandbags and drain grates. `hands.js` makes the gloved hands and all nine tools with real grips, and `models.js`
+puts a place together (`level`), draws leaves and litter as instanced meshes, and rebuilds the things the player
+puts down together when they change (`EWLook.dyn`). None of it touches `core.js`: depths, ground, barriers and solid
+cells were compared with the old version in all 19 places after using every tool and are the same. High draws 50,000
+to 215,000 triangles in 11 to 37 draw calls; Low uses the plainer shapes, half-size pictures and no bumps (45,000 to
+80,000). The Low or High shapes are chosen when a job starts, so a change in the pause menu shows fully from the
+next job. To check a change, look at `yard`, `street`, `quay`, `chapel`, `arches`, `metro` and `pumphouse` on both
+settings.
 
 **Sound** is all made in the page with the Web Audio API (`sfx`, `audioTick`): steps and wading, splashes, raking,
 digging, a gulp when a drain runs shallow, the pump's hum, and a lapping that fades as the place dries.
@@ -190,6 +220,16 @@ in `#touch`, with Alt (only for tools that have a second use), Do (when you face
 (sandbags) appearing when they apply, all shown only on touch screens; the tool bar moves to the top there. A slow
 frame is caught up rather than played in slow motion: up to a quarter of a second, as up to eight water steps and
 the walking split into 40 ms pieces.
+
+**Controls.** Controllers go through [controls.js](../site/controls.md) (`PAD` in `game.js`, read at the top of every
+frame): the left stick walks and the right stick looks, RT uses the tool, LT is Alt, X is E, A jumps, B crouches, LS
+runs until the stick is let go, LB and RB change tool, up turns the sandbags, Y scans, View opens the journal. Tool tips
+and guide lines are written once for keys (`tip`, `t`) and once for touch (`ttip`, `tt`); with a controller the touch
+words are used and `padWords()` swaps Use and Alt for the player's own button names (`{rb}` in a line is the next-tool
+button; a guide step can also have its own `tp`). `api.touch` is true for both, so a story's own lines never name a key
+to someone without one. Held keys let go through `Controls.letGo`, and leaving the page pauses on computers. The thumb on
+Use can slide to look. `useTouch()` goes to the touch layout on any tap and back to the keys as soon as W, A, S or D is
+pressed. Test: `node _tests/controls.mjs ebbwork`.
 
 **Tests:** `window.__ew` (the world, the player, `start(id)`, `ff(seconds)` to run the water ahead, `use()`,
 `select()`) is for tests and tuning from the console. To check a changed map can still be finished, load `core.js`
@@ -388,8 +428,8 @@ windows; one draw call each) that `thawLook` turns into meshes; the snow on the 
 and redrawn as it melts or is shovelled; the fells round each job are `fellsAround`. Lights and skies are `EWEnvs`
 `thaw_grey`, `thaw_bright`, `thaw_sleet`, `thaw_night` and `thaw_moon`. Sounds are made in code (`EWSfx`:
 `thaw_chip`, `thaw_crack`, `thaw_scrape`, `thaw_thump`, `thaw_drip`, `thaw_creak`, `thaw_boom`, `thaw_surge`). The
-Spanish for every line a player reads is in `BackRoomLang.add` at the end of the file; place and job names and the
-signs painted in the world stay English.
+Spanish for every line a player reads is in `BackRoomLang.add` at the end of the file; place and job names stay
+English.
 
 **For a later editor:** Job ids, the story id and the order of `JOBS` are saved progress: never rename or reorder.
 Changing a job's water (snow amounts, `k`, drain rates, `at` times) changes its finish time: rerun a node bot (see
@@ -458,8 +498,8 @@ kinds in `EWLook.kind` (`night_conc`, `night_brick`, `night_col`, `night_car`, a
 draws itself), debris kinds 7 (bottles, `CLOGW` 1.2) and 8 (bags, `CLOGW` 2.0), and tool models for the lifter and
 the bungs.
 
-**Spanish** is at the end of the file (`BackRoomLang.add`); place names and the signs painted in the world stay in
-English. **Tests:** every rule uses the world's clock and `w.rand()`, never `Math.random`, so a node bot plays the
+**Spanish** is at the end of the file (`BackRoomLang.add`); place names stay in English. The signs on walls and
+over the shops go through `opt.T` in `models.js` when a job is built, so give a new sign its Spanish there too (the chapters paint some of their own: `say` in `stories/night.js`, `opt.T` in `stories/thaw.js` and `tr` in `stories/tide.js`). **Tests:** every rule uses the world's clock and `w.rand()`, never `Math.random`, so a node bot plays the
 same jobs; `EWTools.night_bung.set` and `.near` are exported for it.
 
 **Looks:** `locker.js` draws the game's 46 looks (`shop/catalog/ebbwork.js`): 10 pumps (held, put down and out on
@@ -479,3 +519,9 @@ boots are one smooth skin from `hands.js` (`EWHands.skin`, `limb`, `lump`), and 
 clothes printed from one 1024 × 1024 picture per outfit (`cloth`: a strip each for body, arm, leg and what goes over
 them, drawn in metres), laid on by a second set of picture coordinates (`uv1`) because `MK.join` keeps none. Skirts,
 aprons and the cape are cut short on the sitting one.
+
+**Phones (December 2026):** upright, the prompt ("Hold Do: shut the tap") sits above the crosshair and the instruction box
+below it, so neither can cover the other. With no tool in hand (the depot) Use does what Do does, or says to walk up to the
+job board. The yard's bucket step changes to "Tip it out by the drain" once the bucket is full. On touch every card's
+buttons (`.card>.row.end`) stay at the bottom of the screen while the card scrolls, the pause menu is in two columns
+sideways, and the tool buttons drop their keyboard numbers. All of it hangs on `body.touch`.

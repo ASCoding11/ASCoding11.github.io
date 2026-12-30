@@ -45,3 +45,105 @@ Giraffe
 Lizard
 Toucan
 Swordfish
+
+[add]
+Hare|lepus
+Phoenix
+Pegasus|winged horse
+Sea monster|cetus
+Great dog|big dog|canis major|dog star|sirius|greater dog
+Great bear|big bear|ursa major
+Owl|noctua
+Reindeer|rangifer
+Rooster|gallus
+Tiger|white tiger
+Azure dragon
+Black tortoise
+Vermilion bird
+Ham|ham the chimp
+Enos
+Belka
+Strelka
+Able|miss able
+Baker|miss baker
+Albert II|albert
+Gordo
+Arabella
+Anita
+Bonny
+Abrek
+Dezik
+Tsygan
+Zvezdochka
+Chernushka
+Pchyolka
+Mushka
+Veterok
+Ugolyok
+Marfusha
+Nadezhda
+Pocket mouse|pocket mice
+Gerbil
+Wasp|parasitic wasp
+Painted lady|painted lady butterfly
+Moon jellyfish
+Monkey head nebula
+Turtle nebula
+Dolphin nebula|dolphin head nebula
+Lion nebula
+Fishhead nebula
+Red spider nebula
+Flying bat nebula
+Fox fur nebula
+Beehive cluster
+Butterfly cluster
+Owl cluster
+Whale galaxy
+Mice galaxies
+Dragonfly 44
+Black widow pulsar|black widow
+Dolphinfish|mahi mahi|dolphin fish
+Guppy
+Ladybug|ladybird|lady bug
+Aphid
+Hornet|oriental hornet
+Emu|emu in the sky
+Llama
+Rotifer
+Nefertiti
+Sam|sam the monkey
+Hector|hector the rat
+Insect|bug
+Mouse|mice
+Roundworm|worm
+Brine shrimp|sea monkey|shrimp
+Oyster toadfish|toadfish
+Rhesus monkey|macaque
+Bird of paradise|bird
+Wild duck cluster|duck
+Swordtail|swordtail fish
+Butterfly|caterpillar
+Golden orb weaver|golden orb spider
+Russian tortoise|horsefield tortoise
+Beetle|flour beetle
+Centaur|sagittarius
+Dog|stray dog
+Chimpanzee|ape
+Water flea|daphnia
+Tardigrade|moss piglet
+Snake|serpent
+Monkey|monkie
+Bear|bare
+Lion|lyon
+Mouse|mous
+Crab|krab
+Fish|fihs
+Goat|gote|gaot
+Cat|kat
+Horse|hors
+Rabbit|wabbit
+Frog|forg
+Snake|snak
+Swan|swon
+Eagle|egal|eagal|egle
+Wolf|wofl

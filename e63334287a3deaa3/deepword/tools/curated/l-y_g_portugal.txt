@@ -34,3 +34,8 @@ Elvas
 Sagres
 Viana do Castelo
 Monsaraz
+
+[add]
+Vale do Lobo
+Vila Nova de Gaia|Gaia
+Angra do Heroísmo|Angra

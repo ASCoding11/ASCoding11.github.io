@@ -40,7 +40,7 @@
           return mm.saw >= 3 && mm.said.ring2 && !T.busy(0);
         } },
 
-      { id: 'plan', text: 'Choose how, and who comes', at: null, checkpoint: true,
+      { id: 'plan', text: 'Choose how, and who comes', film: ['mara'], at: null, checkpoint: true,
         enter: function (mm) { out(mm); T.hush(); K.fade(function () { K.be('jonah', K.spot('park.table', 'bryantPark', 0, 6)); K.person(mm, 'mara', K.spot('park.chair', 'bryantPark', 1.4, 6)); K.lock(true); K.say(mm, 'plan', { do: DO, then: function () { K.say(mm, 'friend', { do: DO, then: function () { mm.set = true; } }); } }); }); },
         check: function (mm) { if (!mm.set) return false; K.lock(false); flags(mm); return true; } },
 
@@ -95,8 +95,8 @@
           p.pos.y = step(0).y; p.pos.x = step(0).x; if (o && !(o.path && o.path.length)) K.face(o, step(333.4)); if (!mm.ate) return false; if (p.actor && p.actor.act) p.actor.act(null, { fade: 0 }); K.lock(false); return true;
         } },
 
-      { id: 'end', text: '',
-        enter: function (mm) { out(mm); K.room('garage', function () { var v = K.car0(); if (v) K.halt(v); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('loanback'); if (mm.freed) T.save('pikefree'); } }); },
+      { id: 'end', text: '', film: ['odell', 'mara', 'nell'],
+        enter: function (mm) { out(mm); K.room('garage', function () { var v = K.car0(); if (v) K.halt(v); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('loanback'); if (mm.freed) T.save('pikefree'); } }); }); },
         check: function (mm) { return mm.over; } }
     ],
     reward: function (mm) { return Math.max(5000, mm.take); },

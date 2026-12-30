@@ -43,3 +43,11 @@ Coati
 Margay
 Binturong
 Pine marten
+
+[add]
+Ape|apes
+Treecreeper|tree creeper
+Parrot
+Mountain lion|puma
+Hyrax|rock hyrax
+Cat|kitten

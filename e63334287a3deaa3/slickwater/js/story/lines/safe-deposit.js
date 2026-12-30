@@ -343,6 +343,8 @@ jonah: Nice straight road, that was, too.
   > Esa también era una linda recta.
 
 == told story
+! Mara holds the guards off with a fire extinguisher. Jonah came back for her.
+  > Mara detiene a los guardias con un extintor. Jonah volvió por ella.
 mara: Nobody come any closer! It's loaded!
   > ¡Que nadie se acerque! ¡Está cargado!
 guard: It's a fire extinguisher!

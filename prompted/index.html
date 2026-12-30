@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Prompted – Free Supplemental Essay Tracker for College Applications</title>
-<meta name="description" content="Prompted keeps every college's supplemental essay prompts, word limits, drafts and deadlines in one place, and shows you which prompts overlap so you can reuse your best writing. Free, and it runs entirely in your browser.">
+<meta name="theme-color" content="#0A0808">
+<title>Prompted – Free College Supplemental Essay Tracker</title>
+<meta name="description" content="Free essay tracker for college applications: every supplemental prompt, word limit, draft and deadline in one place, and which prompts you can reuse.">
 <link rel="canonical" href="https://ascoding11.github.io/prompted/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -30,54 +31,56 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, in grey (data-look="project" above; see README) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
+<script src="/stage/theme.js?v=20261230b"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="/stage/site.css?v=20261230b">
+<link rel="stylesheet" href="/stage/pages.css?v=20261230b"> <!-- the home page's look, in grey (data-look="project" above; see README) -->
 <style>
 :root{
   --c0:#2563A8;--c1:#B4531B;--c2:#7A3FA0;--c3:#0F7A6E;--c4:#A8325A;--c5:#5F6E0E;--c6:#8A5A00;--c7:#3F51B5;
   --warn:#9A5B00; --warn-bg:#FFF4DE; --track:#E3E8E1;
 }
 /* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
-:root:not([data-theme="light"]){
+@media screen{:root:not([data-theme="light"]){
   --c0:#6FA8E8;--c1:#F0995E;--c2:#C094E0;--c3:#4CC7B5;--c4:#EE7FA3;--c5:#B8C95A;--c6:#E2B048;--c7:#8E9BEA;
   --warn:#F2B35B; --warn-bg:#2E2618; --track:#353940;
-}
+}}
 button{font:inherit;color:inherit}
 button.btn{cursor:pointer;color:var(--ink)}
 button.btn.primary{color:var(--accent-ink)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
-.btn.ghost{background:none;border-color:transparent}
-.btn.ghost:hover{border-color:var(--line)}
-.btn.danger:hover{border-color:var(--down);color:var(--down)}
+@media (pointer:coarse){.btn.sm{min-height:44px}}
+.btn.ghost{background:none}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--panel-2)}}
+@media (hover:hover) and (pointer:fine){.btn.danger:hover{color:var(--down)}}
 .btn:disabled{opacity:.5;cursor:default}
 .muted{color:var(--ink-2)}
 .mono{font-family:var(--mono)}
 .hide{display:none!important}
 
 #heroActs{margin-top:20px}
+.hero-restore{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:14px;font-size:14px;color:var(--ink-2)}
 /* once there are schools the page is a tool, not an introduction: the header shrinks and the overview comes up */
 body.in-use header .kicker,body.in-use header .intro{display:none}
 body.in-use header{padding-top:20px;padding-bottom:20px}
-body.in-use header h1{font-size:clamp(34px,4.6vw,48px);margin:0}
+body.in-use header h1{font-size:clamp(30px,3.4vw,42px);margin:0}
 body.in-use #secOverview{padding-top:24px}
-.banner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--warn-bg);border-radius:var(--r-card);padding:14px 18px;margin-bottom:16px;font-size:15px}
 #app{display:flex;flex-direction:column}
-.pr-sec{padding-top:40px}
+.pr-sec{padding-top:56px}
 .pr-sec>h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .pr-sec>h2 .sub{font-family:var(--body);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-2)}
 .pr-sec>h2 .end{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .pr-sec>h2 .btn{font-family:var(--body);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
-.card h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.card{background:var(--panel);border-radius:var(--r-big);padding:clamp(18px,2.6vw,30px);min-width:0}
+.card h3{font-weight:680;font-size:20px;line-height:1.2;letter-spacing:-.025em;margin:0 0 6px}
 .card p{margin:0 0 12px;color:var(--ink-2)}
 .card p:last-child{margin-bottom:0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 @media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
 
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
-input[type=text],input[type=url],input[type=date],input[type=number],select,textarea{font:inherit;font-size:15px;font-weight:400;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);min-height:40px;min-width:0;width:100%}
+input[type=text],input[type=url],input[type=date],input[type=number],select,textarea{font:inherit;font-size:15px;font-weight:400;background:var(--panel-2);border:1px solid transparent;border-radius:var(--r-field);padding:9px 13px;color:var(--ink);min-height:44px;min-width:0;width:100%}
 textarea{resize:vertical;line-height:1.55}
 /* iPhones zoom the page in when a box's text is under 16px */
 @media (pointer:coarse){input[type=text],input[type=url],input[type=date],input[type=number],select,textarea,.tools select,.found textarea,.found .row select,.found .row input,.lib-o select,#edPrompt{font-size:16px}}
@@ -85,19 +88,22 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 .row>*{flex:1 1 140px}
 .row>.btn{flex:0 0 auto}
-.msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line)}
-.msg.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--ink)}
+.msg{margin-top:12px;font-size:14px;padding:12px 16px;border-radius:var(--r-field);background:var(--panel-2)}
+.msg.warn{background:var(--warn-bg);color:var(--ink)}
 .msg:empty{display:none}
-.chip{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--ink-2);white-space:nowrap}
+#dsHint{margin-top:0}
+#dsHint .btn{display:block;margin-top:8px}
+#hOverview:focus{outline:0}
+.chip{display:inline-block;font-size:12.5px;font-weight:550;background:var(--panel-2);border:1px solid transparent;border-radius:999px;padding:2px 11px;color:var(--ink-2);white-space:nowrap}
 .chip.acc{color:var(--accent);border-color:var(--accent)}
 .chip.warn{color:var(--warn);border-color:var(--warn)}
 .chip.bad{color:var(--down);border-color:var(--down)}
 .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;display:inline-block}
-.x{width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:none;cursor:pointer;color:var(--ink-2);font-size:20px;line-height:1;flex:0 0 auto}
-.x:hover{border-color:var(--line);color:var(--ink)}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--ink-2);font-size:20px;line-height:1;flex:0 0 auto}
+@media (hover:hover) and (pointer:fine){.x:hover{background:var(--panel-2);color:var(--ink)}}
 
 /* status pills */
-.st{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink-2)}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex:0 0 auto}
 .st.brainstorm{color:var(--c6)} .st.brainstorm::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .st.draft{color:var(--c0)} .st.draft::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
@@ -113,9 +119,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
 @media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
-.stat .k{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.stat .v{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.03em}
+.stat{background:var(--panel);border-radius:var(--r-card);padding:18px 20px;min-width:0}
+.stat .k{font-size:13px;font-weight:550;color:var(--ink-2)}
+.stat .v{font-stretch:125%;font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.03em}
 .stat .v small{font-size:20px;color:var(--ink-2)}
 .stat .s{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:820px){.stat .s{white-space:normal}.stat .v{font-size:clamp(26px,7.6vw,34px)}}
@@ -126,8 +132,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .ul>li{border-bottom:1px solid var(--line)}
 .ul>li:last-child{border-bottom:0}
 .erow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 4px;cursor:pointer;color:var(--ink);border-radius:8px}
-.erow:hover{background:var(--panel-2)}
-.erow .p{font-size:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (hover:hover) and (pointer:fine){.erow:hover{background:var(--panel-2)}}
+.erow .p{font-size:15px;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .erow .meta{grid-column:2/4;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink-2)}
 .erow .cnt{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;text-align:right}
 .erow .meter{width:90px}
@@ -140,32 +146,32 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 
 /* schools */
 .schools{display:flex;flex-direction:column;gap:18px}
-.school{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;border-left:5px solid var(--sc,var(--accent))}
+.school{background:var(--panel);border-radius:var(--r-big);overflow:hidden;border-left:5px solid var(--sc,var(--accent))}
 .school.done{opacity:.72}
 .school-h{display:flex;gap:12px 18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:18px 20px 12px}
-.school-h h3{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}
+.school-h h3{font-stretch:125%;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}
 .school-h .sub{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--ink-2)}
 .school-h .sub a{color:var(--accent)}
 .school-h .acts{display:flex;gap:6px;flex-wrap:wrap}
-.school .prog{display:flex;align-items:center;gap:10px;padding:0 20px 12px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.school .prog{display:flex;align-items:center;gap:10px;padding:0 20px 12px;font-size:13px;color:var(--ink-2)}
 .school .prog .meter{flex:1}
-.fold{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:-6px -8px -6px 0;padding:0 8px;border:0;border-radius:8px;background:none;cursor:pointer;color:var(--ink);font-family:var(--body);font-size:14px;font-weight:600}
-.fold:hover{background:var(--panel-2)}
+.fold{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:-6px -8px -6px 0;padding:0 8px;border:0;border-radius:999px;background:none;cursor:pointer;color:var(--ink);font-family:var(--body);font-size:14px;font-weight:600}
+@media (hover:hover) and (pointer:fine){.fold:hover{background:var(--panel-2)}}
 .fold svg{transition:transform .18s ease}
 .fold[aria-expanded="true"] svg{transform:rotate(180deg)}
 .school.shut .prog{padding-bottom:18px}
 @media (prefers-reduced-motion:reduce){.fold svg{transition:none}}
 .school .ul{margin:0 16px}
 .school-f{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px 18px}
-.school .notes{margin:0 20px 12px;font-size:14px;color:var(--ink-2);white-space:pre-wrap}
+.school .notes{margin:0 20px 12px;font-size:14px;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* deadlines */
 .dl{list-style:none;margin:0;padding:0}
 .dl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .dl li:first-child{border-top:0;padding-top:0}
-.dl .date{font-family:var(--mono);text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 0;line-height:1.1;background:var(--panel-2)}
-.dl .date b{display:block;font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-.02em}
-.dl .date span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.dl .date{text-align:center;border:1px solid transparent;border-radius:var(--r-field);padding:6px 0;line-height:1.1;background:var(--panel-2)}
+.dl .date b{display:block;font-stretch:125%;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.dl .date span{font-size:12px;font-weight:600;color:var(--ink-2)}
 .dl .date.soon{border-color:var(--warn)} .dl .date.soon b{color:var(--warn)}
 .dl .date.past{border-color:var(--down)} .dl .date.past b{color:var(--down)}
 .dl .who{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -177,20 +183,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 /* reuse */
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 @media (max-width:820px){.groups{grid-template-columns:minmax(0,1fr)}}
-.group .hint{font-size:14px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 10px;color:var(--ink)}
+.group .hint{font-size:14px;background:var(--panel-2);border-radius:var(--r-field);padding:10px 14px;margin:0 0 10px;color:var(--ink)}
 .group .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .group .gh .chip{flex:0 0 auto}
 
 /* dialogs */
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog{border:0;border-radius:var(--r-big);background:var(--panel);color:var(--ink);padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 dialog.narrow{width:min(560px,calc(100vw - 24px))}
-dialog::backdrop{background:rgba(10,11,13,.62)}
+dialog::backdrop{background:rgba(6,4,4,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
-.dlg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.dlg-h h3{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.025em;margin:0}
-.dlg-h .kick{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
-.dlg-b{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
-.dlg-f{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line)}
+.dlg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px 8px}
+.dlg-h h3{font-stretch:125%;font-weight:700;font-size:22px;line-height:1.1;letter-spacing:-.025em;margin:0}
+.dlg-h .kick{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 4px}
+.dlg-b{padding:16px 24px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px}
+.dlg-f{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:14px 24px 20px}
 .dlg-f .left{margin-right:auto}
 @media (max-width:640px){
   dialog,dialog.narrow{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
@@ -201,24 +207,24 @@ dialog::backdrop{background:rgba(10,11,13,.62)}
 /* editor */
 #edPrompt{min-height:64px;font-size:15px;font-weight:500}
 #edText{min-height:300px;font-size:16px;line-height:1.7;padding:14px 16px}
-.count{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.count{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-2)}
 .count .meter{flex:1;height:8px}
 .count b{color:var(--ink);font-weight:600}
 .count.over b{color:var(--down)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools select{width:auto;min-height:36px;font-size:14px;padding:6px 8px;max-width:100%}
-details.box{border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
+details.box{border-radius:var(--r-field);background:var(--panel-2)}
 details.box>summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:14px;list-style-position:inside}
 details.box>div{padding:0 12px 12px}
 .vers{list-style:none;margin:0;padding:0}
 .vers li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .vers li .grow{flex:1;min-width:0}
 .vers li small{color:var(--ink-2);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.saved{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.saved{font-size:12px;color:var(--ink-2)}
 
 /* paste preview */
 .found{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.found li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel-2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px}
+.found li{border-radius:var(--r-field);padding:12px 14px;background:var(--panel-2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px}
 .found li.off{opacity:.5}
 .found input[type=checkbox]{width:20px;height:20px;margin-top:10px;accent-color:var(--accent)}
 .found textarea{min-height:60px;font-size:14px;background:var(--panel)}
@@ -231,24 +237,48 @@ details.box>div{padding:0 12px 12px}
 .lib-list{list-style:none;margin:-14px 0 0;padding:0}
 .lib{border-bottom:1px solid var(--line)}
 .lib-h{display:grid;grid-template-columns:auto 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;cursor:pointer;border-radius:8px}
-.lib-h:hover{background:var(--panel-2)}
+@media (hover:hover) and (pointer:fine){.lib-h:hover{background:var(--panel-2)}}
 .lib-h input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
-.lib .rk{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2)}
+.lib .rk{font-size:12px;font-weight:600;color:var(--ink-2)}
 .lib .nm{min-width:0}
 .lib .nm b{display:block;font-weight:600}
 .lib .nm small{display:block;color:var(--ink-2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lib .ld{font-family:var(--mono);font-size:12px;color:var(--ink-2);text-align:right;white-space:nowrap}
+.lib .ld{font-size:12px;color:var(--ink-2);text-align:right;white-space:nowrap}
 .lib .ld.none{color:var(--up)}
 .lib.on{background:var(--panel-2)}
-.lib.on .lib-h:hover{background:none}
+@media (hover:hover) and (pointer:fine){.lib.on .lib-h:hover{background:none}}
 .lib.added .lib-h{cursor:default;opacity:.55}
 .lib-o{padding:0 6px 12px 36px}
 .lib-o select{background:var(--panel);font-size:14px;min-height:36px;padding:6px 8px}
+@media (max-height:560px){.lib-top{position:static;margin-top:0}}   /* a phone held sideways: stuck to the top it covered the whole list */
 @media (max-width:640px){.lib-top{position:static;margin-top:0}.lib-note{font-size:12px}.lib-h{grid-template-columns:auto 30px minmax(0,1fr)}.lib .ld{grid-column:3;text-align:left;white-space:normal}.lib-o{padding-left:6px}}
-.toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:999px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 dialog[open] .toast{bottom:84px}
-.toast button{background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap}
+.toast button{background:none;border:1px solid currentColor;border-radius:999px;padding:6px 10px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap}
+/* windows and messages come in with a quick fade and rise, and leave at once */
+@media (prefers-reduced-motion:no-preference){
+  dialog,.toast{transition:opacity .15s ease-out,transform .22s cubic-bezier(.16,1,.3,1)}
+  dialog::backdrop{transition:background-color .18s}
+  @starting-style{dialog[open]{opacity:0;transform:translateY(12px)}dialog[open]::backdrop{background-color:transparent}.toast{opacity:0;transform:translateY(12px)}}
+}
 .how{margin-top:0}
+/* 16px, so an iPhone doesn't zoom the page when you tap in to type (last, to win over the sizes above) */
+@media (pointer:coarse){#edPrompt,#edFrom{font-size:16px}}
+/* On paper: the schools, prompts and deadlines, without the buttons. With an essay open, that essay alone and in full. */
+@media print{
+  #secData,#mainBanner,.acts,.how,.x,.fold,.toast,.lib-top,footer{display:none !important}
+  .erow,.stat{break-inside:avoid}
+  .erow .p{display:block; -webkit-line-clamp:none; overflow:visible}
+  .stat .s{white-space:normal; overflow:visible}
+  body:has(dialog[open]) > :not(dialog[open]):not(:has(dialog[open])){display:none !important}
+  dialog[open]{position:static; width:auto; max-width:none; height:auto; max-height:none; margin:0; padding:0; border:0; box-shadow:none; overflow:visible}
+  dialog[open] *{max-height:none}
+  dialog[open] .tools{display:none !important}
+  dialog[open] textarea{field-sizing:content; height:auto !important; min-height:0; border:0; padding:0; resize:none; overflow:visible}
+  .onpaper{display:block; white-space:pre-wrap; overflow-wrap:anywhere}
+  .onpaper + textarea{display:none !important}
+}
+@media screen{ .onpaper{display:none} }
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -258,21 +288,29 @@ dialog[open] .toast{bottom:84px}
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="../">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../projects/">Web Development Projects</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering Projects</a><a href="../marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering</a></nav>
   </div>
-  <header>
-    <p class="kicker">Supplemental essay tracker</p>
-    <h1>Prompted</h1>
-    <p class="intro">Every college's supplement prompts, word limits, drafts and deadlines in one place. Prompted also shows you which prompts ask the same thing, so you can write your best answer once and adapt it.</p>
-    <div class="actions" id="heroActs"><button class="btn primary" type="button" data-act="library">Add schools from the top 50</button><button class="btn" type="button" data-act="add-school">Add any other school</button><button class="btn ghost" type="button" data-act="sample">Try it with an example</button></div>
+  <main>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Supplemental essay tracker</p>
+      <h1>Prompted</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Every college's supplement prompts, word limits, drafts and deadlines in one place. Prompted also shows you which prompts ask the same thing, so you can write your best answer once and adapt it.</p>
+      <div class="actions" id="heroActs"><button class="btn primary" type="button" data-act="library">Add schools from the top 50</button><button class="btn" type="button" data-act="add-school">Add any other school</button><button class="btn ghost" type="button" data-act="sample">Try it with an example</button></div>
+      <p class="hero-restore" id="heroRestore">Used Prompted on another computer? <button class="btn sm ghost" type="button" data-act="import-json">Restore from backup</button></p>
+      <p class="msg warn" id="heroMsg" role="status"></p>
+    </div>
   </header>
 
   <noscript><p class="msg warn">Prompted needs JavaScript turned on.</p></noscript>
 
   <div id="app">
     <section class="pr-sec hide" id="secOverview" aria-labelledby="hOverview">
-      <h2 id="hOverview">Overview <span class="sub" id="todayLine"></span></h2>
+      <h2 id="hOverview" tabindex="-1">Overview <span class="sub" id="todayLine"></span></h2>
       <div class="banner hide" id="exBanner"><span>You're looking at an <b>example</b>. Try things out, then clear it and add your own schools.</span><button class="btn sm" type="button" data-act="clear-example">Clear the example</button></div>
+      <div class="banner hide" id="mainBanner"><span id="mainSay"></span><span class="acts"><button class="btn sm primary" type="button" id="mainGo" data-act="main-essay" data-id="main"></button><button class="btn sm ghost" type="button" id="mainNo" data-act="main-no" data-id="main">No thanks</button></span></div>
       <div class="stats" id="stats"></div>
       <div class="grid2">
         <div class="card"><h3>Up next</h3><p>Unfinished essays, soonest deadline first.</p><ul class="ul" id="upNext"></ul></div>
@@ -284,9 +322,9 @@ dialog[open] .toast{bottom:84px}
       <h2 id="hSchools">Schools <span class="sub" id="schoolsSub">Add each college, then its supplement prompts.</span><span class="end"><button class="btn sm primary" type="button" data-act="library">Add from top 50</button><button class="btn sm" type="button" data-act="add-school">Add any school</button></span></h2>
       <div class="schools" id="schools"></div>
       <div class="how hide" id="howTo" aria-label="How Prompted works">
-        <div class="step"><span class="n">01</span><h4>Add your schools</h4><p>Enter each college with its application plan and deadline.</p></div>
-        <div class="step"><span class="n">02</span><h4>Get the prompts</h4><p>Pick from the top 50 and your intended major, and the 2026–27 prompts are filled in. For other schools, paste the supplement page.</p></div>
-        <div class="step"><span class="n">03</span><h4>Write and reuse</h4><p>Draft right here with a live word count, save versions, and start new essays from ones you've already written.</p></div>
+        <div class="step"><span class="n">01</span><h3>Add your schools</h3><p>Enter each college with its application plan and deadline.</p></div>
+        <div class="step"><span class="n">02</span><h3>Get the prompts</h3><p>Pick from the top 50 and your intended major, and the 2026–27 prompts are filled in. For other schools, paste the supplement page.</p></div>
+        <div class="step"><span class="n">03</span><h3>Write and reuse</h3><p>Draft right here with a live word count, save versions, and start new essays from ones you've already written.</p></div>
       </div>
     </section>
 
@@ -306,10 +344,11 @@ dialog[open] .toast{bottom:84px}
           <button class="btn sm ghost danger" type="button" data-act="erase">Erase everything</button>
           <input type="file" id="importFile" accept=".json,application/json" class="hide">
         </div>
-        <p class="msg" id="dataMsg"></p>
+        <p class="msg" id="dataMsg" role="status"></p>
       </div>
     </section>
   </div>
+  </main>
 
   <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 </div>
@@ -320,6 +359,7 @@ dialog[open] .toast{bottom:84px}
     <div class="dlg-h"><h3 id="dsTitle">Add a school</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <div class="dlg-b">
       <label class="f">School name<input type="text" id="dsName" required autocomplete="off" placeholder="e.g. State University"></label>
+      <div class="msg hide" id="dsHint" role="status"></div>
       <div class="row">
         <label class="f">Application plan<select id="dsPlan"></select></label>
         <label class="f">Deadline<input type="date" id="dsDate"></label>
@@ -370,7 +410,7 @@ dialog[open] .toast{bottom:84px}
           <label class="f">Major, in your words (optional)<input type="text" id="libMajor" autocomplete="off" placeholder="e.g. Mechanical engineering"></label>
         </div>
         <p class="muted lib-note">Your major decides which school or college prompts you get (Penn Engineering vs. Wharton, Cornell's colleges, Princeton B.S.E. vs. A.B.) and you can change it per school below. Prompts are short summaries of each 2026–27 question, with the real word limits; paste the exact wording when you write. Confirm deadlines on each school's site.</p>
-        <input type="text" id="libQ" placeholder="Search schools" aria-label="Search schools" autocomplete="off">
+        <input type="text" id="libQ" placeholder="Search schools" aria-label="Search schools" autocomplete="off" autocorrect="off" enterkeyhint="search">
       </div>
       <ul class="lib-list" id="libList"></ul>
     </div>
@@ -386,22 +426,22 @@ dialog[open] .toast{bottom:84px}
 <dialog id="dlgEd" aria-labelledby="edTitle">
   <div class="dlg">
     <div class="dlg-h">
-      <div style="min-width:0"><p class="kick" id="edKick"></p><h3 id="edTitle">Essay</h3></div>
+      <div style="min-width:0;flex:1"><p class="kick" id="edKick"></p><h3 id="edTitle">Essay</h3><div class="count" id="edCount" aria-live="polite"></div></div>
       <button class="x" type="button" data-close aria-label="Close">×</button>
     </div>
     <div class="dlg-b">
       <label class="f">Prompt<textarea id="edPrompt" rows="2" placeholder="Paste or type the prompt exactly as the school words it"></textarea></label>
       <p class="msg hide" id="edSum" style="margin-top:-6px"></p>
+      <details class="box" id="edSetBox"><summary>Limit and kind <span class="muted" id="edSetN"></span></summary><div>
       <div class="row">
         <label class="f" style="flex:0 1 110px">Limit<input type="number" id="edLimit" min="0" step="1" inputmode="numeric" placeholder="None"></label>
         <label class="f" style="flex:0 1 140px">Counted in<select id="edUnit"><option value="words">Words</option><option value="chars">Characters</option></select></label>
         <label class="f">Kind of essay<select id="edType"></select></label>
         <label class="f" style="flex:0 1 130px">Required?<select id="edReq"><option value="1">Required</option><option value="0">Optional</option></select></label>
-        <label class="f">Status<select id="edStatus"></select></label>
-      </div>
+      </div></div></details>
       <label class="f">Your draft<textarea id="edText" placeholder="Start writing. Everything saves as you type."></textarea></label>
-      <div class="count" id="edCount" aria-live="polite"></div>
       <div class="tools">
+        <select id="edStatus" aria-label="Status"></select>
         <button class="btn sm" type="button" id="edCopy">Copy draft</button>
         <button class="btn sm" type="button" id="edSnap" title="Ctrl/⌘ + S">Save a version</button>
         <select id="edFrom" aria-label="Start from another draft"></select>
@@ -446,8 +486,16 @@ const MAX_VERSIONS = 30;
 /* ---------- state ---------- */
 const KEY = 'prompted:v1';
 function defaults(){ return {v: 1, schools: [], essays: []}; }
+let fixed = [];   // schools whose saved deadline was just corrected, to say so once
+let seen = null;   // the saved text this tab last read or wrote (above `let S = load()`, which uses it)
+let rev = '', from = '', was = null;   // that save's id, the id of the one it was built on, and (if this tab wrote it) that one's text
+function read(raw){ const f = fixed; fixed = []; try { return tidy(JSON.parse(raw)); } catch (e) { return null; } finally { fixed = f; } }
+// a save that can't be read (damaged, or from a newer page) is put aside before anything writes over it
+function aside(raw){ try { localStorage.setItem(KEY + ':unread', raw); } catch (e) {} }
 function load(){
-  try { const s = tidy(JSON.parse(localStorage.getItem(KEY))); if (s) return s; } catch (e) {}
+  let raw = null;
+  try { raw = seen = localStorage.getItem(KEY); const s = tidy(JSON.parse(raw)); if (s) { rev = s.rev || ''; from = s.from || ''; return s; } } catch (e) {}
+  if (raw) { aside(raw); setTimeout(() => toast('Your saved work couldn\u2019t be read. A copy is kept: download it before you go on.', 'Download', () => download('prompted-unread.json', raw, 'application/json')), 0); }
   return defaults();
 }
 /* saved work or a backup, with anything missing or damaged filled in so it can always be shown; null if it isn't one */
@@ -475,11 +523,14 @@ function tidy(s){
   });
   return s;
 }
-let fixed = [];   // schools whose saved deadline was just corrected, to say so once
 let S = load();
 let saveWarned = false;
 function save(){
-  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  try {
+    const now = localStorage.getItem(KEY);
+    if (now && now !== seen) takeIn(now);   // another tab saved since this one last looked: put its work with ours before writing
+    const id = uid(), out = JSON.stringify({...S, rev: id, from: rev}); localStorage.setItem(KEY, out); was = seen; seen = out; from = rev; rev = id; return true;
+  }
   catch (e) { if (!saveWarned) { saveWarned = true; toast('Your browser blocked saving. Download a backup before you close this tab.'); } }
 }
 
@@ -509,7 +560,24 @@ function sortedSchools(){
 function essayOrder(a, b){ return (b.required - a.required) || (a.order || 0) - (b.order || 0); }
 
 /* ---------- prompt parsing ---------- */
+/* "two hundred and fifty words" -> "250 words". Below ten stays as written, so "in one word" sets no limit. */
+const NUM_WORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+const NUM_RE = new RegExp('\\b(?:(?:a|' + Object.keys(NUM_WORDS).join('|') + '|hundred|thousand)\\b[\\s-]*(?:and\\s+)?)+(?=(?:words?|characters?)\\b)', 'gi');
+function numerals(s){
+  return s.replace(NUM_RE, m => {
+    let t = m.toLowerCase();
+    if ((t.match(/hundred/g) || []).length > 1) t = t.slice(t.lastIndexOf(' and ') + 5); // "between two hundred and three hundred"
+    let total = 0, cur = 0;
+    for (const w of t.split(/[\s-]+/)) {
+      if (NUM_WORDS[w]) cur += NUM_WORDS[w];
+      else if (w === 'hundred') cur = (cur || 1) * 100;
+      else if (w === 'thousand') { total += (cur || 1) * 1000; cur = 0; }
+    }
+    return total + cur >= 10 ? (total + cur) + ' ' : m;
+  });
+}
 function parseLimit(s){
+  s = numerals(s);
   const re = /(\d{1,3}(?:,\d{3})+|\d+)(?:\s*(?:-|–|—|to)\s*(\d{1,3}(?:,\d{3})+|\d+))?\s*-?\s*(words?|characters?|chars?)\b/gi;
   let best = null, m;
   while ((m = re.exec(s))) {
@@ -539,17 +607,38 @@ function guessType(p, limit, unit){
 }
 const LEAD = /^\s*(?:\(?\d{1,2}[.):]|[a-h][.)]|[•●▪◦\-*–—]|q\d+[.):]?|prompt\s*\d+[.):]?|question\s*\d+[.):]?|(?:essay\s+)?option\s*(?:\d+|[a-h])\b[.):]?)\s+/i;
 const LIMIT_TXT = /\(?\s*(?:up to|max(?:imum)?(?: of)?|no more than|word limit:?|limit:?)?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\s*(?:-|–|—|to)\s*(\d{1,3}(?:,\d{3})+|\d+))?\s*-?\s*(?:words?|characters?|chars?)(?:\s*(?:max(?:imum)?|limit|or (?:fewer|less)|each))?\s*\)?/gi;
+const LIMIT_FILL = /\b(please|enter|write|respond|responses?|answers?|essays?|your|you|the|an?|this|it|each|all|in|of|to|with|for|and|or|is|are|be|should|must|may|can|not|no|exceed|keep|between|about|around|approximately|roughly|under|than|more|fewer|less|at|least|most|using|length|limited?|word|count|max(?:imum)?|min(?:imum)?|required|optional)\b/gi;
 /* A label is a line that is only metadata: "Required – 150 words", "(250 words)", "Optional", "Short answers (35 words each)" */
 function isLabel(s){
   if (/\?/.test(s)) return false;
-  const rest = s.replace(LIMIT_TXT, ' ').replace(/\b(required|optional|(?:choose|select|pick|answer) (?:any )?(?:one|two|three|four|\d)(?: of (?:the )?(?:following|\w+))?|short[- ]answers?|each|questions?|prompts?|essay|response|max(imum)?|limit)\b/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim();
+  s = numerals(s);
+  // "Please enter a response between 50 and 250 words.", "Respond in 200-250 words.": a whole sentence that only sets the limit
+  if (parseLimit(s) && wordsIn(s) <= 16 && !s.replace(LIMIT_TXT, ' ').replace(LIMIT_FILL, ' ').replace(/[^a-z]+/gi, ' ').trim()) return true;
+  const rest = s.replace(LIMIT_TXT, ' ').replace(/\b20\d\d\b/g, ' ').replace(/\b(required|optional|(?:choose|select|pick|answer) (?:any )?(?:one|two|three|four|\d)(?: of (?:the )?(?:following|\w+))?|short[- ]answers?|each|questions?|prompts?|essay|response|max(imum)?|limit)\b/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim();
   return wordsIn(rest) <= 1 && wordsIn(s) <= 12;
 }
 const INSTRUCT = /\b(applicants?|the following|all (required )?(prompts|questions)|respond to (each|all|the|both|one|two)|answer (each|all|the|both|one|two))\b/i;
 /* "Please respond to each question in 50 words or fewer": instructions whose limit covers the questions after them */
 const EACH = /\b(respond to|answer|complete) (each|all|both|the following|these)\b/i;
+/* "Choose one of the following prompts (300 words max)": not a prompt; its limit covers every option after it */
+const CHOOSE = /^(?:\(?(?:optional|required)\)?\s*[:.\-–—]?\s*)?(?:please\s+)?(?:choose|select|pick|answer|respond to|write about|write on|complete)\s+(?:any\s+|only\s+)?(?:one|two|three|four|\d)\b[^.?!]*\b(?:prompts?|questions?|options?|topics?|following|below)\b/i;
+const isChoose = s => !/\?/.test(s) && wordsIn(s) <= 25 && CHOOSE.test(s) && !/\b(?:tell|describe|explain|share|discuss|reflect)\b/i.test(s);
+const chooseN = s => { const m = /\b(one|two|three|four|\d)\b/i.exec(s); return m ? {one: 1, two: 2, three: 3, four: 4}[m[1].toLowerCase()] || +m[1] || 1 : 1; };
+const isOr = s => /^[\s\-–—*(]*or[\s\-–—*).:]*$/i.test(s);
+/* Does this line ask for something? A page copied whole also brings its menu, headings and footer. */
+const ASK = /(?:^|[.!:;,)–—]\s*|\bplease\s+|\bto\s+)(?:briefly\s+|optional:?\s+)?(?:tell|describe|explain|reflect|share|write|discuss|list|name|elaborate|consider|imagine|identify|choose|pick|select|give|finish|respond|recall|recount|think|create|summari[sz]e|introduce|teach|design|invent|propose|complete)\b|\b(?:tell|let) us\b/i;
+const asks = s => /\?/.test(s) || (wordsIn(s) >= 4 && ASK.test(s));
 function parsePrompts(raw){
-  const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ');
+  const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ')
+    .split('\n').filter(l => !/^\s*\d+\s*\/\s*\d+\s*$/.test(l)).map((l, i, all) => {
+      // a form's * for required ends that question ("Why us?*", "Write about a book.* Limit: 100 words"), so what's under it is the next one
+      const star = x => { const m = /^(.*\S)\s*\*+\s*(.*)$/.exec(x || ''); return m && asks(m[1]) && (!m[2] || isLabel(m[2])) ? m : null; };
+      if (star(l)) return l.replace(/\s*\*+\s*/g, ' ').trim() + '\n';
+      return l.replace(/\s*\*+\s*$/, '') + (star(all[i + 1]) && EACH.test(l) && !/\?/.test(l) ? '\n' : '');
+    }).join('\n'); // and the "0/250" counter goes
+  let each = false; // the last label said "each" or "short answers", so the lines under it are separate prompts
+  const noteEach = l => { each = isChoose(l) || /\beach\b|short[- ]answers?/i.test(l); };
+  const alone = l => isLabel(l) || isChoose(l) || isOr(l);
   let blocks = text.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
   blocks = blocks.flatMap(b => {
     const lines = b.split('\n').map(l => l.trim()).filter(Boolean);
@@ -559,7 +648,8 @@ function parsePrompts(raw){
     // label lines ("Required – 150 words", "(250 words)") stand alone, so they never get glued to a prompt
     const res = []; let grp = [];
     for (const l of lines) {
-      if (lines.length > 1 && isLabel(l.replace(LEAD, ''))) { if (grp.length) res.push(...splitLines(grp)); grp = []; res.push(l); }
+      const bare = l.replace(LEAD, '');
+      if (alone(bare)) { if (grp.length) res.push(...splitLines(grp)); grp = []; res.push(l); if (!isOr(bare)) noteEach(bare); }
       else grp.push(l);
     }
     if (grp.length) res.push(...splitLines(grp));
@@ -580,30 +670,43 @@ function parsePrompts(raw){
       if (cur.length) parts.push(cur.join(' '));
       return parts;
     }
+    // three or more lines that are each a question, or lines under an "each" label that each ask something
+    if (lines.length > 2 && lines.every(l => /\?$/.test(l))) return lines;
+    if (each && lines.length > 1 && lines.every(l => /[.?!]$/.test(l) && asks(l))) return lines;
     return [lines.join(' ')];
   }
-  const out = []; let pend = {};
+  const out = []; let pend = {}, sets = 0;
   for (const b0 of blocks) {
     const b = b0.replace(LEAD, '').trim();
-    if (!b) continue;
+    if (!b || isOr(b)) continue;
     const lim = parseLimit(b);
     const opt = /\boptional\b/i.test(b), req = /\brequired\b/i.test(b);
+    if (isChoose(b)) { pend = {set: {id: ++sets, n: chooseN(b)}, lim: lim || pend.lim || null, sticky: true, options: true, optional: opt ? true : pend.optional}; continue; }
     if (isLabel(b)) {
       const prev = out[out.length - 1];
       // "(250 words)" right after a prompt with no limit belongs to that prompt
-      if (lim && prev && !prev.limit && !opt && !req && !/\beach\b/i.test(b)) { prev.limit = lim.n; prev.unit = lim.unit; continue; }
+      if (lim && prev && !prev.limit && !opt && !req && !/\beach\b/i.test(b)) { prev.limit = lim.n; prev.unit = lim.unit; prev.on = true; continue; }
       pend = {lim: lim || null, sticky: /\beach\b|short[- ]answers?/i.test(b)};
       if (opt) pend.optional = true; else if (req) pend.optional = false;
       continue;
     }
     if (!/\?/.test(b) && EACH.test(b)) { pend = {lim: lim || null, sticky: true}; continue; }
     if (!lim && !/\?/.test(b) && INSTRUCT.test(b)) continue; // instructions, not a prompt
-    const L = lim || pend.lim || null;
+    // a prompt with a different limit, or without the options' numbering, comes after the "choose one" set, not in it
+    if (pend.set) {
+      const sig = [lim ? lim.n + lim.unit : pend.lim ? pend.lim.n + pend.lim.unit : '', LEAD.test(b0)].join();
+      if (pend.set.sig == null) pend.set.sig = sig; else if (pend.set.sig !== sig) pend = {};
+    }
+    const set = pend.set || null;
+    const own = !!lim || (!!pend.lim && !pend.options && !pend.sticky) || asks(b);
+      const L = lim || (own ? pend.lim : null) || null;
     const optional = pend.optional != null ? pend.optional : opt;
-    if (!out.some(o => o.prompt === b)) out.push({prompt: b, limit: L ? L.n : '', unit: L ? L.unit : 'words', required: !optional});
+    if (!out.some(o => o.prompt === b)) out.push({prompt: b, limit: L ? L.n : '', unit: L ? L.unit : 'words', required: !optional, on: own, set, inSet: !!set});
     if (!pend.sticky) pend = {};
   }
-  out.forEach(o => { o.type = guessType(o.prompt, o.limit, o.unit); o.on = true; });
+  // anything that asks nothing and has no limit is most likely the page's own text: still listed, but unticked
+  const some = out.some(o => o.on);
+  out.forEach(o => { o.type = guessType(o.prompt, o.limit, o.unit); if (!some) o.on = true; if (o.set && out.filter(x => x.set === o.set).length <= o.set.n) { o.set = null; o.inSet = false; } });
   return out;
 }
 
@@ -640,7 +743,7 @@ function essayRow(e, opts = {}){
   const sc = schoolOf(e.schoolId);
   const over = e.limit && measure(e) > e.limit;
   const tag = e.group ? `<span class="chip ${COUNTED.has(e.id) ? 'acc' : ''}">${esc(e.pickLabel || 'Choose one')}</span>` : (e.required ? '' : '<span class="chip">Optional</span>');
-  return `<li><button class="erow" type="button" data-open="${e.id}">
+  return `<li><button class="erow" type="button" data-open="${esc(e.id)}">
     ${opts.school ? `<span class="dot" style="background:var(--c${sc.c % 8})" aria-hidden="true"></span>` : `<span class="st ${e.status}" title="${esc(STATUS[e.status])}" aria-label="${esc(STATUS[e.status])}"></span>`}
     <span class="p">${opts.school ? `<b>${esc(sc.name)}</b> · ` : ''}${esc(e.prompt || 'Untitled prompt')}</span>
     <span class="cnt">${countHTML(e)}</span>
@@ -649,21 +752,58 @@ function essayRow(e, opts = {}){
 }
 
 function render(){
+  const was = document.activeElement, place = was && was !== document.body ? was.dataset : null;
   COUNTED = countedSet();
   const has = S.schools.length > 0;
   document.body.classList.toggle('in-use', has);
   $('#exBanner').classList.toggle('hide', !S.schools.some(s => s.sample));
   $('#heroActs').classList.toggle('hide', has);
+  $('#heroRestore').classList.toggle('hide', has);
+  if (has) $('#heroMsg').textContent = '';
   $('#secOverview').classList.toggle('hide', !has);
   $('#secReuse').classList.toggle('hide', S.essays.length < 2);
   $('#howTo').classList.toggle('hide', has);
   $('#secData').classList.toggle('hide', !has);
   renderOverview(); renderSchools(); renderReuse();
+  if (place && !was.getClientRects().length) keepPlace(place, has);
+}
+/* Drawing the lists again removes the button that was just used, which would send the keyboard back to the top of the page.
+   Go to the same button in the new list, or that school's Edit button, or the nearest starting point. */
+function keepPlace(d, has){
+  const id = d.id && `[data-id="${CSS.escape(d.id)}"]`;
+  const to = (id && ($(`[data-act="${d.act}"]${id}`) || $(`[data-act="edit-school"]${id}`))) || (has ? $('#hOverview') : $('#heroActs button'));
+  if (to) to.focus({preventScroll: true});
 }
 
 function countedOf(sid){ return essaysOf(sid).filter(e => COUNTED.has(e.id)); }
+/* The 650-word Common App essay goes to every Common App school, so it isn't in any school's own prompts. Offered once, never added
+   by itself. It's due with the first Common App school, so an earlier school added later is pointed out. */
+const NOMAIN = 'prompted:nomain';
+function mainState(){
+  const first = S.schools.filter(s => !s.done && !s.main && s.lib && /common app/i.test(s.app || '') && s.deadline && daysLeft(s.deadline) >= 0).sort((a, b) => a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : 0)[0];
+  if (!first) return null;
+  const has = S.schools.find(s => s.main);
+  if (!has) { try { if (localStorage.getItem(NOMAIN)) return null; } catch (e) {} return {first, add: true}; }
+  return !has.done && has.deadline > first.deadline ? {first, has} : null;
+}
+function renderMain(){
+  const m = mainState(); $('#mainBanner').classList.toggle('hide', !m); if (!m) return;
+  const due = `${esc(m.first.name)}, ${esc(fmtDate(m.first.deadline))}`;
+  $('#mainSay').innerHTML = m.add ? `Your Common App schools also need the <b>main personal essay</b> (650 words). Track it here too? It's due with your first one: ${due}.`
+    : `Your <b>main personal essay</b> is marked for ${esc(fmtDate(m.has.deadline))}, but a school needs it sooner: ${due}.`;
+  $('#mainGo').textContent = m.add ? 'Add it' : 'Move it earlier'; $('#mainNo').classList.toggle('hide', !m.add);
+}
+function mainEssay(){
+  const m = mainState(); if (!m) return;
+  if (m.has) { m.has.deadline = m.first.deadline; save(); render(); toast('Moved. It\'s due with your first school now.'); return; }
+  const s = {id: uid(), c: nextColor(), name: 'Common App', plan: 'Other', deadline: m.first.deadline, url: '', notes: 'One essay for every Common App school. Paste the exact prompt you choose from the application.', done: false, created: Date.now(), main: true};
+  S.schools.push(s);
+  S.essays.push(newEssay(s.id, {prompt: 'Main personal essay: pick one of the Common App prompts and tell a story that shows who you are.', limit: 650, type: 'other'}));
+  save(); render(); toast('Added your main personal essay.');
+}
 function renderOverview(){
   if (!S.schools.length) return;
+  renderMain();
   $('#todayLine').textContent = new Date().toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'});
   const live = S.schools.filter(s => !s.done);
   const counted = S.essays.filter(e => COUNTED.has(e.id));
@@ -675,13 +815,14 @@ function renderOverview(){
   const next = sortedSchools().find(s => !s.done && s.deadline && daysLeft(s.deadline) >= 0);
   const nd = next ? daysLeft(next.deadline) : null;
   $('#stats').innerHTML = `
-    <div class="stat"><div class="k">Schools</div><div class="v">${S.schools.length}</div><div class="s">${S.schools.length - live.length} submitted</div></div>
+    <div class="stat"><div class="k">Schools</div><div class="v">${S.schools.filter(s => !s.main).length}</div><div class="s">${S.schools.filter(s => s.done && !s.main).length} submitted</div></div>
     <div class="stat"><div class="k">Essays final</div><div class="v">${finals}<small> / ${counted.length}</small></div><div class="s">${extra ? `plus ${extra} optional or unchosen` : 'all required'}</div></div>
     <div class="stat"><div class="k">Words to go</div><div class="v">${fmtN(togo)}</div><div class="s">${fmtN(written)} written so far</div></div>
     <div class="stat ${dueClass(nd)}"><div class="k">Next deadline</div><div class="v">${next ? (nd === 0 ? 'Today' : nd + (nd === 1 ? ' day' : ' days')) : '—'}</div><div class="s">${next ? esc(next.name) + ' · ' + esc(fmtDate(next.deadline)) : 'Add deadlines to your schools'}</div></div>`;
 
   // up next
-  const up = liveCounted.filter(e => e.status !== 'final').sort((a, b) => {
+  const sets = new Set();   // a "choose 4 of 8" set nobody has started is one line, not four picked for them
+  const up = liveCounted.filter(e => { if (e.status === 'final') return false; if (!e.group || e.status !== 'todo' || wordsIn(e.text)) return true; const k = e.schoolId + '|' + e.group; return !sets.has(k) && sets.add(k); }).sort((a, b) => {
     const da = schoolOf(a.schoolId).deadline || '9999', db = schoolOf(b.schoolId).deadline || '9999';
     return (da < db ? -1 : da > db ? 1 : 0) || (SRANK[b.status] - SRANK[a.status]) || (a.order || 0) - (b.order || 0);
   }).slice(0, 7);
@@ -720,7 +861,8 @@ function renderOverview(){
 
 function renderSchools(){
   const list = sortedSchools();
-  $('#schoolsSub').textContent = list.length ? `${list.length} school${list.length === 1 ? '' : 's'}, sorted by deadline. Click any prompt to write.` : 'Add each college, then its supplement prompts.';
+  const n = list.filter(s => !s.main).length;
+  $('#schoolsSub').textContent = list.length ? `${n} school${n === 1 ? '' : 's'}, sorted by deadline. Click any prompt to write.` : 'Add each college, then its supplement prompts.';
   $('#schools').innerHTML = list.map(s => {
     const es = essaysOf(s.id).sort(essayOrder);
     const need = countedOf(s.id), f = need.filter(e => e.status === 'final').length;
@@ -729,19 +871,19 @@ function renderSchools(){
     if (s.url) { try { const u = new URL(s.url); if (/^https?:$/.test(u.protocol)) url = `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${s.lib ? 'Admissions site' : 'Portal'} ↗</a>`; } catch (e) {} }
     const empty = s.lib ? '' : `<p class="notes">No prompts yet. Paste the school's supplement questions, or add them one at a time.</p>`;
     const shut = es.length > 0 && (s.shut != null ? s.shut : !!s.done);   // submitted schools start folded
-    const foldBtn = es.length ? `<button class="fold" type="button" data-act="fold" data-id="${s.id}" aria-expanded="${!shut}">${shut ? `Show ${es.length} prompt${es.length === 1 ? '' : 's'}` : 'Hide'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : '';
+    const foldBtn = es.length ? `<button class="fold" type="button" data-act="fold" data-id="${esc(s.id)}" aria-expanded="${!shut}">${shut ? `Show ${es.length} prompt${es.length === 1 ? '' : 's'}` : 'Hide'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : '';
     return `<article class="school ${s.done ? 'done' : ''} ${shut ? 'shut' : ''}" style="--sc:var(--c${s.c % 8})" aria-label="${esc(s.name)}">
       <div class="school-h">
         <div style="min-width:0"><h3>${esc(s.name)}</h3>
-          <div class="sub">${s.rank ? `<span class="chip" title="${esc(LIB ? LIB.ranking : '')}">#${s.rank}</span>` : ''}<span class="chip">${esc(s.plan)}</span>${s.deadline ? `<span>${esc(fmtDate(s.deadline, {month: 'long', day: 'numeric', year: 'numeric'}))}</span>` : ''}${s.done ? '<span class="chip acc">Submitted</span>' : `<span class="chip ${dueClass(n)}">${esc(dueText(n))}</span>`}${url}</div>
+          <div class="sub">${s.rank ? `<span class="chip" title="${esc(LIB ? LIB.ranking : '')}">#${+s.rank || 0}</span>` : ''}<span class="chip">${esc(s.plan)}</span>${s.deadline ? `<span>${esc(fmtDate(s.deadline, {month: 'long', day: 'numeric', year: 'numeric'}))}</span>` : ''}${s.done ? '<span class="chip acc">Submitted</span>' : `<span class="chip ${dueClass(n)}">${esc(dueText(n))}</span>`}${url}</div>
           ${s.college || s.app ? `<div class="sub">${[s.college, s.app].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         </div>
-        <div class="acts"><button class="btn sm ghost" type="button" data-act="edit-school" data-id="${s.id}">Edit</button>${s.done ? '' : `<button class="btn sm ghost" type="button" data-act="mark-done" data-id="${s.id}">Mark submitted</button>`}</div>
+        <div class="acts"><button class="btn sm ghost" type="button" data-act="edit-school" data-id="${esc(s.id)}">Edit</button>${s.done ? '' : `<button class="btn sm ghost" type="button" data-act="mark-done" data-id="${esc(s.id)}">Mark submitted</button>`}</div>
       </div>
       ${need.length || foldBtn ? `<div class="prog">${need.length ? `<span>${f} of ${need.length} final</span><span class="meter" aria-hidden="true"><i style="width:${(f / need.length * 100).toFixed(1)}%"></i></span>` : '<span style="flex:1">All optional</span>'}${foldBtn}</div>` : ''}
       ${s.notes && !shut ? `<p class="notes">${esc(s.notes)}</p>` : ''}
       ${shut ? '' : es.length ? `<ul class="ul">${es.map(e => essayRow(e)).join('')}</ul>` : empty}
-      ${shut ? '' : `<div class="school-f"><button class="btn sm ${s.lib ? '' : 'primary'}" type="button" data-act="paste" data-id="${s.id}">Paste prompts</button><button class="btn sm" type="button" data-act="add-essay" data-id="${s.id}">Add one prompt</button></div>`}
+      ${shut ? '' : `<div class="school-f"><button class="btn sm ${s.lib ? '' : 'primary'}" type="button" data-act="paste" data-id="${esc(s.id)}">Paste prompts</button><button class="btn sm" type="button" data-act="add-essay" data-id="${esc(s.id)}">Add one prompt</button></div>`}
     </article>`;
   }).join('');
 }
@@ -781,8 +923,53 @@ function openSchool(id){
   $('#dsDelete').classList.toggle('hide', !editingSchool);
   $('#dsName').value = s.name; $('#dsPlan').value = s.plan; $('#dsDate').value = s.deadline || '';
   $('#dsUrl').value = s.url || ''; $('#dsNotes').value = s.notes || ''; $('#dsDone').checked = !!s.done;
-  $('#dlgSchool').showModal(); $('#dsName').focus();
+  dsHint(); $('#dlgSchool').showModal(); $('#dsName').focus();
 }
+/* A top 50 school typed in by hand would start with no prompts, so point to the ready-made one. */
+// what students call a school, on top of its short name, full name and id ("ucsd", "bc" and "cmu" are ids already)
+const LIB_AKA = {
+  penn: ['upenn'], washu: ['wustl', 'wash u'], ucb: ['cal'], ucla: ['uc los angeles'], notredame: ['nd'],
+  michigan: ['umich', 'u of m'], unc: ['unc chapel hill'], gatech: ['ga tech', 'gt'], uiuc: ['u of i'], utaustin: ['ut'],
+  wisc: ['uw madison', 'uwisc'], northwestern: ['nu'], northeastern: ['nu', 'neu'], cwru: ['case'], uf: ['uflorida'],
+  osu: ['tosu'], rochester: ['u of r'], uw: ['udub', 'u dub'], vanderbilt: ['vandy'], georgetown: ['gtown'],
+};
+const libFlat = s => s.toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '');
+const libTight = s => libFlat(s).replace(/ /g, '');   // "Wash U", "washu" and "U.C.L.A." all compare the same
+const libNames = x => [x.name, x.full, x.id].concat(LIB_AKA[x.id] || []);
+const libExact = q => LIB.schools.filter(x => libNames(x).some(n => libTight(n) === libTight(q)));
+// the search box: a school called exactly that comes first, then names holding what was typed, in rank order.
+// Only when nothing holds it does it look for each word on its own ("univ of michigan", "john hopkins").
+function libFind(text){
+  if (!text.trim()) return LIB.schools;
+  const q = libFlat(text); if (!q) return [];
+  const exact = libExact(q), hay = x => ' ' + libNames(x).map(libFlat).join(' | ');
+  const rest = LIB.schools.filter(x => !exact.includes(x) && hay(x).includes(exact.length ? ' ' + q : q));   // "uf" is Florida, not Tufts
+  if (exact.length || rest.length) return exact.concat(rest);
+  const words = q.split(' ').filter(w => !/^(of|the|at|in|and)$/.test(w));
+  return words.length ? LIB.schools.filter(x => words.every(w => hay(x).includes(' ' + w))) : [];
+}
+function libMatch(name){
+  if (!LIB) return null;
+  const q = libFlat(name); if (q.length < 2) return null;
+  const same = libExact(q);
+  if (same.length || !q.includes(' ')) return same.length === 1 ? same[0] : null;   // "NU" could be two schools, so it offers neither
+  const l = LIB.schools.filter(x => libFlat(x.full).startsWith(q + ' '));   // "Rutgers University" is enough, "University of" isn't
+  return l.length === 1 ? l[0] : null;
+}
+let hintT = 0;
+function dsHint(){
+  clearTimeout(hintT);
+  const x = editingSchool ? null : libMatch($('#dsName').value), h = $('#dsHint');
+  h.classList.toggle('hide', !x);
+  h.innerHTML = !x ? '' : libAdded(x) ? `${esc(x.full)} is already on your list.`
+    : `${esc(x.full)} is in the top 50 list, so its prompts and deadlines can fill in for you. <button class="btn sm" type="button" data-lib="${esc(x.id)}">Get its prompts</button>`;
+}
+$('#dsName').addEventListener('input', () => { clearTimeout(hintT); hintT = setTimeout(dsHint, 350); });   // waits for a pause, so it doesn't flash by mid-word
+$('#dsHint').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-lib]'); if (!b) return;
+  $('#dlgSchool').close(); openLibrary();
+  $('#libQ').value = libEntry(b.dataset.lib).full; renderLib();
+});
 $('#dsPlan').addEventListener('change', () => {
   const sp = editingSchool && editingSchool.lib && libSpecById(editingSchool.lib);
   const hit = sp && sp.plans.find(p => p[0] === $('#dsPlan').value);
@@ -798,6 +985,7 @@ $('#formSchool').addEventListener('submit', ev => {
   if (old) { if (vals.done !== old.done) delete old.shut; Object.assign(old, vals); }
   else { created = Object.assign({id: uid(), c: nextColor(), created: Date.now()}, vals); S.schools.push(created); }
   save(); $('#dlgSchool').close(); render();
+  if (created && document.activeElement === $('#hOverview')) { const b = $(`[data-act="paste"][data-id="${created.id}"]`); if (b) b.focus(); }
   if (created) { toast(`${created.name} added. Next, paste its supplement prompts.`, 'Paste prompts', () => openPaste(created.id)); }
 });
 $('#dsDelete').addEventListener('click', () => {
@@ -825,7 +1013,9 @@ function pasteStep(n){
 function updatePasteCount(){
   const k = found.filter(f => f.on).length;
   $('#dpGo').textContent = `Add ${k} prompt${k === 1 ? '' : 's'}`; $('#dpGo').disabled = !k;
-  $('#dpFoundLine').textContent = `Found ${found.length} prompt${found.length === 1 ? '' : 's'}. Uncheck anything that isn't a prompt, and fix any limit or kind that looks wrong.`;
+  const n = found.filter(f => f.likely !== false).length, more = found.length - n;
+  $('#dpFoundLine').textContent = `Found ${n} prompt${n === 1 ? '' : 's'}. Uncheck anything that isn't a prompt, and fix any limit or kind that looks wrong.`
+    + (more ? ` ${more} other line${more === 1 ? ' looks' : 's look'} like the page's own text, so ${more === 1 ? "it's at the end, unchecked" : "they're at the end, unchecked"}. Check any that ${more === 1 ? 'is' : 'are'} a prompt.` : '');
 }
 function renderFound(){
   const typeOpts = TYPES.map(t => `<option value="${t[0]}">${esc(t[1])}</option>`).join('');
@@ -833,14 +1023,14 @@ function renderFound(){
     <input type="checkbox" ${f.on ? 'checked' : ''} aria-label="Include this prompt" data-k="on">
     <textarea data-k="prompt" aria-label="Prompt text" rows="2">${esc(f.prompt)}</textarea>
     <div class="row">
-      <label class="f" style="flex:0 1 96px">Limit<input type="number" min="0" data-k="limit" value="${esc(f.limit)}" placeholder="None"></label>
+      <label class="f" style="flex:0 1 96px">Limit<input type="number" min="0" inputmode="numeric" data-k="limit" value="${esc(f.limit)}" placeholder="None"></label>
       <label class="f" style="flex:0 1 130px">Counted in<select data-k="unit"><option value="words">Words</option><option value="chars">Characters</option></select></label>
       <label class="f">Kind<select data-k="type">${typeOpts}</select></label>
-      <label class="f" style="flex:0 1 124px">Required?<select data-k="required"><option value="1">Required</option><option value="0">Optional</option></select></label>
+      <label class="f" style="flex:0 1 124px">Required?<select data-k="required"><option value="1">Required</option><option value="0">Optional</option>${f.set ? `<option value="s">Choose ${f.set.n} of these</option>` : ''}</select></label>
     </div></li>`).join('');
   $$('#dpFound li').forEach(li => {
     const f = found[+li.dataset.i];
-    $('[data-k=unit]', li).value = f.unit; $('[data-k=type]', li).value = f.type; $('[data-k=required]', li).value = f.required ? '1' : '0';
+    $('[data-k=unit]', li).value = f.unit; $('[data-k=type]', li).value = f.type; $('[data-k=required]', li).value = f.inSet ? 's' : f.required ? '1' : '0';
   });
 }
 $('#dpFound').addEventListener('input', ev => {
@@ -850,19 +1040,23 @@ $('#dpFound').addEventListener('input', ev => {
   else if (k === 'limit') f.limit = ev.target.value === '' ? '' : Math.max(0, Math.round(+ev.target.value));
   else if (k === 'unit') f.unit = ev.target.value;
   else if (k === 'type') f.type = ev.target.value;
-  else if (k === 'required') f.required = ev.target.value === '1';
+  else if (k === 'required') { f.inSet = ev.target.value === 's'; if (!f.inSet) f.required = ev.target.value === '1'; }
 });
 $('#dpBack').addEventListener('click', () => pasteStep(1));
 $('#dpGo').addEventListener('click', () => {
   if (!$('#dpStep1').classList.contains('hide')) {
     found = parsePrompts($('#dpText').value);
+    /* lines that look like the page's own text go last, unchecked */
+    found.forEach(f => { f.likely = f.on; }); found.sort((a, b) => b.likely - a.likely);
     if (!found.length) { $('#dpMsg').textContent = $('#dpText').value.trim() ? "Couldn't find any prompts in that text. Try putting a blank line between prompts, or add them one at a time." : 'Paste the prompts first.'; $('#dpMsg').classList.remove('hide'); return; }
     renderFound(); pasteStep(2); return;
   }
   const add = found.filter(f => f.on && f.prompt.trim());
   if (!schoolOf(pasteSchool)) { $('#dlgPaste').close(); toast('That school was deleted in another tab.'); return; }
   const base = essaysOf(pasteSchool).length;
-  add.forEach((f, i) => S.essays.push(newEssay(pasteSchool, {prompt: f.prompt.trim(), limit: f.limit === '' ? 0 : +f.limit, unit: f.unit, type: f.type, required: f.required, order: base + i})));
+  const tag = uid();   // one paste's sets never join another's
+  const inSet = f => { const n = f.inSet ? add.filter(x => x.inSet && x.set === f.set).length : 0; return n > (f.set ? f.set.n : 0) ? {group: `p${tag}-${f.set.id}`, pick: f.set.n, pickLabel: `Choose ${f.set.n} of ${n}`, groupOpt: !f.required} : {}; };
+  add.forEach((f, i) => S.essays.push(newEssay(pasteSchool, {...inSet(f), prompt: f.prompt.trim(), limit: f.limit === '' ? 0 : +f.limit, unit: f.unit, type: f.type, required: f.required, order: base + i})));
   save(); $('#dlgPaste').close(); render();
   toast(`Added ${add.length} prompt${add.length === 1 ? '' : 's'} to ${schoolOf(pasteSchool).name}.`);
 });
@@ -878,12 +1072,13 @@ $('#edStatus').innerHTML = STATUSES.map(s => `<option value="${s[0]}">${esc(s[1]
 function openEditor(id){
   cur = S.essays.find(e => e.id === id); if (!cur) return;
   const s = schoolOf(cur.schoolId), n = daysLeft(s.deadline);
-  $('#edKick').textContent = `${s.name} · ${s.plan}${s.deadline ? ' · ' + (s.done ? 'Submitted' : dueText(n)) : ''}`;
-  $('#edTitle').textContent = TYPE[cur.type].label;
+  $('#edKick').textContent = `${s.name}${s.main ? '' : ' · ' + s.plan}${s.deadline ? ' · ' + (s.done ? 'Submitted' : dueText(n)) : ''}`;
+  $('#edTitle').textContent = edName();
   $('#edPrompt').value = cur.prompt; $('#edLimit').value = cur.limit || ''; $('#edUnit').value = cur.unit;
   $('#edType').value = cur.type; $('#edReq').value = cur.required ? '1' : '0'; $('#edStatus').value = cur.status;
   $('#edText').value = cur.text; $('#edNotes').value = cur.notes || '';
   showSummaryNote(s);
+  $('#edSetBox').open = !cur.limit; setLine();   // a prompt that knows its limit leaves the room to the draft
   $('#edNotesBox').open = !!cur.notes; $('#edVersBox').open = false; $('#edSaved').textContent = '';
   fillFrom(); renderVersions(); updateCount();
   $('#dlgEd').showModal();
@@ -891,7 +1086,13 @@ function openEditor(id){
   if (!cur.prompt) $('#edPrompt').focus(); else if (!touchScreen) { const t = $('#edText'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); t.scrollTop = 0; }
   sizePrompt();
 }
-function sizePrompt(){ const p = $('#edPrompt'); p.style.height = 'auto'; p.style.height = Math.min(220, p.scrollHeight + 2) + 'px'; }
+const edName = () => { const s = schoolOf(cur.schoolId); return s && s.main ? 'Personal essay' : TYPE[cur.type].label; };
+/* the limit and kind boxes are folded away, so their line says what they hold */
+function setLine(){
+  const L = cur.limit ? `${fmtN(cur.limit)} ${cur.unit === 'chars' ? 'characters' : 'words'}` : 'no limit';
+  $('#edSetN').textContent = `${L} · ${edName()} · ${cur.group ? cur.pickLabel || 'Choose one' : cur.required ? 'Required' : 'Optional'}`;
+}
+function sizePrompt(){ const p = $('#edPrompt'); p.style.height = 'auto'; p.style.height = Math.min(touchScreen ? 132 : 220, p.scrollHeight + 2) + 'px'; }
 function updateCount(){
   if (!cur) return;
   const n = measure(cur), L = cur.limit, unit = unitLabel(cur, L || n);
@@ -905,7 +1106,7 @@ function updateCount(){
 function fillFrom(){
   const others = S.essays.filter(e => e !== cur && wordsIn(e.text) > 0).sort((a, b) => (a.type === cur.type ? 0 : 1) - (b.type === cur.type ? 0 : 1) || wordsIn(b.text) - wordsIn(a.text));
   const sel = $('#edFrom');
-  sel.innerHTML = `<option value="">Start from another draft…</option>` + others.map(e => `<option value="${e.id}">${esc(schoolOf(e.schoolId).name)} · ${esc(TYPE[e.type].label)} · ${fmtN(wordsIn(e.text))} words${e.type === cur.type ? ' (same kind)' : ''}</option>`).join('');
+  sel.innerHTML = `<option value="">Start from another draft…</option>` + others.map(e => `<option value="${esc(e.id)}">${esc(schoolOf(e.schoolId).name)} · ${esc(TYPE[e.type].label)} · ${fmtN(wordsIn(e.text))} words${e.type === cur.type ? ' (same kind)' : ''}</option>`).join('');
   sel.classList.toggle('hide', !others.length);
   const src = cur.reuseOf && S.essays.find(e => e.id === cur.reuseOf);
   sel.title = src ? `Adapted from your ${schoolOf(src.schoolId).name} draft` : '';
@@ -929,10 +1130,10 @@ function snapshot(label){
 function touch(){
   cur.updated = Date.now();
   $('#edSaved').textContent = 'Saving…';
-  clearTimeout(saveT); saveT = setTimeout(() => { saveT = null; save(); $('#edSaved').textContent = 'Saved'; }, 350);
+  clearTimeout(saveT); saveT = setTimeout(() => { saveT = null; $('#edSaved').textContent = save() ? 'Saved' : 'Not saved'; }, 350);
 }
 /* closing the tab, or switching apps on a phone, right after typing: save the last words now */
-function flush(){ if (saveT && cur) { clearTimeout(saveT); saveT = null; save(); $('#edSaved').textContent = 'Saved'; } }
+function flush(){ if (saveT && cur) { clearTimeout(saveT); saveT = null; $('#edSaved').textContent = save() ? 'Saved' : 'Not saved'; } }
 addEventListener('pagehide', flush);
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 $('#edText').addEventListener('input', () => {
@@ -950,10 +1151,10 @@ function showSummaryNote(s){
   el.classList.remove('hide');
 }
 $('#edNotes').addEventListener('input', () => { cur.notes = $('#edNotes').value; touch(); });
-$('#edLimit').addEventListener('input', () => { const v = $('#edLimit').value; cur.limit = v === '' ? 0 : Math.max(0, Math.round(+v)); updateCount(); touch(); });
-$('#edUnit').addEventListener('change', () => { cur.unit = $('#edUnit').value; updateCount(); touch(); });
-$('#edType').addEventListener('change', () => { cur.type = $('#edType').value; $('#edTitle').textContent = TYPE[cur.type].label; fillFrom(); touch(); });
-$('#edReq').addEventListener('change', () => { cur.required = $('#edReq').value === '1'; touch(); });
+$('#edLimit').addEventListener('input', () => { const v = $('#edLimit').value; cur.limit = v === '' ? 0 : Math.max(0, Math.round(+v)); setLine(); updateCount(); touch(); });
+$('#edUnit').addEventListener('change', () => { cur.unit = $('#edUnit').value; setLine(); updateCount(); touch(); });
+$('#edType').addEventListener('change', () => { cur.type = $('#edType').value; $('#edTitle').textContent = edName(); setLine(); fillFrom(); touch(); });
+$('#edReq').addEventListener('change', () => { cur.required = $('#edReq').value === '1'; setLine(); touch(); });
 $('#edStatus').addEventListener('change', () => {
   cur.status = $('#edStatus').value;
   if (cur.status === 'final' && snapshot('Marked final')) renderVersions();
@@ -989,6 +1190,19 @@ $('#edDelete').addEventListener('click', () => {
   S.essays.splice(idx, 1); cur = null; save(); $('#dlgEd').close(); render();
   toast('Prompt deleted.', 'Undo', () => { S.essays.splice(Math.min(idx, S.essays.length), 0, gone); save(); render(); });
 });
+// Firefox and older Safari can't stretch a box to fit its words (field-sizing), so on paper a draft stopped after a few lines.
+// There, each box prints from a plain copy of its text, which is gone again once the page has printed.
+if (!CSS.supports('field-sizing', 'content')) {
+  const clear = () => document.querySelectorAll('.onpaper').forEach(e => e.remove());
+  addEventListener('beforeprint', () => {
+    clear();
+    document.querySelectorAll('dialog[open] textarea').forEach(t => {
+      if (!t.value) return;
+      const d = document.createElement('div'); d.className = 'onpaper'; d.textContent = t.value; t.before(d);
+    });
+  });
+  addEventListener('afterprint', clear);
+}
 $('#dlgEd').addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's') { ev.preventDefault(); $('#edSnap').click(); } });
 $('#dlgEd').addEventListener('close', () => {
   clearTimeout(saveT); saveT = null;
@@ -1017,6 +1231,8 @@ document.addEventListener('click', ev => {
   switch (b.dataset.act) {
     case 'add-school': openSchool(); break;
     case 'library': openLibrary(); break;
+    case 'main-essay': mainEssay(); break;
+    case 'main-no': try { localStorage.setItem(NOMAIN, '1'); } catch (e) {} render(); break;
     case 'edit-school': openSchool(id); break;
     case 'mark-done': { const s = schoolOf(id); const was = s.shut; s.done = true; delete s.shut; save(); render(); toast(`${s.name} marked submitted.`, 'Undo', () => { const x = schoolOf(id); if (x) { x.done = false; x.shut = was; save(); render(); } }); break; }
     case 'fold': { const s = schoolOf(id); if (!s) break; s.shut = b.getAttribute('aria-expanded') === 'true'; save(); render(); const el = $(`[data-act=fold][data-id="${CSS.escape(id)}"]`); if (el) el.focus({preventScroll: true}); break; }
@@ -1029,17 +1245,22 @@ document.addEventListener('click', ev => {
     case 'import-json': $('#importFile').click(); break;
     case 'erase':
       if (!confirm('Erase every school, prompt and draft from this browser? Download a backup first if you might want them back.')) return;
-      S = defaults(); save(); render(); dataMsg(''); toast('Everything erased.'); window.scrollTo({top: 0, behavior: 'smooth'}); break;
+      S = defaults(); save(); try { localStorage.removeItem(KEY + ':unread'); } catch (e) {} render(); dataMsg(''); toast('Everything erased.'); window.scrollTo({top: 0, behavior: 'smooth'}); break;
   }
 });
 function dataMsg(t){ $('#dataMsg').textContent = t; }
+// "Your data" is hidden until there's a school, so on the start screen a problem shows under its own Restore button
+function restoreMsg(t){ if (S.schools.length) dataMsg(t); else $('#heroMsg').textContent = t; }
+const countOf = d => `${d.schools.length} ${d.schools.length === 1 ? 'school' : 'schools'} and ${d.essays.length} ${d.essays.length === 1 ? 'prompt' : 'prompts'}`;
 $('#importFile').addEventListener('change', async ev => {
   const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
   try {
     const d = tidy(JSON.parse(await f.text())); if (!d) throw new Error('shape');
-    if (S.schools.length && !confirm(`Replace what's here with the backup (${d.schools.length} schools, ${d.essays.length} prompts)?`)) return;
-    S = d; save(); render(); dataMsg(`Restored ${d.schools.length} schools and ${d.essays.length} prompts.`); sayFixed();
-  } catch (e) { dataMsg("That file isn't a Prompted backup."); }
+    const start = !S.schools.length;   // looked at after the file is read: another tab may have added a school meanwhile
+    if (start && !d.schools.length) { restoreMsg('That backup has no schools in it, so there is nothing to restore.'); return; }
+    if (!start && !confirm(`Replace what's here with the backup (${countOf(d)})?`)) return;
+    S = d; const saved = save(); render(); dataMsg(`Restored ${countOf(d)}.`); if (start && saved) toast(`Restored ${countOf(d)}.`); sayFixed();   // a toast would cover save()'s own warning
+  } catch (e) { restoreMsg("That file isn't a Prompted backup. Pick the one named prompted-backup, with a date after it."); }
 });
 function download(name, content, type){
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'})); a.download = name;
@@ -1103,9 +1324,8 @@ function openLibrary(){
   (S.major ? $('#libQ') : $('#libField')).focus();
 }
 function renderLib(){
-  const q = $('#libQ').value.trim().toLowerCase();
   const body = $('#dlBody'), top = body.scrollTop;
-  const rows = LIB.schools.filter(x => !q || (x.name + ' ' + x.full).toLowerCase().includes(q));
+  const rows = libFind($('#libQ').value);
   $('#libList').innerHTML = rows.map(x => {
     const added = libAdded(x), sel = libSel.get(x.id), spec = libSpec(x);
     const college = sel ? sel.college : defaultCollege(x, S.major);
@@ -1129,6 +1349,7 @@ function renderLib(){
   $('#libAdd').disabled = !k; $('#libAdd').textContent = k ? `Add ${k} school${k === 1 ? '' : 's'}` : 'Add schools';
 }
 $('#libQ').addEventListener('input', renderLib);
+$('#libQ').addEventListener('keydown', e => { if (e.key === 'Enter' && matchMedia('(pointer:coarse)').matches) e.target.blur(); });   // the phone keyboard's Search key puts the keyboard away, so the list shows
 $('#libField').addEventListener('change', () => {
   S.major = $('#libField').value; save();
   libSel.forEach((o, id) => { o.college = defaultCollege(libEntry(id), S.major); });
@@ -1229,14 +1450,49 @@ function sayFixed(){
 /* Open in two tabs: take what the other one saved, keeping the essay that's open here as it is on this screen. */
 window.addEventListener('storage', ev => {
   if (ev.key !== KEY && ev.key !== null) return;
-  const mine = cur, school = mine && schoolOf(mine.schoolId);
-  S = load();
-  if (mine) {
-    const i = S.essays.findIndex(e => e.id === mine.id); if (i >= 0) S.essays[i] = mine; else S.essays.push(mine);
-    if (!schoolOf(mine.schoolId)) S.schools.push(school);
-  }
+  let now = null; try { now = localStorage.getItem(KEY); } catch (e) {}
+  if (now && now !== seen && takeIn(now)) save();
   render(); if ($('#dlgLib').open) renderLib();
 });
+/* Put what another tab saved together with this tab's work, judged against the last save both had seen. True if both saved in
+   the same instant (theirs was built on the same save as ours, and landed on it): then ours has to be saved again. */
+function takeIn(now){
+  const theirs = read(now), met = !!theirs && was !== null && theirs.from === from, last = met ? was : seen, base = (last && read(last)) || defaults();
+  seen = now; was = null;
+  if (!theirs) { aside(now); return false; }   // unreadable: this tab still has everything
+  rev = theirs.rev || ''; from = theirs.from || '';
+  weave(base, S, theirs);
+  if (cur) {
+    const put = (id, v) => { const el = $(id); if (el.value !== String(v)) el.value = v; };
+    put('#edText', cur.text); put('#edPrompt', cur.prompt); put('#edNotes', cur.notes || ''); put('#edLimit', cur.limit || ''); put('#edUnit', cur.unit);
+    put('#edType', cur.type); put('#edReq', cur.required ? '1' : '0'); put('#edStatus', cur.status); updateCount(); renderVersions();
+  }
+  return met;
+}
+/* What changed here stays, what changed there comes in, and if both rewrote one draft the other text is kept as a version. */
+function weave(base, mine, theirs){
+  const J = x => JSON.stringify(x), by = l => new Map(l.map(x => [x.id, x]));
+  const fields = (b, m, t) => new Set([...Object.keys(m), ...Object.keys(t)]).forEach(k => {
+    if (['text', 'versions', 'schools', 'essays', 'rev', 'from'].includes(k) || J(m[k]) !== J(b[k])) return;
+    if (k in t) m[k] = t[k]; else delete m[k];
+  });
+  const essay = (b, m, t) => {
+    fields(b, m, t);
+    const has = new Set((m.versions || []).map(v => v.text)), all = (m.versions || []).concat((t.versions || []).filter(v => !has.has(v.text))).sort((x, y) => x.t - y.t);
+    if (m.text === b.text) m.text = t.text;
+    else if (t.text !== b.text && (t.text || '').trim() && !m.text.startsWith(t.text) && !all.some(v => v.text === t.text)) all.push({t: Date.now(), text: t.text, label: 'From your other tab'});
+    m.versions = all.slice(-MAX_VERSIONS);
+  };
+  const list = (bl, ml, tl, one) => {
+    const B = by(bl), M = by(ml), T = by(tl);
+    return ml.filter(m => { const b = B.get(m.id), t = T.get(m.id); if (t) one(b || {}, m, t); return t || !b || m === cur || J(m) !== J(b); })   // gone there: goes here too, unless it's open or changed here
+      .concat(tl.filter(t => !M.has(t.id) && (!B.has(t.id) || J(t) !== J(B.get(t.id)))));
+  };
+  const had = by([...theirs.schools, ...mine.schools]);
+  fields(base, mine, theirs);
+  mine.schools = list(base.schools, mine.schools, theirs.schools, fields); mine.essays = list(base.essays, mine.essays, theirs.essays, essay);
+  mine.essays.forEach(e => { const s = had.get(e.schoolId); if (s && !mine.schools.some(x => x.id === s.id)) mine.schools.push(s); });   // a kept essay keeps its school
+}
 render();
 sayFixed();
 // A shared …/prompted/#sample link opens the example, but only for someone with no schools of their own yet.
@@ -1245,6 +1501,7 @@ if (location.hash === '#sample') {
   if (!S.schools.length) loadSample();
 }
 </script>
+<script src="/offline.js" data-note="Offline · Prompted still works on this device" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
 <script src="/analytics/tracker.js" data-site="prompted" defer></script>
 <script src="/account/account.js" defer></script>
 </body>

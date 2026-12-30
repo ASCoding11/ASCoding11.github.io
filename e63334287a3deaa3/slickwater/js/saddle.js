@@ -10,7 +10,7 @@
   // the same person on the same bike whenever you look
   function whoOf(v) { for (var i = 0; i < WHO.length; i++) { var n = WHO[(v.uid + i) % WHO.length]; if (RP.Chars.template(n) && !L.some(function (o) { return o.n === n; })) return n; } return null; }
   function take(r) {
-    var v = r.v, n = whoOf(v), a = null, i; if (!n) return false; for (i = 0; i < pool.length; i++) if (pool[i].body === n) { a = pool.splice(i, 1)[0]; break; }
+    var v = r.v, n = whoOf(v), a = null, i; if (!n) return false; if (RP.Crowd && RP.Crowd.ask) RP.Crowd.ask(n); for (i = 0; i < pool.length; i++) if (pool[i].body === n) { a = pool.splice(i, 1)[0]; break; }
     if (!a) { if (G.time < made) return false; made = G.time + 0.25; a = RP.Chars.spawn('guest', { body: n, tint: 'none', plain: true }); RP.R.scene.add(a.root); }
     a.resetAnim(); a.root.visible = true; a._fresh = 3; a.wear({ hat: 'bike', color: HELMETS[v.uid % HELMETS.length] }); a.playFull('sitIdle', { fade: 0, loop: true, hold: true }); L.push({ r: r, a: a, n: n, look: 0, to: 0, t: 1 }); return true;
   }
@@ -34,6 +34,12 @@
     }
   }
   var _h = new THREE.Vector3(), _p = new THREE.Vector3(), _d = new THREE.Vector3(); X.down = 0.045; X.back = 0.02;
+  // `a` sits on `v` as it stands this moment, helmet on and hands on the bars: where a fall off it begins (js/couriers.js)
+  X.sit = function (v, a) {
+    v.g.position.copy(v.pos); v.g.rotation.set(v.rpitch || 0, v.yaw, v.rroll || 0, 'YXZ'); a.root.position.copy(v.pos); a.root.rotation.set(0, v.yaw, 0);
+    a.wear({ hat: 'bike', color: HELMETS[v.uid % HELMETS.length] }); a.playFull('sitIdle', { fade: 0, loop: true, hold: true }); a.airborne = true;
+    a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 }); a.setAim(0, 0); a.update(1 / 60); RP.Vehicles.pose({ vehicle: v, actor: a, aiming: false, hipT: 0 }); a.airborne = false;
+  };
   X.who = function (v) { for (var i = 0; i < L.length; i++) if (L[i].r.v === v) return L[i].n; return null; };
   function clear() { while (L.length) give(0); pool.forEach(function (a) { a.dispose(); }); pool.length = 0; made = 0; }
   RP.sys.add('saddle', { order: 40.8, clear: clear, frame: frame });

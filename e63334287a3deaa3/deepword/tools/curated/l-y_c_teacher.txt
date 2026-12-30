@@ -35,6 +35,50 @@ Mr. Crocker
 Coach Carter
 Ava Coleman
 --- 30
+Professor Lockhart
+Professor Flitwick
+Professor Sprout
+Professor Trelawney
+Professor Moody
+Gregory Eddie
+Barbara Howard
+Coach Taylor
+John Keating
+Indiana Jones
+Ross Geller
+All Might
+Satoru Gojo
+Coach Bolton
+Miss Wormwood
+Ms. Norbury
+walter white
+Obi-Wan Kenobi
+Professor Plum
+Chiron
+Coach Boone
+Gordon Bombay
+Coach Sylvester
+mr garrison
+Superintendent Chalmers
+Mrs. Jewls
+Mr. Krupp
+Johnny Lawrence
+Jess Day
+Professor Slughorn
+Mr. Ray
+Miss Finster
+Master Roshi
+Eraser Head
+Mary Poppins
+Professor Utonium
+Baldi
+Professor Moriarty
+Sensei Wu
+Nate Shelley
+Professor Farnsworth
+Mr. Vernon
+mr mackey
+Professor Quirrell
 
 [gem]
 Miss Nelson
@@ -43,3 +87,687 @@ Mr. Holland
 Charlie Brown's teacher
 Miss Viola Swamp
 The Nutty Professor
+
+[add]
+PC Principal
+Professor Membrane
+Mr. Elliot
+Emma Pillsbury|ms pillsbury|miss pillsbury|mrs pillsbury
+Holly Holliday|holly holiday|gwyneth paltrow glee
+Mr. Strickland|principal strickland|strickland|back to the future principal
+Professor Hinkle
+Professor Calculus|cuthbert calculus|calculus|tintin professor
+Professor Quatermass
+Professor Abronsius
+Eulalie Hicks
+Professor Van Helsing|van helsing|dr van helsing|abraham van helsing
+Harold Hill
+Coach Gary Gaines|coach gaines|gary gaines
+Tami Taylor
+Daniel LaRusso|daniel larusso sensei|daniel san|mr larusso
+Terry Silver
+Pai Mei
+Tigress
+Po
+Master Thundering Rhino
+Master Croc
+Master Ox
+Guru Pathik
+Monk Gyatso
+Master Pakku
+Tenzin
+Jeong Jeong
+Zuko
+Kanan Jarrus
+Anakin Skywalker
+Count Dooku
+Darth Sidious
+Emperor Palpatine
+Professor Ludwig Von Drake|ludwig von drake
+Gyro Gearloose
+Mr. Mazzara
+Coach Kleats
+Coach Clayton
+Louis the yard teacher|louis
+Miss Zarves
+Mr. Fyde
+Mr. Rected
+Ms. Guided
+Mr. S
+Ms. Perky
+Absent-Minded Professor
+Deloris Van Cartier
+Mother Superior
+Sister Michael
+Lucy Snowe
+Gilbert Blythe
+Laura Ingalls
+Miss Beadle
+Mr. M'Choakumchild
+Dr. Strong
+Mr. Mell
+Mr. Wopsle's great-aunt
+Matthew Pocket
+Miss Jessel
+Nanny McPhee
+Ms. Bixby
+Mrs. Granger
+Mr. Whaley
+Miss Perumal
+Mrs. Whatsit
+Mrs. Who
+Mrs. Which
+Mr. Jenkins
+Professor Summerlee
+Professor Cavor
+Professor Sonia
+Professor Burnet
+Professor Laventon
+Professor Ivy
+Tyme
+Hassel
+Brassius
+Dendra
+Seteth
+Rhea
+Manuela
+Hanneman
+Alois
+Jeralt
+Miss Circle
+Professor Toad
+Professor Pac
+Professor Nakayama
+Professor Hojo
+Professor Gast
+Yen Sid
+Master Eraqus
+Dr. Light
+Coach Tanaka
+Ittetsu Takeda
+Coach Nekomata
+Coach Washijo
+Nemuri Kayama|midnight
+Ectoplasm
+Cementoss
+Thirteen
+Power Loader
+Vlad King
+Snipe
+Hound Dog
+Recovery Girl
+Principal Nezu|nezu
+Gran Torino
+Yamato
+Ebisu
+Third Hokage
+Orochimaru
+Minato Namikaze|minato|minato sensei|4th hokage|fourth hokage
+Killer Bee
+Masamichi Yaga|yaga|principal yaga
+Kento Nanami|nanami|nanamin|nanami sensei
+Yoshinobu Gakuganji
+Utahime Iori
+Kumiko Yamaguchi|yankumi
+Minamo Kurosawa|nyamo|kurosawa sensei
+Sawako Yamanaka|miss sawa chan|sawa chan
+Yoruichi Shihouin
+Goku
+Glynda Goodwitch
+Miss Tick
+Granny Weatherwax
+Nanny Ogg
+Mr. Brunner
+Ms. Bellum
+Ms. Mellon
+mr hand|Mr. Hand
+mr garrison|Mr. Garrison|herbert garrison|mr garison|garrison|south park teacher|mr garisson
+mr mackey|Mr. Mackey|mr macky|mackey|mr mackie
+principal victoria|Principal Victoria
+ms choksondik|miss choksondik
+ms bitters|miss bitters
+miss frizzle|ms frizzle|valerie frizzle|fiona frizzle
+mrs krabappel|edna krabappel
+principal skinner|seymour skinner
+mr largo|dewey largo
+mr bergstrom|Mr. Bergstrom
+professor moriarty|Professor Moriarty|moriarty|james moriarty|professor moriarity|proffesor moriarty
+henry higgins|professor higgins|professor henry higgins
+walter white|mr white|walt white|heisenberg|breaking bad teacher|walt|mr white breaking bad
+fred rogers|mister rogers|mr rogers
+professor aronnax|pierre aronnax
+professor x|charles xavier|professor xavier
+mark thackeray|mr thackeray
+joe clark|principal joe clark
+coach carter|ken carter
+coach boone|herman boone
+coach taylor|eric taylor|coach eric taylor
+obi wan kenobi|ben kenobi|obi-wan
+li shang|captain li shang|shang|captain shang|mulan captain
+professor porter|archimedes q porter|archimedes porter|jane's dad
+professor callaghan|robert callaghan|dr callaghan
+ms jenn|miss jenn
+principal weatherbee|waldo weatherbee|mr weatherbee
+miss grundy|geraldine grundy
+mr crocker|denzel crocker
+miss finster|muriel finster
+principal prickly|peter prickly
+mr lancer|edward lancer
+mr barkin|steve barkin
+mr feeny|george feeny
+mr belding|richard belding
+ms bliss|miss bliss|carrie bliss
+miss jean brodie|jean brodie|miss brodie
+professor kingsfield|charles kingsfield
+mr kotter|gabe kotter
+ms norbury|sharon norbury
+mr vernon|richard vernon
+indiana jones|henry jones jr|dr jones|professor jones
+robert langdon|professor langdon
+professor gerald lambeau|gerald lambeau|professor lambeau
+sean maguire|dr sean maguire
+sherman klump|professor klump
+professor brainard|ned brainard
+fraulein rottenmeier|miss rottenmeier
+miss stacy|muriel stacy
+eliza jane wilder|miss wilder
+mr gradgrind|thomas gradgrind
+mr benedict|nicholas benedict
+mr curtain|ledroptha curtain
+professor calamitous|finbarr calamitous
+professor proton|Professor Proton
+professor layton|hershel layton
+professor oak|samuel oak
+dr kawashima|professor kawashima
+quistis trepe|instructor quistis
+headmaster cid|cid kramer
+coach ukai|keishin ukai
+coach anzai|mitsuyoshi anzai
+eraser head|shota aizawa|aizawa
+eikichi onizuka|onizuka|great teacher onizuka
+mr kimura|Mr. Kimura
+ms haruna|haruna sakurada
+genkai|master genkai
+korin|master korin
+grandpa gohan|Grandpa Gohan
+mutaito|master mutaito
+professor ozpin|ozpin|headmaster ozpin
+professor port|peter port
+doctor oobleck|bartholomew oobleck
+mustrum ridcully|archchancellor ridcully
+coach hedge|gleeson hedge
+principal haney|mr haney
+dr bunsen honeydew|bunsen honeydew
+professor wernstrom|ogden wernstrom
+mr peabody|Mr. Peabody|mister peabody
+mrs tingle|eve tingle
+professor slater|michelle slater
+dean pelton|craig pelton
+herb brooks|coach herb brooks
+tony d'amato|coach tony d'amato
+roy kent|coach roy kent|coach kent|roy
+rocky balboa|Rocky Balboa
+frankie dunn|Frankie Dunn
+superintendent chalmers|gary chalmers
+miss hoover|elizabeth hoover
+miss crabtree|ms crabtree
+Professor Kettleburn|silvanus kettleburn
+Galatea Merrythought
+Wilkie Twycross
+Professor Fig|eleazar fig
+Professor Weasley|matilda weasley
+Professor Hecat
+Professor Ronen
+Professor Sharp
+Professor Garlick
+Professor Onai
+Professor Kogawa
+Professor Howin
+Mr. Scary
+Miss Binney
+Mrs. Griggs
+Miss Slovak
+Ms. Jacobson
+Mr. DeMartino|demartino
+Ms. Li|angela li|principal li
+Mr. O'Neill
+Ms. Barch
+Ms. Defoe
+Mr. Van Driessen|van driessen
+Coach Buzzcut|buzzcut|buzz cut
+Principal McVicker
+Headmaster Charleston
+Headmistress Queller
+Roland Pryzbylewski|prez
+Mr. Kowchevski
+Coach Fredricks
+Buzz Hickey|professor hickey
+Professor Whitman
+Professor Cornwallis
+Professor June Bauer
+Mr. Ajayi
+Mr. Farouk
+Principal Grubbs
+Maggie Walsh|professor walsh
+Ms. Morrell
+Caroline Miller
+Mr. Herkabe
+Mr. Dig
+Ms. Ungermeyer
+Dean Rivers
+Ms. Briggs
+Mr. Howard
+Principal Franklin
+Sikowitz|erwin sikowitz
+Mrs. Hayfer
+Coach Dinkins
+Mr. Sweeney
+Mr. Corelli
+Mr. Hall
+Ms. Geist
+Elizabeth Halsey
+Amy Squirrel
+Coach Willis
+Ms. Burke
+Jim McAllister|mr mcallister
+Mr. Griffith
+Mr. Morgan
+Mr. Vargas
+Principal McGee
+Coach Calhoun
+Terence Fletcher
+Mr. Nolan
+Katherine Watson
+William Hundert
+Miss Lippy
+Veronica Vaughn
+Paul Hunham
+Hayden Fox|coach hayden fox|coach fox
+Coach Orion|ted orion
+Don Haskins
+Coach Bud Kilmer|bud kilmer
+Coach Red Beaulieu
+Doc Hudson
+Miss Othmar
+Professor Marvel
+The Professor|roy hinkley|gilligan's island professor|the professor from gilligans island|professor gilligans island
+Ian Chesterton
+Barbara Wright
+Ms. Kawakami|sadayo kawakami
+Mr. Ushimaru
+Principal Kobayakawa
+Coach Kamoshida|kamoshida
+Mr. Morooka|king moron
+Ms. Kashiwagi
+Mr. Ekoda
+Ms. Toriumi
+Mr. Edogawa
+Chisa Yukizome
+Monokuma
+Jin Kirigiri
+Riko Aida
+Coach Kagetora
+Negi Springfield
+Bang|silver fang
+Mr. Popo
+Kami
+Master Shen
+Crane Hermit
+Wing
+Biscuit Krueger
+Sakonji Urokodaki
+Jigoro Kuwajima
+Henry Henderson
+Keith Shadis
+Dr. Crowler
+Professor Banner
+Chancellor Sheppard
+Ursula Callistis|professor ursula
+Professor Finnelan
+Headmaster Ambrose
+Dr. Crabblesnitch
+Mr. Hattrick
+Mr. Galloway
+Mark Jefferson
+Ms. Adolf
+Mr. Todd
+Mr. D'Matz
+The Giver
+Miss Edmunds
+Mazer Rackham
+Mr. Antolini
+Mr. Spencer
+Sylvia Barrett
+Morrie Schwartz
+Jim Dixon
+Grady Tripp
+Jack Gladney
+Professor Pnin|timofey pnin
+Julian Morrow
+Susan Sto Helit
+Dr. Arnold
+Frank Bryant
+Hector
+Irwin
+Miss Moffat
+Charlie Moore
+Pete Dixon
+Steven Harper
+Harry Senate
+Miss Brooks|connie brooks
+Mr. Novak
+Mr. Shorofsky|shorofsky
+Mr. Raditch|principal raditch
+Mr. Simpson
+Ms. Hatzilakos
+Mr. Bronson
+Alfie Wickers
+Mr. Gilbert
+Ms. Morello
+Calypso
+Miss Flora
+Miss Fauna
+Miss Merryweather
+Professor Popov
+Headmistress Bloodgood
+Headmaster Grimm|milton grimm
+Fairy Godmother
+Coach Boomer
+Principal Powers
+Mr. Medulla
+Mr. Boy
+Ms. Tutweiller
+Gerald Robotnik|professor gerald robotnik
+Saguaro|mr saguaro
+Mr. Adler
+Mr. Hat
+Richard Dadier
+Conrack
+Roberta Guaspari
+Ron Clark
+Ms. Rain|blu rain
+Dan Dunne
+François Marin
+Andrew Crocker-Harris
+Alex Jurel
+Freddy Shoop|mr shoop
+Professor Hathaway
+Professor Callahan
+Professor Stromwell
+Annalise Keating
+Peter Venkman
+Dean Wormer
+Professor Jennings
+Dean Pritchard
+Professor Brand
+Curt Connors
+Gobber|gobber the belch
+Sensei Garmadon
+Joe Gardner
+Mr. Spittle|principal spittle
+Professor Crumbs
+Principal Hackett
+Professor Rotwood
+Lao Shi
+Principal Scudworth
+Miss Skullnick
+Glossaryck
+Mr. Goldenfold
+Principal Moss
+Principal Lewis
+Mrs. Pommelhorst
+Coach Steve
+Principal Petersen
+Dr. Sturgis
+Whitey Durham|coach whitey|whitey
+Ezra Fitz
+Coach Billy Baker
+Chidi Anagonye
+Mr. Collins
+Coach Cutlip
+Penny the tutor|penny
+Gouken
+Bo' Rai Cho
+Dean Fogg|henry fogg
+Vice Principal Nero
+Mrs. Twinkle
+Mrs. Hartwell
+Teacher Jane
+Mr. Owl
+Mr. Carpenter
+Richard Phillotson
+Bartle Massey
+Mentor
+Miss Martin
+Jinpachi Ego
+Roberto Hongo
+Coach Kamogawa|genji kamogawa
+Danpei Tange
+Sumire Ryuzaki
+Sae Chabashira
+Yuri Koigakubo
+Silvers Rayleigh
+Shino Aburame
+Qifrey
+Flamme
+Roxy Migurdia
+Kim Da-eun|sensei kim
+Chozen Toguchi|chozen
+Coach Dinklage
+Mr. Banner
+Miss Collins|ms desjardin
+Principal Himbry
+Karen Pomeroy
+Kitty Farmer
+Dr. Monnitoff
+Rosemary Cross
+Dr. Guggenheim
+Coach Conrad
+Sister Sarah Joan
+Bill Anderson|mr anderson
+Dr. Larabee|joshua larabee
+Irv Blitzer|irv|coach irv|cool runnings coach
+Jack Lengyel
+Ben Schwartzwalder
+Jimmy McGinty|coach mcginty|mcginty
+Ed Gennero
+Pete Bell
+Master Po
+Master Kan
+Mr. Caplan
+Ms. Appleby
+Mrs. Helperman
+Brother Leon
+Mr. Freeman
+Captain Lancaster
+Mr. Larson
+Ms. Aruba-Tate
+Mrs. Craig
+Toriel
+Alphys
+Victor Nikiforov
+Yakov Feltsman
+Seijirou Kudou|coach kudou
+Coach Kataoka
+Harada-sensei
+Fujiwara no Sai|sai
+Midori Yoshinaga|miss yoshinaga
+Ume Matsuzaka
+Principal Enchou|bunta takakura
+Sumiko Kobayashi
+Principal Kuno
+Onsen-Mark
+Scáthach
+Max Medina
+Tamara Jacobs
+Sandy Ryerson
+Frank Tassone
+Principal Morita
+Ms. Warren
+Cyclops
+Professor Ratigan|ratigan
+Professor Coldheart
+Professor Wiseman
+Mr. Monroe
+Vice Principal Crubbs|mr crubbs|principal crubbs
+Mr. Rosso
+Principal Wood
+Coach Z
+Coach McGuirk|coach mcgurk|mcguirk
+Patches O'Houlihan|patches|patches o houlihan
+Mrs. McClusky|mrs mccluskey
+Mr. Iglesias|gabe iglesias
+Mr. Frond|phillip frond
+Ms. LaBonz
+Principal Spoors
+Bernie Kropp|incredibles teacher
+Dan Devine|coach dan devine|coach devine
+Ara Parseghian|coach parseghian
+Principal Waxelplax
+Albus Dumbledore|prof dumbledore|headmaster dumbledore
+Severus Snape|prof snape|snap|servus snape
+Minerva McGonagall|mcgonagall|mcgonagal|mcgonagle|prof mcgonagall|mcgonnagal|magonagall|mcgonigal|mcgonnagall|mcgonagol|mcgonigle|professor mcgoogle
+Miss Honey|ms honey|mrs honey|jenny honey|matilda's teacher|teacher from matilda
+Miss Frizzle|ms frizz|the frizz|frizzle|magic school bus teacher|mrs frizz|the teacher from magic school bus
+Miss Trunchbull|principal trunchbull|headmistress trunchbull|principal from matilda
+Mrs. Puff|miss puff|spongebob's teacher|mrs. pufferfish|mrs puff spongebob|mrs pough|mrs. poof
+Mr. Feeny|feeny|mr feenie|mr finny|feeney|boy meets world teacher|mr phiny
+Professor X|xavier|prof x|professor charles xavier
+Principal Skinner|skinner|mr skinner|principal seymour skinner|skiner|principle skiner|simpsons principal
+Hagrid|professor hagrid|haggred
+Mr. Miyagi|miyagi|sensei miyagi|mister miyagi|miagi|mr miaggi|karate kid teacher
+Professor Oak|prof oak|oak
+Yoda|master yoda|yota
+Mr. Ratburn|ratburn|nigel ratburn|arthur's teacher|mr rat
+Janine Teagues|janine|ms teagues|miss teagues|janine abbott elementary|abbott elementary teacher|miss janine
+Ted Lasso|coach lasso|coach ted|coach ted lasso
+Dewey Finn|ned schneebly|mr schneebly|dewey|mr finn|school of rock teacher|mr s school of rock|jack black school of rock|mr sneebly|mr schneebley
+Professor Lupin|lupin|lupen|remus|professor remus lupin
+Mrs. Krabappel|krabappel|bart's teacher|ms crabapple|miss crabapple
+Master Splinter|sensei splinter|ninja turtles teacher
+Mr. Belding|belding|principal belding|principle belding
+Principal Rooney|mr rooney|rooney|ed rooney|dean rooney|principal ed rooney|ferris bueller principal
+Master Shifu|kung fu panda teacher|sifu
+Kakashi Hatake|kakashi sensei|sensei kakashi
+Will Schuester|glee teacher|mr schu|mr schue|mr shue|mr shoe glee|mr shu
+Dolores Umbridge|umbridge|umbrige|umbrage|delores umbrage|ombridge
+Mr. Crocker|crocker|timmy turner's teacher|fairly oddparents teacher
+Ava Coleman|ava|principal ava|ava abbott elementary|abbott elementary principal|principle ava|eva coleman
+Professor Lockhart|lockhart|gilderoy|professor lockheart|lockheart|gilderoy lockheart|professor lock heart
+Professor Sprout|sprout|proffesor sprout
+Professor Flitwick|flitwick|professor flitwik|professor flickwick|flickwick
+Professor Trelawney|trelawney|professor trelawny|trelawny|professor trelauney
+Professor Slughorn|slughorn|slug horn
+Professor Quirrell|quirrell|professor quirrel|professor quirell|quirrel|quirell|professor squirrel|professor quirel
+Professor Moody|moody|mad eye
+Madam Hooch|hooch|madame hooch|mrs hooch
+Igor Karkaroff|karkaroff|karkarov|igor karkarof
+Armando Dippet|headmaster dippet|professor dippet|dippet
+Phineas Nigellus Black|professor black|headmaster black|phineas nigellus
+Coach Sylvester|sue|coach sue|sylvester|coach sue sylvester|sue silvester
+Coach Bolton|coach jack bolton|troy's dad|bolton|troy boltons dad|coach boltan
+Ms. Darbus|miss darbus|mrs darbus|darbus|ms darbis|miss darbis
+Coach Taylor|friday night lights coach|coach tailor
+Coach Boone|coach herman boone|coach boon|remember the titans coach|coach bone
+Bill Yoast|coach yoast|yoast
+Gordon Bombay|coach gordon bombay|mighty ducks coach|bombay|gordon bombey
+Norman Dale|coach norman dale
+Mickey Goldmill|mickey|mick|coach goldmill|rocky's coach|mickey from rocky|mickey rocky
+Morris Buttermaker|coach buttermaker|buttermaker|bad news bears coach
+Coach Klein|waterboy coach
+Coach Ernie Pantusso|coach pantusso|coach from cheers
+Jimmy Dugan|coach dugan|a league of their own coach
+Coach Beard|willis beard
+Nate Shelley|nate|coach nate|nathan shelley|nate the great ted lasso
+Principal Prickly|principal prickley|prickly|recess principal|principle prickly
+Miss Grotke|ms grotke|mrs grotke
+Miss Finster|ms finster|mrs finster|finster
+Mrs. Jewls|mrs jewels|mrs jules|miss jewls|ms jewls|wayside school teacher|mrs jewel
+Mrs. Gorf|ms gorf|miss gorf|gorf
+John Keating|professor keating|keating|dead poets society teacher|robin williams dead poets society
+Ms. Norbury|mrs norbury|miss norbury|norbury|mean girls teacher|tina fey mean girls
+Principal Duvall|ron duvall|duvall|mean girls principal|mr duvall
+Economics teacher from Ferris Bueller|bueller bueller teacher|ferris bueller teacher|bueller teacher
+Professor Utonium|powerpuff girls professor|utonium|professor powerpuff girls|proffesor utonium|powerpuff professor|powerpuff girls dad
+Professor Farnsworth|farnsworth|prof farnsworth|professor farnswerth|futurama professor
+Ross Geller|ross|dr geller|professor geller|mr geller|ross from friends|dr ross geller|ross gellar|doctor geller
+Ted Mosby|professor mosby|mosby|ted from how i met your mother|ted mosbey
+Jess Day|jessica day|miss day|jess|jess from new girl|new girl teacher|ms day
+Gregory Eddie|gregory|mr eddie|gregory abbott elementary|greg eddie
+Barbara Howard|barbara|ms howard
+Melissa Schemmenti|melissa|ms schemmenti|miss schemmenti
+Jacob Hill|jacob|mr hill|jacob abbott elementary
+Jeff Winger|professor winger
+Ben Chang|chang
+Dean Pelton|the dean|dean from community
+Eraser Head|aizawa sensei|shouta aizawa
+All Might|toshinori yagi|toshinori|almight|toshinori all might
+Present Mic|hizashi yamada|present mike
+Iruka Umino|iruka sensei
+Might Guy|might gai|guy sensei|gai sensei|mighty guy
+Satoru Gojo|gojo sensei|gojo satoru|gojo satoro|satoru goju
+Asuma Sarutobi|asuma|asuma sensei
+Kurenai Yuhi|kurenai|kurenai sensei
+Jiraiya|jiraiya sensei|jiraya|pervy sage|jiriya
+Master Roshi|roshi|master rochi|master roshy|turtle hermit
+Koro-sensei|koro sense|coro sensei
+Miss Wormwood|ms wormwood|mrs wormwood|calvin's teacher|calvin and hobbes teacher
+Charlie Brown's teacher|mrs othmar|peanuts teacher|the teacher from charlie brown|wah wah teacher|charlie brown teacher|charlie brown's teacher wah wah
+Principal Weatherbee|weatherbee|archie's principal
+Miss Grundy|ms grundy|mrs grundy|grundy
+Ichabod Crane|ichabod|icabod crane|ickabod crane|icabod|ichabod craine|itchabod crane|sleepy hollow teacher
+Miss Stacy|ms stacy|miss stacey|mrs stacy
+Mr. Chips|mr chipping|goodbye mr chips
+Miss Viola Swamp|miss viola|miss swamp|mrs swamp
+Miss Nelson|ms nelson|mrs nelson|miss nelson is missing|miss nelsen
+Mr. Krupp|benjamin krupp|krupp|captain underpants principal|mr krup|mr crupp
+Ms. Ribble|miss ribble|mrs ribble
+Mr. Tushman|principal tushman|tushman|wonder principal
+Miss Hoover|mrs hoover|ms hoover|lisa's teacher|lisa simpson's teacher
+Superintendent Chalmers|chalmers|super nintendo chalmers|superintendant chalmers
+Robert Langdon|langdon|da vinci code professor
+Professor Kirke|professor kirk|digory|the professor from narnia|narnia professor
+Professor Layton|layton|professor hershel layton|hershel|professor leighton
+Professor E. Gadd|e gadd|professor gadd|elvin gadd|professor egad|egadd
+Professor Frink|frink|professor john frink|john frink
+The Nutty Professor|julius kelp|buddy love|nuty professor
+Mr. Barkin|barkin
+Mr. Simmons|hey arnold teacher|robert simmons
+Mr. Vernon|vernon|principal vernon|assistant principal vernon|breakfast club principal
+Principal Snyder|snyder|buffy principal
+Rupert Giles|giles|rupert|mr giles|buffy librarian
+Principal Brown|principal nigel brown|gumball principal
+Miss Simian|ms simian|mrs simian
+Bobby Finstock|finstock|teen wolf coach
+Ms. Keane|miss keane|mrs keane|keane|ms keen
+Marilyn Thornhill|miss thornhill|thornhill
+Weems|wednesday principal|nevermore principal
+Principal Figgins|figgins|glee principal
+Phil|phil from hercules|hercules trainer|phil hercules|hercules's trainer
+Mr. Ray|finding nemo teacher|nemo's teacher|mister ray|mr ray finding nemo|finding nemo stingray
+Dean Hardscrabble|hardscrabble|monsters university dean
+Indiana Jones|doctor jones|dr indiana jones|indianna jones|indy jones|doctor indiana jones
+Dr. Henry Jones Sr.|henry jones|professor henry jones|henry jones sr|indiana jones dad
+Fraulein Maria|maria von trapp|maria sound of music|sound of music teacher|frauline maria|maria from sound of music
+Storm|ororo munroe|ororo
+Beast|hank mccoy|dr mccoy|beast x men
+Professor Grubbly-Plank|wilhelmina grubbly-plank|grubbly plank
+Obi-Wan Kenobi|obi one kenobi|obi wan kenobe|obi wan canobi
+Luke Skywalker|master luke
+Baldi|baldy|baldi's basics|baldis basics teacher
+Johnny Lawrence|sensei lawrence|sensei johnny lawrence|sensei johnny
+John Kreese|kreese|sensei kreese|john creese|sensei creese
+Professor Plum|plum clue|prof plum|proffesor plum
+Mary Poppins|marry poppins
+Miss Clavel|ms clavel|madeline teacher|miss clavell|madeline's teacher|mrs clavel
+Merlin|merlin the wizard|merlyn
+Mr. Kotter|kotter|welcome back kotter
+Uncle Iroh|iroh
+Sensei Wu|sensei woo|ninjago sensei|ninjago teacher
+Bruce Banner|professor banner hulk
+Coach John|coach john big nate
+Annie Sullivan|anne sullivan|helen keller's teacher
+
+[drop]
+principal ed rooney
+maria von trapp

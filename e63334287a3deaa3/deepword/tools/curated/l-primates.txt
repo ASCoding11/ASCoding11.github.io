@@ -113,8 +113,6 @@ potto
 drill
 gigantopithecus
 
-[deep]
-
 [add]
 # ---- everyday names for answers the list already has
 human|woman|mankind|humankind|human being|human beings|homo sapien|modern human
@@ -905,6 +903,7 @@ Dog-faced baboon
 Doguera
 Hylobatid
 Pongid
+de brazzas monkey|de brazza monkey
 
 [drop]
 # A famous faked photograph of a spider monkey, not a kind of primate.

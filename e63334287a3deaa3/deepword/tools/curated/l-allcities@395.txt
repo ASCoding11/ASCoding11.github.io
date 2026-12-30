@@ -74,8 +74,6 @@ thira
 timbuktu
 tegucigalpa
 
-[deep]
-
 [gem]
 thimphu
 tombstone
@@ -83,6 +81,17 @@ truth or consequences
 tromso
 timisoara
 
-[add]
-
 [drop]
+chikusei
+lafayette
+villages
+hammocks
+colony
+crossings
+bamberg
+richmond hill
+braintree
+kon tum
+vail
+phu tho
+sandy

@@ -29,10 +29,10 @@
   }
   function work(ms) {
     var t0 = performance.now(), n = 0; while (jobs.length) {
-      var J = jobs[0], g = J.m.geometry, p = g.attributes.position, ix = J.m.userData.thin ? new THREE.BufferAttribute(J.m.userData.thin.all, 1) : g.index /* (all of it, not only what is drawn from here) */, cnt = ix ? ix.count : p ? p.count : 0; if (!p || !p.count) { jobs.shift(); continue; }
+      var J = jobs[0], g = J.m.geometry, p = g.attributes.position, ix = J.m.userData.thin ? new THREE.BufferAttribute(J.m.userData.thin.all, 1) : g.index /* (all of it, not only what is drawn from here) */, cnt = ix ? ix.count : p ? p.count : 0, P3 = J.P || (J.P = p && J.m.parent && RP.numbers(p)); if (!P3 || !p.count) { jobs.shift(); continue; }
       for (; J.i + 2 < cnt; J.i += 3) {
         if ((++n & 255) === 0 && performance.now() - t0 > ms) { P.ms += performance.now() - t0; return; }
-        var a = ix ? ix.getX(J.i) : J.i, b = ix ? ix.getX(J.i + 1) : J.i + 1, c = ix ? ix.getX(J.i + 2) : J.i + 2; P.tris++; tri(p.getX(a), p.getY(a), p.getZ(a), p.getX(b), p.getY(b), p.getZ(b), p.getX(c), p.getY(c), p.getZ(c));
+        var a = ix ? ix.getX(J.i) : J.i, b = ix ? ix.getX(J.i + 1) : J.i + 1, c = ix ? ix.getX(J.i + 2) : J.i + 2; P.tris++; a *= 3; b *= 3; c *= 3; tri(P3[a], P3[a + 1], P3[a + 2], P3[b], P3[b + 1], P3[b + 2], P3[c], P3[c + 1], P3[c + 2]);
       } jobs.shift();
     } P.left = 0; P.ms += performance.now() - t0;
   }

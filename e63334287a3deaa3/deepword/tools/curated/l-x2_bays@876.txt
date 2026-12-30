@@ -1,0 +1,9 @@
+prompt: 876 | Name a gulf or a bay
+
+[drop]
+long island sound
+albemarle sound
+pamlico sound
+moray firth
+firth of forth
+puget sound

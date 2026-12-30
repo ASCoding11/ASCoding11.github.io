@@ -23,7 +23,7 @@
   mk.def('piperail', [6, 3].map(function (n) { return function (g) { bar(g, [0, 0, -1.1], [0, 1.09, -1.1], 0.037, n, IRON, 'paint'); [0.4, 0.76, 1.1].forEach(function (y, i) { bar(g, [0, y, -1.1], [0, y, 1.1], i === 2 ? 0.037 : 0.024, n, IRON, 'paint'); }); }; }), [35, 170], { rad: 1.3, cy: 0.6, cast: 1 });
   // ---- a low wall of reddish granite round the beds: 4 m along z
   mk.def('bedwall', [function (g) { S.box(g, 0, 0.2, 0, 0.13, 0.2, 2, GRAN, 'stone', mk.scan('ashlar'), 0.5, { skip: 'btfk' }); S.box(g, 0, 0.44, 0, 0.18, 0.045, 1.99, sc(GRAN, 1.14), 'stone', mk.scan('concrete'), 0.4, { skip: 'b' }); }], [260], { rad: 2.1, cy: 0.25, cast: 0 });
-  mk.def('steelpost', [12, 7].map(function (n) { return function (g) { S.lathe(g, 0, 0, [[0.15, 0], [0.15, 0.86], [0.152, 0.861], [0.152, 0.93], [0.15, 0.931], [0.15, 1.0], [0.13, 1.03], [0, 1.035]], n, STEEL, 'galv', null, 1, { c: [STEEL, STEEL, YEL, YEL, STEEL, STEEL, STEEL] }); }; }), [30, 150], { rad: 0.6, cy: 0.5 }, { hx: 0.15, hz: 0.15, h: 1.03 });
+  mk.def('pierpost', [12, 7].map(function (n) { return function (g) { S.lathe(g, 0, 0, [[0.15, 0], [0.15, 0.86], [0.152, 0.861], [0.152, 0.93], [0.15, 0.931], [0.15, 1.0], [0.13, 1.03], [0, 1.035]], n, STEEL, 'galv', null, 1, { c: [STEEL, STEEL, YEL, YEL, STEEL, STEEL, STEEL] }); }; }), [30, 150], { rad: 0.6, cy: 0.5 }, { hx: 0.15, hz: 0.15, h: 1.03 });
   mk.def('ironpost', [12, 7].map(function (n) { return function (g) { S.lathe(g, 0, 0, [[0.24, 0], [0.24, 0.07], [0.19, 0.13], [0.15, 0.17], [0.135, 0.62], [0.17, 0.66], [0.17, 0.71], [0.12, 0.76], [0.16, 0.83], [0.15, 0.92], [0.06, 0.99], [0, 1.0]], n, IRON, 'paint'); }; }), [30, 150], { rad: 0.6, cy: 0.5 }, { hx: 0.17, hz: 0.17, h: 0.98 });
   mk.def('decklamp', [7, 4].map(function (n) { return function (g) { bar(g, [0, 0, 0], [0, 7.4, 0], [0.09, 0.055], n, GRAY, 'galv'); bar(g, [0, 7.3, 0], [1.9, 7.75, 0], 0.035, n, GRAY, 'galv'); box(g, 2.05, 7.74, 0, 0.62, 0.11, 0.26, sc(GRAY, 0.8), 'galv'); box(g, 2.05, 7.675, 0, 0.46, 0.02, 0.2, [1, 0.93, 0.78], 'glow'); }; }), [60, 420], { rad: 4, cy: 4, cast: 1 });
   // ---- the raised roadway. P: [x, height, z, half width] from one end to the other
@@ -83,7 +83,7 @@
         for (z = a[0] + 0.5; z < a[1]; z += 0.95) { var r = L.rnd(), q = L.rnd(); if (r > 0.94) continue; put(Math.sin(z * 0.11) + r > 0.55 ? 'bush' : 'box', -1325.84 + (q - 0.5) * 0.5, z, r * 9, { y: 0.12, s: 0.72 + q * 0.35, solid: false }); }
       });
       // where cars or people cross: steel posts either side of the path; old iron ones before the carrier
-      CROSS.forEach(function (z) { [PATH - 2.35, PATH + 2.35, PATH - 4.4].forEach(function (x) { put('steelpost', x, z); }); }); for (i = 0; i < 11; i++) put('ironpost', -1341.6 + Math.max(0, 3 - i) * 0.5, -92 + i * 2.6);
+      CROSS.forEach(function (z) { [PATH - 2.35, PATH + 2.35, PATH - 4.4].forEach(function (x) { put('pierpost', x, z); }); }); for (i = 0; i < 11; i++) put('ironpost', -1341.6 + Math.max(0, 3 - i) * 0.5, -92 + i * 2.6);
       // the raised roadway
       z = mid(NORTH); put('northramp', z[0], z[1]); z = mid(SOUTH); put('southramp', z[0], z[1]); for (i = 0; i < NB; i++) put('viabay', MX, N0 + (i + 0.5) * BAY, 0, { y: UP });
       for (i = 0; i <= NB; i++) bentAt('viabent', MX, N0 + i * BAY + (i === 0 ? 0.6 : i === NB ? -0.6 : 0), 0, HW);

@@ -27,10 +27,25 @@ astronomical unit
 angstrom
 hand
 cubit
-
-[lure]
-
-[deep]
+Decimetre
+step
+Pace
+football field
+block
+Finger
+rod
+chain
+Hectometre
+Decametre
+--- 30
+Link
+Pole
+Thou
+Megametre
+Picometre
+Light-second
+Mil
+Car length
 
 [gem]
 # Real lengths a few players will know: the MIT student, the grain of barley, the army's kilometre, the cloth
@@ -67,7 +82,6 @@ Millimetre
 Kilometre
 Hubble length
 Beard second
-Barn megaparsec
 Cun
 German mile
 Swedish mile
@@ -253,7 +267,7 @@ mondopoint
 pixel
 kenning
 spat
-Hair's breadth|hairs breadth|hairsbreadth|hairbreadth
+Hair's breadth|hairs breadth|hairsbreadth|hairbreadth|hair width|hair
 Stone's throw|stones throw
 Bowshot
 City block|block
@@ -370,3 +384,74 @@ Light-fortnight|light fortnight
 Earth diameter
 Solar diameter
 Lunar radius
+block
+linear foot
+running metre
+flight level
+siegbahn
+viewport height
+viewport width
+vmax
+vmin
+scale independent pixel
+altuve
+birmingham wire gauge
+needle gauge
+Admiralty mile
+Portuguese league
+Hao (Chinese unit)|hao
+Ren (Chinese unit)
+Sun (Japanese inch)|sun
+Duym
+Fut (Russian foot)|fut
+Palec
+Aln
+Fod (Danish foot)|fod
+Rode (Danish rod)|rode
+Vadem
+Linie
+Schritt
+Spanne
+Wegstunde
+Cordel
+Milla
+Oncia
+Lichas
+Gradus
+Mille passus
+Sesquipes
+Palmipes
+Kaneh
+Gomed
+Kush (cubit)|kush
+Nindan
+Beru
+Shusi
+Arm's length|arms length|arm length|arm lengths
+Linear yard
+Kaki (Malay foot)|kaki
+Dangkal
+Phan (Vietnamese unit)|phan
+Gyrd
+Chek (Hong Kong foot)|chek
+Tsun
+metre
+us survey inch
+feet
+lightyears
+international fathom
+fur
+hours walk
+nmi
+us survey rods
+parallax second
+au
+Stride|strides
+Head
+Rem
+ft
+yd
+nm
+
+[drop]
+hanegada

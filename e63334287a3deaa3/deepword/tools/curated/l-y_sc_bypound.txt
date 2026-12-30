@@ -35,6 +35,11 @@ ham
 cookies
 bagels
 --- 30
+Beer
+Fruit
+Vegetables
+Wine
+Nuts
 
 [gem]
 fudge
@@ -45,3 +50,22 @@ golf balls
 fabric
 propane
 lobster
+
+[add]
+Beer
+Wine
+Fruit
+Vegetables|Veg
+Cable
+Compost
+Nuts
+Toffee
+Pick and mix
+gas|petrol
+ground beef|mince
+candy|sweets
+cookies|biscuits
+fabric|material
+yarn|wool
+hot dog buns|buns
+firewood|logs

@@ -160,9 +160,6 @@ salsify
 cardoon
 mangelwurzel
 
-[deep]
-# (every hand-written vegetable of weight 3 to 5 is an everyday one and is on the said list)
-
 [add]
 # ---- more spellings for vegetables the list already has. A named variety is a spelling of its vegetable
 # ("yukon gold" scores as potato does) unless the list already keeps that kind as an answer of its own.
@@ -623,7 +620,7 @@ Cosmic purple carrot
 White satin carrot|white carrot
 Yellow carrot
 Black carrot|kali gajar
-Baby carrots|baby carrot
+Baby carrots|baby carrot|baby carots
 Cylindra beet|cylindra
 Bull's blood beet|bulls blood beet
 White beet|albino beet
@@ -658,7 +655,7 @@ Mauka
 Enset|false banana|ensete
 Kudzu root|kudzu
 Chervil root|tuberous chervil|turnip rooted chervil
-Chicory root
+Chicory root|chickory
 Dandelion root
 Pignut|earthnut
 Tropea onion|torpedo onion|red tropea onion
@@ -1415,6 +1412,33 @@ Finferli
 Prataiolo
 Ovoli
 Spugnole
+carrot|caret|carrotts|carrets|karrot|carrot root|carots|heirloom carrot|orange carrots
+onion|yellow onions|onin|onyon|onon|oinion
+potato|baking potatoes|yukon gold potatoes|idaho potatoes|idaho|patato|pottato|potatoes
+beet|golden beets|beat|beats|beeets|red beets|beetroots|beet roots
+ginger|ginger roots|gingerroot
+celeriac|celeryroot|celery roots|celariac
+cassava|yucca root|tapioca|casava|cassave|kasava
+turnip|turnup|turnups|ternip|turnnip|tunip|ternips
+radish|radishs|radich|raddishes|rasish|raddich
+sweet potato|sweetpotato|sweet potatos|sweet patato|sweet potatoes
+yam|yamm|yam root
+garlic|garlik|galic
+rutabaga|rutabagas|rootabaga|rutabagga|rudabaga|rutebaga|ruttabaga|swedes
+horseradish|horseraddish|horse raddish|horse radish root
+taro|taro roots|tarro
+daikon|dikon|diakon|daikon radishes|daicon
+shallot|shalot|shalots|shallotts
+jicama|jicima|jicama root|jikama
+kohlrabi|kohlrabbi|kolrabbi|cohlrabi
+red onion|red onions|purple onion
+white onion|white onions
+sweet onion|sweet onions|vidalia
+water chestnut|waterchestnut
+turmeric root|tumeric|tumeric root|termeric
+jerusalem artichoke|sunchokes|sun choke|jerusalem artichokes
+lotus root|lotus|lotus roots
+burdock|burdock roots|gobo root
 
 [drop]
 # The data has these beside the same vegetable under its other name. Each is one answer now (see [add]).
@@ -1431,6 +1455,3 @@ seakale beet
 amaranth greens
 friarielli
 catalogna
-
-[show]
-# A better name to show for an answer: answer|Shown Name

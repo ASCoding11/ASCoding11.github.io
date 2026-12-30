@@ -35,6 +35,10 @@ Robert Griffin III
 Sugar Ray Leonard
 Donovan Mitchell
 --- 30
+Harry Kane
+Andy Murray
+Tom Brady
+Kobe Bryant
 
 [gem]
 Mark Martin
@@ -45,3 +49,23 @@ Thurman Thomas
 Debi Thomas
 Frank Thomas
 Lorenzo Neal
+
+[drop]
+nina haver l seth
+mona l seth
+lene l seth
+tonje l seth
+
+[add]
+Kobe Bryant
+Harry Kane
+Anthony Davis
+Tom Brady
+Andy Murray
+Kyle Walker
+Steve Davis
+Gary Neville
+Phil Neville
+Mo Farah|farah
+LeBron James|lebron
+Derrick Henry|derek henry

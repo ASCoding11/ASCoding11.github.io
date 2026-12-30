@@ -25,8 +25,8 @@
   // ------------------------------------------------------------------ the pictures
   var CELL = { lemon: 0, olive: 1, pine: 2, cypress: 3, lentisk: 4, ivy: 5, boug: 6, broad: 7, geranium: 8, umbel: 9, grass: 10, straw: 11, frond: 12, broom: 14, rosemary: 15 };
   function rect(c) { var i = CELL[c], x = i % 4 / 4, y = 1 - Math.floor(i / 4) / 4, e = 3 / 2048; return [x + e, y - 0.25 + e, x + (c === 'frond' ? 0.5 : 0.25) - e, y - e]; }
-  var texA = null, texN = null;
-  F.load = function () {
+  var texA = null, texN = null, uA = { value: null }, uN = { value: null };
+  F.load = function () {   // (again when the graphics card has been away: R.repaint)
     var low = RP.R.qname === 'low', N = low ? 1024 : 2048;
     return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error('leaves')); }; im.src = DIR + (low ? 'leaves.low' : 'leaves.2048') + '.webp?v=' + VERSION; }).then(function (im) {
       var c = document.createElement('canvas'); c.width = c.height = N;
@@ -41,7 +41,7 @@
       col = square(low ? 1 : 2);
       for (i = 0; i < n; i++) { px[i * 4] = col[i * 4]; px[i * 4 + 1] = col[i * 4 + 1]; px[i * 4 + 2] = col[i * 4 + 2]; px[i * 4 + 3] = cut[i * 4]; }
       texA = made(px, T.RGBAFormat); texA.encoding = T.sRGBEncoding; RP.R.renderer.initTexture(texA); texA.image = { data: null, width: N, height: N };
-      c.width = c.height = 1;
+      c.width = c.height = 1; uA.value = texA; uN.value = texN;
     });
   };
 
@@ -487,7 +487,7 @@
   var BODY = ['#include <begin_vertex>', '#ifdef USE_INSTANCING', ' transformed = plantWind(position, instanceMatrix);', '#endif', 'vPuv = uv; vFx = vec3(aFx.z * 255.0, aFx.w, aCol.a);'].join('\n');
   F.focU = { value: new T.Vector4(0, 0, -3, 0) }; F.aimU = { value: 0 };
   function material() {
-    var low = RP.R.qname === 'low', S = RP.Scans, uA = { value: texA }, uN = { value: texN };
+    var low = RP.R.qname === 'low', S = RP.Scans;
     var m = F.mat = new T.MeshLambertMaterial({ side: T.DoubleSide, alphaTest: 0.4 });
     if (RP.R.q.msaa) m.alphaToCoverage = true;
     var mb = S.L[S.id.bark], mp = S.L[S.id.palmbark], mn = S.L[S.id.pinebark], v3 = function (l) { return 'vec3(' + l.slice(2, 5).map(function (x) { return x.toFixed(4); }).join(', ') + ')'; };
@@ -516,6 +516,7 @@
           '  #ifdef PLANT_N', '  pT = (textureGrad(tLeafN, vPuv, pX, pY).xy * 2.0 - 1.0) * 0.8;', '  #endif',
           '} else if (pK < 3.5 || pK > 4.5) {',
           '  vec3 bu = vec3(vPuv, pK < 2.5 ? SCAN_bark : pK < 3.5 ? SCAN_palmbark : SCAN_pinebark); vec4 bk = textureGrad(uSA, bu, pX, pY);',
+          '  if (pK > 2.5 && pK < 3.5) bk.rgb = max(bk.rgb, ' + v3(mp) + ' * 0.5);',   // (one black crack in the palm bark's picture gave away how often it repeats up the trunk)
           '  diffuseColor.rgb *= vPcol * bk.rgb / (pK < 2.5 ? ' + v3(mb) + ' : pK < 3.5 ? ' + v3(mp) + ' : ' + v3(mn) + ');',
           '  #ifdef PLANT_N', '  pT = (textureGrad(uSB, bu, pX, pY).xy * 2.0 - 1.0) * (pK < 2.5 || pK > 4.5 ? 1.5 : 4.0); pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '  #endif',
           '} else diffuseColor.rgb *= vPcol;',
@@ -540,7 +541,7 @@
           '#endif'
         ].join('\n'));
     };
-    m.customProgramCacheKey = function () { return 'plant6' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'plant7' + (low ? 'L' : ''); };
     var d = F.depth = new T.MeshDepthMaterial({ side: T.DoubleSide });
     d.onBeforeCompile = function (sh) {
       sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA;
@@ -554,7 +555,9 @@
   var Q = {};   // kind -> rows of [x, y, z, a, b, sy] and tints, until finish()
   function list(kind) { return Q[kind] || (Q[kind] = { r: [], c: [], m: /patch|face|stone/.test(KIND[kind][0]) ? [] : null, k: [] }); }
   // tint: [r, g, b] times the plant's own colours
+  F.keepOff = null;   // (x, z): nothing is planted there for the time being (a place that gets its own plants later)
   F.plant = function (kind, x, y, z, yaw, s, sy, tint) {
+    if (F.keepOff && F.keepOff(x, z)) return;
     var l = list(kind), h; s = s || 1; h = s * (sy || 1); l.r.push(x, y, z, Math.cos(yaw) * s, Math.sin(yaw) * s, h); l.k.push(s);
     if (tint) l.c.push(tint[0], tint[1], tint[2]); else l.c.push(1, 1, 1);
     var c = CROWN[kind]; if (c && c[1] * s > 0.7 && c[2] * h > 0.45) crown([x, y + c[0] * h, z, c[1] * s, c[2] * h, c[1] * s]);
@@ -639,7 +642,7 @@
     var P = RP.G && RP.G.player, R = RP.R, f = F.focU.value;
     cam.updateMatrixWorld();
     F.aimU.value = P && P.pos && RP.G.mission ? P.aimW || 0 : 0;
-    if (P && P.pos && RP.G.mission) { _fo.set(P.pos.x, P.pos.y + 1.25, P.pos.z).applyMatrix4(cam.matrixWorldInverse); f.set(_fo.x, _fo.y, _fo.z, _fo.z < -0.6 && _fo.z > -9 ? 1 : 0); } else f.w = 0;
+    if (P && P.pos && RP.G.mission && !(RP.Cine && RP.Cine.far)) { _fo.set(P.pos.x, P.pos.y + 1.25, P.pos.z).applyMatrix4(cam.matrixWorldInverse); f.set(_fo.x, _fo.y, _fo.z, _fo.z < -0.6 && _fo.z > -9 ? 1 : 0); } else f.w = 0;
     cam.getWorldDirection(_fw);
     var cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, dx = cx - S.x, dy = cy - S.y, dz = cz - S.z;
     if (dx * dx + dy * dy + dz * dz < 1.44 && _fw.dot(S.f) > 0.9976 && Math.abs(cam.fov - S.fov) < 3 && cam.aspect === S.asp && S.sun.equals(R.sunDir)) return;

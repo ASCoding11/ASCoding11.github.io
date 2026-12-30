@@ -160,8 +160,6 @@ Spurs
 Parentheses
 Vocal cords
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 salt and pepper set
@@ -1383,7 +1381,6 @@ Swings
 Monkey bars
 Bunk beds pair
 Twin prams
-Double buggy
 Twin stroller
 Car seats pair
 Booster seats
@@ -2132,7 +2129,3 @@ Shortalls
 Overalls pair
 Bib overalls
 Lederhosen pair
-
-[drop]
-
-[show]

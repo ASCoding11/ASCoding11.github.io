@@ -42,3 +42,6 @@ disc golf
 parkour
 shuffleboard
 orienteering
+
+[add]
+race walking|walking

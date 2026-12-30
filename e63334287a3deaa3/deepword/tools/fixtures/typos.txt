@@ -112,7 +112,7 @@
 0 | egipt | fix | egypt | one letter wrong
 243 | frozzen | fix | frozen | a doubled letter
 243 | the little mermiad | fix | little mermaid | two letters swapped, after "the"
-278 | soccor | fix | soccer | one letter wrong
+278 | soccor | count | soccer | one letter wrong (now written in as a spelling, so it counts exactly)
 278 | voleyball | fix | volleyball | a doubled letter left out
 311 | saxaphone | count | saxophone | one letter wrong (now written in as a spelling, so it counts exactly)
 311 | gitar | count | guitar | a letter missing (now written in as a spelling, so it counts exactly)
@@ -127,7 +127,7 @@
 59 | lino | button | lion | four letters typed: too short to put right unasked
 59 | snak | button | snake | four letters typed
 59 | wolg | button | wolf | four letters typed
-5 | texs | button | texas | four letters typed
+5 | texs | count | texas | four letters typed (now "tex" is written in as a spelling, so it counts)
 5 | utha | button | utah | four letters typed
 5 | ohoi | button | ohio | four letters typed
 0 | nigera | button | nigeria | two known answers are one letter away (Nigeria, Niger): the player picks
@@ -153,3 +153,11 @@
 198 | mistak | button | mistake | a letter missing
 151 | bakery | nothing | - | a real word that does not fit the prompt
 151 | zzzzz | nothing | - | nonsense
+79 | a bat | exact | bat | an "a" in front says nothing about the answer
+59 | An Elephant | exact | elephant | an "an" in front
+663 | some cotton candy | exact | cotton candy | "some" in front
+59 | an elephamt | fix | elephant | an "an" in front of a slip
+652 | a tv | exact | TV | TV with an "a", not ATV with a gap
+543 | a star is born | exact | A Star Is Born | an answer that starts with "a" is tried whole first
+192 | a hat | exact | hat | a word prompt too
+805 | a mouse | no | - | the "a" doesn't make a word start with A

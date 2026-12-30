@@ -37,3 +37,21 @@ ropa vieja
 sauerbraten
 bobotie
 steak tartare
+
+[drop]
+tower burger
+
+[add]
+Mince and dumplings
+Keema|keema curry
+Rissoles|rissole
+Beef hotpot|hotpot
+chili con carne|chilli con carne
+Beef sausage|sausages
+beef kebab|kebab
+Stir fried beef|beef stir fry
+beef rendang|rendang
+roast beef|sunday roast
+roast beef sandwich|beef sandwich
+T-bone steak|t bone
+burger|beef burger

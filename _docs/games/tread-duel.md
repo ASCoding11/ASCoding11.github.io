@@ -11,9 +11,12 @@ art, sounds, words and numbers are ours, and none of the well-known tank games' 
 **Modes**: Online (below), Vs Bot (four levels, Easy, Normal, Hard and Expert, with your win–loss record against
 each) and 2 Players (P1 on W/S to drive, A/D to turn, Space to fire, Q or E to use a pickup; P2 on the arrows (or I,
 J, K, L), / or O to fire, . or U for a pickup; or two controllers, the first one P1, where the d-pad is tank
-controls and the stick points and drives like the touch stick; every key can be changed under Change keys). P2 fires
+controls and the stick points and drives like the touch stick; every key can be changed under Change keys). Controllers go through
+[controls.js](../site/controls.md) (`GPAD`, because `PAD` is the margin round the board): `pollPads` reads each player's own from
+`GPAD.seat`, the shared script moves through the menus, and in 2 Players pulling out either one pauses. P2 fires
 on / or O rather than K because K is already Back in the I J K L cluster. Against a bot either player's keys work.
-The menu picks the arena (one of six, or Mixed: a different one each round, in a random order per match), the rounds
+On a phone the 2 Players card has no Play button until a key is pressed or two controllers are connected (`twoOk()`,
+`body.notwo`). The menu picks the arena (one of six, or Mixed: a different one each round, always in the same order from a random first one), the rounds
 to win (3, 5 or 7) and turns Pickups on or off.
 
 **The core** is the `<script id="core">` block (`window.TDCore`): the whole match as plain functions on plain
@@ -62,7 +65,9 @@ level beats the one below it most of the time (see the pull request for the numb
 **Drawing**: the arena is drawn once into its own canvas per size (floor, shadows) with the walls on a second layer
 drawn over the tanks, so a tank just above a wall slips behind it; tread prints and scorch marks go on a third layer
 cleared each round; crates, pickups, mines, tanks, shells, trails and effects are drawn each frame. A dotted line
-shows where each human player's barrel points.
+shows where each human player's barrel points. On phones, YOU stands over your own tank until about 3 s into each
+round (against the bot and online), an upright phone's score bar has the names over the dots, the turn-your-phone line
+sits under the arena (`--ty` from `layout()`), and Rematch and Menu stay pinned to the bottom of the results sideways.
 
 **Sound** is made in the page (`SFX`) with a quiet engine hum per tank; there is no music, and nobody has listened
 to it on many devices yet. **Online** (`rooms/td-<code>` in the shared Firebase Realtime Database, the same config,
@@ -73,12 +78,12 @@ page's invite chain and in party.js's `GAMES` with `max: 2`; loads `gamechat.js`
 room holds two people (a third is turned away); whoever has been in it longest (smallest `j`) is the host and drives
 the orange tank (seat 0), the other the blue one (seat 1). The room screen lists both, lets the host change the
 arena, rounds and pickups (the menu's own `.opts` controls, moved in) and press Start; Rematch on the results is the
-host's too, and either player leaving sends the other back to the room screen. Each player's node
+host's too, and a player who leaves sends the other back to the room screen. Each player's node
 `rooms/td-<code>/players/<uid>` carries `n`, `c` (the seat colour), `x`, `z`, `h` (always 0) and `ts` (the shared
-rules require all six), `j`, and: from the host, `m` (`{ id, ph: 'lobby'|'play', ar, tg, pk, sd }`, the match and
-its seed) and, during a match, `s`, the world (`mid`, round, arena index, phase, score, round time, over/winner, the
+rules require all six), `j`, and: from the host, `m` (`{ id, gu, ph: 'lobby'|'play', ar, tg, pk, sd }`, the match, its
+guest and its seed) and, during a match, `s`, the world (`mid`, round, arena index, phase, score, round time, over/winner, the
 host's tank, alive/item/shield/rush for both, shells, mines, pickups, broken crate cells, the results table numbers,
-`fq` the last guest shot it took, and `e`, the last 2 s of core events with a sequence number and time); from the
+`fq` and `uq` the last guest shot and pickup use it took (a guest who reloaded counts on from there), and `e`, the last 2 s of core events with a sequence number and time); from the
 guest, `g` (`mid`, its round, its own tank, and its recent shots `f` [seq, x, y, angle, time] and pickup uses `u`).
 
 **Who decides what**: the host's browser runs the match in the core exactly as offline, with the guest's tank marked
@@ -96,6 +101,20 @@ host by about that much. Updates go about 20 times a second while a match is on;
 running on a timer. Online games don't touch the save, the record or stats.js. The core's online additions (`ext` in
 `stepTank`, `control()` shared by `step()` and `drive()`, `FIRE_CD` and `RUSHV` exported) leave offline play step
 for step the same.
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`ON.opp`, `ON.host`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+very first thing it writes, because a guest who sees the host without a match goes to the lobby. The round that was on
+starts again. The match stands still until the room has the host again and the guest is there too, so it also outlasts a guest whose connection drops during that reload. A guest on a page from before December 2026 may be in the lobby by then; a new match can start there. After
+45 s (`WAIT_MS`), or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`. The page leaves its room when it is put away
+(`pagehide`) but keeps the room in the address; if the browser shows that same page again (Back, Forward), it loads
+itself afresh (`pageshow`), so the player can go back in.
 
 **Saved in this browser only**: `tread-duel:save` (`{ v: 1, lvl, arena (-1 for Mixed), target, picks, rec: { easy,
 normal, hard, expert: [wins, losses] }, run, best, help, lastMode }`), `tread-duel:mute`, keys under

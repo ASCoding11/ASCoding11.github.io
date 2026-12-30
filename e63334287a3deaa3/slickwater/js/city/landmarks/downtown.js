@@ -118,7 +118,7 @@
   });
 
   // ------------------------------------------------------------------ the Statue of Liberty (1886): 93 m from the ground to the torch
-  S('verd', { kind: 0, tex: 'stucco', wall: '#6f9c89', rough: 0.72, grit: 0.7 }); S('verdF', { kind: 6 }, 'verd'); S('fort', { kind: 0, tex: 'stone', wall: '#9b9285', jw: 1.6, jh: 0.7 }); S('ped', { kind: 0, tex: 'stone', wall: '#b9ad98', jw: 1.5, jh: 0.75 }); S('lawn', { kind: 0, tex: 'stucco', wall: '#4d6a34', rough: 1 }); S('leafy', { kind: 0, tex: 'stucco', wall: '#33512a', rough: 1 });
+  S('verd', { kind: 0, tex: 'stucco', wall: '#6f9c89', rough: 0.72, grit: 0.7 }); S('verdF', { kind: 6 }, 'verd'); S('fort', { kind: 0, tex: 'stone', wall: '#9b9285', jw: 1.6, jh: 0.7 }); S('ped', { kind: 0, tex: 'stone', wall: '#b9ad98', jw: 1.5, jh: 0.75 }); S('lawn', { kind: 0, tex: 'stucco', wall: '#4d6a34', rough: 1 }); S('leafy', { leaf: 1, kind: 0, tex: 'stucco', wall: '#33512a', rough: 1 });
   L.add('liberty', {
     x: -659, z: 9082, near: 0,
     shell: function (k) {

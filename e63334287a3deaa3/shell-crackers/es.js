@@ -28,6 +28,7 @@
     // controls list
     'Move': 'Moverse', 'Jump': 'Saltar', 'Shoot': 'Disparar', 'Hold to aim / scope': 'Mantén para apuntar / mira',
     'Main gun · pistol': 'Arma principal · pistola', 'Throw a yolk bomb': 'Lanzar una bomba de yema', 'Melee whack': 'Golpe cuerpo a cuerpo',
+    'Look': 'Mirar', 'Left thumb': 'Pulgar izq.', 'Right thumb': 'Pulgar der.', 'Look speed': 'Velocidad de la cámara', 
     'Reload': 'Recargar', 'Use a streak reward': 'Usar un premio de racha', 'Scoreboard': 'Tabla', 'Pause, loadout, invite': 'Pausa, equipo, invitar',
     'Pick a weapon while cracked': 'Elegir arma mientras estás cascado', 'Change keys': 'Cambiar teclas',
     'SPACE': 'ESPACIO', 'LEFT CLICK': 'CLIC IZQ.', 'RIGHT CLICK': 'CLIC DER.', 'SHIFT · RIGHT CLICK': 'SHIFT · CLIC DER.', 'G OR E': 'G O E', 'L-CLICK': 'CLIC IZQ.', 'R-CLICK': 'CLIC DER.', 'SHIFT · R-CLICK': 'SHIFT · CLIC DER.', 'G or E': 'G o E', 'F or V': 'F o V',
@@ -58,7 +59,7 @@
     'Starting…': 'Empezando…', 'Waiting for the host…': 'Esperando al anfitrión…',
     'Egg': 'Huevo', 'Cracks': 'Cascó', 'Cracked': 'Cayó', 'Gun': 'Arma', 'bot': 'bot', 'Done': 'Listo',
     'A draw': 'Empate', 'Your team wins!': '¡Ganó tu equipo!', 'Red team wins': 'Ganó el equipo Rojo', 'Blue team wins': 'Ganó el equipo Azul', 'Red': 'Rojo', 'Blue': 'Azul',
-    'Invite link copied. Your friend opens it and enters the code to join.': 'Invitación copiada. Tu amigo la abre y pone el código para entrar.',
+    'Invite link copied. Your friend opens it to join.': 'Invitación copiada. Tu amigo la abre y entra.',
     // HUD (static parts)
     'Accuracy': 'Precisión', 'Hits / shots': 'Aciertos / tiros', 'Headshots': 'A la cabeza', 'Pops': 'Globos',
     'THE BIG FRY': 'THE BIG FRY', 'Streak': 'Racha', 'CRACKED!': '¡CASCADO!', 'Next weapon:': 'Próxima arma:', 'Click to play': 'Haz clic para jugar',
@@ -168,7 +169,7 @@
     'Bullseye!': '¡Al centro!', '{n} ring': 'anillo {n}', 'Edge': 'Borde', '{s} · {d} m board': '{s} · blanco a {d} m', 'Balloon popped': 'Globo reventado',
     'Next: {g}': 'Sigue: {g}', 'Last gun': 'Última arma', 'Last gun: crack to win': 'Última arma: casca para ganar', '{g} (Gun Game, {a} of {b})': '{g} (Gun Game, {a} de {b})',
     "The database wouldn't start this room's match ({e})": 'La base de datos no inició la partida de esta sala ({e})',
-    'Waiting for other eggs to join this lobby…': 'Esperando que entren otros huevos a esta sala…',
+    'No one else is here yet · To play bots, open the menu (Esc), leave and pick Practice vs bots': 'Todavía no hay nadie más · Para jugar con bots, abre el menú (Esc), sal y elige Práctica con bots',
     'Waiting for friends · Esc for the invite link': 'Esperando amigos · Esc para la invitación',
     'You have the flag: run it home': 'Tienes la bandera: llévala a tu base', 'You have the flag, but yours must be home to score': 'Tienes la bandera, pero la tuya debe estar en tu base para anotar',
     '{m} · unranked, nothing is saved': '{m} · sin ranking, no se guarda nada',
@@ -187,6 +188,7 @@
     'Now: {m}. The host picks the next match’s rules.': 'Ahora: {m}. El anfitrión elige las reglas de la próxima partida.',
     'Now: {m}. The host, {h}, picks the next match’s rules.': 'Ahora: {m}. El anfitrión, {h}, elige las reglas de la próxima partida.',
     'Now: {m}.': 'Ahora: {m}.',
+    'Setting out the map…': 'Preparando el mapa…',
     'Graphics set to Fast to keep the game smooth': 'Gráficos en Rápido para que el juego vaya fluido',
     'home': 'base', 'taken': 'robada', 'dropped': 'caída',
     'You': 'Tú', 'Someone': 'Alguien'

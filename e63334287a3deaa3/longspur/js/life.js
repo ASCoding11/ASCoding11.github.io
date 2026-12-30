@@ -3,6 +3,7 @@
  *
  *   townsfolk   walk between porches, stop to idle, go indoors at night, run from gunfire and then crouch. Nothing can
  *               hurt them (actor.safe). The few with names (the Sheriff, the rancher...) stand where the story needs them.
+ *               They and the gang find their way round walls and each other (paths.js).
  *   the gang    stand guard until they see or hear you, then spread out, close to the reach of their own gun, aim for a
  *               beat and fire. Only LS.life.TOKENS of them shoot at any moment; the rest move. Some ride.
  *   the wild    herds by country (LS.wild): deer, bison, mustangs, jackrabbits, bighorn, coyotes, wolves, a bear. They
@@ -19,12 +20,12 @@ const life = LS.life = { town: [], gangs: [], named: {}, TOKENS: 2, hitch: [] },
 const V1 = new T.Vector3(), V2 = new T.Vector3(), O = { mesa: 0, up: 0, desert: 0, prairie: 0 };
 const hour = () => (LS.sky ? LS.sky.hour : 12), isNight = () => { const h = hour(); return h > 21.3 || h < 5.6; };
 const pla = () => (LS.player && LS.player.a && !LS.player.a.dead ? LS.player.a : null);
-function go(a, x, z, v, stop) { const dx = x - a.x, dz = z - a.z, d = Math.hypot(dx, dz); if (d < (stop || 0.6)) { a.mvx = a.mvz = 0; return true; } a.mvx = dx / d * v; a.mvz = dz / d * v; return false; }
+const go = LS.paths ? LS.paths.go : (a, x, z, v, stop) => { const dx = x - a.x, dz = z - a.z, d = Math.hypot(dx, dz); if (d < (stop || 0.6)) { a.mvx = a.mvz = 0; return true; } a.mvx = dx / d * v; a.mvz = dz / d * v; return false; };      // round what is in the way (paths.js), or straight there without it
 
 // ---------- townsfolk ----------
 function townStep(a, dt) {
   const b = a.data, p = pla(); b.t -= dt;
-  if (b.fear > 0) { b.fear -= dt; if (b.fear > 5) { const fv = lerp(a.mo.run, a.mo.sprint, 0.45); a.mvx = Math.sin(b.fa) * fv; a.mvz = Math.cos(b.fa) * fv; a.cower = 0; } else { a.mvx = a.mvz = 0; a.cower = lerp(a.cower, 1, ease(6, dt)); } if (b.fear <= 0) { b.t = 0; } return; }
+  if (b.fear > 0) { b.fear -= dt; if (b.fear > 5) { const fv = lerp(a.mo.run, a.mo.sprint, 0.45); if (LS.paths && LS.paths.on) { if (!b.run) b.run = { x: a.x + Math.sin(b.fa) * 45, z: a.z + Math.cos(b.fa) * 45 }; if (go(a, b.run.x, b.run.z, fv, 1)) b.fear = 5; } else { a.mvx = Math.sin(b.fa) * fv; a.mvz = Math.cos(b.fa) * fv; } a.cower = 0; } else { a.mvx = a.mvz = 0; a.cower = lerp(a.cower, 1, ease(6, dt)); } if (b.fear <= 0) { b.t = 0; } return; }
   a.cower = lerp(a.cower, 0, ease(5, dt));
   if (b.in) { if (!isNight() || b.owl) { b.in = false; a.hidden = false; b.t = 0; } return; }
   if (b.to) { if (go(a, b.to.x, b.to.z, b.v, 0.7)) { if (b.door) { b.in = true; a.hidden = true; a.mvx = a.mvz = 0; b.to = null; return; } a.face = b.to.a != null ? b.to.a + PI : null; b.to = null; b.t = 3 + rnd() * 12; }
@@ -59,7 +60,7 @@ function gangStep(a, dt) {
   if (LS.time.t - b.seen > TU.fight.lose && d > 30) { b.state = 'idle'; a.aiming = false; b.post = { x: b.lx, z: b.lz, a: a.a }; if (b.tok) { b.tok = false; firing--; } return; }
   const R = REACH[a.gun] || REACH.revolver, ty = Math.atan2(dx, dz); b.think -= dt;
   if (m && !m.dead) { // on horseback: close in, then ride round you
-    const far = d > 30, tang = ty + (b.side > 0 ? 1.25 : -1.25); m.ctl.a = far ? ty : d < 11 ? ty + PI * 0.8 * b.side : tang; m.ctl.v = far ? TU.horse.gaits[4] * 0.86 : TU.horse.gaits[3] * 0.8; if (b.think <= 0) { b.think = 4 + rnd() * 4; if (rnd() < 0.3) b.side = -b.side; }
+    const far = d > 30, tang = ty + (b.side > 0 ? 1.25 : -1.25); m.ctl.a = far ? (LS.paths ? LS.paths.heading(a, p.x, p.z) : ty) : d < 11 ? ty + PI * 0.8 * b.side : tang; m.ctl.v = far ? TU.horse.gaits[4] * 0.86 : TU.horse.gaits[3] * 0.8; if (b.think <= 0) { b.think = 4 + rnd() * 4; if (rnd() < 0.3) b.side = -b.side; }
   } else {
     if (b.think <= 0) { b.think = 1.1 + rnd() * 1.6; const want = lerp(R[0], R[1], b.k), side = (rnd() < 0.5 ? -1 : 1) * (3 + rnd() * 6), gx = b.can ? p.x : b.lx, gz = b.can ? p.z : b.lz, ux = (a.x - gx) / (d || 1), uz = (a.z - gz) / (d || 1);
       b.gx = gx + ux * want - uz * side; b.gz = gz + uz * want + ux * side; b.gv = !b.can || d > R[1] ? lerp(a.mo.run, a.mo.sprint, 0.33) : d < R[0] * 0.7 ? a.mo.run : a.mo.walk * 1.35; if (b.can && d > R[0] && d < R[1] && rnd() < 0.35) b.gv = 0; }
@@ -82,7 +83,7 @@ life.gang = function (posts, o) {
     const boss = o.boss && i === 0, a = new folk.Actor({ seed: 300 + Math.floor(rnd() * 900), team: 'gang', mask: boss ? 0 : pick(MASK), hat: boss ? '#1f1b18' : pick(['#1f1b18', '#3a2c20', '#4a4038']), vest: boss ? '#5b2f28' : null, hp: boss ? o.boss.hp : 55 + Math.floor(rnd() * 30), name: boss ? o.boss.name : '', holster: 1, body: boss ? 'duster' : null, head: boss ? 'duster' : null }, q.x, q.z, q.a || rnd() * 6);
     a.setGun(boss ? o.boss.gun || 'rifle' : o.guns ? o.guns[i % o.guns.length] : pick(['revolver', 'revolver', 'revolver', 'rifle', 'shot'])); a.data = { state: 'idle', post: { x: q.x, z: q.z, a: q.a || 0 }, k: rnd(), los: rnd() * 0.4, side: rnd() < 0.5 ? 1 : -1, boss, load: 0, aimT: 0.6, think: 0, asleep: o.asleep, skill: o.skill || 1 }; a.brain = gangStep; a.puff = [0.5, 0.45, 0.4];
     if (i >= posts.length - (o.riders || 0)) { const h = new folk.Mount(pick(['bay', 'black', 'chestnut', 'grey']), q.x, q.z, q.a || 0, true); h.owner = 'gang'; a.ride(h); a.data.horse = h; }
-    out.push(a); }); life.gangs.push(out); if (o.alert) { const p = pla(); for (const a of out) rouse(a, p); } return out;
+    out.push(a); }); life.gangs.push(out); if (LS.paths) for (const q of posts) LS.paths.look(q.x - 22, q.z - 22, q.x + 22, q.z + 22); if (o.alert) { const p = pla(); for (const a of out) rouse(a, p); } return out;
 };
 life.left = (list) => { let n = 0; for (const a of list) if (!a.dead && !a.gone) n++; return n; };
 life.clearGang = function () { for (const g of life.gangs) for (const a of g) { if (a.data.horse && !a.data.horse.gone) a.data.horse.remove(); if (!a.gone) a.remove(); } life.gangs.length = 0; firing = 0; };
@@ -139,7 +140,7 @@ function wildStep() {
 function makeHerd() { const c = LS.town.corral; if (!c) return; const h = { x: c.x, z: c.z, r: c.r - 5, list: [], dead: 0 }; for (let i = 0; i < 7; i++) { const a = i * 0.9, rr = 4 + (i % 3) * 4; h.list.push(new Beast('steer', c.x + Math.cos(a) * rr, c.z + Math.sin(a) * rr, h)); } wild.fixed = h; }
 
 LS.on('gunshot', (by, x, y, z) => {
-  for (const a of life.town) { if (a.hidden || a.data.fear > 5) continue; const d = Math.hypot(a.x - x, a.z - z); if (d < 70) { a.data.fear = 10 + rnd() * 4; a.data.fa = Math.atan2(a.x - x, a.z - z) + (rnd() - 0.5); a.data.to = null; a.face = null; } }
+  for (const a of life.town) { if (a.hidden || a.data.fear > 5) continue; const d = Math.hypot(a.x - x, a.z - z); if (d < 70) { a.data.fear = 10 + rnd() * 4; a.data.run = null; a.data.fa = Math.atan2(a.x - x, a.z - z) + (rnd() - 0.5); a.data.to = null; a.face = null; } }
   for (const b of wild.list) { if (b.dead || b.K.safe && b.kind === 'steer') continue; const d = Math.hypot(b.x - x, b.z - z); if (d < TU.wild.fleeGun && !(b.K.mean && d < 60)) { if (b.state !== 'hunt') { b.fear = Math.max(b.fear, 6 + rnd() * 4); b.fa = Math.atan2(b.x - x, b.z - z) + (rnd() - 0.5) * 0.6; } } }
   if (by && by.team === 'player') { const p = pla(); for (const g of life.gangs) for (const a of g) if (!a.dead && a.data.state !== 'fight' && Math.hypot(a.x - x, a.z - z) < TU.fight.hear) rouse(a, p); }
   for (const m of life.hitch) if (!m.dead && Math.hypot(m.x - x, m.z - z) < 30) m.s.alert = 1;

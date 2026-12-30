@@ -68,7 +68,7 @@
   // Half a second in with nothing moved, it has grown to full: a quick shot is not punished
   var br = C.breath = { left: 4, held: false, out: false, k: 0, y: 0, p: 0, t: 0 };
   var broke = false; RP.on('broke', function (o) { if (o.kind === 'window' && o.by === RP.G.player) broke = true; });
-  RP.sys.add('breath', { order: 95, init: function () { if (RP.Hints) RP.Hints.add('window', { on: 'foot', keys: ['enter'], pad: ['melee'], t: 'Break the window: quick, but loud', touch: 'Hit: break the window. Quick, but loud', wait: 1.2, when: function (p) { return !p.stealth && !!RP.Use.best && RP.Use.best.id === 'kerb'; }, done: function () { return broke; } }); if (RP.Hints) RP.Hints.add('breath', { on: 'foot', keys: ['sprint'], pad: ['sprint'], t: 'Hold your breath: the scope stays still', wait: 0.6, when: function () { return C.scoped; }, done: function () { return br.used; } }); } });   // (hints.js is loaded after this file)
+  RP.sys.add('breath', { order: 95, init: function () { if (RP.Hints) RP.Hints.add('window', { here: true, on: 'foot', keys: ['enter'], pad: ['melee'], t: 'Break the window: quick, but loud', touch: 'Hit: break the window. Quick, but loud', wait: 1.2, when: function (p) { return !p.stealth && !!RP.Use.best && RP.Use.best.id === 'kerb'; }, done: function () { return broke; } }); if (RP.Hints) RP.Hints.add('breath', { on: 'foot', keys: ['sprint'], pad: ['sprint'], t: 'Hold your breath: the scope stays still', wait: 0.6, when: function () { return C.scoped; }, done: function () { return br.used; } }); } });   // (hints.js is loaded after this file)
   function breathe(p, dt) {
     var I = RP.In, y = 0, q = 0;
     if (C.scoped && p.alive) {
@@ -174,6 +174,7 @@
   function assist(p, dt) {
     var I = RP.In, mode = RP.settings.targeting, A = AA[I.lastDevice] || AA.kbm, lx = p.wheelOpen ? 0 : I.look.x, ly = p.wheelOpen ? 0 : -I.look.y, hand = Math.hypot(lx, ly);
     // the look of the last tenth of a second or so: one shaky frame doesn't count as a change of mind
+    var fd = I.down('fire'), struck = fd && !C._fire; C._fire = fd;   // (Fire going down, as this picture sees it: I.pressed is gone once a step has read it)
     var ks = Math.exp(-dt * 12); _lk.x = _lk.x * ks + lx; _lk.y = _lk.y * ks + ly;
     var kn = Math.exp(-dt * 4), thumb = I.lastDevice === 'touch'; _net.x = _net.x * kn + lx; _net.y = _net.y * kn + ly;
     // firing from the hip: while the trigger is held, and for about half a second after a shot (clicked pistol shots)
@@ -196,8 +197,8 @@
       if (best) C.lock = { g: best.g, t: 0, away: 0 };
     }
     // by touch, pressing Fire close to somebody brings the sights onto them: a thumb landing on the button has just lost its aim
-    if (thumb && I.pressed('fire') && !C.lock && mode !== 'free') { bs = 9; best = null; list.forEach(function (t) { if (!t.left && t.s < bs && t.s < Math.min(0.3, t.r * 1.8)) { bs = t.s; best = t; } }); if (best) C.snapT = { g: best.g, t: 0.12 }; }
-    if (C.snapT) { C.snapT.t -= dt; if (C.snapT.t <= 0 || !C.snapT.g.alive) C.snapT = null; else { var st = null; for (q = 0; q < list.length; q++) if (list[q].g === C.snapT.g) st = list[q]; aimAt(st && st.up ? st.c : C.snapT.g.actor.chest(_tc), 22, dt); } }
+    if (thumb && struck && !C.lock && mode !== 'free') { bs = 9; best = null; list.forEach(function (t) { if (!t.left && t.s < bs && t.s < Math.min(0.3, t.r * 1.8) && !leaving(t)) { bs = t.s; best = t; } }); if (best) C.snapT = { g: best.g, t: 0.12 }; }
+    if (C.snapT) { C.snapT.t -= dt; if (C.snapT.t <= 0 || !C.snapT.g.alive) C.snapT = null; else { var st = null; for (q = 0; q < list.length; q++) if (list[q].g === C.snapT.g) st = list[q]; if (st && leaving(st)) { st.g._aaLeft = now + LEFT; C.snapT = null; } else aimAt(st && st.up ? st.c : C.snapT.g.actor.chest(_tc), 22, dt); } }
     // somebody has just gone down: a quick look to one side goes on to the nearest one there
     C.flickT = Math.max(0, (C.flickT || 0) - dt);
     if (C.flickT > 0 && !C.lock && p.aiming && mode !== 'freeAssist' && Math.abs(lx) / Math.max(dt, 1e-3) > 5) { bs = 1.2; best = null; list.forEach(function (t) { var dx = Math.abs(t.sx); if (Math.sign(t.sx) === Math.sign(lx) && dx > 0.04 && dx < bs) { bs = dx; best = t; } }); if (best) { C.lock = { g: best.g, t: 0, away: 0 }; C.flickT = 0; C._wasAim = p.aiming; return; } }

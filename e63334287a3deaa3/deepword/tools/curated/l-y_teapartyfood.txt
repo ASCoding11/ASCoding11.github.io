@@ -35,11 +35,46 @@ butter
 chocolate
 bread
 --- 30
+Trifle
+Sausage rolls
+Victoria sponge
+cream
 
 [gem]
 clotted cream
 petit fours
-victoria sponge
 earl grey
 madeleines
 lemon curd
+
+[add]
+Swiss roll
+Carrot cake
+Fruit cake|fruitcake
+Squash|orange squash
+Orange juice
+Champagne
+Prosecco
+Pimm's|pimms
+Crisps
+Sausage rolls|sausage roll
+Cocktail sausages|sausages on sticks
+Cheese and pineapple|cheese and pineapple on sticks
+Trifle
+Ice cream
+French fancies|french fancy|fondant fancies
+Pavlova
+Jaffa Cakes|jaffa cake
+Bourbon biscuits|bourbons|bourbon
+Pork pie|pork pies
+Vol-au-vents|vol au vent
+Malt loaf
+Welsh cakes|welsh cake
+sandwiches|egg sandwiches|egg sandwich|salmon sandwich|salmon sandwiches
+Digestive biscuit|digestives
+wafers|pink wafers
+rich tea biscuit|rich tea
+party ring biscuits|party rings|party ring
+iced gem biscuits|iced gems|iced gem
+flapjack biscuit|flapjack|flapjacks
+custard cream biscuit|custard cream|custard creams

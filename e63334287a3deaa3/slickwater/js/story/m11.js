@@ -69,8 +69,10 @@
         },
         check: function (mm, dt) { K.along(mm, 'fenn', dt, 2); K.fill(mm, dt, 5, mm.said.tunnel1 ? 'tunnel2' : 'tunnel1'); if (!K.near(K.curb(NEXT), 14)) return false; T.hush(); return true; } },   // (what they say about the train belongs in the tunnel: up in the street it is over)
 
-      { id: 'end', text: '',
-        enter: function (mm) { for (var k in mm.men) if (mm.men[k].foe) K.gone(mm, k); mm.took = mm.t; K.face(K.person(mm, 'jonah', K.by(K.curb(NEXT), 2, 1.5))); K.person(mm, 'someone', K.by(K.curb(NEXT), -2, 2.5), 'guest'); K.say(mm, 'end', { then: function () { mm.over = true; T.save('partner'); T.save('tenpast'); } }); },
+      { id: 'end', text: '', film: ['fenn', 'jonah', 'someone'],
+        enter: function (mm) { for (var k in mm.men) if (mm.men[k].foe) K.gone(mm, k); mm.took = mm.t; K.wantedOff(); K.gone(mm, 'fenn'); K.fade(function () {   // (all of them on the pavement, not between the parked cars)
+          if (K.now !== mm) return; K.be('mara', K.spot('', NEXT, 0, 2.7)); K.face(K.person(mm, 'fenn', K.spot('', NEXT, 1.7, 2.3))); K.face(K.person(mm, 'jonah', K.spot('', NEXT, 1.4, 3.4))); K.face(K.person(mm, 'someone', K.spot('', NEXT, 3.4, 3), 'guest'));
+          K.say(mm, 'end', { then: function () { mm.over = true; T.save('partner'); T.save('tenpast'); } }); }); },
         check: function (mm) { return mm.over; } }
     ],
     medals: [

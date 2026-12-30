@@ -53,7 +53,7 @@
         flats: [{ x: HEAD.x, z: HEAD.z, hx: 340, hz: 300, rot: HEAD.rot, y: HEAD.y, blend: 150 }] });
       W.addIsland({ x: -7400, z: 3200, r: 900, h: 260, seed: 43, type: 'range', snow: 520 });
       W.addIsland({ x: 6800, z: 1500, r: 700, h: 180, seed: 47, type: 'range', snow: 520 });
-      for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(HEAD.y, W.landAt(p.x, p.z)), yaw: HEAD.rot, tag, uid }); }
+      for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(HEAD.y, W.landAt(p.x, p.z)), yaw: HEAD.rot, tag, uid, hp: k === 'radar' ? [40, 90][M.diff] || 0 : 0, wide: k === 'radar' ? [10, 5, 0][M.diff] : 0 }); }      // (a mast is thin: near ones count, most on Recruit)
       for (const [x, z] of RIM) { const g = M.structure({ kind: 'flak', team: 'red', pos: new V3(x, 0, z), y: Math.max(3, W.landAt(x, z)), tag: 'rim' }); g.asleep = !M.flags.seen; }
       M.ship({ kind: 'destroyer', team: 'red', pos: new V3(-3200, 0, 2600), heading: 1.5, speed: 6, zigzag: 50, tag: 'picket', uid: 'pk' });
     },

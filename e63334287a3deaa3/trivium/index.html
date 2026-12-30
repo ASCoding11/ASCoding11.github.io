@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- a tap on the menu counts while the game is still loading -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/trivium/es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -15,9 +17,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* Same Firebase project and Firestore rules as Hype Cycle Exchange and Boxed.
    Trivium contests live in the same "games" collection, marked kind: "trivia". */
@@ -31,28 +30,6 @@ const FIREBASE_CONFIG = {
    Each file calls TRIVIA.cat(id, name, rows). */
 window.TRIVIA = { cats: [], cat(id, name, rows){ this.cats.push({id, name, rows}); } };
 </script>
-<script src="../events.js"></script>
-<script src="bank/geography.js"></script>
-<script src="bank/history.js"></script>
-<script src="bank/science.js"></script>
-<script src="bank/space.js"></script>
-<script src="bank/animals.js"></script>
-<script src="bank/body.js"></script>
-<script src="bank/literature.js"></script>
-<script src="bank/arts.js"></script>
-<script src="bank/screen.js"></script>
-<script src="bank/sports.js"></script>
-<script src="bank/food.js"></script>
-<script src="bank/math.js"></script>
-<script src="bank/tech.js"></script>
-<script src="bank/myth.js"></script>
-<script src="bank/money.js"></script>
-<script src="bank/words.js"></script>
-<script src="bank/usa.js"></script>
-<script src="bank/games.js"></script>
-<script src="bank/nyc.js"></script>
-<script src="bank/basketball.js"></script>
-<script src="bank/thanksgiving.js"></script> <!-- seasonal: adds nothing outside Turkey Week -->
 <style>
 :root{
   color-scheme:dark;
@@ -73,7 +50,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--gold)}
 [hidden]{display:none!important}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}   /* clear of the notch on a sideways phone */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .topbar a.back{font-size:14px;color:var(--ink-2);text-decoration:none}
 .topbar a.back:hover{color:var(--ink);text-decoration:underline}
@@ -173,6 +150,10 @@ footer a{color:var(--ink-2)}
 .timer{font:600 18px var(--mono);min-width:3.2em;text-align:right}
 .timer.low{color:var(--no)}
 .qcard{margin:18px auto 0;max-width:900px}
+.held{display:none;margin:18px auto 0;max-width:900px;padding:56px 20px;text-align:center}
+.held p{margin:10px 0 22px;color:var(--ink-2)}
+#solo.paused .qcard{display:none}
+#solo.paused .held{display:block}
 .qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .qmeta .grow{flex:1}
 .diff{font:600 12px var(--mono);color:var(--ink-3);letter-spacing:.05em}
@@ -303,7 +284,23 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
   .after .btn{width:100%}
   .qtext{margin-bottom:16px}
   .qr{display:none}
+  .hud{gap:10px}
+  .hud .grow{display:none}
+  .hud .timer{margin-left:auto;min-width:2.4em}
 }
+/* a sideways phone: the question, all four answers and what comes after them on one screen */
+@media (max-height:480px){
+  .hud{padding:6px 0;gap:8px 12px}
+  .qcard{margin-top:8px}
+  .qmeta{margin-bottom:5px}
+  .qtext{font-size:20px;margin-bottom:9px}
+  .answers{gap:8px}
+  .ans{min-height:50px;padding:7px 12px;font-size:16px}
+  .after{margin-top:10px;gap:8px 14px;align-items:center}
+  .after .btn{padding-top:10px;padding-bottom:10px}
+}
+/* phones: a page long enough for each question to start at its own top (toQuestion) */
+@media (max-width:600px),(max-height:480px){#solo{min-height:100vh;min-height:100dvh}#soloAfter{scroll-margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="trivium" defer></script>
@@ -414,6 +411,7 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
   <main id="solo" hidden>
     <div class="hud">
       <button class="link" id="soloQuit" type="button">‹ Quit</button>
+      <button class="link" id="soloPause" type="button" hidden>Pause</button>
       <span class="chip" id="soloMode"></span>
       <span class="prog" id="soloProg"></span>
       <span class="grow"></span>
@@ -431,7 +429,12 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
         <button class="btn primary big" id="soloNext" type="button">Next ›</button>
         <div class="factbox" id="soloFact" data-noi18n></div>
       </div>
-      <p class="keys">Keys: 1–4 or A–D to answer, Enter for the next question.</p>
+      <p class="keys">Keys: 1–4 or A–D to answer, Enter for the next question. <span id="soloPauseKey" hidden>P to pause.</span></p>
+    </section>
+    <section class="held" id="soloPaused" aria-label="Paused">
+      <h2>Paused</h2>
+      <p>The clock has stopped. The question stays covered until you carry on.</p>
+      <button class="btn primary big" id="soloResume" type="button">Resume</button>
     </section>
     <div class="blitz-flash" id="flash"></div>
   </main>
@@ -505,6 +508,33 @@ function showAd(id){
   });
 }
 </script>
+<!-- down here, not in the head, so a slow phone sees the menu before the questions (about 160 KB sent) and Firebase have arrived -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../netkeep.js"></script>
+<script src="../events.js"></script>
+<script src="bank/geography.js"></script>
+<script src="bank/history.js"></script>
+<script src="bank/science.js"></script>
+<script src="bank/space.js"></script>
+<script src="bank/animals.js"></script>
+<script src="bank/body.js"></script>
+<script src="bank/literature.js"></script>
+<script src="bank/arts.js"></script>
+<script src="bank/screen.js"></script>
+<script src="bank/sports.js"></script>
+<script src="bank/food.js"></script>
+<script src="bank/math.js"></script>
+<script src="bank/tech.js"></script>
+<script src="bank/myth.js"></script>
+<script src="bank/money.js"></script>
+<script src="bank/words.js"></script>
+<script src="bank/usa.js"></script>
+<script src="bank/games.js"></script>
+<script src="bank/nyc.js"></script>
+<script src="bank/basketball.js"></script>
+<script src="bank/thanksgiving.js"></script> <!-- seasonal: adds nothing outside Turkey Week -->
 <script>
 (() => {
 "use strict";
@@ -691,13 +721,14 @@ function dailyItems(s){
     return {id: q.id, order: shuffled(4, r)};
   });
 }
+const dayBefore = s => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 function dailyRec(s){ return getJSON("trivium.daily." + s, null); }
 function streakInfo(){ return getJSON("trivium.streak", {cur: 0, best: 0, last: null}); }
 function renderLanding(){
   const s = todayStr(), rec = dailyRec(s), st = streakInfo();
-  const done = rec && rec.done;
+  const done = rec && rec.done, run = st.last === s || st.last === dayBefore(s) || (st.last && dayBefore(st.last) === s) ? st.cur : 0;   // a missed day has ended the streak; a last day of tomorrow means the player flew west
   $("dailyGo").textContent = done ? "See today's results" : rec && rec.results && rec.results.length ? "▶ Finish today's ten" : "▶ Play today's ten";
-  $("dailyStatus").textContent = TR("Daily #{n}", {n: dayNum(s)}) + (s === TG_DAY && CBY.tgv ? " · " + TR("Thanksgiving special") : "") + " · " + TR("same ten for everyone today") + (st.cur ? " · " + TR("streak {n}", {n: st.cur}) : "") + (done ? " · " + TR("you scored {n}", {n: fmt(rec.pts)}) : "");
+  $("dailyStatus").textContent = TR("Daily #{n}", {n: dayNum(s)}) + (s === TG_DAY && CBY.tgv ? " · " + TR("Thanksgiving special") : "") + " · " + TR("same ten for everyone today") + (run ? " · " + TR("streak {n}", {n: run}) : "") + (done ? " · " + TR("you scored {n}", {n: fmt(rec.pts)}) : "");
   const sb = getJSON("trivium.best.survival", 0), bb = getJSON("trivium.best.blitz", 0);
   $("survBest").textContent = sb ? "Your best: " + sb + " right" : "";
   $("blitzBest").textContent = bb ? "Your best: " + bb + " right" : "";
@@ -727,14 +758,15 @@ function startSolo(mode){
     if (!items.length){ $("quickMsg").textContent = "No questions match those choices."; $("quickMsg").className = "msg err"; return; }
     solo = {mode, items, i: 0, results: [], score: 0, streak: 0, secs: +quickTime, speed: +quickTime > 0};
   } else if (mode === "survival"){
-    solo = {mode, i: 0, results: [], score: 0, streak: 0, lives: 3, right: 0, secs: 20, speed: false, used: new Set()};
+    solo = {mode, was: getJSON("trivium.best.survival", 0), i: 0, results: [], score: 0, streak: 0, lives: 3, right: 0, secs: 20, speed: false, used: new Set()};
   } else if (mode === "blitz"){
-    solo = {mode, i: 0, results: [], score: 0, streak: 0, right: 0, secs: 0, used: new Set(), endsAt: 0};
+    solo = {mode, was: getJSON("trivium.best.blitz", 0), i: 0, results: [], score: 0, streak: 0, right: 0, secs: 0, used: new Set(), endsAt: 0};
   }
   show("solo");
   $("soloMode").textContent = TR(MODE_NAME[mode]) + (mode === "daily" ? " #" + dayNum(solo.date) : "");
   $("soloLives").hidden = mode !== "survival";
-  $("soloBarWrap").hidden = mode !== "blitz" && !solo.secs;
+  $("soloBarWrap").hidden = $("soloPause").hidden = $("soloPauseKey").hidden = mode !== "blitz" && !solo.secs;
+  $("solo").classList.remove("paused");
   SFX.start();
   if (mode === "blitz") solo.endsAt = Date.now() + 60000;
   nextSolo();
@@ -765,8 +797,14 @@ function nextSolo(){
   box.onclick = e => { const b = e.target.closest(".ans"); if (b && !b.disabled) answerSolo(+b.dataset.i); };
   $("soloAfter").hidden = true;
   renderSoloHud();
+  toQuestion();
   soloTimer = setInterval(soloTick, 100); soloTick();
 }
+// On a phone the page moves by itself: to the question when it starts, and to Next and the fact once it is answered.
+const phoneSize = () => matchMedia("(max-width:600px),(max-height:480px)").matches;
+const glide = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+function toQuestion(){ if (phoneSize()) $("solo").scrollIntoView({block: "start"}); }
+function toAfter(){ if (phoneSize()) $("soloAfter").scrollIntoView({behavior: glide, block: "nearest"}); }
 function renderSoloHud(){
   const m = solo.mode;
   $("soloProg").textContent = m === "daily" || m === "quick" ? "Question " + Math.min(solo.answered ? solo.i : solo.i + 1, solo.items.length) + " of " + solo.items.length : m === "survival" ? solo.right + " right" : solo.right + " right";
@@ -811,7 +849,8 @@ function answerSolo(v){
   solo.results.push({id: cur.q.id, pick: v >= 0 ? cur.order[v] : -1, ok, pts, ms: el});
   solo.i++;
   markSeen(cur.q.id);
-  if (m === "daily"){ store.set("trivium.daily." + solo.date, JSON.stringify({results: solo.results, done: false, pts: solo.score})); }
+  if (m === "daily"){ if (solo.i >= solo.items.length) countDay(); else store.set("trivium.daily." + solo.date, JSON.stringify({results: solo.results, done: false, pts: solo.score})); }
+  if (m === "survival" || m === "blitz") keepBest();
   const wait = v >= 0 && LOOK.buzz ? LOOK.buzz() : 0, snd = ok ? SFX.right : SFX.wrong;
   if (wait) setTimeout(snd, wait); else snd();
   const box = $("soloAns");
@@ -825,7 +864,7 @@ function answerSolo(v){
   if (m === "blitz"){
     const fl = $("flash"); fl.className = "blitz-flash " + (ok ? "r" : "w");
     setTimeout(() => { fl.className = "blitz-flash"; }, 220);
-    setTimeout(() => { if (solo && solo.mode === "blitz" && !$("solo").hidden) nextSolo(); }, ok ? 380 : 900);
+    setTimeout(() => { if (solo && solo.cur === cur && !solo.heldAt && !$("solo").hidden) nextSolo(); }, ok ? 380 : 900);
     return;
   }
   clearInterval(soloTimer);
@@ -838,29 +877,39 @@ function answerSolo(v){
   $("soloNext").textContent = last ? "See results ›" : "Next ›";
   $("soloAfter").hidden = false;
   $("soloNext").focus({preventScroll: true});
+  toAfter();
 }
+/* Pause, only for games with a clock. The question is covered, so a pause can't buy time to think. */
+function pauseSolo(on){
+  if (!solo || $("solo").hidden || $("soloPause").hidden || !!solo.heldAt === on) return;
+  $("solo").classList.toggle("paused", on);
+  if (on){ solo.heldAt = Date.now(); clearInterval(soloTimer); $("soloResume").focus(); return; }
+  const away = Date.now() - solo.heldAt;
+  solo.heldAt = 0; solo.qStart += away; if (solo.endsAt) solo.endsAt += away;
+  if (!solo.answered){ toQuestion(); soloTimer = setInterval(soloTick, 100); soloTick(); }
+  else if (solo.mode === "blitz") nextSolo();
+}
+$("soloPause").onclick = () => pauseSolo(true);
+$("soloResume").onclick = () => pauseSolo(false);
+document.addEventListener("visibilitychange", () => { if (document.hidden && solo && (solo.mode === "blitz" || !solo.answered)) pauseSolo(true); });
 $("soloNext").onclick = () => { if (solo && solo.answered) nextSolo(); };
 $("soloQuit").onclick = () => { clearInterval(soloTimer); if (solo && solo.mode !== "daily" && solo.results.length) finishSolo(); else { solo = null; show("landing"); } };
 
+// the daily ten counts at the tenth answer, for the day the ten belong to, even if midnight has passed since
+function countDay(){
+  const st = streakInfo(), s = solo.date;
+  store.set("trivium.daily." + s, JSON.stringify({results: solo.results, done: true, pts: solo.score}));
+  if (st.last === s || (st.last && dayBefore(st.last) === s)) return;   // counted already, or the day after it was
+  st.cur = st.last === dayBefore(s) ? st.cur + 1 : 1; st.best = Math.max(st.best || 0, st.cur); st.last = s;
+  store.set("trivium.streak", JSON.stringify(st));
+}
+// Survival and Blitz: a best is kept at the answer that makes it, so closing the page loses nothing
+function keepBest(){ const k = "trivium.best." + solo.mode; if (solo.right > getJSON(k, 0)) store.set(k, JSON.stringify(solo.right)); }
 function finishSolo(){
   clearInterval(soloTimer);
   const m = solo.mode;
-  if (m === "daily"){
-    const st = streakInfo(), s = solo.date;
-    store.set("trivium.daily." + s, JSON.stringify({results: solo.results, done: true, pts: solo.score}));
-    if (st.last !== s){
-      const y = new Date(); y.setDate(y.getDate() - 1);
-      const ys = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
-      st.cur = st.last === ys ? st.cur + 1 : 1; st.best = Math.max(st.best || 0, st.cur); st.last = s;
-      store.set("trivium.streak", JSON.stringify(st));
-    }
-  }
-  if (m === "survival" || m === "blitz"){
-    const k = "trivium.best." + m, prev = getJSON(k, 0);
-    solo.newBest = solo.right > prev;
-    if (solo.newBest) store.set(k, JSON.stringify(solo.right));
-    solo.prevBest = prev;
-  }
+  if (m === "daily") countDay();
+  if (m === "survival" || m === "blitz"){ keepBest(); solo.newBest = solo.right > solo.was; solo.prevBest = solo.was; }
   SFX.win();
   showResults();
   // a game that went well: seven in ten, a new best, or ten right in Survival or Blitz (window.PageWin: a win effect, locker.js)
@@ -928,6 +977,52 @@ function say(id, t, kind){ const el = $(id); if (!el) return; el.textContent = t
 function newCode(){ const A = "ABCDEFGHJKMNPQRSTUVWXYZ"; let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 function randKey(){ return Math.random().toString(36).slice(2, 10); }
 function myPlayer(){ return players.find(p => p.id === uid); }
+/* "Connection lost. Reconnecting…" (netkeep.js): when Firestore says it only has its own copy, or something we asked for or
+   sent isn't answered for 4 seconds. steady: the last thing we heard came from the server itself. */
+let steady = false, kickT = 0;
+function online(up){
+  if (window.NetKeep && code) NetKeep.line(up);
+  if (up || !code){ clearTimeout(kickT); kickT = 0; }
+  // Firestore waits longer and longer between its own tries, up to a minute: here never more than 10 seconds
+  else if (!kickT) kickT = setTimeout(() => { kickT = 0; if (!code) return; online(false); fs.disableNetwork().then(() => fs.enableNetwork()).catch(() => {}); }, 10000);
+}
+function sent(p){
+  const t = setTimeout(() => online(false), 4000), end = e => { clearTimeout(t); online(steady || !e || e.code !== "unavailable"); };
+  p.then(() => end(), end); return p;
+}
+/* What comes from the room was written by somebody else: numbers are made numbers and text is made text before anything uses it. */
+const num = v => typeof v === "number" && isFinite(v) ? v : 0;
+function readGame(d){
+  const map = (o, f) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, f(v || {})])), r = d.reveal, c = d.current;
+  return {...d, round: num(d.round), total: num(d.total), limit: num(d.limit), endsAt: num(d.endsAt),
+    scores: map(d.scores, s => ({name: typeof s.name === "string" ? s.name : "", pts: num(s.pts), right: num(s.right), streak: num(s.streak), best: num(s.best)})),
+    current: c && {...c, d: num(c.d), opts: Array.isArray(c.opts) ? c.opts : []},
+    reveal: r && {...r, right: num(r.right), counts: [0, 1, 2, 3].map(i => num((r.counts || [])[i])), gains: map(r.gains, num), answered: num(r.answered), of: num(r.of), at: num(r.at), fastest: r.fastest ? {...r.fastest, ms: num(r.fastest.ms)} : null}};
+}
+function readPlayer(d){
+  const v = d.data({serverTimestamps: "estimate"});
+  return {id: d.id, name: (typeof v.name === "string" && v.name || "Player").slice(0, 24), joinedAt: num(v.joinedAt), lk: typeof v.lk === "string" ? v.lk.slice(0, 400) : "", ans: v.ans && typeof v.ans === "object" ? v.ans : {}};
+}
+/* This player's answer to question k: {v: 0 to 3, t}, or null. */
+function picked(p, k){ const a = p.ans && p.ans[k]; return a && Number.isInteger(a.v) && a.v >= 0 && a.v < 4 ? a : null; }
+/* Two people called Ben: the second one to join is "Ben 2" on every screen. */
+function named(list){
+  const seen = {};
+  list.slice().sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1)).forEach(p => { const k = p.name.trim().toLowerCase(), n = seen[k] = (seen[k] || 0) + 1; if (n > 1) p.name += " " + n; });
+  return list;
+}
+/* The clock. endsAt is the host's own time, and two phones can be a minute apart. A question that opens while we watch opened
+   just now, so it tells by how much (the least of the last three, since signal can only be late). One that was already open
+   when we came tells only the most it can be: until we know, nothing is locked on this screen because of the time. */
+let gaps = [], gap = 0, gapOf = "", changedAt = 0;
+function setClock(was){
+  if (isHost || state.phase !== "question" || !state.current) return;
+  const start = state.endsAt - state.limit * 1000, of = state.current.k + ":" + start; if (of === gapOf) return;
+  gapOf = of; if (was && steady) gaps = gaps.concat(Date.now() - start).slice(-3);
+  gap = gaps.length ? Math.min(...gaps) : Math.min(0, Date.now() - start);
+}
+const clockSure = () => isHost || gaps.length > 0;
+const timeLeft = () => state.endsAt + (isHost ? 0 : gap) - Date.now();
 /* Invites go through the home page (#tv-code), the same way as the other Back Room games. */
 function inviteURL(){ return location.origin + "/#tv-" + code.toLowerCase(); }
 async function whenSignedIn(){
@@ -979,22 +1074,48 @@ $("hostForm").addEventListener("submit", async e => {
 });
 
 function enterGame(c){
-  unsubs.forEach(u => u()); unsubs = [];
-  code = c; state = null; players = []; stageKey = ""; pendingPick = null;
+  unsubs.forEach(u => u()); unsubs = []; if (stopList) stopList(); stopList = null;
+  code = c; state = null; players = []; stageKey = ""; pendingPick = null; listAll = null; gaps = []; gapOf = ""; steady = false; missed = {};
   $("codeLbl").textContent = c;
   show("game");
-  unsubs.push(gameRef().onSnapshot(s => {
-    if (!s.exists){ leave("This contest was deleted."); return; }
-    state = s.data({serverTimestamps: "estimate"});
-    isHost = state.hostUid === uid;
-    render();
+  unsubs.push(gameRef().onSnapshot({includeMetadataChanges: true}, s => {
+    online(!s.metadata.fromCache);
+    if (!s.exists){ if (!s.metadata.fromCache) leave("This contest was deleted."); return; }
+    const was = state;
+    state = readGame(s.data({serverTimestamps: "estimate"}));
+    isHost = state.hostUid === uid; changedAt = Date.now();
+    setClock(was); steady = !s.metadata.fromCache; watchPlayers(); render();
+    if (state.phase === "done" && was && was.phase !== "done") lateLooks();
   }, () => leave("Lost access to this contest.")));
-  unsubs.push(gameRef().collection("players").onSnapshot(q => {
-    players = q.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})}));
-    render();
-  }));
+}
+/* Who is here. Firebase counts every document that every phone reads, and everybody's answers are only needed on the host's
+   screen. The others get the list while it fills up in the lobby, and from the first question on only their own line; the
+   standings come with the scores. */
+let listAll = null, stopList = null;
+function watchPlayers(){
+  const all = isHost || state.phase === "lobby", ref = gameRef().collection("players");
+  if (all === listAll) return;
+  const first = listAll === null; listAll = all; if (stopList) stopList();
+  if (all) stopList = ref.onSnapshot(q => { players = named(q.docs.map(readPlayer)); render(); });
+  else {
+    if (first) ref.get().then(q => { if (listAll === false && code === ref.parent.id){ players = named(q.docs.map(readPlayer)); render(); } }).catch(() => {});
+    stopList = ref.doc(uid).onSnapshot(d => {
+      if (!d.exists) return;
+      const me = readPlayer(d), i = players.findIndex(p => p.id === uid);
+      if (i < 0) players = players.concat(me); else { me.name = players[i].name; players = players.map(p => p.id === uid ? me : p); }
+      render();
+    });
+  }
+}
+function lateLooks(){ // what somebody on the podium wears who joined after our list was made
+  board().slice(0, 3).filter(r => !players.some(p => p.id === r.id)).forEach(r => gameRef().collection("players").doc(r.id).get().then(d => {
+    if (!d.exists || !state || state.phase !== "done" || players.some(p => p.id === r.id)) return;
+    players = players.concat({...readPlayer(d), name: r.name}); redress = true; render(); redress = false;
+  }).catch(() => {}));
 }
 function leave(msg){
+  if (window.NetKeep) NetKeep.quiet();
+  if (stopList) stopList(); stopList = null; listAll = null;
   unsubs.forEach(u => u()); unsubs = []; code = null; state = null; players = []; isHost = false;
   store.del("trivium.code");
   show("landing");
@@ -1010,7 +1131,7 @@ $("leaveBtn").onclick = () => {
 async function hostUpdate(patch, okText){
   if (busy) return false; busy = true;
   let ok = true;
-  try { await gameRef().update(patch); say("hostCtlMsg", okText || "", okText ? "ok" : ""); }
+  try { await sent(gameRef().update(patch)); say("hostCtlMsg", okText || "", okText ? "ok" : ""); }
   catch(e){ ok = false; say("hostCtlMsg", "That didn't save. Check your connection and try again.", "err"); }
   busy = false;
   return ok;
@@ -1022,26 +1143,36 @@ function nextQuestion(){
   if (!cats.length) return say("hostCtlMsg", "Turn on at least one category.", "err");
   const q = pick(cats, diffsFor(state.diff), new Set(state.used || []));
   if (!q) return say("hostCtlMsg", "No questions match those settings. Turn on more categories.", "err");
-  const order = shuffled(4), limit = +state.secs || 20;
+  const order = shuffled(4), limit = +state.secs || 20, k = randKey(), at = Date.now();
   const swapping = state.phase === "question";
   hostUpdate({
     phase: "question", round: swapping ? state.round : state.round + 1,
-    current: {k: randKey(), id: q.id, cat: q.cat, d: q.d, q: q.q, opts: order.map(i => q.a[i])},
-    used: FV.arrayUnion(q.id), openedAt: FV.serverTimestamp(), limit, endsAt: Date.now() + limit * 1000, reveal: null
+    current: {k, id: q.id, cat: q.cat, d: q.d, q: q.q, opts: order.map(i => q.a[i])},
+    used: FV.arrayUnion(q.id), openedAt: FV.serverTimestamp(), limit, endsAt: at + limit * 1000, reveal: null
+  }).then(ok => { // no signal when it was pressed: the question opened only now, and everyone gets the full time for it
+    if (ok && Date.now() - at > 2500 && state && state.phase === "question" && state.current && state.current.k === k) hostUpdate({endsAt: Date.now() + limit * 1000});
   });
 }
 function rightIndex(cur){ const q = QBY[cur.id]; return q ? cur.opts.indexOf(q.a[0]) : -1; }
-function grade(){
+let missed = {}; // how many questions in a row each player has let go by (this screen's own count)
+async function grade(){
   const cur = state.current; if (!cur || gradingK === cur.k) return;
   gradingK = cur.k;
+  // The answers as the server has them now: a host whose phone was locked or had no signal hasn't got them all. (limit makes
+  // it a question of its own; otherwise Firestore may answer from the list it already has.)
+  let list = null;
+  try { list = named((await sent(gameRef().collection("players").limit(1000).get({source: "server"}))).docs.map(readPlayer)); } catch(e){}
+  if (!state || state.phase !== "question" || !state.current || state.current.k !== cur.k) return;
+  if (!list){ setTimeout(() => { if (gradingK === cur.k) gradingK = null; }, 1000); return; } // no connection: again in a second
   const opened = ms(state.openedAt), limit = (state.limit || 20) * 1000, cutoff = opened + limit + 1500, right = rightIndex(cur);
-  const counts = [0, 0, 0, 0], gains = {}, scores = {...(state.scores || {})};
+  const counts = [0, 0, 0, 0], gains = {}, scores = {...(state.scores || {})}, letGo = {};
   let fastest = null, answered = 0;
-  players.forEach(p => {
-    const a = p.ans && p.ans[cur.k], s = scores[p.id] || {pts: 0, right: 0, streak: 0, best: 0};
+  list.forEach(p => {
+    const a = picked(p, cur.k), s = scores[p.id] || {pts: 0, right: 0, streak: 0, best: 0};
     let ok = false, g = 0;
-    if (a && a.v != null){
-      const ta = ms(a.t);
+    letGo[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
+    if (a){
+      const ta = a.t && a.t.toMillis ? ms(a.t) : 0;   // only the server's own clock counts
       if (ta && ta <= cutoff){
         answered++; counts[a.v] = (counts[a.v] || 0) + 1;
         if (a.v === right){
@@ -1057,8 +1188,8 @@ function grade(){
     scores[p.id] = {name: p.name, pts: (s.pts || 0) + g, right: (s.right || 0) + (ok ? 1 : 0), streak, best: Math.max(s.best || 0, streak)};
     if (g) gains[p.id] = g;
   });
-  hostUpdate({phase: "reveal", reveal: {k: cur.k, right, counts, gains, fastest, answered, of: players.length, at: Date.now(), f: (QBY[cur.id] || {}).f || ""}, scores})
-    .then(ok => { if (!ok) gradingK = null; });
+  hostUpdate({phase: "reveal", reveal: {k: cur.k, right, counts, gains, fastest, answered, of: list.length, at: Date.now(), f: (QBY[cur.id] || {}).f || ""}, scores})
+    .then(ok => { if (ok) missed = letGo; else gradingK = null; });   // (not saved: graded again, and a missed question counts once)
 }
 function resetGame(){ gradingK = null; hostUpdate({phase: "lobby", round: 0, current: null, used: [], scores: {}, reveal: null, endsAt: 0}, "Reset. Everyone is back in the lobby."); }
 function renderHostButtons(){
@@ -1088,14 +1219,14 @@ $("optSpeed").onchange = () => hostUpdate({speed: $("optSpeed").checked}).then(s
 $("optAuto").onchange = () => hostUpdate({auto: $("optAuto").checked}).then(saveHostCfg);
 
 /* ---- player actions ---- */
-function myAnswer(k){ const me = myPlayer(), a = me && me.ans && me.ans[k]; if (a && a.v != null) return a.v; return pendingPick && pendingPick.k === k ? pendingPick.v : null; }
+function myAnswer(k){ const me = myPlayer(), a = me && picked(me, k); if (a) return a.v; return pendingPick && pendingPick.k === k ? pendingPick.v : null; }
 async function liveAnswer(v){
   if (!state || state.phase !== "question" || !myPlayer()) return;
   const k = state.current.k;
-  if (myAnswer(k) != null || Date.now() > state.endsAt + 1500) return;
+  if (myAnswer(k) != null || (clockSure() && timeLeft() < -1500)) return;
   pendingPick = {k, v}; stageKey = ""; renderStage();
   if (LOOK.buzz) LOOK.buzz();
-  try { await gameRef().collection("players").doc(uid).set({ans: {[k]: {v, t: FV.serverTimestamp()}}}, {merge: true}); }
+  try { await sent(gameRef().collection("players").doc(uid).set({ans: {[k]: {v, t: FV.serverTimestamp()}}}, {merge: true})); }
   catch(e){ pendingPick = null; stageKey = ""; renderStage(); showNotice("Your answer didn't save. Try again."); }
 }
 
@@ -1112,8 +1243,8 @@ function shareLooks(){
 
 /* ---- rendering ---- */
 function board(){
-  const sc = state.scores || {};
-  return players.map(p => { const s = sc[p.id] || {}; return {id: p.id, name: p.name, lk: p.lk, pts: s.pts || 0, right: s.right || 0, streak: s.streak || 0}; })
+  const sc = state.scores || {}, late = Object.keys(sc).filter(id => !players.some(p => p.id === id)).map(id => ({id, name: sc[id].name || "Player", lk: ""})); // joined after our list was made
+  return players.concat(late).map(p => { const s = sc[p.id] || {}; return {id: p.id, name: p.name, lk: p.lk, pts: +s.pts || 0, right: +s.right || 0, streak: +s.streak || 0}; })
     .sort((a, b) => b.pts - a.pts || b.right - a.right || a.name.localeCompare(b.name));
 }
 function renderBoard(){
@@ -1146,7 +1277,7 @@ function qHeader(cur){ const c = CBY[cur.cat] || {name: "", color: "#999"}; retu
 function renderStage(){
   const ph = state.phase, cur = state.current, me = myPlayer(), playing = !!me;
   const myV = cur ? myAnswer(cur.k) : null;
-  const answeredN = cur ? players.filter(p => p.ans && p.ans[cur.k] && p.ans[cur.k].v != null).length : 0;
+  const answeredN = cur ? players.filter(p => picked(p, cur.k)).length : 0;
   const key = [ph, cur && cur.k, myV, state.reveal && state.reveal.k, isHost, playing, ph === "lobby" || ph === "done" ? players.map(p => p.id + p.name + (p.lk || "")).join() + JSON.stringify(state.scores || {}) : ""].join("|");
   if (ph !== "done"){ if (cheered && LOOK.rest) LOOK.rest(); cheered = false; }
   if (LOOK.heard && isHost && ph === "question" && cur) LOOK.heard(players, cur.k);
@@ -1154,7 +1285,7 @@ function renderStage(){
   // live bits that change without a full redraw
   if (key === stageKey){
     const an = $("answeredN"); if (an) an.textContent = answeredN + " of " + players.length + " answered";
-    const dots = $("ansDots"); if (dots && cur){ const nm = names(); dots.innerHTML = players.map(p => '<span class="' + (p.ans && p.ans[cur.k] && p.ans[cur.k].v != null ? "in" : "") + '">' + nm(p) + '</span>').join(""); }
+    const dots = $("ansDots"); if (dots && cur){ const nm = names(); dots.innerHTML = players.map(p => '<span class="' + (picked(p, cur.k) ? "in" : "") + '">' + nm(p) + '</span>').join(""); }
     return;
   }
   stageKey = key;
@@ -1175,24 +1306,25 @@ function renderStage(){
     const canAnswer = playing && myV == null;
     st.innerHTML = '<section class="pop">' + qHeader(cur) + '<h2 class="qtext" data-noi18n>' + esc(cur.q) + '</h2><div class="answers' + (myV != null ? " locked" : "") + '" id="liveAns" data-noi18n>' + answersHTML(cur.opts, canAnswer) + '</div>' +
       (myV != null ? '<p class="answered" style="color:var(--ink)">' + TR("Locked in {k}. Waiting for the reveal…", {k: KEYS[myV]}) + '</p>' : '') +
+      (isHost ? '' : '<p class="answered" id="hostGone" hidden>' + TR("Waiting for the host's screen. The answer comes as soon as it's back.") + '</p>') +
       (isHost ? '<p class="answered" id="answeredN">' + TR("{a} of {b} answered", {a: answeredN, b: players.length}) + '</p><div class="dots" id="ansDots" data-noi18n></div>' : '') + '</section>';
     if (myV != null){ const b = st.querySelector('.ans[data-i="' + myV + '"]'); if (b) b.classList.add("picked"); }
     $("liveAns").onclick = e => { const b = e.target.closest(".ans"); if (b && !b.disabled) liveAnswer(+b.dataset.i); };
-    if (isHost){ const nm = names(); $("ansDots").innerHTML = players.map(p => '<span class="' + (p.ans && p.ans[cur.k] && p.ans[cur.k].v != null ? "in" : "") + '">' + nm(p) + '</span>').join(""); }
+    if (isHost){ const nm = names(); $("ansDots").innerHTML = players.map(p => '<span class="' + (picked(p, cur.k) ? "in" : "") + '">' + nm(p) + '</span>').join(""); }
     return;
   }
   if (ph === "reveal" && cur && state.reveal && state.reveal.k === cur.k){
-    const r = state.reveal, max = Math.max(1, ...(r.counts || [0]));
-    let tiles = cur.opts.map((t, i) => '<div class="ans a' + i + (i === r.right ? " right" : "") + (i === myV ? " picked" + (i !== r.right ? " wrong" : "") : "") + '"><span class="key">' + KEYS[i] + '</span><span class="txt" data-noi18n>' + esc(t) + '</span>' + (i === r.right ? '<span class="mark">✓</span>' : '') + '<span class="cnt">' + ((r.counts || [])[i] || 0) + '</span><span class="bar" style="width:' + (100 * ((r.counts || [])[i] || 0) / max) + '%"></span></div>').join("");
+    const r = state.reveal, counts = cur.opts.map((_, i) => +(r.counts || [])[i] || 0), max = Math.max(1, ...counts);
+    let tiles = cur.opts.map((t, i) => '<div class="ans a' + i + (i === r.right ? " right" : "") + (i === myV ? " picked" + (i !== r.right ? " wrong" : "") : "") + '"><span class="key">' + KEYS[i] + '</span><span class="txt" data-noi18n>' + esc(t) + '</span>' + (i === r.right ? '<span class="mark">✓</span>' : '') + '<span class="cnt">' + counts[i] + '</span><span class="bar" style="width:' + (100 * counts[i] / max) + '%"></span></div>').join("");
     let you = "";
     if (playing){
       const g = (r.gains || {})[uid], rows = board(), rank = rows.findIndex(x => x.id === uid) + 1, s = (state.scores || {})[uid] || {};
-      you = '<div class="youbox ' + (g ? "r" : "w") + ' pop"><b>' + (g ? TR("Right!") + " +" + fmt(g) : TR(myV != null ? "Not this time" : "No answer")) + '</b><span>' + (g && r.fastest && r.fastest.id === uid ? TR("Fastest right answer in the room.") + " " : "") + (s.streak >= 2 ? "🔥 " + TR("{n} in a row.", {n: s.streak}) + " " : "") + TR("You're {r} of {n} with {p} points.", {r: ordinal(rank), n: rows.length, p: fmt(s.pts || 0)}) + "</span></div>";
+      you = '<div class="youbox ' + (g ? "r" : "w") + ' pop"><b>' + (g ? TR("Right!") + " +" + fmt(g) : TR(myV == null ? "No answer" : myV === r.right ? "Right, but after time" : "Not this time")) + '</b><span>' + (g && r.fastest && r.fastest.id === uid ? TR("Fastest right answer in the room.") + " " : "") + (s.streak >= 2 ? "🔥 " + TR("{n} in a row.", {n: s.streak}) + " " : "") + TR("You're {r} of {n} with {p} points.", {r: ordinal(rank), n: rows.length, p: fmt(s.pts || 0)}) + "</span></div>";
     }
     const nRight = Object.keys(r.gains || {}).length;
     st.innerHTML = '<section class="pop">' + qHeader(cur) + '<h2 class="qtext" data-noi18n>' + esc(cur.q) + '</h2><div class="answers done">' + tiles + '</div>' + you +
       '<div class="factbox pop" style="margin-top:16px"><b>' + TR("The fact") + '</b><span data-noi18n>' + esc(r.f || "") + '</span></div>' +
-      '<p class="answered">' + TR("{a} of {b} got it right", {a: nRight, b: r.of || 0}) + (r.fastest ? ' · ' + TR("fastest: {n} in {t} s", {n: '<b style="color:var(--ink)" data-noi18n>' + esc(r.fastest.name) + '</b>', t: (r.fastest.ms / 1000).toFixed(1)}) : '') + '<span id="autoNote"></span></p></section>';
+      '<p class="answered">' + TR("{a} of {b} got it right", {a: nRight, b: +r.of || 0}) + (r.fastest ? ' · ' + TR("fastest: {n} in {t} s", {n: '<b style="color:var(--ink)" data-noi18n>' + esc(r.fastest.name) + '</b>', t: (r.fastest.ms / 1000).toFixed(1)}) : '') + '<span id="autoNote"></span></p></section>';
     return;
   }
   if (ph === "done"){
@@ -1213,7 +1345,7 @@ function drawQR(el, text){
   if (!el) return;
   const go = () => { try { el.innerHTML = ""; new QRCode(el, {text, width: 160, height: 160, colorDark: "#0D0F2B", colorLight: "#F6F2E7", correctLevel: QRCode.CorrectLevel.M}); } catch(e){ el.hidden = true; } };
   if (window.QRCode) return go();
-  if (!qrLoading){ qrLoading = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  if (!qrLoading){ qrLoading = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; s.integrity = "sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU"; s.crossOrigin = "anonymous"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   qrLoading.then(go, () => { el.hidden = true; });
 }
 
@@ -1221,18 +1353,22 @@ let liveLastSec = -1;
 function liveTick(){
   if (!state || !code) return;
   const live = state.phase === "question";
-  const left = live ? Math.max(0, state.endsAt - Date.now()) : 0, s = Math.ceil(left / 1000);
+  const raw = live ? timeLeft() : 0, left = Math.max(0, raw), s = Math.ceil(left / 1000);
   $("liveTimer").textContent = live ? s + "s" : "";
   $("liveTimer").classList.toggle("low", live && s <= 5);
   $("liveBar").style.width = live && state.limit ? (100 * left / (state.limit * 1000)) + "%" : "0%";
   $("liveBarWrap").classList.toggle("low", live && s <= 5);
   if (live && s <= 3 && s > 0 && s !== liveLastSec && (isHost || myAnswer(state.current.k) == null)){ liveLastSec = s; SFX.tick(); }
-  if (live && left <= 0 && !isHost){ const box = $("liveAns"); if (box) box.querySelectorAll(".ans").forEach(b => b.disabled = true); }
+  if (live && !isHost && myPlayer() && myAnswer(state.current.k) == null){ const box = $("liveAns"); if (box) box.querySelectorAll(".ans").forEach(b => b.disabled = left <= 0 && clockSure()); }
+  const gone = $("hostGone"); if (gone) gone.hidden = !(raw < -6000 && Date.now() - changedAt > 6000);
   if (!isHost || busy) return;
   // the host's screen runs the clock: reveal when time is up or everyone has answered
   if (live && state.current){
-    const k = state.current.k, all = players.length && players.every(p => p.ans && p.ans[k] && p.ans[k].v != null);
-    if (left <= 0 || (all && Date.now() - ms(state.openedAt) > 1500)) grade();
+    // (when time is up, 1.5 s more for the answers still on their way; somebody who let the last two questions go by is
+    // probably gone, and is waited for only half the time)
+    const k = state.current.k, been = state.limit * 1000 - raw, wait = players.filter(p => !picked(p, k)), away = p => missed[p.id] >= 2;
+    const all = wait.length < players.length && wait.every(away) && been > (wait.length ? state.limit * 500 : 1500);
+    if (raw <= -1500 || all) grade();
   }
   if (state.phase === "reveal" && state.auto && state.reveal){
     const wait = 10000, rem = Math.max(0, state.reveal.at + wait - Date.now());
@@ -1247,7 +1383,9 @@ document.addEventListener("keydown", e => {
   if (e.target.matches("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase(), idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);
   if (!$("solo").hidden && solo){
-    if (!solo.answered && idx >= 0){ e.preventDefault(); answerSolo(idx); }
+    if (k === "p"){ e.preventDefault(); if (!e.repeat) pauseSolo(!solo.heldAt); }
+    else if (solo.heldAt) return;
+    else if (!solo.answered && idx >= 0){ e.preventDefault(); answerSolo(idx); }
     else if (solo.answered && (k === "enter" || k === " ") && !$("soloAfter").hidden){ e.preventDefault(); if (!e.repeat) nextSolo(); }
   } else if (!$("game").hidden && state && state.phase === "question" && idx >= 0){ e.preventDefault(); liveAnswer(idx); }
 });

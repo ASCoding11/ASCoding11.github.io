@@ -28,6 +28,13 @@ top of your head
 tissue
 thighbone
 trapezius
+Tears
+thigh muscle
+thumbnail
+tush
+Trapezium
+--- 30
+top lip
 
 [gem]
 tarsals
@@ -39,3 +46,6 @@ talus
 
 [add]
 top of your head
+
+[drop]
+lingual frenulum

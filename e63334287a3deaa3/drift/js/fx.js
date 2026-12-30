@@ -79,5 +79,48 @@
     clear() { this.n = this.i = 0; this.last.clear(); this.g.setDrawRange(0, 0); }
     dispose() { this.mesh.parent && this.mesh.parent.remove(this.mesh); this.g.dispose(); this.mat.dispose(); }
   }
-  window.FX = { Smoke, Marks };
+  // ---------- boost flames: solid shapes on the two exhausts, so they show at any frame rate, day or night ----------
+  let fk = null;
+  function fireKit() {
+    if (fk) return fk;
+    const tex = (stops) => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); for (const [p, col] of stops) r.addColorStop(p, col); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); };
+    const flat = (o) => new T.MeshBasicMaterial(Object.assign({ transparent: true, depthWrite: false, toneMapped: false, fog: false, side: T.DoubleSide }, o));
+    const glow = tex([[0, 'rgba(255,255,255,1)'], [0.22, 'rgba(160,225,255,1)'], [0.45, 'rgba(255,170,40,.9)'], [1, 'rgba(255,90,0,0)']]);
+    const pool = tex([[0, 'rgba(255,160,60,.8)'], [0.55, 'rgba(255,110,20,.3)'], [1, 'rgba(255,90,0,0)']]);
+    // one mesh for both pipes, so the two tongues are always the same length. The shape: narrow at the pipe, a soft belly, a point
+    const prof = [[0.12, 0], [0.25, 0.16], [0.23, 0.34], [0.17, 0.55], [0.09, 0.78], [0.005, 1]], pos = [], nor = [], idx = [];
+    for (const x of [-0.42, 0.42]) {
+      const g = new T.LatheGeometry(prof.map(([r, u]) => new T.Vector2(r, u)), 10); g.rotateX(-Math.PI / 2); g.translate(x, 0, 0);
+      const at = pos.length / 3; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); for (const i of g.index.array) idx.push(i + at); g.dispose();
+    }
+    const tongues = new T.BufferGeometry(); tongues.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); tongues.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); tongues.setIndex(idx);
+    // soft edges (fade where the surface turns away, measured against the most it can face the camera from this angle, or the
+    // chase camera, nearly end-on, would see nothing), pale at the pipe through orange to nothing at the tip. Part additive: it
+    // glows on a dark road and still covers enough of a pale one to be seen
+    const mf = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, forceSinglePass: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
+      uniforms: { uT: { value: 0 } },
+      vertexShader: 'uniform float uT; varying float vU; varying float vE; varying float vK; void main(){ vU = -position.z; float cx = sign(position.x) * 0.42, an = atan(position.y, position.x - cx), r = 1.0 + 0.24 * sin(an * 5.0 + vU * 9.0 - uT * 23.0) * sin(an * 2.0 + uT * 11.0 + cx); vec4 mv = modelViewMatrix * vec4(cx + (position.x - cx) * r, position.y * r, position.z, 1.0); vE = abs(dot(normalize(normalMatrix * normal), normalize(-mv.xyz))); vK = abs(dot(normalize((modelViewMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz), normalize(-mv.xyz))); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'varying float vU; varying float vE; varying float vK; void main(){ float u = clamp(vU, 0.0, 1.0); vec3 c = mix(vec3(1.0, 0.97, 0.85), vec3(1.0, 0.72, 0.16), smoothstep(0.05, 0.32, u)); c = mix(c, vec3(1.0, 0.36, 0.02), smoothstep(0.32, 0.68, u)); c = mix(c, vec3(0.8, 0.12, 0.0), smoothstep(0.68, 1.0, u)); float f = clamp(vE / max(sqrt(max(0.0, 1.0 - vK * vK)), 0.3), 0.0, 1.0); c = mix(c, vec3(1.0, 0.33, 0.0), (1.0 - f) * vK); float a = pow(f, 2.2) * (1.0 - smoothstep(0.25, 1.0, u)); gl_FragColor = vec4(c * min(1.0, a * 1.5), a * 0.75); }' });
+    fk = { tongues, mf, ground: new T.PlaneGeometry(3.4, 3.4).rotateX(-Math.PI / 2), mg: flat({ map: pool, blending: T.AdditiveBlending }),
+      ms: new T.SpriteMaterial({ map: glow, transparent: true, depthWrite: false, toneMapped: false, fog: false }) };
+    return fk;
+  }
+  // view: a CarView (the car points along +z). calm: steady and smaller
+  function fire(view, on, calm) {
+    let f = view.fire;
+    if (!on) { if (f) f.visible = false; return; }
+    if (!f) {
+      const k = fireKit(), z = -view.len / 2; f = view.fire = new T.Group(); f.glows = [];
+      // tipped up a little: level flames seen from the chase camera look as if they point at the road
+      f.flame = new T.Mesh(k.tongues, k.mf); f.flame.position.set(0, 0.42, z + 0.05); f.flame.rotation.x = 0.13; f.flame.renderOrder = 11; f.add(f.flame);
+      for (const x of [-0.42, 0.42]) { const s = new T.Sprite(k.ms); s.position.set(x, 0.44, z - 0.16); s.renderOrder = 13; f.glows.push(s); f.add(s); }
+      const g = new T.Mesh(k.ground, k.mg); g.position.set(0, 0.06, z - 0.9); g.renderOrder = 4; f.add(g); view.g.add(f);
+    }
+    f.visible = true;
+    const j = calm ? 0.75 : 0.95 + Math.random() * 0.1, w = calm ? 0.85 : 1, d = calm ? 0.3 : 0.36 + Math.random() * 0.04;
+    fk.mf.uniforms.uT.value = calm ? 0 : (performance.now() / 1000) % 100;
+    f.flame.scale.set(1, w, 1.8 * j); for (const s of f.glows) s.scale.set(d, d, 1);
+  }
+
+  window.FX = { Smoke, Marks, fire };
 })();

@@ -34,7 +34,7 @@
   var N, O, G, S, car, tCar, tMat, tCut, GEO = {}, free = [], used = [], togo = 0;
 
   // ------------------------------------------------------------------ files
-  // Before the title only what fills the first street; the rest one after the other (RP.sys.later 'car:<kind>'), what is seen most first,
+  // Behind the title comes what fills the first street (RP.sys.soon); the rest one after the other (RP.sys.later 'car:<kind>'), what is seen most first,
   // and five of them before the long jobs (the shop signs take a slow computer a minute and more, and the jobs wait for each other). A car whose
   // shapes are not there yet is shown as the kind most like it (LIKE), never as a box or a hole: h.want says what it should be, C.due(h) when it can be.
   // C.has(kind): it can be shown as itself.
@@ -45,13 +45,14 @@
   C.due = function (h) { return !!(h && h.want && GEO[h.want]); };
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
-    var v = 'v=' + (C.version || 3);
+    var v = 'v=' + (C.version || 4);
+    var got = {}; function file(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }); }
     return fetch(DIR + 'fleet.json?' + v + '.5').then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats; C.mats.push(['blind', '#262c2f', 0.06, 0, 1, 20]);   // (dark film with a little dust on it: the back windows of a van with a load in it, nothing to see through)
-      function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
-      return Promise.all(Object.keys(F.kinds).filter(function (k) {
-        if (all === true || C.FIRST.indexOf(k) >= 0) return true; var n = NEXT.indexOf(k); RP.sys.later('car:' + k, function () { return get(k).then(function () { if (C.ready) build(k); }); }, n < 0 ? 60 : n < 5 ? 0.5 + n / 10 : 3 + n); return false;
-      }).map(get));
+      function get(k) { return (got[k] || file(k)).then(function (b) { got[k] = null; F.kinds[k].raw = b; }); }
+      Object.keys(F.kinds).forEach(function (k) {
+        if (all === true || C.FIRST.indexOf(k) >= 0) return RP.sys.soon('car ' + k, function () { return get(k).then(function () { if (C.ready) build(k); }); }); var n = NEXT.indexOf(k); RP.sys.later('car:' + k, function () { return get(k).then(function () { if (C.ready) build(k); }); }, n < 0 ? 60 : n < 5 ? 0.5 + n / 10 : 3 + n);
+      });
     });
   };
   function shapes(k) {   // cuts a file into its shapes: ten of them, 0..7 opaque and clear for each level, 8 and 9 the wheel
@@ -223,7 +224,9 @@
         '  int part = int(aux.w + 0.5); bool gone = part > 0 && ((int(c3.z + 0.5) >> part) & 1) == 1;',
         '  vCol = vec4(mi == 0 ? c0.rgb : m0.rgb, mi == 0 ? m1.z - 1.0 : m1.z); vON = normal; vSurf = vec4(m0.a, m1.x, m1.y, aux.y / 255.0); vPos = vec4(lp, aux.z / 255.0); vDent = vec2(dam, fract(c0.a)); vNum = floor(c0.a); vHit = ivec2(row, nd + off * 16);',
         '  bool burnt = ((bits >> 9) & 1) == 1; if (burnt) { vDent.y = -1.0; vSurf.yz = vec2(0.0); if (vCol.a > 12.5 && vCol.a < 15.5) { vCol.a = 0.0; vSurf.w = 1.0; } }',
-        clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (carAt(row, 2).z > 1.5 && !gone) { if (mi == FARG) { if (lp.y > 0.5 && lp.y < 3.1) vGlow += vec3(1.0, 0.93, 0.80) * (abs(lp.x) > 1.0 ? 0.30 : 0.10); } else if (abs(lp.x) < 1.2 && lp.y > 0.42 && lp.y < 3.0 && lp.z > -5.7 && lp.z < 5.0 && !(lp.y > 2.5 && normal.y > 0.05)) vGlow += (m0.rgb + 0.07) * vec3(1.0, 0.95, 0.86) * mix(1.0, 2.2, smoothstep(0.6, 2.6, lp.y)); }   /* a bus with its lights on inside */ if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
+        clear ? '  vGlow = vec3(0.0); if (gone) transformed = vec3(0.0);' +
+          // the shade under a bike that has gone over stays flat on the road, and moves out to the side the bike lies on (drawn with the bike's own place it stood up beside it)
+          '\n#ifdef USE_BATCHING\n if (vCol.a > 22.5) { vec3 fw = normalize(batchingMatrix[2].xyz), rt = normalize(vec3(fw.z, 0.0, -fw.x)), up = cross(fw, rt); float s2 = dot(batchingMatrix[1].xyz, batchingMatrix[1].xyz), ln = dot(batchingMatrix[1].xyz, rt) / sqrt(s2), fl = smoothstep(0.35, 0.85, abs(ln)); if (fl > 0.0) transformed = mix(transformed, transpose(mat3(batchingMatrix)) * (fw * lp.z + rt * (lp.x * 1.5 + 0.5 * sign(ln)) + up * 0.03) / s2, fl); }\n#endif' : '  vGlow = gone ? vec3(0.0) : glowOf(int(m1.z + 0.5), row, m0.rgb); if (carAt(row, 2).z > 1.5 && !gone) { if (mi == FARG) { if (lp.y > 0.5 && lp.y < 3.1) vGlow += vec3(1.0, 0.93, 0.80) * (abs(lp.x) > 1.0 ? 0.30 : 0.10); } else if (abs(lp.x) < 1.2 && lp.y > 0.42 && lp.y < 3.0 && lp.z > -5.7 && lp.z < 5.0 && !(lp.y > 2.5 && normal.y > 0.05)) vGlow += (m0.rgb + 0.07) * vec3(1.0, 0.95, 0.86) * mix(1.0, 2.2, smoothstep(0.6, 2.6, lp.y)); }   /* a bus with its lights on inside */ if (gone) { vCol.rgb *= 0.25; vSurf.x = 0.7; vSurf.z = 0.0; }'].join('\n'));
   }
   var FHEAD = [
     'varying vec4 vCol; varying vec4 vSurf; varying vec4 vPos; varying vec3 vGlow; varying vec2 vDent; float cGap, cDirt; flat varying float vNum; flat varying ivec2 vHit; uniform sampler2D tGlyph; uniform highp sampler2D tCar;',
@@ -317,7 +320,10 @@
         '  float c1 = clamp(abs(dot(geometryNormal, geometryViewDir)), 0.0, 1.0), fr = 0.04 + 0.96 * pow(1.0 - c1, 5.0), kind = vCol.a, al;',
         '  if (kind > 22.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, vPos.w * vPos.w); }',
         '  else { al = kind > 21.5 ? 0.62 : kind > 20.5 ? 0.06 : vSurf.y; vec3 sp = totalSpecular + vec3(0.0); vec3 body = totalDiffuse * al; al = al + (1.0 - al) * fr; if (kind > 21.5) body *= 1.5; gl_FragColor = vec4(body + sp, clamp(al, 0.0, 1.0)); }'].join('\n'))
-        .replace('float metalnessFactor = vSurf.y;', 'float metalnessFactor = 0.0;').replace('#include <premultiplied_alpha_fragment>', '');
+        .replace('float metalnessFactor = vSurf.y;', 'float metalnessFactor = 0.0;').replace('#include <premultiplied_alpha_fragment>', '')
+        // (what is added is the glass's own share only: Low's tone curve lifts black to a dark blue and the haze lies over all of a thing, so both go by how much it hides. Unshared, the shade under a car shone violet at night)
+        .replace('#include <tonemapping_fragment>', '#include <tonemapping_fragment>\n#if defined( TONE_MAPPING )\n  gl_FragColor.rgb = kind > 22.5 ? vec3(0.0) : max(gl_FragColor.rgb - toneMapping(vec3(0.0)) * (1.0 - gl_FragColor.a), 0.0);\n#endif')
+        .replace('#include <fog_fragment>', T.ShaderChunk.fog_fragment.replace('fCol, hazeOver', 'fCol * gl_FragColor.a, hazeOver'));
       if (solo) { Object.assign(sh.uniforms, solo); sh.vertexShader = 'uniform int uRow;\n' + sh.vertexShader.replace('int(getIndirectIndex(gl_DrawID))', 'uRow'); sh.fragmentShader = CUT + sh.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (inDoor(vPos.xyz) != uPart) discard;'); }
     };
     m.customProgramCacheKey = function () { return 'gbcar-' + (clear ? 'c' : 'o') + (solo ? 's' : '') + RP.R.qname; }; return m;
@@ -327,18 +333,20 @@
   C.init = function () {
     addSkins(); var men = {}; ['car', 'motorbike', 'ebike', 'scooter'].forEach(function (k) { men[k] = []; for (var i = 0; i < SIX; i++) men[k].push(figure(i, RIDERS[k])); });
     var q = RP.R.qname, no = 0, io = 0, nc = 0, ic = 0, ns = 0, is = 0, k, i; N = MAX[q]; REACH = C.REACH[q] || REACH.medium;
-    for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4 || i === 6) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 520; io += Object.keys(C.kinds).length * 780; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; }); no += RIDE[0]; io += RIDE[1];
+    for (k in C.kinds) C.kinds[k].geo.forEach(function (g, i) { if (i < 8 && i % 2) { nc += g[0]; ic += g[1]; } else { no += g[0]; io += g[1]; } if (i === 4 || i === 6) { ns += g[0]; is += g[1]; } }); no += Object.keys(C.kinds).length * 520; io += Object.keys(C.kinds).length * 780; for (k in men) men[k].forEach(function (g) { no += g.attributes.position.count; io += g.index.count; }); no += RIDE[0] + 3; io += RIDE[1] + 3; nc += 3; ic += 3; ns += 3; is += 3;
     car = new Float32Array(N * ROW * 4); tCar = new T.DataTexture(car, ROW, N, T.RGBAFormat, T.FloatType); tCar.needsUpdate = true;
     cutting(); var mt = new Float32Array(C.mats.length * 8); C.mats.forEach(function (m, j) { var c = RP.col(m[1]); mt.set([c.r, c.g, c.b, m[2], m[3] ? 1 : 0, m[4], m[5], 0], j * 8); if (m[5] >= 20) mt[j * 8 + 4] = m[4]; }); tMat = new T.DataTexture(mt, 2, C.mats.length, T.RGBAFormat, T.FloatType); tMat.needsUpdate = true;
     O = new T.BatchedMesh(N, no, io, material(false)); G = new T.BatchedMesh(N, nc, ic, material(true)); [O, G].forEach(function (b) { b.sortObjects = false; b.frustumCulled = false; b.receiveShadow = true; }); O.name = 'cars'; G.name = 'cars glass'; G.renderOrder = 2; G.receiveShadow = true;
     if (RP.R.q.shadow) { S = new T.BatchedMesh(160, ns, is, new T.MeshBasicMaterial()); S.sortObjects = false; S.frustumCulled = false; S.castShadow = true; S.layers.set(2); S.name = 'cars shade'; }
+    var nil = [O, G, S].map(function (b) { return b && b.addGeometry(speck(b !== S)); });   // (what an empty place stands for: the first cars may still be on their way)
     togo = Object.keys(C.kinds).length; for (k in C.kinds) if (C.kinds[k].raw) build(k);
     for (k in men) WHO[k] = men[k].map(function (g) { return O.addGeometry(g); });
     RP.R.scene.add(O); RP.R.scene.add(G); if (S) RP.R.scene.add(S); C.ready = true; C.O = O; C.G = G;
     // opaque and clear instances are taken in step, so one row of tCar serves both
-    for (i = N - 1; i >= 0; i--) free.push(i); var g0 = GEO[Object.keys(GEO)[0]]; for (i = 0; i < N; i++) { O.addInstance(g0.o[3]); G.addInstance(g0.c[3]); O.setVisibleAt(i, false); G.setVisibleAt(i, false); }
-    if (S) for (i = 0; i < 160; i++) { S.addInstance(0); S.setVisibleAt(i, false); freeS.push(i); }
+    for (i = N - 1; i >= 0; i--) free.push(i); for (i = 0; i < N; i++) { O.addInstance(nil[0]); G.addInstance(nil[1]); O.setVisibleAt(i, false); G.setVisibleAt(i, false); }
+    if (S) for (i = 0; i < 160; i++) { S.addInstance(nil[2]); S.setVisibleAt(i, false); freeS.push(i); }
   };
+  function speck(aux) { var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Int16Array(9), 3, true)); g.setAttribute('normal', new T.BufferAttribute(new Int16Array(9), 3, true)); if (aux) g.setAttribute('aux', new T.BufferAttribute(new Uint8Array(12), 4, false)); g.setIndex(new T.BufferAttribute(new Uint16Array([0, 1, 2]), 1)); return g; }
   function build(k) {   // (s: what throws its shadow: level 2, and from 4 m away level 3)
     var L = shapes(k), D = { o: [], c: [], w: [], s: null }, i; for (i = 0; i < 4; i++) { D.o.push(O.addGeometry(L[i * 2])); D.c.push(G.addGeometry(L[i * 2 + 1])); } for (i = 8; i < 10; i++) D.w.push(O.addGeometry(L[i]));
     D.far = C.kinds[k].wheelAt.length < 4 ? D.o[3] : O.addGeometry(shell(C.kinds[k], L[4], L[5], 11)); D.dot = D.far === D.o[3] ? D.far : O.addGeometry(shell(C.kinds[k], L[4], L[5], 5)); if (S) D.s = [4, 6].map(function (i) { L[i].deleteAttribute('aux'); return S.addGeometry(L[i]); }); 

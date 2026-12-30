@@ -14,6 +14,7 @@ for (const id of process.env.ONLY ? process.env.ONLY.split(' ') : await ev(() =>
       for (let i = 0; i < 3; i++) PN.fire(from, p.mid); const st = p.m._panes && p.m._panes[p.j]; if (st && st.gone) o.gone++; else { const f = PN.fire(from, p.mid); o.bad.push('stays ' + (p.part || '') + ' ' + p.w.toFixed(1) + 'x' + p.h.toFixed(1) + ' y' + p.mid.y.toFixed(1) + ' ' + (st ? st.n : 'never hit')); continue; }
       const e = PN.fire(from, p.mid); if (e && e.point.distanceTo(from) > from.distanceTo(p.mid) + 0.12) o.thru++; }
     if (PN.best) { const b = PN.best; PN.view(b.from.clone().addScaledVector(b.n, b.sd * 1.2).add(new THREE.Vector3(0.6, 0.1, 0)), b.to); } return o; }, id);
+  if (q.st === 'none') { log(id + ' gave way to a hand-made house (js/rooms.js, none)'); continue; }
   if (q.st) { ok(id + ' came in', false); continue; }
   if (q.first) { await shot('pane-' + id + '1'); const g = await ev(() => { const b = PN.best; PN.fire(b.from, b.to); PN.fire(b.from, b.to); for (let i = 0; i < (AGE || 0); i++) { RP._noDraw = true; __RP__.step(1); RP._noDraw = false; } PN.view(b.from.clone().addScaledVector(b.n, b.sd * 1.2).add(new THREE.Vector3(0.6, 0.1, 0)), b.to); return 1; }); await shot('pane-' + id + '2'); q.gone += g; q.thru += g; }
   all += q.n; went += q.gone; thru += q.thru; tried += q.tried; log(id.padEnd(10) + ` ${q.n} panes, ${q.tried} within reach, ${q.gone} went, ${q.thru} let the next round through` + (process.env.V || q.tried !== q.gone ? '  ' + JSON.stringify(q.bad.slice(0, 6)) : ''));

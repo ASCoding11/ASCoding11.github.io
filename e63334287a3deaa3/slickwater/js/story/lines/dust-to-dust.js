@@ -312,6 +312,10 @@ mara: House rules.
   > Reglas de la casa.
 
 == wall story
+! Walter's tape said it: he told Jonah to drive off that night, and asked him to take the blame.
+  > La cinta de Walter lo dijo: él le ordenó a Jonah que se fuera esa noche y le pidió cargar con la culpa.
+! Mara was mad at the wrong man for six years. She tells Jonah so.
+  > Mara estuvo seis años enojada con el hombre equivocado. Se lo dice a Jonah.
 mara wall: Can you hear me?
   > ¿Me oyes?
 jonah wall: ... Oh, that's horrible. You're inside my ear.
@@ -329,6 +333,8 @@ mara wall: Wrong man. And I was really good at it, too.
   > Estaba llorando cuando me lo pidió.
 * Burp. -> burp
   > Eructo.
+! They are okay again. Then it turns out that Detective Marlow heard all of it.
+  > Ya están bien. Y resulta que la detective Marlow lo oyó todo.
 jonah wall: Are we okay?
   > ¿Estamos bien?
 mara wall: We're okay.
@@ -360,6 +366,8 @@ marlow: One question. It's six years old. The car outside the Harcourt building.
   > Pregúntele a él. Está en la cinta.
 * Somebody with a license. -> dodge
   > Alguien con licencia.
+! Marlow knows who drove the car now. She lets it go.
+  > Marlow ya sabe quién manejaba. Lo deja pasar.
 marlow: I'm on my lunch. I didn't see anybody. I saw some very nice tiles.
   > Estoy en mi almuerzo. No vi a nadie. Vi unos azulejos muy bonitos.
 [do left]

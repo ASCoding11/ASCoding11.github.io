@@ -261,6 +261,8 @@
     const pass = (m, to) => { quad.material = m; renderer.setRenderTarget(to); renderer.render(sc, cam); };
     return {
       strength: k,
+      // its shaders, to be made before the first picture: one job each, for the target it really draws into
+      warm: () => [[pick, A[0]], [half, H[0]], [blur, A[1]], [mix, null]].map(([m, to]) => () => { quad.material = m; renderer.setRenderTarget(to); renderer.compile(sc, cam); renderer.setRenderTarget(null); }),
       // call straight after the scene has been drawn to the screen
       draw() {
         renderer.getDrawingBufferSize(size); const w = size.x, h = size.y; if (w < 16 || h < 16) return;

@@ -17,7 +17,8 @@ class Builder {
     let g = P[3] ? [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx] : (() => { const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2]; return [y * uz - z * uy, z * ux - x * uz, x * uy - y * ux]; })();
     if (g[0] * hint[0] + g[1] * hint[1] + g[2] * hint[2] < 0) { P.reverse(); if (N) N.reverse(); if (U) U.reverse(); g = g.map((v) => -v); }
     const L = Math.hypot(...g) || 1; g = g.map((v) => v / L);
-    if (!o.air) { if (P.length === 4) this.w.quad(P[0], P[1], P[2], P[3], o.kind, o.rail, N); else this.w.tri(P[0], P[1], P[2], N && N[0], N && N[1], N && N[2], o.kind, o.rail); }
+    const t0 = this.w.T.length; if (!o.air) { if (P.length === 4) this.w.quad(P[0], P[1], P[2], P[3], o.kind, o.rail, N); else this.w.tri(P[0], P[1], P[2], N && N[0], N && N[1], N && N[2], o.kind, o.rail); }
+    for (let i = t0; i < this.w.T.length; i++) this.w.T[i].m = mat; // what it is made of: how it rolls and sounds
     if (o.ghost) return;
     const m = this.mesh[mat] || (this.mesh[mat] = { p: [], n: [], u: [], c: [] }), ax = Math.abs(g[0]), ay = Math.abs(g[1]), az = Math.abs(g[2]), col = o.col || [1, 1, 1];
     for (const i of P.length === 4 ? [0, 1, 2, 0, 2, 3] : [0, 1, 2]) {
@@ -31,7 +32,7 @@ class Builder {
     o = o || {}; const F = { x, y: 0, z, h }, a = w / 2, b = l / 2, P = (i, j, y) => this.at(F, i * a, y, j * b), dir = (i, j) => { const p = this.at({ x: 0, y: 0, z: 0, h }, i, 0, j); return p; };
     this.face(o.top || mat, [P(-1, -1, y1), P(1, -1, y1), P(1, 1, y1), P(-1, 1, y1)], [0, 1, 0], o.topo || o);
     for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = i ? [[i, -1], [i, 1]] : [[-1, j], [1, j]]; this.face(mat, [P(c[0][0], c[0][1], y0), P(c[1][0], c[1][1], y0), P(c[1][0], c[1][1], y1), P(c[0][0], c[0][1], y1)], dir(i, j), o); }
-    if (o.edge) for (const e of o.edge) { const q = { n: [[-1, 1], [1, 1]], s: [[-1, -1], [1, -1]], e: [[1, -1], [1, 1]], w: [[-1, -1], [-1, 1]] }[e]; this.ledge([P(q[0][0], q[0][1], y1), P(q[1][0], q[1][1], y1)], o.name, o.nocap); }
+    if (o.edge) for (const e of o.edge) { const q = { n: [[-1, 1], [1, 1]], s: [[-1, -1], [1, -1]], e: [[1, -1], [1, 1]], w: [[-1, -1], [-1, 1]] }[e]; const id = this.ledge([P(q[0][0], q[0][1], y1), P(q[1][0], q[1][1], y1)], o.name, o.nocap); this.w.rails[id].m = o.top || mat; }
     return this;
   }
   ledge(pts, name, nocap) { const id = this.w.rail(pts, { kind: 'ledge', name: name || '' }); if (!nocap) this.strip(pts, 0.035, 'edge'); return id; }

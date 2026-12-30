@@ -28,10 +28,14 @@
     var qm = /[?&]q=(low|medium|high)/.exec(location.search), name = qm ? qm[1] : GB.settings.quality;
     return Q[name] ? name : GB.touch ? 'low' : 'medium';
   };
+  // How many dots to a point of the page. The table's numbers are for a computer's window; a phone's is so small that .85 of it is a picture 330 dots high, blown up
+  // four times over. So there a number of dots is given and not a share: 620 000, still fewer than a small laptop draws. (../autores.js takes from it where it is too much)
+  function dots() { var n = Math.max(1, window.innerWidth * window.innerHeight), k = GB.touch && R.qname === 'low' ? M.clamp(Math.sqrt(620000 / n), R.q.pr, 1.6) : R.q.pr; return Math.min(window.devicePixelRatio || 1, k); }
   R.init = function (canvas) {
     var name = R.qname = R.pick(); R.q = Q[name];
     var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: GB.test });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
+    r.debug.checkShaderErrors = GB.test;   // asking whether a shader is all right waits until it is built: only the tests want to know
+    r.setPixelRatio(dots());
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping;
     r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFSoftShadowMap; r.info.autoReset = false;
@@ -49,9 +53,10 @@
     var later = function () { R.resize(); setTimeout(R.resize, 150); setTimeout(R.resize, 500); };
     window.addEventListener('resize', later); window.addEventListener('orientationchange', later); if (window.visualViewport) visualViewport.addEventListener('resize', later);
   };
-  R.setQuality = function (name) { GB.settings.quality = name; GB.saveSettings(); location.reload(); };
+  R.setQuality = function (name) { GB.settings.quality = name; GB.saveSettings(); if (R.pick() === R.qname) return; GB.Menu.keep(); location.reload(); };   // (needs a fresh page: it comes back to the save point)
   R.resize = function () {
-    var w = window.innerWidth, h = window.innerHeight; if (w === R.vw && h === R.vh) return;
+    var w = window.innerWidth, h = window.innerHeight; if (w < 2 || h < 2 || w === R.vw && h === R.vh) return;   // (a window that is put away can have no size at all: 0 divided by 0 would end up in everything)
+    var k = dots(); if (Math.abs((R.renderer.__want || k) - k) > .04) R.renderer.setPixelRatio(k);
     R.vw = w; R.vh = h; R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); GB.emit('resize', w, h);
   };
 
@@ -157,10 +162,11 @@
     R.cloudU = { tNoise: { value: R.noise }, uCloudT: { value: 0 }, uCloud: { value: new T.Vector4(0.5, 0.3, 1, 1) }, uCloudLit: { value: new T.Color() }, uCloudDark: { value: new T.Color() }, uDisc: { value: 1 }, uCeil: { value: new T.Vector4(560, 0.9, 0, 0) }, uEye: { value: new T.Vector4(0, 0, 500, 0) } };
     var mat = new T.ShaderMaterial({
       uniforms: Object.assign({}, R.skyU, R.cloudU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
-      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w*0.99999; }',
+      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }',
       fragmentShader: R.SKY_GLSL + '\n' + CLOUD_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec4 cl = skyClouds(d);\n vec3 c = mix(skyBase(d), cl.rgb, cl.a) + skyDisc(d) * uDisc * (1.0 - cl.a);\n c = mix(c, uGround, smoothstep(-0.02, -0.3, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
     });
-    R.sky = new T.Mesh(new T.SphereGeometry(1, 48, 24), mat); R.sky.scale.setScalar(1000); R.sky.frustumCulled = false; R.sky.renderOrder = -10; R.scene.add(R.sky);
+    R.sky = new T.Mesh(new T.SphereGeometry(1, 48, 24), mat); R.sky.scale.setScalar(1000); R.sky.frustumCulled = false; R.sky.renderOrder = 6;   // drawn after everything solid, at the very back, so only the sky that shows is worked out
+    R.scene.add(R.sky);
   }
 
   // ------------------------------------------------------------------ the looks (sRGB colours)
@@ -239,7 +245,7 @@
     // one over the distance is a straight line across any flat face, so wherever it bends there is an edge or a crease: that is where the pen goes
     P.fin = pass([
       'uniform sampler2D tA; uniform sampler2D tB; uniform highp sampler2D tD; uniform vec2 uPx; uniform float uAA; uniform float uExp; uniform float uSat; uniform float uVig; uniform float uBloom; uniform vec3 uPaper; uniform vec3 uInk; uniform vec4 uLine;',
-      'uniform vec3 uFlash; uniform float uHurt; uniform float uLow; uniform float uTime; uniform vec3 uSpeed; uniform vec4 uBurst; uniform float uFade; uniform float uCharge; uniform float uBeat; uniform vec2 uNF; uniform float uAsp;',
+      'uniform vec3 uFlash; uniform float uHurt; uniform float uLow; uniform float uTime; uniform vec3 uSpeed; uniform vec4 uBurst; uniform float uFade; uniform float uCharge; uniform float uBeat; uniform vec2 uNF; uniform float uAsp; uniform float uInked;',
       'float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }', 'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
       'float iz(vec2 uv){ float d = texture2D(tD, uv).r; return (uNF.y - d * (uNF.y - uNF.x)) / (uNF.x * uNF.y); }',
       'float inkAt(vec2 uv){ float c = iz(uv), far = 1.0 / max(c, 1e-6); if (far > uLine.y) { vec2 o = uPx * uLine.x; float m = max(max(iz(uv + vec2(o.x, 0.0)), iz(uv - vec2(o.x, 0.0))), max(iz(uv + vec2(0.0, o.y)), iz(uv - vec2(0.0, o.y)))); return 0.0; }',
@@ -253,6 +259,7 @@
       'void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d); vec3 c = scene(vUv); float ink = inkAt(vUv);',
       '  float sk = uSpeed.z * smoothstep(0.03, 0.42, r2 * 1.5);', '  if (sk > 0.004) { vec2 sv = (vUv - uSpeed.xy) * sk; vec3 acc = c; for (int i = 1; i < 6; i++) acc += texture2D(tA, vUv - sv * (float(i) + hash(vUv + uTime) - 0.5) * 0.02).rgb; c = acc / 6.0; ink *= 1.0 - sk * 0.7; }',
       '  c = mix(c, uInk, ink * uLine.z); c += texture2D(tB, vUv).rgb * uBloom + uFlash; c *= uExp;',
+      '  if (uInked > 0.5) c = mix(vec3(0.02, 0.012, 0.03), vec3(1.42, 1.28, 0.98), smoothstep(0.30, 0.34, luma(c)));',
       // at full speed the edges of the page are scratched with white strokes that run from where you are going
       // where a blow lands: a drawn burst of long uneven spikes, hollow in the middle so you still see the two of them
       '  if (uBurst.z > 0.01) { vec2 q = vUv - uBurst.xy; q.x *= uAsp; float r = length(q), a = atan(q.y, q.x) / 6.28318 * 15.0, id = floor(a), da = (fract(a) - 0.5) / 15.0 * 6.28318, h = hash(vec2(mod(id + 15.0, 15.0), uBurst.w)), len = uBurst.z * (0.075 + 0.20 * h * h), in0 = uBurst.z * 0.034, t = (r - in0) / (len - in0), w0 = uBurst.z * 0.0125 * (0.6 + h); float d = abs(r * sin(da + (h - 0.5) * 0.12)) - w0 * (1.0 - t); if (t > 0.0 && t < 1.12) c = d < 0.0 ? vec3(1.6, 1.42, 1.08) : d < uBurst.z * 0.0045 ? vec3(0.02, 0.012, 0.03) : c; }',
@@ -261,7 +268,7 @@
       '  c = mix(c, vec3(luma(c)) * vec3(1.0, 0.93, 0.9), uLow * 0.62); c = mix(c, vec3(0.62, 0.05, 0.05), max(uHurt * 0.75, uLow * (0.35 + 0.2 * uBeat)) * smoothstep(0.12, 0.62, r2 * 1.6));',
       '  c = pow(max(c, 0.0), vec3(1.0 / 2.2)); c *= 1.0 - uVig * smoothstep(0.25, 0.95, sqrt(r2) * 1.2); gl_FragColor = vec4(c * (1.0 - uFade), 1.0); }'].join('\n'), {
       tA: { value: null }, tB: { value: null }, tD: { value: P.hdr.depthTexture }, uPx: { value: new T.Vector2() }, uAA: { value: 1 }, uExp: { value: 1 }, uSat: { value: 1 }, uVig: { value: .1 }, uBloom: { value: 0 }, uPaper: { value: new T.Vector3(1, 1, 1) }, uInk: { value: new T.Color(0, 0, 0) }, uLine: { value: new T.Vector4(1.2, 900, 1, 0) },
-      uFlash: { value: R.flash }, uHurt: { value: 0 }, uLow: { value: 0 }, uTime: { value: 0 }, uSpeed: { value: new T.Vector3(0.5, 0.5, 0) }, uBurst: { value: R.burst = new T.Vector4(0.5, 0.5, 0, 1) }, uFade: { value: 0 }, uCharge: { value: 0 }, uBeat: { value: 0 }, uNF: { value: new T.Vector2(.2, 3000) }, uAsp: { value: 1.6 } });
+      uFlash: { value: R.flash }, uHurt: { value: 0 }, uLow: { value: 0 }, uTime: { value: 0 }, uSpeed: { value: new T.Vector3(0.5, 0.5, 0) }, uBurst: { value: R.burst = new T.Vector4(0.5, 0.5, 0, 1) }, uFade: { value: 0 }, uCharge: { value: 0 }, uBeat: { value: 0 }, uNF: { value: new T.Vector2(.2, 3000) }, uAsp: { value: 1.6 }, uInked: R.inked = { value: 0 } });
     P.look = function (L) { var u = P.fin.uniforms; u.uExp.value = L.exp; u.uSat.value = L.sat; u.uVig.value = L.vig; u.uBloom.value = R.q.bloom ? L.bloom : 0; u.uPaper.value.fromArray(L.paper); u.uInk.value.copy(GB.col(L.ink)); u.uLine.value.z = L.line; P.pre.uniforms.uGlow.value = L.glow; };
     P.size = function (w, h) {
       P.hdr.setSize(w, h); var bw = w, bh = h; for (var i = 0; i < LEVELS; i++) { bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); P.bl[i].setSize(bw, bh); } P.w = w; P.h = h; P.fin.uniforms.uPx.value.set(1 / w, 1 / h);
@@ -271,7 +278,7 @@
   }
   var _bs = new T.Vector2();
   R.draw = function (dt) {
-    var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt);
+    if (R.lost) return; var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt);
     // far rigs and people cast the shadow of their simpler model: R.lodSwap holds functions(before) that swap and swap back
     var bs = r.getDrawingBufferSize(_bs), w = Math.max(4, bs.x | 0), h = Math.max(4, bs.y | 0); if (w !== P.w || h !== P.h) P.size(w, h);
     r.setRenderTarget(P.hdr); r.clear(); r.render(R.scene, R.camera); R.stats.scene = r.info.render.calls;
@@ -283,9 +290,13 @@
     var u = P.fin.uniforms; u.tA.value = P.hdr.texture; u.tB.value = P.bl[0].texture; u.uTime.value = (R.time * 1) % 97; u.uHurt.value = R.hurt; u.uLow.value = R.low; u.uBeat.value = Math.pow(Math.max(0, Math.sin(R.time * 7)), 4); u.uSpeed.value.z = GB.settings.shake ? R.speed : R.speed * 0.3; u.uNF.value.set(R.camera.near, R.camera.far); P.blit(P.fin, null);
     R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
   };
-  // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
+  // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight. What a chapter only makes
+  // later (a foe, a sign, a ring) has a tiny one of its own in R.early. The scene is drawn into P.hdr, so it must be compiled for P.hdr:
+  // compiled for the screen, every shader was made twice, and the buildings' own not until the first one stood in view
+  R.early = []; var early = null;
   R.warm = function () {
-    var hidden = []; R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
-    try { R.renderer.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } hidden.forEach(function (o) { o.visible = false; });
+    var hidden = [], r = R.renderer; if (!early) { early = new T.Group(); R.early.forEach(function (f) { var o = f(); o.frustumCulled = false; if (R.sun.castShadow) o.castShadow = true; early.add(o); }); } early.position.copy(R.camera.position); early.scale.setScalar(1e-4); R.scene.add(early);
+    R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
+    try { r.setRenderTarget(R.post.hdr); r.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } r.setRenderTarget(null); hidden.forEach(function (o) { o.visible = false; }); R.scene.remove(early);
   };
 })();

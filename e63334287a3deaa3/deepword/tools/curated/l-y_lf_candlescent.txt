@@ -55,3 +55,11 @@ Leather
 Frankincense
 Mahogany teakwood
 Bacon
+
+[add]
+Christmas|christmas spice
+Mulled wine
+Winter spice
+Parma violet|parma violets
+Tea tree oil|tea tree
+Ocean|sea breeze

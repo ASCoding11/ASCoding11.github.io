@@ -44,3 +44,11 @@ Chincoteague
 Sanibel
 Mount Desert Island
 Plum Island
+
+[drop]
+cocos lagoon
+
+[add]
+Aleutian Islands|aleutians
+Mercer Island
+Tybee Island

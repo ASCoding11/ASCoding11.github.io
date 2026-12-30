@@ -45,3 +45,11 @@ golf ball
 Dennis Tito
 turtle
 Luke Skywalker's lightsaber
+
+[add]
+Guinea pig
+chimpanzee|ham
+fruit flies|flies
+Hubble Space Telescope|Hubble
+International Space Station|ISS
+car|Tesla car

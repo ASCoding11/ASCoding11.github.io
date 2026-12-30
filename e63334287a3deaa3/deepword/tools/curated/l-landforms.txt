@@ -199,6 +199,114 @@ boulder field
 overhang
 
 [add]
+Cinder cone
+Spatter cone
+Fissure vent
+Pit crater
+Lava channel
+Lava flow
+Lava plain
+Volcanic island
+Volcanic arc
+Submarine volcano
+Sea cave
+Sea arch
+Sea stack
+Sea cliff
+Coastal cliff
+Shore platform
+Natural bridge
+Natural arch
+Water gap
+Wind gap
+Notch
+Knob
+Hummock
+Hillock
+Kettle lake
+U shaped valley
+V shaped valley
+Glacial trough
+Truncated spur
+Pyramidal peak
+Cataract
+Cascade
+Billabong
+Tidal flat
+Salt marsh
+Barrier reef
+Fringing reef
+Coral island
+Key
+Sandbank
+Shingle beach
+Pebble beach
+Sandy beach
+Dune field
+Sand sea
+Table mountain
+Volcanic plateau
+Lava plateau
+Mountain chain
+Range
+Fault scarp
+Ocean basin
+Ocean trench
+Peat bog
+Muskeg
+River valley
+River terrace
+River delta
+Badlands
+Balanced rock
+Pedestal rock
+Bornhardt
+Kopje|koppie
+Dome mountain
+Volcanic mountain
+Block mountain
+Moorland
+Heathland
+Meseta
+Altiplano
+Piedmont
+Valley glacier
+Alpine glacier
+Glacial lake
+Crater lake
+Rift lake
+Salt lake
+Dry lake
+Lakebed|lake bed
+Cave system
+Doline
+Swallow hole
+Strandplain|strand plain
+Chenier
+Washover fan
+Tidal inlet
+Barrier beach
+Blowout
+Hill country
+Rolling hills
+Dry wash|wash
+Interfluve
+Summit
+Hilltop
+Mountaintop
+Slope
+Eyot|ait
+Mountain lake
+Polar desert
+Mountain valley
+Nappe
+Klippe
+Fenster|tectonic window
+Basin and range
+Cratonic shield|craton
+Volcanic crater
+Impact crater
+Meteor crater
 # plural spellings that belong to the singular answer
 Natural arch
 Wave cut notch
@@ -226,7 +334,6 @@ Falling dune
 Lunette
 Sand ramp
 Ventifact
-Desert varnish
 Deflation hollow|blowout
 Pan|salt pan
 Clay pan
@@ -261,7 +368,6 @@ Mud pool
 Solfatara
 Lava lake
 Lava delta
-Lava fountain
 Lava pillar
 Lava tree
 Pressure ridge
@@ -313,8 +419,6 @@ Cirque glacier
 Ice dome
 Ice rise
 Ice piedmont
-Polynya
-Fast ice
 Ice island
 Tabular iceberg
 Growler
@@ -324,7 +428,6 @@ Ice wedge
 Palsa
 Thermokarst
 Solifluction lobe
-Frost heave
 Stone circle
 Stone stripes
 Rock stream
@@ -338,7 +441,6 @@ Slump
 Debris flow
 Debris fan
 Talus cone
-Colluvium
 Alluvial terrace
 River terrace
 Point bar
@@ -383,7 +485,6 @@ Hope
 Dingle
 Bottom
 Flats
-Floodway
 Backwater
 Water meadow
 Carr
@@ -466,9 +567,6 @@ Zawn
 Sea loch
 Fjard
 Fiord
-Roadstead
-Haven
-Anchorage
 Embayment
 Bay head
 Headland bay
@@ -527,7 +625,6 @@ Riegel
 Rock bar
 Chute
 Riffle
-Pool
 Rapid|rapids
 Plunge basin
 Knickpoint
@@ -675,7 +772,6 @@ sound
 channel
 harbor|natural harbor
 bayou
-whitewater
 oxbow lake|oxbow|billabong
 tarn
 ribbon lake|finger lake
@@ -859,7 +955,6 @@ Bog island
 Morass
 Everglade|everglades
 Flood meadow
-Riverside
 River valley
 Horseshoe bend
 Meander loop
@@ -906,7 +1001,6 @@ Desert plateau
 Desert plain
 Salt desert
 Semi desert
-Gully erosion
 Canyon country
 Mesa country
 Rimrock
@@ -955,9 +1049,6 @@ Glacier snout
 Glacier terminus
 Ice wall
 Ice ridge
-
-[drop]
-# (nothing: every answer here was written by hand)
 
 [show]
 # The entry is filed as "canyonland"; "badlands" is the word people use.

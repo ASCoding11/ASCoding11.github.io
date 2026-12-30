@@ -17,7 +17,9 @@ version, where only the edge ends a bout, kept bit for bit for online matches ag
 **Modes**: Vs Bot (four levels, Easy, Normal, Hard and Expert, with your win–loss record against each), Online (1v1,
 see below) and 2 Players (P1 on WASD, Space to shove, Q to brace, E to sidestep; P2 on the arrows (or I, J, K, L), /
 or U to shove, . or O to brace, , or ; to sidestep; or two controllers, the first one P1: stick or d-pad, A shove, X
-/ LB / triggers brace, B or RB sidestep; every key can be changed under Change keys). Tournament (see below) is the
+/ LB / triggers brace, B or RB sidestep; every key can be changed under Change keys). Controllers go through
+[controls.js](../site/controls.md) (`PAD`): `pollPads` reads each player's own from `PAD.seat`, the shared script moves through the menus,
+`padName` gives the print on that player's controller, and in 2 Players pulling out either one pauses. Tournament (see below) is the
 third way to play alone. A match is first to 3 bouts, or first to 2 (Quick); the menu also picks the ring. Against
 the bot either player's keys work. The menu and the pause screen show both players' keys.
 
@@ -131,6 +133,15 @@ and Expert: pushed out 35–39%, forced out in a grip 16–21%, thrown 15–24%,
 play differently from scripts, so this wants checking against real games; the numbers to turn are in `BOTS`, `BOT2`
 and `FORM`.
 
+**They remember a sidestepped start** (December 2026): Normal, Hard and Expert used to charge at the start just as often
+however many times you stepped aside, so a player who always sidestepped at 0.2 s took 84% of matches from Expert
+(44% without it). Now each start you sidestep makes the next charge less likely (`m.ducks`, up to 3, in `botInput()`), and
+it fades by three quarters a bout once you stop. `resetBout` must not clear `ducks` or `duk`. A player who never sidesteps
+at the start meets exactly the same bot as before, and so does everyone on Easy. Known miss: on Hard
+charging is back to 87% of normal within three bouts of you stopping, where the goal was 90%. Scripted players, 2,000 matches each: the
+same trick now wins 77% on Hard (was 90) and 52% on Expert. A player who only mashes Shove and also sidesteps every
+start drops from 26 to 20% on Normal. Online matches have no bots.
+
 **Drawing**: the wrestlers are drawn by `drawWrestler` (December 2026: both feet always planted under the body,
 outlined arms from `arm(h)` drawn before the head and hands after it, a belt clipped to the body, and a head that
 only goes behind the body when the wrestler really faces away, `headFront`; `portrait` shrinks the same drawing to
@@ -169,13 +180,26 @@ trip plus netsmooth's delay, roughly a quarter to two fifths of a second on good
 Wi-Fi). The lobby (`#lobby`) shows both players, a wrestler picker (‹ ›, saved as `c1` like the menu's pick), Ready,
 the invite link with Copy link, and the host's ring and match length (set on the menu). The host starts the match
 when both are ready; after it, Rematch (ready) goes back to the lobby already ready. Pause doesn't stop an online
-match (the screen says Still playing; Menu becomes Leave room), and if the other player leaves or goes quiet for 8 s
-you're sent back to the lobby. Online results don't change your record against the bots or the stats. Sumo Duel is
+match (the screen says Still playing; Menu becomes Leave room), and neither does How to play. Online results don't change your record against the bots or the stats. Sumo Duel is
 also listed in party.js (up to 2), social.js, playingnow.js, hot.js and the phone page's invite list, and loads
 gamechat.js. Tested with two Playwright Chromium windows in one live room (keyboard, and a phone guest using the
 touch stick and buttons upright and sideways): moves, shoves, three ring-outs and the result agree on both screens,
-and rematch and leaving work. If the host's tab is hidden its browser stops drawing and the match stalls until it's
-back.
+and rematch and leaving work. A hidden host tab keeps the match running on a timer. The host lets go of the guest's
+stick when nothing has been heard for 1.6 s, so a wrestler whose player has no signal stands still instead of walking on.
+
+**A lost connection doesn't end a match** (`matchTick()`, December 2026). The two seats are fixed until it is over
+(`NET.mate`, `NET.amHost`). When the other page hasn't been heard for 3 s (`AWAY_MS`), the match stands still on both
+screens with a countdown, and goes on with the same score once they are back. A guest who reloads and presses Play
+again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
+reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
+very first thing it writes, because a guest who sees the host without a match goes to the lobby. The bout that was on
+starts again. The match stands still until the room has the host again and the guest is there too, so it also outlasts a guest whose connection drops during that reload. A guest who gave up (a page from before December 2026 does so within seconds) is in the lobby by then: their entry still has that match's `mid`, but no `in`, which is only sent in a match. The host sees that, goes to the lobby too, and a new match can start there. After
+45 s (`WAIT_MS`), or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
+be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
+meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still
+ends the match by itself after a few seconds, and sends no `bye`. The page leaves its room when it is put away
+(`pagehide`) but keeps the room in the address; if the browser shows that same page again (Back, Forward), it loads
+itself afresh (`pageshow`), so the player can go back in.
 
 **Saved in this browser only**: `ringout:save` (`{ v: 1, lvl, first, ring, c1, c2, rec: { easy, normal, hard,
 expert: [wins, losses] }, streak, best, help, lastMode }`), `ringout:career` (new with rules 2: `{ v: 1, t: {
@@ -191,7 +215,9 @@ and the Top player badge goes by the streak (3 or more).
 **On touch screens** (`body.touch`): a stick on the left and SHOVE, BRACE (hold) and STEP on the right; upright they
 sit in a band under the ring, sideways in the spaces either side of it. They show against the bot and online, and
 are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone). The phone page's
-row has `land` off: both ways play, and upright the ring is bigger.
+row has `land` off: both ways play, and upright the ring is bigger. The Tournament panel is
+tighter on a screen under 420 px tall and its buttons stick to the bottom, so First bout / Next bout is in view as it
+opens; it always opens scrolled to the top, so the new score shows after a bout.
 
 **Looks** (`ringout/locker.js`, the shared Locker, fetched only for someone who may see it): 51 wrestlers, belts,
 rings, emotes and ring-out effects, drawn with `look2d.js` through the `LOOKS` hooks in `index.html` (all null for
@@ -206,3 +232,5 @@ Players; bots are always plain. Online, what's worn travels as `lk` on the playe
 and the other player sees it if they have the Locker's files. A test hook (`window.__ro`: `start(cfg)`, `G`, `V`,
 `layout()`, `freeze()` and more) exists only when `navigator.webdriver` is set. It has Spanish: its words are in
 `ringout/es.js` (lang.js); the wrestlers' names stay as they are.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the ring doesn't shake (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

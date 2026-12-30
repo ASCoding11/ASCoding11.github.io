@@ -90,6 +90,8 @@
     }
     for (k in S) { var t = S[k], A = t.signs; if (!A || Math.abs(t.x - c.x) > 170 || Math.abs(t.z - c.z) > 170) continue; for (i = 0; i < A.length; i += 20) if (A[i + 7] > 1.5 && Math.abs(A[i] - c.x) < H + 4 && Math.abs(A[i + 2] - c.z) < H + 4) {
       sn = Math.sin(A[i + 3]); cs = Math.cos(A[i + 3]); slab(A[i], A[i + 2], sn, cs, -A[i + 4] / 2, A[i + 4] / 2, 0, A[i + 6], A[i + 1] + A[i + 5], A[i + 1] + 0.2); edge(A[i], A[i + 2], sn, cs, -A[i + 4] / 2, A[i + 4] / 2, A[i + 6], A[i + 1]); } }
+    var D = RP.Collide && RP.Collide.decks || [], b;   // under a viaduct or a bridge it is dry, too
+    for (i = 0; i < D.length; i++) { b = D[i]; if (b.kind !== 'deck' || b.y0 < 2 || Math.abs(b.x - c.x) > H + b.r || Math.abs(b.z - c.z) > H + b.r) continue; slab(b.x, b.z, b.s, b.c, -b.hx, b.hx, -b.hz, b.hz, b.ramp[0], b.ramp[1]); }
     covT.needsUpdate = true; covU.uCov.value.set(covX, covZ, 1); covAt = time;
   }
   W.cover = function (x, z) { var i = Math.floor((x - covX) / CC), j = Math.floor((z - covZ) / CC), o = (j * CN + i) * 4; return i < 0 || j < 0 || i >= CN || j >= CN || !covU.uCov.value.z ? null : { solid: cov[o] / 8, top: cov[o + 1] / 8, under: cov[o + 2] / 8 }; };
@@ -102,7 +104,7 @@
     var END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}';
     var make = function (g, vs, fs, name) { var m = new T.ShaderMaterial({ uniforms: Object.assign({}, S.share(), L.U, U, covU), vertexShader: HEAD + KEEP + vs, fragmentShader: fs + END, transparent: true, depthWrite: false, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, side: T.DoubleSide }); m.customProgramCacheKey = function () { return 'gb-' + name; }; var o = new T.Mesh(g, m); o.name = name; o.frustumCulled = false; o.visible = false; o.renderOrder = 9; R.scene.add(o); return o; };
     // colours leave multiplied by how much they cover, so they can add light and hide a little at once
-    var LIT = 'vec3 lit(vec3 p){ return uSkyC * 0.55 * citySky(p, vec3(0.0)) + uSunC * 0.05 + cityLamps(p, vec3(0.0, 1.0, 0.0)) * 0.55 + uFl * vec3(0.8, 0.9, 1.1); }\n';
+    var LIT = 'vec3 lit(vec3 p){ vec3 L = cityLamps(p, vec3(0.0, 1.0, 0.0)); L *= mix(0.16, 0.85, smoothstep(0.06, 0.55, dot(L, vec3(0.3, 0.5, 0.2)))); return uSkyC * 0.55 * citySky(p, vec3(0.0)) + uSunC * 0.05 + L + uFl * vec3(0.8, 0.9, 1.1); }\n';
     rain = make(quads(NR, 1, 11), LIT + 'attribute vec4 aS; varying vec4 vC; varying vec2 vQ; void main(){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vQ = position.xy; vC = vec4(0.0); if (fract(aS.w * 7.0) > uK) return;' +
       ' bool far = aS.w > 0.5; vec3 B = far ? vec3(44.0, 22.0, 44.0) : vec3(16.0, 11.0, 16.0); vec3 v = vec3(uW.x, -8.0 - 3.0 * fract(aS.w * 31.0), uW.z) * (0.9 + 0.2 * fract(aS.w * 53.0));' +
       ' vec3 p = mod(aS.xyz * B + v * uT - cameraPosition, B) - 0.5 * B + cameraPosition; if (cityH(p.xz, 0.0) > p.y + 0.2 || p.y < -0.3) return; if (roomLight(p) < 0.97) return; vec3 cv = cover(p.xz); if (p.y < cv.r || p.y < cv.g && fract(aS.w * 97.0) > 0.35) return;' +

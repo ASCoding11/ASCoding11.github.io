@@ -29,8 +29,8 @@
  * changes size, so the moving canvas still only draws a few dozen small sprites a frame. The scene keeps to the empty
  * margins either side of the page's column where there are any, and shrinks into the corners where there aren't
  * (phones). Everything is drawn in code: no image files. It takes no space,
- * ignores the pointer, pauses when the tab is hidden or a game covers the page, runs at 30 fps on phones, and with
- * prefers-reduced-motion shows the tint and a few still shapes only.
+ * ignores the pointer, pauses when the tab is hidden or a game covers the page, runs at 30 fps on phones and on
+ * computers that can't keep up, and with prefers-reduced-motion shows the tint and a few still shapes only.
  *
  * A small 🍂 / 🌴 / ❄ button in the footer turns it all off (or back on) for this browser: localStorage "season:off" = "1".
  * Testing: add ?season=fall, ?season=sunset, ?season=holiday (winter with the holidays), ?season=winter (winter without them) or
@@ -107,6 +107,9 @@
     return null;
   }
   function lum(c){return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255}
+  // the contrast between two colours, as WCAG counts it (4.5 or more: small text is easy to read)
+  function rlum(c){var k=[.2126,.7152,.0722],s=0;for(var i=0;i<3;i++){var v=c[i]/255;s+=k[i]*(v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4))}return s}
+  function ratio(a,b){var x=rlum(a),y=rlum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
   function mix(c,t,a){
     var r=[0,1,2].map(function(i){return Math.round(c[i]+(t[i]-c[i])*a)});
     return c[3]<1?'rgba('+r.join(',')+','+c[3]+')':'rgb('+r.join(',')+')';
@@ -148,7 +151,16 @@
     var light=base?lum(base)>.5:!mqDark.matches;
     var t=TINT[season][light?'light':'dark'];
     var own=season==='fall'?FALL[light?'light':'dark']:season==='sunset'?SUNSETV[light?'light':'dark']:{};
-    for(var v in VARS){var c=parse(cs.getPropertyValue(v));if(c)out.push(v+':'+(own[v]?mix(c,own[v][0],own[v][1]):mix(c,t,VARS[v])))}
+    var backs=[];
+    for(var v in VARS){var c=parse(cs.getPropertyValue(v));if(c){var nw=own[v]?mix(c,own[v][0],own[v][1]):mix(c,t,VARS[v]);out.push(v+':'+nw);if(v==='--ground'||v==='--panel')backs.push(parse(nw))}}
+    // The page's grey text was picked for its everyday background: where the season's is closer to it, it moves towards
+    // the page's main text colour just until it's easy to read on both the background and the cards.
+    var ink=parse(cs.getPropertyValue('--ink'));
+    [['--ink-2',6],['--ink-3',4.5]].forEach(function(q){
+      var g=parse(cs.getPropertyValue(q[0]));if(!g||!ink||!backs.length)return;
+      for(var a=0,m=g;a<1&&backs.some(function(b){return ratio(m,b)<q[1]});){a+=.05;m=parse(mix(g,ink,Math.min(1,a)))}
+      if(a)out.push(q[0]+':'+mix(g,ink,Math.min(1,a)));
+    });
     var ac=parse(cs.getPropertyValue('--accent')),A=ACCENT[season]&&ACCENT[season][light?'light':'dark'];
     // fall only replaces a green accent (the phone page's yellow already fits); winter makes every accent blue, sunset pink or teal
     if(ac&&A&&(season==='winter'||season==='sunset'||(ac[1]>ac[0]&&ac[1]>ac[2]))){out.push('--accent:'+A[0]);if(cs.getPropertyValue('--accent-ink').trim())out.push('--accent-ink:'+A[1])}
@@ -954,9 +966,13 @@
     g.setTransform(dpr,0,0,dpr,0,0);drawGround(g);g.globalAlpha=1;
   }
 
+  // Computers get every frame until one can't keep up (frames over 22 ms for a second and a half); then 30 a second, like phones.
+  var easy=false,seen=0,gap=16,slowFor=0;
   function frame(now){
     raf=requestAnimationFrame(frame);
-    if(phone&&now-last<31)return;
+    var d=now-seen;seen=now;
+    if(!phone&&!easy&&d>0&&d<1000){gap+=(d-gap)*.05;slowFor=gap>22?slowFor+d:0;if(slowFor>1500)easy=true}
+    if((phone||easy)&&now-last<31)return;
     var dt=Math.min(.05,(now-last)/1000);last=now;
     step(dt);draw();
   }

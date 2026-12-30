@@ -151,7 +151,6 @@ gravy
 baked beans
 omelette
 vinegar
-tuna melt
 hash brown
 stuffing
 cranberry sauce
@@ -393,8 +392,6 @@ asadero
 cheese curds
 queso dip
 beer cheese
-fondue
-welsh rarebit
 vegan cream cheese
 cashew cheese
 nutritional yeast
@@ -427,7 +424,6 @@ aloo
 pringles
 pretzels
 crushed crackers
-croutons
 fried shallots
 pancetta crisps
 prosciutto crisps
@@ -458,7 +454,6 @@ pistachio cream
 speculoos spread
 white chocolate spread
 grated chocolate
-cocoa powder
 pear slices
 peach slices
 mango
@@ -983,14 +978,11 @@ lemon chicken
 pesto chicken
 cajun chicken
 peri peri chicken
-chicken caesar wrap
 corned beef and cabbage
 ribeye steak
 sirloin steak
 smash burger
-cheeseburger
 italian beef and giardiniera
-french dip
 prime rib
 lengua
 beef cheek
@@ -1055,7 +1047,6 @@ chicken curry salad
 salmon fillet
 albacore tuna
 shrimp tempura
-lobster roll
 soft shell crab tempura
 anchovy fillets
 octopus
@@ -1079,7 +1070,6 @@ grilled corn
 waffle fries
 prawn cocktail crisps
 kettle chips
-crisp sandwich
 hula hoops
 monster munch
 quavers
@@ -1087,7 +1077,6 @@ skips
 mini cheddars
 bombay mix
 sev
-chakna
 paneer bhurji
 shami kebab
 reshmi kebab
@@ -1269,7 +1258,6 @@ toasted coconut
 lemon slices
 lime
 orange slices
-grapefruit
 watermelon
 cantaloupe
 melon
@@ -1315,19 +1303,15 @@ chocolate sauce
 white chocolate
 mars bar
 kit kat bar
-crunchie bar
 oreos
 biscoff biscuits
-digestive biscuits
 shortbread biscuits
 nutella and banana
 nutella and strawberries
-bananas foster
 caramelized banana
 fried banana
 pineapple chunks
 mandarin segments
-glace cherries
 maraschino cherries
 coleslaw mix
 green cabbage
@@ -1489,7 +1473,6 @@ mesquite turkey
 hickory smoked turkey
 maple turkey
 buffalo turkey
-pastrami on rye
 smoked brisket slices
 sliced brisket
 sliced roast beef
@@ -1500,7 +1483,6 @@ cooked meat
 cured meat
 italian cold cuts
 salami slices
-pepperoni rolls
 chorizo slices
 soppressata slices
 mortadella slices
@@ -1538,10 +1520,7 @@ roast beef and cheddar
 roast beef and swiss
 turkey and bacon
 turkey and avocado
-turkey club
-chicken club
 blt with avocado
-blat
 cheese and tomato and onion
 cheese and salad
 ham and salad

@@ -123,7 +123,7 @@ Ethiopian hedgehog
 Brandt's hedgehog
 Indian hedgehog
 Four-toed hedgehog
-Desert long-eared bat
+Desert long-eared bat|bat
 Pallid bat
 California leaf-nosed bat
 Lesser long-nosed bat
@@ -146,7 +146,7 @@ Blanford's fox
 Pale fox
 Tibetan fox
 Corsac fox
-Golden jackal
+Golden jackal|jackal
 Black-backed jackal
 Side-striped jackal
 African wild dog|painted wolf
@@ -325,7 +325,7 @@ Greater stick-nest rat
 Feral camel
 Feral cat
 Feral goat
-European rabbit
+European rabbit|rabbit
 Brumby
 Northern marsupial mole
 Southern marsupial mole
@@ -379,7 +379,7 @@ Russell's viper
 Levantine viper
 Blunt-nosed viper
 Palestine viper
-Egyptian cobra
+Egyptian cobra|cobra
 Cape cobra
 Black-necked spitting cobra
 Mozambique spitting cobra
@@ -2016,3 +2016,10 @@ Yucca giant skipper
 Arizona powdered skipper
 Creosote gall midge
 Vernal pool fairy shrimp
+Darkling beetle|beetle
+Harvester ant|ant
+Desert iguana|iguana
+Elf owl|owl
+Pocket mouse|mouse
+Camel spider|spider
+Harris's hawk|hawk

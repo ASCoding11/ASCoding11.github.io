@@ -64,6 +64,8 @@ officer: Don't thank me.
 
 # --- booking
 == booking story
+! Jonah got himself arrested, so that Mara can get into the precinct for Walter's notebook.
+  > Jonah se dejó arrestar para que Mara pueda entrar a la comisaría por el cuaderno de Walter.
 boyle: Name.
   > Nombre.
 jonah: ...
@@ -139,6 +141,8 @@ mara: It's a notebook, Fenn.
 
 # --- Marlow
 == marlow1 story
+! Detective Marlow asks the questions. She can tell that he wanted to be arrested.
+  > La detective Marlow hace las preguntas. Se da cuenta de que él quería que lo arrestaran.
 marlow: Coffee? It's terrible.
   > ¿Café? Está horrible.
 jonah: Then why offer it?
@@ -242,6 +246,10 @@ marlow: No. She did that too.
   > No. Ella hizo lo mismo.
 
 == marlow4 story
+! Mara was asked for fourteen months who drove the car that night. She never said it was Jonah.
+  > A Mara le preguntaron catorce meses quién manejaba esa noche. Nunca dijo que era Jonah.
+! Marlow leaves him alone for ten minutes.
+  > Marlow lo deja solo diez minutos.
 marlow: Your sister never said a word. Fourteen months. I asked her every way there is.
   > Su hermana nunca dijo una palabra. Catorce meses. Se lo pregunté de todas las formas que hay.
 marlow: She never said who was driving.
@@ -252,6 +260,8 @@ marlow: Drink that. I'll be ten minutes. I'm always ten minutes.
 
 # --- the cell
 == cell story
+! Mara has the notebook and the keys. She lets Jonah out.
+  > Mara tiene el cuaderno y las llaves. Saca a Jonah.
 jonah: Hi.
   > Hola.
 mara: I've got it.
@@ -358,6 +368,10 @@ jonah: I took two.
   > Agarré dos.
 
 == end story
+! The notebook shows a door with two locks, thirty feet apart. It takes two people.
+  > El cuaderno muestra una puerta con dos cerraduras, a nueve metros. Se necesitan dos personas.
+! The last page is a clock at ten past four. Walter fixed the clock in his car at that time on purpose.
+  > La última página es un reloj a las cuatro y diez. Walter dejó el de su auto en esa hora a propósito.
 jonah: She's got a ticket! I was in a CELL, and SHE got a ticket!
   > ¡Le pusieron una multa! ¡Yo en una CELDA, y la multa es para ELLA!
 [do ticket]

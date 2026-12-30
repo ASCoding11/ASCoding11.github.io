@@ -23,7 +23,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Crystal discs grow and shrink. Cross while they are full.': 'Los discos de cristal crecen y se encogen. Cruza mientras están enteros.',
   'Moons circle planets. Everything at once, up to the Lodestar.': 'Las lunas giran alrededor de los planetas. Todo a la vez, hasta la Estrella Guía.',
   '3,000 m': '3.000 m', '3,110 m': '3.110 m', '3,310 m': '3.310 m', '3,600 m': '3.600 m', '3,810 m': '3.810 m', '4,100 m': '4.100 m', '4,300 m': '4.300 m',
-  '4,600 m': '4.600 m', '4,810 m': '4.810 m', '5,100 m': '5.100 m', '5,310 m': '5.310 m', '5,600 m': '5.600 m', '5,800 m': '5.800 m', '6000 m · the top': '6000 m · la cima',
+  '4,600 m': '4.600 m', '4,810 m': '4.810 m', '5,100 m': '5.100 m', '5,310 m': '5.310 m', '5,600 m': '5.600 m', '5,800 m': '5.800 m', '3000 m · the top': '3000 m · la cima', '6000 m · the top': '6000 m · la cima',
   'Through the gate': 'Al otro lado de la puerta', 'The climb to the Lodestar is timed from here.': 'La subida hasta la Estrella Guía se cronometra desde aquí.',
   'Fall anywhere on this side and the river brings you back to this bank.': 'Si te caes en cualquier parte de este lado, el río te trae de vuelta a esta orilla.',
   'Back on the bank': 'De vuelta en la orilla', 'The river carried you back to the gate. The clock kept running.': 'El río te llevó de vuelta a la puerta. El reloj siguió corriendo.',
@@ -39,7 +39,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Run': 'Partida', 'Best': 'Récord', 'Time': 'Tiempo', 'Room': 'Sala', 'Room {r}': 'Sala {r}', 'Public room': 'Sala pública',
   'Click to look around': 'Haz clic para mirar', 'Hold to restart from the bottom': 'Mantén para empezar desde abajo',
   'Sprint': 'Correr', 'Jump': 'Saltar', 'Slow': 'Lento', 'First person': 'Primera persona', 'Third person': 'Tercera persona', 'Pause': 'Pausa',
-  'or click: next climber': 'o clic: siguiente escalador', 'stop watching': 'dejar de mirar', 'move': 'moverse', 'jump': 'saltar', 'sprint': 'correr',
+  'or click: next climber': 'o clic: siguiente escalador', 'next climber': 'siguiente escalador', 'stop watching': 'dejar de mirar', 'move': 'moverse', 'jump': 'saltar', 'sprint': 'correr',
   'slow-mo in the air': 'cámara lenta en el aire', 'first person': 'primera persona', 'third person': 'tercera persona', 'Wheel': 'Rueda', 'zoom': 'zoom',
   'hold to restart': 'mantén para reiniciar', 'pause': 'pausa', 'Hold': 'Mantén',
   'Watching {n} · {h} m · tap for the next one': 'Mirando a {n} · {h} m · toca para el siguiente', 'Watching {n} · {h} m': 'Mirando a {n} · {h} m',
@@ -57,12 +57,12 @@ if (window.BackRoomLang) BackRoomLang.add({
     "Hay un solo camino, y mide seis mil metros. Trepa un depósito de chatarra, una montaña de cosas perdidas gigantes y las nubes hasta el borde del espacio; después sigue por la aurora, una tormenta, un pueblo en el cielo y la órbita hasta la Corona. Su puerta se abre a otro mundo: sal de un pozo junto a un río negro y sube por un cielo de hechizos hasta la Estrella Guía. Si fallas un salto, te caes.",
   'Start climbing': 'Empezar a subir', 'Back to the top': 'Volver arriba', 'Keep climbing · {h} m': 'Seguir subiendo · {h} m', 'New run from the bottom': 'Nueva partida desde abajo',
   'Best height': 'Altura récord',
-  "On a phone: left stick to move, drag anywhere else to look. Hold Slow while you're in the air to steer in slow motion. The eye button switches to first person. Turn it sideways for the best view.":
-    'En el celular: el joystick izquierdo para moverte, arrastra en cualquier otro lado para mirar. Mantén Lento en el aire para dirigirte en cámara lenta. El botón del ojo cambia a primera persona. Ponlo de costado para ver mejor.',
+  "On a phone: left stick to move, and the camera follows you. Drag anywhere else to look, even with the thumb that's on Jump. Hold Slow in the air to steer in slow motion. The eye button switches to first person.":
+    'En el teléfono: el control de la izquierda te mueve y la cámara te sigue. Desliza en cualquier otra parte para mirar, incluso con el pulgar que está en Saltar. Mantén Lento en el aire para dirigir en cámara lenta. El botón del ojo cambia a primera persona.',
   'Climb with friends': 'Escala con amigos', 'Climber': 'Escalador', 'any code': 'cualquier código', 'Play in room': 'Jugar en la sala', 'Quick match': 'Partida rápida',
   "Up to 12 climbers in a room. Everyone climbs their own run; you see each other and a live board of who's highest. Your own run comes with you.":
     'Hasta 12 escaladores por sala. Cada uno sube su propia partida; se ven entre todos y hay una tabla en vivo de quién va más alto. Tu partida viene contigo.',
-  'Move': 'Moverse', 'Space': 'Espacio', 'Sprint (jumps farther)': 'Correr (saltas más lejos)', 'Hold in the air: slow motion': 'Mantén en el aire: cámara lenta',
+  'Move': 'Moverse', 'Space': 'Espacio', 'Stick': 'Palanca', 'Drag': 'Arrastra', 'Look around': 'Mirar alrededor', 'Sprint (jumps farther)': 'Correr (saltas más lejos)', 'Hold in the air: slow motion': 'Mantén en el aire: cámara lenta',
   'First / third person': 'Primera / tercera persona', 'Mouse': 'Mouse', 'Look, wheel to zoom': 'Mirar, rueda para el zoom', 'Hold to restart': 'Mantén para reiniciar',
   "Standing jumps are short, running jumps go farther and sprinting jumps go farthest. Jump just as you run off an edge, or a moment after. Hold slow motion while you're in the air to get more time to steer a landing; the clock keeps running at full speed, so it costs you time. Your run is saved where you are, so you can stop and come back. There's one checkpoint: once you've reached the Crown, you can start at its gate.":
     "Los saltos sin carrera son cortos, corriendo llegas más lejos y a toda velocidad, todavía más. Salta justo cuando sales de un borde, o un instante después. Mantén la cámara lenta en el aire para tener más tiempo de apuntar el aterrizaje; el reloj sigue a velocidad normal, así que te cuesta tiempo. Tu partida se guarda donde estés, así que puedes parar y volver. Hay un solo punto de control: cuando llegaste a la Corona, puedes empezar en su puerta.",
@@ -73,7 +73,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Public room · the others keep climbing. Your run is saved where you stand.': 'Sala pública · los demás siguen subiendo. Tu partida se guarda donde estás.',
   'Room {r} · the others keep climbing. Your run is saved where you stand.': 'Sala {r} · los demás siguen subiendo. Tu partida se guarda donde estás.',
   'The clock is stopped. Your run is saved where you stand.': 'El reloj está detenido. Tu partida se guarda donde estás.',
-  'Look speed': 'Velocidad de la cámara', 'Quality': 'Calidad', 'Fast': 'Rápida', 'Pretty': 'Linda', 'Invert look': 'Invertir cámara', 'Owner perks': 'Ventajas de dueño', 'Off': 'No', 'On': 'Sí',
+  'The climbers move like real people: motion capture from Microsoft Rocketbox, Quaternius, the CMU Graphics Lab (mocap.cs.cmu.edu) and the 100STYLE dataset by Ian Mason.': 'Los escaladores se mueven como personas reales: captura de movimiento de Microsoft Rocketbox, Quaternius, el CMU Graphics Lab (mocap.cs.cmu.edu) y el conjunto 100STYLE de Ian Mason.',
+  'Look speed': 'Velocidad de la cámara', 'Quality': 'Calidad', 'Fast': 'Rápida', 'Pretty': 'Linda', 'Invert look': 'Invertir cámara', 'Camera follows you': 'La cámara te sigue', 'Owner perks': 'Ventajas de dueño', 'Off': 'No', 'On': 'Sí',
   'Screen': 'Pantalla', 'Full screen': 'Pantalla completa', 'Leave full screen': 'Salir de pantalla completa', 'Language': 'Idioma',
   'Start over?': '¿Empezar de nuevo?', "You'll go back to the street with the clock at zero. Your best height and best time stay.": 'Vas a volver a la calle con el reloj en cero. Tu altura récord y tu mejor tiempo se mantienen.',
   'Yes, from the bottom': 'Sí, desde abajo',
@@ -87,7 +88,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   "You're in room {c}. Send friends the invite link from the pause menu.": 'Estás en la sala {c}. Manda el enlace de invitación desde el menú de pausa.',
   'Climbing with {n} others.': 'Subiendo con {n} más.', 'Climbing with 1 other.': 'Subiendo con 1 más.',
   'Nobody else here yet; others who press Quick match will join you.': 'Todavía no hay nadie; quienes toquen Partida rápida se unirán a ti.',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Enlace copiado. Tu amigo lo abre e ingresa el código para unirse.',
+  'Invite link copied. Your friend opens it to join.': 'Enlace copiado. Tu amigo lo abre y entra.',
   'You were invited to room {r}. Press Play in room to join.': 'Te invitaron a la sala {r}. Toca Jugar en la sala para unirte.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or climb solo.":
     'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o sube solo.',
@@ -97,7 +98,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'That room is full ({n} climbers). Try another code.': 'Esa sala está llena ({n} escaladores). Prueba otro código.',
   // controls panel
   'Move forward': 'Avanzar', 'Move back': 'Retroceder', 'Move left': 'Ir a la izquierda', 'Move right': 'Ir a la derecha', 'Hold for a full jump': 'Mantén para un salto completo',
-  'Walk slowly': 'Caminar despacio', 'Hold, for narrow beams': 'Mantén, para vigas angostas', 'Slow motion': 'Cámara lenta', 'Hold to use': 'Mantén para usar', 'Hold for a second': 'Mantén un segundo',
+  'Walk slowly': 'Caminar despacio', 'Hold, for narrow beams': 'Mantén, para vigas angostas', 'Slow motion': 'Cámara lenta', 'Sprint (on or off)': 'Correr (sí o no)', 'Hold to use': 'Mantén para usar', 'Hold for a second': 'Mantén un segundo',
   'Zooming all the way in switches too': 'Acercar del todo también cambia', 'Camera': 'Cámara', 'Camera closer': 'Cámara más cerca', 'Camera farther': 'Cámara más lejos',
   'Watch the next climber': 'Mirar al siguiente escalador', 'After you reach the top': 'Después de llegar arriba', 'Restart': 'Reiniciar',
   // Gear (gear.js)

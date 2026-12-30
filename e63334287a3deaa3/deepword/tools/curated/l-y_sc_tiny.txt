@@ -40,3 +40,14 @@ red blood cell
 plankton
 head lice
 nanobot
+
+[drop]
+fucoid
+
+[add]
+Particle
+Full stop
+Fly egg|fly's egg
+head lice|head louse
+hair width|width of a hair|hair
+pinhead|head of a pin

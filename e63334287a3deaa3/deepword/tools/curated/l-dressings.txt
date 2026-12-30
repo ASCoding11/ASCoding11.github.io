@@ -125,8 +125,6 @@ Pumpkin seed oil
 Celery seed dressing
 Durkee dressing
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 ranch|ranch dresing|hidden valley ranch dressing|buttermilk ranch dressing|dill ranch|cilantro ranch|ranch dip|homemade ranch|restaurant style ranch|cool ranch
@@ -1140,6 +1138,8 @@ Bacon blue cheese
 Bacon tomato dressing
 Bacon honey mustard
 Bacon bourbon vinaigrette
+herb vinaigrette|herb
+honey|honey and mustard
 
 [drop]
 # Data duplicates of hand-written answers (the spellings move to them above).

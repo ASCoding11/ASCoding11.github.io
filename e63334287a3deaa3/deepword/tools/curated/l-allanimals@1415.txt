@@ -26,6 +26,9 @@ Cleaner shrimp
 Clown loach
 Emperor scorpion
 Archerfish
+Police dog
+Guide dog
+Boxer
 
 [gem]
 Bishop
@@ -34,3 +37,11 @@ Harlequin duck
 Tailorbird
 Butcherbird
 Monk seal
+
+[add]
+Worker bee
+Friarbird
+Guide dog
+Boxer
+Boxer crab
+Miller moth

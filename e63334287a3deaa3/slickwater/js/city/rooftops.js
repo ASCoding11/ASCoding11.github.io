@@ -194,5 +194,5 @@
   C.on('tile', function (t) { if (!t.own || U.tiles[t.k]) return; U.tiles[t.k] = { t: t, L: Y.lot('roofs ' + t.k, { x: 0, z: 0, y: 0, passing: true }), n: 0, ms: 0, worst: 0, list: [], done: false, Q: null, M: null, hn: 0, hms: 0, hand: false }; });
   C.on('drop', function (t) { var o = U.tiles[t.k]; if (!o) return; if (o.done && o.n) o.L.drop(); if (o.M && o.hand) o.M.drop(); delete U.tiles[t.k]; });
   C.on('near', function (t) { var o = U.tiles[t.k]; if (o && o.done && o.n) o.L.near(true); if (o && o.hand && o.M) o.M.near(true); }); C.on('far', function (t) { var o = U.tiles[t.k]; if (o && o.done && o.n) o.L.near(false); if (o && o.hand && o.M) o.M.near(false); });
-  RP.sys.add('rooftops', { order: 42, frame: frame });
+  RP.sys.add('rooftops', { order: 42, frame: function () { RP.sys.bit('roofs', frame); } });
 })();

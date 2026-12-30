@@ -41,7 +41,7 @@ all moves: head=34 armsOut=46 hipSway=46
 standing: my_idleF stance=46 lean=52
 walk: my_briskF stride=46 bounce=54 armSwing=44 lift=54 lean=51
 run: my_runF lean=54 lift=55 elbows=58 armSwing=46
-sprint: my_fleeF lean=54 elbows=55
+sprint: my_sprint armsOut=42 hipSway=54 stance=46 lean=50 elbows=54
 running jump: my_leap twist=40 bend=40 [arms=my_runF]
 punches: my_jab snap=58 | my_cross snap=58 | my_hook snap=55 | my_uppercut snap=55
 
@@ -60,7 +60,7 @@ punches: my_jab snap=46 weight=56 armsOut=48 | my_cross power=58 follow=54 weigh
 character: guard
 all moves: head=22 twist=28 hipSway=30 bend=26
 standing: my_idle stance=60 lean=47 armsOut=51
-walk: my_walk armSwing=36 bounce=42 armsOut=51 elbows=47 lean=48
+walk: walkSure weight=60 armsOut=54 lean=46 head=26 twist=34 hipSway=34
 run: run armSwing=42 bounce=42 elbows=56
 
 # ---- City Patrol: at home on their own street, arms kept clear of the belt
@@ -86,11 +86,14 @@ standing F: my_idleF stance=54 low=8 elbows=60
 walk: my_walk speed=46 stride=33 lift=36 armSwing=34 twist=34 elbows=62 stance=56 low=7 bounce=40
 walk F: my_walkF speed=48 stride=35 lift=36 armSwing=34 twist=34 elbows=62 stance=55 low=7 bounce=40
 character: young
-walk: my_cool bounce=62 armSwing=60 twist=60 hipSway=56 look=46 overlap=14 loose=6
-walk F: my_coolF bounce=62 armSwing=58 twist=58 look=46 overlap=14 loose=6
+walk: walkGame bounce=60 loose=8 overlap=14 armSwing=54
+walk F: walkGame bounce=56 hipSway=60 armsOut=42 stance=42 loose=8 overlap=14 armSwing=46
 
 # ---- new ones that everybody can use
 character: any
-breathe: idleBreathe lean=60 bend=90
+# out of breath after a sprint: bent over, the hands on the knees (knees and breath are options of the kit, not sliders)
+breathe: idleBreathe speed=60 [knees=62 breath=4]
+# the same with a pistol in the right hand, which hangs
+breatheGun: idleBreathe speed=60 [knees=54 breath=4 gun=1]
 # out of the way of a car: no fighter's roll, a lunge that nearly ends on the nose
 trip: stumble2 armSwing=54 [from=0.4 to=1.62 lunge=0.58]

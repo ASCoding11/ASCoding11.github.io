@@ -130,7 +130,7 @@
   }
   F.dress = (t) => {
     const mine = isMine(t), J = W.uniform ? mine ? UNI[W.uniform] : strip(W.uniform, t) : null, H = mine && W.helmet ? HELM[W.helmet] : null, C = mine ? W.cleats : 0; if (!J && !H && !C) return null; const jk = J ? mine ? 'u' + W.uniform : J.key + t.ab : '';
-    return { key: jk + (H ? 'h' + W.helmet : ''), t: J && { n: t.n, ab: t.ab, c: J.c, c2: J.c2, h: t.h, p: J.pants }, leg: J && J.leg, helmet: H && { s: H.s, mask: H.mask, more(add, P, pt, h, det) { if (H.visor) visor(add, P, pt, h, det, H.visor); if (H.more) H.more(add, P, pt, h, det); } }, shirt: J && shirtOf(J, jk), shell: H && shellOf(W.helmet),
+    return { key: jk + (H ? 'h' + W.helmet : ''), t: J && { n: t.n, ab: t.ab, c: J.c, c2: J.c2, h: t.h, p: J.pants }, stripe: J && J.stripe, leg: J && J.leg, helmet: H && { s: H.s, mask: H.mask, more(add, P, pt, h, det) { if (H.visor) visor(add, P, pt, h, det, H.visor); if (H.more) H.more(add, P, pt, h, det); } }, shirt: J && shirtOf(J, jk), shell: H && shellOf(W.helmet),
       wear(o) { if (J) { o.top.sleeve = J.sleeve || J.c; o.top.cuff = J.cuff || J.c2; o.socks.c = J.socks; o.socks.trim = J.c2; o.bottom.belt = J.belt || '#1a1c22'; if (o.gloves) o.gloves = J.glove; o.bands = o.bands.map((b) => b && J.glove); if (o.sleeve) o.sleeve = o.sleeve.map((b) => b && J.c2); if (!C) o.shoes = Object.assign({}, o.shoes, { c: J.shoe || J.c2, trim: J.c }); } if (C) PAIRS.wear(o, C, FINE); },
       done(rig) { if (J && J.fx || H && H.cap) cloth(rig.mesh.material, J && J.fx || null, H && H.cap || null); } };
   };

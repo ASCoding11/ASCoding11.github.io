@@ -7,16 +7,18 @@
 (function () {
   'use strict';
   var T = THREE, M = TL.M, W = TL.W, V3 = T.Vector3, A = TL.Lines = {}, near = [], near2 = [], lo = {}, wd = {}, out = {}, tmp = new V3(); near._raw = near2._raw = true;
-  A.find = function (c, dir, len, reach, side) {
+  // first a good high one. If there is none (just off a roof as tall as the ones round it), a lower one will do, so long as it is over the hero: nobody who asks for a line falls for two seconds first
+  A.find = function (c, dir, len, reach, side) { return find(c, dir, len, reach, side, 7, 6, .4) || find(c, dir, len, reach, side, 2.6, 2.2, .1); };
+  function find(c, dir, len, reach, side, over, least, steep) {
     var l = W.near(c.x + dir.x * len * .5, c.z + dir.z * len * .5, reach * .85, near), n = W.nearN, best = 1e9, rx = -dir.z, rz = dir.x, list = [], i, s;
     for (s = -1; s <= 1; s += 2) { // the ideal place, left and right: ahead, well above, off to the side the last one was not
       var ix = c.x + dir.x * len * .62 + rx * s * len * .34, iy = c.y + len * .78, iz = c.z + dir.z * len * .62 + rz * s * len * .34, pen = s === side ? 0 : 5;
       for (i = 0; i < n; i++) {
-        var b = l[i]; if (b.nogrip || b.y1 < c.y + 7 || b.off) continue; W.toLocal(b, ix, iz, lo); var x = M.clamp(lo.x, -b.hx, b.hx), z = M.clamp(lo.z, -b.hz, b.hz), y = M.clamp(iy, b.y0 + .1, b.y1 - .15), nx = 0, nz = 0;
+        var b = l[i]; if (b.nogrip || b.y1 < c.y + over || b.off) continue; W.toLocal(b, ix, iz, lo); var x = M.clamp(lo.x, -b.hx, b.hx), z = M.clamp(lo.z, -b.hz, b.hz), y = M.clamp(iy, b.y0 + .1, b.y1 - .15), nx = 0, nz = 0;
         if (Math.abs(lo.x) < b.hx && Math.abs(lo.z) < b.hz) { W.toLocal(b, c.x, c.z, wd); var ex = b.hx - Math.abs(lo.x), ez = b.hz - Math.abs(lo.z); // inside: out to the face we can see
           if (Math.abs(wd.x) > b.hx && (ex < ez || Math.abs(wd.z) <= b.hz)) { x = Math.sign(wd.x) * b.hx; nx = Math.sign(wd.x); } else { z = Math.sign(wd.z || 1) * b.hz; nz = Math.sign(wd.z || 1); } }
         else { if (Math.abs(lo.x) - b.hx > Math.abs(lo.z) - b.hz) nx = Math.sign(lo.x); else nz = Math.sign(lo.z); }
-        var w = W.toWorldDir(b, x, z, wd), px = b.x + w.x, pz = b.z + w.z, dx = px - c.x, dy = y - c.y, dz = pz - c.z, d = Math.hypot(dx, dy, dz); if (d < 8 || d > reach || dy < 6 || dy / d < .4) continue; var ah = dx * dir.x + dz * dir.z; if (ah < -2) continue;
+        var w = W.toWorldDir(b, x, z, wd), px = b.x + w.x, pz = b.z + w.z, dx = px - c.x, dy = y - c.y, dz = pz - c.z, d = Math.hypot(dx, dy, dz); if (d < 8 || d > reach || dy < least || dy / d < steep) continue; var ah = dx * dir.x + dz * dir.z; if (ah < -2) continue;
         var sc = Math.hypot(px - ix, (y - iy) * .8, pz - iz) + pen + (ah < 5 ? (5 - ah) * 2 : 0) + (b.grip || 0); w = W.toWorldDir(b, nx, nz, wd); list.push({ sc: sc, x: px + w.x * .04, y: y, z: pz + w.z * .04, nx: w.x, ny: 0, nz: w.z, box: b, side: Math.sign(dx * rx + dz * rz) || s });
       }
     }

@@ -35,6 +35,8 @@ Denver Museum of Nature & Science
 science center
 Great Lakes Science Center
 --- 30
+National Space Centre
+Eden Project
 
 [gem]
 Palomar Observatory
@@ -45,3 +47,20 @@ Royal Observatory
 Arecibo
 Perot Museum
 Mütter Museum
+
+[add]
+National Space Centre|National Space Center
+Eden Project
+Techniquest
+We The Curious|At-Bristol|At Bristol
+Thinktank|Thinktank Birmingham
+Winchester Science Centre
+Dundee Science Centre
+Life Science Centre
+Magna Science Adventure Centre|Magna
+Enginuity
+Grant Museum of Zoology|Grant Museum
+Sedgwick Museum
+Dynamic Earth
+Kielder Observatory|Kielder
+Eureka! Science + Discovery|Eureka

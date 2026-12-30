@@ -31,6 +31,8 @@ Guinea pig
 Tick
 Platypus
 Chick
+plaice
+flatfish
 
 [gem]
 Ocean sunfish
@@ -41,3 +43,7 @@ Sea urchin
 Flatworm
 Discus
 Skate
+
+[add]
+Woodlouse|woodlice
+Tapeworm

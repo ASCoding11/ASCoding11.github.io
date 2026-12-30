@@ -55,7 +55,7 @@
       k.at(); [-503, -487, -471].forEach(function (x) { [-369, -359].forEach(function (z) { k.box(x, z, 8, 3.2, 5.9, 6.5, 'whC', { plain: true }); k.box(x, z, 7.4, 2.6, 6.5, 7.3, 'whHedge', { plain: true }); }); });
     }
   });
-  S('whHedge', { kind: 0, tex: 'stucco', wall: '#3f5a30', rough: 1 });
+  S('whHedge', { leaf: 1, kind: 0, tex: 'stucco', wall: '#3f5a30', rough: 1 });
   // the plaza: a glass pavilion under a green hipped roof on either street, the round fountain between them
   var PV = [[-411.3, -390, PI], [-411.1, -338.5, 0]];
   L.add('worldwidePlazaPavilions', {

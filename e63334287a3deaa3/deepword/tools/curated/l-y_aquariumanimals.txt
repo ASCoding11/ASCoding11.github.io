@@ -45,3 +45,13 @@ Garden eel
 Archerfish
 Arapaima
 Lionfish
+
+[drop]
+swamp
+
+[add]
+Newt
+Tropical fish
+Clownfish|nemo
+Shrimp|prawn
+Ocean sunfish|sunfish

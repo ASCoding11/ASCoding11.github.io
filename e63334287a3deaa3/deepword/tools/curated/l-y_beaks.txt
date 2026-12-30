@@ -45,3 +45,10 @@ Parrotfish
 Keel-billed toucan
 Cuttlefish
 Kiwi
+
+[add]
+Pufferfish|puffer fish
+Budgie|budgerigar
+Canary
+Snipe
+Pterosaur|pterodactyl

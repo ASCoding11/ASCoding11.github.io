@@ -65,7 +65,7 @@ are toned down once at load (a little greyer and warmer) so they read as real gr
 
 **Plants:** every plant is built in code from a few helpers (`limb`, `column` for ribbed cactus stems, `crown` = a
 small leafy heart wrapped in `leafCards`, `skirt` for conifer boughs, `blades`, `stone`) and drawn with one shared
-material, `plantMat`, whose texture is a leaf atlas painted on a canvas at load (`leafAtlas`, ten cells: broad
+material, `plantMat`, whose texture is a leaf atlas painted on a canvas at load (`paintLeaves`, ten cells: broad
 leaves, pine needle tufts, twigs, cypress sprays, a fir bough, blossom, lobed oak leaves, a fern frond, a pampas
 plume, an open flower head). A second small tiling texture (`BARK`: furrowed bark, pine plates, smooth aspen bark
 with eyes, leaf mass) gives trunks, cactus ribs and rock their surface and bump, picked per vertex by the `bk`
@@ -117,6 +117,21 @@ address and impact, negative in the back-swing, positive in the follow-through; 
 `putter`), and `golferOutfit(shirt, trousers, cap)` recolours it per course (`LOOK.kit`). The hands are one wrapped
 surface for the four fingers (a ridge per finger, the index reaching furthest round the grip) with the thumb along
 the top, not four separate tubes.
+
+**The golfer on screen** is one of the site's photo-real people (`person.js`, body `golf` and head `stubble` from
+`../peoplekit/`, `../../site/peoplekit.md`); the jointed figure above is still built and posed, and is what shows if the files
+can't be had. The face loads half-size; opening the Wardrobe or the Locker calls `golfer.userData.close()`, which fetches the
+full-size one. `person.js` wraps `golfer.userData.pose`: after each pose it puts the person's hips, chest, head, knees and feet
+where the pieces are, closes both hands round the plain club's grip (finger shapes worked out once) and reaches the arms to
+them, then moves the replaced pieces to layer 1, which no camera draws. Hats, clubs and most Locker add-ons are still the
+figure's own pieces (the head ones ride on the person's head, a little bigger). Wardrobe's tops, the glove and the Locker's
+painted outfits are drawn by a shader on the person, found by where a point is on the resting figure; `golfer.userData.suit`
+(set in `locker.js`) hands it the outfit's pictures, sleeve length and bare legs. On an outfit with long
+trousers the cloth goes on down to the shoe (the pictures stop at a sock); on shorts and knickerbockers (`gpLeg`: 6, 11 and 12)
+the trouser legs below the knee are drawn in to a calf. The palette entries are used as they are, so
+course kits, Wardrobe and local-match colours need nothing extra. Hair under a hat is drawn in (not under a visor). Its ground
+shadow is a skinned copy in `gShadow`. While he stands over the ball he breathes slightly. There is one man golfer and no
+walking animation: he is placed at the ball.
 
 **Wardrobe** (title screen): `golferWear(hat, top, topColour)` swaps what is worn. Hats are `cap`, `visor`,
 `bucket`, `flat` or `none` (no hat and the visor show `hairTop`, hair over the crown); tops are `polo`, `qzip`
@@ -202,8 +217,8 @@ left between rounds or in the middle of one.
 nothing, and shows carry, total, height, spin and how far offline each ball went; N or the arrow button moves to
 another spot.
 
-**Controller:** `padRead` reads a standard gamepad once a frame (A swing, left stick aim, LT fine aim, LB/RB club,
-right stick spin, X caddie, Y target view, B drop, RT faster, View card, Menu pause) and moves the focus in menus.
+**Controller:** [controls.js](../site/controls.md) (`PAD`), asked once a frame in `padRead` (A swing, left stick aim, LT fine aim, LB/RB club,
+right stick spin, X caddie, Y target view, B drop, RT faster, View card, Menu pause); the menus are the shared script's.
 
 **Storage (localStorage only):** `fairwild:settings` (units, graphics, sound, difficulty, last course and length,
 camera, and `caddie`, `read`, `gimme`, `drops`, `speed`, `fly`, `fmt`, `opp`, `rounds`, `field`, all optional),
@@ -236,8 +251,8 @@ upgraded power still finds a ball speed; with every level at 0 the game plays ex
 `fairwild:career` (`{ v: 1, xp, earned, lv: { pow, acc, spin, rec, woods, irons, wedges, putter } }`, localStorage
 only, so a player could edit it).
 
-**Buying XP is not switched on:** `XP_PACKS.enabled` is false, the Get more XP packs say Coming soon and `buyXp`
-does nothing. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
+**Buying XP is not switched on:** `XP_PACKS.enabled` is false and `buyXp` does nothing. Until it is true only the
+owners see the Get more XP packs (`#packBox`, saying Coming soon); everyone else sees nothing for sale. Selling XP for money must go through the server wallet (`functions/`, like emeralds) with the server
 adding the XP, and the career would then need to live on the server too; nothing for that is built yet, and prices
 are the owners' call.
 
@@ -249,11 +264,16 @@ played, 0 in the lobby), `hi` (holes finished), `st`, `sc` (the card, "4,5,3"), 
 the mini-map) and from the host `m`, the match as JSON (`{ id, course, mode, diff, even, seed, t }`, checked by
 `cleanCfg`). The host is whoever has been in the room longest and picks the course, holes, difficulty and Stats: Own
 stats (everyone's upgrades count) or Even field (`round.even`: every level reads 0). Everyone plays the same holes
-with the same winds and pins (from `seed`) at their own pace, so late joiners start from hole 1. Nothing moves in
+with the same winds and pins (from `seed`) at their own pace, so late joiners start from hole 1. A match
+starts by itself only for players who were in the room when the host started it (its `t` is later than their `j`);
+anyone who comes in later, or back after a reload, gets Join the match or Carry on in the room. Nothing moves in
 real time (other balls only show where they stopped), so there is no `netsmooth.js`. A live leaderboard (`#lb`,
-under the hole card) shows the top four, and the end screen shows the standings; once everyone still in the room has
+under the hole card) shows the top four, and the end screen shows the standings; once everyone still in the match has
 finished, the winner gets `XP_WIN` (split evenly by a tie for first, which is nobody's win) and everyone gets
-`XP_BEAT` per player they beat. Match rounds are never written to `fairwild:round`, so a saved solo round is kept,
+`XP_BEAT` per player they beat. A player who finished stays in the standings after leaving, one whose connection is gone
+is waited for a minute (`MP.seen`, `GONE_MS`), and one who gave up or left on purpose is out at once. The tab keeps your card for the match
+(`fairwild:match` in sessionStorage), so after a reload Carry on in the room takes you back to your hole and shot. A host
+who was away takes on a newer match (`t`) started meanwhile. Match rounds are never written to `fairwild:round`, so a saved solo round is kept,
 and don't set a best score. Under WebDriver the 3D drawing starves the page's timers in a software renderer, so a
 test that signs in should stub `__fw.renderer.render` while it waits.
 
@@ -272,11 +292,35 @@ XP. Local rounds set no best score and are never online.
 computer still slow (over 30 ms a frame for six seconds of play) after `autores.js` has dropped the resolution is
 moved to Low and stays there (`SET.slow`, cleared by picking Automatic again in Settings).
 
+**Starting quickly (December 2026):** the menu comes up before anything 3D exists, and nobody waits for a hole they
+aren't about to play. `layHole` is a generator that builds a whole hole in 400 to 700 small steps without touching the
+one on the screen. `layAhead` (first thing in every frame) does some milliseconds of it: `wanted()` says which hole comes
+next (the one picked in the menus, the saved round's, or the next one in the round), and in a round it works only while
+nothing moves, so never during a swing or a ball in the air. `soon(course, hole, fn)` runs `fn` once that hole is ready,
+behind the loading screen ("Getting the course ready…", put in Spanish by a small script right after it, because lang.js starts
+only once the page is in) if it has to wait; `buildHole` puts it on the screen, and finishes whatever is missing on the
+spot (online matches start that way, so their timing is as it was). The title circles whatever hole is there.
+When the first hole is ready it only refreshes the title if the title is still up: someone who has opened another screen by
+then, or came by an invite link, stays where they are. Rules for
+new work in a hole: put a `yield` after every few milliseconds, take what it needs from the `H` it is given and never
+from the global `H`, and add what it makes to `H.group`, or `disposeGroup` can't free it.
+- The five tiling pictures (`paintDetail`, `paintGrass`, `paintGrain`, `paintLeaves`, `paintBark`) are painted in three
+  workers while the page lays the hole, and in steps on the page where a browser can't. The workers get those functions as
+  text, so a painter may use only what is listed in `src()`: no THREE, nothing from the page.
+- `paintSurface` reads one dot back now and then (`ink`). A canvas only notes what is drawn and paints it all when it is
+  read, which used to be one freeze of up to three seconds.
+- The next hole's shaders are ready before the old hole lets go of the same ones, so they aren't made again.
+- Paused, the picture is drawn for half a second after a touch, a key or a turn of the screen, and then left alone.
+
 **Stats:** `BackRoomStats.add('birdies', 1)` for every hole under par and `add('rounds', 1)` for every finished
 round (leaderboard.js); the leaderboard button sits inside the title screen (`data-board-in`).
 
 **Phones:** `body.touch` (set from a coarse pointer or the first touch) shows the Swing button and aim arrows; the
-bottom bar wraps in portrait and stays on one row sideways. **Looks:** `locker.js` (`window.GolfLooks`) draws every
+bottom bar wraps in portrait and stays on one row sideways. The line under the meter names keys, so touch hides it and
+`meterUI` writes the steps into the line above the meter instead (3 taps, then POWER at the gold mark, then STRIKE on
+the white line); a swing nobody finished says "Too late". Upright, `addressCam` tips the view down so the ball stands
+clear above the bottom bar. New round, Practice and the end of a round keep their buttons pinned to the bottom of the
+panel, the title fits a sideways phone, and How to play has a touch wording (`.tc`) beside the keys (`.kb`). **Looks:** `locker.js` (`window.GolfLooks`) draws every
 item in `../shop/catalog/fairwild.js` (15 outfits, 15 balls, 10 club sets, 10 bags and 10 ball trails) and opens the
 game's Locker (the Locker button on the title screen, from `../lockerkit.js`; captains only while payments are off).
 It builds with the golfer's own shape kit, handed over as `golfer.userData.kit`, and paints cloth, leather and metal
@@ -296,3 +340,12 @@ off until `XP_PACKS.enabled`.
 **Testing:** on localhost `?shot=title|tee|green|approach|flora&c=<course>&h=<hole>` opens a fixed scene for
 screenshots (`flora` lines up that course's plant models, `&m=<page>`), and under WebDriver `window.__fw` exposes
 the state and the simulation; test runs never write the saved round unless the URL has `?save=1`.
+
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`). Fixed text is
+translated on the page by `lang.js`; text built in code, `confirm()` dialogs and canvas signs go through `LT()`, and
+`say()` or the `backroom:lang` handler redraws it when the language changes. The HUD, the meter line, the caddie and
+the banners are `data-noi18n`, so their words must go through `LT()`. Saved and sent values (`TERMS`, match results,
+computer golfers' position words, format names) stay in English and are translated only when shown. The game's name,
+course names, upgrade tiers, awards and default player names stay in English. The online lobby's line describing
+the match is put on the page in pieces (`replaceChildren`), because `lang.js` only knows whole texts. A new line of
+text needs its entry in `es.js`.

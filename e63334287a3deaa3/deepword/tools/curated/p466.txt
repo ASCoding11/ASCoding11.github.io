@@ -36,9 +36,6 @@ quetta
 ronto
 quecto
 
-[deep]
-# Not named above, so they score 90: exa, zetta, femto, atto, zepto, yocto (all weight 1 or 2, deep without a line).
-
 [add]
 # ---- spellings only
 kilo|killo|kilo prefix
@@ -65,7 +62,6 @@ ronna|rona
 quetta|queta|kwetta
 ronto|rontto
 quecto|quekto|kwecto
-
-[drop]
-
-[show]
+femto|fento
+pico|peco
+micro|mico

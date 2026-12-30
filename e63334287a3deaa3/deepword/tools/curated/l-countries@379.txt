@@ -71,12 +71,6 @@ samoa
 czechia
 burma
 
-[lure]
-
-[deep]
-# Nothing to write: Guinea, Liberia, Equatorial Guinea, Saint Lucia, Antigua and Barbuda, Micronesia and Aruba are
-# deep because no said line names them.
-
 [gem]
 # The spice island of the Caribbean and its neighbour that is not the Dominican Republic, the one English-speaking
 # country in South America, three African countries on three different coasts, the country in the Pyrenees and a
@@ -90,11 +84,11 @@ gambia
 andorra
 tonga
 
-[add]
-
 [drop]
 # Let through only by a spelling that is not a name ending in A: "central africa" (a region), "bahama" without
 # its s, and the misspelling "curacoa".
 central african republic
 bahamas
 curacao
+ukraine
+kosovo

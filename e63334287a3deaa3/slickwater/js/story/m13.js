@@ -25,7 +25,7 @@
     blurb: 'Bastion was parked outside before anybody went in. Six people knew. So: three friends, three addresses, one lie.',
     setup: function (mm) { K.be('mara'); mm.told = {}; mm.sharp = 0; mm.wrong = 0; ['A', 'B', 'C'].forEach(function (k) { T.set('told' + k, false); }); if (RP.Clock) RP.Clock.set(19.5); },
     steps: [
-      { id: 'tell', text: 'Tell three friends three addresses', sub: 'A different one each. Be careful how.', at: null,
+      { id: 'tell', film: ['dov', 'nell', 'odell'], still: true, text: 'Tell three friends three addresses', sub: 'A different one each. Be careful how.', at: null,
         enter: function (mm) {
           K.person(mm, 'jonah', sp('booth', 0, 5)); K.say(mm, 'open');
           [['dov', 'booth2', 5, 6, 'Talk to Dov'], ['nell', 'counter', 2, 8, 'Talk to Nell'], ['odell', 'yard', -8, 6, 'Talk to Odell']].forEach(function (q) {
@@ -63,7 +63,7 @@
         check: function (mm) { if (!mm.begun || !mm.begun.calls) { if (K.near(post(4, 5), 45)) return false; K.once(mm, 'calls'); } return !!mm.said.calls; } },
 
       // the cut is the point: nobody drives anywhere with that in their hand
-      { id: 'garage', text: '', at: null, checkpoint: true,
+      { id: 'garage', text: '', film: ['odell', 'jonah'], at: null, checkpoint: true,
         enter: function (mm) {
           for (var k in mm.men) K.gone(mm, k); K.room('garage', function () {
             if (RP.Clock) RP.Clock.set(23.5); var v = K.car(mm, 'duchess', 'coupe', K.curb('garage'), DARK); K.put(v, K.curb('garage')); K.be('mara', K.spot('garage.car', 'garage', 1, 3.4)); K.lock(true); K.person(mm, 'odell', K.spot('garage.seat', 'garage', -0.6, 3)); K.person(mm, 'jonah', K.spot('garage.door', 'garage', -6, 6)); K.face(mm.men.jonah, mm.men.odell.pos); K.face(mm.men.odell); RP.emit('music', 'none');

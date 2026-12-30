@@ -15,7 +15,10 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
   generator: the same seed and the same presses are the same run. `d` is metres down the mountain, `x` across, `y`
   up. Modules are laid along a safe line `L`; trees and rocks are never put on it or in a landing strip (`clear`),
   and two skiers who only follow the line ride every stretch first (`work`) and clear whatever a chain of bounces
-  carries them into. A flip or spin never starts from a hop under 0.8 s or from input already held when a bump
+  carries them into: a tree or rock on the spot, a cabin or a crevasse (`remove`) by riding that stretch again without
+  it. On a ramp or a roof the slope is only measured backwards (`grad`): ahead of the last step is the drop behind the
+  edge, and reading that threw everybody down it who didn't jump in time. A crevasse pays on landing, however far
+  past it that is. A flip or spin never starts from a hop under 0.8 s or from input already held when a bump
   throws you up, so carving over a bump can't cost a run. The seven places come round in order (Sunrise Ridge,
   Powder Bowls, Whisper Pines, Glass Lake, Blue Cave, Lantern Village, Northern Lights).
 
@@ -34,7 +37,10 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
   best trick, `p` its points. `sj` has no invite links. The score is worked out in the player's browser, so a
   cheater could send a false one. Automated browsers and localhost never write to it.
 - **Saved in this browser:** `powderflip:v1` (bests, runs, goals done, what you wear, lessons seen, settings, daily
-  bests). While `SKI_PREVIEW` is on, Settings has **Unlock everything** (`powderflip:test`): every skier, outfit and
+  bests). The bests are written when a run ends and when it is left (`leave`: Menu, Start again, R, the page closed or
+  put away), and a new daily best goes to the ranking at the same moments (and again at the end of the run if the first send got no
+  answer: `rank`); a run counts only when it ends. Both go on
+  from the save as it is stored at that moment (`newest`), so what another tab saved stays. While `SKI_PREVIEW` is on, Settings has **Unlock everything** (`powderflip:test`): every skier, outfit and
   ski, and a start in any part of the mountain, played on a copy of the save so bests, goals, stats and the daily
   ranking aren't touched; it disappears when the game opens. With Graphics on Auto, a slow machine steps itself down
   on the title screen, or to Low behind a short fade in the middle of a run (`slow` in the save, `pace()` and

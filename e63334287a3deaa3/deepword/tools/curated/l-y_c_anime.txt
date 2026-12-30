@@ -33,6 +33,11 @@ Edward Elric
 Inuyasha
 Zenitsu Agatsuma
 Gojo
+Light Yagami
+--- 30
+Eren Yeager
+Katsuki Bakugo
+Hinata Hyuga
 
 [gem]
 Doraemon
@@ -41,3 +46,20 @@ Speed Racer
 Sakura Kinomoto
 Lupin III
 Luna
+
+[drop]
+Scylla Io|kira
+
+[add]
+Light Yagami|Kira
+Denji
+Power
+L Lawliet|Lawliet
+Eren Yeager|Eren
+Katsuki Bakugo|Bakugo
+Shoto Todoroki|Todoroki
+Hinata Hyuga|Hinata
+Yuji Itadori|Itadori
+Killua Zoldyck|Killua
+Gon Freecss|Gon
+Inosuke Hashibira|Inosuke

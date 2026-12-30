@@ -35,6 +35,9 @@ pickles
 lemons
 avocado
 --- 30
+Herbs
+Fruit
+Vegetables
 
 [gem]
 shallots
@@ -43,3 +46,8 @@ bok choy
 leeks
 ginger
 mirepoix
+
+[add]
+Herbs
+Fruit
+Vegetables|veg

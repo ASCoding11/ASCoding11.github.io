@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/hype-cycle-exchange/es.js"></script> <!-- Hype Cycle Exchange's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hype Cycle Exchange – Free Stock Market Game (Daily Challenge)</title>
 <meta name="description" content="Free stock market simulation game in your browser. Buy or short fictional companies through AI booms, busts and bankruptcies, play a new Daily Challenge every day, or host a live classroom game.">
@@ -51,11 +54,12 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
+<script src="/stage/theme.js?v=20261230b"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/e63334287a3deaa3/netkeep.js" defer></script>
 <script>
 /* ============================================================
    STEP 1 OF SETUP: paste your Firebase web app config here.
@@ -69,51 +73,51 @@ const FIREBASE_CONFIG = {
 };
 </script>
 <style>
-/* The look: the home page's, in its grey version for the pages inside a project (the values match pages.css, copied
-   here because this page doesn't load site.css or pages.css). Dark unless Light is picked in the theme switch
-   (theme.js fills the button at the end of the header): Auto and Dark both give the grey, Light gives a light grey.
-   Green and red only ever mean up/buy and down/sell; orange is the one accent (focus, "now", the active tab). */
+/* The look: the site's (see site.css and _docs/site/pages.md), copied in here because this page doesn't load site.css or
+   pages.css: Mona Sans, the warm dark stage with an oxblood glow, filled surfaces without borders, pill buttons. Dark
+   unless Light is picked in the theme switch (theme.js fills the button at the end of the header).
+   Green and red only ever mean up/buy and down/sell; tiger orange is the one accent (focus, "now", the active tab). */
 :root{
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --head:"Inter Tight",var(--body);
+  --body:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:var(--body);
+  --head:var(--body);
   --display:var(--head);
-  --maroon:#800000; --red:#E0353D; --orange-hi:#F58025; --gold:#FFD66B;
+  --maroon:#7A0F16; --red:#F0565C; --orange-hi:#FF8A1F; --gold:#FFD66B;
   --theme-auto:dark;   /* Auto is dark here: theme.js's menu says "dark on this page" */
 }
 :root:not([data-theme="light"]){
   color-scheme:dark;
-  --ground:#1B1D21; --panel:#23262B; --panel-2:#2A2E34; --line:#353940;
-  --ink:#F1F2F4; --ink-2:#B1B6BE; --ink-3:#8A9099;
-  --accent:#F58025; --accent-ink:#0B0C0E; --accent-soft:rgba(245,128,37,.18); --press:#D9DCE0;
+  --ground:#0A0808; --panel:#151112; --panel-2:#1F1A1B; --line:#2A2324;
+  --ink:#F5F0EC; --ink-2:#AFA5A1; --ink-3:#8A807C;
+  --accent:#FF8A1F; --accent-ink:#160B02; --accent-soft:rgba(255,138,31,.18); --press:#D8D0CC;
   --up:#4CC98A; --down:#F2796C; --warn:#E8B04E; --on-mark:#0B0C0E; --gold-ink:#FFD66B;
   --up-bg:#20392C; --down-bg:#41262A; --warn-bg:#3A311F;
-  --ticker:#121417; --ticker-ink:#C9CED5;
-  --glow-a:rgba(128,0,0,.26); --glow-b:rgba(245,128,37,.14); --hero-line:rgba(245,128,37,.42);
+  --ticker:#171213; --ticker-ink:#D9CFCB;
+  --glow-a:rgba(122,15,22,.42); --glow-b:rgba(255,138,31,.09); --hero-line:rgba(255,138,31,.42);
   /* chart lines (validated categorical slots 1-8) */
   --c1:#3987e5;--c2:#d95926;--c3:#199e70;--c4:#c98500;--c5:#d55181;--c6:#008300;--c7:#9085e9;--c8:#e66767;
 }
 :root[data-theme="light"]{
   color-scheme:light;
-  --ground:#EFEFEC; --panel:#FFFFFF; --panel-2:#E8E8E4; --line:#D8D8D3;
-  --ink:#101214; --ink-2:#4F555C; --ink-3:#666C73;
-  --accent:#B45309; --accent-ink:#FFFFFF; --accent-soft:rgba(180,83,9,.14); --press:#2A2D31;
+  --ground:#FFFFFF; --panel:#F6F3F1; --panel-2:#ECE7E4; --line:#E2DBD8;
+  --ink:#120D0D; --ink-2:#5A5150; --ink-3:#716765;
+  --accent:#A84A00; --accent-ink:#FFFFFF; --accent-soft:rgba(168,74,0,.14); --press:#2E2424;
   --up:#0B7A43; --down:#B42318; --warn:#9A5B00; --on-mark:#FFFFFF; --gold-ink:#8A5D00;
   --up-bg:#E1F1E7; --down-bg:#FAE5E2; --warn-bg:#FAEFD9;
   --ticker:#16181B; --ticker-ink:#D9DDE2;
-  --glow-a:rgba(128,0,0,.06); --glow-b:rgba(231,117,0,.10); --hero-line:rgba(180,83,9,.38);
+  --glow-a:rgba(122,15,22,.06); --glow-b:rgba(255,138,31,.10); --hero-line:rgba(168,74,0,.38);
   --c1:#2a78d6;--c2:#eb6834;--c3:#1baf7a;--c4:#eda100;--c5:#e87ba4;--c6:#008300;--c7:#4a3aa7;--c8:#e34948;
 }
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:0 56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-::selection{background:rgba(245,128,37,.32)}
+body{margin:0;background:radial-gradient(70% 520px at 0% -120px,var(--glow-a),transparent 72%) no-repeat,radial-gradient(60% 480px at 100% -160px,var(--glow-b),transparent 70%) no-repeat,var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:rgba(255,138,31,.32)}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-h1,h2,h3{margin:0;text-wrap:balance}
-.label{font:500 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+h1,h2,h3{margin:0;text-wrap:balance;font-stretch:125%}
+.label{font:500 12.5px/1.4 var(--body);color:var(--ink-2)}
 .label input{font-size:14px;letter-spacing:0;margin-left:6px}
-button{font:inherit;font-weight:500;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);padding:10px 16px;min-height:44px;transition:background-color .16s,border-color .16s,color .16s}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid transparent;background:var(--panel-2);color:var(--ink);padding:10px 20px;min-height:44px;transition:background-color .16s,border-color .16s,color .16s}
 button:hover:not(:disabled){border-color:var(--ink-3)}
 button:active:not(:disabled){transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -127,34 +131,35 @@ button.danger{color:var(--down)}
 button.link{background:none;border:0;border-radius:4px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;min-height:auto;padding:4px 0}
 button.link:hover{color:var(--ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input,select{font:inherit;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;max-width:100%}
+input,select{font:inherit;color:var(--ink);background:var(--panel-2);border:1px solid transparent;border-radius:14px;padding:9px 14px;min-height:44px;max-width:100%}
 input:hover,select:hover{border-color:var(--ink-3)}
 input:focus-visible,select:focus-visible{outline-offset:0;border-color:var(--accent)}
 input[type=number]{width:84px;font-family:var(--mono);font-weight:500}
 input.code{font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.2em;width:11ch}
 input[type=file]{padding:5px;cursor:pointer;color:var(--ink-2)}
-input[type=file]::file-selector-button{font:inherit;font-weight:500;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin-right:12px;cursor:pointer}
+input[type=file]::file-selector-button{font:inherit;font-weight:500;color:var(--ink);background:var(--panel);border:0;border-radius:999px;padding:6px 16px;margin-right:12px;cursor:pointer}
 input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 
 /* header: the game's name, the round, and during a game the sound buttons, phase and clock; then the theme switch */
-.mast{position:sticky;top:0;z-index:5;background:var(--ground);padding-block:14px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:16px;row-gap:10px;border-bottom:1px solid var(--line)}
+.mast{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:5;margin-top:8px;border-radius:28px;background:color-mix(in srgb,var(--panel) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);padding:12px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:16px;row-gap:10px}
 .brand{grid-column:1;display:flex;align-items:baseline;column-gap:14px;row-gap:2px;flex-wrap:wrap;min-width:0}
-.brand h1{font:700 30px/1.05 var(--head);letter-spacing:-.025em}
+.brand h1{font:expanded 720 24px/1.1 var(--head);letter-spacing:-.025em}
 .brand .sub{color:var(--ink-2);font-size:13.5px}
 .mast-sw{grid-column:3}
+@media (pointer:coarse){.mast-sw .tsw-b{min-width:44px;min-height:44px}}
 .mast .theme-sw button{min-height:0} /* the switch and its menu keep the site's own sizes */
 @media (pointer:coarse){.mast .theme-sw .tsw-b{position:relative}.mast .theme-sw .tsw-b::after{content:"";position:absolute;inset:-6px}} /* a 44px tap area on touch screens */
 .clock{grid-column:2;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
-.phase{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 11px;border-radius:999px;background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.phase{font:600 12.5px/1 var(--body);padding:8px 11px;border-radius:999px;background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
 .phase.open{background:var(--up-bg);color:var(--up);border-color:transparent}
 .phase.closed{background:var(--warn-bg);color:var(--warn);border-color:transparent}
 .phase.results{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-.timer{font:700 30px/1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:5ch;text-align:right}
+.timer{font:700 30px/1 var(--head);letter-spacing:-.02em;min-width:5ch;text-align:right}
 .timer.hurry{color:var(--down)}
 .timebar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:7px}
 .timebar i{display:block;height:100%;background:var(--accent);width:0%;transition:width .25s linear}
 .snd{display:flex;gap:6px}
-.sndbtn{min-height:34px;height:34px;min-width:34px;padding:0 10px;font-size:12.5px;border-radius:8px;background:transparent;color:var(--ink-2);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.sndbtn{min-height:36px;height:36px;min-width:36px;padding:0 10px;font-size:12.5px;border-radius:999px;background:transparent;color:var(--ink-2);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
 .sndbtn:hover:not(:disabled){color:var(--ink)}
 .sndbtn[aria-pressed=false]{color:var(--ink-3);text-decoration:line-through}
 @media (max-width:1500px){.sndbtn .sl{display:none}.sndbtn{padding:0 8px}}
@@ -175,11 +180,11 @@ input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 }
 
 /* the ticker tape: a near-black strip in both themes */
-.tape{background:var(--ticker);color:var(--ticker-ink);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow-x:auto}
+.tape{background:var(--ticker);color:var(--ticker-ink);border-radius:18px;overflow-x:auto}
 .tape-row{display:flex;min-width:max-content}
-.tape .t{display:flex;align-items:baseline;gap:8px;padding:11px 16px;border-right:1px solid rgba(255,255,255,.07);font:500 13px/1.3 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tape .t b{font:600 15px/1 var(--head);letter-spacing:-.01em;color:#F1F2F4}
-.chg{font:600 12px/1.35 var(--mono);padding:2px 6px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tape .t{display:flex;align-items:baseline;gap:8px;padding:11px 16px;border-right:1px solid rgba(255,255,255,.07);font:500 13px/1.3 var(--mono);white-space:nowrap}
+.tape .t b{font:600 15px/1 var(--head);letter-spacing:-.01em;color:#F5F0EC}
+.chg{font:600 12px/1.35 var(--mono);padding:2px 6px;border-radius:6px;white-space:nowrap}
 .chg.up{color:var(--up);background:var(--up-bg)}
 .chg.down{color:var(--down);background:var(--down-bg)}
 .chg.flat{color:var(--ink-2);background:var(--panel-2)}
@@ -189,17 +194,17 @@ input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 .tape .chg.flat{background:rgba(255,255,255,.08);color:var(--ticker-ink)}
 .tape .chg.dead{background:#F2796C;color:#0B0C0E}
 
-.notice{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px}
-.notice.warn{background:var(--warn-bg);border-color:transparent}
+.notice{background:var(--panel);border-radius:18px;padding:16px 20px}
+.notice.warn{background:var(--warn-bg)}
 
 /* cards */
 .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .col{display:flex;flex-direction:column;gap:18px;min-width:0}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
-@media (max-width:520px){.panel{padding:16px;border-radius:16px}}
+.panel{background:var(--panel);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:520px){.panel{padding:20px 16px;border-radius:22px}}
 .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
-.panel-head h2{font:600 21px/1.15 var(--head);letter-spacing:-.02em}
+.panel-head h2{font:expanded 680 21px/1.2 var(--head);letter-spacing:-.03em}
 
 /* market rows */
 .market{display:flex;flex-direction:column}
@@ -207,13 +212,13 @@ input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 .mrow:first-child{border-top:0;padding-top:4px}
 .co b{font:700 18px/1.15 var(--head);letter-spacing:-.02em}
 .co span{display:block;color:var(--ink-2);font-size:13px}
-.px{font:600 18px/1.2 var(--head);letter-spacing:-.01em;text-align:right;font-variant-numeric:tabular-nums}
+.px{font:600 18px/1.2 var(--head);letter-spacing:-.01em;text-align:right}
 .px .chg{display:inline-block;margin-top:3px}
 .pos{font:500 13px/1.3 var(--mono);text-align:right;color:var(--ink-2)}
 .pos.short{color:var(--down)}
 .pos.long{color:var(--up)}
 .act{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
-.hint{flex-basis:100%;text-align:right;font:500 11.5px/1.4 var(--mono);color:var(--ink-3)}
+.hint{flex-basis:100%;text-align:right;font:500 11.5px/1.4 var(--mono);color:var(--ink-2)}
 @media (max-width:640px){
   .mrow{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
   .pos{text-align:left}
@@ -223,16 +228,18 @@ input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 .msg{min-height:22px;font-size:14px}
 .msg.err{color:var(--down)}
 .msg.ok{color:var(--up)}
+.why{display:none}
+@media (pointer:coarse){.why{display:block;scroll-margin-bottom:12px;font:500 14px/1.4 var(--body);color:var(--down)}} /* phones: why a trade was refused, right under the button that was tapped */
 
 /* account */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:var(--panel-2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.stat .v{font:600 22px/1.15 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat{background:var(--panel-2);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.stat .v{font:600 22px/1.15 var(--head);letter-spacing:-.02em}
 .stat.big{grid-column:1 / -1}
 .stat.big .v{font-size:34px;font-weight:700;letter-spacing:-.03em}
 .holdings{width:100%;border-collapse:collapse;font-size:14px}
-.holdings th{font:500 10.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
-.holdings td{padding:8px 0;border-bottom:1px solid var(--line);font:500 13px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.holdings th{font:500 12.5px/1.3 var(--body);color:var(--ink-2);text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+.holdings td{padding:8px 0;border-bottom:1px solid var(--line);font:500 13px/1.4 var(--mono)}
 .holdings td:not(:first-child),.holdings th:not(:first-child){text-align:right}
 
 /* leaderboard */
@@ -240,10 +247,10 @@ input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 .board td{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .board tr:last-child td{border-bottom:0}
 .board td.rank{width:34px;font:500 13px/1.3 var(--mono);color:var(--ink-3)}
-.board td.val,.board td.ret{text-align:right;font:500 13px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.board td.val,.board td.ret{text-align:right;font:500 13px/1.3 var(--mono)}
 .board td.ret{width:84px}
 .board tr.me td{font-weight:600}
-.you{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-left:8px}
+.you{font:600 12.5px/1 var(--body);color:var(--accent);margin-left:8px}
 
 /* news */
 .news{display:flex;flex-direction:column;gap:16px}
@@ -258,9 +265,9 @@ input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 @media (max-width:520px){.moves li{grid-template-columns:56px minmax(0,1fr)}.moves li p{grid-column:1 / -1}}
 
 /* host controls */
-.host{border-style:dashed;border-color:var(--accent)}
+.host{border:2px dashed var(--accent)}
 .host-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bigcode{font:700 44px/1 var(--head);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.bigcode{font:expanded 760 44px/1 var(--head);letter-spacing:.14em}
 .rules{margin:0;padding-left:18px;color:var(--ink-2);font-size:14px;display:flex;flex-direction:column;gap:6px}
 .rules li::marker{color:var(--accent)}
 .rules b{color:var(--ink);font-weight:600}
@@ -278,9 +285,9 @@ input[type=file]:hover::file-selector-button{border-color:var(--ink-3)}
 .stats-drop[open] summary{color:var(--ink)}
 .ytable-wrap{overflow-x:auto;margin-top:4px}
 .ytable{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
-.ytable th{font:500 10.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ytable th{font:500 12.5px/1.3 var(--body);color:var(--ink-2);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .ytable th:first-child,.ytable td:first-child{text-align:left;padding-left:0}
-.ytable td{font:500 12.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ytable td{font:500 12.5px/1.4 var(--mono);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .ytable td:first-child{font-family:var(--body);font-weight:600}
 .ytable .neg{color:var(--down)} .ytable .pos{color:var(--up)}
 .ynote{font-size:12px;color:var(--ink-2);margin:6px 0 0}
@@ -290,9 +297,11 @@ body.hosting .act, body.hosting #qtyLabel{display:none!important}
 .crawl{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;height:42px;display:flex;align-items:center}
 .crawl::before{content:"NEWS";position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 14px;background:var(--maroon);color:#fff;font:600 11px/1 var(--mono);letter-spacing:.12em}
 .crawl-track{display:inline-flex;white-space:nowrap;padding-left:84px;animation:crawl var(--dur,40s) linear infinite;will-change:transform}
+html[lang="es"] .crawl::before{content:"NOTICIAS"}
+html[lang="es"] .crawl-track{padding-left:112px}
 .crawl:hover .crawl-track{animation-play-state:paused}
 .crawl-item{font-size:14px;padding-right:28px}
-.crawl-item b{font:600 11.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-right:8px}
+.crawl-item b{font:600 12.5px/1 var(--body);margin-right:8px}
 .crawl-item .up{color:var(--up);font:600 12.5px/1 var(--mono);margin-right:8px}
 .crawl-item .down{color:var(--down);font:600 12.5px/1 var(--mono);margin-right:8px}
 .crawl-item::after{content:"◆";color:var(--accent);opacity:.7;margin-left:28px;font-size:9px}
@@ -302,16 +311,16 @@ body.hosting .act, body.hosting #qtyLabel{display:none!important}
 @media (prefers-reduced-motion: reduce){.timebar i{transition:none}}
 
 /* tabs */
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font:600 17px/1 var(--head);letter-spacing:-.015em;color:var(--ink-2);padding:12px 14px;min-height:46px;position:relative;white-space:nowrap}
-.tabs button:hover:not(:disabled){color:var(--ink);border-bottom-color:var(--line)}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs{display:flex;gap:4px;width:fit-content;max-width:100%;padding:5px;background:var(--panel);border-radius:999px;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;border-radius:999px;background:none;font:600 15px/1 var(--body);color:var(--ink-2);padding:0 22px;min-height:42px;position:relative;white-space:nowrap}
+.tabs button:hover:not(:disabled){color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ground);background:var(--ink)}
 .tabs .dot{position:absolute;top:9px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--down);animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
 
 /* host rule switches */
 .switches{display:flex;flex-wrap:wrap;gap:10px}
-.switch{display:flex;align-items:center;gap:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14px}
+.switch{display:flex;align-items:center;gap:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:18px;padding:12px 16px;cursor:pointer;font-size:14px}
 .switch input{appearance:none;-webkit-appearance:none;width:40px;height:22px;min-height:0;padding:0;border-radius:999px;background:var(--ink-3);border:0;position:relative;cursor:pointer;transition:background .2s;flex:none}
 .switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
 .switch input:checked{background:var(--accent)}
@@ -337,7 +346,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 /* toasts: dark in both themes */
 .toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(420px,calc(100% - 32px))}
 .toast{background:var(--ticker);color:#E6E8EB;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 16px;box-shadow:0 14px 40px rgba(0,0,0,.4);display:flex;gap:12px;align-items:center;width:100%;animation:toastIn .45s cubic-bezier(.2,.9,.3,1.3), toastOut .4s ease-in 3.6s forwards}
-.toast b{font:600 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-hi);white-space:nowrap}
+.toast b{font:600 12.5px/1.3 var(--body);color:var(--orange-hi);white-space:nowrap}
 .toast span{font-size:14px}
 @keyframes toastIn{from{opacity:0;transform:translateY(-24px) scale(.9)}}
 @keyframes toastOut{to{opacity:0;transform:translateY(-12px)}}
@@ -370,7 +379,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 .chart .hit{fill:transparent}
 .chart .xhair{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
 .tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.28);min-width:170px;z-index:3}
-.tip .tr{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tip .tr{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono)}
 .tip .tr i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
 .legend span{display:flex;align-items:center;gap:6px}
@@ -382,24 +391,24 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 .mini{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .mini-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .mini-head b{font:700 16px/1.2 var(--head);letter-spacing:-.01em}
-.mini-head span{font:600 15px/1.2 var(--head);font-variant-numeric:tabular-nums}
+.mini-head span{font:600 15px/1.2 var(--head)}
 .mini small{color:var(--ink-2);font-size:12px}
 .empty{color:var(--ink-2);margin:0}
 
 /* start screen: two modes */
 .modes{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:10px}
 @media (max-width:760px){.modes{grid-template-columns:minmax(0,1fr)}}
-.mode-card{padding:24px}
+.mode-card{padding:clamp(24px,3.4vw,44px)}
 @media (max-width:520px){.mode-card{padding:20px}}
-.mode-card h2{font:700 clamp(30px,3.2vw,40px)/1 var(--head);letter-spacing:-.035em;margin:0}
+.mode-card h2{font:expanded 740 clamp(30px,3.4vw,46px)/1 var(--head);letter-spacing:-.04em;margin:0}
 .mode-card p{margin:0;color:var(--ink-2);max-width:62ch}
 .mode-card p b{color:var(--ink);font-weight:600}
-.mode-tag{display:flex;align-items:center;gap:10px;font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.mode-tag{display:flex;align-items:center;gap:10px;font:500 13.5px/1.3 var(--body);color:var(--ink-2)}
 .mode-tag::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.daily-card{border-color:var(--hero-line);background:radial-gradient(90% 130% at 100% 0%,var(--glow-b),transparent 62%),radial-gradient(75% 120% at 0% 100%,var(--glow-a),transparent 66%),var(--panel)}
+.daily-card{background:radial-gradient(90% 130% at 100% 0%,var(--glow-b),transparent 62%),radial-gradient(75% 120% at 0% 100%,var(--glow-a),transparent 66%),var(--panel)}
 .daily-card .primary{align-self:flex-start;font-size:16px;padding:12px 22px;min-height:48px}
 .mode-status{font:500 12.5px/1.45 var(--mono);color:var(--ink-2)}
-.mp-h{font:600 clamp(24px,2.6vw,30px)/1.1 var(--head);letter-spacing:-.03em;margin:34px 0 0}
+.mp-h{font:expanded 700 clamp(24px,2.6vw,32px)/1.1 var(--head);letter-spacing:-.03em;margin:34px 0 0}
 
 /* daily challenge */
 #dailyView{display:flex;flex-direction:column;gap:18px}
@@ -413,17 +422,17 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 .d-step.even{background:var(--ink-3);border-color:var(--ink-3);color:var(--on-mark)}
 .d-rumors{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .d-rumors li{background:var(--panel-2);border-radius:12px;padding:12px 14px;font-size:15px}
-.d-rumors b{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+.d-rumors b{display:block;font:500 12.5px/1.4 var(--body);color:var(--ink-2);margin-bottom:2px}
 .d-actions{display:flex;flex-wrap:wrap;gap:10px}
 .d-actions .primary{font-size:16px}
-.d-head{margin:0;font:600 24px/1.2 var(--head);letter-spacing:-.025em}
+.d-head{margin:0;font:expanded 680 23px/1.2 var(--head);letter-spacing:-.025em}
 .d-truth{margin:0;font-size:13px;color:var(--ink-2)}
 .d-result{border-color:var(--accent)}
 .d-pl{font:600 12px/1.4 var(--mono)}
 .mrow.rumored .co b::after{content:"RUMOR";font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:3px 6px;margin-left:8px;vertical-align:middle}
 .d-final{gap:16px}
 .d-verdict{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 0}
-.d-big{font:700 clamp(64px,12vw,112px)/1 var(--head);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.d-big{font:expanded 760 clamp(56px,11vw,112px)/1 var(--head);letter-spacing:-.045em}
 .d-big.up{color:var(--up)} .d-big.down{color:var(--down)}
 .d-badge{font:600 15px/1 var(--head);letter-spacing:-.005em;padding:8px 14px;border-radius:999px;color:var(--on-mark)}
 .d-badge.win{background:var(--up)} .d-badge.loss{background:var(--down)}
@@ -436,21 +445,55 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 .d-stats .v{font-size:24px}
 .d-next{margin:0;text-align:center;font:500 13px/1.4 var(--mono);color:var(--ink-2)}
 
+/* share sheet: a picture of your own result and three ways to send it. It opens over the Daily's final screen (in the
+   page's theme) or over the podium (.stage: dark in both themes, like the podium itself). */
+.share-ov{position:fixed;inset:0;z-index:80;background:rgba(6,4,4,.74);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.share-ov.stage{color-scheme:dark;--ground:#0A0808;--panel:#151112;--panel-2:#1F1A1B;--line:#2A2324;--ink:#F5F0EC;--ink-2:#AFA5A1;--ink-3:#8A807C;--accent:#FF8A1F;--press:#D8D0CC;--up:#4CC98A;--down:#F2796C}
+.share-sheet{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(440px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.share-sheet:focus-visible{outline-offset:-4px}
+.share-ov:not([hidden]) .share-sheet{animation:shareIn .26s ease-out}
+@keyframes shareIn{from{opacity:0;transform:translateY(16px)}}
+.share-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.share-head h2{font:600 21px/1.15 var(--head);letter-spacing:-.02em}
+.share-sheet button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.share-sheet button svg{flex:none;width:17px;height:17px}
+.share-x{min-height:40px;padding:6px 12px;font-size:14px}
+.share-prev{align-self:center;height:min(48vh,460px);aspect-ratio:4 / 5;max-width:100%;background:#0A0808;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.share-prev img{display:block;width:100%;height:100%;object-fit:contain}
+.share-prev p{margin:0;padding:18px;text-align:center;font-size:14px;color:#A9AEB8}
+.share-acts{display:flex;flex-wrap:wrap;gap:10px}
+.share-acts button{flex:1 1 auto}
+.share-text{font:500 13px/1.5 var(--mono);color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:104px;resize:vertical;-webkit-user-select:text;user-select:text}
+.share-text:focus-visible{outline-offset:0;border-color:var(--accent)}
+@media (pointer:coarse){.share-text{font-size:16px}}   /* under 16 px an iPhone zooms in on the box */
+.share-status{margin:0;min-height:21px;font-size:14px;color:var(--ink)}
+.share-note{margin:0;font-size:12.5px;color:var(--ink-2)}
+@media (max-width:520px){
+  .share-ov{align-items:flex-end;padding:0}
+  .share-sheet{width:100%;max-height:100vh;max-height:100dvh;border-radius:20px 20px 0 0;border-width:1px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom,0px))}
+  .share-prev{height:min(42vh,400px)}
+  .share-acts button{flex:1 1 100%}
+}
+@media (prefers-reduced-motion: reduce){.share-ov:not([hidden]) .share-sheet{animation:none}}
+
 /* editions: briefings, company profiles, the big unmasking */
 .filepeek{background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:14px}
 .filepeek b{display:block;font:600 17px/1.25 var(--head);letter-spacing:-.015em}
 .filepeek.bad{border-left-color:var(--down)}
 .ver{margin:0;font:500 11px/1.4 var(--mono);color:var(--ink-3)}
+.host-help{margin:0;font-size:14px;color:var(--ink-2)}
+.host-help a{color:var(--ink);text-underline-offset:3px;border-radius:4px}
+@media (pointer:coarse){.host-help a{display:inline-block;padding-block:10px;margin-block:-10px}}
 .brief{margin-bottom:18px;border-left:3px solid var(--accent)}
 .brief #briefBody > p{margin:0;max-width:75ch}
-.co .sector{font:400 12.5px/1.4 var(--body);color:var(--ink-3)}
+.co .sector{font:400 12.5px/1.4 var(--body);color:var(--ink-2)}
 .mrow.unmasked .co .nm{color:var(--accent);font-weight:600}
 .about{margin:6px 0 8px;font-size:14px;color:var(--ink-2);max-width:75ch}
 .ytable.slim{min-width:0}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:112px}
-.chips li span{font:500 10.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
-.chips li b{font:600 17px/1.2 var(--head);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.chips li span{font:500 12.5px/1.3 var(--body);color:var(--ink-2)}
+.chips li b{font:600 17px/1.2 var(--head);letter-spacing:-.01em}
 .brief-block{display:flex;flex-direction:column;gap:10px}
 .brief-block p{margin:0;max-width:75ch;font-size:14px}
 .round .brief-block{background:var(--panel-2);border-radius:12px;padding:12px 14px}
@@ -460,7 +503,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 .unmask li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
 .unmask .who{font-weight:600}
 .unmask .who strong{color:var(--accent)}
-.unmask .tr{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.unmask .tr{font-family:var(--mono)}
 .unmask li p{grid-column:1 / -1;margin:0;font-size:14px;color:var(--ink-2)}
 .pd-after .unmask{border-color:rgba(255,214,107,.5);background:rgba(255,255,255,.05)}
 .pd-after .unmask .who strong,.pd-after .unmask h3{color:var(--gold)}
@@ -491,7 +534,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 @keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
 .pd-name{font:700 clamp(18px,3vw,30px)/1.05 var(--head);letter-spacing:-.025em;overflow-wrap:anywhere}
 .p1 .pd-name{font-size:clamp(22px,3.8vw,40px);color:var(--gold)}
-.pd-val{font:500 clamp(12px,1.7vw,16px)/1.3 var(--mono);color:#C9CED5;margin-top:6px;font-variant-numeric:tabular-nums}
+.pd-val{font:500 clamp(12px,1.7vw,16px)/1.3 var(--mono);color:#C9CED5;margin-top:6px}
 .pd-q{display:none;font:700 clamp(56px,10vw,110px)/1 var(--head);color:var(--gold);animation:throb .45s ease-in-out infinite}
 .pd-col.drum .pd-q{display:block}
 .pd-col.drum .pd-name,.pd-col.drum .pd-val,.pd-col.drum .pd-crown{display:none}
@@ -505,10 +548,14 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 .pd-after{width:min(620px,100%);display:flex;flex-direction:column;gap:10px;animation:toastIn .5s ease-out}
 .pd-me{text-align:center;font-size:clamp(16px,2.4vw,21px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px}
 .pd-me b{color:var(--gold)}
+.pd-share{align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;font-size:15px;font-weight:600;background:#F5F0EC;border-color:#F5F0EC;color:#0A0808}
+.pd-share:hover:not(:disabled){background:#D8D0CC;border-color:#D8D0CC}
+.pd-share:focus-visible{outline-color:#FF8A1F}
+.pd-share svg{flex:none;width:17px;height:17px}
 .pd-rest{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
 .pd-rest li{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:12px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;align-items:baseline}
-.pd-rest li span{font-family:var(--mono);font-variant-numeric:tabular-nums;color:#D9DDE2}
-.pd-rest li .rk{color:#8A9099}
+.pd-rest li span{font-family:var(--mono);color:#D9DDE2}
+.pd-rest li .rk{color:#8A807C}
 .pd-rest li.me{color:var(--gold);font-weight:600}
 .cf{position:fixed;top:-24px;z-index:3;border-radius:2px;pointer-events:none;animation-name:cf;animation-timing-function:cubic-bezier(.3,.2,.6,1);animation-fill-mode:forwards}
 @keyframes cf{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
@@ -523,6 +570,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   .toast{animation:toastOut .3s ease-in 3.6s forwards}
   button,button:active:not(:disabled){transition:none;transform:none}
 }
+@media (pointer:coarse){#joinCode,#joinName,#durSel,#qty{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1712937102765568"
      crossorigin="anonymous"></script>
@@ -592,6 +640,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
           <button class="primary" type="submit">Create game</button>
           <div class="filepeek" id="filePeek" hidden></div>
           <div class="msg" id="hostFormMsg" role="status"></div>
+          <p class="host-help"><a href="teachers/">New to hosting? One-page teacher guide</a></p>
           <p class="ver">Game version 2.0 · supports the Decades Edition</p>
         </form>
       </div>
@@ -608,7 +657,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
     <section class="panel host" id="hostPanel" hidden aria-label="Host controls">
       <div class="panel-head"><h2>Host controls</h2><span class="label">Players join with this code</span></div>
-      <div class="bigcode" id="hostCode"></div>
+      <div class="bigcode" id="hostCode" data-noi18n></div>
       <div class="host-row">
         <label class="label" for="durSel">Trading window</label>
         <select id="durSel">
@@ -658,7 +707,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
       <div class="col">
         <section class="panel" aria-label="Your account" id="accountPanel">
-          <div class="panel-head"><h2>Your account</h2><span class="label" id="meName"></span></div>
+          <div class="panel-head"><h2>Your account</h2><span class="label" id="meName" data-noi18n></span></div>
           <div class="stats">
             <div class="stat big"><div class="label" id="sAfterLabel">After-tax value (what you'd keep if you sold everything)</div><div class="v" id="sAfter">$10,000.00</div></div>
             <div class="stat"><div class="label">Value before tax</div><div class="v" id="sEquity">$10,000.00</div></div>
@@ -747,7 +796,24 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   </div>
   <div class="pd-after" id="pdAfter" hidden>
     <div class="pd-me" id="pdMe"></div>
+    <button type="button" class="pd-share" id="pdShare" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12.5V3M6.5 6.2 10 2.8l3.5 3.4M4.5 9.5v6.2c0 .7.6 1.3 1.3 1.3h8.4c.7 0 1.3-.6 1.3-1.3V9.5"/></svg>Share my result</button> <!-- players with a place only, never the host (fillPodium) -->
     <ol class="pd-rest" id="pdRest"></ol>
+  </div>
+</div>
+
+<!-- The share sheet: the result card (drawn in the browser, see "share cards" in the script) and three ways to send it -->
+<div class="share-ov" id="shareOv" hidden>
+  <div class="share-sheet" id="shSheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" tabindex="-1">
+    <div class="share-head"><h2 id="shTitle">Share your result</h2><button type="button" class="share-x" id="shClose"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15"/></svg>Close</button></div>
+    <div class="share-prev"><img id="shImg" alt="" hidden><p id="shWait">Drawing your card…</p></div>
+    <div class="share-acts">
+      <button type="button" class="primary" id="shShare"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 12.5V3M6.5 6.2 10 2.8l3.5 3.4M4.5 9.5v6.2c0 .7.6 1.3 1.3 1.3h8.4c.7 0 1.3-.6 1.3-1.3V9.5"/></svg>Share</button>
+      <button type="button" id="shSave"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3v9.5M6.5 9.3l3.5 3.4 3.5-3.4M4 16.5h12"/></svg>Save picture</button>
+      <button type="button" id="shCopy"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V4.8C13 3.8 12.2 3 11.2 3H4.8C3.8 3 3 3.8 3 4.8v6.4c0 1 .8 1.8 1.8 1.8H7"/></svg>Copy text</button>
+    </div>
+    <textarea class="share-text" id="shText" readonly hidden aria-label="Your result as text" rows="4"></textarea>
+    <p class="share-status" id="shStatus" role="status"></p>
+    <p class="share-note">The picture is made on this device and shows only your own numbers. No names are on it.</p>
   </div>
 </div>
 
@@ -807,6 +873,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     return true;
   }
   const $ = id => document.getElementById(id);
+  const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);   // the page's language (lang.js)
   const money = v => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
   const pct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%";
   const r2 = v => Math.round(v * 100) / 100;
@@ -819,25 +886,63 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
   function showNotice(text){ const n = $("notice"); n.textContent = text; n.hidden = !text; }
 
-  if (!window.firebase || String(FIREBASE_CONFIG.apiKey).startsWith("PASTE")){
-    showNotice("Setup isn't finished: paste your Firebase settings into FIREBASE_CONFIG near the top of index.html. See README.md for the steps.");
-    return;
-  }
+  // Only the class games need Firebase. The Daily Challenge doesn't, so the page carries on without it (some school networks block it).
+  const setUp = !String(FIREBASE_CONFIG.apiKey).startsWith("PASTE"), linked = setUp && !!(window.firebase && firebase.auth && firebase.firestore);
+  if (linked) firebase.initializeApp(FIREBASE_CONFIG);
+  const auth = linked ? firebase.auth() : null, fs = linked ? firebase.firestore() : null;
 
-  firebase.initializeApp(FIREBASE_CONFIG);
-  const auth = firebase.auth(), fs = firebase.firestore();
-
-  let uid = null, code = null, isHost = false;
+  let uid = null, code = null, isHost = false, apart = ""; // apart: why the class games can't be reached, "" when they can
+  const NOT_YET = linked ? "Not connected to the class games yet. Wait a moment and try again." : "The class games didn't load. Try another network, then reload this page.";
   let state = null, players = [], me = null, revealed = {};
   let unsubs = [], busy = false, resetArmed = false;
 
   const gameRef = () => fs.collection("games").doc(code);
 
+  /* ---------- the connection, the clock and what others write ---------- */
+  // "Connection lost. Reconnecting…" (netkeep.js): when Firestore says it only has its own copy, or something we asked for or
+  // sent isn't answered for 4 seconds. steady: the last thing we heard came from the server itself.
+  let steady = false, kickT = 0;
+  function online(up){
+    if (window.NetKeep && code) NetKeep.line(up);
+    if (up || !code){ clearTimeout(kickT); kickT = 0; }
+    // Firestore waits longer and longer between its own tries, up to a minute: here never more than 10 seconds
+    else if (!kickT) kickT = setTimeout(() => { kickT = 0; if (!code) return; online(false); fs.disableNetwork().then(() => fs.enableNetwork()).catch(() => {}); }, 10000);
+  }
+  function sent(p){
+    const t = setTimeout(() => online(false), 4000), end = e => { clearTimeout(t); online(steady || !e || e.code !== "unavailable"); };
+    p.then(() => end(), end); return p;
+  }
+  // endsAt is the host's own time, and two computers can be minutes apart. Trading that opens while we watch opened just now, so
+  // it tells by how much (the least of the last three, since signal can only be late). When it was already open as we came we
+  // only know the most it can be; until we know, this screen closes nothing by itself: the host's does.
+  let gaps = [], gap = 0;
+  function setClock(was){
+    if (isHost || state.phase !== "trading") return;
+    // moved, but not by the host's "+1 minute": trading was opened with no signal, and has its full time from now (openBtn)
+    const opened = !was || was.phase !== "trading", moved = !opened && (state.endsAt - was.endsAt) % 60000 !== 0;
+    if (!opened && !moved) return;
+    // "+1 minute" pressed just as trading closed: it opens again for that minute, not for a whole round
+    const more = was && was.phase === "locked" && was.round === state.round;
+    const g = Date.now() - (state.endsAt - (more ? 60 : state.tradeSeconds) * 1000);
+    if (was && steady) gaps = gaps.concat(g).slice(-3);
+    gap = gaps.length ? Math.min(...gaps) : Math.min(0, g);
+  }
+  const clockSure = () => isHost || gaps.length > 0;
+  const timeLeft = () => state.endsAt + (isHost ? 0 : gap) - Date.now();
+  // What comes from the room was written by somebody else: only numbers get into the sums.
+  const num = v => typeof v === "number" && isFinite(v) ? v : 0;
+  const nums = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => num(v)));
+  function readPlayer(d){
+    const v = d.data(), p = {...v, id: d.id, name: (typeof v.name === "string" && v.name || "Player").slice(0, 28), cash: num(v.cash), pos: nums(v.pos), lossBank: num(v.lossBank), taxPaid: num(v.taxPaid), trades: num(v.trades), joinedAt: num(v.joinedAt)};
+    if (v.lots) p.lots = Object.fromEntries(Object.entries(v.lots).filter(([, l]) => Array.isArray(l)).map(([t, l]) => [t, l.filter(x => x && num(x.q)).map(x => ({q: x.q, px: num(x.px), r: num(x.r)}))]));
+    return p;
+  }
+
   /* ---------- helpers ---------- */
   function equityOf(cash, pos, prices){ let v = cash; for (const t in pos) v += pos[t] * (prices[t] || 0); return v; }
   function shortExposure(pos, prices){ let v = 0; for (const t in pos) if (pos[t] < 0) v += -pos[t] * (prices[t] || 0); return v; }
   function longValue(pos, prices){ let v = 0; for (const t in pos) if (pos[t] > 0) v += pos[t] * (prices[t] || 0); return v; }
-  function tradingOpen(){ return !!state && state.phase === "trading" && Date.now() < state.endsAt; }
+  function tradingOpen(){ return !!state && state.phase === "trading" && (timeLeft() > 0 || !clockSure()); }
   const ST_RATE = 0.30, LT_RATE = 0.15, LT_YEARS = 2;
   function cloneLots(a){
     const o = {};
@@ -1097,12 +1202,14 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   }
   // Hide the podium but let the reveal keep going, so the standings still unlock on time.
   function hidePodium(){
+    if (shareCur && shareCur.stage) shareClose(true);
     stopDrum(); $("podium").hidden = true; document.body.style.overflow = "";
     if (state){ boardSig = ""; render(); } updateMusic();
   }
   function showPodiumEl(){ $("podium").hidden = false; document.body.style.overflow = "hidden"; updateMusic(); }
   // Stop the reveal completely (new game, reset, leaving).
   function closePodium(){
+    if (shareCur && shareCur.stage) shareClose(true); // a share sheet over the podium goes with it; the Daily's stays
     pdTimers.forEach(clearTimeout); pdTimers = []; stopDrum(); pdCelebrate = false;
     const was = podiumRunning; podiumRunning = false;
     $("podium").hidden = true; document.body.style.overflow = "";
@@ -1116,7 +1223,8 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       col.classList.remove("shown", "drum");
       col.style.visibility = r ? "" : "hidden";
       if (!r) continue;
-      col.querySelector(".pd-name").textContent = r.name + (r.id === uid ? " (you!)" : "");
+      const nm = document.createElement("span"); nm.setAttribute("data-noi18n", ""); nm.textContent = r.name;
+      col.querySelector(".pd-name").replaceChildren(nm, ...(r.id === uid ? [" (you!)"] : []));
       col.querySelector(".pd-val").textContent = money(r.eq) + " · " + pct(r.eq / START_CASH - 1);
     }
     const i = rows.findIndex(r => r.id === uid), me = $("pdMe");
@@ -1125,11 +1233,12 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       const b = document.createElement("b"); b.textContent = "#" + (i + 1);
       me.append("You finished ", b, " of " + rows.length + " with " + money(rows[i].eq) + " (" + pct(rows[i].eq / START_CASH - 1) + ").");
     } else me.textContent = rows.length + (rows.length === 1 ? " player" : " players") + " took part. Thanks for playing!";
+    const sb = $("pdShare"); if (sb) sb.hidden = !(i >= 0 && !isHost); // one button in the page, shown or hidden: never built twice
     const ol = $("pdRest"); ol.textContent = "";
     rows.slice(3).forEach((r, j) => {
       const li = document.createElement("li"); if (r.id === uid) li.className = "me";
       const a = document.createElement("span"); a.className = "rk"; a.textContent = "#" + (j + 4);
-      const n = document.createElement("div"); n.textContent = r.name;
+      const n = document.createElement("div"); n.setAttribute("data-noi18n", ""); n.textContent = r.name;
       const v = document.createElement("span"); v.textContent = money(r.eq);
       const p = document.createElement("span"); p.textContent = pct(r.eq / START_CASH - 1);
       li.append(a, n, v, p); ol.appendChild(li);
@@ -1176,7 +1285,10 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   $("pdClose").addEventListener("click", hidePodium);
   $("pdNews").addEventListener("click", () => { hidePodium(); newsFilter = "ALL"; buildNewsFilter(); renderNewsList(); showTab("news"); window.scrollTo(0, 0); });
   $("pdReplay").addEventListener("click", () => playPodium(false));
-  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && podiumOpen()) hidePodium(); });
+  document.addEventListener("keydown", ev => { // Esc closes the share sheet first, then the podium
+    if (ev.key !== "Escape") return;
+    if (shareOpen()) shareClose(); else if (podiumOpen()) hidePodium();
+  });
   $("viewPodiumBtn").addEventListener("click", openPodium);
   $("tab-podium").addEventListener("click", openPodium);
 
@@ -1243,6 +1355,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const f = document.createElement("div"); f.className = "fly " + kind; f.textContent = text;
     f.style.left = x + "px"; f.style.top = y + "px"; document.body.appendChild(f);
+    const half = f.offsetWidth * 0.575 + 6; f.style.left = Math.min(Math.max(x, half), innerWidth - half) + "px"; // keep it on the screen
     setTimeout(() => f.remove(), 1400);
     const colors = kind === "buy" ? ["var(--up)", "#FFD66B", "var(--accent)"] : ["var(--down)", "#FFD66B", "var(--warn)"];
     for (let i = 0; i < 12; i++){
@@ -1255,12 +1368,272 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }
   }
 
+  // A phone shows only a few rows of the list, so the message under it is far off the screen: say it at the button too.
+  function why(btn, text){
+    document.querySelectorAll(".why").forEach(e => e.remove());
+    if (!btn || !text) return;
+    const w = document.createElement("div"); w.className = "hint why"; w.textContent = text; w.setAttribute("aria-hidden", "true"); // the message box already reads it out
+    btn.parentNode.appendChild(w); w.scrollIntoView({block: "nearest"}); // does nothing on a computer, where it is hidden
+  }
+  document.addEventListener("input", () => why());
+
   $("mpJump").addEventListener("click", () => { $("mpSection").scrollIntoView({behavior: "smooth"}); setTimeout(() => $("joinCode").focus({preventScroll: true}), 400); });
 
+  /* ---------- share cards: a picture of your own result, drawn here in the browser ----------
+     Nothing is sent anywhere and no names go on a card: only the numbers of the player who opened it.
+     shareOpenSheet() opens the sheet (the Daily's final screen calls it through window.HCE, the podium through
+     sharePodium); makeCard() draws the picture with drawDailyCard() or drawClassCard(). */
+  const SHARE_HOME = "https://ascoding11.com/hype-cycle-exchange/", SHARE_ADDR = "ascoding11.com/hype-cycle-exchange";
+  // A card is always dark, whatever the theme. Up, down and the two chart lines are the dark look's own values
+  // (--up, --down, --c1, --c2 at the top of the <style>), written out because a canvas can't read a CSS variable.
+  const CARD = {w: 1080, h: 1350, ground: "#0A0808", panel: "#151112", line: "#2A2324", ink: "#F5F0EC", ink2: "#AFA5A1", accent: "#FF8A1F",
+    up: "#4CC98A", down: "#F2796C", even: "#8A9099", mark: "#0B0C0E", you: "#3987e5", mkt: "#d95926"};
+  const CF = {head: '"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif', mono: '"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif',
+    body: '"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif'};
+  const cpct = v => (Math.abs(v) < .0005 ? "0.0%" : pct(v));
+  const cfont = (w, px, fam) => w + " " + px + "px " + fam;
+  const isNum = v => typeof v === "number" && isFinite(v);
+  // The fonts the page already loads. Never wait long for them: the card falls back to the system's own.
+  function cardFonts(){
+    try {
+      if (!document.fonts || !document.fonts.load) return Promise.resolve();
+      const sample = "Aa0123456789%+−#$·";
+      const all = Promise.all(['700 80px "Mona Sans"', '600 40px "Mona Sans"', '600 24px "Mona Sans"', '500 24px "Mona Sans"', '500 30px "Mona Sans"', '400 30px "Mona Sans"']
+        .map(f => document.fonts.load(f, sample)));
+      return Promise.race([all, new Promise(res => setTimeout(res, 2500))]).catch(() => {});
+    } catch (e){ return Promise.resolve(); }
+  }
+  function setLS(c, px){ try { if ("letterSpacing" in c) c.letterSpacing = (px || 0).toFixed(2) + "px"; } catch (e){} }
+  // Tabular figures: a canvas can't ask a font for them, so every digit gets the width of the widest one.
+  function digitW(c){ let m = 0; for (let d = 0; d < 10; d++) m = Math.max(m, c.measureText(String(d)).width); return m; }
+  function tabWidth(c, s){ const dw = digitW(c); let w = 0; for (const ch of s) w += ch >= "0" && ch <= "9" ? dw : c.measureText(ch).width; return w; }
+  function tabDraw(c, s, x, y){
+    const dw = digitW(c);
+    for (const ch of s){
+      const w = c.measureText(ch).width;
+      if (ch >= "0" && ch <= "9"){ c.fillText(ch, x + (dw - w) / 2, y); x += dw; } else { c.fillText(ch, x, y); x += w; }
+    }
+  }
+  // One line that can never overflow: the type shrinks to fit o.max, and is cut with … if that still isn't enough.
+  // o: px, max, w (weight), fam, color, align ("left" | "center" | "right"), tab (tabular figures), ls (letter spacing in em), min
+  function cardText(c, text, x, y, o){
+    text = LT(String(text));
+    let px = o.px, s = String(text == null ? "" : text);
+    const min = o.min || Math.max(12, Math.round(o.px * .5));
+    const set = () => { c.font = cfont(o.w || 500, px, o.fam || CF.body); setLS(c, o.ls ? px * o.ls : 0); };
+    const width = () => (o.tab ? tabWidth(c, s) : c.measureText(s).width);
+    c.textAlign = "left"; c.textBaseline = "alphabetic"; set();
+    while (px > min && width() > o.max){ px = Math.max(min, px - Math.max(1, Math.round(px * .04))); set(); }
+    while (s.length > 1 && width() > o.max) s = s.slice(0, -2).trimEnd() + "…";
+    const wd = width(), x0 = o.align === "center" ? x - wd / 2 : o.align === "right" ? x - wd : x;
+    c.fillStyle = o.color || CARD.ink;
+    if (o.tab) tabDraw(c, s, x0, y); else c.fillText(s, x0, y);
+    setLS(c, 0);
+    return {w: wd, px, x: x0};
+  }
+  function rrect(c, x, y, w, h, r){
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  // What both cards share: the game's name, a small label, the panel and the band with the address.
+  function cardFrame(c, label, band, pill){
+    label = LT(label); pill = pill && LT(pill);
+    c.fillStyle = CARD.ground; c.fillRect(0, 0, CARD.w, CARD.h);
+    let titleMax = 936;
+    if (pill){ // top right, for a streak
+      c.font = cfont(600, 22, CF.mono); setLS(c, 22 * .08);
+      const tw = Math.min(360, c.measureText(pill).width); setLS(c, 0);
+      rrect(c, 1008 - tw - 44, 78, tw + 44, 52, 26); c.fillStyle = CARD.panel; c.fill();
+      cardText(c, pill, 1008 - 22, 112, {w: 600, px: 22, fam: CF.mono, ls: .08, color: CARD.accent, align: "right", max: 360});
+      titleMax = 936 - (tw + 44) - 28;
+    }
+    cardText(c, "Hype Cycle Exchange", 72, 122, {w: 700, px: 50, fam: CF.head, max: titleMax});
+    c.fillStyle = CARD.accent; c.beginPath(); c.arc(83, 181, 9, 0, Math.PI * 2); c.fill();
+    cardText(c, String(label).toUpperCase(), 108, 190, {w: 600, px: 26, fam: CF.mono, ls: .08, color: CARD.ink2, max: 900, min: 17});
+    rrect(c, 48, 232, 984, 900, 40); c.fillStyle = CARD.panel; c.fill();
+    c.fillStyle = CARD.panel; c.fillRect(0, 1170, CARD.w, 180);
+    c.fillStyle = CARD.accent; c.fillRect(0, 1170, CARD.w, 6);
+    cardText(c, band, 72, 1246, {w: 500, px: 30, fam: CF.body, max: 936});
+    cardText(c, SHARE_ADDR, 72, 1306, {w: 700, px: 40, fam: CF.head, color: CARD.accent, max: 936});
+  }
+  // Two plain lines, growth of $100: the player and the Daily 500. False when there is nothing to draw.
+  function cardChart(c, x, y, w, h, a, b){
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length < 2 || a.length !== b.length || !a.every(isNum) || !b.every(isNum)) return false;
+    const n = a.length;
+    let lo = 100, hi = 100;
+    for (let i = 0; i < n; i++){ lo = Math.min(lo, a[i], b[i]); hi = Math.max(hi, a[i], b[i]); }
+    if (hi - lo < 2){ hi += 1; lo -= 1; }
+    const X = i => x + (w * i) / (n - 1), Y = v => y + h - (h * (v - lo)) / (hi - lo);
+    c.save(); c.strokeStyle = CARD.line; c.lineWidth = 2; c.setLineDash([8, 10]); c.beginPath(); c.moveTo(x, Y(100)); c.lineTo(x + w, Y(100)); c.stroke(); c.restore();
+    [[b, CARD.mkt], [a, CARD.you]].forEach(([v, col]) => {
+      c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 7; c.lineJoin = "round"; c.lineCap = "round";
+      c.beginPath(); for (let i = 0; i < n; i++){ if (i) c.lineTo(X(i), Y(v[i])); else c.moveTo(X(i), Y(v[i])); } c.stroke();
+      c.beginPath(); c.arc(X(n - 1), Y(v[n - 1]), 10, 0, Math.PI * 2); c.fill();
+    });
+    return true;
+  }
+  function cardLegend(c, xr, y, items){ // right-aligned: the last item ends at xr
+    c.font = cfont(500, 22, CF.body); c.textAlign = "left"; c.textBaseline = "alphabetic";
+    let x = xr;
+    for (let i = items.length - 1; i >= 0; i--){
+      const word = LT(items[i][0]), w = c.measureText(word).width;
+      c.fillStyle = CARD.ink2; c.fillText(word, x - w, y);
+      c.strokeStyle = items[i][1]; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(x - w - 46, y - 8); c.lineTo(x - w - 14, y - 8); c.stroke();
+      x -= w + 46 + 30;
+    }
+  }
+  // d: {n, you, mkt, rounds: [each round's return], youLine, mktLine: [growth of $100], streak}
+  function drawDailyCard(c, d){
+    const you = isNum(d.you) ? d.you : 0, mkt = isNum(d.mkt) ? d.mkt : 0, gap = (Math.abs(you - mkt) * 100).toFixed(1);
+    cardFrame(c, "Daily Challenge · #" + d.n, "A new market every day, the same one for everyone", d.streak >= 2 ? d.streak + "-DAY STREAK" : "");
+    cardText(c, cpct(you), 540, 478, {w: 700, px: 230, fam: CF.head, tab: true, align: "center", max: 880, min: 90, color: you > .0005 ? CARD.up : you < -.0005 ? CARD.down : CARD.ink});
+    cardText(c, you > mkt ? "Beat the market by " + gap + " points" : you < mkt ? "The market won by " + gap + " points" : "Level with the market", 540, 556, {w: 600, px: 46, fam: CF.head, align: "center", max: 880});
+    cardText(c, "Daily 500: " + cpct(mkt), 540, 608, {w: 400, px: 32, fam: CF.body, align: "center", max: 880, color: CARD.ink2});
+    const rs = (Array.isArray(d.rounds) ? d.rounds : []).slice(0, 8), k = rs.length;
+    if (k){ // one rounded square a round: green up, red down, grey level
+      const g = 22, sq = Math.min(132, (888 - g * (k - 1)) / k), x0 = 540 - (sq * k + g * (k - 1)) / 2;
+      rs.forEach((v, i) => {
+        const x = x0 + i * (sq + g), r = isNum(v) ? v : 0;
+        rrect(c, x, 648, sq, sq, 24); c.fillStyle = r > .0005 ? CARD.up : r < -.0005 ? CARD.down : CARD.even; c.fill();
+        cardText(c, cpct(r), x + sq / 2, 648 + sq / 2 + 9, {w: 600, px: 25, fam: CF.mono, align: "center", max: sq - 16, min: 12, color: CARD.mark});
+        cardText(c, "R" + (i + 1), x + sq / 2, 648 + sq + 34, {w: 500, px: 20, fam: CF.mono, align: "center", max: sq, color: CARD.ink2});
+      });
+    }
+    if (cardChart(c, 106, 902, 868, 180, d.youLine, d.mktLine)){
+      cardText(c, "GROWTH OF $100", 96, 872, {w: 600, px: 20, fam: CF.mono, ls: .08, color: CARD.ink2, max: 560});
+      cardLegend(c, 984, 872, [["You", CARD.you], ["Daily 500", CARD.mkt]]);
+    }
+  }
+  // d: {rank, of, value, ret, edition, taxes}. No names at all: not this player's team, not anyone else's.
+  function drawClassCard(c, d){
+    const ret = isNum(d.ret) ? d.ret : 0;
+    cardFrame(c, d.edition ? LT("Class game · {edition}", {edition: LT(d.edition)}) : "Class game", "A live stock market game for a whole class", "");
+    cardText(c, "#" + d.rank, 540, 600, {w: 700, px: 330, fam: CF.head, tab: true, align: "center", max: 880, min: 110});
+    cardText(c, "of " + d.of + (d.of === 1 ? " player" : " players"), 540, 692, {w: 600, px: 56, fam: CF.head, align: "center", max: 880, color: CARD.ink2});
+    c.fillStyle = CARD.line; c.fillRect(96, 763, 888, 2);
+    cardText(c, d.taxes ? "FINAL VALUE AFTER TAX" : "FINAL VALUE", 96, 836, {w: 600, px: 22, fam: CF.mono, ls: .08, color: CARD.ink2, max: 420, min: 14});
+    cardText(c, money(isNum(d.value) ? d.value : 0), 96, 926, {w: 700, px: 72, fam: CF.head, tab: true, max: 420, min: 30});
+    cardText(c, d.taxes ? "RETURN AFTER TAX" : "RETURN", 564, 836, {w: 600, px: 22, fam: CF.mono, ls: .08, color: CARD.ink2, max: 420, min: 14});
+    cardText(c, cpct(ret), 564, 926, {w: 700, px: 72, fam: CF.head, tab: true, max: 420, min: 30, color: ret > .0005 ? CARD.up : ret < -.0005 ? CARD.down : CARD.ink});
+    cardText(c, "Everyone started with " + money(START_CASH).replace(/\.00$/, "") + ".", 96, 1030, {w: 400, px: 30, fam: CF.body, color: CARD.ink2, max: 888});
+  }
+  // The finished picture as a PNG, or null when this browser can't draw it (the text can still be shared).
+  async function makeCard(kind, d){
+    try {
+      await cardFonts();
+      const cv = document.createElement("canvas"); cv.width = CARD.w; cv.height = CARD.h;
+      const c = cv.getContext && cv.getContext("2d");
+      if (!c || !cv.toBlob) return null;
+      if (kind === "class") drawClassCard(c, d || {}); else drawDailyCard(c, d || {});
+      return await new Promise(res => { try { cv.toBlob(b => res(b || null), "image/png"); } catch (e){ res(null); } });
+    } catch (e){ return null; }
+  }
+
+  let shareCur = null; // the open sheet: {text, name, file, url, opener, stage, over}
+  const shareOpen = () => !!shareCur;
+  function shareStatus(t){ const el = $("shStatus"); if (el) el.textContent = t || ""; }
+  // o: {kind: "daily" | "class", data, text, name (of the PNG), alt, opener (an element or its id), stage (over the podium)}
+  async function shareOpenSheet(o){
+    const ov = $("shareOv"), img = $("shImg"), wait = $("shWait"), save = $("shSave"), send = $("shShare"), box = $("shText"), sheet = $("shSheet");
+    if (!ov || !img || !wait || !save || !send || !box || !sheet || !o) return false;
+    if (shareCur) shareClose(true);
+    const cur = shareCur = {o, text: String(o.text || "").split("\n").map(l => LT(l)).join("\n"), name: o.name || "hype-cycle-exchange.png", file: null, url: "", opener: o.opener || document.activeElement, stage: !!o.stage, over: document.body.style.overflow};
+    ov.classList.toggle("stage", cur.stage);
+    img.hidden = true; img.removeAttribute("src"); img.alt = "";
+    wait.hidden = false; wait.textContent = "Drawing your card…";
+    box.hidden = true; box.value = cur.text; shareStatus("");
+    send.hidden = typeof navigator.share !== "function";   // no system share sheet here: Save picture leads instead
+    send.classList.add("primary"); save.classList.toggle("primary", send.hidden);
+    save.hidden = false; save.disabled = true;
+    ov.hidden = false; document.body.style.overflow = "hidden";
+    try { sheet.scrollTop = 0; sheet.focus({preventScroll: true}); } catch (e){}
+    const blob = await makeCard(o.kind, o.data);
+    if (shareCur !== cur) return true; // closed, or opened again, while the card was being drawn
+    if (!blob){ save.hidden = true; wait.textContent = "The picture couldn't be drawn on this device. You can still " + (send.hidden ? "copy the text." : "share or copy the text."); return true; }
+    try { cur.file = new File([blob], cur.name, {type: "image/png"}); } catch (e){ cur.file = null; }
+    try { cur.url = URL.createObjectURL(blob); } catch (e){ cur.url = ""; }
+    if (!cur.url){ save.hidden = true; wait.textContent = "The picture can't be shown on this device. You can still " + (send.hidden ? "copy the text." : "share it or copy the text."); return true; }
+    img.alt = o.alt || "Your result card"; img.src = cur.url; img.hidden = false; wait.hidden = true; save.disabled = false;
+    return true;
+  }
+  function shareClose(keepFocus){
+    const cur = shareCur; if (!cur) return;
+    shareCur = null;
+    const ov = $("shareOv"), img = $("shImg");
+    if (ov) ov.hidden = true;
+    if (img) img.removeAttribute("src");
+    document.body.style.overflow = cur.over;
+    if (cur.url) setTimeout(() => { try { URL.revokeObjectURL(cur.url); } catch (e){} }, 4000); // after a save that is still starting
+    if (keepFocus) return;
+    try { const b = typeof cur.opener === "string" ? $(cur.opener) : cur.opener; if (b && document.contains(b)) b.focus(); } catch (e){}
+  }
+  async function shareSend(){
+    const cur = shareCur; if (!cur || typeof navigator.share !== "function") return;
+    let data = {text: cur.text};
+    try { if (cur.file && navigator.canShare && navigator.canShare({files: [cur.file]})) data = {files: [cur.file], text: cur.text}; } catch (e){}
+    try { await navigator.share(data); if (shareCur === cur) shareStatus(data.files ? "Shared with the picture." : "Shared as text."); }
+    catch (e){
+      if (e && e.name === "AbortError") return; // closing the system's share sheet is not an error
+      if (shareCur === cur) shareStatus("Sharing didn't work here. Try " + (cur.url ? "Save picture or Copy text." : "Copy text."));
+    }
+  }
+  function shareSave(){
+    const cur = shareCur; if (!cur || !cur.url) return;
+    try {
+      const a = document.createElement("a"); a.href = cur.url; a.download = cur.name; a.style.display = "none";
+      document.body.appendChild(a); a.click(); a.remove();
+      shareStatus("Picture saved. Look in your downloads.");
+    } catch (e){ shareStatus("Couldn't save the picture here. Press and hold the picture to save it."); }
+  }
+  async function shareCopy(){
+    const cur = shareCur; if (!cur) return;
+    try { await navigator.clipboard.writeText(cur.text); if (shareCur === cur) shareStatus("Copied. Paste it anywhere."); }
+    catch (e){
+      if (shareCur !== cur) return;
+      const box = $("shText"); if (!box) return;
+      box.value = cur.text; box.hidden = false;
+      try { box.focus(); box.select(); } catch (e2){}
+      shareStatus("Couldn't copy by itself. The text is in the box: select it and copy.");
+    }
+  }
+  // Set up once: the sheet is the same element every time, so nothing here is added twice.
+  (function(){
+    const ov = $("shareOv"); if (!ov) return;
+    const on = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", fn); };
+    on("shClose", () => shareClose()); on("shShare", shareSend); on("shSave", shareSave); on("shCopy", shareCopy);
+    ov.addEventListener("click", ev => { if (ev.target === ov) shareClose(); });
+    ov.addEventListener("keydown", ev => { // Tab stays inside the sheet
+      if (ev.key !== "Tab") return;
+      const sheet = $("shSheet"), f = [...sheet.querySelectorAll("button,textarea")].filter(el => !el.hidden && !el.disabled);
+      if (!f.length){ ev.preventDefault(); return; }
+      const a = document.activeElement;
+      if (ev.shiftKey && (a === f[0] || a === sheet)){ ev.preventDefault(); f[f.length - 1].focus(); }
+      else if (!ev.shiftKey && a === f[f.length - 1]){ ev.preventDefault(); f[0].focus(); }
+    });
+  })();
+  // The class game's card, from the podium: this player's own place, value and return, and nothing about anyone else.
+  function sharePodium(){
+    if (!state || state.phase !== "final" || isHost) return;
+    const rows = ranked(), i = rows.findIndex(r => r.id === uid); if (i < 0) return;
+    const ret = rows[i].eq / START_CASH - 1, e = edition();
+    const ed = e && e.name ? String(e.name) : (!state.securities && !periods() ? "AI Hype edition" : "");
+    shareOpenSheet({kind: "class", stage: true, opener: "pdShare", name: "hype-cycle-class-game.png",
+      text: "I finished #" + (i + 1) + " of " + rows.length + " in a Hype Cycle Exchange class game, " + (ret < -.0005 ? "down " : "up ") + Math.abs(ret * 100).toFixed(1) + "%.\n" + SHARE_HOME,
+      alt: "Your result card: number " + (i + 1) + " of " + rows.length + (rows.length === 1 ? " player" : " players") + ", final value " + money(rows[i].eq) + ", return " + cpct(ret) + ".",
+      data: {rank: i + 1, of: rows.length, value: rows[i].eq, ret, edition: ed, taxes: taxesOn()}});
+  }
+  if ($("pdShare")) $("pdShare").addEventListener("click", sharePodium);
+
+  /* ---------- a language change: redraw what lang.js can't translate in place ---------- */
+  document.addEventListener("backroom:lang", () => {
+    document.querySelectorAll("[data-chart]").forEach(box => lineChart(box, ...box._chart));
+    if (shareCur) shareOpenSheet({...shareCur.o, opener: shareCur.opener});
+  });
+
   /* ---------- shared with daily.js ---------- */
-  window.HCE = {money, pct, SFX, toast, tradeFx, lineChart,
+  window.HCE = {money, pct, SFX, toast, tradeFx, why, lineChart, share: shareOpenSheet, shareHome: SHARE_HOME,
     hideAll(){ $("landing").hidden = true; $("game").hidden = true; $("clockBox").hidden = true; showNotice(""); },
-    showMenu(){ if (code) showGame(); else showLanding(); render && state && render(); }};
+    showMenu(){ if (code) showGame(); else { showLanding(); if (apart) showNotice(apart); resume(); } render && state && render(); }};
 
   /* ---------- views ---------- */
   function showLanding(){
@@ -1272,7 +1645,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   }
   function showGame(){
     if (window.HCEDaily && window.HCEDaily.isOpen()) return;
+    const first = $("game").hidden;
     $("landing").hidden = true; $("game").hidden = false; $("clockBox").hidden = false;
+    if (first && matchMedia("(pointer:coarse)").matches) window.scrollTo(0, 0); // phones: the Join form is far down the page, the game starts at the top
     $("marketPanel").hidden = false; $("accountPanel").hidden = isHost;
     document.body.classList.toggle("hosting", isHost);
   }
@@ -1302,7 +1677,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     else if (state.phase === "locked"){ chip.textContent = "Trading closed"; chip.classList.add("closed"); label = rOf(upcoming, ROUNDS) + " · waiting for results"; }
     else if (state.phase === "revealed"){ chip.textContent = "Results"; chip.classList.add("results"); label = rOf(state.round, ROUNDS) + " results are in"; }
     else { chip.textContent = "Final"; chip.classList.add("results"); label = "Game over · final standings"; }
-    $("roundLabel").textContent = (edition() && edition().name ? edition().name + " · " : "") + label + " · Game " + code;
+    // Separate pieces, so lang.js can translate each one.
+    $("roundLabel").textContent = "";
+    $("roundLabel").append(...(edition() && edition().name ? [edition().name, " · "] : []), ...label.split(/(?= · (?:place|waiting))/), " · ", "Game " + code);
     renderBrief();
 
     const open = tradingOpen();
@@ -1392,10 +1769,13 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
   function ranked(){
     const P = state.prices;
-    return players.map(p => ({id: p.id, name: p.name || "Player", eq: r2(afterTaxOf(p, P)), j: p.joinedAt || 0}))
+    const seen = {}, tag = {}; // two people called Ben: the second one to join is "Ben 2" on every screen
+    players.slice().sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1)).forEach(p => { const k = p.name.trim().toLowerCase(), n = seen[k] = (seen[k] || 0) + 1; if (n > 1) tag[p.id] = " " + n; });
+    return players.map(p => ({id: p.id, name: p.name + (tag[p.id] || ""), eq: r2(afterTaxOf(p, P)), j: p.joinedAt || 0}))
       .sort((a, b) => (b.eq - a.eq) || (a.j - b.j) || (a.id < b.id ? -1 : 1));
   }
   function renderBoard(){
+    if (listOld && state.phase !== "trading" && state.phase !== "locked") return; // new prices, but not yet what everyone holds: in a moment
     const rows = ranked();
     $("playerCount").textContent = rows.length + (rows.length === 1 ? " player" : " players") + (taxesOn() ? " · after tax" : "");
     const final = state.phase === "final";
@@ -1447,7 +1827,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       const cl = climbs.get(r.id);
       const a = document.createElement("td"); a.className = "rank"; a.textContent = i + 1;
       if (i === 0 && rows.length > 1) a.innerHTML = '<span class="crown" aria-label="first place">★</span>';
-      const b = document.createElement("td"); b.textContent = r.name;
+      const b = document.createElement("td"), nm = document.createElement("span"); nm.setAttribute("data-noi18n", ""); nm.textContent = r.name; b.appendChild(nm);
       if (r.id === uid){ const y = document.createElement("span"); y.className = "you"; y.textContent = "you"; b.appendChild(y); }
       if (cl && cl.until > now){
         tr.classList.add("climb");
@@ -1471,6 +1851,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   let boardSig = "", prevRanks = null;
   const climbs = new Map();
 
+  // Round text (rounds file or database) is shown as written: data-noi18n keeps lang.js off it.
+  const asIs = (tag, text) => { const el = document.createElement(tag); el.setAttribute("data-noi18n", ""); el.textContent = text; return el; };
+
   let crawlSig = "";
   function renderCrawl(){
     const ns = Object.keys(revealed).map(Number).sort((a, b) => b - a);
@@ -1478,15 +1861,15 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const first = str => { const m = String(str || "").match(/^.*?[.!?](\s|$)/); return (m ? m[0] : String(str || "")).trim(); };
     if (ns.length){
       const n = ns[0], r = revealed[n];
-      items.push({tag: periods() ? rlabel(n).toUpperCase() : "YEAR " + n, text: (r.title || "").replace(/^(Year|Round) \w+: /, "") + ". " + first(r.macro)});
+      items.push({tag: periods() ? rlabel(n).toUpperCase() : "YEAR " + n, text: (r.title || "").replace(/^(Year|Round) \w+: /, "") + ". " + first(r.macro), raw: true});
       const order = Array.isArray(r.order) ? r.order : SEC.map(s => s.t);
       for (const t of order){
         const mv = r.moves && r.moves[t]; if (!mv || mv.delisted || mv.preIPO) continue;
-        items.push({tag: labelOf(t), chg: mv.pct <= -1 ? "BANKRUPT" : pct(mv.pct), dir: mv.pct >= 0 ? "up" : "down", text: first(mv.story)});
+        items.push({tag: labelOf(t), chg: mv.pct <= -1 ? "BANKRUPT" : pct(mv.pct), dir: mv.pct >= 0 ? "up" : "down", text: first(mv.story), raw: true});
       }
       items.push({tag: "MORE", text: "Open the News tab for every full story."});
     } else if (edition() && Array.isArray(edition().crawl)){
-      edition().crawl.forEach(it => items.push({tag: String(it.tag || "NEWS"), text: String(it.text || "")}));
+      edition().crawl.forEach(it => items.push({tag: String(it.tag || "NEWS"), text: String(it.text || ""), raw: true}));
     } else {
       items.push({tag: "WELCOME", text: "Five companies, one index fund, " + numWord(totalRounds()) + " years of AI booms and busts."});
       if (taxesOn()) items.push({tag: "TAXES", text: "Short-term gains are taxed 30%. Hold 2+ years and pay just 15%."});
@@ -1503,7 +1886,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       if (copy) span.setAttribute("aria-hidden", "true");
       const b = document.createElement("b"); b.textContent = it.tag; span.appendChild(b);
       if (it.chg){ const c = document.createElement("span"); c.className = it.dir; c.textContent = it.chg; span.appendChild(c); }
-      span.appendChild(document.createTextNode(it.text));
+      span.appendChild(it.raw ? asIs("span", it.text) : document.createTextNode(it.text));
       track.appendChild(span);
     }
     const chars = items.reduce((x, it) => x + it.text.length + it.tag.length + 8, 0);
@@ -1542,9 +1925,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }
     ns.forEach((n, idx) => {
       const r = revealed[n], sec = document.createElement("div"); sec.className = "round" + (idx === 0 ? " latest" : "");
-      const h = document.createElement("h3"); h.textContent = rn(n) + " · " + (r.title || "").replace(/^(Year|Round) \w+: /, "");
+      const h = document.createElement("h3"); h.append(rn(n), " · ", asIs("span", (r.title || "").replace(/^(Year|Round) \w+: /, "")));
       if (idx === 0){ const tag = document.createElement("span"); tag.className = "newtag"; tag.textContent = "LATEST"; h.appendChild(tag); }
-      const m = document.createElement("p"); m.className = "macro"; m.textContent = r.macro || "";
+      const m = asIs("p", r.macro || ""); m.className = "macro";
       const bw = r.briefing ? briefBlock(r.briefing, "Going in") : null;
       const ul = document.createElement("ul"); ul.className = "moves";
       const order = Array.isArray(r.order) ? r.order : SEC.map(s => s.t);
@@ -1557,7 +1940,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
         if (mv.delisted){ c.classList.add("gone"); c.textContent = "Delisted"; }
         else if (mv.pct <= -1){ c.classList.add("dead"); c.textContent = "Bankrupt"; }
         else { c.classList.add(mv.pct > 0 ? "up" : mv.pct < 0 ? "down" : "flat"); c.textContent = pct(mv.pct); }
-        const p = document.createElement("p"); p.textContent = mv.story || "";
+        const p = document.createElement("p"); p.append(asIs("span", mv.story || "")); // the story is as written; the price line under it translates
         const px = r.prices && r.prices[t];
         if (px != null && !mv.delisted){ const s = document.createElement("span"); s.style.color = "var(--ink-2)"; s.style.fontFamily = "var(--mono)"; s.style.fontSize = "12px"; s.textContent = "  New price $" + Math.max(0, px).toFixed(2); p.appendChild(s); }
         li.append(b, c, p); ul.appendChild(li);
@@ -1570,13 +1953,13 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   /* ---------- briefings and the end-of-game unmasking ---------- */
   function briefBlock(b, head){
     const wrap = document.createElement("div"); wrap.className = "brief-block";
-    if (head){ const h = document.createElement("div"); h.className = "label"; h.textContent = head + (b.title ? ": " + b.title : ""); wrap.appendChild(h); }
+    if (head){ const h = document.createElement("div"); h.className = "label"; h.append(head, ...(b.title ? [": ", asIs("span", b.title)] : [])); wrap.appendChild(h); }
     if (Array.isArray(b.stats) && b.stats.length){
       const ul = document.createElement("ul"); ul.className = "chips";
-      b.stats.forEach(st => { const li = document.createElement("li"), k = document.createElement("span"), v = document.createElement("b"); k.textContent = st.label; v.textContent = st.value; li.append(k, v); ul.appendChild(li); });
+      b.stats.forEach(st => { const li = document.createElement("li"); li.append(asIs("span", st.label), asIs("b", st.value)); ul.appendChild(li); });
       wrap.appendChild(ul);
     }
-    if (b.text){ const p = document.createElement("p"); p.textContent = b.text; wrap.appendChild(p); }
+    if (b.text) wrap.appendChild(asIs("p", b.text));
     return wrap;
   }
   function renderBrief(){
@@ -1587,13 +1970,13 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     const body = $("briefBody"); body.textContent = "";
     let show = false;
     if (b && b.n === state.round + 1 && (state.phase === "trading" || state.phase === "locked")){
-      $("briefTitle").textContent = "Market briefing · " + rlabel(b.n);
-      $("briefSub").textContent = b.title || "";
+      $("briefTitle").textContent = ""; $("briefTitle").append("Market briefing · ", rlabel(b.n));
+      $("briefSub").textContent = ""; $("briefSub").append(asIs("span", b.title || ""));
       body.appendChild(briefBlock(b, null)); show = true;
     } else if (e && e.intro && state.phase === "lobby"){
       $("briefTitle").textContent = e.name || "About this game";
-      $("briefSub").textContent = e.span || "";
-      const p = document.createElement("p"); p.textContent = e.intro; body.appendChild(p); show = true;
+      $("briefSub").textContent = ""; $("briefSub").append(asIs("span", e.span || ""));
+      body.appendChild(asIs("p", e.intro)); show = true;
     }
     $("briefPanel").hidden = !show;
   }
@@ -1611,11 +1994,11 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       const tr = document.createElement("span"); tr.className = "tr";
       tr.textContent = a > 0 && z != null ? (z <= 0 ? "−100%" : pct(z / a - 1)) : "";
       li.append(who, tr);
-      if (r.blurb){ const p = document.createElement("p"); p.textContent = r.blurb; li.appendChild(p); }
+      if (r.blurb) li.appendChild(asIs("p", r.blurb));
       ul.appendChild(li);
     });
     box.appendChild(ul);
-    if (revealMeta.note){ const p = document.createElement("p"); p.style.cssText = "margin:0;font-size:13px;opacity:.8"; p.textContent = revealMeta.note; box.appendChild(p); }
+    if (revealMeta.note){ const p = asIs("p", revealMeta.note); p.style.cssText = "margin:0;font-size:13px;opacity:.8"; box.appendChild(p); }
     return box;
   }
 
@@ -1626,6 +2009,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   // series: [{key, label, color, values:[number|null], fmt}], xLabels: [...]
   function lineChart(box, series, xLabels, opts){
     box.textContent = "";
+    box._chart = [series, xLabels, opts]; box.setAttribute("data-chart", ""); // drawn again on a language change (SVG text isn't translated by itself)
     const W = Math.max(260, Math.round(box.clientWidth || opts.w || 720)), H = opts.h || Math.round(Math.min(340, Math.max(230, W * 0.42))), m = {l: opts.ml || 48, r: 14, t: 12, b: 26};
     const iw = W - m.l - m.r, ih = H - m.t - m.b, n = xLabels.length;
     let hi = 0, lo = Infinity; series.forEach(s => s.values.forEach(v => { if (v != null){ hi = Math.max(hi, v); if (v > 0) lo = Math.min(lo, v); } }));
@@ -1644,14 +2028,14 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       Y = v => m.t + ih - (ih * v) / yMax;
       tickVals = []; for (let k = 0; k <= ticks; k++) tickVals.push((yMax * k) / ticks);
     }
-    const svg = svgEl("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.aria || "Line chart"}, box);
+    const svg = svgEl("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": LT(opts.aria || "Line chart")}, box);
     for (const v of tickVals){
       const y = Y(v);
       svgEl("line", {class: "grid-l", x1: m.l, x2: W - m.r, y1: y, y2: y}, svg);
-      const t = svgEl("text", {class: "axis-t", x: m.l - 6, y: y + 4, "text-anchor": "end"}, svg); t.textContent = opts.yFmt(v);
+      const t = svgEl("text", {class: "axis-t", x: m.l - 6, y: y + 4, "text-anchor": "end"}, svg); t.textContent = LT(opts.yFmt(v));
     }
     const every = n > 8 && opts.small ? 2 : 1;
-    xLabels.forEach((l, i) => { if (i % every) return; const t = svgEl("text", {class: "axis-t", x: X(i), y: H - 6, "text-anchor": "middle"}, svg); t.textContent = l; });
+    xLabels.forEach((l, i) => { if (i % every) return; const t = svgEl("text", {class: "axis-t", x: X(i), y: H - 6, "text-anchor": "middle"}, svg); t.textContent = LT(l); });
     for (const s of series){
       let d = "", pen = false;
       s.values.forEach((v, i) => { if (v == null){ pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); pen = true; });
@@ -1670,11 +2054,11 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       if (!has){ tip.hidden = true; xh.setAttribute("visibility", "hidden"); return; }
       xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible");
       tip.textContent = "";
-      const hd = document.createElement("div"); hd.className = "label"; hd.textContent = xLabels[i]; tip.appendChild(hd);
+      const hd = document.createElement("div"); hd.className = "label"; hd.textContent = LT(xLabels[i]); tip.appendChild(hd);
       series.filter(s => s.values[i] != null).sort((a, b) => b.values[i] - a.values[i]).forEach(s => {
         const row = document.createElement("div"); row.className = "tr";
-        const a = document.createElement("span"); const sw = document.createElement("i"); sw.style.background = s.color; a.append(sw, s.label);
-        const b = document.createElement("span"); b.textContent = s.fmt(s.values[i], i);
+        const a = document.createElement("span"); const sw = document.createElement("i"); sw.style.background = s.color; a.append(sw, LT(s.label));
+        const b = document.createElement("span"); b.textContent = LT(s.fmt(s.values[i], i));
         row.append(a, b); tip.appendChild(row);
       });
       tip.hidden = false;
@@ -1781,11 +2165,11 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     if (!state) return;
     const t = $("timer"), bar = $("timebar");
     if (state.phase === "trading"){
-      const left = Math.max(0, state.endsAt - Date.now()), s = Math.ceil(left / 1000);
+      const left = Math.max(0, timeLeft()), s = Math.ceil(left / 1000);
       // countdown beeps in the last 5 seconds, then the time's-up sound
       if (left > 0){ tick.openKey = state.endsAt; if (s <= 5 && s !== tick.beep){ tick.beep = s; SFX.tick(s === 1); } else if (s > 5) tick.beep = null; }
       else if (tick.openKey === state.endsAt && tick.endKey !== state.endsAt){ tick.endKey = state.endsAt; SFX.end(); }
-      t.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      t.textContent = left > 0 || clockSure() ? String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0") : "--:--";
       t.classList.toggle("hurry", left > 0 && left <= 30000);
       bar.style.width = Math.min(100, 100 * left / ((state.tradeSeconds || 300) * 1000)) + "%";
       if (left <= 0 && isHost && !busy) hostUpdate({phase: "locked"}, "Time's up. Trading closed.");
@@ -1797,36 +2181,36 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 
   /* ---------- live data ---------- */
   function subscribe(){
-    unsubs.forEach(u => u()); unsubs = [];
+    unsubs.forEach(u => u()); unsubs = []; if (stopList) stopList();
+    stopList = null; listAll = null; listOld = false; gaps = []; steady = false; good = null;
     let lastSnap = null;
-    unsubs.push(gameRef().onSnapshot(s => {
-      if (!s.exists){ showNotice("That game no longer exists."); leave(); return; }
+    unsubs.push(gameRef().onSnapshot({includeMetadataChanges: true}, s => {
+      online(!s.metadata.fromCache);
+      if (!s.exists){ if (s.metadata.fromCache) return; showNotice("That game no longer exists."); leave(); return; }
       const d = s.data(), old = lastSnap; lastSnap = d;
       isHost = d.hostUid === uid;
       state = {...d};
       applySecurities(d.securities);
       state = {...d, prices: {...startPrices, ...(d.prices || {})}, prev: {...startPrices, ...(d.prev || {})}};
+      setClock(old); steady = !s.metadata.fromCache;
+      if (!old || old.round !== d.round) roundAt = Date.now();
+      watchPlayers();
       const pseq = d.podium && d.podium.seq, oseq = old && old.podium && old.podium.seq;
       if (d.phase !== "final"){ podiumShown = false; closePodium(); }
       else if (pseq && !old) podiumShown = true; // opened the page after the podium was already revealed
       showGame(); render();
-      if (old && d.phase === "final" && pseq && pseq !== oseq) playPodium();
+      if (old && d.phase === "final" && pseq && pseq !== oseq) freshList(() => { if (state && state.phase === "final") playPodium(); });
       if (old){
         const N = totalRounds();
+        if (d.phase !== old.phase) why();
         if (d.phase === "trading" && old.phase !== "trading"){ toast("TRADING OPEN", rOf(Math.min(d.round + 1, N), N) + ". The clock is running!"); SFX.start(); }
         else if (d.phase === "revealed" && d.round > old.round){ toast(periods() ? rlabel(d.round).toUpperCase() : "YEAR " + d.round, "Results are in. Check the News tab for every story."); SFX.reveal(); }
-        if (old.phase === "trading" && d.phase === "locked" && old.endsAt > Date.now() + 400 && tick.endKey !== old.endsAt){ tick.endKey = old.endsAt; SFX.end(); }
+        if (old.phase === "trading" && d.phase === "locked" && old.endsAt + (isHost ? 0 : gap) > Date.now() + 400 && tick.endKey !== old.endsAt){ tick.endKey = old.endsAt; SFX.end(); }
         const os = {taxes: true, shorting: true, ...(old.settings || {})}, ns = settings();
         if (!isHost && os.taxes !== ns.taxes) toast("RULE CHANGE", ns.taxes ? "Taxes are now on." : "Taxes are now off.");
         if (!isHost && os.shorting !== ns.shorting) toast("RULE CHANGE", ns.shorting ? "Short selling is now allowed." : "Short selling is now off.");
       }
     }, () => showNotice("Lost the connection to the game. Reload the page to reconnect.")));
-    unsubs.push(gameRef().collection("players").onSnapshot(q => {
-      players = q.docs.map(d => ({id: d.id, ...d.data(), pos: {...(d.data().pos || {})}}));
-      const mine = players.find(p => p.id === uid);
-      if (!busy) me = mine || null;
-      render();
-    }));
     let firstNews = true;
     unsubs.push(gameRef().collection("revealed").onSnapshot(q => {
       revealed = {};
@@ -1838,7 +2222,61 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }));
   }
 
+  /* Who is here and what they hold. Firebase counts every document that every phone reads, and with everybody listening to
+     everybody one trade is read by the whole class. Only the host's screen needs each trade as it happens. The others get the
+     list live in the lobby; after that they listen to their own account, and fetch the list again when trading closes and for
+     the podium. (A trade doesn't change what an account is worth, so the standings only move with the prices.) */
+  let listAll = null, stopList = null, listOld = false, asking = false; // listOld: others may have traded since we got the list
+  function gotList(q){ players = q.docs.map(readPlayer); listOld = !listAll && !!state && state.phase === "trading"; mine(); checkAccounts(); }
+  function mine(){ if (!busy) me = players.find(p => p.id === uid) || null; render(); }
+  function freshList(then){
+    if (listAll) return then && then();
+    const c = code; let told = false; asking = true;
+    const tell = () => { if (told || c !== code) return; told = true; if (then){ listOld = false; render(); then(); } };
+    gameRef().collection("players").get({source: "server"}).then(q => { asking = false; if (c === code && !listAll) gotList(q); tell(); }, () => { asking = false; tell(); });
+    if (then) setTimeout(tell, 4000); // no signal: with what we have
+  }
+  function watchPlayers(){
+    const all = isHost || state.phase === "lobby", ref = gameRef().collection("players");
+    if (all !== listAll){
+      const first = listAll === null; listAll = all; if (stopList) stopList();
+      if (all) stopList = ref.onSnapshot(gotList);
+      else {
+        stopList = ref.doc(uid).onSnapshot(d => {
+          if (!d.exists) return;
+          const p = readPlayer(d); players = players.some(x => x.id === uid) ? players.map(x => x.id === uid ? p : x) : players.concat(p); mine();
+        });
+        if (first) freshList();
+      }
+    }
+    if (all) return;
+    if (state.phase === "trading") listOld = true;
+    else if (listOld && !asking && state.phase !== "final") freshList();
+  }
+  /* The host's screen keeps the accounts right. Trading never makes an account worth more at the prices it is done at, so one
+     that has grown some other way is put back to what it was at its last trade. (A trade from just before a reveal can come in
+     after it: for 20 seconds the prices from before count too.) */
+  let good = null, roundAt = 0, checkT = 0;
+  function checkAccounts(act){
+    if (!isHost || !state || !players.length) return;
+    const P = state.prices, before = Date.now() - roundAt < 20000 ? state.prev : P, first = !good && state.round > 0, start = {cash: START_CASH, pos: {}};
+    const worth = (a, prices) => equityOf(a.cash, posOf(a), prices);
+    if (!good) good = new Map();
+    for (const p of players){
+      const a = (state.phase !== "lobby" && good.get(p.id)) || start;
+      if (first || (p.cash > -1 && [P, before].some(x => worth(p, x) <= worth(a, x) + 1))) good.set(p.id, p);
+      else if (act !== true){ if (!checkT) checkT = setTimeout(() => { checkT = 0; checkAccounts(true); }, 1500); } // look again: the prices may be on their way
+      else {
+        const b = a === start ? {} : a;
+        gameRef().collection("players").doc(p.id).set({name: p.name, cash: a.cash, pos: a.pos || {}, lots: b.lots || cloneLots(b), lossBank: b.lossBank || 0, taxPaid: b.taxPaid || 0, trades: b.trades || 0, joinedAt: p.joinedAt || Date.now(), updatedAt: Date.now()}).catch(() => {});
+        say("hostMsg", p.name + "'s account was put back to their last trade.");
+      }
+    }
+  }
+
   function leave(){
+    if (window.NetKeep) NetKeep.quiet();
+    if (stopList) stopList(); stopList = null; listAll = null; listOld = false; good = null;
     unsubs.forEach(u => u()); unsubs = [];
     code = null; state = null; me = null; players = []; revealed = {}; isHost = false; revealMeta = null;
     applySecurities(null);
@@ -1853,15 +2291,16 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     ev.preventDefault();
     const c = $("joinCode").value.trim().toUpperCase(), name = $("joinName").value.trim().slice(0, 28);
     if (!c || !name) return;
+    if (!uid){ say("joinMsg", NOT_YET, "err"); return; }
     say("joinMsg", "Joining…");
     try {
       const g = await fs.collection("games").doc(c).get();
       if (!g.exists){ say("joinMsg", "No game has that code. Check it with your host.", "err"); return; }
+      if (g.data().kind){ say("joinMsg", "That code is for another game, " + (g.data().kind === "math" ? "Boxed" : "Trivium") + ". Open that one to join.", "err"); return; }
       const pref = fs.collection("games").doc(c).collection("players").doc(uid);
       const existing = await pref.get();
       if (!existing.exists) await pref.set({name, cash: START_CASH, pos: {}, lots: {}, lossBank: 0, taxPaid: 0, trades: 0, joinedAt: Date.now()});
-      code = c; store.set("hce.code", c); say("joinMsg", "");
-      subscribe();
+      say("joinMsg", ""); enter(c);
     } catch (e){ say("joinMsg", "Couldn't join. Check your internet connection and try again.", "err"); }
   });
 
@@ -1896,6 +2335,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
         if (!ok) throw new Error("securities");
       }
     } catch (e){ say("hostFormMsg", "That file isn't a valid rounds.json. Use the rounds.json that came with the game.", "err"); return; }
+    if (!uid){ say("hostFormMsg", NOT_YET, "err"); return; }
     say("hostFormMsg", "Creating game…");
     try {
       let c = newCode();
@@ -1912,38 +2352,38 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       rounds.forEach((r, i) => batch.set(ref.collection("secret").doc("r" + (i + 1)), {n: i + 1, title: r.title, macro: r.macro, moves: r.moves, prices: r.prices, stats: r.stats || null, order: r.order || null, briefing: r.briefing || null}));
       if (data.reveal) batch.set(ref.collection("secret").doc("meta"), data.reveal);
       await batch.commit();
-      code = c; store.set("hce.code", c); say("hostFormMsg", "");
-      subscribe();
+      say("hostFormMsg", ""); enter(c);
     } catch (e){ say("hostFormMsg", "Couldn't create the game. Check that the Firestore rules from firestore.rules are published.", "err"); }
   });
 
   /* ---------- trading ---------- */
   async function trade(t, side, btn){
     if (!me || !code) return;
+    const no = text => { say("tradeMsg", text, "err"); why(btn, text); };
     const qty = Math.floor(Number($("qty").value));
-    if (!(qty >= 1)){ say("tradeMsg", "Enter a whole number of shares, 1 or more.", "err"); return; }
-    if (!tradingOpen()){ say("tradeMsg", "Trading is closed. Wait for the host to open the next round.", "err"); return; }
+    if (!(qty >= 1)){ no("Enter a whole number of shares, 1 or more."); return; }
+    if (!tradingOpen()){ no("Trading is closed. Wait for the host to open the next round."); return; }
     const p = state.prices[t];
-    if (preIPO(t)){ say("tradeMsg", labelOf(t) + " isn't public yet. It lists in " + rn(secOf(t).ipo) + ".", "err"); return; }
-    if (!(p > 0)){ say("tradeMsg", labelOf(t) + " is bankrupt and can't be traded.", "err"); return; }
+    if (preIPO(t)){ no(labelOf(t) + " isn't public yet. It lists in " + rn(secOf(t).ipo) + "."); return; }
+    if (!(p > 0)){ no(labelOf(t) + " is bankrupt and can't be traded."); return; }
     const mePos = posOf(me), held = mePos[t] || 0;
     if (side === "sell" && !shortingOn() && qty > Math.max(0, held)){
-      say("tradeMsg", held > 0 ? "Short selling is off in this game. You can sell up to the " + held + " shares of " + labelOf(t) + " you own." : "Short selling is off in this game, so you can only sell shares you own.", "err"); return;
+      no(held > 0 ? "Short selling is off in this game. You can sell up to the " + held + " shares of " + labelOf(t) + " you own." : "Short selling is off in this game, so you can only sell shares you own."); return;
     }
     const res = applyTrade(me, t, side, qty, p);
     const next = res.pos[t] || 0;
     const eq = equityOf(me.cash, mePos, state.prices);
-    if (res.cash < -0.005){ say("tradeMsg", "Not enough cash. You can buy up to " + Math.floor(me.cash / p) + " shares of " + labelOf(t) + ".", "err"); return; }
+    if (res.cash < -0.005){ no("Not enough cash. You can buy up to " + Math.floor(me.cash / p) + " shares of " + labelOf(t) + "."); return; }
     if (shortExposure(res.pos, state.prices) > eq + 0.005){
       const room = Math.max(0, held) + Math.max(0, Math.floor((eq - shortExposure(mePos, state.prices)) / p));
-      say("tradeMsg", "That short is too big for your account. You can sell up to " + room + " shares of " + labelOf(t) + ".", "err"); return;
+      no("That short is too big for your account. You can sell up to " + room + " shares of " + labelOf(t) + "."); return;
     }
-    busy = true; render();
-    const body = {name: me.name, cash: res.cash, pos: res.pos, lots: res.lots, lossBank: res.lossBank, taxPaid: r2((me.taxPaid || 0) + res.tax),
+    busy = true; why(); render();
+    const round = state.round, body = {name: me.name, cash: res.cash, pos: res.pos, lots: res.lots, lossBank: res.lossBank, taxPaid: r2((me.taxPaid || 0) + res.tax),
       trades: (me.trades || 0) + 1, joinedAt: me.joinedAt || Date.now(), updatedAt: Date.now()};
     try {
-      await gameRef().collection("players").doc(uid).set(body);
-      me = {...body, id: uid};
+      await sent(saveTrade(body, round));
+      players = players.map(p => p.id === uid ? {...body, id: uid} : p);
       const verb = side === "buy" ? (held < 0 ? "Covered" : "Bought") : (held > 0 && next >= 0 ? "Sold" : "Shorted");
       let extra = "";
       if (res.tax > 0) extra = " Gain " + money(res.gain) + ", tax paid " + money(res.tax) + ".";
@@ -1952,17 +2392,33 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
       say("tradeMsg", verb + " " + qty + " " + labelOf(t) + " at $" + p.toFixed(2) + "." + extra, "ok");
       tradeFx(btn, verb + " " + qty + " " + labelOf(t), side === "buy" ? "buy" : "sell", $("row-" + t));
       if (side === "buy") SFX.buy(); else SFX.sell();
-    } catch (e){ say("tradeMsg", "The trade didn't go through. Check your connection and try again.", "err"); }
-    finally { busy = false; render(); }
+    } catch (e){ no(e === LATE ? "Trading closed before your trade got there, so it didn't count." : "The trade didn't go through. Check your connection and try again."); }
+    finally { busy = false; mine(); }
+  }
+  // A trade counts only while the round it was made in is still trading. It used to wait for a connection and go in whenever that
+  // came back, at the old price. (If the database won't check the round for us, it is saved the way it was before.)
+  const LATE = {}; let plain = false;
+  async function saveTrade(body, round){
+    const ref = gameRef().collection("players").doc(uid);
+    if (!plain) try {
+      return await fs.runTransaction(async tx => {
+        const g = (await tx.get(gameRef())).data();
+        if (!g || g.phase !== "trading" || g.round !== round) throw LATE;
+        tx.set(ref, body);
+      });
+    } catch (e){ if (e === LATE || e.code !== "permission-denied") throw e; plain = true; }
+    return ref.set(body);
   }
   $("qty").addEventListener("input", render);
 
   /* ---------- host actions ---------- */
   async function hostUpdate(patch, doneText){
     busy = true; renderHost();
-    try { await gameRef().update(patch); state = {...state, ...patch}; if (doneText) say("hostMsg", doneText, "ok"); }
+    let ok = false;
+    try { await sent(gameRef().update(patch)); ok = true; state = {...state, ...patch}; if (doneText) say("hostMsg", doneText, "ok"); }
     catch (e){ say("hostMsg", "That didn't save. Check your connection and try again.", "err"); }
     finally { busy = false; render(); }
+    return ok;
   }
   $("durSel").addEventListener("change", () => hostUpdate({tradeSeconds: Number($("durSel").value)}, "Trading window updated."));
   $("openBtn").addEventListener("click", async () => {
@@ -1971,7 +2427,9 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     if (!briefing){
       try { const snap = await gameRef().collection("secret").doc("r" + n).get(); const b = snap.exists && snap.data().briefing; if (b) briefing = {n, ...b}; } catch (e){}
     }
-    hostUpdate({phase: "trading", tradeSeconds: sec, endsAt: Date.now() + sec * 1000, briefing: briefing || null}, rn(n) + " trading is open.");
+    const at = Date.now(), ok = await hostUpdate({phase: "trading", tradeSeconds: sec, endsAt: at + sec * 1000, briefing: briefing || null}, rn(n) + " trading is open.");
+    // no signal when it was pressed: trading opened only now, and everyone gets the full time
+    if (ok && Date.now() - at > 2500 && state && state.phase === "trading") hostUpdate({endsAt: Date.now() + sec * 1000});
   });
   $("podiumBtn").addEventListener("click", () => {
     ctx(); // unlock sound on the projector laptop
@@ -2007,7 +2465,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   });
   $("resetBtn").addEventListener("click", async () => {
     if (!resetArmed){ resetArmed = true; renderHost(); setTimeout(() => { resetArmed = false; renderHost(); }, 5000); return; }
-    resetArmed = false; busy = true; renderHost();
+    resetArmed = false; busy = true; good = null; renderHost();
     try {
       const batch = fs.batch();
       for (let n = 1; n <= totalRounds(); n++) batch.delete(gameRef().collection("revealed").doc("r" + n));
@@ -2021,33 +2479,61 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   });
 
   /* ---------- boot ---------- */
-  showNotice("Connecting…");
-  auth.onAuthStateChanged(async u => {
-    if (!u) return;
-    uid = u.uid; showNotice("");
-    if (window.HCEDaily && window.HCEDaily.isOpen()){ showLanding(); return; } // playing the daily; stay there
-    const saved = store.get("hce.code");
-    if (saved){
-      try {
-        const g = await fs.collection("games").doc(saved).get();
-        if (g.exists){ code = saved; subscribe(); return; }
-      } catch (e){}
-      store.del("hce.code");
-    }
-    showLanding();
-  });
-  // School Wi-Fi drops the first try now and then, so keep trying quietly. (If it never works for anyone, check that
-  // Anonymous sign-in is on in Firebase: Security → Authentication → Sign-in method.)
-  let tries = 0, again = 0;
-  function signIn(){
-    clearTimeout(again); if (uid) return;
-    auth.signInAnonymously().catch(() => {
-      showNotice("Can't reach the game right now. Check your internet connection; if you're on a school or work network it may be blocking the game, so try another one. This page keeps trying by itself.");
-      again = setTimeout(signIn, Math.min(60, 5 * 2 ** tries++) * 1000);
-    });
+  // The start screen waits for the sign-in, so a player who is in a class game goes straight back to it. When the class games can't be
+  // reached it opens anyway, with the reason above it: the Daily Challenge works without them.
+  const onDaily = () => !!window.HCEDaily && window.HCEDaily.isOpen();
+  function cantReach(text){
+    apart = text;
+    if (onDaily()) return; // no word about class games over the Daily; showMenu says it afterwards
+    showNotice(text);
+    if (!code && $("landing").hidden) showLanding();
   }
-  addEventListener("online", signIn);
-  signIn();
+  function enter(c){ code = c; store.set("hce.code", c); apart = ""; showNotice(""); subscribe(); }
+  // Back into the class game this player was in: once signed in, and again when the Daily closes. Not once they have started on Join or Host.
+  let looking = false, choosing = false, looks = 0, lookAgain = 0;
+  ["joinForm", "hostForm"].forEach(f => ["input", "submit"].forEach(e => $(f).addEventListener(e, () => { choosing = true; })));
+  async function resume(){
+    const saved = store.get("hce.code");
+    clearTimeout(lookAgain);
+    if (!uid || !saved || code || looking || choosing) return;
+    looking = true;
+    let g = null; try { g = await fs.collection("games").doc(saved).get(); } catch (e){}
+    looking = false; apart = "";
+    if (code || onDaily()) return; // the code is kept: closing the Daily looks again
+    showNotice("");
+    if (g && g.exists && !choosing){ enter(saved); return; }
+    if ($("landing").hidden) showLanding();
+    if (g && !g.exists) store.del("hce.code");
+    else if (!g && !choosing){
+      showNotice("Couldn't get back into your class game " + saved + ". Check your internet connection. This page keeps trying by itself.");
+      lookAgain = setTimeout(resume, Math.min(60, 5 * 2 ** looks++) * 1000);
+    }
+  }
+  if (!linked) cantReach(setUp ? "The class games didn't load, so you can't join or host one right now. The Daily Challenge still works. If you're on a school or work network it may be blocking them: try another one, then reload this page."
+    : "Setup isn't finished: paste your Firebase settings into FIREBASE_CONFIG near the top of index.html. See README.md for the steps. The Daily Challenge works without them.");
+  else {
+    showNotice("Connecting…");
+    setTimeout(() => { if (!apart && (!uid || looking)) cantReach("Still connecting to the class games. You can play the Daily Challenge while you wait."); }, 3000);
+    auth.onAuthStateChanged(u => {
+      if (!u) return;
+      uid = u.uid; apart = ""; showNotice("");
+      if (code || onDaily()) return; // playing already; stay there
+      if (store.get("hce.code") && !choosing) resume(); else if ($("landing").hidden) showLanding();
+    });
+    // School Wi-Fi drops the first try now and then, so keep trying quietly. (If it never works for anyone, check that
+    // Anonymous sign-in is on in Firebase: Security → Authentication → Sign-in method.)
+    let tries = 0, again = 0;
+    const signIn = () => {
+      clearTimeout(again); if (uid) return;
+      auth.signInAnonymously().catch(() => {
+        if (uid) return; // a later try got through first
+        cantReach("Can't reach the class games right now, so you can't join or host one yet. The Daily Challenge still works. Check your internet connection; if you're on a school or work network it may be blocking them, so try another one. This page keeps trying by itself.");
+        again = setTimeout(signIn, Math.min(60, 5 * 2 ** tries++) * 1000);
+      });
+    };
+    addEventListener("online", () => { signIn(); resume(); });
+    signIn();
+  }
 })();
 </script>
 <script src="daily.js"></script>

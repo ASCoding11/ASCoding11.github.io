@@ -35,6 +35,14 @@ Ankle
 Ribs
 Fur
 --- 30
+Skin
+Jaw
+Lungs
+Brain
+Bones
+Muscles
+Thigh
+Face
 
 [gem]
 Withers
@@ -45,3 +53,204 @@ Pastern
 Hock
 Flank
 Coronet
+
+[add]
+Abdomen
+Arm|upper arm
+Stomach
+Esophagus|oesophagus|gullet
+Larynx|voice box
+Pharynx
+Aorta
+Jugular vein|jugular
+Jugular groove
+Carotid artery
+Veins
+Arteries
+Blood
+Bladder
+Colon|large colon
+Small colon
+Small intestine
+Large intestine
+Rectum
+Pancreas
+Diaphragm
+Thyroid gland
+Adrenal glands
+Ovaries
+Uterus|womb
+Sheath
+Hamstring
+Gluteal muscles|glutes
+Trapezius
+Latissimus dorsi
+Brachiocephalic muscle|brachiocephalicus
+Longissimus dorsi
+Pectoral muscles|pecs
+Deltoid
+Triceps
+Biceps
+Masseter
+Superficial digital flexor tendon
+Deep digital flexor tendon
+Suspensory ligament
+Check ligament
+Nuchal ligament
+Achilles tendon
+Sesamoid bones|sesamoids
+Long pastern bone
+Short pastern bone
+Carpus|wrist
+Tarsus
+Metacarpal
+Metatarsal
+Ulna
+Fibula
+Patella|kneecap
+Calcaneus|heel bone
+Point of buttock
+Point of hip
+Point of elbow
+Ilium
+Ischium
+Pubis
+Sacrum
+Cervical vertebrae
+Thoracic vertebrae
+Lumbar vertebrae
+Atlas
+Axis
+Mandible|lower jaw
+Maxilla|upper jaw
+Nasal bone
+Eye socket|orbit
+Hyoid bone
+Rib cage
+Hoof horn
+Periople
+Laminae|lamellae
+Digital cushion
+Lateral cartilages|collateral cartilages
+Corium
+Coffin joint
+Fetlock joint
+Hock joint
+Stifle joint
+Hip joint
+Shoulder joint
+Sacroiliac joint
+Premolars
+Cheek teeth
+Tushes|tush
+Milk teeth|baby teeth
+Galvayne's groove|galvaynes groove
+Iris
+Pupil
+Cornea
+Retina
+Lens
+Third eyelid
+Tear ducts
+Sclera
+Ear canal
+Eardrum
+Guttural pouch
+Nasal passages
+False nostril
+Sinuses
+Soft palate
+Hard palate
+Epiglottis
+Bars of the mouth
+Upper lip
+Lower lip
+Tail head
+Snip
+Stripe
+Bald face
+Dorsal stripe
+Dapples
+Whorl|cowlick
+Forehand
+Rump
+Haunches
+Quarters
+Breast
+Brisket
+Groin
+Navel|belly button
+Coupling
+Hip bone
+Second thigh
+Armpit
+Flexor tendons
+Extensor tendons
+Lymph nodes
+Salivary glands
+Parotid gland
+Pituitary gland
+Spinal cord
+Nerves
+Bone marrow
+Cartilage
+Sweat glands
+Hindgut
+Duodenum
+Jejunum
+Ileum
+Jowl
+Temple
+Nape
+Heart girth
+Fetlock hair|fetlock feathers
+Tail hair
+Muzzle whiskers
+Joints
+Eyebrows
+Forelegs
+Hind feet|hind hoof|hind hooves|back hooves
+Front feet|front hoof|front hooves
+Collateral grooves
+Central sulcus
+Seat of corn
+Hoof quarters
+Teeth|tooth
+Cannon bone|shin|shin bone|lower leg|cannon
+Udder|teats
+Bridge of the nose|bridge of nose|nose bridge
+Underbelly|underline
+Butt|bottom|backside|behind|rear|rear end|bum
+Coffin bone|pedal bone
+Windpipe|trachea
+Canine teeth|canine
+Wolf teeth|wolf tooth
+Flank|side|sides
+Heel bulb|bulb
+Belly|tummy
+Forelock|fringe|bangs
+Mane|horse hair|main|mane hair|neck hair|horse mane
+Nostrils|nose hole|nose holes
+Hoof|hove
+Tail|horse tail|pony tail|ponytail
+Eyelashes|lashes
+Eyes|eyeball
+Intestines|bowels|guts
+Tongue|toung
+Whiskers|mustache|beard
+Feathers|leg hair|feathered feet
+Bars|hoof bars
+Coronet|coronary band
+Skeleton
+Cheekbone|cheek bone
+Torso|body
+Mane|maine
+Tail|tale
+Head|hed
+Mouth|mouf
+Neck|nek
+Hair|hare
+Heart|hart
+Belly|bely
+Knee|nee
+Brain|brane

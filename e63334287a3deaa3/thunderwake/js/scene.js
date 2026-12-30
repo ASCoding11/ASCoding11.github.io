@@ -1,7 +1,8 @@
 /*
  * What a chapter is told with (more of TW.Kit): pictures, poses, people who come along, chains, a wall of sea, save points.
  *
- *   K.scene(true) .. K.scene(false)      the story has the picture: bars, no HUD, foes hold still. Holding {jump} skips through it
+ *   K.scene(true, id) .. K.scene(false)  the story has the picture: bars, no HUD, foes hold still. {jump} skips it: a slide says what matters
+ *                                        (js/recaps.js, by id), the world waits while it is read, and the rest of the scene runs behind it
  *   K.shot([x,y,z], [x,y,z], fov, { to: [x,y,z], at: [x,y,z], t: seconds, ease, cutOut })   a camera, which may travel. Points may be functions
  *   K.pose(man, 'sit', w)  K.poseOff(man)        a held pose for anybody who is not the hero (js/poses.js)
  *   K.along(man, { near, fight })                they keep up with the hero, watch what the hero watches, and hit what comes too close
@@ -16,13 +17,29 @@
   function pt(p) { return typeof p === 'function' ? p() : Array.isArray(p) ? new V3(p[0], p[1], p[2]) : p; }
 
   // ------------------------------------------------------------------ the story has the picture
-  K.scene = function (on) { var P = G.player; if (P && on) { P.stopAll(); P.vel.set(0, 0, 0); } G.cine = !!on; G.skipT = 0; if (!on) { G.skipping = false; TW.Cam.cine = null; } TW.Hud.bars(!!on); };
+  var live = false, tag = null, seen = 0, was = true;   // a scene is on · its recap · how long it has been on · {jump} was already held
+  K.scene = function (on, id) {
+    var P = G.player; if (P && on) { P.stopAll(); P.vel.set(0, 0, 0); } G.cine = !!on; if (on) { if (!live) { seen = 0; was = true; } tag = id || null; } live = !!on;
+    if (!on) { if (G.skipping) { TW.hush(); TW.Cam.trauma = 0; G.slowT = 0; } unslide(); TW.Cam.cine = null; } TW.Hud.bars(!!on);
+  };
+  function unslide() { G.skipping = false; if (G.slide) { G.slide = null; TW.Hud.slide(null); } }
+  // a scene can be skipped once it has been on for a moment (a jump that was under way when it began is not a wish to skip), and not while it asks something
+  K.canSkip = function () { return live && G.cine && !G.noSkip && !G.skipping && !G.slide && !K.choice && seen > .6; };
+  K.skip = function () {
+    var r = (TW.RECAPS || {})[tag]; TW.hush(); if (!r) { G.skipping = true; return; }
+    var n = 0; for (var i = 1; i < r.length; i++) n += TW.T(r[i]).length; G.slide = { t: 0, hold: true, len: 3.5 + n * .06 }; TW.Hud.slide(r, G.slide.len); if (TW.Audio) TW.Audio.play('uiTick');
+  };
   K.shot = function (pos, at, fov, o) {
     o = o || {}; var t0 = G.time, a = pt(pos), b = o.to ? pt(o.to) : null, c = o.at ? pt(o.at) : null, p = new V3(), q = new V3(), D = o.t || 6, k = function () { var u = M.sat((G.time - t0) / D); return o.line ? u : M.smooth(u); };
     return TW.Cam.cine = { cut: o.ease ? 0 : 1, ease: o.ease, cutOut: o.cutOut, fov: fov || 45, roll: o.roll || 0, pos: function () { if (typeof pos === 'function') p.copy(pos()); else p.copy(a); if (b) p.lerp(b, k()); return p; }, at: function () { q.copy(typeof at === 'function' ? at() : pt(at)); if (c) q.lerp(c, k()); return q; } };
   };
-  // holding jump (or the strike button on a phone) runs through a scene
-  TW.on('drawn', function (real) { if (!G.cine || G.paused || !G.running || G.noSkip) { G.skipT = 0; return; } if (TW.In.down('jump') || TW.In.down('use')) { G.skipT = (G.skipT || 0) + real; if (G.skipT > .7 && !G.skipping) { G.skipping = true; TW.hush(); } } else G.skipT = 0; });
+  // one press skips, the next one goes on (or time does: nobody gets stuck on a slide). G.slide.hold is the world standing still (js/main.js)
+  TW.on('drawn', function (real) {
+    if (G.paused || !G.running) { was = true; return; } var d = TW.In.down('jump') || TW.In.down('use'), hit = d && !was, s = G.slide; was = d; if (live) seen += real;
+    if (s) { if (s.hold) { s.t += real; if (hit && s.t > .4 || s.t > s.len) { s.hold = false; G.skipping = true; TW.Hud.slideOff(); } } }
+    else if (hit && K.canSkip()) K.skip();
+    TW.Hud.skipHint(K.canSkip());
+  });
   K.save = function (i) { TW.Menu.checkpoint(i); };
 
   // ------------------------------------------------------------------ poses for everybody else
@@ -83,7 +100,27 @@
 
   // ------------------------------------------------------------------ small things
   // where can be walked, again, after something has opened or shut. wade: how deep they will go into the water
-  K.nav = function (wade) { var w = W.water; W.water = TW.Water.level - (wade == null ? .9 : wade); W.buildNav(1); W.water = w; };
+  K.nav = function (wade) { var w = W.water; W.water = TW.Water.level - (wade == null ? .9 : wade); W.buildNav(1); W.water = w; if (K.doors) noNav(K.doors); };
+  // houses that are shut. A doorway is narrower than the squares foes walk by, so whoever stood in one could not be reached: in the long night, which has no
+  // clock, for ever, and in the fights of chapters 1 and 2 he could throw from in there and nobody could come. h: a house (as in tools/world: middle, turn, length,
+  // width), and d: its door (middle, turn), or, with one door in the middle of its left side, only out: from the line of the wall to the middle of its thickness
+  var HOUSES = [{ x: -17, z: -3, yaw: .3, l: 11, w: 5, d: [-14.57, -3.75, .30] }, { x: 18, z: -16, yaw: -1.2, l: 9, w: 4.6, d: [16.23, -17.81, -1.15] }];
+  K.shut = function (houses, root) {
+    var p = TW.Props.make('plank'), src = null, ms = [], d6 = new T.Object3D(), g = new T.Object3D(); p.traverse(function (m) { if (m.isMesh && !src) src = m; }); p.updateMatrixWorld(true);
+    houses.forEach(function (h) {
+      var out = h.w / 2 + h.out, d = h.d || [h.x - Math.cos(h.yaw) * out, h.z + Math.sin(h.yaw) * out, h.yaw], y = W.terrainH(d[0], d[1]), i; W.addBox({ x: d[0], z: d[1], y0: y - 1, y1: y + 2.2, hx: .12, hz: .62, yaw: d[2], mat: 'wood', kind: 'wall' });
+      g.position.set(d[0], y, d[1]); g.rotation.y = d[2]; g.updateMatrix();
+      function board(x, y, z, wide, long, across) { d6.scale.set(wide / .18, 1.6, long / .9); if (across) d6.rotation.set(0, 0, Math.PI / 2); else d6.rotation.set(-Math.PI / 2, 0, Math.PI / 2); d6.position.set(x, y, z); d6.updateMatrix(); ms.push(new T.Matrix4().multiplyMatrices(g.matrix, d6.matrix).multiply(src.matrixWorld)); }
+      for (i = 0; i < 6; i++) board(0, .97, (i - 2.5) * .205, .2, 1.94 - (i % 3) * .015);
+      [-.045, .045].forEach(function (x) { board(x, .42, 0, .15, 1.2, true); board(x, 1.5, 0, .15, 1.2, true); });
+    });
+    var im = new T.InstancedMesh(src.geometry, src.material, ms.length); ms.forEach(function (m, i) { im.setMatrixAt(i, m); }); im.castShadow = im.receiveShadow = true; im.name = 'doors'; im.computeBoundingSphere(); root.add(im); K.doors = houses;
+  };
+  // nobody is put, or walks, under the roof of a house that is shut (after K.nav or W.buildNav)
+  function noNav(houses) { var N = W.nav; houses.forEach(function (h) { var c = Math.cos(h.yaw), s = Math.sin(h.yaw); for (var k = 0; k < N.ok.length; k++) { var x = N.x0 + k % N.nx + .5 - h.x, z = N.z0 + (k / N.nx | 0) + .5 - h.z; if (Math.abs(c * x - s * z) < h.w / 2 + .3 && Math.abs(s * x + c * z) < h.l / 2 + .2) N.ok[k] = 0; } }); }
+  K.yardNav = function (root) { K.shut(HOUSES, root); W.buildNav(1); noNav(HOUSES); };
+  // a boat on land that is no part of the map is as solid as those that are (the view went inside it, and so did he). at: where it lies now; again after it has been moved
+  K.hull = function (m, half, wide) { if (m._hull) m._hull.off = true; var y = W.terrainH(m.position.x, m.position.z); m._hull = W.addBox({ x: m.position.x, z: m.position.z, y0: y - .3, y1: y + .75, hx: wide || .7, hz: half || 2.4, yaw: m.rotation.y, mat: 'wood', kind: 'ship' }); };
   K.bank = function (n) { if (TW.Audio && TW.Audio.bank) TW.Audio.bank(n); };
   K.music = function (n, f) { if (TW.Audio && TW.Audio.music) TW.Audio.music(n, f); };
   // sounds of a place, all the time: K.amb({ amSea: .5, amWind: .3 })
@@ -91,5 +128,5 @@
   // the hint is up until it has been done, and not longer than a while
   K.learn = function (text, ev, sec) { var got = false, off = TW.on(ev, function () { got = true; }); TW.Hud.tip(text, sec || 14, function () { if (got) off(); return got; }); var end = G.time + (sec || 14); return function () { return got || G.time > end; }; };   /* (a lesson never holds the story up: it is let go when its tip is) */
   K.fallow = function (dist) { return function () { return !G.foes.some(function (f) { return f.alive && f.c.distanceTo(G.player.cpos) < dist; }); }; };
-  var r0 = K.reset; K.reset = function () { r0(); chains.slice().forEach(K.unchain); tides.slice().forEach(function (t) { t.dispose(); }); for (var n in amb) amb[n].stop(); amb = {}; K.safe = K.safe2 = K.kept = null; G.skipping = false; };
+  var r0 = K.reset; K.reset = function () { r0(); chains.slice().forEach(K.unchain); tides.slice().forEach(function (t) { t.dispose(); }); for (var n in amb) amb[n].stop(); amb = {}; K.safe = K.safe2 = K.kept = null; live = false; unslide(); };
 })();

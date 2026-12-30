@@ -631,7 +631,7 @@ Khanom jeen
 Khanom jeen nam ya
 Kuay teow reua|Thai boat noodles
 Kuay teow tom yum
-Tom yum noodles
+Tom yum noodles|tom yum
 Yen ta fo
 Guay jub
 Ba mee
@@ -1382,3 +1382,6 @@ Lobster ramen
 Truffle ramen
 Noodle kugel with raisins
 Sweet noodle kugel
+Vermicelli|vermicelli noodles
+Char kway teow|kway teow
+Stir-fry noodles|stir fried noodles

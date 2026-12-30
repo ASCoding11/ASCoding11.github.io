@@ -42,3 +42,122 @@ Murfreesboro
 Broken Arrow
 Rancho Cucamonga
 Cape Coral
+
+[add]
+Augusta
+Macon
+Bend
+Buckeye
+Goodyear
+Carmel
+Fishers
+Conroe
+Edinburg
+Allen
+League City
+New Braunfels
+Sugar Land
+Dearborn
+Hesperia
+Jurupa Valley
+Lee's Summit|lees summit
+Lynn
+Brockton
+Quincy
+Menifee
+Meridian
+Nampa
+Rio Rancho
+St George|saint george
+Sparks
+Spokane Valley
+Vacaville
+Ventura|san buenaventura
+Suffolk
+Federal Way
+Highlands Ranch
+The Woodlands
+Riverview
+Spring Hill
+Lehigh Acres
+Hempstead
+Brookhaven
+Islip
+Oyster Bay
+Woodbridge
+Fort Myers
+Palm Coast
+Georgetown
+Yuma
+Tracy
+Boca Raton|boca
+Clinton
+Avondale
+Toms River
+San Angelo
+Edmond
+Deltona
+Longmont
+Plantation
+Sunrise
+Lexington|lexington fayette
+New York City|the big apple|big apple
+Philadelphia|philly|philidelphia
+San Francisco|san fran|sf|frisco california
+Indianapolis|indy
+Las Vegas|vegas|sin city|vegas nevada
+Los Angeles|los angelos
+Chicago|windy city|chi town|the windy city
+Detroit|motor city
+Atlanta|atl
+Boston|beantown
+New Orleans|nola
+Jacksonville|jax
+Kansas City|kc
+Cincinnati|cincinatti|cincinnatti|cincinati|cincy
+Albuquerque|alberquerque|alburquerque|albequerque|alburqurque|abq
+Oklahoma City|okc
+Salt Lake City|salt lake|slc
+St. Petersburg|st pete
+Tucson|tuscon|tuscan
+Sacramento|sacremento|sacremanto
+Louisville|louisvile|louieville|loiusville
+Springfield|springfeild
+Milwaukee|milwakee|milwalkee|milwaulkee
+Chattanooga|chatanooga|chattanoga
+Huntsville|huntsvile
+Tallahassee|tallahasse|talahassee
+Phoenix|pheonex|phenix
+Bakersfield|bakersfeild
+Honolulu|honalulu
+Anaheim|anahiem
+Baton Rouge|batton rouge|baton rogue
+Spokane|spokan
+Worcester|worchester
+McKinney|mckinny
+Fort Lauderdale|lauderdale
+San Bernardino|san berdoo|san bernadino
+Pittsburgh|pittsburg
+Chicago|shicago
+Houston|huston|hueston
+Phoenix|phoniex
+Las Vegas|las vages
+Austin|ostin
+Detroit|detriod
+Washington, D.C.|district|district of columbia
+Charlotte|charlot|sharlotte
+Tampa|tampa bay|tamp
+Minneapolis|minnesota
+St. Louis|st lewis
+
+[drop]
+lexington fayette
+meads
+klein
+tri cities
+tempe junction
+east chattanooga
+valencia
+east hampton
+north stamford
+north peoria

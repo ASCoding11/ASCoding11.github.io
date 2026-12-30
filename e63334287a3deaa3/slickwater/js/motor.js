@@ -81,15 +81,17 @@
     out.sort(function (a, b) { return a._ear - b._ear; }); if (out.length > MANY) out.length = MANY; return out;
   }
   function pass(ear, evx, evz) {
-    var L = closest(ear, _q), i, j, o, v; M.near = L.length;
-    for (i = others.length - 1; i >= 0; i--) { o = others[i]; if (L.indexOf(o.v) < 0) { o.eng.stop(0.2); if (o.tyre) o.tyre.stop(0.2); if (o.setts) o.setts.stop(0.2); others.splice(i, 1); } }
+    var L = closest(ear, _q), i, j, o, v, wet = RP.Weather && RP.Weather.wet || 0; M.near = L.length;
+    for (i = others.length - 1; i >= 0; i--) { o = others[i]; if (L.indexOf(o.v) < 0) { o.eng.stop(0.2); if (o.tyre) o.tyre.stop(0.2); if (o.setts) o.setts.stop(0.2); if (o.wet) o.wet.stop(0.2); others.splice(i, 1); } }
     for (i = 0; i < L.length; i++) {
       v = L[i]; o = null; for (j = 0; j < others.length; j++) if (others[j].v === v) { o = others[j]; break; }
       if (!o) { var k = M.kind(v), K = KIND[k]; o = { v: v, K: K, n: 0, was: v.v || 0, load: 0.3, eng: A.loop('eng.' + (K.as || k) + '.1', { pos: v.pos, gain: 0, bus: 'cars', ref: 4, roll: 1.15, lp: 2500, rev: 0.12, fade: 0.2 }), tyre: A.loop(v.ty && v.ty.water ? 'wet' : 'tyre', { pos: v.pos, gain: 0, bus: 'cars', ref: 3.5, roll: 1.2, fade: 0.2 }) }; if (!o.eng) return; others.push(o); }
       var sp = Math.abs(v.v || 0), u = sp / ((v.ty && v.ty.top) || 30), G = o.K.gears, q = 0; while (q < G.length - 1 && u > G[q] * 0.7) q++; var r = Math.max(o.K.idle, o.K.red * Math.min(1, u / G[q]) * 0.8), dx = v.pos.x - ear.x, dz = v.pos.z - ear.z, d = Math.hypot(dx, dz) || 1;
       o.load += (((v.v - o.was) * 10 > 0.6 ? 1 : 0.25) - o.load) * 0.25; o.was = v.v; var away = ((Math.sin(v.yaw || 0) * (v.v || 0) - evx) * dx + (Math.cos(v.yaw || 0) * (v.v || 0) - evz) * dz) / d, dop = 343 / Math.max(250, 343 + away);
-      o.eng.at(v.pos.x, v.pos.y + 0.5, v.pos.z); o.eng.rate(Math.min(2.2, Math.max(0.42, r / o.K.at[1])) * dop, 0.12); o.eng.gain(o.K.g * (0.24 + 0.3 * o.load + 0.16 * u), 0.15); o.eng.lp(900 + 2600 * o.load, 0.2); if (o.tyre) { o.tyre.at(v.pos.x, v.pos.y, v.pos.z); o.tyre.gain(Math.min(1.3, sp / 13) * (1 + (RP.Weather && RP.Weather.wet || 0) * 0.5), 0.15); o.tyre.rate((0.8 + u * 0.5) * dop, 0.12); }
+      o.eng.at(v.pos.x, v.pos.y + 0.5, v.pos.z); o.eng.rate(Math.min(2.2, Math.max(0.42, r / o.K.at[1])) * dop, 0.12); o.eng.gain(o.K.g * (0.24 + 0.3 * o.load + 0.16 * u), 0.15); o.eng.lp(900 + 2600 * o.load, 0.2); if (o.tyre) { o.tyre.at(v.pos.x, v.pos.y, v.pos.z); o.tyre.gain(Math.min(1.3, sp / 13) * (1 - wet * 0.3), 0.15); o.tyre.rate((0.8 + u * 0.5) * dop, 0.12); }
       if (!(v.ty && v.ty.water)) { var st = d < 45 && sp > 0.8 && A.stones(v.pos.x, v.pos.z); if (st && !o.setts) o.setts = A.loop('setts', { pos: v.pos, gain: 0, bus: 'cars', ref: 3.5, roll: 1.15, fade: 0.15 }); if (o.setts) { if (!st) { o.setts.stop(0.2); o.setts = null; } else { o.setts.at(v.pos.x, v.pos.y, v.pos.z); o.setts.gain(Math.min(1.1, sp / 9), 0.12); o.setts.rate(Math.max(0.35, Math.min(2.2, sp / 8)) * dop, 0.12); } } }
+      // tyres on a wet road hiss: the sound that says it is raining, even with your back to the traffic
+      if (!(v.ty && v.ty.water)) { var hs = wet > 0.25 && sp > 1.5 && d < 70; if (hs && !o.wet) o.wet = A.loop('wet', { pos: v.pos, gain: 0, bus: 'cars', ref: 4.5, roll: 1.15, fade: 0.25 }); if (o.wet) { if (!hs) { o.wet.stop(0.3); o.wet = null; } else { o.wet.at(v.pos.x, v.pos.y, v.pos.z); o.wet.gain(wet * Math.min(0.75, sp / 16), 0.15); o.wet.rate((0.8 + 0.35 * Math.min(1, sp / 20)) * dop, 0.12); } } }
       if (v.screech && !o.n) { A.play('skid', { pos: v.pos, gain: 0.5, bus: 'cars', ref: 6, len: 0.9 }); o.n = 12; } if (o.n) o.n--;
     }
     // sirens: heard from much further than engines, two at a time
@@ -102,7 +104,7 @@
     }
   }
   var _s = [null, null], ex = 0, ez = 0, has = false;
-  M.stop = function () { stop(); others.forEach(function (o) { o.eng.stop(0.1); if (o.tyre) o.tyre.stop(0.1); if (o.setts) o.setts.stop(0.1); }); sirens.forEach(function (o) { o.l.stop(0.1); }); if (fly) { [fly.near, fly.far, fly.seat, fly.wind].forEach(function (l) { l && l.stop(0.2); }); fly = M.fly = null; } others = []; sirens = []; has = false; };
+  M.stop = function () { stop(); others.forEach(function (o) { o.eng.stop(0.1); if (o.tyre) o.tyre.stop(0.1); if (o.setts) o.setts.stop(0.1); if (o.wet) o.wet.stop(0.1); }); sirens.forEach(function (o) { o.l.stop(0.1); }); if (fly) { [fly.near, fly.far, fly.seat, fly.wind].forEach(function (l) { l && l.stop(0.2); }); fly = M.fly = null; } others = []; sirens = []; has = false; };
   M.tick = function (ear, dt) {                          // every frame; the others ten times a second
     var p = RP.G && RP.G.player, v = p && (p.vehicle || (p.car && p.car.pos ? p.car : null)); if (!pack()) return; if (A.sfxBus.gain) A.sfxBus.gain.value = 0;      // (the old engine in vehicles.js plays into this one: silent once the real ones are here)
     mine(v, dt); rotor(ear, dt, v); tick += dt; if (tick < 0.1) return; var vx = has ? (ear.x - ex) / tick : 0, vz = has ? (ear.z - ez) / tick : 0; if (vx * vx + vz * vz > 6400) vx = vz = 0; ex = ear.x; ez = ear.z; has = true; tick = 0; pass(ear, vx, vz);

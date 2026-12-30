@@ -35,6 +35,14 @@ Zombies
 Haunted Mansion
 Pete's Dragon
 --- 30
+101 dalmatians
+the santa clause
+holes
+the mighty ducks
+cool runnings
+halloweentown
+Moana (2026)
+air bud
 
 [gem]
 Tuck Everlasting
@@ -43,3 +51,357 @@ Tron
 Darby O'Gill and the Little People
 Return to Oz
 Old Yeller
+
+[add]
+Pirates of the Caribbean: Dead Man's Chest|Dead Man's Chest
+Pirates of the Caribbean: At World's End|At World's End
+Pirates of the Caribbean: On Stranger Tides|On Stranger Tides
+Pirates of the Caribbean: Dead Men Tell No Tales|Dead Men Tell No Tales
+Pirates of the Caribbean|Pirates of the Caribbean movie
+National Treasure: Book of Secrets|National Treasure 2|book of secrets
+Maleficent: Mistress of Evil|Maleficent 2
+The Chronicles of Narnia: The Voyage of the Dawn Treader|Voyage of the Dawn Treader|narnia 3|dawn treader|narnia voyage of the dawn treader
+Alice Through the Looking Glass
+Herbie Rides Again
+Herbie Goes Bananas
+The Ugly Dachshund
+The Gnome-Mobile
+The Happiest Millionaire
+The One and Only, Genuine, Original Family Band
+Summer Magic
+In Search of the Castaways
+Big Red
+Moon Pilot
+Bon Voyage!|Bon Voyage
+Son of Flubber
+Toby Tyler
+Kidnapped
+Ten Who Dared
+Third Man on the Mountain
+Johnny Tremain
+Savage Sam
+The Great Locomotive Chase
+Westward Ho
+The Littlest Outlaw
+Davy Crockett and the River Pirates
+Rob Roy, the Highland Rogue|Rob Roy the Highland Rogue
+The Sword and the Rose
+The Story of Robin Hood and His Merrie Men|Story of Robin Hood
+The Three Lives of Thomasina
+The Moon-Spinners|Moon Spinners
+Emil and the Detectives
+Those Calloways
+The Fighting Prince of Donegal
+Follow Me, Boys!|Follow Me Boys
+Monkeys, Go Home!|Monkeys Go Home
+Never a Dull Moment
+The Horse in the Gray Flannel Suit
+The Boatniks
+The Barefoot Executive
+Scandalous John
+Now You See Him, Now You Don't
+Napoleon and Samantha
+The Biscuit Eater
+The World's Greatest Athlete
+Charley and the Angel
+One Little Indian
+The Bears and I
+The Strongest Man in the World
+The Apple Dumpling Gang Rides Again
+One of Our Dinosaurs Is Missing
+Gus
+Treasure of Matecumbe
+No Deposit, No Return|No Deposit No Return
+Candleshoe
+The Littlest Horse Thieves
+Hot Lead and Cold Feet
+The North Avenue Irregulars
+Unidentified Flying Oddball|The Spaceman and King Arthur
+The Watcher in the Woods
+Midnight Madness
+The Last Flight of Noah's Ark
+Condorman
+The Devil and Max Devlin
+Night Crossing
+Tex
+Something Wicked This Way Comes
+Trenchcoat
+The Three Musketeers (1993)|Three Musketeers
+Squanto
+Air Bud: Golden Receiver
+The Santa Clause 3
+Old Dogs
+Timmy Failure
+Clouds
+Safety
+Chip 'n Dale: Rescue Rangers|Chip n Dale Rescue Rangers
+Prom Pact
+World's Best
+Zombies 4: Dawn of the Vampires|Zombies 4
+Under Wraps
+Under Wraps 2
+Zenon: Girl of the 21st Century|Zenon
+Zenon: The Zequel
+Zenon: Z3
+Halloweentown II: Kalabar's Revenge|Halloweentown 2
+Halloweentown High
+Return to Halloweentown
+Motocrossed
+Gotta Kick It Up!
+Double Teamed
+The Luck of the Irish
+Jumping Ship
+Twas the Night
+Read It and Weep
+The Even Stevens Movie
+Right on Track
+You Wish!
+Eddie's Million Dollar Cook-Off
+Stuck in the Suburbs
+Pixel Perfect
+Tiger Cruise
+Now You See It...|Now You See It
+Go Figure
+Twitches
+Twitches Too
+The Cheetah Girls 2
+The Cheetah Girls: One World
+Cow Belles
+Wendy Wu: Homecoming Warrior
+Jump In!|Jump In
+Johnny Kapahala: Back on Board
+Minutemen
+Dadnapped
+Hatching Pete
+Starstruck
+16 Wishes
+Avalon High
+The Boy Who Cried Werewolf
+Frenemies
+Geek Charming
+Girl vs. Monster|Girl vs Monster
+How to Build a Better Boy
+Invisible Sister
+Kim Possible|kim possible live action|kim possible movie|live action kim possible
+Hannah Montana & Miley Cyrus: Best of Both Worlds Concert
+Rip Girls
+Quints
+The Other Me
+Miracle in Lane 2
+Life-Size|Life Size
+Life-Size 2
+Model Behavior
+Genius
+Horse Sense
+Up, Up and Away
+Alley Cats Strike
+The Thirteenth Year
+Don't Look Under the Bed
+Can of Worms
+Phantom of the Megaplex
+The Ultimate Christmas Present
+Mom's Got a Date with a Vampire
+Get a Clue
+A Ring of Endless Light
+The Scream Team
+Full-Court Miracle
+Den Brother
+Wish Upon a Star
+Northern Lights
+Tower of Terror
+Toothless
+Susie Q
+The Paper Brigade
+Spin
+Sneakerella
+Greyfriars Bobby
+Nikki, Wild Dog of the North
+Almost Angels
+The Legend of Lobo
+Miracle of the White Stallions
+The Incredible Journey
+A Tiger Walks
+The Adventures of Bullwhip Griffin
+Lt. Robin Crusoe, U.S.N.|Lt Robin Crusoe USN
+Smith!
+The Wild Country
+The African Lion
+Secrets of Life
+White Wilderness
+Jungle Cat
+Perri
+Seal Island
+Beaver Valley
+Bear Country
+Nature's Half Acre
+Water Birds
+Earth
+Oceans
+African Cats
+Chimpanzee
+Bears
+Monkey Kingdom
+Born in China
+Penguins
+Elephant
+Dolphin Reef
+Polar Bear
+Tiger
+Wings of Life
+You Lucky Dog
+Principal Takes a Holiday
+The Poof Point
+Stepsister from Planet Weird
+Ready to Run
+Hounded
+Jett Jackson: The Movie
+Going to the Mat
+Buffalo Dreams
+Life Is Ruff
+Zapped
+Upside-Down Magic
+Secret Society of Second-Born Royals
+Flash
+Angels in the Endzone
+Angels in the Infield
+The Garbage Picking Field Goal Kicking Philadelphia Phenomenon
+Ruby Bridges
+Rodgers & Hammerstein's Cinderella|Cinderella (1997)|cinderella rodgers and hammerstein|brandy cinderella|cinderella with brandy
+Annie (1999)|annie
+Geppetto
+The Music Man (2003)|the music man|music man
+Eloise at the Plaza
+Eloise at Christmastime
+Child Star: The Shirley Temple Story
+Miracle at Midnight
+The Little Riders
+Tiger Town
+The Christmas Star
+Back Home
+Spooner
+The Richest Cat in the World
+Little Spies
+Double Switch
+Not Quite Human
+Not Quite Human II
+Still Not Quite Human
+Mom for Christmas
+The Thanksgiving Promise
+Bejewelled
+Perfect Harmony
+Sky Trackers
+The Whipping Boy
+Teen Angel
+Polly
+Polly: Comin' Home!
+Earth Star Voyager
+Help Wanted: Kids
+The Ernest Green Story
+On Promised Land
+The Four Diamonds
+Lots of Luck
+Hero in the Family
+The Parent Trap II
+Parent Trap III
+Parent Trap: Hawaiian Honeymoon
+Return of the Shaggy Dog
+Mr. Boogedy
+Bride of Boogedy
+The B.R.A.T. Patrol
+Morning Light
+The Boys: The Sherman Brothers' Story
+Waking Sleeping Beauty
+Song of the South
+So Dear to My Heart
+The Reluctant Dragon
+The Sign of Zorro
+Zorro the Avenger
+The Misadventures of Merlin Jones
+Charlie, the Lonesome Cougar
+The Island at the Top of the World
+Amy (1981)
+That Darn Cat (1997)
+Out of My Mind
+Hamilton
+Howard (2020)
+Elton John: Never Too Late
+Herbie: The Love Bug Returns|The Love Bug (1997)
+Escape to Witch Mountain (1995)
+The Absent-Minded Professor (1988)
+Davy Crockett, Indian Fighter
+Ballerina (1966)
+The Prince and the Pauper (1990)
+Johnny Shiloh
+Gallegher
+The Horsemasters
+Sammy, the Way-Out Seal
+The Scarecrow of Romney Marsh|Dr. Syn, Alias the Scarecrow
+Hans Brinker
+The Waltz King
+The Mooncussers
+The Treasure of San Bosco Reef
+Chester, Yesterday's Horse
+Atta Girl, Kelly!
+The Boy Who Stole the Elephant
+Michael O'Hara the Fourth
+Ride a Northbound Horse
+Bayou Boy
+The Hound That Thought He Was a Raccoon
+Yellowstone Cubs
+Islands of the Sea
+Mysteries of the Deep
+Expedition China
+Moana (2026)|moana|moana live action|live action moana|moana 2026
+Camp Rock 3
+Descendants: Wicked Wonderland|wicked wonderland
+Home Sweet Home Alone
+Alexander and the Terrible, Horrible, No Good, Very Bad Road Trip
+Who Framed Roger Rabbit|roger rabbit|who framed rodger rabbit
+Good Luck Charlie, It's Christmas!|good luck charlie its christmas|good luck charlie christmas movie|good luck charlie
+Bad Hair Day
+The Color of Friendship
+The Slumber Party
+The Naughty Nine
+The Swap
+Santa Buddies
+Space Buddies
+George of the Jungle 2
+Once Upon a Mattress
+The Crimson Wing: Mystery of the Flamingos|the crimson wing
+Pirates of the Caribbean: The Curse of the Black Pearl|curse of the black pearl|the black pearl|pirates of the carribian|pirates of caribbean|jack sparrow movie
+D3 The Mighty Ducks|d3|mighty ducks 3|the mighty ducks 3
+D2 The Mighty Ducks|d2|mighty ducks 2|the mighty ducks 2
+Escape to Witch Mountain|witch mountain
+Herbie Fully Loaded|herbie|herby fully loaded|herbie movie
+Homeward Bound II Lost in San Francisco|homeward bound 2
+Prince of Persia: The Sands of Time|prince of persia|sands of time
+Hannah Montana: The Movie|hannah montana|hannah montana movie|hanna montana the movie
+Jonas Brothers The 3D Concert Experience|jonas brothers concert|jonas brothers movie
+Davy Crockett, King of the Wild Frontier|davy crockett|davey crockett
+The Chronicles of Narnia: The Lion, the Witch and the Wardrobe|chronicles of narnia|the chronicles of narnia|narnia|the lion the witch and the wardrobe|lion witch and wardrobe|narnia 1
+The Chronicles of Narnia Prince Caspian|prince caspian|narnia 2|narnia prince caspian
+The Search for Santa Paws|santa paws
+Cinderella|cinderella 2015|cinderella live action|live action cinderella|sinderella|cinderela live action
+The Little Mermaid|little mermaid live action|the little mermaid 2023|live action little mermaid|the little mermaid live action
+Beauty and the Beast|beauty and the beast 2017|beauty and the beast live action|live action beauty and the beast|buety and the beast
+The Lion King|the lion king 2019|lion king live action|the lion king live action|live action lion king
+Aladdin|aladdin 2019|aladdin live action|live action aladdin|aladin live action
+Mulan|mulan 2020|mulan live action|live action mulan|moolan
+The Jungle Book|the jungle book 2016|jungle book live action|the jungle book live action
+Lilo & Stitch|lilo and stitch live action|lilo and stitch 2025|live action lilo and stitch
+Snow White|snow white 2025|snow white live action|live action snow white
+Dumbo|dumbo 2019|dumbo live action|live action dumbo
+Pinocchio|pinocchio live action|pinnochio|live action pinocchio|pinochio 2022
+Lady and the Tramp|lady and the tramp 2019|lady and the tramp live action
+Alice in Wonderland|alice in wonderland 2010|tim burton alice in wonderland
+Freaky Friday|freaky friday 2003|freaky friday 1976
+The Shaggy Dog|the shaggy dog 2006|the shaggy dog 1959
+The Parent Trap|the parent trap 1961|the parent trap 1998|parent trap lindsay lohan
+High School Musical|hsm
+High School Musical 2|hsm 2|hsm2
+Jungle Cruise|jungle cruz|jungle crews
+Cruella|kruella|cruella de vil
+Teen Beach Movie|teen beach
+Zombies|zombys
+Haunted Mansion|haunted mansion 2023|haunted mansion 2003
+Pete's Dragon|petes dragon 2016

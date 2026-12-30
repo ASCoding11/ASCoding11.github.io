@@ -127,7 +127,7 @@
   function hurt(c, n, o) {
     if (c.state === 'down') { if (c.actor.rag && o.dir) RP.Rag.push(c.actor, o.dir.clone().multiplyScalar(o.force || 1), o.point); return; } c.hp -= n * (o.region === 'torso' && o.bullet ? 0.7 : 1); var by = o.from, d = o.dir;
     if (by === P()) { RP.emit('crime', { kind: o.bullet || o.explosion ? 'shot' : 'assault', pos: c.pos, by: by, victim: c, loud: 20 }); c.sees = true; c.seeT = G.time; X.wild = G.time; if (o.bullet) X.shot = G.time; }
-    if (d) c.actor.flinch(-d.x, -d.z, Math.min(1.2, n / 30)); if (c.hp <= 0 || o.explosion || (o.force || 0) > 3 || c.lad && n > 8) fall(c, d ? d.x * (o.force || 2) : 0, d ? d.z * (o.force || 2) : 0, c.hp <= 0 ? 40 : 2.5); else if (n > 18) { c.hold = 0.5; c.actor.playFull(o.melee ? 'stagger' : 'hit', { fade: 0.05 }); }
+    if (d) c.actor.flinch(-d.x, -d.z, Math.min(1.2, n / 30), o.part || o.region, o.point); if (c.hp <= 0 || o.explosion || (o.force || 0) > 3 || c.lad && n > 8) fall(c, d ? d.x * (o.force || 2) : 0, d ? d.z * (o.force || 2) : 0, c.hp <= 0 ? 40 : 2.5); else if (n > 18) { c.hold = 0.5; c.actor.playFull(o.melee ? 'stagger' : 'hit', { fade: 0.05 }); }
   }
   function fall(c, vx, vz, lie) { if (c.state === 'down') return; if (c.fol) RP.Escape.let(c); if (!c.hp || c.hp < 0) { pts += 0.7; if (X.level) raise(levelOf(pts)); } c.state = 'down'; c.down = true; c.t = 0; c.lie = lie; c.speed = 0; c.actor._vel = new T.Vector3(); draw(c, false); var s = Math.hypot(vx, vz), k = Math.min(1, 7 / Math.max(0.1, s)); RP.Rag.start(c.actor, new T.Vector3(vx * k, 1.3, vz * k), c.actor.chest(new T.Vector3())); RP.Audio.thud(c.pos, 1); }
   function armed() { return X.level >= 3 && (K.weapon || G.time - (X.shot || -99) < 40 || X.level >= 4) || G.time - (X.shot || -99) < 8; }
@@ -149,8 +149,8 @@
       var g2 = Math.hypot(tx - c.pos.x, tz - c.pos.z); want = c.sees && !veh && d < 1.25 || g2 < 0.5 ? 0 : A.run + X.level * 0.08; if (want) walk(c, tx, tz, want, dt); else { c.speed = M.approach(c.speed, 0, 14, dt); turnTo(c, p.pos, dt); }
       if (c.sees && d < 40 && G.time > shoutT) { shoutT = G.time + rnd(6, 10); RP.Audio.bark && RP.Audio.bark(c.pos); RP.emit('sub', RP.t('Officer: ') + RP.t(pick(veh ? STOP : ON)), 2); }
     } else {                                                                   // looking round, each their own way
-      if (!c.look || c.look <= 0 && dist(c.pos, c.goal) < 1.5 || c.pt > 25) { var w = X.where || c.pos, new1 = X.where && c.went !== X.where.t; if (new1) c.went = X.where.t; c.look = rnd(1, 3); c.pt = 0; var q = rnd(0, PI * 2), rr = new1 ? rnd(0, 6) : Math.sqrt(Math.random()) * Math.min(55, X.where ? X.where.r : 30), h = R().near(w.x + Math.sin(q) * rr, w.z + Math.cos(q) * rr, 40)[0]; if (h) R().at(h.e, h.s, (new1 ? h.side > 0 : Math.random() < 0.5) ? h.e.wr + 2 : -h.e.wl - 2, c.goal); }
-      c.pt += dt; if (dist(c.pos, c.goal) > 1.4) walk(c, c.goal.x, c.goal.z, 2.4, dt); else { c.look -= dt; c.speed = M.approach(c.speed, 0, 8, dt); c.yaw += Math.sin(c.t * 1.3) * dt * 1.4; }
+      if (!c.look || c.look <= 0 && dist(c.pos, c.goal) < 1.5 || c.pt > 25) { var w = X.where || c.pos, new1 = X.where && c.went !== X.where.t; if (new1) c.went = X.where.t; c.look = rnd(1, 3); c.pt = 0; var q = rnd(0, PI * 2), rr = new1 ? rnd(0, 6) : Math.sqrt(Math.random()) * Math.min(55, X.where ? X.where.r : 30), h = indoors(c, w, new1) ? null : R().near(w.x + Math.sin(q) * rr, w.z + Math.cos(q) * rr, 40)[0]; if (h) R().at(h.e, h.s, (new1 ? h.side > 0 : Math.random() < 0.5) ? h.e.wr + 2 : -h.e.wl - 2, c.goal); }
+      c.pt += dt; if (dist(c.pos, c.goal) > 1.4) walk(c, c.goal.x, c.goal.z, 2.4, dt, 0, c.gy); else { c.look -= dt; c.speed = M.approach(c.speed, 0, 8, dt); c.yaw += Math.sin(c.t * 1.3) * dt * 1.4; }
     }
   }
   var shoutT = 0, STOP = ['Out of the car!', 'Hands on the wheel!', 'Turn it off, step out!'], ON = ['City Patrol! Stop right there!', 'Hands where I can see them!', 'Stop running!', 'On the ground, now!'];
@@ -158,12 +158,19 @@
   function turnTo(c, o, dt) { c.yaw = M.dampAngle(c.yaw, Math.atan2(o.x - c.pos.x, o.z - c.pos.z), 9, dt); }
   function step(c, dx, dz) { var x = c.pos.x + dx, z = c.pos.z + dz, y = c.pos.y; if (blk(x, z, y) && !blk(c.pos.x, c.pos.z, y)) { if (!blk(x, c.pos.z, y)) z = c.pos.z; else if (!blk(c.pos.x, z, y)) x = c.pos.x; else { c.stuck += 1 / 60; return; } } c.pos.x = x; c.pos.z = z; c.pos.y = M.damp(y, W.ground(x, z, y + 0.6).y, 16, 1 / 60); }
   function blk(x, z, y) { return W.blocked(x, y + 0.45, z, 0.27, 1.1); }
-  function walk(c, tx, tz, sp, dt, face) {
+  // You were last seen in a room: go in and look there, and after that now and then at another place of it. Every third officer stays out on the pavement.
+  function indoors(c, w, first) {
+    c.gy = null; var r = w.y != null && RP.Rooms && RP.Rooms.of ? RP.Rooms.of(w.x, w.z, w.y + 0.5) : null, g = w, k; if (!r || (first ? c.id % 3 === 0 : Math.random() < 0.6)) return false;
+    if (!first) { k = Object.keys(r.points).map(function (n) { return r.points[n]; }).filter(function (q) { return Math.abs(q.y - w.y) < 1; }); if (!k.length) return false; g = pick(k); }
+    if (!W.path(c.pos.x, c.pos.z, g.x, g.z, 2500, c.pos.y, g.y)) return false;
+    c.goal.x = g.x; c.goal.z = g.z; c.gy = g.y; return true;
+  }
+  function walk(c, tx, tz, sp, dt, face, ty) {
     var d = Math.hypot(tx - c.pos.x, tz - c.pos.z), gx = tx, gz = tz; c.rp = (c.rp || 0) - dt;
-    if (d > 2 && W.path && W.nav) { if (c.rp < 0 && pathN < 1) { c.rp = 0.7 + Math.random() * 0.4; pathN++; var free = d < 14 && W.los(c.pos.x, c.pos.y + 0.5, c.pos.z, tx, c.pos.y + 0.5, tz); c.path = free ? null : W.path(c.pos.x, c.pos.z, tx, tz, 2500, c.pos.y); c.pi = 1; } if (c.path && c.pi < c.path.length) { gx = c.path[c.pi].x; gz = c.path[c.pi].z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) < 0.6) { c.pi++; } } }
+    if (d > 2 && W.path && W.nav) { if (c.rp < 0 && pathN < 1) { c.rp = 0.7 + Math.random() * 0.4; pathN++; var free = d < 14 && W.los(c.pos.x, c.pos.y + 0.5, c.pos.z, tx, c.pos.y + 0.5, tz); c.path = free ? null : W.path(c.pos.x, c.pos.z, tx, tz, 2500, c.pos.y, ty); c.pi = 1; } if (c.path && c.pi < c.path.length) { gx = c.path[c.pi].x; gz = c.path[c.pi].z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) < 0.6) { c.pi++; } } }
     var yaw = Math.atan2(gx - c.pos.x, gz - c.pos.z); if ((c.wt = (c.wt || 0) + dt) > 0.8) { if (c.wx != null && c.wt < 1 && Math.hypot(c.pos.x - c.wx, c.pos.z - c.wz) < sp * 0.2) { c.side2 = -(c.side2 || 1); c.dodge = 0.9; c.pins = (c.pins || 0) + 1; } else if (!(c.dodge > 0)) c.pins = 0; c.wt = 0; c.wx = c.pos.x; c.wz = c.pos.z; } if (c.dodge > 0) { c.dodge -= dt; yaw += c.side2 * (c.pins > 2 ? 2.2 : 1.4); }
     for (var i = 0; i < X.cops.length; i++) { var o = X.cops[i]; if (o === c) continue; var ox = c.pos.x - o.pos.x, oz = c.pos.z - o.pos.z, q = ox * ox + oz * oz; if (q < 1.4 && q > 0.001) { q = Math.sqrt(q); step(c, ox / q * (1.2 - q) * dt * 1.5, oz / q * (1.2 - q) * dt * 1.5); } }
-    c.speed = M.approach(c.speed, sp, 9, dt); c.my = yaw; if (face) turnTo(c, face, dt); else c.yaw = M.dampAngle(c.yaw, yaw, 9, dt); var h = face ? yaw : c.yaw; step(c, Math.sin(h) * c.speed * dt, Math.cos(h) * c.speed * dt); if (c.stuck > 1) { c.stuck = 0; c.rp = 0; c.path = null; step(c, rnd(-0.5, 0.5), rnd(-0.5, 0.5)); }
+    c.want = sp; c.speed = M.approach(c.speed, sp, 9, dt); c.my = yaw; if (face) turnTo(c, face, dt); else c.yaw = M.dampAngle(c.yaw, yaw, 9, dt); var h = face ? yaw : c.yaw; step(c, Math.sin(h) * c.speed * dt, Math.cos(h) * c.speed * dt); if (c.stuck > 1) { c.stuck = 0; c.rp = 0; c.path = null; step(c, rnd(-0.5, 0.5), rnd(-0.5, 0.5)); }
   }
   var pathN = 0, _z = new T.Vector3(), _w = new T.Vector3();
   function shoot(c, d) {
@@ -403,7 +410,7 @@
   }
 
   // ------------------------------------------------------------------ arrested
-  var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [700, 2900], [1150, 4700], [900, 5700], [400, -4200]], hold = 0;
+  var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [880, 2860], [1150, 4700], [900, 5700], [400, -4200]], hold = 0;
   // how far somebody is from the doors: beside the middle of a car, but a long truck's are up at its cab
   function atDoor(v, q) { var s = Math.sin(v.yaw), c = Math.cos(v.yaw), dx = q.x - v.pos.x, dz = q.z - v.pos.z, f = dx * s + dz * c, o = dx * c - dz * s, cab = Math.max(0, v.ty.len / 2 - 2); return Math.hypot(o, f - Math.max(0, Math.min(cab, f))); }
   function arrest(dt) {
@@ -422,7 +429,7 @@
     RP.after(1.8, function () {
       var q = P(); if (!q) { busy = false; return; } if (q.vehicle) RP.Vehicles.exit(q); var b = null, bd = 1e9; STATIONS.forEach(function (s) { var d = Math.hypot(s[0] - q.pos.x, s[1] - q.pos.z); if (d < bd) { bd = d; b = s; } }); var s = R().snap(b[0], b[1]) || { x: b[0], z: b[1], yaw: 0 }, o = {}, fine = Math.min(1500, Math.round(RP.Cash.n * 0.15 / 10) * 10); if (s.e) R().at(s.e, s.s, s.e.wr + 1.6, o); else o = s; over(true); q.locked = false;
       var y = RP.part('you', {}); y.kit = { cur: q.cur, inv: {} }; for (var k in q.inv) y.kit.inv[k] = [q.inv[k].mag, q.inv[k].reserve, q.inv[k].mods || 0]; y.armour = 0; if (RP.Clock) RP.Clock.set(RP.Clock.h + 6);
-      RP.Game.go({ x: o.x, z: o.z, y: o.y, yaw: o.yaw }, { fresh: true, then: function () { busy = false; if (fine) RP.Cash.add(-fine, 'fine'); RP.HUD.card('Arrested', 'They let you out in the end', fine ? RP.t('The fine was ${n}', { n: fine }) : '', 5); } });
+      RP.Game.go({ x: o.x, z: o.z, y: o.y, yaw: o.yaw }, { fresh: true, then: function (q) { busy = false; RP.Game.putDown(q, s); if (fine) RP.Cash.add(-fine, 'fine'); RP.HUD.card('Arrested', 'They let you out in the end', fine ? RP.t('The fine was ${n}', { n: fine }) : '', 5); } });
     });
   }
 
@@ -449,7 +456,7 @@
   // up a fire escape after you, and over the roofs: js/escape.js (Action)
   var UP = { walk: walk, draw: draw, shoot: shoot, armed: armed, say: function (s, pos) { say(s, { p: place(pos) }); } };
   function frame(dt, on) {
-    for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i], a = c.actor; if (RP.Rag.atRest(a)) continue; if (!a.rag) { a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw; } if (c.state === 'down' || c.state === 'up') { a.update(dt); continue; } if (c.lad) { a.setUpper(null, 0.2); a.setIdle(null); a.drive({ speed: 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: 0, turnRate: 0 }); a.setAim(0.25, 0); a.weaponAim = 0; a.update(dt); RP.Escape.pose(c, a); continue; } a.setUpper(c.gun ? c.aim ? 'aimPistol' : 'holdPistol' : null, 0.2); a.setIdle(null); a.drive({ speed: c.speed, dir: M.wrap(c.my - c.yaw), strafe: c.aim ? 1 : 0, ready: c.aim ? 1 : 0, stealth: 0, sprint: c.speed > 4.4 && !c.aim ? 1 : 0, turnRate: 0 }); if (c.aim && P()) { var e = a.chest(_z), t = P().pos, py = Math.atan2(t.y + 1.2 - e.y, Math.hypot(t.x - e.x, t.z - e.z)); a.setAim(py, 0); a.weaponAim = 1; a.weaponPitch = py; } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; } a.update(dt); }
+    for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i], a = c.actor; if (RP.Rag.atRest(a)) continue; if (!a.rag) { a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw; } if (c.state === 'down' || c.state === 'up') { a.update(dt); continue; } if (c.lad) { a.setUpper(null, 0.2); a.setIdle(null); a.drive({ speed: 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: 0, turnRate: 0 }); a.setAim(0.25, 0); a.weaponAim = 0; a.update(dt); RP.Escape.pose(c, a); continue; } a.setUpper(c.gun ? c.aim ? 'aimPistol' : 'holdPistol' : null, 0.2); a.setIdle(null); a.drive({ speed: c.speed, dir: M.wrap(c.my - c.yaw), strafe: c.aim ? 1 : 0, ready: c.aim ? 1 : 0, stealth: 0, sprint: c.speed > 4.4 && !c.aim ? 1 : 0, turnRate: 0, goal: c.want || 0 }); if (c.aim && P()) { var e = a.chest(_z), t = P().pos, py = Math.atan2(t.y + 1.2 - e.y, Math.hypot(t.x - e.x, t.z - e.z)); a.setAim(py, 0); a.weaponAim = 1; a.weaponPitch = py; } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; } a.update(dt); }
     flyFrame(dt);
     for (i = 0; i < craft.length; i++) { var b = craft[i], g = b.v.g, se = b.v.ty.seat, near = Math.hypot(b.v.pos.x - RP.R.camera.position.x, b.v.pos.z - RP.R.camera.position.z) < 130; b.man.actor.root.visible = b.post.visible = near; g.updateMatrixWorld(true); b.post.position.set(0, se[1] + 0.75, se[2] - 0.75).applyMatrix4(g.matrixWorld); b.bar.position.set(0, se[1] + 1.55, se[2] - 0.75).applyMatrix4(g.matrixWorld); b.post.quaternion.copy(g.quaternion); b.bar.quaternion.copy(g.quaternion); if (near) { var m = b.man.actor; m.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 }); m.update(dt); RP.Vehicles.pose(b.man); } }
   }

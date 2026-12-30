@@ -68,6 +68,8 @@
   const SPHERES = { fighter: [[0, 0, 0, 1.8], [3.6, 0, 0.4, 1.5], [-3.6, 0, 0.4, 1.5], [0, 0, -3.8, 1.3]], raider: [[0, 0, 0, 1.8], [3.4, 0, 0.4, 1.5], [-3.4, 0, 0.4, 1.5], [0, 0, -3.6, 1.3]],
     bomber: [[0, 0, 2, 2.6], [0, 0, -3, 2.2], [6, 0.2, 0.6, 2.4], [-6, 0.2, 0.6, 2.4], [0, 0.4, -7, 1.8]], heron: [[0, 0, 2, 2.5], [0, 0, -3, 2.1], [6, 0.8, 0.6, 2.3], [-6, 0.8, 0.6, 2.3], [0, 0.4, -7, 1.7]],
     jet: [[0, 0, 0.5, 1.8], [3.3, 0, -0.6, 1.4], [-3.3, 0, -0.6, 1.4], [0, 0.2, -4.2, 1.3]], ejet: [[0, 0, 0.5, 1.8], [3.4, -0.2, -0.6, 1.5], [-3.4, -0.2, -0.6, 1.5], [0, 0.2, -4.0, 1.3]], torpedo: [[0, 0, 0, 2], [4.2, -0.3, 0.4, 1.7], [-4.2, -0.3, 0.4, 1.7], [0, 0, -4.4, 1.4]], dive: [[0, 0, 0, 2], [3.8, -0.3, 0.4, 1.6], [-3.8, -0.3, 0.4, 1.6], [0, 0, -4.2, 1.4]] };
+  const HILL = 60, SKIM = 10;      // m a fighter means to keep over a hill in his way (clearHills), and the least he ever has over one (skim)
+  const ROLLOUT = 2.6;      // radians a second: how quickly it rolls upright after going over the top
   class AIPlane {
     constructor(o) {
       Object.assign(this, { role: 'fighter', team: 'red', skill: 1, hpK: 1 }, o);
@@ -86,8 +88,18 @@
       this.orient();
       this.prev.copy(this.pos); this.prevQ.copy(this.q);
     }
-    orient() {
-      const f = this.dir; let up = tA.copy(UPW).addScaledVector(f, -f.y); if (up.lengthSq() < 1e-4) up.set(0, 0, 1); up.normalize();
+    // which way up it is: level (wings to the horizon), turned by its bank. Over the top of a loop, or out of a dive past the vertical, "level" is
+    // suddenly the other way up: with dt it keeps the way up it had (`top`, carried along with the nose) and rolls out of it, as a pilot does,
+    // instead of being upright again in one frame. Without dt it is simply level: a new place.
+    orient(dt) {
+      const f = this.dir, flat = 1 - f.y * f.y, up = tA.copy(UPW).addScaledVector(f, -f.y); if (up.lengthSq() < 1e-4) up.set(0, 0, 1).addScaledVector(f, -f.z); up.normalize();
+      if (!this.top) this.top = up.clone();
+      else if (!dt) this.top.copy(up);
+      else {
+        const top = this.top.addScaledVector(f, -this.top.dot(f)); if (top.lengthSq() < 1e-4) top.copy(up); top.normalize();
+        const off = Math.atan2(tB.crossVectors(top, up).dot(f), top.dot(up));      // how far it is from level, about the nose; nose straight up or down there is no level to roll to
+        top.applyAxisAngle(f, off * Math.min(1 - Math.exp(-7 * dt), ROLLOUT * dt * Math.min(1, flat * 3) / Math.max(1e-6, Math.abs(off)))); up.copy(top);
+      }
       const x = tB.crossVectors(up, f).normalize(); mB.makeBasis(x, up, f); this.q.setFromRotationMatrix(mB);
       tq.setFromAxisAngle(tC.set(0, 0, 1), this.bank); this.q.multiply(tq);
     }
@@ -158,8 +170,23 @@
       const floor = Math.max(this.low ? 18 : A.floor, IW.world.landAt(ahead.x, ahead.z) + (this.low ? 40 : 120), IW.world.landAt(this.pos.x, this.pos.z) + (this.low ? 30 : 90));
       const margin = this.low ? 10 : 60;
       if (this.pos.y < floor + margin && want.y < 0.25) { want.y = Math.max(want.y, IW.clamp((floor + margin - this.pos.y) / 120, 0, 0.7)); want.normalize(); }
+      if (R === 'fighter') this.clearHills(want);
       if (this.pos.y > 4200 && want.y > 0) { want.y = 0; want.normalize(); }
       return [want, speed];
+    }
+    // a fighter looks ten seconds on, along his nose and the way he wants to go (ten times a second), and starts up in time for a hill: `climb` is the
+    // steepest rise that clears what is there. drop: the height he still loses before he is level, so he comes out of a dive above it as well.
+    // No chance in it: where no hill is near, every fighter flies exactly as if this were not here
+    clearHills(want) {
+      if ((this.lookN = (this.lookN || 0) - 1) <= 0) {
+        this.lookN = 6; this.climb = -9; const p = this.pos, y = this.dir.y, r = this.speed / (this.turn || 0.3), drop = y < 0 ? r * (1 - Math.sqrt(Math.max(0, 1 - y * y))) : 0;
+        for (const v of [this.dir, want]) {
+          const h = Math.max(0.01, Math.hypot(v.x, v.z)); for (let t = 0; t <= 10; t++) {
+            const d = this.speed * t, land = IW.world.landAt(p.x + v.x / h * d, p.z + v.z / h * d); if (land > 0 && p.y < land + HILL + drop) this.climb = Math.max(this.climb, (land + HILL + drop - p.y) / Math.max(d, this.speed * 0.5));
+          }
+        }
+      }
+      if (this.climb > -9) { const c = this.climb + 0.1, h = Math.hypot(want.x, want.z); if (want.y < c * h) { if (h < 0.05) want.set(this.dir.x, 0, this.dir.z); want.setY(0).normalize().setY(c).normalize(); } }
     }
     evade() { this.st = 'evade'; this.stT = 0; this.evDur = 2.2 + Math.random() * 2; const s = Math.random() < 0.5 ? 1 : -1; this.evAxis = new V3().crossVectors(this.dir, UPW).normalize().multiplyScalar(s).add(new V3(0, Math.random() - 0.4, 0)).normalize(); }
     pickTarget() {
@@ -346,7 +373,7 @@
         this.fallT += dt; this.vel.y -= T.g * dt * 0.9;
         this.vel.applyAxisAngle(UPW, this.spin * (this.lostWing ? 0.3 : 0.12) * Math.min(1, this.fallT) * dt);
         this.pos.addScaledVector(this.vel, dt); this.bank += this.spin * dt * (this.lostWing ? 1.5 : 1);
-        this.dir.copy(this.vel).normalize(); this.orient();
+        this.dir.copy(this.vel).normalize(); this.orient(dt);
         IW.fx.trail(tA.copy(this.smokeAt).applyQuaternion(this.q).add(this.pos), this.vel, 1, dt, this.trailSt);
         if (this.pos.y < IW.world.groundAt(this.pos.x, this.pos.z) + 1 || this.fallT > 25) {
           const sea = IW.world.landAt(this.pos.x, this.pos.z) < 0, big = this.big;
@@ -364,19 +391,26 @@
       // only wins back slowly (TUNING.ai.lift, bleed, push: the Kestrel's own figures)
       const ftr = this.role === 'fighter', vk = this.speed / this.sk;
       const rate = Math.min(1.6, (ftr ? Math.min(gmax, A.lift * vk * vk * (this.team === 'red' ? D.aiTurn : 1)) : gmax) * T.g / Math.max(45, this.speed));
+      this.turn = rate;
       const ang = this.dir.angleTo(want), old = tC.copy(this.dir);
       if (ang > 1e-4) { const ax = tA.crossVectors(this.dir, want); if (ax.lengthSq() < 1e-10) ax.set(0, 1, 0); ax.normalize(); this.dir.applyAxisAngle(ax, Math.min(ang, rate * dt)).normalize(); }
       const gs = ftr ? Math.min(ang / dt, rate) * this.speed / T.g : 0;
       const acc = (ftr ? Math.min((sp - this.speed) * 0.45, A.push * this.sk) - A.bleed * gs * gs / (vk * vk) : (sp - this.speed) * 0.45) - this.dir.y * T.g * 0.55; this.speed = IW.clamp(this.speed + acc * dt, 55, 230 * this.sk);
-      this.vel.copy(this.dir).multiplyScalar(this.speed); this.pos.addScaledVector(this.vel, dt);
+      this.vel.copy(this.dir).multiplyScalar(this.speed); this.pos.addScaledVector(this.vel, dt); if (ftr) this.skim(dt);
       // bank into the turn (left turn about +up = left bank)
       const w = tA.crossVectors(old, this.dir).multiplyScalar(1 / dt); const up = tB.set(0, 1, 0);
       const wantBank = IW.clamp(-Math.atan(w.dot(up) * this.speed / T.g), -1.4, 1.4);
-      this.bank = IW.damp(this.bank, wantBank, 3, dt); this.orient();
+      this.bank = IW.damp(this.bank, wantBank, 3, dt); this.orient(dt);
       if (this.lame) this.lameStep(dt); else if (this.role !== 'fighter' && this.role !== 'drone' && this.role !== 'ferry') this.gunnersStep(dt);
       // damage shows: a thin grey trail from about a third down, black smoke past half, fire near the end
       const dk = 1 - this.hp / this.maxHp;
       if (dk > 0.3 && this.smokeAt) IW.fx.trail(tA.copy(this.smokeAt).applyQuaternion(this.q).add(this.pos), this.vel, IW.clamp((dk - 0.3) / 0.6, 0, 1) * 0.85, dt, this.trailSt || (this.trailSt = {}));
+    }
+    // seen too late (a wall of rock in a chase): he scrapes over the hill (or the water beside it), nose coming up along the slope, and is never inside it. Hills do not
+    // kill them: that would hand out kills nobody made
+    skim(dt) {
+      const p = this.pos, at = IW.world.landAt(p.x, p.z), land = Math.max(0, at); if (at <= -50 || p.y > land + SKIM) return; p.y = land + SKIM;      // (-50: open sea, no island here)
+      const f = this.dir, h = Math.max(0.05, Math.hypot(f.x, f.z)), up = Math.max(0, IW.world.landAt(p.x + f.x / h * 60, p.z + f.z / h * 60) - land) / 60 * h; if (f.y < up) { f.y = Math.min(up, f.y + 2.5 * dt); f.normalize(); }
     }
     // a scripted landing on this.landOn (a runway deck), in the runway's own frame: down a shallow slope to the touchdown
     // point (landX metres off the centre line), a roll, a taxi to parkAt [lx, lz], then parked. It has `arrived` (and
@@ -402,7 +436,7 @@
       }
       this.vel.copy(np).sub(this.pos).multiplyScalar(1 / dt); this.pos.copy(np);
       const want = tB.copy(face); want.y = this.rolled ? 0 : -0.05; this.dir.lerp(want.normalize(), turn).normalize();
-      this.bank = IW.damp(this.bank, 0, 3, dt); this.orient();
+      this.bank = IW.damp(this.bank, 0, 3, dt); this.orient(dt);
       if (this.parked) { this.vel.set(0, 0, 0); this.speed = 0; }
     }
     frame(alpha, dt) {
@@ -556,7 +590,7 @@
     constructor(o) {
       Object.assign(this, { team: 'red', yaw: 0 }, o);
       this.isGround = true; this.alive = true;
-      const b = BOX[o.kind]; this.hx = b[0]; this.hy = b[1]; this.hz = b[2]; this.radius = Math.hypot(b[0], b[1], b[2]);
+      const b = BOX[o.kind]; this.hx = b[0]; this.hy = b[1]; this.hz = b[2]; this.wide = o.wide || 0; this.radius = Math.hypot(b[0], b[1], b[2]);
       this.maxHp = this.hp = o.hp || HP[o.kind];
       this.art = IW.art.structure(o.kind, this.team); this.model = this.art.root;
       this.pos = o.pos.clone(); this.pos.y = o.y != null ? o.y : IW.world.landAt(o.pos.x, o.pos.z);
@@ -564,7 +598,7 @@
       this.cd = Math.random() * 2; this.n = 0; this.burnT = 0;
     }
     toLocal(p, out) { const c = Math.cos(-this.yaw), s = Math.sin(-this.yaw), x = p.x - this.pos.x, z = p.z - this.pos.z; return (out || new V3()).set(x * c + z * s, p.y - this.pos.y, -x * s + z * c); }
-    test(p0, p1) { const a = this.toLocal(p0, tA), b = this.toLocal(p1, tB); return segBox(a, b, this.hx, 0, this.hy, this.hz); }
+    test(p0, p1) { const a = this.toLocal(p0, tA), b = this.toLocal(p1, tB); return segBox(a, b, this.hx + this.wide, 0, this.hy, this.hz + this.wide); }      // (wide: m around it where a shot still counts, `contains` does not know it)
     contains(p) { if (!this.alive) return false; const l = this.toLocal(p, tC); return Math.abs(l.x) < this.hx && Math.abs(l.z) < this.hz && l.y < this.hy && l.y > -1; }
     damage(a, from, kind) {
       if (!this.alive) return; if (kind === 'gun') a *= this.kind === 'aa' || this.kind === 'flak' || this.kind === 'fuel' || this.kind === 'radar' ? 0.8 : 0.25;

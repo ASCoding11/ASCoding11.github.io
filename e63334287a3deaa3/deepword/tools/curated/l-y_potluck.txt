@@ -35,6 +35,8 @@ lasagna
 guacamole
 brats
 --- 30
+Beer
+Dessert
 
 [gem]
 seven layer dip
@@ -43,3 +45,20 @@ funeral potatoes
 jello salad
 buffalo chicken dip
 cocktail wieners
+
+[add]
+Beer|beers|cans of beer
+Cider
+Wine
+Drinks|drink|booze
+Quiche
+Sausage rolls|sausage roll
+Cheese board
+Chairs|folding chairs
+Mustard
+Watermelon
+chips|crisps
+cooler|cool box
+pudding|dessert|desserts
+veggie tray|vegetable tray|veggie platter
+pigs in a blanket|pigs in blankets

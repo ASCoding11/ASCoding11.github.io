@@ -20,6 +20,12 @@
   var NONE = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, down: function () { return false; }, pressed: function () { return false; } };
   function In() { var p = RP.G.player; return p && p.locked || RP.Switch && RP.Switch.busy ? NONE : RP.In; }
   // what they carry tells (p.load, kilos): from about 4 kg slower, over 10 no climbing. p.strong: 1, or more for Jonah
+  // out of breath, no more than a pistol in hand and nothing else to do for half a second: hands on the knees. Any step, act or scene ends it at once
+  function breathless(p, a, dt, free) {
+    if (!p.puffed || !free || p.state !== 'move' || p.speed > 0.15 || p.wantSpeed > 0 || p.stealth || p.locked || p.melee || a.held && !a.held.userData.oneHand || a.moves.length || a.fulls.length) { p.stillT = 0; return null; }
+    p.stillT = (p.stillT || 0) + dt; if (p.stillT < 0.5) return null;
+    a.feel('tired', 1.5); return a.held ? 'breatheGun' : 'breathe';
+  }
   function heavy(p) { return Math.max(0, (p.load || 0) / (p.strong || 1) - 4); }
   // a car isn't a crate: its bonnet and boot are lower than its roof, for feet, cover, bullets and the camera (`prof` in
   // world.js). Shares of its length and height, back to front; a type can bring its own (ty.prof); vans and buses stay boxes
@@ -97,7 +103,7 @@
   // another body for the same player (js/switch.js); gives back the one they had
   P.body = function (p, who) {
     var old = p.actor, a = RP.Chars.spawn(who); a.isPlayer = true; if (RP.Locker) RP.Locker.person(a); old.hold(null); old.setBack(null); old.root.visible = true; if (old.bones.Head) old.bones.Head.scale.setScalar(1); old.strikeAt = null;
-    p.model = null; p.reload = p.swap = p.melee = p.takedown = p.lock = null; p.cover = null; p.aiming = false; p.stealth = false; p.sprinting = false; p.speed = 0; p.lunge = 0; if (!p.vehicle) setState(p, 'move');
+    p.model = null; p.reload = p.swap = p.melee = p.takedown = p.lock = null; p.cover = null; p.aiming = false; p.stealth = false; p.sprinting = false; p.puffed = false; p.speed = 0; p.lunge = 0; if (!p.vehicle) setState(p, 'move');
     RP.R.scene.add(a.root); a.root.position.copy(p.pos); a.root.rotation.y = p.yaw; p.actor = a; if (p.vehicle) a.playFull('sitIdle', { fade: 0, loop: true, hold: true }); return old;
   };
   // put down somewhere else (Game.go: a ride by phone, the other lead, a jump in the story): nothing of the old place holds on. Cover, a ladder or a vault would pull them straight back
@@ -274,6 +280,8 @@
     p.sprinting = wantSprint && !p.stealth && !p.reload;
     if (p.sprinting) p.stamina = Math.max(0, p.stamina - dt / TU.stamina * (1 + heavy(p) * 0.1));
     else p.stamina = Math.min(1, p.stamina + dt / TU.stamina * TU.staminaRegen);
+    // run until there is little breath left, and they need a moment: standing still they bend over, hands on the knees (breathless)
+    if (p.sprinting && p.stamina < 0.35) p.puffed = true; else if (p.stamina > 0.75) p.puffed = false;
     var target;
     if (p.stealth) { target = wantSprint ? TU.stealthJog : TU.stealthWalk; target = pace(mag, target * 0.7, target); }
     else if (p.aiming) target = pace(mag, TU.aimWalk, TU.aimJog);
@@ -298,6 +306,7 @@
     p.yaw = M.approachAngle(p.yaw, face, turnR, dt);
     p.turnRate = M.wrap(p.yaw - prevYaw) / dt;
     // speed with weight: accelerate and stop over a short distance
+    p.wantSpeed = target;
     var acc = target > p.speed ? (p.sprinting ? TU.sprintAccel : TU.accel) : (p.speed > TU.jog + 0.5 ? TU.sprintDecel : TU.decel);
     var prevSpeed = p.speed;
     p.speed = M.approach(p.speed, target, acc, dt);
@@ -985,12 +994,29 @@
     p.guardT = 3; p.comboT = md.dur / speed + 0.45;
     // soft lock: turn to the nearest enemy in front
     var tgt = move === 'stomp' ? down : nearestEnemy(p, 3.2, 120);
+    // nobody to fight here: whoever stands in front. A blade never touches the people in the street, and at a parked car the blow is for its window unless he is the one faced
+    p.melee.street = !p.melee.blade;
+    if (!tgt && p.melee.street) {
+      tgt = nearestPerson(p, 1.9, 110);
+      var kc = RP.Use.best && RP.Use.best.id === 'kerb' && RP.Parked ? RP.Parked.nearest(p.pos.x, p.pos.z, 3.4) : null;
+      if (kc && (!tgt || Math.abs(M.wrap(Math.atan2(kc.x - p.pos.x, kc.z - p.pos.z) - p.yaw)) < Math.abs(M.wrap(Math.atan2(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z) - p.yaw)))) { tgt = null; p.melee.street = false; }
+    }
     if (tgt) p.yaw = Math.atan2(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z);
     p.melee.tgt = tgt && tgt.pos.distanceTo(p.pos) < 2 ? tgt : null;
     // step in so the blow lands: close most of the gap beyond arm's length
     if (tgt && move !== 'runPunch') { var gap = tgt.pos.distanceTo(p.pos) - 0.78; if (gap > 0.05 && gap < 1.6) p.lunge = Math.max(p.lunge || 0, Math.min(1, gap * 0.9)); }
     if (move === 'runPunch') p.lunge = 1.6;
     RP.Audio.mech('swing', p.pos);
+  }
+  // somebody in the street, close and in front: no enemy near, so the blow is meant for him
+  function nearestPerson(p, r, cone) {
+    var best = null, bd = r, f = fwdOf(p.yaw), E = RP.G.ents, i, e, dx, dz, d;
+    for (i = 0; i < E.length; i++) {
+      e = E[i]; if (!e.ped || !e.alive || e.keep || e.state === 'down' || Math.abs(e.pos.y - p.pos.y) > 1.2) continue;
+      dx = e.pos.x - p.pos.x; dz = e.pos.z - p.pos.z; d = Math.hypot(dx, dz); if (d > bd || d > 0.3 && (dx * f.x + dz * f.z) / d < Math.cos(cone * D2R / 2)) continue;
+      bd = d; best = e;
+    }
+    return best;
   }
   function nearestEnemy(p, r, cone) {
     var best = null, bd = r, f = fwdOf(p.yaw);
@@ -1011,9 +1037,9 @@
     if (p.lunge) { var k = Math.max(0, p.lunge); W.move(p.pos, Math.sin(p.yaw) * k * 4 * dt, Math.cos(p.yaw) * k * 4 * dt, p.radius, 1.7); p.lunge -= dt * 4; if (p.lunge <= 0) p.lunge = 0; }
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
-      var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus * (p.strong || 1), { knock: m.knock * bonus, blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
+      var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus * (p.strong || 1), { knock: m.knock * bonus, part: m.move === 'hook' || m.move === 'kick' || m.move === 'stab' || m.move === 'stomp' ? 'torso' : 'head', blade: m.blade, street: m.street, quiet: m.weapon.quiet, weapon: m.weapon });
       if (!e && !m.def.push && RP.Use.best && RP.Use.best.id === 'kerb' && RP.Parked) { var kc = RP.Parked.nearest(p.pos.x, p.pos.z, 3.4); if (kc && Math.abs(M.wrap(Math.atan2(kc.x - p.pos.x, kc.z - p.pos.z) - p.yaw)) < 1.3) { m.hit = true; RP.Parked.smash(p); RP.Cam.shake(0.12); } }   // (at the door of a locked car: the window goes. The only quick way in on a pad or a phone)
-      if (e) { m.hit = true; crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = e.alive ? 0.02 + 0.03 * Math.min(2.4, m.knock) : 0.1; RP.haptic('hurt', 0.3 * m.knock); if (e.alive && !e.down) shove(e, p.yaw, 0.1 + 0.16 * m.knock); RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
+      if (e) { m.hit = true; if (!e.civ) crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = e.alive ? 0.02 + 0.03 * Math.min(2.4, m.knock) : 0.1; RP.haptic('hurt', 0.3 * m.knock); if (e.alive && !e.down && !e.civ) shove(e, p.yaw, 0.1 + 0.16 * m.knock); RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
     }
     if (m.t >= m.def.dur) {
       var q = m.queued; p.melee = null; p.actor.strikeAt = null;
@@ -1053,7 +1079,7 @@
     p.hp -= amt; p.lastHit = RP.G.time;
     RP.emit('hurt', p, info);
     RP.haptic(info && info.explosion ? 'boom' : 'hurt', 0.5 + amt / 40);
-    if (info && info.dir) p.actor.flinch(-info.dir.x, -info.dir.z, Math.min(1, amt / 25));
+    if (info && info.dir) p.actor.flinch(-info.dir.x, -info.dir.z, Math.min(1, amt / 25), info.part || info.region, info.point);
     if (RP.Cam) RP.Cam.shake(Math.min(0.5, amt / 60));
     if (p.hp <= 0) { p.hp = 0; die(p, info); return; }
     // big hits knock you over
@@ -1113,7 +1139,7 @@
   }
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
-    a.setBack((p.load || 0) >= 4 ? 'lootbag' : backGun(p));
+    a.setBack((p.load || 0) >= 4 && a._holds !== 'cake' ? 'lootbag' : backGun(p));
     if (p.model && p.model.userData.w) {   // the slide, the pump, the bolt; and a hot barrel smokes
       var gs = p._gs || (p._gs = {}), e = p.inv[p.cur], gw = p.model.userData.w; gs.empty = !!(e && d.mag && e.mag === 0 && !d.taser); gs.reload = p.reload ? (p.reload.type === 'shell' ? -1 : p.reload.t / p.reload.dur) : -1; gs.wasEmpty = !!(p.reload && p.reload.empty); gs.trig = p.fireHeld && !d.melee; RP.GunModels.work(p.model, dt, gs);
       if (gw.heat > 0.45 && gw.t > 0.14 && gw.t < 1.6) { p._smk = (p._smk || 0) - dt; if (p._smk <= 0) { p._smk = 0.07; RP.FX.wisp(p.model.userData.muzzle.getWorldPosition(_o), gw.heat * (1 - gw.t / 1.6)); } }
@@ -1133,13 +1159,13 @@
       a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true;
       if (!a.moveOf('swim')) a.move('swim', { stack: true });
       var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = M.smooth(sw); a.waterY = W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t);
-      a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
+      a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0, want: 0 });
       a.setAim(0, 0); a.update(dt);
       return;
     }
     if (a.moveOf('swim')) a.endMove('swim');
     if (p.state === 'ladder') {   // the body stands, hands and feet go to the rungs (escape.js)
-      a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true; a.setIdle(null); a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
+      a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true; a.setIdle(null); a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0, want: 0 });
       a.setAim(p.lad && p.lad.v < -0.2 ? -0.35 : 0.25, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.3); a.update(dt); RP.Escape.pose(p, a); return;
     }
     if (p.state === 'drive' && p.vehicle) {
@@ -1147,7 +1173,7 @@
       var shooting = p.aiming || p.hipT > 0;
       a.setUpper(shooting && p.model ? 'aimPistol' : null, 0.15);
       a.weaponAim = shooting ? 1 : 0; a.weaponPitch = RP.Cam.pitch; a.reloadU = -1; a.airborne = true; a.setBack(null);
-      a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
+      a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0, want: 0 });
       a.setAim(shooting ? RP.Cam.pitch : 0, shooting ? M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1.5, 1.5) : M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.4);
       a.update(dt); RP.Vehicles.pose(p);
       return;
@@ -1182,10 +1208,10 @@
     var moving = p.speed > 3.2 && p.state === 'move';
     if (p._wasFast && p.state === 'move' && p.accel < -6 && p.speed < 3 && !a.moveOf('brake') && !p.melee) a.move('brake', { stack: true });
     p._wasFast = moving;
-    a.setIdle(cv && p.cover.low && !aimingPose ? 'hide' : null);
+    a.setIdle(cv && p.cover.low && !aimingPose ? 'hide' : breathless(p, a, dt, (d.unarmed || pistol) && !fighting && !aimingPose), p.stillT > 0 ? 0.5 : 0.35);
     if (p.state === 'air') a.airU = M.clamp((1 - p.vel.y / TU.jumpV) / 2, 0, 1);
     a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || cv || fighting) ? 1 : 0, ready: aimingPose || fighting ? 1 : 0, stealth: stealthW,
-      sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0 });
+      sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0, want: p.state === 'move' ? p.wantSpeed || 0 : 0 });
     // aim offsets: pitch from the camera, yaw from the gap between body and crosshair
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));
     else a.setAim(RP.Cam.pitch * 0.35, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.35);   // head follows the camera a little

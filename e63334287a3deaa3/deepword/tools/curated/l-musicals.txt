@@ -128,6 +128,7 @@ fame
 sister act
 elf the musical
 the pirates of penzance
+We Will Rock You
 
 [lure]
 # The theatre-kid picks: each feels like a secret and half the room says them.
@@ -150,8 +151,6 @@ brigadoon
 the fantasticks
 starlight express
 ride the cyclone
-
-[deep]
 
 [add]
 Raisin
@@ -1626,7 +1625,3 @@ Here Come the Waves
 The Emperor Waltz
 Red Garters
 The Court Jester
-
-[drop]
-
-[show]

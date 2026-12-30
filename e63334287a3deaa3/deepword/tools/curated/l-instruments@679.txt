@@ -38,6 +38,28 @@ bass ukulele
 irish harp
 bandoneon
 bansuri
+upright piano
+bass trombone
+electronic keyboard
+Electronic drums
+Electronic organ
+Bass saxophone
+Biwa
+Baritone guitar
+Barrel organ
+egg shaker
+Bell tree
+Bucket drum
+blues harp
+Irish flute
+acoustic bass guitar
+Bird whistle
+Air horn
+Bass synthesizer
+Bicycle horn
+Electric harp
+b flat clarinet
+Beatboxing
 
 [lure]
 bagpipes
@@ -52,3 +74,7 @@ Ophicleide
 Ondes Martenot
 Bullroarer
 Uilleann pipes
+
+[drop]
+arabic flute
+electric piano with strings

@@ -3,6 +3,7 @@
  * RP.Faces.update(actor, dt) for people near enough to see. All of this is on the actor:
  *   a.say(x)          talk: a number of seconds, or a line of text (as long as it takes to say); a.say(0) stops
  *   a.setMood(m, k)   'calm' (default) 'happy' 'smug' 'worried' 'afraid' 'angry' 'sad' 'pain' 'focus' 'tired'; k 0..1.2
+ *   a.wince(k)        something hurt: eyes shut, teeth bared, for a second or so, over the mood it has (a hit calls it, see flinch in chars.js)
  *   a.lookAt(v|null)  a point in the world (a THREE.Vector3, may move) the eyes go to first, and the head a little after
  * Left alone, people blink, their eyes jump about in small steps, and now and then they glance to a side.
  */
@@ -27,7 +28,7 @@
     if (!m) return (a._face = false);
     var i = m.skeleton.bones.indexOf(a.bones.Head), rest = new T.Quaternion(); if (i >= 0) rest.setFromRotationMatrix(new T.Matrix4().extractRotation(m.skeleton.boneInverses[i]));
     var f = a._face = { m: m, ix: m.morphTargetDictionary, v: {}, rest: rest, mood: MOOD.calm, k: 1, talk: 0, seg: 0, segT: 0, to: SAY[5], amp: 1, stress: 0,
-      blinkT: rnd(0.3, 4), blink: 0, jumpT: 0, ex: 0, ey: 0, tx: 0, ty: 0, look: null, side: 0, sideT: rnd(3, 9), hx: 0, hy: 0, browT: 0, brow: 0 };
+      blinkT: rnd(0.3, 4), blink: 0, jumpT: 0, ex: 0, ey: 0, tx: 0, ty: 0, look: null, side: 0, sideT: rnd(3, 9), hx: 0, hy: 0, browT: 0, brow: 0, ow: 0, owT: 0, owK: 0 };
     for (var k in f.ix) f.v[k] = 0;
     return f;
   }
@@ -51,6 +52,13 @@
       w.smile *= 0.7; w.press *= f.to.press ? 1 : 0.3;
     }
     f.brow = Math.max(0, f.brow - dt * 1.3); w.browUp += f.brow * 0.6;
+    // ---- pain: there at once, held for a moment, and slow to go; what the face was doing comes back from under it
+    var ow = 0, shut = 0;
+    if (f.ow > 0 && !dead) {
+      f.ow -= dt; f.owT += dt; ow = f.owK * Math.min(1, f.ow / 0.7);
+      for (k in v) w[k] += ((MOOD.pain[k] || 0) - w[k]) * ow;
+      shut = f.owK * M.clamp(Math.min(f.owT / 0.05, (0.42 - f.owT) / 0.16), 0, 1);
+    }
     // ---- where the eyes go: what they look at, small jumps about it, and now and then a glance to a side
     var gx = 0, gy = 0;
     if (f.look && !dead) {
@@ -68,8 +76,8 @@
     var b = 0; if (f.blink > 0) { var t = 0.24 - f.blink; b = t < 0.07 ? t / 0.07 : t < 0.11 ? 1 : Math.max(0, 1 - (t - 0.11) / 0.13); f.blink -= dt; }
     if (dead) { b = 0.7; w = { blink: 0, jaw: 0.25 }; } else if (a.asleep) b = 1;
     var lids = f.mood.lids ? f.mood.lids * f.k : f.mood.wide || f.mood.browUp > 0.5 ? 0 : 0.11;     // (at rest a lid lies over the top of the iris: a whole iris stares)
-    w.blink = Math.max(b, Math.min(1, (w.blink || 0) + lids)); if (w.wide) w.wide *= 1 - b;
-    for (k in v) { var x = w[k] || 0, r = k === 'blink' || k === 'eyeX' || k === 'eyeY' ? 1 : 1 - Math.exp(-dt * (f.talk > 0 && MOUTH[k] ? 26 : 7)); v[k] += (x - v[k]) * r; }
+    w.blink = Math.max(b, Math.min(1, (w.blink || 0) + lids), shut); if (w.wide) w.wide *= 1 - b;
+    for (k in v) { var x = w[k] || 0, r = k === 'blink' || k === 'eyeX' || k === 'eyeY' ? 1 : 1 - Math.exp(-dt * (ow && f.owT < 0.25 || f.talk > 0 && MOUTH[k] ? 26 : 7)); v[k] += (x - v[k]) * r; }
     if (F.pose) for (k in F.pose) v[k] = F.pose[k];
     for (k in v) inf[f.ix[k]] = v[k];
   };
@@ -86,6 +94,7 @@
   var AP = RP.Chars.Actor.prototype;
   AP.say = function (x, mood) { var f = F.of(this); if (!f) return 0; if (mood && this.setMood) this.setMood(mood); var s = typeof x === 'string' ? Math.max(0.6, x.length / 15.5) : +x || 0; f.talk = s; f.segT = 0; f.pause = false; f.stress = 1; return s; };
   AP.setMood = function (m, k) { var f = F.of(this); if (f) { f.mood = MOOD[m] || MOOD.calm; f.k = k == null ? 1 : k; } };
+  AP.wince = function (k) { var f = F.of(this); if (!f) return; f.owK = M.clamp(k, f.ow > 0 ? f.owK * Math.min(1, f.ow / 0.7) : 0, 1); f.ow = 0.8 + 0.8 * f.owK; f.owT = 0; };
   AP.lookAt = function (v) { var f = F.of(this); if (f) { f.look = v || null; f.jumpT = 0; } };
   AP.look = AP.lookAt; AP.mood = AP.setMood;      // (the names DESIGN.md uses)
   F.MOODS = Object.keys(MOOD);

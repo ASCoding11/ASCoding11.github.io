@@ -18,25 +18,33 @@
      slug: 'place and time' (typed over the picture); cap: 'line' or [[at seconds, 'line', 'who'], ...]
      fadeIn, fadeOut: seconds from and to black
      on(S), tick(S, k, dt, t), off(S)               the shot's own script; S.v is the film's own notes }
-   Skip: the Skip button, or Space, Enter or Esc twice (the first press only lights the button, so a stray key does not
-   lose the film). A film plays by itself the first time its mission is started (the save remembers: seen) and again
+   Skip: the Skip button, or one press of Space, Enter or Esc (not in the first half second: that may be the key that
+   launched the mission). A skipped film goes to one slide: the chart's heading, its line and the line of one more shot (the
+   second, or shots[film.say]). The same press, or a few seconds, and play begins. A film plays by itself the first time its mission is started (the save remembers: seen) and again
    from the briefing (Watch the film). ?cine plays it every time and ?nocine never; under ?test films are off unless
    ?cine is given. */
 (function () {
   'use strict';
   const C = IW.cine = { on: false }, $ = IW.$, V3 = THREE.Vector3, Q = THREE.Quaternion, UP = new V3(0, 1, 0), lerp = IW.lerp;
   const sat = v => IW.clamp(v, 0, 1), smooth = k => k * k * k * (k * (k * 6 - 15) + 10);
-  let film = null, si = -1, st = 0, done = null, S = null, el = null, capKey = '', armT = 0, fov0 = 62, id = null;
+  let film = null, si = -1, st = 0, done = null, S = null, el = null, capKey = '', age = 0, slideT = 0, slideA = 0, fov0 = 62, id = null;
 
   function dom() {
     if (el) return el;
-    el = { box: $('cine'), cap: $('cCap'), who: $('cWho'), txt: $('cTx'), slug: $('cSlug'), skip: $('cSkip'), black: $('cBlack'), chart: $('cChart') };
+    el = { box: $('cine'), cap: $('cCap'), who: $('cWho'), txt: $('cTx'), slug: $('cSlug'), skip: $('cSkip'), black: $('cBlack'), chart: $('cChart'), slide: $('cSlide') };
     el.skip.addEventListener('click', e => { e.preventDefault(); if (C.on) C.skip(); });
     addEventListener('keydown', e => { if (!C.on || (e.code !== 'Space' && e.code !== 'Enter')) return; e.preventDefault(); if (!e.repeat) C.key(e.code); });
     return el;
   }
-  // a skip key: the first press arms the button for three seconds, the second skips (and is then ignored until it is let go)
-  C.key = function (code) { if (!C.on) return; if (armT > 0) { IW.input.swallow(code); C.skip(); } else { armT = 3; el.skip.classList.add('arm'); el.skip.lastChild.textContent = IW.t('Press again to skip'); } };
+  // a skip key: the first press brings the slide, the next begins play (and is then ignored until it is let go)
+  C.key = function (code) { if (!C.on || (slideT > 0 ? slideA < 0.3 : age < 0.5)) return; if (slideT > 0) IW.input.swallow(code); C.skip(); };
+  // the slide a skipped film goes to: long enough to read, and the thin line under it says how long
+  function slide() {
+    const ch = film.shots[0].chart || {}, L = [0, film.say || 1].map(i => film.shots[i] && film.shots[i].cap).filter(c => typeof c === 'string').map(c => IW.t(c)), c = el.slide.children;
+    slideT = 3 + L.join('').length * 0.05; slideA = 0; caption('', ''); slug(''); el.chart.classList.remove('on'); el.black.style.opacity = 1; el.skip.lastChild.textContent = IW.t('Go on');
+    c[0].textContent = ch.kicker ? IW.t(ch.kicker) : ''; c[1].textContent = ch.title ? IW.t(ch.title) : ''; c[2].textContent = L[0] || ''; c[3].textContent = L[1] || '';
+    el.slide.style.setProperty('--s', slideT.toFixed(1) + 's'); el.slide.classList.add('on');
+  }
   function caption(who, text) {
     const k = who + '|' + text; if (k === capKey) return; capKey = k;
     if (!text) { el.cap.classList.remove('on'); return; }
@@ -188,9 +196,9 @@
   };
   C.play = function (f, onEnd) {
     dom(); const M = IW.mission, cam = IW.world.camera;
-    film = typeof f === 'function' ? f(M) : f; done = onEnd || null; S = { v: {}, M, U: IW.units, P: IW.player, W: IW.world }; si = -1; st = 0; C.on = true; capKey = ''; armT = 0; id = M.def && M.def.id;
+    film = typeof f === 'function' ? f(M) : f; done = onEnd || null; S = { v: {}, M, U: IW.units, P: IW.player, W: IW.world }; si = -1; st = 0; C.on = true; capKey = ''; age = slideT = 0; id = M.def && M.def.id;
     fov0 = cam.fov; IW.player.hold = IW.player.fwd().clone(); IW.player.holdY = IW.player.pos.y;      // the aircraft flies itself straight and level (flight.js) until play begins
-    el.box.classList.add('on'); el.skip.classList.remove('arm'); el.skip.lastChild.textContent = IW.t('Skip'); el.black.style.opacity = 1; el.cap.classList.remove('on'); el.slug.classList.remove('on'); el.chart.classList.remove('on');
+    el.box.classList.add('on'); el.slide.classList.remove('on'); el.skip.lastChild.textContent = IW.t('Skip'); el.black.style.opacity = 1; el.cap.classList.remove('on'); el.slug.classList.remove('on'); el.chart.classList.remove('on');
     next();
   };
   function next() {
@@ -199,18 +207,19 @@
     const sh = film.shots[si]; el.chart.classList.toggle('on', !!sh.chart); if (sh.slug !== undefined) slug(sh.slug); if (!sh.cap) caption('', '');
     if (sh.on) { try { sh.on(S, sh); } catch (e) { console.error(e); } }
   }
-  C.skip = function () { if (C.on) C.stop(true); };
+  C.skip = function () { if (!C.on) return; if (slideT > 0) C.stop(true); else slide(); };
   C.stop = function (skipped) {
-    if (!C.on) return; C.on = false; const cb = done; done = null; S = null; IW.player.hold = null;
-    el.box.classList.remove('on'); el.chart.classList.remove('on'); el.black.style.opacity = 0; capKey = '';
+    if (!C.on) return; C.on = false; slideT = 0; const cb = done; done = null; S = null; IW.player.hold = null;
+    el.box.classList.remove('on'); el.slide.classList.remove('on'); el.chart.classList.remove('on'); el.black.style.opacity = 0; capKey = '';
     const cam = IW.world.camera; cam.fov = fov0; cam.updateProjectionMatrix();
     if (id) { (IW.save.seen = IW.save.seen || {})[id] = 1; IW.persist(); }
     if (cb) cb(skipped);
   };
   /* once a frame, after the aircraft and ships have been placed for drawing: put the camera where the shot wants it */
   C.update = function (dt) {
-    if (!C.on) return; const sh = film.shots[si], cam = IW.world.camera, P = IW.player;
-    st += dt; if (armT > 0) { armT -= dt; if (armT <= 0) { el.skip.classList.remove('arm'); el.skip.lastChild.textContent = IW.t('Skip'); } }
+    if (!C.on) return; age += dt; if (slideT > 0) { slideA += dt; slideT -= dt; if (slideT <= 0) C.stop(true); return; }
+    const sh = film.shots[si], cam = IW.world.camera, P = IW.player;
+    st += dt;
     const k = sat(st / sh.t), ke = sh.ease || sh.toPlayer ? smooth(k) : k;
     let f = 1; if (sh.fadeIn) f = Math.min(f, sat(st / sh.fadeIn)); if (sh.fadeOut) f = Math.min(f, sat((sh.t - st) / sh.fadeOut));
     el.black.style.opacity = (1 - f).toFixed(3);
@@ -233,6 +242,6 @@
     if (st >= sh.t) next();
   };
   C.length = f => f.shots.reduce((s, q) => s + q.t, 0);   // seconds
-  C.world = () => C.on && !!film && !!film.shots[si] && !film.shots[si].chart;   // is the world in the picture? (while the chart is up it is neither stepped nor drawn)
+  C.world = () => C.on && !!film && !!film.shots[si] && !film.shots[si].chart && slideT <= 0;   // is the world in the picture? (while the chart or the slide is up it is neither stepped nor drawn)
   C.shot = () => si;                                      // (for the tests)
 })();

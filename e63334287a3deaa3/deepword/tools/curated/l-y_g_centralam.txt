@@ -45,3 +45,8 @@ Bluefields
 Boquete
 Santa Tecla
 Dangriga
+
+[add]
+Monteverde
+Copán Ruinas|Copan
+Ciudad Choluteca|Choluteca

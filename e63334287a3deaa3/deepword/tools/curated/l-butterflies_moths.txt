@@ -176,8 +176,6 @@ hercules moth
 black witch
 sunset moth
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 monarch butterfly|monarchs|monarch butterflies|monark|monarc butterfly|monach butterfly
@@ -340,6 +338,9 @@ Small magpie
 Gold triangle
 Bee moth
 Nettle-tap|nettle tap
+common blue|blue butterfly
+cabbage white|white butterfly
+Lackey moth|lackey
 
 [drop]
 # Rows that are a heading for several groups at once, or a science word for a branch of the family tree, not a

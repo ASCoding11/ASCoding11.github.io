@@ -50,3 +50,15 @@ Kayak
 Oil stain
 Creeper seat
 Pegboard
+
+[add]
+Paddling pool
+Pram
+Spare tire|spare wheel
+Grill|bbq
+Lawn chairs|garden chairs
+Umbrella|parasol
+Stroller|pushchair
+Gas can|petrol can|jerry can
+Washing machine|tumble dryer|tumble drier
+Trash can|bin|bins

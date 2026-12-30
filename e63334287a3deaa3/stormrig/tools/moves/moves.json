@@ -1,0 +1,7 @@
+{
+  "walkHeavy": { "mk": "walkHeavy look=74 stride=60 speed=54 armsOut=56" },
+  "runHeavy": { "mk": "jog weight=80 impact=70 overlap=20 armsOut=60 bounce=60 stride=44 speed=46" },
+  "walkCool": { "mk": "walkCool stride=58 speed=54" },
+  "walkSure": { "mk": "walkSure stride=56 speed=53" },
+  "runUp": { "mk": "run stride=56 speed=53" }
+}

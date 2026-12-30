@@ -35,6 +35,23 @@ Witch
 Bull
 Mini P.E.K.K.A
 --- 30
+Brock
+Dynamike
+Frank
+Emz
+Bibi
+Musketeer
+Miner
+Prince
+Dark Prince
+Bowler
+Healer
+Minions
+Royal Champion
+Grand Warden
+Sandy
+Surge
+Kenji
 
 [gem]
 Archer Queen
@@ -43,3 +60,128 @@ Electro Wizard
 Jessie
 Royal Ghost
 Rosa
+
+[add]
+8 bit|eight bit|8-bit
+r t|rt|r-t
+larry and lawrie|larry|lawrie|larry & lawrie
+mr p|mister p
+ruffs|colonel ruffs
+pekka|p.e.k.k.a
+el primo|elprimo
+colette|collette
+shade
+pierce
+gigi
+glowbert|glowy
+barbarian king|barb king
+master builder
+goblin builder
+the chief|chief
+baby dragon
+super pekka
+power pekka
+super archer
+super giant
+super wall breaker
+super wizard
+super dragon
+super minion
+super valkyrie
+super witch
+ice hound
+super bowler
+super miner
+super hog rider
+super yeti
+electro owl|owl
+siege barracks
+battle drill
+troop launcher
+mountain golem
+raid cart
+mega sparky
+hog raiders
+flying fortress
+party wizard
+tower princess
+cannoneer
+dagger duchess
+royal chef
+laughing king
+suspicious bush
+robo boss|boss robot
+starr robot
+ike|siege bot
+bruce|bear|nitas bear
+scrappy
+clyde
+Bolt
+Cosmo
+Damian
+Najia
+Nori
+Rey
+Ruby
+Sirius
+Starr Nova|star nova
+Thunder Frogs
+Vince
+Wendy
+Buzz Lightyear
+Ronin
+Goblin King
+Azure Dragon
+Ice Minion
+Meteor Golem
+C.O.O.K.I.E|cookie
+Barcher
+Lavaloon
+Broom Witch
+Greedy Raven
+Golemite|golemites
+Lava Pup|lava pups
+Yetimite|yetimites
+Ice Pup|ice pups
+Hog Rider|hog|hogrider|santa hog rider
+Barbarian|barb|barbs
+Archer Queen|queen|the queen
+Grand Warden|warden
+Balloon|loon|loons
+El Primo|primo
+Valkyrie|valk|valks
+Dynamike|dyna|dinamike|dynamite mike
+Rico|ricochet
+Jessie|jesse
+Tara|tarra
+Jacky|jackie
+Electro Wizard|e wiz|ewiz|electric wizard
+Three Musketeers|3 musketeers
+Royal Ghost|ghost
+Electro Dragon|edrag|e drag|e dragon|electric dragon
+Lava Hound|lava
+Skeleton Army|skarmy
+Elite Barbarians|ebarbs|e barbs
+Mighty Yak|yak
+Edgar|edger
+Spike|cactus
+Melodie|melody
+Royal Recruits|recruits
+Skeleton|skelly|skeli
+Mega Knight|mega night
+Mini P.E.K.K.A|mini peka|mini pecka
+P.E.K.K.A|peka|pecka
+Shelly|shellie
+P.E.K.K.A|pekah
+Giant|jiant
+Colt|kolt
+Archer Queen|archar queen|queen archer
+Knight|night|nite
+Crow|kro
+Balloon|ballons
+Nita|neeta
+Poco|poko
+Golem|gollum
+Valkyrie|valkary
+Witch|wich
+Bull|bul

@@ -71,12 +71,12 @@
   // games' names (those go in LIKE), and what the game is first: the first words count a little more. When you add a game,
   // add a line here.
   var KEYWORDS = {
+    'drift': 'drifting racing cars slide sideways tuning garage driving',
     'slipstream': 'racing formula open wheel grand prix track circuit f1 driving sports',
     'boostball': 'rocket soccer football sports ball driving jump flying',
     'rampline': 'stunt jumps ramps racing track builder editor time trial driving',
     'flipline': 'bike motorbike motorcycle flip tricks stunts one button',
     'rumble-karts': 'kart karts racing battle weapons driving bumper',
-    'quizstream': 'class quiz school teacher questions study learning racing',
     'shell-crackers': 'eggs fps guns first person shooting',
     'backrooms-1v1': 'build fight building pvp fps guns teams red blue',
     'drop-zone': 'battle royale br last one standing building loot storm fps guns',
@@ -94,6 +94,7 @@
     'odd-one-out': 'prop hunt hide seek hiding disguise hunters',
     'showdown': 'poker cards card game holdem casino chips betting',
     'puffer-party': 'words category party pufferfish',
+    'keyed-up': 'typing type speed test wpm words per minute keyboard race handicap',
     'putterby': 'mini golf minigolf putt putting sports',
     'sketchy': 'draw drawing guess pictures art',
     'stackfall': 'falling blocks tetromino lines sand',
@@ -119,6 +120,7 @@
     'fastbreak': 'basketball hoops 3v3 sports',
     'fairwild': 'golf golfing sports clubs courses',
     'hush-pools': 'horror scary creepy pools liminal stealth quiet',
+    'crosswind': 'flight simulator plane airplane aeroplane pilot flying airliner cockpit landing airport',
     'stringwatch': 'horror scary creepy puppets night survive',
     'backrooms-escape': 'horror scary creepy backrooms liminal tapes escape',
     'deepword': 'trivia rare answers obscure daily',
@@ -178,7 +180,6 @@
     'boostball': ['rocket league'],
     'rampline': ['trackmania', 'hot wheels'],
     'flipline': ['moto x3m', 'bike race'],
-    'quizstream': ['kahoot', 'blooket', 'gimkit', 'quizizz'],
     'updraft': ['only up', 'getting over it', 'roblox'],
     'spire': ['roblox', 'tower of hell'],
     'turbo-trail': ['roblox'],
@@ -186,6 +187,7 @@
     'asteroid-run': ['run 3', 'subway surfers', 'temple run'],
     'rollaway': ['slope game', 'going balls'],
     'showdown': ['world series of poker', 'zynga poker'],
+    'keyed-up': ['typeracer', 'type racer', 'nitro type', 'monkeytype', 'typing club'],
     'puffer-party': ['bomb party', 'jklm', 'jackbox', 'scattergories'],
     'sketchy': ['skribbl', 'skribbl io', 'pictionary', 'gartic phone', 'jackbox'],
     'stackfall': ['tetris', 'sandtris'],
@@ -216,6 +218,7 @@
     'lanternhold': ['bloons', 'btd6', 'plants vs zombies', 'kingdom rush', 'clash royale'],
     'windrow': ['powerwash simulator'],
     'hush-pools': ['phasmophobia'],
+    'crosswind': ['microsoft flight simulator', 'flight sim', 'x plane', 'geofs'],
     'stringwatch': ['fnaf', 'five nights at freddys'],
     'backrooms-escape': ['granny', 'poppy playtime', 'slenderman']
   };
@@ -223,7 +226,7 @@
   // one computer, c co-op, d a daily puzzle. For the All tab's buttons and for searches like "2 player" or "co-op".
   // A game with no line here goes by its card's chips.
   var HOW = {
-    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'quizstream': 'o',
+    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os',
     'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
@@ -233,7 +236,7 @@
     'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o',
     'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2',
     'coil': 'o', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
-    'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's',
+    'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's', 'crosswind': 's',
     'hype-cycle-exchange': 's', 'boxed': 'sd'
   };
   var HOW_WORDS = { o: 'online multiplayer', s: 'solo', 2: '2p local', c: 'coop', d: 'daily puzzle' };
@@ -258,7 +261,7 @@
       'Look through a type instead:': 'Mira un tipo de juego:',
       'All': 'Todos', 'All games': 'Todos los juegos', 'Every ASCoding game, A to Z. Pick how you want to play.': 'Todos los juegos de ASCoding, de la A a la Z. Elige cómo quieres jugar.',
       'How do you want to play?': '¿Cómo quieres jugar?', 'Every game': 'Todos', 'Online with friends': 'En línea con amigos', 'Solo': 'Solo',
-      'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios', '{n} games': '{n} juegos',
+      'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios',
       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
       'Basketball, soccer, football, volleyball, air hockey and golf, big and mini.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire y golf, grande y mini.',
       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
@@ -416,7 +419,7 @@
     var n = 0, all = 0;
     host.querySelectorAll('.al-it').forEach(function (it) { var on = !filter || it.getAttribute('data-how').indexOf(filter) >= 0; it.classList.toggle('al-out', !on); all++; if (on) n++; });
     var hd = phone ? document.querySelector('.mode.all .n') : document.querySelector('.br-games .gs-all .gs-n'), sm = phone && document.querySelector('#mt-all small');   // the heading's count, and the phone tab's (layout.js counts the Back Room page's tab)
-    if (hd) hd.textContent = T('{n} games', { n: n });
+    if (hd) hd.textContent = T('{n} games', { n: n });   // es.js has each number's Spanish: a '{n} games' pattern would also catch sentences that end in "games"
     if (sm) sm.textContent = String(all);
   }
 
@@ -607,15 +610,15 @@
   document.addEventListener('backroom:lang', function () { stale(); setTimeout(function () { stale(); allSig = ''; drawAll(); if (q.value) run(); }, 0); });
 
   // The bar of game types sticks just under the box (kit.css reads --gs-above from their shared parent).
-  function above() { var p = wrap.parentNode; if (p && p.style) p.style.setProperty('--gs-above', Math.ceil(wrap.offsetHeight) + 'px'); }
+  function above() { var p = wrap.parentNode; var h = Math.ceil(wrap.offsetHeight) + 'px'; if (p && p.style && p.style.getPropertyValue('--gs-above') !== h) p.style.setProperty('--gs-above', h); }
   // Picking a tab while there's text in the box: the tab was asked for, so the search makes way for it.
   function tabPicked() { if (q.value) clear(true); }
   var navWired = null;
   function wireNav() { var nav = navEl(); if (!nav || nav === navWired) return; navWired = nav; nav.addEventListener('click', function (e) { if (e.target.closest('[role="tab"]')) tabPicked(); }); nav.addEventListener('brtabs:change', tabPicked); }
   function start() {
     if (!place()) { setTimeout(start, 200); return; }
-    above(); wireNav(); drawAll();
-    if (window.ResizeObserver) new ResizeObserver(above).observe(wrap);
+    wireNav(); drawAll();
+    if (window.ResizeObserver) new ResizeObserver(above).observe(wrap); else above();   // it calls above() itself before the first picture
     // Keep the box in front of the row of game types if Edit layout moves it, and redraw the All tab and re-run a search
     // when the phone page's lists are rebuilt or new cards arrive.
     // Only what happens outside the box counts (its own suggestions changing must not start another pass), and only

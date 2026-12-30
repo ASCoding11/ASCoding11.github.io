@@ -39,3 +39,8 @@ Himalayan tahr
 Mouflon
 Chamois
 Girgentana
+
+[add]
+Suffolk|suffolk sheep
+Welsh Mountain sheep|welsh mountain
+Shetland sheep|shetland

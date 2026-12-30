@@ -38,3 +38,6 @@ Matlock Bath
 Great Snoring
 Clovelly
 Nether Wallop
+
+[add]
+Kingston upon Hull|hull

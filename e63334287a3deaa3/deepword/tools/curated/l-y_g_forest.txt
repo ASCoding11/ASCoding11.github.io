@@ -36,3 +36,17 @@ Otzarreta Forest
 Puzzlewood
 Wistman's Wood
 Arashiyama Bamboo Grove
+
+[add]
+Thetford Forest|Thetford
+Cannock Chase
+Ashdown Forest
+Whinlatter Forest|Whinlatter
+Hamsterley Forest|Hamsterley
+Galloway Forest|Galloway Forest Park
+Glenmore Forest|Glenmore
+Caledonian Forest
+Hatfield Forest
+Burnham Beeches
+Borneo Rainforest|Borneo
+Epping Forest|Epping

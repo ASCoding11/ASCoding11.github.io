@@ -3,3 +3,14 @@ prompt: 121 | Name a soft drink or any drink
 
 [drop]
 sangria
+
+[add]
+Beer|lager|ale|beers
+Wine|red wine|white wine|rose wine
+Champagne
+Prosecco
+Gin|gin and tonic
+Whisky|whiskey|scotch
+Guinness|stout
+Pimm's|pimms
+Mulled wine

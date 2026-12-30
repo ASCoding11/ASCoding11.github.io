@@ -1,0 +1,9 @@
+// The places where a helicopter waits (RP.Helis.AT) are open: no tree, post or wall near its rotor, no street or water under it (node tests/play.js tests/pads-check.js; pictures pad*).
+// One stood in a grove on the Hudson, one's rotor hung over a post of the golf net
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; RP.Clock.set(13); RP.Weather.set('clear', 0); });
+for (let i = 0, n = await ev(() => RP.Helis.AT.length); i < n; i++) {
+  const r = await ev(async i => { const m = RP.Helis.AT[i], W = RP.W, C = RP.City; await __RP__.go(m[0] + 13, m[1], 0); for (let j = 0; j < 40; j++) { __RP__.step(2); await new Promise(f => setTimeout(f, 25)); }
+    const bad = W.near(m[0], m[1], 14, []).slice(0, W.nearN).filter(b => { if (b.y1 < m[4] + 1 || b.y0 > 30 || /car|heli/.test(b.kind || '') || b.v) return false; const dx = m[0] - b.x, dz = m[1] - b.z, s = Math.sin(b.yaw || 0), c = Math.cos(b.yaw || 0), x = Math.max(0, Math.abs(dx * c - dz * s) - (b.hx || b.r || 0)), z = Math.max(0, Math.abs(dx * s + dz * c) - (b.hz || b.r || 0)); return Math.hypot(x, z) < (b.y1 > 2 ? 7 : 4); }).map(b => [b.x.toFixed(0), b.z.toFixed(0), b.y0.toFixed(1) + '-' + b.y1.toFixed(1), b.kind || b.mat].join(' '));
+    let wet = 0; for (let a = 0; a < 12; a++) if (C.kind(m[0] + Math.sin(a) * 3, m[1] + Math.cos(a) * 3) === 255 && m[4] < 0.16) wet++; const v = RP.Vehicles.list.find(v => v.pad === m); return { at: m.slice(0, 2), bad, wet, there: !!v && Math.abs(v.pos.y - m[4]) < 0.3 }; }, i);
+  await ev(i => { const m = RP.Helis.AT[i], c = RP.R.camera; c.position.set(m[0] + 17, 15, m[1] + 17); c.lookAt(m[0], 0.5, m[1]); c.updateMatrixWorld(true); RP.R.draw(0); }, i); await shot('pad' + i); ok('pad ' + i + ' is open, with a helicopter on it ' + JSON.stringify(r), !r.bad.length && !r.wet && r.there);
+}

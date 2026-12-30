@@ -74,7 +74,7 @@ for z in (-23, -17, -11, -5):
 L.put(hearth(9, 1.8, 7), 0, -10, math.pi / 2, 0); L.solid(0, -10, 0, .35, .95, 4.6, mat='stone', kind='hearth')
 for z in (-13.4, -10, -6.6): L.fire(0, .18, z, 1.7, 2.2, 17)
 L.put(slab(-10.5, 0, 0, 10.5, .5, 7.6, PLANKS, tone(.75), bev=.05), 0, 9.6, 0, 0); L.solid(0, 13.4, -.2, .5, 10.5, 3.8, mat='wood', kind='dais', deck=1); L.solid(0, 9.35, -.2, .25, 2, .3, mat='wood', deck=1); L.put(box(4, .25, .6, PLANKS, OAK, bev=.03).at(0, .125, 0), 0, 9.3, 0, 0)
-ht = join([table(5.0, .78, .85).scale((1.55, G_, 1.35)), box(7.9, .03, 1.0, WOOL, UNDYED, bev=.01).at(0, .80 * G_, 0), box(7.9, .5, .03, WOOL, UNDYED, bev=.01).at(0, .80 * G_ - .25, -.5)]); L.moving('high', (0, .5, 12.1), ht); L.solid(0, 12.1, .5, 1.75, 3.9, .6, mat='wood', kind='high', dyn='high', frail='wood')
+ht = join([table(5.0, .78, .85).scale((1.55, G_, 1.35)), box(7.9, .03, 1.0, WOOL, UNDYED, bev=.01).at(0, .80 * G_ + .012, 0), box(7.9, .5, .03, WOOL, UNDYED, bev=.01).at(0, .80 * G_ - .238, -.5)]); L.moving('high', (0, .5, 12.1), ht); L.solid(0, 12.1, .5, 1.75, 3.9, .6, mat='wood', kind='high', dyn='high', frail='wood')
 seat = lambda w, h, t: join([box(w, .72, .95, CARVE, OAK, bev=.04).at(0, .36, 0), box(w + .1, h, .2, CARVE, OAK, bev=.04, grain=1).at(0, h / 2, .5), rug(w * .9, .8, t).at(0, .72, 0)] + [post(h + .5, .13).at(s * w * .53, 0, .48) for s in (-1, 1)])
 L.put(seat(1.9, 2.9, MADDER), 1.1, 13.7, 0, .5); L.solid(1.1, 14.1, .5, 3.4, 1.0, .3, mat='wood'); L.put(bench(3.4, .45, .4).scale((1, G_, G_)), -2.4, 13.55, 0, .5); L.put(seat(1.5, 2.2, WOAD), 3.6, 13.7, 0, .5); L.solid(3.6, 14.1, .5, 2.7, .8, .3, mat='wood')
 straw(0, -21, 1.8, 5.4, 9)

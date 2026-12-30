@@ -33,6 +33,9 @@ Drury Lane
 Ocean Drive
 Autobahn
 Elm Street
+Park Lane
+--- 30
+Sesame Street
 
 [gem]
 Las Ramblas
@@ -43,3 +46,17 @@ Baldwin Street
 Royal Mile
 Carnaby Street
 Orchard Road
+
+[drop]
+self explaining road
+
+[add]
+Park Lane
+Sesame Street
+Watling Street
+Fosse Way
+M1|M1 motorway
+M25
+A1
+Sauchiehall Street
+Silk Road

@@ -51,3 +51,30 @@ Guitar case
 Mattress cover
 Hazmat suit
 Flight suit
+
+[drop]
+hakama pants
+hakama skirt
+bed jacket
+tea bag
+feed bag
+sandbag
+grass skirt
+straw skirt
+stuff gown
+side snap bodysuit
+side snap pants
+snap pants
+snap purse
+kiss lock purse
+garment poly bag
+feather headdress
+happi coat
+straitjacket
+surgical gown
+surgeons gown
+
+[add]
+Zip-up cardigan|cardigan
+Duffel bag|holdall
+Couch cushion|sofa cushion

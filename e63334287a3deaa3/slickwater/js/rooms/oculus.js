@@ -17,6 +17,8 @@
   function sub(who, t, sec) { RP.emit('sub', (who ? RP.t(who) + ': ' : '') + RP.t(t), sec || 4); }
   function away(q, yaw, from) { var K = RP.Police; play('door.metal', P().pos, 0.3); if (came && came !== from && K && K.level > 0 && K.level < 3 && !K.seen) { K.clear(); sub('', 'In at one end, out at the other. They are still counting coats in there.', 4); } came = null; put(q, yaw); }
 
+  // the four stairs along the walls, foot to balcony (balcony() in tools/rooms/rooms/oculus.py: the wall's curve w, the stairs 2.75 m in from it)
+  function flight(s, e) { return { line: [22.6, 23.8, 27, 30, 33, 36.2, 37.8].map(function (z) { return [s * (15.4 * Math.pow(1 - z * z / 2809, 0.55) + 0.7 - 2.75), e * z]; }), y: [0, 5.4] }; }
   // ------------------------------------------------------------------ the people: across the floor in two streams, a few who stand and look up
   var A = [[-1.6, -31], [-1.6, 31], [-8.6, 20], [-10.5, 0], [-8.6, -20]], B = [[1.1, -31], [8.6, -20], [13.0, -4], [13.0, 12], [8.4, 21.5], [1.3, 31]], STOP = { 3: 1 };
   function add(r, x, z, yaw, o, y) { var w = r.at(x, y || 0, z), h = RP.Crowd.add(Object.assign({ x: w.x, y: r.fl + (y || 0), z: w.z, yaw: r.yaw + yaw, act: 'stand', speed: 0, kind: 'guest', brolly: false, carry: null }, o)); if (h) { h.p = [x, z]; h.held = h.wait = 0; folk.push(h); } return h; }
@@ -60,6 +62,7 @@
   function ungate() { if (!gates) return; gates.g.removeFromParent(); gates.g.children[0].children.forEach(function (m) { m.geometry.dispose(); m.material.dispose(); }); RP.W.drop(gates.boxes); gates = null; }
   RP.Rooms.add({
     id: 'oculus', at: { x: MX, z: MZ, yaw: -PI / 2 - AX }, mid: true, lift: 90, noWall: true, sun: false, a: 1, b: 1,
+    flights: [flight(1, -1), flight(-1, -1), flight(1, 1), flight(-1, 1)],   // without them nobody finds the way between the balconies and the floor
     rob: { clerk: { kind: 'guest', name: 'Watch seller' }, hours: isOpen, bell: 6, hey: 'Please do not lean on the glass.', plea: 'They are all ten minutes fast anyway! Take them!', goods: 'jewels', cases: { w0: [2350, 2.4], w1: [1980, 2.4] } },
     use: function (r) {
       var p = r.points; ids = []; day = null; open = isOpen(); gate(); function use(id, u) { u.id = 'oculus.' + id; ids.push(u.id); RP.Use.add(u); }

@@ -156,7 +156,7 @@
   // c = F.cone({ pos, dir (Vector3s, kept by reference), len, spread (radius per metre), col [r,g,b], k }); c.k = 0 hides it; F.drop(c)
   F.coneK = 1; TL.on('atmos', function (a) { F.coneK = a.beams == null ? 1 : a.beams; F.lightK = a.flashK || 1; }); F.lightK = 1;   // how much a beam shows in this air
   F.cone = function (o) { o.k = o.k == null ? 1 : o.k; cones.push(o); return o; };
-  F.drop = function (c) { var i = cones.indexOf(c); if (i >= 0) cones.splice(i, 1); i = halos.indexOf(c); if (i >= 0) halos.splice(i, 1); i = holds.indexOf(c); if (i >= 0) holds.splice(i, 1); };
+  F.drop = function (c) { var i = cones.indexOf(c); if (i >= 0) cones.splice(i, 1); i = halos.indexOf(c); if (i >= 0) halos.splice(i, 1); i = holds.indexOf(c); if (i >= 0) holds.splice(i, 1); i = surges.indexOf(c); if (i >= 0) surges.splice(i, 1); };
   function drawCones() { var n = 0, cam_ = R.camera.position; for (var i = 0; i < cones.length && n < CN; i++) { var c = cones[i]; if (c.k < 0.004) continue; var o = n * 12, ex = cam_.x - c.pos.x, ey = cam_.y - c.pos.y, ez = cam_.z - c.pos.z, ea = ex * c.dir.x + ey * c.dir.y + ez * c.dir.z, er = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - ea * ea)), out = ea > c.len ? 9 : ea < 0 ? Math.sqrt(er * er + ea * ea) : er - ea * c.spread, near = M.smooth((out - .05) / Math.min(1.7, c.len * .1)); if (near < .01) continue; // from inside it, or right beside it, a beam has no shape
       CP[o] = c.pos.x; CP[o + 1] = c.pos.y; CP[o + 2] = c.pos.z; CP[o + 3] = c.len; CP[o + 4] = c.dir.x; CP[o + 5] = c.dir.y; CP[o + 6] = c.dir.z; CP[o + 7] = c.spread; var ck = c.k * F.coneK * near; CP[o + 8] = c.col[0] * ck; CP[o + 9] = c.col[1] * ck; CP[o + 10] = c.col[2] * ck; n++; } CG.instanceCount = n; CMX.visible = n > 0; CG.buf.needsUpdate = true; }
 
@@ -171,6 +171,22 @@
   // h = F.halo({ pos, s: size, col, k, far: how much it grows with distance, flick }): a lamp's glow
   F.halo = function (o) { o.k = o.k == null ? 1 : o.k; halos.push(o); return o; };
   function drawHalos() { var n = 0, c = R.camera.position; for (var i = 0; i < halos.length && n < HN; i++) { var h = halos[i]; if (h.k < 0.004) continue; var dx = h.pos.x - c.x, dz = h.pos.z - c.z; if (h.max && dx * dx + dz * dz > h.max * h.max) continue; var k = h.k; if (h.flick) k *= 1 - h.flick * M.noise2(time * 9 + i * 7.3, i * 3.1); var o = n * 8; HP[o] = h.pos.x; HP[o + 1] = h.pos.y; HP[o + 2] = h.pos.z; HP[o + 3] = h.s; HP[o + 4] = h.col[0] * k; HP[o + 5] = h.col[1] * k; HP[o + 6] = h.col[2] * k; HP[o + 7] = h.far || 0; n++; } HG.instanceCount = n; HM.visible = n > 0; HG.buf.needsUpdate = true; }
+
+  // ================================================================== rings that run out along the ground: the shock of something heavy
+  // A low wall of dust and light with a stain dragged behind it. It covers what is under it as well as lighting it, so it is seen on snow
+  var UN = 6, US = 72, UG, UP, UM, surges = [];
+  function buildSurges() {
+    var pos = [], idx = [], i, j, rows = [[-2.4, .05, -1], [0, .06, 0], [.10, .42, .5], [.26, .95, 1]]; for (i = 0; i <= US; i++) for (j = 0; j < 4; j++) pos.push(i / US, rows[j][0], rows[j][1], rows[j][2]); for (i = 0; i < US; i++) for (j = 0; j < 3; j++) { var a = i * 4 + j, b = a + 4; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    var g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(pos.length / 4 * 3), 3)); g.setAttribute('aR', new T.Float32BufferAttribute(pos, 4)); g.setIndex(idx); UP = new Float32Array(UN * 8); var b2 = new T.InstancedInterleavedBuffer(UP, 8); b2.setUsage(T.DynamicDrawUsage); g.setAttribute('u0', new T.InterleavedBufferAttribute(b2, 4, 0)); g.setAttribute('u1', new T.InterleavedBufferAttribute(b2, 4, 4)); g.instanceCount = 0; UG = g; UG.buf = b2;
+    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: uni({ uT: F.time }), vertexShader: 'attribute vec4 aR; attribute vec4 u0; attribute vec4 u1; varying vec2 vU; varying vec4 vC; varying vec3 vD; void main(){ float a = aR.x * 6.2831853, r = max(0.05, u0.w + aR.y); vec3 p = u0.xyz + vec3(sin(a) * r, aR.z, cos(a) * r); vU = vec2(aR.x, aR.w); vC = u1; vD = p - cameraPosition; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }',
+      fragmentShader: ['uniform sampler2D tNoise; uniform float uT; varying vec2 vU; varying vec4 vC; varying vec3 vD;', HAZE, 'void main(){ float n = texture2D(tNoise, vec2(vU.x * 6.0, uT * 0.9 + vU.y * 0.12)).r, v = vU.y, a, core; vec3 body = vC.rgb * vC.rgb * 0.62;',
+        ' if (v < 0.0) { a = (1.0 + v) * (1.0 + v) * (0.35 + 0.5 * n); core = 0.0; } else { float top = 0.50 + 0.95 * n; a = 0.92 * (1.0 - smoothstep(top - 0.40, top, v)); core = smoothstep(0.26, 0.0, v); }',
+        ' a *= vC.a; gl_FragColor = vec4(mix(body + vC.rgb * core * 1.9, hazeC(vD), hazeF(vD) * 0.8) * a, a);', OUT, '}'].join('\n') }));
+    UM = new T.Mesh(g, m); UM.frustumCulled = false; UM.renderOrder = 4; UM.visible = false; R.scene.add(UM);
+  }
+  // s = F.surge({ x, y, z, r, k, col }): whoever sends it moves r and lets it go with F.drop
+  F.surge = function (o) { surges.push(o); return o; };
+  function drawSurges() { var n = 0; for (var i = 0; i < surges.length && n < UN; i++) { var s = surges[i], o = n * 8, c = 1 / Math.max(s.col[0], s.col[1], s.col[2]); if (s.k < .01) continue; UP[o] = s.x; UP[o + 1] = s.y; UP[o + 2] = s.z; UP[o + 3] = s.r; UP[o + 4] = s.col[0] * c; UP[o + 5] = s.col[1] * c; UP[o + 6] = s.col[2] * c; UP[o + 7] = s.k; n++; } UG.instanceCount = n; UM.visible = n > 0; if (n) UG.buf.needsUpdate = true; }
 
   // ================================================================== marks on the ground
   var MN = 96, MG, MPb, MM, mI = 0;
@@ -261,15 +277,15 @@
   F.time = { value: 0 }; F.fogD = { value: 0.001 };
   F.init = function (sheet) {
     F.sheet = sheet; sheet.minFilter = T.LinearMipmapLinearFilter; sheet.generateMipmaps = true; sheet.needsUpdate = true;
-    buildParticles(); buildRibbons(); buildCones(); buildHalos(); buildMarks(); buildBlobs(); buildLights(); buildRain(); pLo = 1e9; pHi = -1; F.on = true;
+    buildParticles(); buildRibbons(); buildCones(); buildHalos(); buildSurges(); buildMarks(); buildBlobs(); buildLights(); buildRain(); pLo = 1e9; pHi = -1; F.on = true;
   };
-  F.clear = function () { for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; F.rain = 0; F.roof = 0; };
-  F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
+  F.clear = function () { for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = surges.length = flashes.length = holds.length = 0; F.rain = 0; F.roof = 0; };
+  F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, surges: surges.length, holds: holds.length }; };
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {
     time += dt; F.time.value = time; F.fogD.value = R.fog.density;
     rN = 0; rI = 0; TL.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
-    drawCones(); drawHalos(); drawBlobs(); driveLights(dt); driveRain(dt, real == null ? dt : real);
+    drawCones(); drawHalos(); drawSurges(); drawBlobs(); driveLights(dt); driveRain(dt, real == null ? dt : real);
     if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; pLo = 1e9; pHi = -1; pWrap = false; }
     var u = PM.material.uniforms, a = R.atmos; if (a) {
       u.uSun.value.copy(R.sun.color).multiplyScalar(a.sunI * 0.42); u.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * 0.5); u.uAmb.value.r += R.hemi.groundColor.r * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.g += R.hemi.groundColor.g * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.b += R.hemi.groundColor.b * R.hemi.intensity * 0.12 + 0.01;

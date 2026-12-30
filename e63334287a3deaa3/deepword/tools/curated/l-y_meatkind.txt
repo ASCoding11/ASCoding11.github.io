@@ -45,3 +45,18 @@ pheasant
 kangaroo
 frog legs
 capicola
+
+[drop]
+mushroom pate
+
+[add]
+Partridge
+Grouse
+Poultry
+Game
+Offal
+Emu
+Llama
+Whale
+Shark
+Guinea pig

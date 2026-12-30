@@ -35,6 +35,7 @@ bacon
 ham
 lunch meat
 --- 30
+Seafood
 
 [gem]
 guacamole
@@ -45,3 +46,8 @@ coleslaw
 tofu
 sushi
 cream cheese
+
+[add]
+Seafood
+Pate
+hamburger|mince

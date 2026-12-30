@@ -8,7 +8,8 @@
 
   // ------------------------------------------------------------------ systems
   // RP.sys.add('props', { order, load, init, start, clear, step, frame }); every function is optional.
-  //   load()             before the title: a Promise for what must be there (files). What can wait goes to RP.sys.later (below)
+  //   load()             before the title: a Promise for what must be there (files). What play needs but the title doesn't: RP.sys.soon;
+  //                      what can wait longer: RP.sys.later (both below)
   //   init()             once, when everything is loaded and the renderer runs
   //   start(how)         a game begins or goes on: RP.G.player exists. how: 'new' | 'load' | 'retry' | 'mission'
   //   clear()            take away everything you put in for the game that ends
@@ -27,18 +28,41 @@
   }
   // (S.cost(): how many milliseconds of script each system takes in a frame, a slow average, and its worst: 'city 0.2/3.1 …')
   S.run = function (fn, a, b, c) {
-    for (var i = 0; i < L.length; i++) {
-      var o = L[i]; if (!o[fn] || o.off) continue; var t = performance.now(); try { o[fn](a, b, c); } catch (e) { fail(o, fn, e); }
-      t = performance.now() - t; if (fn === 'init') o.initMs = t; if (fn === 'step' || fn === 'frame') o.t = (o.t || 0) + t; if (fn === 'frame') { o.ms = (o.ms || 0) * 0.97 + o.t * 0.03; if (o.t > (o.max || 0)) o.max = o.t; o.t = 0; }
+    for (var i = 0, t0 = performance.now(), t1, t; i < L.length; i++) {
+      var o = L[i]; if (!o[fn] || o.off) continue; try { o[fn](a, b, c); } catch (e) { fail(o, fn, e); }
+      t1 = performance.now(); t = t1 - t0; t0 = t1; if (fn === 'init') o.initMs = t; if (fn === 'step' || fn === 'frame') o.t = (o.t || 0) + t; if (fn === 'frame') { o.ms = (o.ms || 0) * 0.97 + o.t * 0.03; if (o.t > (o.max || 0)) o.max = o.t; o.t = 0; }
     }
+    if (fn === 'frame') { used = 0; room = Math.max(3, Math.min(8, (a || 0) * 180)); }
+  };
+  // What is built bit by bit as you go (houses, yards, shop windows, walls, street things, people's bodies) takes turns, so that not all of it falls into one picture:
+  // S.bit('yards', fn) calls fn, which does a little of yours, unless the others have had their share of this picture already (3 ms at 60 a second, 6 at 30). Nobody waits
+  // for more than `most` pictures in a row (5; fewer for what you would miss from afar), and while loading or with everything asked for at once (tests, pictures) nobody waits at all. True when it was called.
+  var used = 0, room = 3, waits = {};
+  S.bit = function (name, fn, most) {
+    var G = RP.G, t; if (used >= room && G.running && !G.loading && !(RP.Landmarks && RP.Landmarks.now) && !(RP.Yards && RP.Yards.fast) && (waits[name] = (waits[name] || 0) + 1) <= (most || 5)) return false;
+    waits[name] = 0; t = performance.now(); fn(); used += performance.now() - t; return true;
   };
   S.cost = function (reset) { var s = L.filter(function (o) { return o.ms > 0.02 || o.max > 1; }).map(function (o) { return o.name + ' ' + (o.ms || 0).toFixed(1) + '/' + (o.max || 0).toFixed(1); }).join('  '); if (reset) L.forEach(function (o) { o.max = 0; }); return s; };
   // (S.boot(): what took long before the title: 'city load 900, streets init 120 …', ms)
   S.boot = function () { var l = []; L.forEach(function (o) { if (o.loadMs > 40) l.push([o.loadMs, o.name + ' load']); if (o.initMs > 15) l.push([o.initMs, o.name + ' init']); }); return l.sort(function (a, b) { return b[0] - a[0]; }).map(function (q) { return q[1] + ' ' + Math.round(q[0]); }).join(', '); };
   // (tell(share) as it goes on; wait: false leaves what is for later to S.rest(), which only the game itself does)
   S.load = function (tell, wait) {
-    var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; var t = performance.now(); return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { o.loadMs = performance.now() - t; k++; if (tell) tell(k / n); }); })).then(function () { return wait === false ? null : S.rest(); });
+    var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; var t = performance.now(); return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { o.loadMs = performance.now() - t; k++; if (tell) tell(k / n); }); })).then(function () { var p = begin(); return wait === false ? null : p.then(S.rest); });
   };
+  // whose files are still on their way (tests/play.js says it when the title never comes)
+  S.waiting = function () { return L.filter(function (o) { return o.load && o.loadMs == null; }).map(function (o) { return o.name; }).concat(SOON.filter(function (o) { return o.ms == null; }).map(function (o) { return 'soon ' + o.name; })); };
+  // What play needs from its first moment and the title doesn't (people, cars: 4 MB, and nobody walks or drives behind the title): S.soon('people', fn) before S.load. It starts
+  // when the title's own files are in, all at once, while the streets are laid; Game.go doesn't let anybody into the city before S.all() is through. S.here(): the share that is
+  // there, 1 for all. What comes later waits for it, so it doesn't take the line away. What fails is asked for again: twice more, or with `must` (nobody can be put into the city without
+  // people) until it is there. S.stuck(): something is being asked for again, and Game.go says so instead of staying dark for good.
+  var SOON = [], came = 0, all = null, let_in; all = new Promise(function (ok) { let_in = ok; });
+  S.soon = function (name, fn, must) { SOON.push({ name: name, fn: fn, must: must, bad: 0 }); }; S.stuck = function () { return SOON.some(function (o) { return o.out; }); };
+  function fetchIt(o) { return Promise.resolve().then(o.fn).then(function () { o.out = false; }, function (e) { console.error('[soon: ' + o.name + ']', e); if (++o.bad > 2 && !o.must) { o.out = false; return; } o.out = true; return new Promise(function (ok) { setTimeout(ok, 3000); }).then(function () { return fetchIt(o); }); }); }
+  S.all = function () { return all; }; S.here = function () { return SOON.length ? came / SOON.length : 1; };
+  function begin() {
+    Promise.all(SOON.map(function (o) { var t = performance.now(); return fetchIt(o).then(function () { o.ms = performance.now() - t; came++; }); })).then(function () { came = SOON.length; let_in(); if (open) next(); });
+    return all;
+  }
 
   // What nobody misses in the first minute comes after the title: S.later('buses', fn, rank) in your load(). fn() gives a Promise; they run one after the
   // other, lowest rank first (50), so they never take the line away from the streets. Until yours is through, do with what you have. It gives a Promise that
@@ -50,6 +74,7 @@
   S.rest = function () { open = true; return new Promise(function (ok) { idle.push(ok); next(); }); };
   // (one after the other, so nothing stutters; a second one runs beside a job that takes more than a second, and at once whatever somebody needs now)
   function next() {
+    if (Q.length && S.here() < 1 && !Q.some(function (j) { return j.rank < 0; })) return;   // (begin() calls again)
     if (!Q.length) { if (!busy) idle.splice(0).forEach(function (f) { f(); }); return; } Q.sort(function (a, b) { return a.rank - b.rank; });
     if (busy > 1) return; if (busy && Q[0].rank >= 0 && performance.now() - since < 1000) { if (!again) again = setTimeout(function () { again = 0; next(); }, 1050); return; }
     var j = Q.shift(), t = since = performance.now(); busy++;

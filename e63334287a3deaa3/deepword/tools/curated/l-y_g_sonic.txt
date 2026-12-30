@@ -33,6 +33,25 @@ Gerald Robotnik
 Agent Stone
 Jet the Hawk
 Infinite
+Wave the Swallow
+--- 30
+Storm the Albatross
+Vanilla the Rabbit
+Sally Acorn
+Orbot
+Cubot
+Hyper Sonic
+Classic Sonic
+Tikal
+Tails Doll
+Mephiles the Dark
+Werehog
+Zavok
+Mecha Sonic
+Motobug
+Wade Whipple
+Chip
+Froggy
 
 [gem]
 Longclaw
@@ -41,3 +60,241 @@ Tangle the Lemur
 Fang the Sniper
 Ray the Flying Squirrel
 Bean the Dynamite
+
+[add]
+Johnny|Johnny the henchman
+Gardon
+Old Man Owl
+Coral the Betta
+Nocturnus
+Lumina Flowlight
+Void
+Kukku|Battle Kukku|Great Battle Kukku XV
+Speedy the bird
+Heavy|Heavy the Robot
+Bomb|Bomb the Robot
+Wechnia
+Neo Metal Sonic
+Metal Overlord
+Time Eater
+Egg Emperor
+Egg Viper
+Egg Hornet
+Egg Walker
+Egg Golem
+Egg Dragoon
+Death Egg Robot
+Big Arm
+Red Eye
+Doom's Eye|Dooms Eye
+Black Bull
+Egg Breaker
+Black Arms
+Heavy Rider
+Heavy King
+Heavy Shinobi
+Giganto
+Wyvern
+Knight titan|The Knight
+Supreme titan|The Supreme
+Koco|Kocos
+Hermit Koco
+Elder Koco
+Ariem the Sheep|Ariem
+Caliburn
+Ali Baba
+Sinbad
+Nimue|Lady of the Lake
+Excalibur Sonic
+Babylon Guardian
+Dave the Intern
+Mayor Fink
+Comedy Chimp
+Soar the Eagle
+Lady Walrus
+Lyric the Last Ancient|Lyric
+Fastidious Beaver
+Perci the Bandicoot
+Clutch the Opossum|clutch
+D-Fekt
+Max Acorn|King Max Acorn
+Elias Acorn
+Geoffrey St. John
+Hershey the Cat
+Mina Mongoose
+Ash Mongoose
+Tommy Turtle
+Johnny Lightfoot
+Julie-Su
+Lien-Da
+Dimitri the Echidna
+Locke the Echidna
+Fiona Fox
+Scourge the Hedgehog|scourge
+Monkey Khan
+Ixis Naugus|Naugus
+Mammoth Mogul
+Dulcy the Dragon
+Hope Kintobor
+Lupe the Wolf
+Saffron Bee
+Jules the Hedgehog
+Bernadette the Hedgehog
+Constable Remington
+Larry Lynx
+Patch the Coyote
+Anti-Sonic
+Breezie the Hedgehog
+Porker Lewis
+Tekno the Canary
+Shortfuse the Cybernik
+Grimer
+Ivo Kintobor
+Chuck Thorndyke
+Ella
+Nelson Thorndyke
+Lindsey Thorndyke
+Danny
+Frances
+Helen
+Sam Speed
+Bokkun
+Decoe
+Bocoe
+Black Narcissus
+Pale Bay Leaf
+Yellow Zelkova
+Red Pine
+Molly
+Galaxina
+Sleet
+Dingo
+Trevor
+Bartleby
+Cyrus
+Wes Weasley
+Mimic the Octopus|mimic
+Rough the Skunk|rough and tumble
+Tumble the Skunk
+Clove the Pronghorn
+Gadget the Wolf
+Thorn Rose
+Black Rose
+Knuckles the Dread
+Sails|sails tails
+Chaos Sonic
+Crazy Carl
+Agent Willoughby
+Mister Mustache
+Omochao
+Dark Chao
+Hero Chao
+Wisp|Wisps
+E-121 Phi
+Chopper
+Newtron
+Batbrain
+Ball Hog
+Burrobot
+Jaws
+Orbinaut
+Roller
+Splats
+Buzzer
+Chop Chop
+Masher
+Spiny
+Grabber
+Aquis
+Octus
+Rexon
+Sol
+Asteron
+Shellcracker
+Slicer
+Clucker
+Balkiry
+Nebula
+Turtloid
+Whisp
+Spiker
+Crawl
+Flasher
+Rhinobot
+Monkey Dude
+Jawz
+Bloominator
+Catakiller Jr
+Fireworm
+Sandworm
+Skorp
+Penguinator
+Star Pointer
+Blastoid
+Clamer
+Ribot
+Snale Blaster
+Flybot767
+Dragonfly
+Butterdroid
+Madmole
+Mushmeanie
+Cluckoid
+Toxomister
+Batbot
+Iwamodoki
+Spikebonker
+Barry the Quokka|barry
+Dark Sonic|dark super sonic
+Hyper Knuckles
+Chaotix|team chaotix|the chaotix
+Dodon Pa
+Tails|tales|miles|tails the fox|the fox|tailes
+Knuckles|nuckles|knuckels|nuckels
+Doctor Eggman|ivo robotnik|dr ivo robotnik|egg man|robotnick
+Tom Wachowski|tom|donut lord|sheriff tom|tom and maddie
+Maddie Wachowski|maddie
+Gerald Robotnik|gerald|professor gerald|professor robotnik
+Agent Stone|stone
+Wave the Swallow|wave
+Storm the Albatross|storm
+Mighty the Armadillo|mighty
+Tangle the Lemur|tangle
+Whisper the Wolf|whisper
+Fang the Sniper|fang|nack|fang the hunter|fang the weasel
+Ray the Flying Squirrel|ray
+Bean the Dynamite|bean
+Bark the Polar Bear|bark
+Surge the Tenrec|surge
+Dr. Starline|starline|doctor starline
+Belle the Tinkerer|belle
+Jewel the Beetle|jewel
+Lanolin the Sheep|lanolin
+Trip the Sungazer|trip
+Orbot|orbot and cubot
+Mephiles the Dark|mephiles
+Princess Elise|elise
+Eclipse the Darkling|eclipse
+Marine the Raccoon|marine
+Shade the Echidna|shade
+Honey the Cat|honey
+Sally Acorn|sally|princess sally|princess sally acorn
+Bunnie Rabbot|bunnie|bunny rabbot
+Antoine D'Coolette|antoine
+Rotor the Walrus|rotor
+Scratch|scratch and grounder
+Manic the Hedgehog|manic
+Sonia the Hedgehog|sonia
+Chris Thorndyke|chris
+Wade Whipple|wade
+Abraham Tower|gun commander
+Chaos|chaos zero
+Amy Rose|amy the hedgehog|amy rose the hedgehog
+Tikal|tikal the echidna
+Sonic|sonik|the hedgehog
+Rouge|the bat|rogue the bat
+Vector|vector the croc
+Doctor Eggman|doctor robotnik|egg head
+Big the Cat|big cat
+Chaos|kaos
+Charmy Bee|charmie

@@ -124,8 +124,6 @@ shango
 cernunnos
 viracocha
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
@@ -1459,6 +1457,59 @@ Stata Mater
 Tellumo
 Sol Indiges
 Antinous
+zeus|zues|zuse|zoos|zuess|zeuz|zoose|zeus god of thunder|king zeus|zus
+poseidon|posidean|poside|percy jacksons dad|posieden
+athena|pallas athena|athens god
+hades|haydees
+apollo|appalo
+aphrodite|afrodita|afrodity|afroditi|aphrodight
+ares|aries|ares god of war|airis|areas|aires|aris
+artemis|artimus|artimas
+hera|heara|heira|hara|hira
+dionysus|dyonisus|dionisis|dynosis|dianisus|dionycis
+persephone|persefony
+demeter|demetra
+eros|erose
+cronus|father time titan
+hestia|hestier
+nike|nikey|nikki|nikie|nyke
+gaia|gia|geia|gaya|gaiya|gea|ghea|giaa|mother gaia
+atlas|atless
+pan|the god pan
+Hercules|hercleas
+Nyx|nyks|nix|nyxx|nicks
+helios|elios
+hecate|heketa|hecuty
+Chaos|kaos|khaos|caos
+nemesis|nemises
+thanatos|thanos the god of death
+hypnos|hipnose
+selene|selena|celine|selini
+rhea|rea|rhia|reah
+iris|irise|irus
+eos|aeos|eeos
+the muses|9 muses
+tyche|tike|tyke|tichy
+Hebe|hebi
+Eris|eres
+Asclepius|esclepius
+Erinyes|erinys
+Moirai|three fates
+Zephyrus|zephyr|zephyros|zephir
+Momus|momos
+Aion|aeon
+Pontus|pontos
+oceanus|okeanos|oceanos
+Tartarus|tartaros|tartaris|tarturus|tarterus
+Amphitrite|amphitrit|ampitrite
+Anemoi|the winds|wind gods
+Boreas|north wind
+Triton|king triton
+Deimos|demos god of terror
+Phobos|phobus
+Psyche|psyke|syche|physche
+Hygieia|hygia
+themis|themes
 
 [drop]
 # The God of living faiths is not a god "from mythology", and category names are not gods.

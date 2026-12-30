@@ -53,3 +53,11 @@ Cog
 Dentures
 Jaws of an excavator
 Narwhal
+
+[add]
+Zipper|zip
+Comb|hair comb
+Fake teeth|false teeth
+Bulldozer bucket|digger bucket
+Lice comb|nit comb
+Alligator clip|crocodile clip

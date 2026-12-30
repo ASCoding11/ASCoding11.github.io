@@ -8,18 +8,20 @@
  * next wish. A present stands in the camp for good, in every new camp too, and is +D.BOAT.per on every sale.
  *
  * NOTHING IS DUE. The boat waits at the landing as long as it takes, days too: no day limit, no streak, no countdown. It
- * comes for the first time on the day after the Autumn Hills first opened, and after the last present it is done.
+ * comes for the first time on the day after the Autumn Hills first opened.
+ * AFTER THE LAST PRESENT, from the next day on, it trades (D.BOAT.more): the same wishes, now for a chest of cash, and the shop's flag goes up
+ * the mast at the landing. All eight flags are a little more on every sale for good; then the next eight.
  * HOW MUCH. About D.BOAT.sec seconds of felling for a wood, armfuls of planks, some chairs, at the player's own axe, stack
  * and boots; fixed when the wish is made. In a new camp it waits until the hills are open again, and a wish that is too big
  * by then shrinks, and what is on board shrinks with it (so it is never suddenly full).
  * Helpers never touch it. Saved as S.boat: n presents so far, d the day it was first heard of, w the wish ([kind, wood, how
  * many, on board] each), t seconds until it is back, g 1 while a present is on board, r the camp the wish was made in,
- * on 1 once it has come for the first time.
+ * on 1 once it has come for the first time, m 1 once it trades. n counts on past the presents.
  */
 (function (root) {
   'use strict';
   var D = root.HW && root.HW.DATA || (typeof require === 'function' ? require('./data.js') : null);
-  var B = D.BOAT, ALL = B.gifts.length;
+  var B = D.BOAT, ALL = B.gifts.length, X = B.more, SHOPS = D.ORDER.who.length;
   function whole(v, max) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0; }
 
   function Boat(core, Daily) {
@@ -28,16 +30,20 @@
     function dist(q) { var P = core.S.p; return Math.hypot(P.x - q[0], P.z - q[1]); }
     api.open = function () { return core.areaOpen('hills') && core.stOpen('shop'); };
     api.got = function () { var s = st(); return s ? s.n : 0; };
-    api.mult = function () { return 1 + B.per * api.got(); };
+    api.mult = function () { return 1 + B.per * Math.min(ALL, api.got()) + X.per * api.rounds(); };
+    api.more = function () { var s = st(); return !!s && s.m > 0; };   // it trades for cash now
+    api.loads = function () { return Math.max(0, api.got() - ALL); };
+    api.rounds = function () { return Math.floor(api.loads() / SHOPS); };   // how often all the flags were up
+    api.flags = function () { return api.loads() % SHOPS; };
     // at the landing: loading, or with a present to hand over
     api.here = function () { var s = st(); return !!s && api.open() && (s.g > 0 || s.w.length > 0); };
-    api.gift = function () { var s = st(); return api.here() && s.g ? B.gifts[s.n] : null; };
+    api.gift = function () { var s = st(); return api.here() && s.g ? B.gifts[s.n] || ['chest', 'Chest'] : null; };
     api.who = function () { return D.ORDER.who[api.got() % D.ORDER.who.length]; };
     // what it still takes: [{ k, sp (the one wood asked for, '' = any), of, got }], [] when there is no wish to fill
     api.wish = function () { var s = st(); return api.here() && !s.g ? s.w.map(function (p) { return { k: p[0], sp: p[1], of: p[2], got: p[3] }; }) : []; };
     api.wants = function () { return api.here(); };
     // seconds until it is back, 0 when it is here or not coming
-    api.away = function () { var s = st(); return s && !s.w.length && !s.g && s.n < ALL ? Math.max(0, s.t) : 0; };
+    api.away = function () { var s = st(); return s && !s.w.length && !s.g && (s.n < ALL || s.m) ? Math.max(0, s.t) : 0; };
     api.done = function () { return api.got() >= ALL; };
 
     function size(k, sp, one) {
@@ -84,15 +90,18 @@
       look -= dt; if (look <= 0) {
         look = 1; if (!api.open()) return;
         var day = Daily.day(core.jobs.now());
-        if (!s) { s = core.S.boat = { n: 0, d: core.S.th && core.S.th.o > D.HOUSE.first ? day - 1 : day, w: [], t: 0, g: 0, r: core.S.prestiges, on: 0 }; }
-        if (s.n >= ALL) return;
+        if (!s) { s = core.S.boat = { n: 0, d: core.S.th && core.S.th.o > D.HOUSE.first ? day - 1 : day, w: [], t: 0, g: 0, r: core.S.prestiges, on: 0, m: 0 }; }
+        if (s.n >= ALL && !s.m) { if (day > s.d) { s.m = 1; make(s); core.ev.push({ e: 'boatMore' }); } return; }
         if (!s.on) { if (day > s.d) { s.on = 1; make(s); core.ev.push({ e: 'boatNew' }); } return; }
         if (s.w.length && s.r !== core.S.prestiges) fit(s);
         if (!s.w.length && !s.g && s.t <= 0) { s.g = 1; core.ev.push({ e: 'boatIn', who: api.who() }); }
       }
       if (no && dist(B.drop) > D.ZONE + 0.6) no = false;
       if (s && s.g && api.open() && dist(B.drop) <= D.ZONE) { if ((hold += dt) >= 0.3) {
-        hold = 0; var g = B.gifts[s.n], who = api.who(); s.g = 0; s.n++; core.ev.push({ e: 'gift', id: g[0], name: g[1], n: s.n, who: who, all: s.n >= ALL }); if (s.n < ALL) make(s);
+        hold = 0; var g = B.gifts[s.n], who = api.who(); s.g = 0; s.n++;
+        if (g) core.ev.push({ e: 'gift', id: g[0], name: g[1], n: s.n, who: who, all: s.n >= ALL });
+        else core.ev.push({ e: 'chest', who: who, n: s.n - ALL, flags: api.flags() || SHOPS, of: SHOPS, all: !api.flags(), cash: core.grant(core.cashFor(X.sec), 'chest') });
+        if (s.n === ALL) s.d = Math.max(s.d, Daily.day(core.jobs.now())); else make(s);   // (the trading starts on another day)
       } } else hold = 0;
     };
     return api;
@@ -100,11 +109,11 @@
   // a saved boat, every field checked; anything that makes no sense reads as not here yet
   Boat.clean = function (o) {
     if (!o || typeof o !== 'object' || !whole(o.d, 1e7)) return null;
-    var s = { n: whole(o.n, ALL), d: whole(o.d, 1e7), w: [], t: Math.min(B.trip, Math.max(0, +o.t || 0)), g: o.g === 1 ? 1 : 0, r: whole(o.r, 1e9), on: o.on || o.n ? 1 : 0 };
+    var s = { n: whole(o.n, 1e6), d: whole(o.d, 1e7), w: [], t: Math.min(B.trip, Math.max(0, +o.t || 0)), g: o.g === 1 ? 1 : 0, r: whole(o.r, 1e9), on: o.on || o.n ? 1 : 0, m: o.m === 1 && whole(o.n, 1e6) >= ALL ? 1 : 0 }; if (!s.m) s.n = Math.min(ALL, s.n);
     if (Array.isArray(o.w)) o.w.slice(0, 2).forEach(function (p) {
       if (!Array.isArray(p) || !D.KINDS[p[0]] || !whole(p[2], B.max)) return; var of = whole(p[2], B.max); s.w.push([p[0], p[0] === 'log' ? (D.SPECIES[p[1]] ? p[1] : 'pine') : '', of, whole(p[3], of)]);
     });
-    if (s.n >= ALL) { s.w = []; s.g = s.t = 0; } else if (s.w.length) { s.g = s.t = 0; if (s.w.every(function (p) { return p[3] >= p[2]; })) s.w[0][3]--; } else if (s.g) s.t = 0;
+    if (s.n >= ALL && !s.m) { s.w = []; s.g = s.t = 0; } else if (s.w.length) { s.g = s.t = 0; if (s.w.every(function (p) { return p[3] >= p[2]; })) s.w[0][3]--; } else if (s.g) s.t = 0;
     return s;
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Boat;

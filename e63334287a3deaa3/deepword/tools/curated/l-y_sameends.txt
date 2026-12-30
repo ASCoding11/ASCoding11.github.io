@@ -29,3 +29,7 @@ Egyptian goose
 Red snapper
 Tree rat
 Hogfish
+
+[add]
+Erne
+Horsefish|horse fish

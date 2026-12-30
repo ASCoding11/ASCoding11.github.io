@@ -1670,3 +1670,4 @@ GreenBrowser
 Quark browser
 Huawei Browser
 Mi Browser
+Windows Vista|Vista

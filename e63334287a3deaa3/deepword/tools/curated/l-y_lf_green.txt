@@ -35,6 +35,7 @@ Bush
 Kermit the Frog
 Leprechaun
 --- 30
+Field
 
 [lure]
 Yoda
@@ -49,3 +50,12 @@ The Statue of Liberty
 Granny Smith
 Pistachio
 Slimer
+
+[add]
+Snooker table
+Field
+Brussels sprouts|sprouts|brussel sprouts
+Zucchini|courgette
+Exit sign|fire exit sign
+Snot|bogey
+Soccer field|football pitch
