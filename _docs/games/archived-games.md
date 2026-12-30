@@ -68,10 +68,10 @@ Back Room page and the phone page (archive.js), with its type and line from `INF
 player's saves. `ARCHIVED` is the one list: taking a game's row out of it when bringing the game back (the step
 above) takes it out of the Archive and the "Ask for a game back" menu together, with nothing to change in
 archive.js. When archiving a game, add its row to `ARCHIVED` (with `'p'` for a daily puzzle) and, if it has none
-yet, a row in `INFO` in archive.js for its type and line. Starhop's **hangar shop is closed for now**
-(`SHOP_OPEN = false` above `renderHangar`, the owner's call): skins can't be bought with shards and the
-hangar shows only owned ones, owned skins still equip, shards still add up, and the in-run revive is unchanged; set
-it to `true` to open buying again.
+yet, a row in `INFO` in archive.js for its type and line. Starhop's **hangar shop is open** since January 1,
+2027 (`SHOP_OPEN = true` above `renderHangar`): every skin shows and can be bought with shards from play. Set to
+`false`, skins can't be bought and the hangar shows only owned ones, owned skins still equip, shards still add up,
+and the in-run revive is unchanged.
 
 - **Kartwheel's models (December 2026).** `kartwheel/index.html` holds the race, the cameras, the online play and
   the road itself; the shapes are in two files beside it, both made in code with `modelkit.js`, `carkit.js` and

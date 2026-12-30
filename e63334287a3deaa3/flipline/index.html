@@ -1279,9 +1279,9 @@ const TIERS=['Tier 1: the basics','Tier 2: the grid','Tier 3: the machines','Tie
 
 // ======================= SAVE =======================
 const SAVE_KEY='flipline:save',SAVE_V=1;
-// The garage shop is closed for now (the owner's call): nothing can be bought or is shown for sale (garList), what a save already owns stays owned and can be chosen,
-// and coins still add up from play. Set this to true to open buying again; nothing else needs to change.
-const SHOP_OPEN=false;
+// The garage shop is open, for coins that only come from play. false closes it: nothing can be bought or is shown for sale (garList), what a save already owns
+// stays owned and can be chosen, and coins still add up; nothing else needs to change.
+const SHOP_OPEN=true;
 // While it is closed, what it will sell isn't shown: the garage has what a save owns and the secret vehicles you win by playing.
 const garList=tab=>(tab==='veh'?VEH:tab==='rid'?RID:THEMES).filter(it=>SHOP_OPEN||it.feat||owned(it.id));
 function freshSave(){return{v:SAVE_V,coins:0,veh:'hopper',rid:'sol',thm:'canyon',own:{hopper:1,sol:1,canyon:1},

@@ -436,8 +436,8 @@
 
   /* ---------- the garage ---------- */
   const gar = { tab: 'cars', prev: null, wheel: false }, bit = (k, i) => k + ':' + i;
-  // Looks with a price stay out of sight until January 1, 2027 (the owners' call). Your own and the free ones always show, and an owner sees them all. true opens them.
-  const LOOKS_OPEN = false, looksShown = () => LOOKS_OPEN || !!(window.BackRoomCaptains && BackRoomCaptains.captain());
+  // Looks with a price are on sale to everyone, for credits that only come from play. false hides them again: your own and the free ones still show, and an owner sees them all.
+  const LOOKS_OPEN = true, looksShown = () => LOOKS_OPEN || !!(window.BackRoomCaptains && BackRoomCaptains.captain());
   const has = (k, i) => i === 0 || !!save.bits[bit(k, i)], coin = (n) => { const s = el('span', 'pr'); s.dataset.noi18n = ''; s.append(el('i', 'coin'), document.createTextNode(F(n))); return s; };
   function buy(n) { if (save.cr < n) { Snd.no(); toast(X('You need {n} more credits.', { n: F(n - save.cr) })); return false; } save.cr -= n; store(); credits(); Snd.buy(); return true; }
   function bars(id, up, nx) { const s = DR.spec(id, up, {}), t = nx && DR.spec(id, nx, {}), v = (q) => [smooth(60, 420, q.kw / (1000 * 1.70) * (1 + q.boost) / q.m * 1300) * 0.92 + 0.08, (q.muR / 1.30 - 0.95) / 0.5, (q.lock / RAD - 38) / 26, 1 - (q.m - 700) / 1150], a = v(s), b = t && v(t), g = el('div', 'bars'); ['Power', 'Grip', 'Angle', 'Lightness'].forEach((n, i) => { const e = el('i'); e.style.setProperty('--v', clamp(a[i], 0.04, 1) * 100 + '%'); if (b) e.style.setProperty('--n', clamp(b[i], 0.04, 1) * 100 + '%'); g.append(el('span', '', n), e); }); return g; }
