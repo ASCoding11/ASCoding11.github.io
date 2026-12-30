@@ -4863,12 +4863,12 @@ function updateHud(){
   setHidden('lobby',!(G.mode==='online'&&rs&&ph==='lobby'&&!G.studio));
   if(G.mode==='online'&&rs&&ph==='lobby'){const n=liveIds().length;let lm;
     if(rs.lr){   // a host with ready up: the count and the timer go in the ready row, which stays put while lobbyMsg shows "Copied"
-      lm=n<2?(Net.isPublic?'Starts by itself once 2 players are here.':'Waiting for at least one more player. Send them the invite link.'):G.host&&!Net.isPublic?'Starts 5 s after half the room is ready, or when the timer runs out. Start round starts it now.':'Starts 5 s after half the room is ready, or when the timer runs out.';
+      lm=n<2?(Net.isPublic?'Starts by itself once 2 players are here. To play bots now, open the menu (Esc), leave and pick Hide or Seek practice.':'Waiting for at least one more player. Send them the invite link.'):G.host&&!Net.isPublic?'Starts 5 s after half the room is ready, or when the timer runs out. Start round starts it now.':'Starts 5 s after half the room is ready, or when the timer runs out.';
       const c=readyCount(rs),go=startAt(rs),s=Math.max(0,Math.ceil((go-now())/1000)),soon=go&&rs.rr&&go===rs.rr;
       setText('rdNote',T('{n} of {m} ready',{n:c.r,m:c.n})+(go?' · '+(soon?T('Starting in {n}…',{n:Math.min(s,5)}):T('Starting in {t}',{t:fmtT(s)})):''));
       const cl=soon||go&&s<=5?'go':'';if(hudCache.rdCl!==cl){hudCache.rdCl=cl;$('rdNote').className=cl}
       const on=String(isReady(Net.uid,rs));if(hudCache.rdOn!==on){hudCache.rdOn=on;$('lobbyReady').setAttribute('aria-pressed',on)}}
-    else lm=rs.as?'Starting in '+Math.max(0,Math.ceil((rs.as-now())/1000))+'…':Net.isPublic?'Starts by itself once 2 players are here.':n<2?'Waiting for at least one more player. Send them the invite link.':G.host?'Press Start when everyone is in.':'Waiting for the host to start.';
+    else lm=rs.as?'Starting in '+Math.max(0,Math.ceil((rs.as-now())/1000))+'…':Net.isPublic?'Starts by itself once 2 players are here. To play bots now, open the menu (Esc), leave and pick Hide or Seek practice.':n<2?'Waiting for at least one more player. Send them the invite link.':G.host?'Press Start when everyone is in.':'Waiting for the host to start.';
     setHidden('rdRow',!rs.lr);setText('lobbyMsg',T(lm));setText('rotNote',rotText(rs));
     const pk=[...Net.others.keys()].filter(k=>Net.live(k)).join()+G.hostUid+JSON.stringify(rs.set)+G.host+(rs.lr?liveIds().map(u=>isReady(u,rs)?1:0).join(''):'');if(hudCache.lobby!==pk){hudCache.lobby=pk;renderLobby()}}
   if(G.mode==='online'&&ph==='end'&&!$('end').hidden)setText('endMsg',(liveIds().length>=2?'Next round in ':'Back to the lobby in ')+Math.max(0,Math.ceil(left))+'…');
