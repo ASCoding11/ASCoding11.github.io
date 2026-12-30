@@ -3,19 +3,16 @@ Change the sign in the room's script or in stuff.py first, then run this. It dra
 one room: auction.i3,i4). --look swaps nothing, lists what differs and writes /tmp/<id>-old.png and -new.png: look at them and name what you want. Just auction swaps all that differs, and that takes in
 paintings that only drew their leaves elsewhere, and in the tailor's the mirrors, which come out black here.
 The rest of the sheet is packed a second time too, so do a room once, not ten times. It needs what bake.py needs, less the props. A picture must keep its size, or the others move: then the room has to be baked."""
-import gzip, io, json, os, sys
+import io, os, sys
 import numpy as np
 from PIL import Image
 import kit
 kit.Room.lib = lambda R, name: dict(P=np.array([[-.2, 0, -.2], [.2, .4, .2], [.2, 0, -.2]]), N=np.zeros((3, 3)), U=np.zeros((3, 2)), I=np.array([[0, 1, 2]]), L=np.zeros(3, int), C=np.ones((3, 3)), page='home')   # (a prop's shape is no matter here)
-import bake, importlib.util
+import bake, importlib.util, packs
 OUT = bake.OUT
 def read(i):
-    raw = gzip.decompress(open(f'{OUT}/{i}.bin', 'rb').read()); n = int.from_bytes(raw[:4], 'little'); h = json.loads(raw[4:4 + n]); b = raw[4 + n:]; return h, [[k, b[o:o + l]] for k, o, l in h['a']]
-def write(i, h, A):   # the same layout as bake.py's pack()
-    h['a'] = []; body = b''
-    for k, d in A: h['a'].append([k, len(body), len(d)]); body += d + b'\0' * (-len(d) % 4)
-    j = json.dumps(h, separators=(',', ':')).encode(); j += b' ' * (-(len(j) + 4) % 4); open(f'{OUT}/{i}.bin', 'wb').write(gzip.compress(len(j).to_bytes(4, 'little') + j + body, 9, mtime=0))
+    h, A = packs.read(f'{OUT}/{i}.bin'); return h, [[k, d] for k, d in A.items()]
+def write(i, h, A): packs.write(f'{OUT}/{i}.bin', h, dict(A))
 def one(i, only, look):
     sp = importlib.util.spec_from_file_location('room_' + i, f'{kit.HERE}/rooms/{i}.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); R = m.make(); bake.sheet(R)
     h, A = read(i); q = next(a for a in A if a[0] == 'shw'); old = Image.open(io.BytesIO(q[1])).convert('RGB'); new = R.sheet

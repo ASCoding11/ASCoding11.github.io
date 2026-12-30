@@ -3,14 +3,14 @@ Every room's script is run with things of no shape, which says what stands where
 in runs that no triangle crosses. A run goes to the call it stands nearest to, the order kept; what comes out is turned and scaled back and written to
 WORK/props/<name>.npz as props.py would have (positions to 2 mm; the colour C, only used for bounced light, from the sheet's picture).
 A thing used more than once must come out the same every time: the best one is kept and the others are held against it."""
-import sys, gzip, json, importlib, types, os, math
+import sys, importlib, types, os, math, packs
 from kit import *
 from PIL import Image
 OUT = os.path.join(HERE, '../../assets/rooms'); SHIPPED = os.environ.get('PACKS', OUT)
 V = np.dtype([('p', '<i2', 3), ('l', 'u1'), ('g', 'u1'), ('n', 'i1', 4), ('uv', '<u2', 2), ('t', 'u1', 4), ('a', 'u1', 4), ('b', 'u1', 4)])
 KNOWN = {}                                             # name -> [(quality, dict)]
 def pack(id):
-    raw = gzip.decompress(open(f'{SHIPPED}/{id}.bin', 'rb').read()); n = int.from_bytes(raw[:4], 'little'); head = json.loads(raw[4:4 + n]); A = {k: raw[4 + n + a:4 + n + a + b] for k, a, b in head['a']}
+    head, A = packs.read(f'{SHIPPED}/{id}.bin')
     return head, np.frombuffer(A['V'], V), np.frombuffer(A['Vi'], np.uint32).reshape(-1, 3).astype(int)
 def calls(id):
     """what the script stands where: name, the turn, the place, scale, and the part it belongs to"""

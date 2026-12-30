@@ -1,6 +1,6 @@
 # Rooms
 
-Every room of Grand Burglary is written as a Python script, lit here, once, by following light about (embree), and packed as `assets/rooms/<id>.bin`. The game only shows the result, so a room with thirty lamps costs no more than one with none.
+Every room of Grand Burglary is written as a Python script, lit here, once, by following light about (embree), and packed as `assets/rooms/<id>.bin`. The game only shows the result, so a room with thirty lamps costs no more than one with none. `packs.py` reads and writes that file for every tool here: most of what is in it lies turned round, which loses nothing and packs far smaller (all 53: 70 MB, not 115), and `undo` in `js/rooms.js` turns it back. Change one with the other, and raise `VERSION` in `js/rooms.js` when files change.
 
     python3.13 -m venv v && . v/bin/activate && pip install bpy embreex trimesh shapely mapbox_earcut numpy pillow
     export ROOMS=/tmp/rooms                          # a work folder outside the repo: downloads, thinned models, fonts

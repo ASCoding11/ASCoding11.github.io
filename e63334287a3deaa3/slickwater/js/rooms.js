@@ -24,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, R = RP.R, M = RP.M, X = RP.Rooms = { all: {}, here: null, list: [] }, DIR = 'assets/rooms/', VERSION = 4, FLOOR = 0.15;
+  var T = THREE, R = RP.R, M = RP.M, X = RP.Rooms = { all: {}, here: null, list: [] }, DIR = 'assets/rooms/', VERSION = 5, FLOOR = 0.15;
   var NEAR = 100, FAR = 150;          // m from its door: where a room comes in and where it goes
   var VX = 72, VY = 24, VZ = 72;      // the light grid's texture: three of these on top of each other
   X.K = { lamp: 0.85, day: 8 };     // how bright the lamps and the daylight are against the city's sun (at the usual exposure)
@@ -233,10 +233,27 @@
       return Promise.all(L); }).then(function () { return srgb ? job(function () { on(); withTex(t, function (gl, q) { gl.generateMipmap(q); }, R.renderer.getContext().TEXTURE_2D); }, k + ' mips') : 0; }).then(function () { return t; });
   }
   function half(v) { return T.DataUtils.toHalfFloat(v); }
+  // Most arrays lie in the file turned round, a column after the other and each number less the one before it, because that packs far smaller (tools/rooms/packs.py writes it and says what the letters are). Turned back here, a column a job.
+  var WIDE = { b: 1, d: 1, s: 2, i: 4 };
+  function undo(b, o, h) {
+    var u = new Uint8Array(b), out = new ArrayBuffer(b.byteLength), A = {}, L = [];
+    h.a.forEach(function (a) {
+      var at = o + a[1], n = a[2], how = a[3] ? a[3].split('') : null, row = 0, w = 0; A[a[0]] = [at, n]; if (!how) { new Uint8Array(out, at, n).set(u.subarray(at, at + n)); return; }
+      how.forEach(function (c) { row += WIDE[c]; }); how.forEach(function (c) { var k = w; w += WIDE[c]; L.push(job(function () { column(u, at + k * n / row, out, at + k, n / row, row, c); }, 'undo')); });
+    });
+    return Promise.all(L).then(function () { return { head: h, buf: out, A: A }; });
+  }
+  function column(u, p, out, at, n, row, c) {   // from u at p, n numbers, to out at at, one every row bytes
+    var i, j = 0, v = 0, x, q = p + n, r = q + n, s = r + n, t;
+    if (c === 'b') { t = new Uint8Array(out, at); for (i = 0; i < n; i++, j += row) t[j] = u[p + i]; }
+    else if (c === 'd') { t = new Uint8Array(out, at); for (i = 0; i < n; i++, j += row) t[j] = v = v + u[p + i] & 255; }
+    else if (c === 's') { t = new Int16Array(out, at, out.byteLength - at >> 1); row >>= 1; for (i = 0; i < n; i++, j += row) { x = u[p + i] | u[q + i] << 8; v += x >> 1 ^ -(x & 1); t[j] = v; } }
+    else { t = new Int32Array(out, at, out.byteLength - at >> 2); row >>= 2; for (i = 0; i < n; i++, j += row) { x = u[p + i] | u[q + i] << 8 | u[r + i] << 16 | u[s + i] << 24; v = v + (x >>> 1 ^ -(x & 1)) | 0; t[j] = v; } }
+  }
   var cache = {};   // packs that are unpacked: pack → { n: rooms using it, p: promise of { head, buf } }
   function pack(name) {
     var c = cache[name]; if (!c) c = cache[name] = { n: 0, p: fetch(DIR + name + '.bin?v=' + VERSION).then(function (r) { if (!r.ok) throw new Error('room ' + name + ': ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
-      var n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, A = {}; h.a.forEach(function (a) { A[a[0]] = [o + a[1], a[2]]; }); return { head: h, buf: b, A: A };
+      var n = new DataView(b).getUint32(0, true); return undo(b, 4 + n, JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))));
     }) }, c.p.catch(function () { delete cache[name]; }); c.n++; return c.p;
   }
   // a room that stands needs no more of its pack (5 MB, up to 12) than build() has copied out of it: true when nobody else is still reading there
