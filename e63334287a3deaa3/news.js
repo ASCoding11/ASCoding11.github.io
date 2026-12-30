@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.253.1', title: 'Long Hunt: animals run round the water', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'Frightened deer, zebras and other land animals now run round lakes and pools instead of galloping along the bottom.',
+      'Heat should be a little easier, because its animals stay where you can hit them. Some other hunts near water may be a little harder.']},
     {date: '2026-12-30', version: '2.253', title: 'Jarvis: a 3D workbench you talk to', kind: 'feature',
      tags: ['Engineering', 'Voice'], link: {text: 'Open Jarvis', href: '/jarvis/'}, items: [
       'Say “build me a robot arm”, then “blow it up” to see every part.',

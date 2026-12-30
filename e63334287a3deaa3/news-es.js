@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Long Hunt: animals run round the water": "Long Hunt: los animales rodean el agua",
+    "Long Hunt": "Long Hunt",
+    "Frightened deer, zebras and other land animals now run round lakes and pools instead of galloping along the bottom.": "Los ciervos, cebras y otros animales de tierra asustados ahora rodean los lagos y charcas en vez de galopar por el fondo.",
+    "Heat should be a little easier, because its animals stay where you can hit them. Some other hunts near water may be a little harder.": "Calor debería ser algo más fácil, porque sus animales se quedan donde puedes darles. Otras cacerías junto al agua pueden ser algo más difíciles.",
     "Jarvis: a 3D workbench you talk to": "Jarvis: un taller 3D al que le hablas",
     "Engineering": "Ingeniería",
     "Voice": "Voz",
