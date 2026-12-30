@@ -1,4 +1,4 @@
-// Jarvis's voice: George, a British man, from Kokoro, the open-source set that also speaks in the ASCoding film. Lines that never change are
+// Jarvis's voice: Lewis, a British man, from Kokoro, the open-source set that also speaks in the ASCoding film. Lines that never change are
 // recordings. On the owner's page anything else is spoken live (speech/worker.js). Until that's ready, the Mac's own British man fills in.
 import { ui } from './bench.js';
 import { here } from './store.js';
@@ -14,7 +14,7 @@ export class Mouth {
   get talking() { return ui.speaking; }
   set talking(on) { ui.speaking = on; } // the dial shows it
   constructor() {
-    this.loaded = fetch('./speech/spoken.json').then((r) => (r.ok ? r.json() : { lines: {} })).then((b) => { this.#book = b; }).catch(() => {}); try { speechSynthesis.getVoices(); } catch { /* not offered here */ } // some browsers only list them the second time
+    this.loaded = fetch('./speech/spoken.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { lines: {} })).then((b) => { this.#book = b; }).catch(() => {}); try { speechSynthesis.getVoices(); } catch { /* not offered here */ } // some browsers only list them the second time
     const wake = () => { this.#speaker(); if (this.#ctx.state === 'suspended') this.#ctx.resume().catch(() => {}); if (!this.muted) this.warmUp(); }; for (const e of ['pointerdown', 'keydown']) addEventListener(e, wake, { capture: true }); // a page may only make sound once you've clicked or typed in it
     ui.loud = () => this.#loud();
   }
@@ -28,11 +28,11 @@ export class Mouth {
     this.#live.onmessage = ({ data: m }) => { if (m.t === 'ready') { this.#ready = true; this.#pace = m.pace; } else if (m.t === 'failed') this.#ready = false; else this.#waiting.get(m.id)?.(m); }; this.#live.postMessage({ t: 'start', ...this.#book.live });
   }
   get ready() { return this.#ready; }
-  extra = {}; // recordings from elsewhere, as base64
-  #find(text) { return this.extra[key(text)] ?? this.#book.lines[key(text)]; }
-  /** One of its recordings, as base64, or '' if it hasn't got that. */
-  async recording(text) { await this.loaded; const at = this.#book.lines[key(text)]; if (!at) return ''; let s = ''; for (const b of new Uint8Array((await this.#all()).slice(at[0], at[0] + at[1]))) s += String.fromCharCode(b); return btoa(s); }
-  #all() { return (this.#sound ??= fetch('./speech/spoken.mp3').then((r) => r.arrayBuffer())); }
+  extra = {}; // recordings from elsewhere, as { by, sound }: whose voice, and base64
+  #find(text) { const one = this.extra[key(text)]; return one?.sound && one.by === this.#book.by ? one.sound : this.#book.lines[key(text)]; }
+  /** One of its recordings, as base64, or null if it hasn't got that. */
+  async recording(text) { await this.loaded; const at = this.#book.lines[key(text)]; if (!at) return null; let s = ''; for (const b of new Uint8Array((await this.#all()).slice(at[0], at[0] + at[1]))) s += String.fromCharCode(b); return { by: this.#book.by, sound: btoa(s) }; }
+  #all() { return (this.#sound ??= fetch('./speech/spoken.mp3', { cache: 'no-cache' }).then((r) => r.arrayBuffer())); }
   /** Resolves once everything's been said. */
   async done() { await this.#line; }
   get pace() { return this.#pace; } // seconds of work for each second of speech
