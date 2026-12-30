@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.253.2', title: 'Boostball: the 3-2-1 countdown no longer hides behind the tip on phones', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'On a phone, the first kickoff\'s countdown and the controls tip now each have their own space.',
+      'In Spanish, the drift button\'s word fits inside its circle.']},
     {date: '2026-12-30', version: '2.253.1', title: 'Long Hunt: animals run round the water', kind: 'fix',
      tags: ['Long Hunt'], items: [
       'Frightened deer, zebras and other land animals now run round lakes and pools instead of galloping along the bottom.',

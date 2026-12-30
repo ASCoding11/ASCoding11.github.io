@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: the 3-2-1 countdown no longer hides behind the tip on phones": "Boostball: la cuenta atrás 3-2-1 ya no queda detrás del consejo en el móvil",
+    "Boostball": "Boostball",
+    "On a phone, the first kickoff's countdown and the controls tip now each have their own space.": "En el móvil, la cuenta atrás del primer saque y el consejo de controles tienen ahora cada uno su sitio.",
+    "In Spanish, the drift button's word fits inside its circle.": "En español, la palabra del botón de derrape cabe dentro de su círculo.",
     "Long Hunt: animals run round the water": "Long Hunt: los animales rodean el agua",
     "Long Hunt": "Long Hunt",
     "Frightened deer, zebras and other land animals now run round lakes and pools instead of galloping along the bottom.": "Los ciervos, cebras y otros animales de tierra asustados ahora rodean los lagos y charcas en vez de galopar por el fondo.",
