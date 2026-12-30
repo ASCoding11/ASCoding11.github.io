@@ -37,7 +37,10 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
   best trick, `p` its points. `sj` has no invite links. The score is worked out in the player's browser, so a
   cheater could send a false one. Automated browsers and localhost never write to it.
 - **Saved in this browser:** `powderflip:v1` (bests, runs, goals done, what you wear, lessons seen, settings, daily
-  bests). While `SKI_PREVIEW` is on, Settings has **Unlock everything** (`powderflip:test`): every skier, outfit and
+  bests). The bests are written when a run ends and when it is left (`leave`: Menu, Start again, R, the page closed or
+  put away), and a new daily best goes to the ranking at the same moments (and again at the end of the run if the first send got no
+  answer: `rank`); a run counts only when it ends. Both go on
+  from the save as it is stored at that moment (`newest`), so what another tab saved stays. While `SKI_PREVIEW` is on, Settings has **Unlock everything** (`powderflip:test`): every skier, outfit and
   ski, and a start in any part of the mountain, played on a copy of the save so bests, goals, stats and the daily
   ranking aren't touched; it disappears when the game opens. With Graphics on Auto, a slow machine steps itself down
   on the title screen, or to Low behind a short fade in the middle of a run (`slow` in the save, `pace()` and

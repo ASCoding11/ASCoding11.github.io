@@ -70,6 +70,8 @@ lines or music. Nobody is killed: people are knocked out cold. No swearing or se
 - **Coming out of a landing slide the arms follow on** (`slideArms` in `js/bird.js`, drawing only): at most 11 degrees a
   frame through the slide and just after it; punches and aiming are not held back. It runs from `actor.after`, before the
   suit's plates are placed: turn an arm bone later than that and the armour comes off the arm.
+  In the air the same function holds each arm bone to a top speed of its own; the legs in a slide, the stoker's lance at the hip
+  and the man at a gunboat's gun are in `DESIGN.md`. All of it is drawing only.
 - **The flying suit's arms have a top speed** (`easeArms` in `js/bird.js`, drawing only): into and out of fast flight
   shoulders and elbows build up to and brake from 8.5 degrees a frame. A new air pose that moves them goes through it.
 - **Both suits' knee caps are drawn in as the knee bends** (`fold` in `js/suit.js`, drawing only), or they hang off the leg.

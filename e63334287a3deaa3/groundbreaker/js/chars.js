@@ -285,7 +285,6 @@
     uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
     kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.06 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
-    stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
     gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
     gunButt: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hips: 0.3, butt: true, keepWeapon: true, in: 0.05, out: 0.2 },   // gunWhip with a long gun
     swing: { dur: 0.7, hit: [0.24, 0.36], clip: 'bigSwing', c0: 0.18, c1: 1.0, mask: 'full', hand: 'r', two: true, in: 0.15, out: 0.2 },
@@ -449,7 +448,7 @@
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
     // the one before it is not dropped but fades under it, so one blow runs into the next instead of the body jumping between them
-    var slow = 0; if (!o.stack) { /* the same hand again, still far across from the last blow: it takes longer to come back */ if (def.hand) this.moves.forEach(function (m) { if (m.def.hand === def.hand && !m.def.proc && !m.old && m.t > .1) slow = m.t > .35 ? .14 : .12; }); var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6, slow * 1.2); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; if (!m.fadeOut || m.fadeOut - m.fadeT > over) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = over; m.fadeT = 0; } return true; }); }
+    var slow = 0; if (!o.stack) { /* the same hand again, still far across from the last blow: it takes longer to come back */ if (def.hand) this.moves.forEach(function (m) { if (m.def.hand === def.hand && !m.def.proc && !m.old && m.t > .1) slow = m.t > .35 ? .14 : .12; }); var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6, slow * 1.2); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; m.old = true; m.hold = false; if (!m.fadeOut || m.fadeOut - m.fadeT > over) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = over; m.fadeT = 0; } return true; }); }
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0, tin: slow > (def.in || .08) ? slow : 0 };
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
@@ -909,7 +908,7 @@
       } else if (d.proc === 'jump') {
         // the capture runs from the last foot leaving the ground to the first one back on it: played by how far along its
         // arc the body is (airU: 0 leaving the ground, 0.5 at the top, 1 back down), so it always fits the jump
-        var ju = M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1); A.sample(m.c, ju * m.c.dur, T1);
+        var ju = m.old && m.ju != null ? m.ju : (m.ju = M.clamp(this.airU == null ? m.t / 0.7 : this.airU, 0, 1));   /* (the last jump, fading under the next, stays where it got to) */ A.sample(m.c, ju * m.c.dur, T1);
         if (this.jumpShape) { var jm = this.jumpShape(T2, d.clip, ju); A.mix(T1, T2, 0.85 * M.smooth(m.t / 0.09), jm); }
         A.mix(P, T1, w);
       } else if (d.proc === 'swim') {
@@ -1108,12 +1107,14 @@
         if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
-        s = FS[i]; var f = L[s], up = M.smooth((_ft[s].y - ry - 0.17 * this.hs) / 0.08), uw = f.u = Math.min(up, (f.u == null ? 1 : f.u) + dt * 10);   // (lifted fast, a foot left 30 cm behind was let go in one frame and the hips went with it: a tenth of a second now)
+        s = FS[i]; var f = L[s], up = M.smooth((_ft[s].y - ry - 0.17 * this.hs) / 0.08), u0 = f.u == null ? 1 : f.u, uw = f.u = Math.min(up, u0 + dt * 10);   // (lifted fast, a foot left 30 cm behind was let go in one frame and the hips went with it: a tenth of a second now)
+        // coming down again, it is planted where it comes down (the old place on the ground had it back in one frame: the collector's foot jumped 20 cm as his levy landed)
+        if (uw < u0) { var kp = (1 - u0) / (1 - uw), pl = f.s >= 0 ? f.p0 : f.p; pl.x = _ft[s].x + (pl.x - _ft[s].x) * kp; pl.z = _ft[s].z + (pl.z - _ft[s].z) * kp; (f.s >= 0 ? f.q0 : f.q).slerp(_fq[s], 1 - kp); }
         _fe[i].copy(_ft[s]);
         if (uw > 0.99) { f.s = -1; f.p.copy(_ft[s]); f.q.copy(_fq[s]); }                // the clip has this foot well off the ground (a kick, a stamp): it is free
         else if (f.s >= 0) {
           f.s += dt / (f.d || 0.3); var u = M.smooth(Math.min(1, f.s));
-          f.p.lerpVectors(f.p0, _ft[s], u); f.p.y = _ft[s].y + Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
+          f.p.lerpVectors(f.p0, _ft[s], u); f.p.y += Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
           if (f.s >= 1) { f.p.copy(_ft[s]); f.q.copy(_fq[s]); f.s = -1; L.cool = 0.08; }
         }
         else if (f.p.y > ry + 0.14 * this.hs && f.p.y > _ft[s].y) f.p.y = Math.max(_ft[s].y, ry + 0.14 * this.hs);                                     // planted, never hanging over the floor (a foot that stands is left alone): the lock was made in the air, and kept that foot 29 cm over the floor after a landing until its next step
@@ -1157,31 +1158,14 @@
     }
   };
 
-  // ---- 5: strikes reaching a victim, the stomp, two hands on a bat
-  var _sp = new T.Vector3(), _sh = new T.Vector3(), _se = new T.Vector3(), _st = new T.Vector3(), _sq = new T.Quaternion();
+  // ---- 5: strikes reaching a victim, two hands on a bat
+  var _sp = new T.Vector3(), _sh = new T.Vector3(), _se = new T.Vector3();
   AP._strikes = function (dt) {
     var b = this.bones; this._twoW = 0;
     if (this.dead || !b.upperarm_r) return;
     var hs = this.hs, rq = this.root.quaternion;
     for (var i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def, w = m.env; if (w < 0.01) continue;
-      if (d.proc === 'stomp') {
-        // knee up, then the heel driven down in front with the weight going onto it (onto a body on the ground when there
-        // is one): the hips go down and over it, and the other leg bends to let them
-        var u = m.t, k1 = M.smooth(u / 0.2) * (1 - M.smooth((u - 0.5) / 0.2)) * w, dn = M.clamp((u - 0.22) / 0.09, 0, 1); dn *= dn;
-        _sp.set(-0.1 * hs, 0.44 * hs, 0.26 * hs).applyQuaternion(rq).add(this.root.position);
-        _sh.set(-0.1 * hs, 0.105 * hs, 0.36 * hs).applyQuaternion(rq).add(this.root.position);
-        if (this.strikeAt && Math.hypot(this.strikeAt.x - this.root.position.x, this.strikeAt.z - this.root.position.z) < 0.62 * hs) _sh.set(this.strikeAt.x, this.strikeAt.y + 0.2, this.strikeAt.z);
-        _sp.lerp(_sh, dn);
-        b.foot_l.getWorldPosition(_st); b.foot_l.getWorldQuaternion(_sq); b.calf_l.getWorldPosition(_se).addScaledVector(AXF, 0.5);
-        b.pelvis.getWorldPosition(_v).addScaledVector(AXF, 0.15 * hs * dn * k1).addScaledVector(UP, -0.12 * hs * dn * k1);
-        b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
-        ikPole(b.thigh_l, b.calf_l, b.foot_l, _st, _se, 1); setWorldQ(b.foot_l, _sq);
-        rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, (0.12 + 0.22 * dn) * k1));
-        b.thigh_r.getWorldPosition(_se).addScaledVector(AXF, 1).addScaledVector(UP, 0.4);
-        ikPole(b.thigh_r, b.calf_r, b.foot_r, _sp, _se, k1);
-        continue;
-      }
       // the striking limb onto a victim in reach around the contact
       if (this.strikeAt && d.hit && (d.hand || d.foot)) {
         var hm = contactT(d), rw = M.smooth((m.t - (hm - 0.12)) / 0.12) * (1 - M.smooth((m.t - d.hit[1]) / 0.14)) * w;

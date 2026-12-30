@@ -72,6 +72,7 @@ export default {
     [LATE]: async t => {
       await go(t); await duel(t, 'rocket'); await t.eval(() => { __rumble.S.round.ends = __rumble.Net.now() + 90; }); await t.key(' ', 50); await t.needs(() => __rumble.S.phase === 'results', 1000, 'the round did not end'); await t.needs(() => __bot.dead, 2000, 'the rocket missed'); await t.run(1000);
       const won = await t.eval(() => +(/wins\\?":(\d+)/.exec(JSON.stringify(localStorage['lbs:v2'] || '')) || [])[1] || 0); t.same((await t.text('#rWinner')).startsWith('You win'), won === 1, `the card says “${await t.text('#rWinner')}” and ${won} wins were counted: does that agree`);
+      t.same(await t.eval(() => [document.querySelector('#results .kd').textContent.match(/[\d.]+$/)[0], document.querySelector('#bSub').textContent.includes('+1')]), ['0.00', false], 'your K/D for the round, and whether the banner still says +1');
     },
   },
   online: {
@@ -86,8 +87,9 @@ export default {
       a.same([await a.eval(() => __rumble.S.me.score), await b.eval(() => [...__rumble.karts.values()].find(k => !k.local).score)], [1, 1], 'the wreck in both windows');
     },
   },
-  known: [{ test: LATE, has: 'does that agree', bug: 'a shot that lands after the time is up still counts: the results change, but the win was counted before' }],
   breaks: [
+    { name: 'a hit after the time is up counts for the K/D and gets a +1', find: "const live = S.phase === 'play';", put: 'const live = true;', test: LATE },
+    { name: 'a hit after the time is up still counts', find: "if (S.phase !== 'play') return;                      // the time", put: "if (S.gm === 'gun' && S.phase !== 'play') return;    // the time", test: LATE },
     { name: 'wrecks do not count', find: "if (S.gm !== 'gun') { k.score++; return; }", put: "if (S.gm !== 'gun') return;", test: 'a rocket wrecks, the wreck counts, and most wrecks win' },
     { name: 'back at once after a wreck', find: 'this.respawnT = RESPAWN_S', put: 'this.respawnT = .2', test: 'being wrecked puts you back three seconds later' },
     { name: 'boxes cannot be picked up', find: 'if (b.up && Math.hypot(this.x - b.x, this.z - b.z) < 2.8) {', put: 'if (false) {', test: 'driving through a ? box gives a weapon' },

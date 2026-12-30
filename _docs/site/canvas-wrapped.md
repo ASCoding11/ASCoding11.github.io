@@ -32,7 +32,7 @@ percent (capped at 100) weighed by points (`worth` in `stats`), so a 99 out of 1
 bonus; the five picked are then listed by percent. The name on the first slide shrinks with its longest word, so a long
 first name is never split.
 
-**The longer story (December 2026):** up to 16 slides, and a slide is left out when its numbers aren't there (the
+**The longer story (December 2026):** up to 17 slides, and a slide is left out when its numbers aren't there (the
 course awards need two courses, the phases two months with three things each, the top word a word in three titles,
 the early finish something two days ahead). `more` works out the new ones from the same data, in the browser: the
 homework bedtime (the middle of everything handed in between 6 PM and 5 AM) and the latest night, the day of the
@@ -53,3 +53,5 @@ or period change drops the old picture at once (`draw`), so Share and Save can't
 
 **Printing** keeps the cards' colours (`print-color-adjust: exact`), because their text is light and would vanish on white
 paper. The page around them prints white.
+
+**What to try next (December 2026):** a slide of up to three things to do (`o.tips`, made at the end of `more`), with a link to Docket. In order: missing work, the course that is late most (three or more) or else closest to the deadline, scores a day early against the final hour, the day most work goes in, and nights after 11 PM. Each needs enough numbers behind it: the score one uses only work handed in on time, with eight graded things on both sides and a gap of three points, so it can't be a late penalty talking. Nothing to say means no slide.

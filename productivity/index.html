@@ -46,6 +46,10 @@
       <ul class="related">
         <li><a href="#docket"><b>Docket</b><span>Turns school assignments into a study plan</span></a></li>
         <li><a href="#prompted"><b>Prompted</b><span>Keeps track of college supplemental essays</span></a></li>
+        <li><a href="#grade-planner"><b>Grade planner</b><span>What you need on the final, and what missing work costs</span></a></li>
+        <li><a href="#activities-list"><b>Activities list</b><span>College activities and honors, trimmed to fit the form</span></a></li>
+        <li><a href="#rubric-check"><b>Rubric check</b><span>Go through a rubric point by point before you turn it in</span></a></li>
+        <li><a href="#test-me"><b>Test me</b><span>Turn your notes into a quiz that brings back what you miss</span></a></li>
         <li><a href="#canvas-wrapped"><b>Canvas Wrapped</b><span>Your school year in Canvas, played back as a story</span></a></li>
         <li><a href="#handwriting"><b>Handwriting Typewriter</b><span>Photograph your handwriting, then type in it</span></a></li>
       </ul>
@@ -120,6 +124,106 @@
       <div class="step"><span class="n">02</span><h3>Get the prompts</h3><p>Pick from the top 50 with your intended major, or paste any school's supplement page.</p></div>
       <div class="step"><span class="n">03</span><h3>Write and reuse</h3><p>Draft with a live word count, then start similar prompts from essays you've already written.</p></div>
     </div>
+    <article class="project" id="grade-planner">
+      <a class="shot" href="../grade-planner/" aria-label="Open Grade planner">
+        <img src="../grade-planner/preview.jpg" srcset="../grade-planner/preview-1280.webp 1280w, ../grade-planner/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Grade planner: a GPA, a class at 83.4% and a warning that one missing assignment decides whether an A is possible." width="1920" height="1200" loading="lazy">
+      </a>
+      <div class="body">
+        <h2>Grade planner</h2>
+        <p>See what you need on the final to get the grade you want. Add each class with its weights and scores, and it works backwards: what to average on everything left, and how much one missing assignment is costing you.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>JavaScript</li><li>Canvas import</li><li>Grade maths</li>
+        </ul>
+        <ul class="feats">
+          <li><b>Works backwards from your goal:</b> the score you need on what's left, for every class at once</li>
+          <li>Shows what a zero is costing you, and what handing it in late would bring back</li>
+          <li>Try a guess on a test you haven't taken and watch the grade move</li>
+          <li>Handles weighted categories, points, dropped scores and extra credit</li>
+          <li>Brings your classes in from Canvas with one bookmark, or paste a list of scores</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="../grade-planner/">Open Grade planner</a>
+          <a class="btn" href="../grade-planner/#sample">See an example</a>
+        </div>
+        <p class="note">Free. No account needed. Your grades stay in your own browser. It's a close estimate: your school's gradebook is the real one.</p>
+      </div>
+    </article>
+
+    <article class="project" id="activities-list">
+      <a class="shot" href="../activities-list/" aria-label="Open Activities list">
+        <img src="../activities-list/preview.jpg" srcset="../activities-list/preview-1280.webp 1280w, ../activities-list/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Activities list: ten activity slots with a live character count, and a bakery job whose description is 26 characters too long." width="1920" height="1200" loading="lazy">
+      </a>
+      <div class="body">
+        <h2>Activities list</h2>
+        <p>Write your college activities and honors to the Common App's limits before you open the form. It shows exactly what would get cut off and trims it with one click, without adding a word you didn't write.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>JavaScript</li><li>College applications</li><li>Writing</li>
+        </ul>
+        <ul class="feats">
+          <li><b>Shows what gets cut off:</b> a live count on every box, with the part that won't fit crossed out</li>
+          <li>One-click trims for wordy phrases, spelled-out numbers and filler, with undo</li>
+          <li>Turns hours a week into hours a year, and flags a total nobody could manage</li>
+          <li>Start from a quick list, then move the best ones to the top</li>
+          <li>Copy each box straight across, or the whole list as text for a counselor</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="../activities-list/">Open Activities list</a>
+          <a class="btn" href="../activities-list/#sample">See an example</a>
+        </div>
+        <p class="note">Free. No account needed. Your list stays in your own browser. Not connected to Common App: check the limits on the form itself.</p>
+      </div>
+    </article>
+
+    <article class="project" id="rubric-check">
+      <a class="shot" href="../rubric-check/" aria-label="Open Rubric check">
+        <img src="../rubric-check/preview.jpg" srcset="../rubric-check/preview-1280.webp 1280w, ../rubric-check/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Rubric check: a persuasive essay beside its rubric, with one of five requirements met and its sentence underlined in the draft." width="1920" height="1200" loading="lazy">
+      </a>
+      <div class="body">
+        <h2>Rubric check</h2>
+        <p>Paste the rubric and your draft, then go point by point and tap the sentences that meet each one. What you can't point to is what's missing. You do the judging: it never grades you or writes for you.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>JavaScript</li><li>Essays and projects</li><li>Revision</li>
+        </ul>
+        <ul class="feats">
+          <li><b>Paste a rubric table or a plain list</b> and it becomes a checklist, with points and levels kept</li>
+          <li>Tap the sentences that meet each requirement, on a computer or a phone</li>
+          <li>Paste a new version and your marks move with it, with a warning where you changed a marked part</li>
+          <li>Checks word limits it finds in the rubric against your draft</li>
+          <li>Copy what's left to do, with your notes</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="../rubric-check/">Open Rubric check</a>
+          <a class="btn" href="../rubric-check/#sample">See an example</a>
+        </div>
+        <p class="note">Free. No account needed. No AI. Your drafts stay in your own browser.</p>
+      </div>
+    </article>
+
+    <article class="project" id="test-me">
+      <a class="shot" href="../test-me/" aria-label="Open Test me">
+        <img src="../test-me/preview.jpg" srcset="../test-me/preview-1280.webp 1280w, ../test-me/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Test me: a biology set with ten cards, showing how many are ready to ask, known well and still being learned, and a test in six days." width="1920" height="1200" loading="lazy">
+      </a>
+      <div class="body">
+        <h2>Test me</h2>
+        <p>Paste notes with terms and definitions and get quizzed on them. What you miss comes back in the same round, then on later days, and once more before the test. It only asks what's in your notes.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>JavaScript</li><li>Studying</li><li>Practice</li>
+        </ul>
+        <ul class="feats">
+          <li><b>Paste notes, a two-column table or a Quizlet export</b> and it finds the terms, and shows you the lines it couldn't use</li>
+          <li>Choices at first, then you type the answer once you've had it right</li>
+          <li>Missed cards come back within the round and again the next day</li>
+          <li>Set a test date and everything is asked again before it</li>
+          <li>Fix, add or remove any card by hand</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="../test-me/">Open Test me</a>
+          <a class="btn" href="../test-me/#sample">See an example</a>
+        </div>
+        <p class="note">Free. No account needed. No AI. Your notes stay in your own browser.</p>
+      </div>
+    </article>
+
     <article class="project" id="canvas-wrapped">
       <a class="shot" href="../canvas-wrapped/" aria-label="Open Canvas Wrapped">
         <img src="../canvas-wrapped/preview.jpg" srcset="../canvas-wrapped/preview-1280.webp 1280w, ../canvas-wrapped/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Canvas Wrapped's opening page: a big title on yellow beside three cards showing a peak hour of 11 PM, a closest call of 2 minutes and the result The Night Shift." width="1920" height="1200" loading="lazy">
