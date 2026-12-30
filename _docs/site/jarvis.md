@@ -19,8 +19,9 @@ the three `preview` pictures here. Its tests and design notes are there too.
 - `alone.js`: Chrome's own speech recognition, and saving in localStorage (`jarvis-…`). In Chrome, Google turns speech into words.
 - `talk.js` and `speech/`: Jarvis's voice. Every line that never changes is a recording (`spoken.mp3`, with `spoken.json` saying where each
   line starts), made with Kokoro-82M by hexgrad (https://huggingface.co/hexgrad/Kokoro-82M, Apache 2.0, voice `bm_lewis`), the same set
-  as the intro film's narrator. A line with a name in it uses a shorter recording, or the computer's own British man if it has one. It
-  never uses another voice.
+  the ASCoding film uses. It never asks the browser to speak: a page can ask for a voice but not make sure of it, and one visitor who should
+  have heard a British man heard a woman. A line with a name in it uses a
+  shorter recording, and one with no recording is only shown on the screen.
 - `door.js`: lets someone with their own Jarvis page on claude.ai be taken there when the page recognises their voice. They paste a setup
   from that page once (⌘V anywhere). It's kept in localStorage (`jarvis-own`), with their voiceprint. Only then does the page start
   listening by itself, and what they say goes to their own page in its address. For everyone else, nothing changes. Nothing about anybody

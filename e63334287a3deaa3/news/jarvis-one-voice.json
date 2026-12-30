@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Jarvis always sounds like Jarvis",
+  "tags": [
+    "Jarvis"
+  ],
+  "items": [
+    "Jarvis sometimes spoke in a completely different voice. Now it's always Lewis, and anything he can't say is shown on the screen."
+  ],
+  "es": {
+    "Jarvis always sounds like Jarvis": "Jarvis siempre suena como Jarvis",
+    "Jarvis": "Jarvis",
+    "Jarvis sometimes spoke in a completely different voice. Now it's always Lewis, and anything he can't say is shown on the screen.": "A veces Jarvis hablaba con una voz completamente distinta. Ahora siempre es Lewis, y lo que no puede decir aparece en la pantalla."
+  }
+}
