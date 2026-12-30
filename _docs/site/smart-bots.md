@@ -188,7 +188,11 @@ Bots play in online rooms here, planned by the host; what is sent and stored is 
 Hard rank in order. The gap: Normal judges a river bet against a random hand and ignores what the bet says, so with a 30-50% chance on that
 measure it called about 667 of 714 ordinary bets in 9,000 bot-only hands and won none. Fixing Normal alone cut weak calls by 69%, but
 Hard no longer clearly beat it; fixing Normal and Hard took Hard's heads-up lead from 24 to 8 big blinds per 100 hands (just under its limit), and
-Hard folded to 68% of bluffs (limit 65%, small sample). Dropped. A version only for three or more players is untried. Heads-up, Normal
+Hard folded to 68% of bluffs (limit 65%, small sample). Dropped. A version only for
+three or more players (30 December 2026) missed as well, judged once over 240,000 hands a player type: it cut weak calls by 72% on
+Normal and 44% on Hard, but a plain player did worse by 15 to 16 big blinds per 100 hands on Normal and 2 to 3 on Hard, and with
+three players Hard folded to 65.0% of bluffs (limit 65% including the error). Those weak calls are much of what keeps Normal
+beatable, so leave them. Heads-up, Normal
 folds 55% of its buttons and Hard 45% against Easy's 25%; the fix for that showed no clear gain.
 
 **Longspur** (December 2026): the gang's horses stood jammed against the edge of a Main Street porch in the last fight; now they slide
