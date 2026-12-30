@@ -673,6 +673,24 @@ the way it points (`plantFeet`, `u.pl`). The head, chest and gun follow the view
 moves legs: hit boxes, the head, speeds and what is sent are as before. Off with reduced motion, past 70 m, down, crawling,
 kneeling and in the air. `u.tn` is each leg's own twist, which `fitFeet` uses on a slope.
 
+**Bot team-mates and a knocked-down team-mate (December 2026):** in Duos and Trios a bot goes to the nearest team-mate who is
+down, however far off and on whatever floor or height (`sqBotGoal`), and picks them up. A fight it can see and the storm still
+come first. Before, it only noticed one within 45 m and less than 2 m higher or lower, and otherwise went looting while you bled out.
+Measured with the other teams standing still (30 knock-downs, 30 to 120 m and from upstairs): picked up 11 before, 25 now; the rest
+are mostly 90 m and more, where the 29 s of bleeding runs out (measured before the rules below were added). Bot behaviour only:
+nothing new is sent. Online the host runs the bots, so the host's page is the one that has to be up to date.
+- **It keeps track of them:** it sets its route again once they have moved 0.6 m along the ground (it stops 1.2 m from the spot and
+  picks up within 1.9 m) or 1 m in height (knocked down mid-jump or off a ledge).
+- **No way up** (a tower, a roof): after 1.5 s standing under them (`sqUnder`) it goes back to other things for 8 s, then tries
+  again; sooner if they move more than 1.5 m or come down. A bot that cannot get as close as 2.4 m (the edge of a wide roof) is
+  handled by the stuck rule below instead.
+- **The storm:** it takes anyone at least 3 m inside the circle, and in the last 35 s before the storm moves, at least 2 m inside
+  the next one. On its way it may go 1 m nearer both lines than that (`aid` in `botThink`; otherwise a bot keeps 6 m and 4 m in),
+  so a way round a wall does not turn it back.
+- **Two down (Trios):** the nearer one counts each metre of height as two more (`sqDownMate` with `anyY`), and on the way it picks
+  up whichever team-mate is in reach.
+- **Stuck on the way:** `botElse` sends it off to one side for 3 s before it heads for them again.
+
 **Down, picking up and healing (December 2026):** knocked down in Duos or Trios, the knees give, then the body comes down on its hands
 (`u.dk`, .55 s), and getting up is the same backward; the camera goes down and up with it (`camLow`). They crawl on hands and
 knees, left hand with right knee (`lowBody`, `lowArms`, `crawlAt`): each stays where it came down while the body goes over it, also

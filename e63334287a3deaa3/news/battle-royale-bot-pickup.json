@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Bot team-mates come for you",
+  "tags": ["Battle Royale"],
+  "items": ["Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor"],
+  "es": {
+    "Bot team-mates come for you": "Tus compañeros bot van a por ti",
+    "Battle Royale": "Battle Royale",
+    "Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor": "Si caes derribado en Dúos o Tríos, un compañero bot ahora viene a levantarte aunque esté lejos, más arriba o más abajo, o en otra planta"
+  }
+}
