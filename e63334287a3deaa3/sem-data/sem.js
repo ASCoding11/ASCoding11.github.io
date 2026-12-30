@@ -421,7 +421,7 @@
     function key() { return SLUG + ':' + (st.mode === 'daily' ? 'day' : 'free'); }
     function save() { var o = { day: st.day, file: st.file, g: st.g.map(function (x) { return [P ? P.words.list[x.w] : x.word, x.hint ? 1 : 0]; }), done: st.done, win: st.win, t0: st.t0, t1: st.t1 }; if (st.mode === 'daily') Daily.put(SLUG, o); else store.set(key(), o); }
     function start(mode, file, fresh) {
-      var my = ++gen, saved = null, dn = dayNum(today());
+      var my = ++gen, saved = null, asked = file, dn = dayNum(today());
       bD.textContent = dn >= 1 ? 'Daily #' + dn : 'Daily';
       bD.classList.toggle('on', mode === 'daily'); bU.classList.toggle('on', mode === 'free');
       bD.setAttribute('aria-pressed', mode === 'daily'); bU.setAttribute('aria-pressed', mode === 'free');
@@ -431,11 +431,12 @@
         if (!(saved && saved.day === day && saved.file === st.file)) saved = null;
       } else {
         saved = fresh ? null : store.get(SLUG + ':free', null);
-        if (file == null && saved && saved.file >= 0 && saved.file < COUNT && !saved.done) file = saved.file; else saved = null;
+        var d = store.get(SLUG + ':day', null), found = d && d.done && d.day === today() ? d.file : -1; // today's word, once you have seen it, is no word to go on with
+        if (file == null && saved && saved.file >= 0 && saved.file < COUNT && saved.file !== found && !saved.done) file = saved.file; else saved = null;
         if (file == null) { var avoid = fileFor(SLUG, today()), last = st && st.mode === 'free' ? st.file : -1; do { file = Math.floor(Math.random() * COUNT); } while ((file === avoid || file === last) && COUNT > 2); }
         st = { mode: 'free', day: '', file: file, g: [], done: false, win: false, t0: 0, t1: 0 };
       }
-      P = null; lastW = -1; box.clear(); render(); listEl.innerHTML = ''; listEl.appendChild(h('div', { class: 'hint', text: T('Loading the words…') }));
+      P = null; lastW = -1; endBox.hidden = true; box.clear(); render(); listEl.innerHTML = ''; listEl.appendChild(h('div', { class: 'hint', text: T('Loading the words…') }));
       loadPuzzle(st.file).then(function (p) {
         if (my !== gen) return;
         P = p;
@@ -449,7 +450,7 @@
       }).catch(function () {
         if (my !== gen) return;
         listEl.innerHTML = '';
-        listEl.appendChild(h('div', { class: 'hint' }, [T('Couldn\'t load the words. Check your connection, then') + ' ', h('button', { type: 'button', class: 'ghost', text: T('Try again'), onclick: function () { start(mode, file); } })]));
+        listEl.appendChild(h('div', { class: 'hint' }, [T('Couldn\'t load the words. Check your connection, then') + ' ', h('button', { type: 'button', class: 'ghost', text: T('Try again'), onclick: function () { start(mode, asked, fresh); } })]));
       });
     }
     function used(n) { for (var i = 0; i < st.g.length; i++) if (st.g[i].w === n) return st.g[i]; return null; }
@@ -543,7 +544,7 @@
           h('div', { class: 'row' }, [
             h('button', { type: 'button', class: 'cta', text: 'Share', onclick: function () { S.share(); } }),
             h('button', { type: 'button', class: 'ghost', text: 'Closest words', onclick: showClosest }),
-            h('button', { type: 'button', class: 'ghost', text: st.mode === 'daily' ? 'Play unlimited' : 'Next word', onclick: function () { start('free', null, true); } })]),
+            h('button', { type: 'button', class: 'ghost', text: st.mode === 'daily' ? 'Play unlimited' : 'Next word', onclick: function () { start('free', null, st.mode === 'free'); } })]), // Play unlimited goes on with the word you had begun
           st.mode === 'daily' ? h('div', { class: 'next', id: 'nextIn', text: 'Next word in ' + countdown() }) : null);
         listEl.scrollTop = 0;
       }
