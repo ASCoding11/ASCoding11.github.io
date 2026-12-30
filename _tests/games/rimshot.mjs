@@ -2,7 +2,8 @@
 const pick = async (t, card) => { await t.press(card); await t.press('#selGo'); if (await t.seen('#helpGo')) await t.press('#helpGo'); await t.needs(() => __rs.G.mode === 'play' && __rs.G.S && !(__rs.G.intro > 0) && __rs.G.S.phase === 'live', 6000, 'the ball was never checked'); };
 // two players at one keyboard, the second one far away and never touching a key: every basket is player 1's doing
 const alone = async (t, x, score) => { await pick(t, '#twoPlay'); await put(t, x, score); };
-const put = (t, x, score) => t.eval(([x, score]) => { const S = __rs.G.S, [p, o] = S.P, b = S.ball; p.x = x; p.vx = 0; o.x = 1; o.vx = 0; b.mode = 'hold'; b.hold = b.last = 0; S.poss = 0; S.sc = 12; if (score) { S.score[0] = score[0]; S.score[1] = score[1]; } }, [x, score]);
+// you with the ball at x, and the luck of the shot fixed: a green release still misses now and then
+const put = (t, x, score) => t.eval(([x, score]) => { const S = __rs.G.S, [p, o] = S.P, b = S.ball; p.x = x; p.vx = 0; o.x = 1; o.vx = 0; b.mode = 'hold'; b.hold = b.last = 0; S.poss = 0; S.sc = 12; S.seed = 19435; if (score) { S.score[0] = score[0]; S.score[1] = score[1]; } }, [x, score]);
 // hold Shoot, let go at the top of the jump
 const shoot = async t => {
   await t.page.keyboard.down('w'); await t.needs(() => { const p = __rs.G.S.P[0]; return p.st === 'shoot' && !p.gr && p.vy < __rs.R.GP / 120; }, 1500, 'holding Shoot did not start a jump shot'); await t.page.keyboard.up('w');
@@ -64,7 +65,7 @@ export default {
     },
     'Shootout: late shots are worth nothing, and the best is kept': async t => {
       await t.press('#pmSeg [data-v="1"]'); await pick(t, '#prPlay'); await put(t, 6); await t.eval(() => { __rs.G.S.P[1].off = true; }); await shoot(t); t.same(await t.text('#soS'), '3', 'the score after one from behind the arc');
-      await t.run(1500); await t.eval(() => { __rs.G.so.t = 0.05; }); await t.run(200); await put(t, 6); await shoot(t); await over(t); t.same(await t.text('#fA'), '3 points', 'the score when the second shot went up after the time');
+      await t.run(1500); await t.eval(() => { __rs.G.so.t = 0.05; }); await t.run(200); await put(t, 6); await shoot(t); await over(t); t.same(await t.text('#fA'), '3 points', 'the score when the second shot went up after the time'); t.check(/best/i.test(await t.text('#winT')), `the first Shootout is the best so far, and the card says “${await t.text('#winT')}”`);
       await t.load(true); t.same(await t.eval(() => JSON.parse(localStorage['rimshot:save']).sbest), 3, 'the best Shootout after opening the game again');
     },
     'winning a stop of the Street Tour opens the next': async t => {
@@ -94,7 +95,12 @@ export default {
       const made = async x => { await live(t); await put(t, x); if (x > 11) { await t.key('w', 60); await t.needs(() => __rs.G.S.ball.made || __rs.G.S.ball.floor, 3000, 'the layup never came down'); } else await shoot(t); }, best = async () => +((await t.text('#prRec')).match(/\d+/) || [0])[0];
       await pick(t, '#prPlay'); await made(12); await made(9); await made(9); await leave(t); t.same(await best(), 2, 'the best on the menu after a layup and two jump shots'); await t.load(true); t.same(await best(), 2, 'the best after opening the game again'); await pick(t, '#prPlay'); await made(9); await leave(t); t.same(await best(), 2, 'the best after a shorter streak');
     },
-    [LEAVE]: async t => { await t.press('#pmSeg [data-v="1"]'); await pick(t, '#prPlay'); await put(t, 6); await shoot(t); const n = await t.text('#soS'); t.need(+n > 0, 'the first shot scored nothing'); await leave(t); const says = await t.text('#prRec'); t.check(says.match(/\d+/)?.[0] === n && /best/i.test(says), `left the Shootout in the pause with ${n} points, and the menu says “${says}”`); },
+    [LEAVE]: async t => {
+      // `n` shots from behind the arc in the Shootout, and what the menu then calls the best
+      const shots = async n => { await pick(t, '#prPlay'); for (let i = 0; i < n; i++) { await live(t); await put(t, 6); await shoot(t); } return t.text('#soS'); }, best = async () => { const s = await t.text('#prRec'); return /best/i.test(s) ? s.match(/\d+/)?.[0] : s; };
+      await t.press('#pmSeg [data-v="1"]'); t.same(await shots(1), '3', 'the score after one shot'); await leave(t); t.same(await best(), '3', 'left the Shootout in the pause: the best in the menu');
+      t.same(await shots(2), '6', 'the score after two shots'); await t.load(true); t.same(await best(), '6', 'closed the page in the Shootout: the best in the menu'); await shots(1); await leave(t); t.same(await best(), '6', 'the best after a lower score');
+    },
   },
   online: {
     join: async (t, room) => { await t.press('#netPlay'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 12000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -106,8 +112,10 @@ export default {
       await a.eval(() => { const S = __rs.G.S; S.score[0] = 7; S.score[1] = 4; }); await both(800); a.same(await b.eval(() => [+document.querySelector('#scA').textContent, +document.querySelector('#scB').textContent]), [7, 4], 'the score on the guest’s screen');
     },
   },
-  known: [{ test: LEAVE, has: 'left the Shootout in the pause', bug: 'pass your best Shootout, then press Menu or Restart in the pause, or close the page, before the minute is over: the new best is not kept' }],
   breaks: [
+    { name: 'the best Shootout waits for the end', find: 'save.sbest = so.pts; so.nb = true; store(); }', put: 'so.nb = true; }', test: LEAVE },
+    { name: 'the card forgets to say it is a new best', find: 'nb = !!so.nb;', put: 'nb = false;', test: 'Shootout: late shots are worth nothing, and the best is kept' },
+    { name: 'a lower Shootout becomes the best', find: 'if (so.pts > save.sbest) {', put: 'if (true) {', test: LEAVE },
     { name: 'a baller is only a nickname', find: "(ch.hero ? TX(POWD[ch.pw]) : bestAt(ch))", put: "(ch.hero ? TX(POWD[ch.pw]) : '')", test: 'picking a baller says in words what each one is good at' },
     { name: 'every basket is worth 2', find: 'S.score[p.i] += pts; p.pts += pts;', put: 'S.score[p.i] += Math.min(pts, 2); p.pts += pts;', test: 'inside the arc is 2, behind it 3, and the other player gets the ball' },
     { name: 'losses are counted as wins', find: 'r[won ? 0 : 1]++; store();', put: 'r[0]++; store();', test: 'the buzzer ends it, and wins and losses are kept' },

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: your best Shootout is kept when you leave early": "Rimshot: tu mejor Shootout se guarda aunque salgas antes",
+    "Rimshot": "Rimshot",
+    "Pass your best Shootout score and it is saved with that basket, even if you go to the menu, restart or close the page before the minute is up.": "Si superas tu mejor puntuación en el Shootout, se guarda con esa canasta, aunque vayas al menú, reinicies o cierres la página antes de que acabe el minuto.",
     "Spire: your first finish of the sky obby pays in full": "Spire: tu primera llegada al final del obby del cielo se paga completa",
     "Spire": "Spire",
     "Reach the summit of the obby for the first time and you get the full prize: 100 coins and 300 XP. It was paying 10 and 40.": "Llega por primera vez a la cima del obby y recibes el premio completo: 100 monedas y 300 XP. Antes daba 10 y 40.",
