@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Canvas Wrapped tells you what to try next": "Canvas Wrapped te dice qué probar ahora",
+    "Canvas Wrapped": "Canvas Wrapped",
+    "A new slide turns your numbers into up to three things to do, like which class to start a day sooner or which missing work to ask about.": "Una nueva diapositiva convierte tus números en hasta tres cosas que hacer, como qué clase empezar un día antes o por qué tarea pendiente preguntar.",
+    "It compares your scores on early and last-minute work, when there are enough of both to be fair.": "Compara tus notas en trabajos hechos con tiempo y a última hora, cuando hay suficientes de ambos para que sea justo.",
     "Prompted puts your draft first": "Prompted pone tu borrador primero",
     "Prompted": "Prompted",
     "On a phone, opening an essay now shows your draft straight away, and the word count stays in view while you write.": "En el teléfono, al abrir un ensayo ahora ves tu borrador enseguida, y el conteo de palabras sigue a la vista mientras escribes.",

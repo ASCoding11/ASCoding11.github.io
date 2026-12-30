@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.13', title: 'Canvas Wrapped tells you what to try next', kind: 'fix',
+     tags: ['Canvas Wrapped'], items: [
+      'A new slide turns your numbers into up to three things to do, like which class to start a day sooner or which missing work to ask about.',
+      'It compares your scores on early and last-minute work, when there are enough of both to be fair.']},
     {date: '2026-12-30', version: '2.254.12', title: 'Prompted puts your draft first', kind: 'fix',
      tags: ['Prompted'], items: [
       'On a phone, opening an essay now shows your draft straight away, and the word count stays in view while you write.',
