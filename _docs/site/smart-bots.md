@@ -25,7 +25,7 @@ Mark each line when it is merged.
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (done; see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (done, #2304; see below).
 6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash (done; see below), Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
-   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig (studied, left alone: see below), Grand Burglary.
+   Hunt (done, #2313; see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig (studied, left alone: see below), Grand Burglary (not started, on purpose: see below).
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
@@ -53,8 +53,7 @@ game's team works in its own worktree.
 | Cards and words | take a certain win, block, build up, play safe, bluff | their own hand and what is face up | win rate on each level |
 | Enemies, guards and monsters | react to harm, chase, search, call for help, return to post, patrol | sight, sound and what another guard tells them | how often the player is caught, time to finish |
 
-**Before starting a game,** look for open pull requests on it and let them merge first (Stormrig, Grand Burglary,
-Warzone and Deepword had some on 24 December 2026).
+**Before starting a game,** look for open pull requests on it and let them merge first.
 
 **Merging:** a change only to how bots decide merges once tested. One that touches what is sent between players, rooms,
 hosts, sign-in or saved data waits for an owner, as `CLAUDE.md` says.
@@ -275,6 +274,11 @@ looks ten seconds ahead and climbs in time, and one who sees a slope too late sc
 (Recruit, Regular, Veteran; 120 flights each, old and new). A scripted pilot wins as often as before within the limits (92 to 91%, 69 to 75%, 26 to
 25%), and the four missions with no island fly exactly as they did. An earlier, bigger rewrite of the pilots was dropped: it made the fights harder and
 took more of your wingmen. The `homing` check in `tests/play.js` fails now and then on the old game too (28 of 100 matched starts on both).
+
+**Grand Burglary** (30 December 2026, not started on purpose): Nico's open pull requests #980 and #1191 replace the
+whole game. They delete the files today's guards and police run on (`js/actors.js`, `js/heat.js`) and bring new ones
+(`js/ai.js`, `js/police.js`), so anything built on today's version would be thrown away, and the page is an admin
+preview that players can't see. Study the new guards and patrols once #980 is on `main`, not before.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
