@@ -1,6 +1,0 @@
-- Patchwork Tower (archived): a new best score is kept when you leave in the middle of a game, by going back or closing the page, or when the phone or browser puts the page away. Before, points made since the last finished floor were lost.
-- It never writes over a better score saved in another tab, and writes nothing when there is no new best.
-- **This changes when a saved best is written.** The names and formats of the saves stay the same and nothing is deleted. The score and floor go to the player's stats at the same moment, as they do at the end of a floor.
-- Page: Patchwork Tower only. Its row comes off the list of faults, and its test is now two rules with four breaks on purpose.
-- Tested at computer size: 15 tests, 10 times each, the 14 rules with five sets of random numbers, and 27 breaks.
-- No What's new entry: the game is archived. Label: `no-news`.

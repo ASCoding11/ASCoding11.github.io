@@ -1,9 +1,0 @@
-- Powder Flip (admin preview): the bests of a run (score, distance, best trick and today's best on the Daily mountain) are kept when you leave it: Menu or Start again in the pause, R, closing the page or putting it away. Before, only a fall saved them.
-- A run still counts only when it ends, and a run with everything unlocked still saves nothing. The end of a run still says "New best" if the page was put away on the way.
-- What another tab saved in the meantime (bests, goals, outfit, daily bests) stays: the run is added to the newest save, not to an old copy. Nothing is written when there is nothing new.
-- A small fault next to it: with ten or more days in the save that are still to come (a clock that ran ahead), today's best was thrown away at once. It stays now.
-- **This changes when saved progress is written.** The names and formats of the save stay the same and nothing is deleted.
-- **Ranking:** a new daily best goes to the day's ranking when the run is left too, as it does at the end of a run. Without that it would never get there, since the next run has to beat it first. Each player still has one line, and a lower score never replaces a higher one. If the page was put away while it was being sent, it goes again at the end of the run. When the page is closed there may be no time to send it.
-- Page: Powder Flip only. Its row comes off the list of faults, and its test has four rules for this with sixteen breaks on purpose.
-- Tested at computer size: 19 tests, 10 times each, the 18 rules with five sets of random numbers, and 50 breaks.
-- No What's new entry: the game is an admin preview. Label: `no-news`.

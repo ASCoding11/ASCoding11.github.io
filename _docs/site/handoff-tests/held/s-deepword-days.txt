@@ -1,3 +1,0 @@
-- **Deepword:** finishing yesterday's dive in an old tab after midnight no longer takes today's half-done dive out of the save. If today's dive was already finished, its answers stay on the results screen too.
-- **This changes when saved progress is written:** a dive from an older day never writes over a newer one. A day still to come (saved while the clock was wrong) doesn't count as newer. The keys and formats stay the same.
-- Page: Deepword only, with its notes, its test, the list of known faults and a What's new line.

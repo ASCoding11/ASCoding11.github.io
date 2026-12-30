@@ -1,5 +1,0 @@
-- **Nearword:** Play unlimited, on the end card of the word of the day, goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new word and the old one was gone. Next word and New word still start another.
-- **This changes when saved progress is thrown away.** The key and format of the save stay the same.
-- Pages: Nearword, and Warmer (archived), which uses the same `sem-data/sem.js`. With the notes, the test, the list of known faults and a What's new line.
-
-**Checked:** the rule failed before the fix and passes now, and two proofs break the button on purpose. All rules of both games ran ten times, all fine.

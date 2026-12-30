@@ -1,4 +1,0 @@
-- Flickerwood (archived, opened from its own address): a new best score and furthest glade are now kept when you pause or close the page in the middle of a glade. Before, they were only saved when the glade was cleared or the game was over, though the bar already showed the new best.
-- It never writes over a better best from another tab.
-- **Risky part: this changes when saved progress is written.** The names and formats of the saves stay the same and nothing is deleted.
-- Its row comes off the list of faults in `_docs/site/test-bugs.md`. The game has no card, so there is no What's new line.
