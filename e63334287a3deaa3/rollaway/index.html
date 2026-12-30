@@ -2001,10 +2001,10 @@ function restart() { if (G.mode !== 'run') return; leaveRun(); startRun(G.daily,
 function toMenu() { leaveRun(); G.mode = 'menu'; AU.stopMusic(); $('hud').hidden = true; startDemo(); showOverlay('menu'); renderMenu(); }
 function startDemo() { G.demo = true; newRun(false, (Math.random() * 1e9) >>> 0); G.bot = new RA.Bot(G.tr, { depth: 10, beam: 14 }); }
 // The run's distance and score go into the bests; true when one of them went up. A Daily drop counts for the day it
-// began on, and one begun before midnight never writes over the new day's best.
+// began on, and one begun before midnight never writes over the new day's best. (A later day in the save with no midnight passed is from a clock that was ahead: it goes.)
 function keepBests(d, sc) {
   let up = false;
-  if (G.daily) { const db = dailyBest(G.day); if ((d > db.bestD || sc > db.best) && !(save.daily && save.daily.day > G.day)) { db.bestD = Math.max(db.bestD, d); db.best = Math.max(db.best, sc); save.daily = db; up = true; } }
+  if (G.daily) { const db = dailyBest(G.day); if ((d > db.bestD || sc > db.best) && !(save.daily && save.daily.day > G.day && todayKey() > G.day)) { db.bestD = Math.max(db.bestD, d); db.best = Math.max(db.best, sc); save.daily = db; up = true; } }
   else { if (d > save.od.bestD) { save.od.bestD = d; up = true; } if (sc > save.od.best) { save.od.best = sc; up = true; } }
   if (G.daily && d > save.od.bestD) { save.od.bestD = d; up = true; } // a long daily run still opens balls
   return up;

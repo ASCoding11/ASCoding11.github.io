@@ -7,7 +7,7 @@ const save = (t, v) => t.page.addInitScript(v => { if (!sessionStorage.__put) { 
 const digits = async (t, sel) => +(await t.text(sel)).replace(/\D/g, '');
 const OLD = 'bests from the old track keep the balls they opened, and a new run leaves them alone', SETTINGS = 'mouse steering and the steering strength from Settings work, and are still set after opening the game again', HAZARDS = 'sliders, hammers, crushers, rotors and moving walls each end the run, and it says which it was', GATES = 'every 500 m and passing your best are called out on the way, and it gets faster further down';
 const PASS = 'every kind of stretch can be got through, and nothing on it comes into sight too late', SPEED = 'a speed pad flings the ball on, a brake strip holds it back, and in the air it hardly steers', DAYS = 'the next day the Daily drop is another course, and the best of the day before does not count on it', LEAVE = 'a new best is kept when you leave the run before it ends', NIGHT = 'a Daily drop that ends after midnight is no best on the next day’s course';
-const PAID = 'a run you leave keeps the ball it opened, and pays no shards', AWAY = 'the best is saved as the page is put away, and the run can still be finished', TABS = 'a tab left behind does not undo the better best of the tab in use', AHEAD = 'a Daily drop begun yesterday never writes over a best already there for today';
+const PAID = 'a run you leave keeps the ball it opened, and pays no shards', AWAY = 'the best is saved as the page is put away, and the run can still be finished', TABS = 'a tab left behind does not undo the better best of the tab in use', AHEAD = 'a Daily drop begun yesterday never writes over a best already there for today', CLOCK = 'a clock that was ahead once does not stop today’s Daily best from being kept';
 const stored = t => t.eval(() => JSON.parse(localStorage['rollaway:save']));
 // the bot drives a clear course until the ball is past `m` metres
 const drive = async (t, m) => { await t.eval(() => { __ra.G.tr.ensure(1500); __ra.G.tr.haz = []; __ra.bot(true); }); await t.needs(m => __ra.state().d > m || __ra.G.over, 30000, `the ball never got to ${m} m`, m); const s = await st(t); t.need(!s.over, 'the bot fell off on the way'); return Math.floor(s.d); };
@@ -134,6 +134,10 @@ export default {
       // as if a drop of the new day had been saved meanwhile
       await t.eval(() => { __ra.save.daily = { day: '20261221', best: 100000, bestD: 800, g: 2 }; __ra.bot(false); }); await offTheEdge(t); await t.press('#oMenu'); t.same(await digits(t, '#daySub'), 800, `today's best after a drop of over ${m} m begun yesterday`); t.same((await stored(t)).daily.day, '20261221', 'the day of the Daily best that is kept');
     } },
+    [CLOCK]: { spec: { date: '2026-12-20T12:00:00-05:00' }, test: async t => {
+      await save(t, { v: 1, od: { best: 0, bestD: 9000 }, how: 1, daily: { day: '20261224', best: 100000, bestD: 800, g: 2 } }); await t.press('#dayBtn'); await offTheEdge(t); const m = await digits(t, '#oDist');
+      t.same(await digits(t, '#oBest'), m, 'today’s best after the first drop of the day, with a best of a later day in the save'); const d = (await stored(t)).daily; t.same([d.day, d.bestD], ['20261220', m], 'the Daily best that is kept');
+    } },
     [PAID]: async t => {
       await save(t, { v: 1, gems: 12, od: { best: 0, bestD: 480 }, how: 1 }); const shut = () => t.eval(() => document.querySelectorAll('#balls .lock').length), before = await shut();
       await t.press('#runBtn'); await t.eval(() => { __ra.G.startS -= 440; }); const d = await drive(t, 510); await t.eval(() => { __ra.G.gemsRun = 3; }); await t.key('Escape'); await t.press('#quit');
@@ -198,7 +202,8 @@ export default {
     { name: 'R and Restart drop the best', find: 'leaveRun(); startRun(', put: 'startRun(', test: LEAVE },
     { name: 'Quit drops the best', find: 'function toMenu() { leaveRun(); ', put: 'function toMenu() { ', test: LEAVE },
     { name: 'a Daily drop counts for the day it ends on', find: 'const db = dailyBest(G.day); if', put: 'const db = dailyBest(); if', test: NIGHT },
-    { name: 'yesterday’s drop writes over today’s best', find: ' && !(save.daily && save.daily.day > G.day)', put: '', test: AHEAD },
+    { name: 'yesterday’s drop writes over today’s best', find: ' && !(save.daily && save.daily.day > G.day && todayKey() > G.day)', put: '', test: AHEAD },
+    { name: 'a clock that was ahead stops the Daily best', find: ' && todayKey() > G.day)', put: ')', test: CLOCK },
     { name: 'a run you leave is paid its shards', find: 'if (!keepBests(d, sc)) return;', put: 'save.gems += G.gemsRun; if (!keepBests(d, sc)) return;', test: PAID },
     { name: 'closing the page saves nothing', find: "addEventListener('pagehide', leaveRun);", put: '', test: AWAY },
     { name: 'hiding the page saves nothing', find: 'showPause(); leaveRun(); }', put: 'showPause(); }', test: AWAY },

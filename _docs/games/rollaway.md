@@ -142,7 +142,7 @@ hidden or closed (`leaveRun`, on `visibilitychange` and `pagehide`). Leaving kee
 they open) and sends the two `max` stats, and only when one went up; shards and `add('runs')` are for a run that ends.
 `keepBests` is the one place that writes them. "New best" at the end compares with the best as the run began. A Daily
 run's day is read once, as it starts (`G.day`): its course and its best are that day's, even if it ends after
-midnight, and it never writes over a `daily` entry of a later day. An older tab cannot undo a newer one
+midnight, and then it never writes over a `daily` entry of a later day (one left by a clock that was ahead is replaced). An older tab cannot undo a newer one
 (`../keepsave.js`).
 
 **Spanish:** `rollaway/es.js` (ball names stay English); text built in code goes through `TX()`,
