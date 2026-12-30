@@ -1,48 +1,45 @@
 ---
 name: vehicle-handling
-description: Add a vehicle to Slickwater or change how one drives (js/vehicle.js): the arcade handling model, the per-vehicle handling table, collisions, the chase camera and getting in and out. Use when a car feels wrong, a new car, bike or boat is wanted, or handling numbers change.
+description: Add a vehicle to Grand Burglary (e63334287a3deaa3/slickwater/) or change how one drives, sounds, looks or breaks (js/vehicles.js, js/cars.js, js/boats.js, js/helis.js, js/motor.js). Use when a car feels wrong, a new car, bike, boat or helicopter is wanted, or handling numbers change.
 ---
 
 # Vehicle handling
 
-Read `open-world-game` first. Handling is tuned, not specified: change one number, run the routine, compare.
+Read `open-world-game` first. Handling is tuned, not specified: change one number, run the skid pad, compare.
 
-## The model
+## The model (js/vehicles.js)
 
-An arcade bicycle model on a world velocity split into forward and sideways parts, with no physics library.
-Forward: engine force fading to top speed, drag, brakes, reverse. Sideways: grip removes sideways speed up to a
-limit in m/s²; the handbrake or asking for more than the grip leaves a slide that recovers. Yaw rate follows
-forward speed, so a sideways car cannot spin. Roll and pitch are on the mesh only. Steering lock shrinks with
-speed: `tan(lock) = tan(steer) / sqrt(1 + (v / steerV)^4)`.
+A body on the ground plane pushed by two axles, stepped at 60 Hz, no physics library. An axle's side grip grows with its slip
+angle, is greatest at 22 degrees and then falls by a fifth, so a car that lets go still answers. Grip is shared between pulling
+and turning; the handbrake locks the rear wheels only. The weight sits on four springs: braking loads the front, a kerb kicks a
+corner up, a wheel in the air grips nothing. To forgive: the lock shrinks with speed, the front wheels turn some way into a
+slide by themselves, very large slides are damped.
+
+`v.ctl = { throttle, brake, steer, hand }` drives any car, whoever sets it. `v.rail` cars are moved by their owner along a line
+and become real for a second or two after a hard knock (`js/traffic.js`).
 
 ## Adding a vehicle
 
-1. Add a row to `TYPES`: mass, topSpeed, accel, brake, grip, steer, steerV, drift, size, allowed colours, an
-   invented name. Start from the nearest existing row.
-2. Build its shape in code, facing +Z, as a row in `CARS` in `js/shapes.js` (made with `../carkit.js`): one paint mesh and
-   one vertex-coloured detail mesh, each with a plainer shape for further off, pooled by type. Wheels and lamps are
-   shared instanced meshes.
-3. Add it to the district `carMix` rows in `city.js` if traffic should use it.
-4. Run the routine below and add its numbers to the header of `tests/vehicle-check.js`.
+1. A row in `V.HANDLING`: mass, power, pull, top speed, grip, balance, driven wheels, height of the weight, springs, brakes, gears.
+   Start from the nearest one and change only what differs. Look up the real figures of that kind of car first.
+2. Its body in `assets/cars/<kind>.bin`, listed in `fleet.json` (tools and format: `tools/cars/`): several levels of detail, paint
+   apart from the rest, glass, lights, plates, an inside you can see from the seat. An invented make: no badge, no grille that is
+   somebody's face.
+3. Its engine's sound in `js/motor.js`, its price and where it may stand in `js/mycars.js` and `js/parked.js`, its share of the
+   traffic by district in `js/traffic.js`.
+4. A mission's own car is a line in `V.ALIAS`, not a new kind.
 
 ## The tuning routine
 
-`tests/vehicle-check.js` drives a bot round a fixed 864 m, 9-node Midtown loop and prints lap time, wall hits and
-spin-outs for every type. Run it before and after each handling change and keep both rows. A change is good when
-the lap is clean (0 wall hits, 0 spin-outs) and the car still slides under the handbrake and recovers within
-about 2 s. Changing the bot at the same time as the car makes rows incomparable: note it when you do.
+`node tests/cars-check.js [kind]` drives it on the skid pad: 0 to 100, 100 to 0, steady circle, slalom, handbrake turn, how a slide
+ends. Keep the rows from before and after. Then drive it in the street (`tests/stand.js` puts every kind on a real road). A car is
+good when it does what its real cousin does, a little kinder, and a slide can be held and ended by somebody on a keyboard.
 
 ## Rules that are easy to break
 
-- Sim levels: `full` cars are integrated from `ctrl`; `rail` cars are moved by their owner; `parked` cars are still.
-  At most `TUNING.budget.fullSim` are `full`: `spawn` may downgrade, and `veh:sim` announces a later demotion.
-- Collision is three circles a car against `SW.city.resolveCircle` and other cars. Check that no circle ends inside
-  a box after a top-speed hit from several angles.
-- Crimes (`hitcar`, `hitpatrol`, `hitped`) fire only when the player's own velocity is closing, at most once a
-  second. Being rammed while still is not a crime.
-- `exit()` refuses above 2 m/s and must leave the player beside a door, outside every wall and car.
-- The camera uses `SW.damp` for everything, never enters a building, and keeps `SW.player.camYaw` and `camPitch`
-  current so the on-foot camera takes over without a jump.
-
-Known gaps: corners can clip about 0.3 m into a wall on a diagonal hit; `veh.health` is not used; every surface
-drives like road; no frame time measured on real hardware.
+- A ramming is a crime only when the player's own speed closes the gap. Being hit while standing still is not.
+- `V.exit` must leave you beside a door, outside every wall and car.
+- Damage is shown (dents, glass, smoke), a car burns before it blows, and there is time to get out.
+- The camera never enters a building and hands over to the walking camera without a jump.
+- Everything works with keys, a pad and touch; the phone's buttons may not cover each other sideways or upright.
+- No picture may be loaded before the title for a car nobody sees there: the first five come early, the rest later.
