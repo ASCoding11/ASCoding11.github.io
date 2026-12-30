@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258.1', title: 'Signing in anywhere keeps your play time', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'Play as a guest, then sign in with Google from any page: your hours and records on the Leaderboards now come with you.',
+      'Before, that only worked if you signed in on the home page or in the Back Room.']},
     {date: '2026-12-30', version: '2.258', title: 'New tool: Test me', kind: 'feature',
      tags: ['Tool'], items: [
       'Paste your notes and get quizzed on the terms in them.',

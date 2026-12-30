@@ -733,8 +733,15 @@
   }
   function linkAnon(u) {
     var old = ANON; ANON = null;
-    if (!old || old.uid === u.uid || !window.Party) return;
+    if (!old || old.uid === u.uid || !window.Party) return addLinked(u);
     statsLib().then(function (L) { return L && L.link(old, window.Party, u.uid); }).catch(function () {});
+  }
+  // Signed in on another page: account.js has marked the guest's hours and left a note ('lbs:v2', lk). Add them now, so they show here.
+  function addLinked(u) {
+    var lk = (json(store('lbs:v2')) || {}).lk;
+    if (!lk || typeof lk !== 'object' || !Object.keys(lk).some(function (k) { return lk[k] === u.uid; })) return;
+    waitFor(function () { return window.Party && window.Party.boot ? window.Party : null; }, 15000)
+      .then(function (P) { return P && statsLib().then(function (L) { return L && L.mergeLinks && L.mergeLinks(P, u.uid); }); }).catch(function () {});
   }
 
   // ---- Wire it up ----

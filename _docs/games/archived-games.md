@@ -84,6 +84,9 @@ it to `true` to open buying again.
   kart (`WALL`, 15 m from the middle), and nothing else may stand nearer. The N64 look (the default) bakes the karts
   to sprites, uses the plainer scenery and keeps painted strips for barriers. The game writes colours straight to
   the screen, so it sets `MK.linear = false`.
+- **Kartwheel's start with touch.** There is no gas button: the gas is on unless BRAKE is held. In the countdown it
+  waits until 2.4 s before GO (on the gas before 2.5 s the kart stalls), so a touch player who does nothing gets a
+  plain start. Holding BRAKE and letting go after the 2 gives the rocket start (`humanInput`, `stepRace`).
 - **Hail Mary's pause on touch screens.** `#tPause` (top left, shown by `(pointer:coarse)` only) does what Escape does
   (`escPressed`): it opens the pause screen, which stops a practice game but not an online one, and while a quick match
   is still being searched for it goes back to the menu.
