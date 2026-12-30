@@ -1,0 +1,32 @@
+/* What the browser version adds to the shared look in style.css. */
+body { color-scheme: dark; }
+.ideas { list-style: none; padding: 0; }
+.ideas button { all: unset; cursor: pointer; padding: 9px 0; font-size: 19px; color: var(--ink); border-bottom: 1px dashed #b9d3ff66; margin-bottom: 6px; }
+.ideas button:hover { color: var(--chalk); border-color: var(--chalk); }
+.ideas button:focus-visible, #tools :is(button, a):focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
+#talk-button { all: unset; pointer-events: auto; flex: none; cursor: pointer; line-height: 0; border-radius: 50%; }
+#talk-button:focus-visible { outline: 2px solid var(--live); }
+#heard small { color: var(--shut); font-size: 15px; margin-left: 10px; }
+#words { font-size: 17px; min-height: 40px; }
+#tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 18px; margin-left: auto; padding-bottom: 8px; }
+#tools button, #tools a { all: unset; cursor: pointer; padding: 9px 0; font-size: 16px; color: var(--ink); white-space: nowrap; }
+#tools :is(button, a):hover { color: var(--chalk); } #tools button[aria-pressed="true"] { color: var(--live); }
+
+#enroll, #help, #borrow { z-index: 2; max-height: calc(100vh - 40px); overflow: auto; }
+#help, #borrow { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(860px, calc(100vw - 32px)); background: var(--edge); border: 2px solid var(--ink); padding: 28px 34px; }
+#help h2, #borrow h2 { font-size: 32px; line-height: 1.2; margin-bottom: 16px; }
+#help-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 20px 34px; }
+#help h3 { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 2px; } #help ul { list-style: none; padding: 0; }
+#help li button { all: unset; cursor: pointer; padding: 5px 0; overflow-wrap: anywhere; } #help li button:hover, #help li button:focus-visible { color: var(--live); }
+#borrow { width: min(560px, calc(100vw - 32px)); } #borrow label { display: block; margin-top: 22px; }
+#borrow textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: 15px/1.4 ui-monospace, Menlo, monospace; color: var(--chalk); background: #0000; border: 1px solid #b9d3ff66; padding: 10px; resize: vertical; }
+#borrow textarea:focus-visible { outline: 2px solid var(--live); }
+#enroll-choices { display: contents; }
+.choices a { display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+#enroll .choices button, .choices button, .choices a { font: 500 17px Jost, sans-serif; min-height: 44px; padding: 9px 17px; margin: 0; cursor: pointer; border: 2px solid var(--live); background: var(--live); color: #21170c; }
+#enroll .choices button.quiet, .choices button.quiet { background: none; color: var(--chalk); border-color: #b9d3ff66; }
+
+@media (max-width: 1000px) { footer { flex-wrap: wrap; } #tools { order: -1; width: 100%; margin: 0; padding: 0 0 0 8px; justify-content: flex-start; } #empty { top: 118px; } #empty h2 { font-size: 32px; margin-bottom: 8px; } }
+@media (max-width: 760px) { #enroll, #help { padding: 22px 20px; } #tools { gap: 0 16px; } #type { flex-wrap: wrap; gap: 0 10px; } #words { flex-basis: 220px; } }
+@media (max-height: 560px) { #empty { top: 90px; } .ideas button { padding: 4px 0; } }

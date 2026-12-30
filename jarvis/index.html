@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis: a 3D Workbench You Talk To</title>
+<meta name="description" content="Jarvis is a 3D engineering workbench you talk to. Say “build me a robot arm”, “blow it up” or “zoom in on the gripper”. It can learn your voice, so most other people can't set it off.">
+<link rel="canonical" href="https://ascoding11.github.io/jarvis/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a2352">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="Jarvis: a 3D Workbench You Talk To">
+<meta property="og:description" content="Say “build me a robot arm”, “blow it up” or “zoom in on the gripper”, and watch it happen in 3D.">
+<meta property="og:url" content="https://ascoding11.github.io/jarvis/">
+<meta property="og:image" content="https://ascoding11.github.io/jarvis/preview.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Jarvis",
+ "url": "https://ascoding11.github.io/jarvis/",
+ "applicationCategory": "DesignApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "description": "A 3D engineering workbench you talk to: build models, take them apart, look inside, and save files for 3D printing.",
+ "author": { "@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/" }
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<canvas id="bench" aria-label="3D workbench"></canvas>
+<svg id="notes" aria-hidden="true"></svg>
+
+<header><h1 id="title"></h1><p id="total"></p></header>
+<aside id="parts" aria-label="Parts list" hidden><ul></ul></aside>
+
+<section id="empty" hidden>
+  <h2>What are we building?</h2>
+  <ul id="tries" class="ideas">
+    <li><button data-say="Blow it up">Blow it up</button></li>
+    <li><button data-say="Zoom in on the sun gear">Zoom in on the sun gear</button></li>
+    <li><button data-say="Build me a robot arm">Build me a robot arm</button></li>
+  </ul>
+  <ul id="ideas" class="ideas">
+    <li><button data-say="Build me a robot arm">Build me a robot arm</button></li>
+    <li><button data-say="Design a desk lamp with a heavy base and a hinged arm">Design a desk lamp with a hinged arm</button></li>
+    <li><button data-say="Open the sample project">Open the sample gearbox</button></li>
+  </ul>
+</section>
+
+<section id="enroll" hidden role="dialog" aria-labelledby="enroll-title">
+  <p id="enroll-title"></p>
+  <p id="phrase"></p>
+  <p id="enroll-note" aria-live="polite"></p>
+  <progress id="enroll-bar" max="12" value="0" hidden></progress>
+  <div class="choices"><span id="enroll-choices"></span><button id="enroll-close" class="quiet">Close</button></div>
+</section>
+
+<section id="borrow" hidden role="dialog" aria-labelledby="borrow-title">
+  <h2 id="borrow-title">Ask Claude for this one</h2>
+  <p id="borrow-note" aria-live="polite"></p>
+  <div class="choices"><button id="borrow-ask">Copy my question</button><a href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+  <label for="borrow-answer">Claude’s answer</label>
+  <textarea id="borrow-answer" rows="5" spellcheck="false" placeholder="Paste it here"></textarea>
+  <div class="choices"><button id="borrow-build">Build it</button><button id="borrow-close" class="quiet">Close</button></div>
+</section>
+
+<section id="help" hidden role="dialog" aria-labelledby="help-title">
+  <h2 id="help-title">What you can say</h2>
+  <div id="help-list"></div>
+  <div class="choices"><button id="help-close" class="quiet">Close</button></div>
+</section>
+
+<footer>
+  <button id="talk-button" aria-label="Start or stop listening"><canvas id="dial" width="112" height="112"></canvas></button>
+  <div id="talk">
+    <p id="reply" aria-live="polite"></p>
+    <p id="heard"></p>
+    <button id="mine" hidden>That was me</button>
+    <form id="type"><label for="words" id="state"></label><input id="words" autocomplete="off" spellcheck="false" placeholder="or type here"></form>
+  </div>
+  <nav id="tools" aria-label="Tools"><button id="show-help">What can I say?</button><button id="show-voice">My voice</button><button id="mute" aria-pressed="false">Mute</button><button id="whole-screen">Full screen</button><a href="../">ASCoding</a><a href="../privacy.html#jarvis">Privacy</a></nav>
+</footer>
+<script type="module" src="main.js"></script>
+<script src="/offline.js" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
+<script src="/analytics/tracker.js" data-site="jarvis" defer></script>
+</html>

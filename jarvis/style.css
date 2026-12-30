@@ -1,0 +1,52 @@
+/* Bodoni for titles and for what Jarvis says; Jost for everything small, where numbers have to be easy to read. */
+@font-face { font-family: Bodoni; src: url(vendor/fonts/bodoni-moda-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: Jost; src: url(vendor/fonts/jost-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: Jost; src: url(vendor/fonts/jost-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+:root { --edge: #0a2352; --ink: #b9d3ff; --chalk: #f8fbff; --live: #ff9a4a; --shut: #9db2d6; } /* a blueprint: deep blue paper, white lines, orange for what's live */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--edge); color: var(--chalk); font: 17px/1.45 Jost, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, #phrase, #reply, #confirm-text { font-family: Bodoni, Didot, serif; font-weight: 500; font-variant-numeric: lining-nums; }
+#bench, #notes { position: fixed; inset: 0; width: 100%; height: 100%; }
+#bench { outline: none; cursor: grab; } #bench:active { cursor: grabbing; }
+#notes { pointer-events: none; font: 15px Jost, sans-serif; }
+#notes text { fill: var(--chalk); paint-order: stroke; stroke: var(--edge); stroke-width: 4px; stroke-linejoin: round; }
+#notes path { fill: none; stroke: var(--ink); stroke-width: 1.2; } #notes circle { fill: var(--ink); }
+#notes .dim text { fill: var(--live); } #notes .dim path { stroke: var(--live); }
+
+header { position: fixed; left: 32px; top: 26px; pointer-events: none; }
+h1 { font-size: 32px; line-height: 1.2; } #total { color: var(--ink); margin-top: 2px; }
+
+#parts { position: fixed; right: 20px; top: 24px; width: 250px; max-height: calc(100vh - 230px); overflow: auto; scrollbar-width: thin; border: 1px solid #b9d3ff66; }
+#parts ul { list-style: none; padding: 0; }
+#parts button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; width: 100%; gap: 0 12px; padding: 5px 12px; cursor: pointer; font-size: 16px; border-left: 4px solid var(--swatch); background: #0a2352cc; }
+#parts li + li { border-top: 1px solid #b9d3ff33; } #parts small { color: var(--ink); font-size: 15px; }
+#parts button:hover, #parts button.on { background: #15397c; } #parts button.off { opacity: .45; }
+
+#empty { position: fixed; left: 32px; top: 24vh; max-width: 460px; }
+#empty { text-shadow: 0 0 14px var(--edge), 0 1px 3px var(--edge); }
+#empty h2 { font-size: clamp(32px, 4.7vw, 58px); line-height: 1.08; margin-bottom: 22px; }
+#ideas { list-style: none; padding: 0; }
+#ideas button { all: unset; cursor: pointer; padding: 7px 0; font-size: 18px; color: var(--ink); border-bottom: 1px dashed #b9d3ff66; margin-bottom: 6px; }
+#ideas button:hover { color: var(--chalk); border-color: var(--chalk); }
+
+footer { position: fixed; left: 24px; right: 24px; bottom: 20px; display: flex; align-items: flex-end; gap: 16px; pointer-events: none; }
+footer > * { pointer-events: auto; }
+#dial { width: 150px; height: 150px; margin: -8px -4px -12px -10px; flex: none; cursor: pointer; transform-origin: 0 100%; transition: transform .5s cubic-bezier(.2, .9, .3, 1.2), margin .5s; }
+@media (min-width: 1001px) and (min-height: 600px) { #dial.talking { transform: scale(1.4); margin-right: 56px; } }
+@media (prefers-reduced-motion: reduce) { #dial { transition: none; } }
+#talk { min-width: 0; flex: 1; max-width: 760px; padding-bottom: 6px; text-shadow: 0 1px 8px var(--edge), 0 0 2px var(--edge); }
+#reply { font-size: 25px; line-height: 1.25; } #heard { color: var(--ink); min-height: 1.45em; }
+#mine { font: 500 16px Jost, sans-serif; padding: 7px 14px; margin: 8px 0 12px; cursor: pointer; border: 1.5px solid var(--live); background: none; color: var(--chalk); } #mine:hover { background: var(--live); color: #21170c; }
+#type { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; } #state { white-space: nowrap; font-weight: 500; }
+#words { flex: 1; min-width: 60px; max-width: 420px; background: #0a2352b3; border: 0; border-bottom: 2px solid #b9d3ff73; color: var(--chalk); font: inherit; padding: 5px 9px; }
+#words::placeholder { color: #b4c6e8; } #words:focus { outline: none; border-color: var(--live); background: var(--edge); }
+
+#enroll, #confirm { position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%); width: min(680px, calc(100vw - 40px)); background: var(--edge); padding: 34px 38px; border: 2px solid var(--ink); }
+#enroll-title { color: var(--ink); } #phrase { font-size: clamp(27px, 3.7vw, 40px); line-height: 1.2; margin: 8px 0 18px; }
+#enroll-note { min-height: 1.5em; } progress { width: 100%; height: 6px; margin-top: 16px; accent-color: var(--live); }
+#enroll > button, #confirm button { font: 500 17px Jost, sans-serif; padding: 11px 20px; margin: 18px 10px 0 0; cursor: pointer; border: 2px solid var(--live); background: var(--live); color: #21170c; }
+#confirm { top: auto; bottom: 150px; transform: translateX(-50%); border-color: var(--live); padding: 24px 28px; } #confirm-text { font-size: 24px; overflow-wrap: anywhere; }
+#confirm #no { background: none; color: var(--chalk); }
+:focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
+@media (max-width: 760px) { #parts { display: none; } #dial { width: 96px; height: 96px; } #reply { font-size: 20px; } h1 { font-size: 27px; } header, #empty { left: 20px; } footer { left: 12px; right: 12px; } }
