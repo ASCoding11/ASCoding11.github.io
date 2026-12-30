@@ -6,6 +6,7 @@ const save = (t, v) => t.page.addInitScript(v => { if (!sessionStorage.__put) { 
 
 const digits = async (t, sel) => +(await t.text(sel)).replace(/\D/g, '');
 const OLD = 'bests from the old track keep the balls they opened, and a new run leaves them alone', SETTINGS = 'mouse steering and the steering strength from Settings work, and are still set after opening the game again', HAZARDS = 'sliders, hammers, crushers, rotors and moving walls each end the run, and it says which it was', GATES = 'every 500 m and passing your best are called out on the way, and it gets faster further down';
+const PASS = 'every kind of stretch can be got through, and nothing on it comes into sight too late', SPEED = 'a speed pad flings the ball on, a brake strip holds it back, and in the air it hardly steers', DAYS = 'the next day the Daily drop is another course, and the best of the day before does not count on it', LEAVE = 'a new best is kept when you leave the run before it ends', NIGHT = 'a Daily drop that ends after midnight is no best on the next day’s course';
 // puts the ball just before the first hazard of a kind that will be right in its way when it gets there (by where that is, not by the game's own hit test), with nothing else around
 const aim = (t, type) => t.eval(type => {
   const { G, RA } = __ra, tr = G.tr; tr.ensure(30000);
@@ -88,8 +89,55 @@ export default {
       t.same(await t.text('#pops'), '', 'what is called out before your best'); await t.needs(() => __ra.state().d > 530, 9000, 'the ball never got to 530 m'); await t.run(50); t.check((await t.text('#pops')) !== '' && !await t.eval(() => __ra.G.over), 'nothing is said as you pass your best of 530 m'); await t.eval(() => { __ra.G.startS -= 460; }); await t.needs(() => __ra.state().d > 1001, 9000, 'the ball never got to 1,001 m'); t.same(+(await sign()).replace(/\D/g, ''), 1000, 'the sign just after 1,000 m');
       await t.eval(() => { const { G, RA } = __ra; G.tr.ensure(4400); G.st = RA.newState(G.tr, 3600); G.prev = RA.copy(G.st); }); await clear(); await t.run(150); const fast = await digits(t, '#sNum'); t.check(slow > 40 && fast > slow * 1.5, `it goes ${slow} km/h at the start and ${fast} three and a half kilometres on`);
     },
+    [PASS]: async t => {
+      // the game's own check, which follows every way the ball can go: a course with every kind there is, one after the other with a plain stretch between, and today's
+      await t.press('#dayBtn'); const r = await t.eval(() => {
+        const { RA, G } = __ra, all = new RA.Track(Math.random() * 4e9), first = ['opener', 'intro', 'plunge'], l = [...first, ...RA.ORDER.filter(n => !first.includes(n) && n !== 'straight').flatMap(n => [n, 'straight'])]; let i = 0; all._pick = () => l[i++] || 'straight'; while (all.mods.length <= l.length) all._next();
+        const look = (tr, end) => { const v = RA.validate(tr, end, { K: 96 }); return { shut: v.fails.map(f => `${f.type} at ${f.s} m`), hid: RA.sight(tr, 60, end).map(h => `${h.type} (${h.mod}) at ${h.s} m`), been: v.conn.map(c => c.type) }; };
+        const a = look(all, all.mods[l.length].s1), b = look(new RA.Track(G.seed), 1500); return { shut: [...a.shut, ...b.shut], hid: [...a.hid, ...b.hid], out: RA.ORDER.filter(n => !a.been.includes(n)), kinds: RA.ORDER.length };
+      });
+      t.same(r.out, [], 'kinds of stretch the ball never got to'); t.check(r.kinds > 20, `there are only ${r.kinds} kinds of stretch`); t.same(r.shut, [], 'stretches nothing gets through'); t.same(r.hid, [], 'hazards that a crest hides until it is too late');
+    },
+    [SPEED]: async t => {
+      // the next stretch of the course is of this kind, with plain ones round it and nothing on them; the ball is put `back` seconds before `from` on it
+      const lay = async (kind, back, from) => { const at = await t.eval(([kind, back, from]) => { const { G, RA } = __ra, tr = G.tr; for (const k of ['straight', 'straight', kind, 'straight', 'straight', 'straight', 'straight']) { tr._pick = () => k; tr._next(); } const m = tr.mods.at(-5), [a, b] = (0, eval)(from)(tr, m); tr.haz = []; tr.gems = []; G.st = RA.newState(tr, a - tr.vAt(a) * back); G.prev = RA.copy(G.st); return [a, b]; }, [kind, back, String(from)]); return at; };
+      await t.press('#runBtn'); const kmh = () => digits(t, '#sNum'), here = async () => { const s = await st(t); t.need(!s.over, 'the ball fell off on a plain stretch'); return s; };
+      const cross = async k => { const [, end] = await lay(k, 0.4, (tr, m) => { const f = tr.fx.find(f => f.s0 >= m.s0 && f.s1 <= m.s1); return [f.s0, f.s1]; }); await t.eval(() => { __ra.steer(0); }); await t.run(200); const a = await kmh(); await t.needs(s => __ra.state().s > s + 3, 4000, 'the ball never got past it: ' + k, end); await t.run(60); await here(); return [a, await kmh()]; };
+      const [a, b] = await cross('boost'); t.check(b > a + 14, `over a speed pad it goes from ${a} to ${b} km/h`); t.check(await t.text('#pops'), 'nothing is called out on a speed pad'); const [c, d] = await cross('brake'); t.check(d < c - 20, `over a brake strip it goes from ${c} to ${d} km/h`);
+      // the arrow held for a moment, on the deck before a kicker and in the air behind it
+      const kicker = (tr, m) => { const p = tr.pieces.find(p => p.ramp && p.sa >= m.s0 && p.sb <= m.s1); return [p.sa, p.sb]; }, push = async () => { const x = await here(); await t.page.keyboard.down('ArrowRight'); await t.run(200); const y = await here(); await t.page.keyboard.up('ArrowRight'); return [x.air || y.air, x.air && y.air, y.vl - x.vl]; };
+      await lay('ramp', 0.3, kicker); await t.eval(() => { __ra.G.forceSteer = null; }); const deck = await push(), [, lip] = await lay('ramp', 0.1, kicker); await t.needs(s => __ra.state().air && __ra.state().s > s, 3000, 'the kicker does not throw the ball', lip); await t.run(34); const air = await push();
+      t.same([deck[0], air[1]], [false, true], 'whether the ball was in the air the first time, and the second'); t.check(deck[2] > 2 && air[2] > 0.4 && air[2] < deck[2] * 0.85, `the same push on the arrow gives ${deck[2].toFixed(1)} m/s to the side on the deck and ${air[2].toFixed(1)} in the air`);
+    },
+    [DAYS]: { spec: { date: '2026-12-20T23:59:30-05:00' }, test: async t => {
+      const course = () => t.eval(() => { __ra.G.tr.ensure(1500); return __ra.G.tr.haz.map(h => [h.type, Math.round(h.s), h.u || 0]).slice(0, 30); }), end = async far => { const c = await course(); if (far) await t.eval(() => { __ra.G.startS -= 700; }); await offTheEdge(t); return [c, await digits(t, '#oDist')]; };
+      await save(t, { v: 1, od: { best: 0, bestD: 9000 }, how: 1 }); await t.press('#dayBtn'); const [a, far] = await end(true); t.need(await t.eval(() => new Date().getDate() === 20), 'the first drop took until midnight'); t.same(await digits(t, '#oBest'), far, 'today’s best after the first drop'); await t.press('#again'); t.same(await course(), a, 'the course of a second drop on the same day'); await t.key('Escape'); await t.press('#quit'); t.same(await digits(t, '#daySub'), far, 'today’s best on the title');
+      await t.needs(() => new Date().getDate() === 21, 40000, 'midnight never came'); await t.press('#dayBtn'); const [b, near] = await end(); t.check(JSON.stringify(b) !== JSON.stringify(a), 'the next day has the same course'); t.need(near < far, `the drop of the next day went as far as the one before: ${near} m`); t.same([await digits(t, '#oBest'), await t.seen('#oNew')], [near, true], 'the best of the next day after its first drop, and whether it says it is new'); await t.press('#oMenu'); t.same([await digits(t, '#daySub'), await digits(t, '#runSub')], [near, 9000], 'the best of the next day and of all days on the title');
+    } },
+    [LEAVE]: async t => {
+      await save(t, { v: 1, od: { best: 0, bestD: 60 }, how: 1 }); const best = () => digits(t, '#runSub'), quit = async () => { await t.key('Escape'); await t.press('#quit'); };
+      for (const [how, go] of [['with Quit in the pause', quit], ['with R', async () => { await t.key('r'); await quit(); }], ['by closing the page', () => t.load(true)]]) {
+        const old = await best(); await t.press('#runBtn'); await t.eval(() => { __ra.G.tr.ensure(700); __ra.G.tr.haz = []; __ra.bot(true); }); await t.needs(m => __ra.state().d > m + 20 || __ra.G.over, 20000, 'the ball never got past the best', old); const s = await st(t); t.need(!s.over, 'the bot fell off before it could leave'); await go(); const now = await best(); t.check(now >= Math.floor(s.d), `left the run ${how} at ${Math.floor(s.d)} m, 20 m past the best, and the title says ${now} m`);
+      }
+    },
+    [NIGHT]: { spec: { date: '2026-12-20T23:59:50-05:00' }, test: async t => {
+      await save(t, { v: 1, od: { best: 0, bestD: 9000 }, how: 1 }); await t.press('#dayBtn'); await t.eval(() => { __ra.G.tr.ensure(1500); __ra.G.tr.haz = []; __ra.bot(true); }); await t.needs(() => new Date().getDate() === 21 || __ra.G.over, 20000, 'midnight never came'); t.need(!await t.eval(() => __ra.G.over), 'the bot fell off before midnight'); await t.eval(() => { __ra.bot(false); }); await offTheEdge(t); const m = await digits(t, '#oDist'); await t.press('#oMenu');
+      t.same(await digits(t, '#daySub'), 0, `a Daily drop of ${m} m begun before midnight and over after it: the best on the course of the next day, which nobody has seen yet`);
+    } },
   },
+  known: [
+    { test: LEAVE, has: 'left the run', bug: 'pass your best, then leave the run with Quit or Restart in the pause, with R or by closing the page: the new best is lost (a ball it opened too), though the game called it out' },
+    { test: NIGHT, has: 'begun before midnight', bug: 'a Daily drop that ends after midnight is kept as the best on the next day’s course, which is another one' },
+  ],
   breaks: [
+    { name: 'gates have no gap', find: 'if (Math.abs(u - oc) > op / 2 + 0.38) c.post(x, u, 0.38);', put: 'c.post(x, u, 0.38);', test: PASS },
+    { name: 'the gap behind a kicker is too wide', find: 'lerp(0.5, 0.74, D) * c.rand(0.93, 1));', put: 'lerp(0.5, 0.74, D) * c.rand(0.93, 1) * 2);', test: PASS },
+    { name: 'the deck bends over too soon to see what comes', find: 'return Math.max(10, 1.5 * v * v * Math.abs(dg) / (0.5 * P.G));', put: 'return 10;', test: PASS },
+    { name: 'speed pads do nothing', find: 'if (p[0] >= j && p[0] < j + 1) v += p[1];', put: ';', test: SPEED },
+    { name: 'brake strips do nothing', find: 'if (j + 0.5 >= b[0] && j + 0.5 < b[1]) kd += b[2];', put: ';', test: SPEED },
+    { name: 'the ball steers in the air as on the deck', find: 'else { a *= P.AIR_CTRL; if (steer * st.vl > 0 && Math.abs(st.vl) > P.AIR_VMAX) a = 0;', put: 'else {', test: SPEED },
+    { name: 'the Daily drop is the same course every day', find: "RA.hashStr('overdrop-daily-' + k)", put: "RA.hashStr('overdrop-daily-')", test: DAYS },
+    { name: 'yesterday’s best counts today', find: 'save.daily && save.daily.day === todayKey() ? save.daily', put: 'save.daily ? save.daily', test: DAYS },
     { name: 'the old bests open no balls', find: 'const topD = () => Math.max(save.bestD, save.od.bestD);', put: 'const topD = () => save.od.bestD;', test: OLD },
     { name: 'the old best of today counts on the new track', find: 'o.daily = d; } else o.dailyC = d; }', put: 'o.daily = d; } else o.daily = d; }', test: OLD },
     { name: 'a new run writes over the old best', find: 'if (d > save.od.bestD) { save.od.bestD = d; newBest = true; }', put: 'if (d > save.od.bestD) { save.od.bestD = save.bestD = d; newBest = true; }', test: OLD },

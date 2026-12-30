@@ -20,3 +20,5 @@ Pages load them with a version (`?v=20261230b`): change it in every app page whe
 Sans: it turns on slashed zeros. On touch screens the menu links, fold-out headings and chips are at least 44 px tall.
 
 Handwriting Typewriter and Canvas Wrapped have looks of their own and load none of this.
+
+Also on this look: `grade-planner/`, `activities-list/`, `rubric-check/`. (Built from the same start, December 2026: each page is still one self-contained file.)
