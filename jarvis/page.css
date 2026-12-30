@@ -11,19 +11,19 @@ body { color-scheme: dark; }
 #tools button, #tools a { all: unset; cursor: pointer; padding: 9px 0; font-size: 14px; color: var(--ink); white-space: nowrap; }
 #tools :is(button, a):hover { color: var(--chalk); } #tools button[aria-pressed="true"] { color: var(--live); }
 
-#enroll, #help, #borrow { z-index: 2; max-height: calc(100vh - 40px); overflow: auto; }
-#help, #borrow, #sheet { position: fixed; left: 50%; background: #04102bfa; border: 1px solid var(--hair); }
-#help, #borrow { top: 50%; transform: translate(-50%, -50%); width: min(860px, calc(100vw - 32px)); padding: 28px 34px; }
-#help h2, #borrow h2, #sheet h2 { font-size: 22px; line-height: 1.25; margin-bottom: 18px; }
+#enroll, #help, #borrow, #sign-in { z-index: 2; max-height: calc(100vh - 40px); overflow: auto; }
+#help, #borrow, #sign-in, #sheet { position: fixed; left: 50%; background: #04102bfa; border: 1px solid var(--hair); }
+#help, #borrow, #sign-in { top: 50%; transform: translate(-50%, -50%); width: min(860px, calc(100vw - 32px)); padding: 28px 34px; }
+#help h2, #borrow h2, #sign-in h2, #sheet h2 { font-size: 22px; line-height: 1.25; margin-bottom: 18px; }
 #help-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 22px 34px; }
 #help h3 { font-size: 14px; font-weight: 400; color: var(--ink); margin-bottom: 2px; } #help ul { list-style: none; padding: 0; }
 #help li button { all: unset; cursor: pointer; padding: 4px 0; overflow-wrap: anywhere; } #help li button:hover, #help li button:focus-visible { color: var(--ice); }
-#borrow { width: min(560px, calc(100vw - 32px)); } #borrow label { display: block; margin-top: 22px; }
+#borrow, #sign-in { width: min(560px, calc(100vw - 32px)); } #own { margin: -14px 0 18px; font-size: 14px; color: var(--ink); } #borrow label { display: block; margin-top: 22px; }
 #borrow textarea { display: block; width: 100%; margin-top: 6px; font: 16px/1.4 ui-monospace, Menlo, monospace; color: var(--chalk); background: #0000; border: 1px solid var(--hair); padding: 10px; resize: vertical; }
 #enroll-choices { display: contents; }
 .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 #enroll .choices button, .choices button, .choices a { display: inline-flex; align-items: center; text-decoration: none; font: 500 14.5px Mona, sans-serif; min-height: 44px; padding: 9px 18px; margin: 0; cursor: pointer; border: 1px solid var(--chalk); background: var(--chalk); color: var(--deep); }
-#enroll .choices button.quiet, .choices button.quiet { background: none; color: var(--chalk); border-color: var(--hair); } .choices button.quiet:hover { border-color: var(--ink); }
+#enroll .choices button.quiet, .choices .quiet { background: none; color: var(--chalk); border-color: var(--hair); } .choices .quiet:hover { border-color: var(--ink); }
 
 /* How far along a request is. It sits bottom right, across from the dial. */
 #flow { position: fixed; right: 28px; bottom: 84px; width: 224px; pointer-events: none; text-shadow: 0 0 12px var(--deep), 0 0 4px var(--deep); }
@@ -54,10 +54,10 @@ body { color-scheme: dark; }
 #room-stage .go { display: inline-block; margin-top: 24px; padding: 11px 20px; font-weight: 500; font-size: 15px; text-decoration: none; background: var(--chalk); color: var(--deep); }
 .in-room footer { bottom: 8px; z-index: 3; } .in-room #dial { width: 96px; height: 96px; margin: 0; } .in-room #dial.talking { transform: none; } .in-room #tools, .in-room #flow { display: none; } .in-room :is(#reply, #heard) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .in-room #reply { font-size: 17px; margin: 0; }
 
-@media (max-width: 1000px) { footer { flex-wrap: wrap; } #tools { order: -1; width: 100%; margin: 0; padding: 0 0 0 8px; justify-content: flex-start; } #empty { top: 118px; } #empty h2 { font-size: 28px; margin-bottom: 10px; } }
+@media (max-width: 1000px) { footer { flex-wrap: wrap; } #tools { order: -1; width: 100%; margin: 0; padding: 0 0 0 8px; justify-content: flex-start; } #empty { top: 118px; } #empty h2 { font-size: 28px; margin-bottom: 10px; } #own { margin: -4px 0 6px; } }
 @media (max-height: 760px) { #flow-steps { display: none; } .flowing #parts { max-height: calc(100vh - 330px); } }
 @media (max-width: 760px) {
-  #enroll, #help { padding: 22px 20px; } #tools { gap: 0 16px; } #type { flex-wrap: wrap; gap: 0 10px; } #words { flex-basis: 220px; }
+  #enroll, #help { padding: 22px 20px; } #tools { gap: 0 16px; } .ideas button { padding: 6px 0; } #type { flex-wrap: wrap; gap: 0 10px; } #words { flex-basis: 220px; }
   #flow { right: auto; left: 20px; top: 92px; bottom: auto; } #flow-share { font-size: 46px; margin-bottom: 6px; } #flow-steps, .flowing #tools { display: none; } :is(.flowing, body:has(#sheet:not([hidden]))) #heard { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   #sheet { padding: 20px 18px; top: 12px; max-height: calc(100vh - 220px); }
   #room { padding-bottom: 136px; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } #room-list { grid-row: auto; display: flex; gap: 0 14px; padding: 4px 16px; border-right: 0; } #room-list h3 { display: none; } #room-list ul { display: flex; gap: 14px; } #room-list button { white-space: nowrap; padding: 11px 4px; } #room-head { padding: 6px 16px; gap: 0 16px; }

@@ -25,3 +25,11 @@ the three `preview` pictures here. Its tests and design notes are there too.
 On recordings of about 250 people it had never heard, it refused at least 99 in 100 commands from most other people. From the three most
 similar voices, up to 5 in 100 got through. The owner was heard 97 to 100 times in 100 when speaking close up with at most one repeat, 86 in
 a different recording, and 58 through a microphone across a real room. So don't call it security, or "99% accurate", on the site.
+
+**Test me** (in the voice panel) has them say 20 short lines and sets how strict to be from their own voice. After that, the most similar
+of 60 other people got 0.8 in 100 whole sentences through instead of 8.7, and the owner still 99.9. Single words are weaker: about 3 in 100.
+Someone else can try to get past too. Nothing of their voice is kept. All of it stays in the browser, like the voiceprint.
+
+`where.js` can hold a link to a copy of Jarvis on claude.ai where visitors use their own Claude account (`sharedAt`). It's empty until
+that copy has been shared, and until then the page doesn't mention it. This website can't offer Claude's sign-in itself: Anthropic doesn't
+allow it.

@@ -12,10 +12,11 @@ import { simple } from './simple.js';
 import { Store, here } from './store.js';
 import { Ears } from './listen.js';
 import { Mouth } from './talk.js';
-import { DOUBT_LASTS, KEEN, PHRASES, STOP, decide } from './voice/voicelock.js';
+import { carried, carry, shared, sharedAt, website } from './where.js';
+import { DOUBT_LASTS, PHRASES, STOP, TEST, TRY, decide, passes } from './voice/voicelock.js';
 
 const PATIENCE = 4000, STAY_AWAKE = 45000, MOST_TURNS = 6, inClaude = !!window.claude, claude = window.claude ?? alone;
-const scene = new Scene(), store = new Store(claude), rooms = new Rooms(claude), ears = new Ears(claude), mouth = new Mouth(claude, () => ears.listening);
+const scene = new Scene(), store = new Store(shared ? alone : claude), rooms = new Rooms(claude), ears = new Ears(claude), mouth = new Mouth(claude, () => ears.listening);
 const sampling = Promise.resolve(claude?.use('sample')).catch(() => null), saving = Promise.resolve(claude?.use('downloads')).catch(() => null);
 const models = !inClaude ? {} : fetch(new URL('./models.json', import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 let awakeUntil = 0, job = null, enrolling = false, doubt = null, maybe = null, jobs = [], history = [], sent = 0, partErrors = {}, greeted = false, hello = '', guest = false; // guest: the last to speak may not be you, since anyone is allowed to
@@ -40,7 +41,7 @@ addEventListener('pagehide', () => here.set('bench', scene.state()));
 
 // ---------- hearing ----------
 /** margin: how clearly it was you. Undefined when anyone may talk, null when the voice check couldn't tell. */
-async function heard(text, margin) {
+async function heard(text, margin, { keen = false, word = false } = {}) {
   const awake = performance.now() < awakeUntil || !!job || sheet.listening, ignore = (why) => { if (!mouth.talking) { ui.shut = performance.now() + 1600; note(why, 1600); } };
   if (margin === null) return ignore('Not sure whose voice, ignored');
   const before = doubt && performance.now() - doubt.at < DOUBT_LASTS * 1000 ? doubt.margin : null, who = margin === undefined ? 'you' : decide(margin, before);
@@ -53,10 +54,10 @@ async function heard(text, margin) {
   if (who === 'unsure') {
     sheet.wait(); // if you're in the middle of a prompt, it won't start writing before you've said that again
     if (mouth.talking && before === null) return; // most likely Jarvis's own voice
-    stayAwake(); if (before === null) { doubt = { margin, at: performance.now() }; say('Say that again?'); } else { doubt = null; maybe = rest; $('reply').textContent = UNSURE; $('mine').hidden = false; }
+    stayAwake(); if (before === null) { doubt = { margin, at: performance.now() }; say(word ? 'Say that again, in a whole sentence?' : 'Say that again?'); } else { doubt = null; maybe = rest; $('reply').textContent = UNSURE; $('mine').hidden = false; }
     return;
   }
-  doubt = null; if (margin >= KEEN) ears.remember();
+  doubt = null; if (keen) ears.remember();
   stayAwake(); mouth.hush(); guest = margin === undefined; hello = greet(); if (hello) mouth.say(hello); if (!rest) { forgetMaybe(); showHeard('Jarvis'); $('reply').textContent = hello; hello = ''; ui.level = 1; return; }
   await command(rest, 0, true);
 }
@@ -70,7 +71,7 @@ $('mine').onclick = () => { const text = maybe; if (text === null) return; ears.
 async function command(text, depth = 0, spoken = false) {
   if (!spoken && !depth) guest = false;
   if (ui.welcome) { welcome(false); here.set('met', true); look('spin', { on: false }); list(); }
-  stayAwake(); forgetMaybe(); showHeard(text); $('reply').textContent = '';
+  stayAwake(); forgetMaybe(); showHeard(text); $('reply').textContent = ''; if (!depth) last = text;
   const routine = normalize(text).replace(/^(?:start |run |do |activate )/, ''), steps = depth ? null : Object.hasOwn(store.about.routines, routine) && store.about.routines[routine];
   if (steps) { say(`${routine[0].toUpperCase()}${routine.slice(1)}.`); for (const s of steps) await command(s, 1); return; }
   if (sheet.take(text, spoken)) return rooms.close(); if (!inClaude && wanted(text)) return borrow(text, asPaste(text));
@@ -121,7 +122,7 @@ async function act(a, fromClaude = false) {
 }
 async function printOut() {
   if (!scene.parts.length) throw new Error('There’s nothing on the bench to export.');
-  await ready(); const files = await saving; if (!files) throw new Error('This page can’t save files here.');
+  await ready(); const files = await saving; if (!files) throw new Error(shared ? 'Claude doesn’t let shared pages save files.' : 'This page can’t save files here.');
   try { await files.save({ filename: `${slug(scene.title) || 'model'}.stl`, data: new Blob([printFile()]) }); say('Saved a 3D print file. It’s in your downloads.'); } catch (e) {
     if (e?.code !== 'declined') throw new Error('The 3D print file didn’t save. Try again.');
   }
@@ -132,7 +133,7 @@ function mute(on) { mouth.mute(on); $('mute').setAttribute('aria-pressed', on); 
 async function work() { // one request at a time
   while (!job && jobs.length) {
     const next = jobs.shift(), mine = (job = new AbortController()); rest();
-    try { await (typeof next === 'function' ? next(mine.signal) : Array.isArray(next) ? perform(next) : think(next, mine.signal)); if (mine.signal.aborted) say('Stopped.'); } catch (e) { if (!(e instanceof Trouble)) console.error(e); say(e instanceof Trouble ? e.message : 'Something went wrong with that. Try saying it another way.'); }
+    try { await (typeof next === 'function' ? next(mine.signal) : Array.isArray(next) ? perform(next) : think(next, mine.signal)); if (mine.signal.aborted) say('Stopped.'); } catch (e) { if (!(e instanceof Trouble)) console.error(e); if (!shared || !signIn(e.code)) say(e instanceof Trouble ? e.message : 'Something went wrong with that. Try saying it another way.'); }
     flow.end(false); job = null; stayAwake(); rest(); // it has ended already, unless something went wrong
   }
 }
@@ -171,6 +172,25 @@ async function think(text, signal) {
   const broken = scene.parts.filter((p) => partErrors[p.id]).map((p) => p.name); if (broken.length) say(`I couldn't make ${broken.slice(0, 3).join(' or ')} work. Try describing it differently.`);
 }
 
+// ---------- other people, each with their own Claude account ----------
+let last = ''; // what they asked for last, so it isn't lost when the page reloads
+/** Asks them to sign in, if that's what is missing. */
+function signIn(code) {
+  const refused = code === 'not_granted'; if (!refused && code !== 'missing' && code !== 'session_expired') return false;
+  if (last) here.set('asked', last); $('sign-in').hidden = false; $('empty').hidden = true; $('sign-in-go').hidden = refused; $('sign-in-again').className = refused ? '' : 'quiet'; $('sign-in-again').textContent = refused ? 'Ask me again' : 'I’m signed in';
+  $('sign-in-title').textContent = refused ? 'Let Jarvis use your Claude account' : 'Sign in with your Claude account';
+  $('sign-in-why').textContent = `Jarvis designs with your own account. What you ask for counts towards your plan, and nobody else’s. ${refused ? 'You said no when Claude asked. It will ask once more, unless you turned it off in this page’s Permissions menu.' : 'Once you’ve signed in, come back here.'}`;
+  return true;
+}
+const closeSignIn = () => { $('sign-in').hidden = true; list(); };
+$('sign-in-close').onclick = closeSignIn; $('sign-in-again').onclick = () => location.reload();
+function welcomeOthers() {
+  $('show-voice').hidden = true; $('own').hidden = $('show-website').hidden = false; $('show-website').href = website; $('words').placeholder = 'type here'; STATES.off = 'Type what you want'; showState();
+  const text = carried(location.hash) || here.get('asked', ''); here.set('asked', null);
+  if (text) { $('words').value = text; $('words').focus(); $('reply').textContent = 'Press Return, and I’ll do this with your Claude account.'; try { history.replaceState(null, '', location.pathname); } catch { /* it only tidies the address */ } }
+  sampling.then((sample) => { if (!sample) { last = text; signIn('missing'); } });
+}
+
 // ---------- without Claude ----------
 /** Has a long or muddled request put clearly first. If that fails, your own words will do. */
 async function tidyUp(text, sample, names, signal) {
@@ -183,15 +203,21 @@ async function manage(text, signal) {
   await ready(); const one = simple(text, Math.max(0, ...[...bench.values()].map((i) => i.info.max[2])), scene.parts.map((p) => p.name));
   if (one) { scene.checkpoint(); say(one.says); if (!one.add) await act({ do: 'new', title: one.title }); await act({ do: 'part', ...one.part }); return; }
   const saved = await store.named(text); if (saved) return void await act({ do: 'open_project', name: saved });
-  const d = await readyMade(text); if (!d) { say('That one needs Claude. Take my question over, and bring back its answer.'); borrow(text); return; }
+  const d = await readyMade(text); if (!d) { say(sharedAt ? 'That one needs Claude. You can carry on with your own account.' : 'That one needs Claude. Take my question over, and bring back its answer.'); borrow(text); return; }
   scene.checkpoint(); say(d.says); await act({ do: 'new', title: d.title }); flow.begin('ready', text); flow.expect(d.parts.length); flow.to('draw', 'I have a design for that'); for (const p of d.parts) { if (signal.aborted) return; await act({ do: 'part', ...p }); await sleep(90); }
   for (let i = 0; i < 600 && unbuilt.size && !signal.aborted; i++) await sleep(50); flow.end();
 }
 /** paste: what to take over to Claude, if you want a prompt and not a design. Null if you haven't said what it's for. */
 function borrow(text, paste) {
-  if (paste === null) return say('Tell me what the prompt is for, all in one go.'); if (paste) say('Claude can write that. Take what you said over to it.');
-  const note = (words) => { $('borrow-note').textContent = words; }; for (const e of [$('borrow-answer'), $('borrow-build'), document.querySelector('[for=borrow-answer]')]) e.hidden = !!paste; $('borrow-answer').value = ''; $('borrow').hidden = false; $('empty').hidden = true; $('borrow-ask').textContent = 'Copy my question';
+  if (paste === null) return say('Tell me what the prompt is for, all in one go.'); if (paste) say(sharedAt ? 'Claude can write that, with your own account.' : 'Claude can write that. Take what you said over to it.');
+  const note = (words) => { $('borrow-note').textContent = words; }; for (const e of [$('borrow-answer'), $('borrow-build'), document.querySelector('[for=borrow-answer]')]) e.hidden = !!paste; $('borrow-answer').value = ''; $('borrow').hidden = false; $('empty').hidden = true; $('borrow-ask').hidden = $('borrow-new').hidden = false; $('borrow-ask').textContent = 'Copy my question';
   note(paste ? 'I can’t write prompts on this page by myself. Claude can, and a free account will do.' : 'I can’t design new things on this page by myself. Claude can, and a free account will do.');
+  if (sharedAt) { // the copy of Jarvis on claude.ai, where they sign in with their own account
+    const go = $('borrow-go'), byHand = [$('borrow-ask'), $('borrow-new'), $('borrow-answer'), $('borrow-build'), document.querySelector('[for=borrow-answer]')].filter((e) => !e.hidden); for (const e of byHand) e.hidden = true;
+    go.hidden = $('borrow-hand').hidden = false; go.href = sharedAt + carry(text); go.onclick = () => { navigator.clipboard?.writeText(text).catch(() => {}); }; $('borrow-title').textContent = 'Sign in with your Claude account';
+    $('borrow-hand').onclick = () => { go.hidden = $('borrow-hand').hidden = true; for (const e of byHand) e.hidden = false; };
+    note(`${paste ? 'Writing a prompt' : 'Designing something new'} takes Claude, and everyone uses their own account for that. Jarvis opens on claude.ai with what you asked for. If it’s missing there, paste it: the button copies it too.`);
+  }
   $('borrow-ask').onclick = async () => { try { await navigator.clipboard.writeText(paste || `${PROMPT}\n\n${context(text)}`); $('borrow-ask').textContent = 'Copied'; note(paste ? 'Now paste it into Claude. Its answer is your prompt.' : 'Now paste it into Claude, and copy its whole answer.'); } catch { note('This browser won’t let me copy. Allow the clipboard for this page, then try again.'); } };
   $('borrow-build').onclick = async () => {
     const got = new Actions().feed(`${$('borrow-answer').value}\n`); if (!got.length) return note('I can’t find a design in that. Paste Claude’s whole answer, from the first { to the last }.');
@@ -207,7 +233,7 @@ const WHY = {
   not_granted: `The microphone is blocked for this page. Allow it in ${inClaude ? 'the page’s Permissions menu or in Chrome’s settings' : 'your browser, from the icon beside the page’s address'}. A school laptop may not let you. You can type instead.`, unavailable: `Talking isn’t available ${inClaude ? 'on this account or ' : ''}in this browser. You can type instead.`,
   rate_limited: 'The microphone is busy. Close other tabs that are listening, then try again.', upstream_error: 'I lost the microphone. Click the dial to try again.', hidden: 'I stopped listening when you left this page. Click the dial to carry on.', time_limit: 'I’ve been listening for an hour. Click the dial to carry on.',
 };
-ears.on.words = (text, margin) => heard(text, margin).catch(console.error).then(rest);
+ears.on.words = (text, margin, more) => heard(text, margin, more).catch(console.error).then(rest);
 ears.on.state = (state, reason) => { if (state === 'listening') stayAwake(); if (WHY[reason]) $('reply').textContent = WHY[reason]; rest(); };
 ui.bands = () => ears.bands();
 ears.on.level = (v, talking) => { ui.level = Math.max(ui.level, talking ? v : v * 0.25); };
@@ -215,7 +241,7 @@ ears.found.then(() => { ui.mode = ''; rest(); }); rooms.says = say; rooms.ready.
 
 function toggle() { // called straight from a click or key press, which the browser needs for the microphone
   if (enrolling) return;
-  if (!ears.available) { $('reply').textContent = inClaude ? 'I can’t listen here yet. Talking needs Chrome on a computer, and can take a few seconds to connect. You can type instead.' : 'I can’t listen in this browser. Talking needs Chrome on a computer. You can type instead.'; $('words').focus(); return; }
+  if (!ears.available) { $('reply').textContent = shared ? 'Here you type. To talk to me, choose “Talk to Jarvis”.' : inClaude ? 'I can’t listen here yet. Talking needs Chrome on a computer, and can take a few seconds to connect. You can type instead.' : 'I can’t listen in this browser. Talking needs Chrome on a computer. You can type instead.'; $('words').focus(); return; }
   if (ears.listening) { if (performance.now() < awakeUntil) ears.stop(); else { stayAwake(); rest(); } return; }
   if (!ears.enrolled && !here.get('anyone')) { voicePanel(); return; }
   mouth.hush(); $('reply').textContent = ''; ears.start().catch((e) => { console.warn(e); if (!['stopped', 'dismissed'].includes(e?.code)) $('reply').textContent = e?.code ? WHY[e.code] || WHY.upstream_error : microphoneTrouble(e); });
@@ -235,30 +261,45 @@ function voicePanel(small) {
   if (!ears.enrolled) { panel({ title: 'Teach Jarvis your voice', phrase: 'Read 12 short lines, and I’ll ignore everyone else.', note: small || `It takes about a minute. Read them where you’ll use me, at your normal distance. Your voiceprint stays in this browser. While I’m listening, sound goes to ${inClaude ? 'Claude’s dictation' : 'the company that makes your browser (Google, for Chrome)'}, which turns it into words.`, choices: [['Start reading', () => learnVoice()], ['Let anyone talk', () => { setAnyone(true); closePanel(); toggle(); }]] }); return; }
   panel({
     title: 'Your voice', phrase: ears.checks ? 'I only answer to you.' : 'Right now, anyone can talk to me.',
-    note: small || (n ? `I also know ${them}, so I can tell you apart.` : 'If I ignore you, or someone else gets past me, choose it below.'),
-    choices: [...(ears.checks ? [] : [['Only answer to me', () => { setAnyone(false); voicePanel(); }]]), ['Teach me again', () => learnVoice()], ...(ears.checks ? [['Someone gets past', getsPast], ['You ignore me', ignoresMe], ['Let anyone talk', () => { setAnyone(true); voicePanel(); }]] : []), ...(n ? [[`Forget ${them}`, () => { ears.forgetOthers(); voicePanel(); }]] : []), ['Forget my voice', () => { ears.forget(); voicePanel('Your voiceprint is deleted. To set it up again, read the 12 lines.'); }]],
+    note: small || (n ? `I also know ${them}, so I can tell you apart.` : ears.checks && !ears.tested ? 'I haven’t tested myself on you yet. The test makes it much harder for someone who sounds like you to get past.' : 'If I ignore you, or someone else gets past me, choose it below.'),
+    choices: [...(ears.checks ? [[ears.tested ? 'Test me again' : 'Test me', () => testVoice()]] : [['Only answer to me', () => { setAnyone(false); voicePanel(); }]]), ['Teach me again', () => learnVoice()], ...(ears.checks ? [['Someone gets past', getsPast], ['You ignore me', ignoresMe], ['Let anyone talk', () => { setAnyone(true); voicePanel(); }]] : []), ...(n ? [[`Forget ${them}`, () => { ears.forgetOthers(); voicePanel(); }]] : []), ['Forget my voice', () => { ears.forget(); voicePanel('Your voiceprint is deleted. To set it up again, read the 12 lines.'); }]],
   });
 }
 const stricter = (by) => { ears.strict = Math.round((ears.strict + by) * 2) / 2; voicePanel(by > 0 ? 'I’m stricter now. Have them try again.' : 'I’m less strict now. Try again.'); };
 function getsPast() {
-  const more = ears.strict < 1.5; panel({ title: 'Someone gets past', phrase: more ? 'I can be stricter.' : 'I’m as strict as I can be.', note: `${more ? 'You don’t need them for this. I may ignore you a little more often, mostly when you’re far away or say a single word. ' : ''}I can also learn their voice, if they read the 12 lines. Ask them first. Their voiceprint stays in this browser too.`, choices: [...(more ? [['Be stricter', () => stricter(0.5)]] : []), ['Learn their voice', () => learnVoice(true)], ['Back', () => voicePanel()]] });
+  const more = ears.strict < 1.5; if (!ears.tested) { panel({ title: 'Someone gets past', phrase: 'Let me test myself on you first.', note: 'You say 20 short things, and I set how strict to be from your own voice. You don’t need the other person for this.', choices: [['Test me', () => testVoice()], ...(more ? [['Be stricter', () => stricter(0.5)]] : []), ['Learn their voice', () => learnVoice(true)], ['Back', () => voicePanel()]] }); return; }
+  panel({ title: 'Someone gets past', phrase: 'Have them try.', note: `Ask them first. They read 10 lines, and I count how often I’d take them for you. If they get past, I get stricter. I don’t keep their voice.${more ? ' Or I can be stricter without hearing them, but then I may ignore you more often.' : ''} If you sound very alike, I can learn their voice too, and keep it in this browser.`, choices: [['Have them try', () => testVoice(true)], ...(more ? [['Be stricter', () => stricter(0.5)]] : []), ['Learn their voice', () => learnVoice(true)], ['Back', () => voicePanel()]] });
 }
 function ignoresMe() {
-  const less = ears.strict > -1; panel({ title: 'You ignore me', phrase: 'Teach me again where you use me.', note: `This helps most if you’ve moved, or changed your microphone.${less ? ' I can also be less strict, but then someone else may get past me.' : ''}`, choices: [['Teach me again', () => learnVoice()], ...(less ? [['Be less strict', () => stricter(-0.5)]] : []), ['Back', () => voicePanel()]] });
+  const less = ears.strict > -1; panel({ title: 'You ignore me', phrase: 'Teach me again where you use me.', note: `This helps most if you’ve moved, or changed your microphone. ${ears.tested ? 'If it only happens now and then, test me again. ' : ''}When I ask who’s talking, clicking “That was me” helps too.${less ? ' I can also be less strict, but then someone else may get past me.' : ''}`, choices: [['Teach me again', () => learnVoice()], ...(ears.tested ? [['Test me again', () => testVoice()]] : []), ...(less ? [['Be less strict', () => stricter(-0.5)]] : []), ['Back', () => voicePanel()]] });
 }
-/** other: it's someone to keep out who reads the lines. */
-async function learnVoice(other = false) {
+/** Has you, or someone else, read lines from the screen. read(show) does the listening, and done(what it gives) shows the result. */
+async function reading(lines, title, read, done) {
   ears.stop(); mouth.hush(); here.set('resume', Date.now()); panel({ title: 'One moment', phrase: 'Waiting for the microphone' }); // Claude reloads the page when you allow it; see the end of this file
-  ears.on.loading = (got, total) => { if (enrolling) return; panel({ title: 'One moment', phrase: 'Getting the voice check ready', note: `${Math.round(got / 1e6)} of ${Math.round(total / 1e6)} MB. It’s only this slow the first time.`, bar: (12 * got) / total }); };
+  ears.on.loading = (got, total) => { if (enrolling) return; panel({ title: 'One moment', phrase: 'Getting the voice check ready', note: `${Math.round(got / 1e6)} of ${Math.round(total / 1e6)} MB. It’s only this slow the first time.`, bar: got / total }); };
   try {
-    const { kept, same } = await ears.enroll((i, small) => { enrolling = true; ui.progress = i / PHRASES.length; rest(); panel({ title: other ? 'Have them read this aloud' : 'Read this aloud', phrase: PHRASES[i], note: small, bar: i }); }, other), lost = kept ? '' : 'This browser won’t let me keep the voiceprint, so I’ll have to learn it again next time.', listen = ['Start listening', () => { closePanel(); toggle(); }];
-    enrolling = false;
-    if (same) voicePanel('That sounded just like you, so I didn’t save it. The other person has to read all 12 lines, with nobody else talking.');
-    else if (other) panel({ title: 'Got it', phrase: 'I’ll ignore them from now on.', note: lost, choices: [listen, ['Keep someone else out', () => learnVoice(true)]] });
-    else { here.set('anyone', null); panel({ title: 'Got it', phrase: 'I’ll only answer to you.', note: lost || (here.get('name') || rooms.name ? '' : 'Say “call me” and your name, and I’ll greet you by it.'), choices: [listen] }); }
+    const got = await read((i, small) => { enrolling = true; ui.progress = i / lines.length; rest(); panel({ title, phrase: lines[i], note: small, bar: i / lines.length }); }); enrolling = false; done(got);
   } catch (e) { if (e?.name !== 'AbortError') { console.warn(e); await sleep(e?.name === 'NotAllowedError' ? 1500 : 0); voicePanel(microphoneTrouble(e)); } if (e?.name === 'NotAllowedError') { enrolling = false; rest(); return; } } // perhaps the reload is still to come
   here.set('resume', null); enrolling = false; rest();
 }
+const LISTEN = ['Start listening', () => { closePanel(); toggle(); }], LOST = 'This browser won’t let me keep that, so I’ll have to learn it again next time.';
+/** other: it's someone to keep out who reads the lines. */
+const learnVoice = (other = false) => reading(PHRASES, other ? 'Have them read this aloud' : 'Read this aloud', (show) => ears.enroll(show, other), ({ kept, same }) => {
+  const lost = kept ? '' : LOST;
+  if (same) voicePanel('That sounded just like you, so I didn’t save it. The other person has to read all 12 lines, with nobody else talking.');
+  else if (other) panel({ title: 'Got it', phrase: 'I’ll ignore them from now on.', note: lost, choices: [LISTEN, ['Keep someone else out', () => learnVoice(true)]] });
+  else { here.set('anyone', null); panel({ title: 'Got it', phrase: 'I’ll only answer to you.', note: `${lost || (here.get('name') || rooms.name ? '' : 'Say “call me” and your name, and I’ll greet you by it.')} Next, let me test myself: say 20 short things, and I’ll set how strict to be from your own voice.`.trim(), choices: [['Test me', () => testVoice()], LISTEN] }); }
+});
+/** Tests the voice check on you, which also sets how strict it is. other: on someone else, to see whether they get past. */
+const testVoice = (other = false) => reading(other ? TRY : TEST, other ? 'Have them say this' : 'Say this', (show) => ears.test(show, other), ({ before, after, kept }) => {
+  const n = after.length, count = (margins) => margins.filter((m) => m - ears.strict >= 0).length, times = (k) => (k ? `${k} time${k === 1 ? '' : 's'}` : 'never'), lost = kept ? '' : ` ${LOST}`;
+  if (other) {
+    const [first, now] = [before, after].map((ms) => passes(ms.map((m) => m - ears.strict)));
+    panel({ title: 'Someone else tried', phrase: now ? `They still get past ${times(now)} in ${n}.` : first ? 'They got past, so I’m stricter now.' : `They never got past, in ${n} tries.`, note: (now ? 'You two sound very alike to me. I can learn their voice as well, which helps, but it won’t be perfect.' : first ? `They passed ${times(first)} in ${n}. With the new setting, all ${n} would have failed. I may ask you to repeat yourself a little more.` : 'I haven’t kept anything of their voice.') + lost, choices: [...(now ? [['Learn their voice', () => learnVoice(true)]] : [LISTEN]), ['Try someone else', () => testVoice(true)], ['Back', () => voicePanel()]] }); return;
+  }
+  const knew = count(after), ignored = after.filter((m) => decide(m - ears.strict) === 'other').length, good = knew >= n / 2 && ignored <= n / 10, words = after.filter((m, i) => m < ears.strict && TEST[i].length < 10).length;
+  panel({ title: 'How well I know you', phrase: `I knew you ${knew} times out of ${n}.`, note: (good ? `${knew < n ? `The rest of the time, I’d ${ignored ? 'mostly ' : ''}ask you to say it again.${words * 2 >= n - knew ? ' Those were mostly single words, so say a few more when you can.' : ''} ` : ''}I’ve set how strict I am from this, so someone who sounds like you has a much harder time.` : 'That isn’t good enough. Read the 12 lines again, where you’ll use me and at your normal distance, then test me again.') + lost, choices: good ? [LISTEN, ['Have someone else try', () => testVoice(true)], ['Test me again', () => testVoice()]] : [['Teach me again', () => learnVoice()], ['Test me again', () => testVoice()]] });
+});
 
 // ---------- help ----------
 const HELP = { 'Move around': ['Blow it up', 'Put it back together', 'Zoom in', 'Zoom out', 'Spin it slowly', 'Show me the top', 'Show everything'], 'Look inside': ['X-ray', 'Make it solid', 'Cut it in half', 'Close the cut', 'Show me the measurements', 'Hide the measurements'], 'Prompts': ['Make me a prompt'], 'Your work': ['Undo', 'Start over', 'Save this', 'Export it as an STL', 'Stop'] };
@@ -276,7 +317,7 @@ $('talk-button').onclick = toggle; $('show-voice').onclick = () => voicePanel();
 $('mute').onclick = () => mute(!mouth.muted); $('whole-screen').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { $('reply').textContent = 'Full screen isn’t available here.'; });
 addEventListener('keydown', (e) => {
   const busy = e.target.closest?.('input, textarea, button, [role=dialog]');
-  if (e.key === 'Escape') { if (!$('help').hidden) $('help').hidden = true; else if (!$('borrow').hidden) closeBorrow(); else if (!$('enroll').hidden) closePanel(); else if (rooms.now) rooms.close(); else if (sheet.open) sheet.close(); else hush(); } else if (e.key === '/' && !busy) { e.preventDefault(); $('words').focus(); } else if (e.key === ' ' && !busy && !e.repeat) { e.preventDefault(); toggle(); }
+  if (e.key === 'Escape') { if (!$('help').hidden) $('help').hidden = true; else if (!$('borrow').hidden) closeBorrow(); else if (!$('sign-in').hidden) closeSignIn(); else if (!$('enroll').hidden) closePanel(); else if (rooms.now) rooms.close(); else if (sheet.open) sheet.close(); else hush(); } else if (e.key === '/' && !busy) { e.preventDefault(); $('words').focus(); } else if (e.key === ' ' && !busy && !e.repeat) { e.preventDefault(); toggle(); }
 });
 
 // ---------- start ----------
@@ -284,7 +325,7 @@ function welcome(on) { ui.welcome = on; $('tries').hidden = !on; $('ideas').hidd
 async function start(before) {
   const last = before?.parts ? before : here.get('bench'); mute(mouth.muted); welcome(!here.get('met') && !last?.parts?.length);
   scene.show(last?.parts ? last : ui.welcome ? await (await fetch(new URL('./sample.json', import.meta.url))).json() : { title: '', parts: [] }); load(scene, true); if (ui.welcome) look('spin', { on: true, speed: 0.3 });
-  setInterval(rest, 1000); rest();
+  setInterval(rest, 1000); rest(); if (shared) welcomeOthers();
   // Claude reloads the page after you allow the microphone
   if (Date.now() - here.get('resume', 0) < 120000) { here.set('resume', null); await ears.found; voicePanel('Press “Start reading” to carry on.'); }
   else if (ears.outdated && !here.get('anyone') && (await ears.found)) voicePanel('I’m now much better at telling people apart, but I have to hear you once more. Read them where you’ll use me, at your normal distance.');

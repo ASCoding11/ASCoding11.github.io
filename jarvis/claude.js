@@ -77,7 +77,7 @@ export class Actions {
 }
 
 /** A problem worded for the user. */
-export class Trouble extends Error {}
+export class Trouble extends Error { constructor(words, code) { super(words); this.code = code; } }
 export function explain(e, opus) {
   const words = {
     rate_limited: e?.reason === 'usage_limit' ? `You've reached your Claude limit for now. View commands still work.${opus ? ' You could also say “use Sonnet” and ask again.' : ''}` : 'That was a lot of requests at once. Wait a minute, then ask again.',
@@ -88,7 +88,7 @@ export function explain(e, opus) {
     prompt_too_large: 'This model has become too big to send to Claude. Remove some parts, or start a new one.',
     empty_completion: 'Claude didn’t have an answer for that. Try asking another way.',
   };
-  return new Trouble(words[e?.code] || 'I couldn’t get an answer from Claude. Check your internet connection and try again.');
+  return new Trouble(words[e?.code] || 'I couldn’t get an answer from Claude. Check your internet connection and try again.', e?.code);
 }
 
 // Used when a model isn't named in models.json, or can't answer: the same class of model.
@@ -96,7 +96,7 @@ const CLASS = { opus: 'complex', sonnet: 'default' };
 
 /** Yields actions as Claude writes them, then { do: 'by', who } with the model that answered, if it's the one asked for. */
 export async function* ask(sample, { messages, design, builder = 'opus', names = {}, signal }) {
-  if (!sample) throw new Trouble('I need Claude for that, and this page can’t reach it here. View commands still work.');
+  if (!sample) throw new Trouble('I need Claude for that, and this page can’t reach it here. View commands still work.', 'missing');
   if (signal?.aborted) return;
   const who = design ? builder : 'sonnet', stop = new AbortController(), actions = new Actions(), queue = []; let wake, result, seen = false;
   const nudge = () => wake?.(), halt = () => stop.abort(); signal?.addEventListener('abort', halt);

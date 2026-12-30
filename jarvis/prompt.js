@@ -9,7 +9,7 @@ export const brief = ({ use, ...how } = {}) => rules({ use: use === 'bench' ? BE
 export const request = ({ speech, prompt, change, ...how }) => `${brief(how)}\n\n${change ? `Here is the current prompt. Make only the change asked for and return the whole updated prompt.\n<prompt>\n${prompt}\n</prompt>\n<change>\n${change}\n</change>` : `Rewrite this speech as a prompt:\n<speech>\n${speech}\n</speech>`}`;
 
 export async function write(sample, { names = {}, signal, onText = () => {}, ...what }) {
-  if (!sample) throw new Trouble('I need Claude to write a prompt, and this page can’t reach it here.');
+  if (!sample) throw new Trouble('I need Claude to write a prompt, and this page can’t reach it here.', 'missing');
   let answer; try { answer = await sample(request(what), { ...(names.sonnet && { model: names.sonnet }), modelTier: 'default', cache: false, signal, onText: ({ text }) => { if (text !== 'Thinking...') onText(text); } }); } catch (e) { throw explain(e); }
   const text = answer.text.trim(); if (!text) throw explain({ code: 'empty_completion' }); return { text, cut: !!answer.truncated };
 }
