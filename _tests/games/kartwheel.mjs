@@ -27,8 +27,6 @@ export default {
   toSave: async t => { await finish(t, 25, 400); await t.fits('the results'); await t.press('#toMenu'); await t.page.fill('#name', 'Ada'); await t.press('#chars [data-s="3"]'); await t.press('#ccSeg [data-v="150"]'); await t.press('#trackSeg [data-v="1"]'); await t.press('#single'); await t.run(300); },
   saves: ['kw:name', 'kw:char', 'kw:cc', 'kw:track'], saved: () => [...['#chars', '#ccSeg', '#trackSeg'].map(s => document.querySelector(s + ' [aria-checked=true]').textContent), document.querySelector('#name').value],
 
-  known: [{ size: 'phone', test: 'shared', has: 'starts with a stall', bug: 'on a phone every race starts with a stall, as the gas is on during the countdown' }],
-
   rules: {
     'three laps, and the first over the line wins': async t => {
       await single(t); const L = await t.eval(() => kw.L); await put(t, { me: [L - 15, 3, 22] }, L - 600); await t.key('ArrowUp', 1500); t.same([await t.text('#lapN'), await t.eval(() => kw.me().fin)], ['2', 0], 'the lap on screen, and the finish, after one lap');
