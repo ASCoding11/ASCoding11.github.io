@@ -77,9 +77,13 @@
      title then offers Continue. One is kept, whichever mission it is from; the next one made replaces it, and finishing
      that mission or resetting the story clears it. saved(): it, if it is for this mission and in one piece; resume():
      take it up again (main.js then begins from it). A mission's own state `st` must stay plain numbers, words and flags */
-  /* dead: kept as you fall, not only as you press Retry, so Quit or a closed page there does not forget the death (until 30 December 2026 it did).
-     It is what begin makes of it: one retry more, the time and the rounds, and only the men down as the checkpoint was made */
-  function keep(dead) { if (MO.mp || !cp) return; const g = M.tally(); MO.save.cp = { id: D().id, ids: cp.ids, pos: cp.pos, st: cp.st, time: Math.round(M.time * 10) / 10, retries: M.retries + (dead ? 1 : 0), tl: [dead ? sure : g.k, g.s, g.h] }; MO.store(); }
+  /* Written with you down (as you fall, or a charge that blows up you and its target), it holds what begin will make of it: one retry more, the time and the
+     rounds, and only the men down as the checkpoint was made. So Quit or a closed page on the death screen does not forget the death (until 30 December 2026 it did) */
+  let kept = '';      // it, as this tab last wrote it
+  function keep() { if (MO.mp || !cp) return; const g = M.tally(), dead = !MO.player.alive;
+    MO.save.cp = { id: D().id, ids: cp.ids, pos: cp.pos, st: cp.st, time: Math.round(M.time * 10) / 10, retries: M.retries + (dead ? 1 : 0), tl: [dead ? sure : g.k, g.s, g.h] }; kept = JSON.stringify(MO.save.cp); MO.store(); }
+  /* as you fall: only if the one in the save is still this tab's. Another tab may have gone further since, or finished, and falling here must not undo that */
+  function keepFall() { if (!cp) return; MO.store(); if (JSON.stringify(MO.save.cp) === kept) keep(); }
   M.saved = () => { const c = MO.save.cp, n = Number.isFinite, p = c && c.pos; return !MO.mp && c && c.id === D().id && Array.isArray(c.ids) && p && n(p.x) && n(p.z) && n(p.yaw) && (p.y === undefined || n(p.y)) && c.st && typeof c.st === 'object' ? c : null; };
   M.resume = () => { const c = M.saved(); if (!c) return false; cp = { ids: c.ids.slice(), pos: Object.assign({}, c.pos), st: Object.assign({}, c.st) }; M.time = Math.max(0, +c.time || 0); M.retries = Math.max(0, +c.retries || 0) - 1; resumed = [0, 1, 2].map((i) => Math.max(0, Math.floor(+(Array.isArray(c.tl) ? c.tl[i] : 0)) || 0)); return true; };      // (one less: begin counts coming back in as a retry, and this is not one)
   /* a target is dealt with: count it, make a checkpoint, tell the mission */
@@ -147,7 +151,7 @@
     tank: 'A tank shell got you.', tankmg: 'The tank\'s machine gun got you, from {d} m away, {w}.', crush: 'The tank ran you down.', mortar: 'A mortar bomb got you.', shell: 'A shell came down too close to you.' };
   const killer = () => { const P = MO.player, b = P.by; return b && BY[b.how] ? T(BY[b.how], { d: Math.max(1, Math.round(Math.hypot(b.x - P.pos.x, b.z - P.pos.z))), w: T(P.sideOf(b.x, b.z)) }) + ' ' : ''; };      // (and from which side, as you were facing: where to look when you come back in)
   MO.on('dead', () => { if (MO.mp || (M.state !== 'play' && M.state !== 'intro')) return;      // (Versus has its own: you come back in a few seconds, mp.js)
-    M.state = 'dead'; keep(true); MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
+    M.state = 'dead'; keepFall(); MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
     document.getElementById('d-head').textContent = T(failLine ? 'Mission failed' : 'Killed in action');      // (Marcel shot, or the clock run out: nobody killed you)
     const def = D(); document.getElementById('d-line').textContent = failLine ? T(failLine) + ' ' : killer();
     fell = failLine ? 0 : fell + 1; const tip = fell >= 2 && def.cpHint; document.getElementById('d-line').textContent += (tip ? T(tip) + ' ' : '') + (cp ? T(def.cpLine) : T(def.startLine));

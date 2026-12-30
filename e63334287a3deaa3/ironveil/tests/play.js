@@ -446,6 +446,20 @@ async function soundRun(DUR) {
       await step(async () => { await click('b-retry'); await wait(150); await click('b-dquit'); await wait(300); await click('b-cont'); });
       await click('b-quit'); await wait(300); await click('b-cont'); await back(); const end = await now();
       (o.join('|') === Array(4).fill('1,0,10,3,true').join('|') && end[0] === was[0] + 4 ? pass : fail)('a death counts once, with its time and rounds: Quit then Continue, the page opened again, Retry, Retry then Quit: ' + o.join(' | ') + '; ' + (end[0] - was[0]) + ' of 4 retries after one more Quit and Continue'); }
+    // killed by your own charge: the target it takes with it makes a checkpoint in the same moment, which must not take the death back
+    { await toPlay(); const b = await ev(() => { const M = MO.mission, P = MO.player, I = MO.input, t = MO.level.targets.find((q) => !q.planted && !q.instant && !(q.locked && q.locked(M)) && !((q.y0 || 0) > 0.3)), poll = I.poll, was = M.retries; if (!t) return null;
+        P.god = true; I.poll = () => {}; const fuse = t.fuse; t.fuse = 0.4;
+        for (const [dx, dz] of [[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]]) { if (t.planted) break; for (let i = 0; i < 400 && !t.planted; i++) { P.pos.set(t.x + dx, 0, t.z + dz); P.vel.set(0, 0, 0); P.yaw = Math.atan2(dx, dz); P.pitch = -0.25; I.use = true; __mo.step(1); } }
+        I.use = false; P.god = false; P.hp = 5; for (let i = 0; i < 120 && P.alive; i++) __mo.step(1); t.fuse = fuse; I.poll = poll;
+        return { planted: !!t.planted, blown: !!t.destroyed, state: M.state, was: was, saved: MO.save.cp.retries, ids: MO.save.cp.ids.indexOf(t.id) >= 0 }; });
+      await wait(1700); await click('b-dquit'); await wait(300); await click('b-cont'); await back(); const n = await ev(() => MO.mission.retries);
+      (b && b.planted && b.blown && b.state === 'dead' && b.ids && b.saved === b.was + 1 && n === b.was + 1 ? pass : fail)('killed by your own charge: the target is done and the death still counts after Quit and Continue: ' + JSON.stringify(b) + ', then ' + n); }
+    // two tabs: falling in the one left behind leaves the checkpoint the other has made since alone, and one it has cleared by finishing stays cleared
+    { const o = []; for (const other of ['further', 'finished']) { await toPlay(); await ev(() => { const P = MO.player; MO.mission.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); });
+        o.push(await ev((other) => { const K = 'ironveil:save', j = JSON.parse(localStorage.getItem(K)); if (other === 'further') { j.cp.time += 100; j.cp.retries = 7; } else delete j.cp; localStorage.setItem(K, JSON.stringify(j)); const want = JSON.stringify(j.cp);
+          MO.player.god = false; MO.player.damage(999, 0, 0); return MO.mission.state === 'dead' && JSON.stringify(JSON.parse(localStorage.getItem(K)).cp) === want; }, other));
+        await wait(1700); await click('b-retry'); await back(); await wait(1100); o.push(await ev(() => !!JSON.parse(localStorage.getItem('ironveil:save')).cp)); }
+      (o.join() === 'true,true,true,true' ? pass : fail)('falling in a tab left behind does not undo what another tab has done since, and Retry there still goes on: ' + o.join()); }
     await ev(() => localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { fov: 80 }, missions: { nightdrop: { done: true, best: 3, time: 300 } }, hintsSeen: {}, seen: {}, last: 'nightdrop' }))); await reopen();
     { const n = await ev(() => [MO.settings.fov, (MO.save.missions.nightdrop || {}).best, document.getElementById('b-cont').hidden]); (n[0] === 80 && n[1] === 3 && n[2] ? pass : fail)('a save from before checkpoints were kept still loads, without Continue: ' + JSON.stringify(n)); }
     const moErrs = await ev(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
