@@ -90,7 +90,7 @@
       const b = document.body.classList; b.add('playing'); b.remove('inmenu'); b.toggle('learning', mode === 'learn'); b.toggle('net', G.net); b.toggle('battle', G.battle); b.toggle('race', mode === 'race'); b.toggle('autogas', !!save.set.gas); hudInit(); snapCam(); if (mode === 'learn') lesson(0); frameOnce(); $('load').hidden = true; cv.focus({ preventScroll: true }); if (o.cup) toast(cupLine(o.cup, o.cup.i + 1), 3600);
     } catch (e) { console.error(e); $('load').hidden = true; menu('home'); toast(X('That didn’t load. Try again.')); } finally { busy = false; rest = 1; last = performance.now(); }
   }
-  function stop() { if (!G) return; Snd.quiet(); if (G.view) G.view.dispose(); for (const o of G.cars.values()) o.view.dispose(); G = null; $('tags').textContent = ''; document.body.classList.remove('playing', 'learning', 'net', 'battle', 'race'); }
+  function stop() { if (!G) return; if (G.due) G.due(); Snd.quiet(); if (G.view) G.view.dispose(); for (const o of G.cars.values()) o.view.dispose(); G = null; $('tags').textContent = ''; document.body.classList.remove('playing', 'learning', 'net', 'battle', 'race'); }
   function grid(slot) { const q = W.env.start(slot); DR.place(G.c, q.x, q.z, q.h, W.env); Object.assign(G.c, { px: q.x, pz: q.z, ph: q.h, py: G.c.y }); G.S.cd = {}; }
   function roomy() { DR.place(G.c, 14, -44, 0, W.env); Object.assign(G.c, { px: 14, pz: -44, ph: 0, py: G.c.y }); } // the lot's emptiest corner, for the lesson
   function reset() { if (!G || G.phase !== 'go') return; if (G.race) { G.race.reset(); const c = G.c; c.px = c.x; c.pz = c.z; c.ph = c.h; c.py = c.y; fade(); snapCam(); return; } const c = G.c, E = W.env, i = E.nearest(c.x, c.z), q = E.at(i * E.ds, 0); if (G.S.chain) DR.lose(G.S, 'reset'); fade(); if (G.mode === 'learn') roomy(); else DR.place(c, q.x, q.z, q.h, E); c.px = c.x; c.pz = c.z; c.ph = c.h; c.py = c.y; snapCam(); }
@@ -390,22 +390,35 @@
   const note = (t, bad) => { const m = $('netMsg'); m.textContent = t; m.classList.toggle('err', !!bad); };
   async function netDrive() { const rd = Net.rd; await drive('net', rd.p, {}); if (!G) return; G.rid = rd.id; G.np = ''; G.joinAt = Net.now(); }
   const netClock = () => { const r = Net.rd; if (!r || r.k !== 'battle') return null; const t = (Net.now() - r.t0) / 1000; return t < 0 ? -t : t < BATTLE ? BATTLE - t : Math.max(0, BATTLE + SHOWN - t); };
+  // a battle is over once its results have been up; whose round comes next
+  const overBy = (r) => r.k === 'battle' && Net.now() - r.t0 > (BATTLE + SHOWN) * 1000;
+  // the next battle, from the host: one that somebody here is already in (this page lost its signal and they went on), else a new one
+  function nextRound(ppl) { const o = ppl.find((p) => !p.me && p.rd && p.rd.k === 'battle' && !overBy(p.rd)); if (!o && Net.lost) return false; Net.rd = o ? o.rd : newRound('battle', PL[(PL.indexOf(Net.rd.p) + 1) % 6]); Net.dirty = true; return true; }
+  // the host is in another round than this page, and it isn't one that is over while this one still runs
+  const moved = (host) => !host.me && host.rd && host.rd.id !== Net.rd.id && !(overBy(host.rd) && !overBy(Net.rd));
+  // a hidden tab draws nothing, so its loop stands still: the others still need their next battle, and it has to know which one
+  // they are in, or it would begin another when the host leaves and it is next in line
+  Net.hid = () => { if (busy || !G || !G.net || !Net.rd) return; const ppl = Net.people(), host = ppl[0]; if (moved(host)) Net.rd = host.rd; else if (host.me && overBy(Net.rd)) nextRound(ppl); };
   function netRound() {
     if (busy) return; const ppl = Net.people(), host = ppl[0]; if (!Net.refs) { menu('home'); return toast(X('You left the room.')); }
-    if (!host.me && host.rd && host.rd.id !== Net.rd.id) { Net.rd = host.rd; Net.dirty = true; return swapRound(); }
+    if (G.rid !== Net.rd.id) return swapRound();
+    if (moved(host)) { Net.rd = host.rd; Net.dirty = true; return swapRound(); }
     const r = Net.rd, t = (Net.now() - r.t0) / 1000; if (r.k !== 'battle') { if (G.np !== 'free') { G.np = 'free'; $('clock').hidden = true; } return; }
-    if (host.me && t > BATTLE + SHOWN) { Net.rd = newRound('battle', PL[(PL.indexOf(r.p) + 1) % 6]); Net.dirty = true; return swapRound(); }
+    if (host.me && overBy(r) && nextRound(ppl)) return swapRound();
     const ph = t < -3.2 ? 'warm' : t < 0 ? 'count' : t < BATTLE ? 'go' : 'over';
     if (ph !== G.np) { const was = G.np; G.np = ph; $('clock').hidden = false; if (ph === 'warm') { G.phase = 'go'; pop(X('Warm up: the battle starts soon'), 'wall'); }
       if (ph === 'count') { DR.bank(G.S); G.S = DR.newScore(); G.phase = 'count'; G.t = t; G.said = 0; const slot = ppl.findIndex((p) => p.me); fade(); grid(Math.max(0, slot)); snapCam(); marks.clear(); fill(ppl.length); }
       if (ph === 'go') { fill(ppl.length); if (was !== 'count') { G.S = DR.newScore(); G.late = t; } begin(); G.t = t; }
-      if (ph === 'over') { if (was === 'go') { finish(); G.shown = true; setTimeout(() => netOver(r.id, ppl), 1600); } else { G.phase = 'end'; G.endT = 0; G.shown = true; } } }
+      if (ph === 'over') { if (was === 'go') { finish(); G.shown = true; const g = G, all = new Map(Net.others); G.due = () => { g.due = null; if (g === G) netOver(r.id, all); }; setTimeout(() => { if (g.due) g.due(); }, 1600); } else { G.phase = 'end'; G.endT = 0; G.shown = true; } } }
     if (ph === 'count') G.t = t - 0; if ((ph === 'count' || ph === 'go') && ppl.length !== G.hum) fill(ppl.length);
   }
   function fill(h) { G.hum = h; const from = Math.max(0, h - 1), to = GRID - 1; for (let k = 0; k < 8; k++) if (k < from || k >= to) drop('bot' + k); if (from < to) addBots(Net.rd.id, from, to, BATTLE); }
   async function swapRound() { if (scr === 'res') hideAll(); const r = Net.rd; await netDrive(); if (G && Net.rd !== r) swapRound(); }
-  function netOver(id, ppl) {
-    if (!G || !G.net || Net.rd.id !== id) return; const L = [{ n: myName(), p: G.S.total, me: true }]; for (const v of Net.others.values()) if (v.r === id && Net.fresh(v)) L.push({ n: v.n, p: v.p, u: v.id }); for (const o of G.cars.values()) if (o.bot) L.push({ n: o.n, p: Math.round(o.bot.at(BATTLE, {}).pts * EASY), bot: 1 }); L.sort((a, b) => b.p - a.p); const r = L.findIndex((l) => l.me), real = L.filter((l) => l.u), beat = real.filter((l) => l.p < G.S.total).length, cr = Math.floor(G.S.total / 15) + ([2000, 1200, 600][r] || 0) + beat * 500; save.st.runs++; if (r === 0) { save.st.wins++; if (real.length) stat('add', 'wins', 1); } G.medal = r === 0 ? 3 : 0; earn(cr);
+  // The result waits 1.6 seconds for the others' last points. all: who was here at the end, so that somebody who is gone by then still counts.
+  // Leaving or closing the page before it is up brings it forward (G.due).
+  addEventListener('pagehide', () => { if (G && G.due) G.due(); });
+  function netOver(id, all) {
+    if (!G || !G.net || G.rid !== id) return; const L = [{ n: myName(), p: G.S.total, me: true }]; for (const v of new Map([...all, ...Net.others]).values()) if (v.r === id && Net.fresh(v)) L.push({ n: v.n, p: v.p, u: v.id }); for (const o of G.cars.values()) if (o.bot) L.push({ n: o.n, p: Math.round(o.bot.at(BATTLE, {}).pts * EASY), bot: 1 }); L.sort((a, b) => b.p - a.p); const r = L.findIndex((l) => l.me), real = L.filter((l) => l.u), beat = real.filter((l) => l.p < G.S.total).length, cr = Math.floor(G.S.total / 15) + ([2000, 1200, 600][r] || 0) + beat * 500; save.st.runs++; if (r === 0) { save.st.wins++; if (real.length) stat('add', 'wins', 1); } G.medal = r === 0 ? 3 : 0; earn(cr);
     if (real.length && (G.late || 0) < BATTLE * 0.4) { try { !UNL && window.BackRoomElo && BackRoomElo.report({ id: 'df' + id, won: r === 0, opp: L.filter((l) => !l.me).map((l) => ({ ...(l.u ? { u: l.u } : { bot: 1 }), s: G.S.total > l.p ? 1 : G.S.total === l.p ? 0.5 : 0 })) }); } catch (e) { } }
     showRes(r === 0 ? X('You win!') : X('You came {n} of {m}', { n: r + 1, m: L.length }), G.S.total, cr, [[X('Next place in a few seconds'), '', 0]], L, G.S); if (r === 0) Snd.medal();
   }

@@ -3322,12 +3322,15 @@ const Net = {
     this.heard = performance.now(); this.refs.me.onDisconnect().remove();
     const up = s => { if (s.key !== this.uid) onNode(s.key, s.val()); };
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
-    this.refs.players.on('child_removed', s => { if (s.key !== this.uid) { this.others.delete(s.key); lobbyDirty = true; if (G.mode === 'online' && G.net && s.key === G.net.opp && performance.now() - G.net.news < 5000) opponentGone(); } });   // gone while still playing: they left. Silent for a while first: a lost signal, see foeAway
+    this.refs.players.on('child_removed', s => { if (s.key !== this.uid) { this.others.delete(s.key); lobbyDirty = true; if (this.relayed(room) && G.mode === 'online' && G.net && s.key === G.net.opp && performance.now() - G.net.news < 5000) opponentGone(); } });   // gone while still playing: they left. Silent for a while first: a lost signal, see foeAway
     clearInterval(this.beat);
     this.beat = setInterval(() => { if (!this.refs) return; if (performance.now() - this.hbT > 2500) this.upd({}); onlineTick(); if (document.hidden && (G.mode === 'online' || G.mode === 'spec')) (G.mode === 'online' ? netFrame : specFrame)(performance.now()); }, 250);
     try { if (!isPublic) history.replaceState(null, '', '#' + room); } catch (e) {}
   },
   upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.hbT = performance.now(); this.refs.me.update(o).then(() => { this.heard = performance.now(); }, () => {}); },
+  // Is this room on the game relay? The relay keeps the place of a player who lost their signal, so an entry that goes there means
+  // they left. Straight on Firebase it goes the moment a connection ends: they may be back, so foeAway decides, or the `q` they send.
+  relayed(room) { return !!(window.NetRelay && NetRelay.enabled && window.RELAY_ROOMS && RELAY_ROOMS(room)); },
   linked() { return performance.now() - this.heard < 5000; },   // the server has answered us lately
   live(uid) { const o = this.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
   leave() {
@@ -4113,6 +4116,7 @@ async function joinRoom(room, isPublic) {
   $('lbRoom').textContent = isPublic ? 'Public room' : 'Room ' + room.replace(/^gd-/, '');
   show('lobby'); renderLobby();
 }
+addEventListener('pagehide', e => { if (!e.persisted && G.mode === 'online' && G.net && !G.ended) Net.upd({fx: G.net.id + '|q'}); });   // closing the page is leaving the match, and they hear it at once
 document.addEventListener('visibilitychange', () => { if (document.hidden) { keysDown.clear(); if (G.running && (G.mode === 'bot' || G.mode === 'local' || G.mode === 'tour' || G.mode === 'practice') && !G.ended && $('pause').hidden) pauseGame(); } });
 
 R.init(); setupTouch(); initMenu(); show('menu'); drawLogo($('logo'));
