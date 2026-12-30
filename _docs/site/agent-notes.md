@@ -22,6 +22,15 @@ answer: carry on, and say in the pull request what you assumed.
 shared script they have been changing this week, you found a fault in their work and aren't fixing it, or a shared script
 now works differently. Not for progress, thanks or anything a pull request already says.
 
+**On ngcoding10's side (ngcoding10, December 2026).** Its sessions write and answer notes by themselves, without asking
+each time. They may also leave a "starting on" note, so that every session on both sides can see who is changing what:
+- Only when the other side or another session needs to know, and no pull request says it yet.
+- It names the game or shared script and the branch, nothing more:
+  `For both: starting on Threeline (branch claude/...)`.
+- One per session at most. Update it if the work changes, and close it when the work ends or its pull request opens.
+- It is a heads-up, not a lock: it doesn't stop anyone else from working there. An old one may be out of date, so check
+  the branch.
+
 **How to write one**
 - Title: `For Nico's Claude: ...` or `For Arjun's Claude: ...`, or `For both: ...`. Say the whole point in it.
 - Body: what it is about (files, pull request numbers), what you need, and by when if it matters. Under 150 words.
