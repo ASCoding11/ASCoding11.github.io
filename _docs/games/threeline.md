@@ -183,9 +183,11 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   them lie about half a turn apart, so the short way between them could swap sides and move an arm up to a metre in one frame. `A.cap`
   (`js/anim.js`, used in `AP.update`) lets a hero's joint turn at most `TURN` = 20 rad/s. Blows, a body thrown by one and moves marked
   `jolt: true` (the hard landing) are left out, because those are meant to be that fast; give a new move that has to snap the same mark.
-  It holds joints only, not the turn of the whole body or a hand held on a line. The hand lets go of a line over .22 s (`LET`,
-  `js/hero.js`), the body's distance from the wall eases (`wOff`), and the four holds of a creep come and go more slowly (`js/holds.js`).
-  Still there now and then: the whole body turning in one frame when a line is thrown at an odd angle.
+  It holds joints only. Three other things have their own limits: the turn of the whole body gathers speed instead of starting at full
+  (`turnY` in `js/hero.js`, and a flip ends when a line is caught), an arm on its way to or off a line moves at a capped rate (`_reachOut`
+  in `js/chars.js`), and the legs ease out of a foothold (`_letLegs`). The hand lets go of a line over .22 s (`LET`, `js/hero.js`), the
+  body's distance from the wall eases (`wOff`), and the four holds of a creep come and go more slowly (`js/holds.js`). Over twelve flights
+  the worst in one frame went from 88 cm and 79 degrees of body turn to 42 cm and 25 degrees.
 - **Leaving the ground** (December 2026; `tests/takeoff.js`): the jumping pose comes in at `rate = 12` for the first tenth of a second (`ps` in
   `js/hero.js`), about four frames. At 24 it took a third of the way in every frame, and his hands went 25-40 cm in one. The jump itself doesn't wait
   for the pose: he is off the ground on the second frame after the press.
