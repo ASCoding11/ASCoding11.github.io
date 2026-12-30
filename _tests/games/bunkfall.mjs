@@ -9,6 +9,13 @@ const over = t => t.needs(() => !document.querySelector('#sOver').hidden, 4000, 
 const stats = t => t.eval(() => { const s = JSON.stringify(localStorage['lbs:v2'] || ''); return ['wins', 'beds', 'finals'].map(k => +(new RegExp(k + '\\\\?":(\\d+)').exec(s) || [])[1] || 0); });
 // in front of something, looking at it
 const lookAt = (t, x, y, z, from) => t.eval(([x, y, z, from]) => { const m = __bunk.me; __bunk.tp(...from); const dx = x - from[0], dz = z - from[2], dy = y - (from[1] + 1.55); __bunk.look(Math.atan2(-dx, -dz), Math.atan2(dy, Math.hypot(dx, dz))); m.shield = 0; }, [x, y, z, from]);
+// buying at the stall, with the purse filled first
+const buy = async (t, purse, ids) => { await t.eval(p => { const s = __BF.TEAMS[0].stall; __bunk.tp(s[0] - 2, 18.01, s[1]); for (const k in p) __bunk.give(k, p[k]); }, purse); await t.key('e'); for (const id of ids) await t.press(`#sgrid [data-id=${id}]`); await t.press('#bShopX'); };
+// the number keys, until you hold the thing you want
+const hold = async (t, it) => { await t.page.mouse.move(683, 384); for (let i = 1; i < 10; i++) { if (await t.eval(() => __bunk.me.held) === it) return; await t.key(String(i)); } t.need(await t.eval(() => __bunk.me.held) === it, `no number key puts the ${it} in your hand`); };
+const use = async (t, ms) => { await t.page.mouse.down({ button: 'right' }); await t.run(ms); await t.page.mouse.up({ button: 'right' }); await t.run(50); };
+// someone from another team, standing still with full health (hits count on him like on you, and nothing moves him)
+const foe = (t, x, z) => t.eval(([x, z]) => { const e = window.__one = [...__bunk.ents.values()].find(e => e.team === 1); Object.assign(e, { kind: 'me', hp: 20, shield: 0, hurtUntil: 0, iframeT: 0, onGround: true }); e.pos.set(x, 18.01, z); e.vel.set(0, 0, 0); }, [x, z]);
 
 const STALL = 'the stall key does not get you stuck behind a pause';
 
@@ -89,6 +96,30 @@ export default {
     'if you just stand there, a bot crosses over, breaks your bed and knocks you out': async t => {
       await start(t); await t.eval(() => { while (__bunk.G.mode === 'play' && __bunk.matchSec() < 450) __bunk.run(1); }); const [bed, by, end] = await t.eval(() => [__bunk.G.beds[0], [...__bunk.ents.values()].reduce((n, e) => n + (e.kind === 'bot' ? e.bedsBroken : 0), 0), Math.round(__bunk.matchSec())]); t.same(bed, 0, 'your bed after seven and a half minutes'); t.check(by > 0, 'none of the bots has broken a bed'); t.check(end < 450, 'nobody knocked you out in seven and a half minutes'); await over(t); t.same(await t.text('#oTitle'), 'Knocked out', 'the results');
     },
+    'a honey bun gives health back up to full, and is not eaten when nothing is wrong with you': async t => {
+      await start(t); await still(t); await buy(t, { ag: 20 }, ['bun', 'bun', 'bun']); await lookAt(t, 56.5, 24, 46, [56.5, 18.01, 52]); await hold(t, 'bun');
+      const eat = async hp => { await t.eval(hp => { __bunk.me.hp = hp; }, hp); await use(t, 60); const r = await t.eval(() => [__bunk.me.hp, __bunk.me.inv.bun]); await t.run(600); return r; };
+      const [full, kept] = await eat(20); t.same([full, kept], [20, 3], 'health and buns after trying to eat one at full health'); const [hp, left] = await eat(4); t.check(hp > 9 && hp < 16, `a bun took you from 4 health to ${hp.toFixed(1)}`); t.same(left, 2, 'buns left of 3 after eating one'); t.same(await eat(17), [20, 1], 'health and buns after eating one with 17 health');
+    },
+    'the bow hits from afar, harder the longer you draw, an arrow a shot, and a wall stops it': async t => {
+      await start(t); await still(t); await buy(t, { ag: 20 }, ['bow']); await hold(t, 'bow');
+      const shot = async ms => { await foe(t, 56.5, 44); await lookAt(t, 56.5, 19.3, 44, [56.5, 18.01, 52]); await use(t, ms); await t.run(700); return t.eval(() => [20 - __one.hp, __bunk.me.inv.arrow]); }, had = await t.eval(() => __bunk.me.inv.arrow);
+      const [long, l1] = await shot(1200), [short, l2] = await shot(350); t.check(short > 0 && long > short * 1.3, `from eight blocks away a short draw takes ${short.toFixed(1)} and a full one ${long.toFixed(1)}`); t.same([had - l1, l1 - l2], [1, 1], 'arrows used by each shot');
+      await t.eval(() => { for (let y = 18; y < 22; y++) for (let x = 55; x < 58; x++) __bunk.setBlock(x, y, 47, 10); }); const [wall, l3] = await shot(1200); t.same([wall, l2 - l3], [0, 1], 'what a full draw takes through a brick wall, and the arrows used');
+    },
+    'a pick is for bricks, an axe for planks and shears for felt': async t => {
+      await start(t); await still(t); await buy(t, { cu: 60 }, ['pick', 'axe', 'shears']);
+      const secs = async (it, b) => { await hold(t, it); await t.eval(b => { __bunk.setBlock(56, 19, 50, b); }, b); await lookAt(t, 56.5, 19.5, 50.5, [56.5, 18.01, 53]); await t.page.mouse.down(); let n = 0; while (n < 60 && await t.eval(() => __bunk.get(56, 19, 50) > 0)) { await t.run(100); n++; } await t.page.mouse.up(); await t.run(100); return n / 10; };
+      const brick = [await secs('pick', 10), await secs('axe', 10)], plank = [await secs('axe', 9), await secs('pick', 9)], felt = [await secs('shears', 5), await secs('pick', 5)];
+      for (const [what, tool, other, [a, b]] of [['bricks', 'pick', 'axe', brick], ['planks', 'axe', 'pick', plank], ['felt', 'shears', 'pick', felt]]) t.check(b < 6 && a < b * 0.75, `${what} took ${a} s with the ${tool} and ${b} s with the ${other}`);
+    },
+    'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back': async t => {
+      await start(t); await still(t); await buy(t, { ag: 4, cu: 80 }, ['seed', 'ember', 'ember']); await hold(t, 'seed'); await t.eval(() => { __bunk.tp(51.5, 18.01, 17.5); __bunk.look(Math.PI / 2, 0); }); const edge = await t.eval(() => { let x = 51; while (__bunk.get(x, 17, 17)) x--; return x; });
+      await use(t, 60); await t.run(2700); t.same(await t.eval(() => __bunk.me.inv.seed), 0, 'seeds left of one after throwing it'); await t.key('w', 2200); const [x, y] = await t.eval(() => [__bunk.me.pos.x, __bunk.me.pos.y]); t.check(x < edge - 4 && y > 17.9, `walking on after the seed got you to ${x.toFixed(1)}, ${y.toFixed(1)} high (the edge is at ${edge + 1}, the ground 18 high)`);
+      await foe(t, 56.5, 45.5); await t.eval(() => { __bunk.setBlock(56, 18, 47, 6); __bunk.setBlock(56, 19, 47, 6); __bunk.setBlock(57, 18, 47, 10); }); await hold(t, 'ember'); await lookAt(t, 56.5, 19.3, 47.5, [56.5, 18.01, 53]); await t.eval(() => { __bunk.me.hp = 20; }); await use(t, 60); await t.run(700);
+      const r = await t.eval(() => [__bunk.get(56, 18, 47), __bunk.get(56, 19, 47), __bunk.get(57, 18, 47), 20 - __one.hp, __one.vel.z, __bunk.me.hp]); t.same(r.slice(0, 3), [0, 0, 10], 'two blocks of felt and a brick after an ember hit them (0: gone)'); t.check(r[3] > 1 && r[4] < -1, `the one behind the felt lost ${r[3].toFixed(1)} health and is thrown back at ${(-r[4]).toFixed(1)}`); t.same(r[5], 20, 'your health, five blocks away');
+      await lookAt(t, 56.5, 18, 52, [56.5, 18.01, 53]); await t.run(500); await use(t, 60); await t.run(300); const own = await t.eval(() => 20 - __bunk.me.hp); t.check(own > 0 && own < 1.5, `an ember at your own feet took ${own.toFixed(1)} health`);
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#iName', t.uid.slice(0, 8)); await t.press('#bOnline'); await t.page.fill('#iRoom', room); await t.press('#bJoin'); await t.needs(() => !document.querySelector('#sLobby').hidden, 15000, 'could not get into the room: ' + await t.text('#onMsg')); },
@@ -124,5 +155,18 @@ export default {
     { name: 'armour does nothing', find: 'e.hp -= d * (1 - ARMOR_R[e.armor]);', put: 'e.hp -= d;', test: 'a better blade hits harder, armour takes part of a blow, and hits right after each other count once' },
     { name: 'every hit counts, however fast', find: 'HURT_S = 0.42', put: 'HURT_S = 0', test: 'a better blade hits harder, armour takes part of a blow, and hits right after each other count once' },
     { name: 'bots place no blocks', find: 'function botPlace(e, x, y, z) {', put: 'function botPlace(e, x, y, z) { return false;', test: 'if you just stand there, a bot crosses over, breaks your bed and knocks you out' },
+    { name: 'a bun does nothing', find: "me.inv.bun--; me.hp = Math.min(HP_MAX, me.hp + 8); sfx('eat');", put: "me.inv.bun--; sfx('eat');", test: 'a honey bun gives health back up to full, and is not eaten when nothing is wrong with you' },
+    { name: 'a bun is eaten at full health', find: 'if (me.hp < HP_MAX) { me.inv.bun--;', put: 'if (true) { me.inv.bun--;', test: 'a honey bun gives health back up to full, and is not eaten when nothing is wrong with you' },
+    { name: 'a bun is never used up', find: "me.inv.bun--; me.hp = Math.min(HP_MAX, me.hp + 8); sfx('eat');", put: "me.hp = Math.min(HP_MAX, me.hp + 8); sfx('eat');", test: 'a honey bun gives health back up to full, and is not eaten when nothing is wrong with you' },
+    { name: 'every shot is as hard', find: '(ARROW_D[0] + (ARROW_D[1] - ARROW_D[0]) * pr.k)', put: 'ARROW_D[1]', test: 'the bow hits from afar, harder the longer you draw, an arrow a shot, and a wall stops it' },
+    { name: 'arrows never run out', find: 'e.inv.arrow--; swing(e);', put: 'swing(e);', test: 'the bow hits from afar, harder the longer you draw, an arrow a shot, and a wall stops it' },
+    { name: 'arrows go through walls', find: 'if (!done && get(Math.floor(pr.p.x), Math.floor(pr.p.y), Math.floor(pr.p.z)) !== 0) { done = true; stickArrow(pr, dt); }', put: '', test: 'the bow hits from afar, harder the longer you draw, an arrow a shot, and a wall stops it' },
+    { name: 'a pick is no help', find: "(held === 'pick' ? PICK_MULT[e.pickT] : 1)", put: '1', test: 'a pick is for bricks, an axe for planks and shears for felt' },
+    { name: 'an axe is no help', find: "(held === 'axe' ? AXE_MULT[e.axeT] : 1)", put: '1', test: 'a pick is for bricks, an axe for planks and shears for felt' },
+    { name: 'shears are no help', find: "held === 'shears' && e.shears ? 5 :", put: '', test: 'a pick is for bricks, an axe for planks and shears for felt' },
+    { name: 'a seed grows nothing', find: 'setBlock(cx, pr.fy, cz, B.FELT + pr.team); pr.placed++;', put: 'pr.placed++;', test: 'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back' },
+    { name: 'an ember leaves felt alone', find: 'if ((isFelt(t) || t === B.PLANK) && breakable(bx, byy, bz))', put: 'if (false)', test: 'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back' },
+    { name: 'an ember hurts nobody', find: 'routeHit(e, self ? 0.5 : 1 + 6 * f,', put: 'if (self) routeHit(e, self ? 0.5 : 1 + 6 * f,', test: 'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back' },
+    { name: 'your own ember hits you as hard', find: 'routeHit(e, self ? 0.5 : 1 + 6 * f,', put: 'routeHit(e, 1 + 6 * f,', test: 'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back' },
   ],
 };
