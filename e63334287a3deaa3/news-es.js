@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: hands that look right": "Battle Royale: manos que se ven bien",
+    "Battle Royale": "Battle Royale",
+    "Pick something up down a ramp and it comes up to your hand, then in to your chest, instead of vanishing.": "Recoge algo rampa abajo y sube hasta tu mano y luego a tu pecho, en vez de desaparecer.",
+    "Pick something up beside a wall and your gun swings down out of the way, then comes back up.": "Recoge algo junto a una pared y tu arma baja para no estorbar y luego vuelve a subir.",
+    "Open a Medkit and your fist stays below your chin, not in front of your face.": "Abre un botiquín y tu puño queda por debajo de la barbilla, no delante de la cara.",
     "Bot team-mates come for you": "Tus compañeros bot van a por ti",
     "Battle Royale": "Battle Royale",
     "Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor": "Si caes derribado en Dúos o Tríos, un compañero bot ahora viene a levantarte aunque esté lejos, más arriba o más abajo, o en otra planta",
