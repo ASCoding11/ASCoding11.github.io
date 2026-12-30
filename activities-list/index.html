@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" data-look="project"> <!-- inside a project: the look the apps share (stage/, see README) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0808">
+<title>Activities list | ASCoding</title>
+<meta name="description" content="Write your college activities and honors to the Common App's character limits, with a live count, one-click trims and hours that add up. Free, no account, saved in your own browser.">
+<link rel="canonical" href="https://ascoding11.github.io/activities-list/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="Activities list | ASCoding">
+<meta property="og:description" content="Write your college activities and honors to the Common App's character limits, with a live count, one-click trims and hours that add up. Free, no account, saved in your own browser.">
+<meta property="og:url" content="https://ascoding11.github.io/activities-list/">
+<meta property="og:image" content="https://ascoding11.github.io/activities-list/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ascoding11.github.io/activities-list/preview.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Activities list",
+ "url": "https://ascoding11.github.io/activities-list/",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "description": "Write your college activities and honors to the Common App's character limits, with a live count, one-click trims and hours that add up. Free, no account, saved in your own browser.",
+ "author": {"@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/"}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
+<script src="/stage/theme.js?v=20261230b"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="/stage/site.css?v=20261230b">
+<link rel="stylesheet" href="/stage/pages.css?v=20261230b">
+<style>
+:root{--warn:#9A5B00; --warn-bg:#FFF4DE; --track:#E3E8E1; --good-bg:#E4F4EA}
+/* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
+@media screen{:root:not([data-theme="light"]){--warn:#F2B35B; --warn-bg:#2E2618; --track:#353940; --good-bg:#14271C}}
+button{font:inherit;color:inherit}
+button.btn{cursor:pointer;color:var(--ink)}
+button.btn.primary{color:var(--accent-ink)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+@media (pointer:coarse){.btn.sm{min-height:44px}}
+.btn.ghost{background:none}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--panel-2)}.btn.danger:hover{color:var(--down)}}
+.btn:disabled{opacity:.5;cursor:default}
+.hide{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--ink-2)}
+.small{font-size:14px;color:var(--ink-2)}
+/* once there is work in it the page is a tool, not an introduction: the header shrinks */
+body.in-use header .kicker,body.in-use header .intro{display:none}
+body.in-use header{padding-top:20px;padding-bottom:20px}
+body.in-use header h1{font-size:clamp(30px,3.4vw,42px);margin:0}
+body.in-use .lead>.actions{margin-top:0}
+@media (min-width:900px){body.in-use .lead>.actions{justify-content:flex-end}}
+#app{display:flex;flex-direction:column}
+.sec{padding-top:44px}
+.sec>h2{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.sec>h2 .sub{font-size:15px;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--ink-2)}
+.sec>h2 .end{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sec>h2 .btn{font-stretch:100%;letter-spacing:0}
+.card{background:var(--panel);border-radius:var(--r-big);padding:clamp(18px,2.6vw,30px);min-width:0}
+.card h3{font-weight:680;font-size:20px;line-height:1.2;margin:0 0 6px}
+.card p{margin:0 0 12px;color:var(--ink-2)}
+.card p:last-child{margin-bottom:0}
+.stackd{display:flex;flex-direction:column;gap:18px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--warn-bg);border-radius:var(--r-card);padding:14px 18px;margin-bottom:16px;font-size:15px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
+input[type=text],input[type=date],select,textarea{font:inherit;font-size:15px;font-weight:400;background:var(--panel-2);border:1px solid transparent;border-radius:var(--r-field);padding:9px 13px;color:var(--ink);min-height:44px;min-width:0;width:100%}
+textarea{resize:vertical;line-height:1.55}
+/* iPhones zoom the page in when a box's text is under 16px */
+@media (pointer:coarse){input[type=text],input[type=date],select,textarea{font-size:16px}}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;cursor:pointer}
+.msg{font-size:14px;padding:12px 16px;border-radius:var(--r-field);background:var(--panel-2);margin:12px 0 0}
+.msg.warn{background:var(--warn-bg);color:var(--ink)}
+.msg:empty{display:none}
+.chip{display:inline-block;font-size:12.5px;font-weight:550;background:var(--panel-2);border:1px solid transparent;border-radius:999px;padding:2px 11px;color:var(--ink-2);white-space:nowrap}
+.chip.good{color:var(--up);border-color:var(--up)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.chip.bad{color:var(--down);border-color:var(--down)}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--ink-2);font-size:20px;line-height:1;flex:0 0 auto}
+@media (hover:hover) and (pointer:fine){.x:hover{background:var(--panel-2);color:var(--ink)}}
+@media (pointer:coarse){.x{width:44px;height:44px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel);border-radius:var(--r-card);padding:18px 20px;min-width:0}
+.stat .k{font-size:13px;font-weight:550;color:var(--ink-2)}
+.stat .v{font-stretch:125%;font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.stat .v small{font-size:.6em;color:var(--ink-2)}
+.stat .s{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.stat.bad .v{color:var(--down)} .stat.warn .v{color:var(--warn)} .stat.good .v{color:var(--up)}
+details.box{border-radius:var(--r-field);background:var(--panel-2);margin-top:12px}
+details.box>summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:14px;min-height:44px}
+details.box>div{padding:0 14px 14px}
+.toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;max-width:calc(100vw - 32px);margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-size:15px}
+.toast button{background:none;border:1px solid currentColor;border-radius:999px;padding:6px 12px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap;min-height:36px}
+@media (max-width:899px){body.in-use .lead>.actions{margin-top:14px}} /* phone header gap */
+.ent{background:var(--panel);border-radius:var(--r-big);min-width:0}
+.ent>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:16px clamp(16px,2.4vw,26px);border-radius:inherit}
+.ent>summary::-webkit-details-marker{display:none}
+.ent>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ent .no{font-stretch:125%;font-weight:700;font-size:22px;color:var(--ink-2)}
+.ent .nm{font-weight:680;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.ent .sb{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+.ent.off .no{opacity:.5}
+.in{padding:0 clamp(16px,2.4vw,26px) clamp(18px,2.4vw,24px);display:flex;flex-direction:column;gap:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.row2{grid-template-columns:minmax(0,1fr)}}
+.fl .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);min-height:36px}
+.fl .hd .ct{margin-left:auto;font-weight:550}
+.fl .hd .ct.bad{color:var(--down);font-weight:680}
+.fl textarea{min-height:88px;display:block;field-sizing:content}
+.fix{font-size:14px;margin-top:8px;padding:12px 14px;border-radius:var(--r-field);background:var(--warn-bg)}
+.fix:empty{display:none}
+.fix s{color:var(--down);overflow-wrap:anywhere}
+.fix .acts{margin-top:10px}
+.fix .btn{background:var(--panel)}
+.tip{font-size:14px;color:var(--ink-2);margin:6px 0 0}
+.tip:empty{display:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:13px;font-weight:600;color:var(--ink-2);padding:0;margin-bottom:6px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--panel-2);font-size:15px;cursor:pointer}
+.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pills label:has(:checked){background:var(--accent);color:var(--accent-ink);font-weight:650}
+.pills label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.hrs{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.hrs label{width:128px}
+.hrs .tot{font-size:14px;color:var(--ink-2);min-height:44px;display:flex;align-items:center}
+.foot{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.foot .danger{margin-left:auto}
+.cutline{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--warn);font-weight:600}
+.cutline::before,.cutline::after{content:"";flex:1;border-top:1px dashed currentColor}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+#many{margin:12px 0}
+@media (max-width:480px){.ent>summary{grid-template-columns:26px minmax(0,1fr)}.ent>summary .chip{grid-column:2;justify-self:start}}
+</style>
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="../">ASCoding</a>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering</a></nav>
+  </div>
+<main>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Ten activities, 150 characters each</p>
+      <h1>Activities list</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Write your activities and honors to the Common App's limits before you open the form. See what would get cut off, trim it in a click, then copy each box across.</p>
+      <div class="actions"><button class="btn primary" type="button" data-act="add">Add an activity</button><button class="btn" type="button" data-act="add-hon">Add an honor</button><button class="btn ghost" type="button" data-act="sample" id="bSample">Try it with an example</button></div>
+    </div>
+  </header>
+
+  <noscript><p class="msg warn">Activities list needs JavaScript turned on.</p></noscript>
+
+  <div id="app">
+    <section class="sec hide" id="secAct" aria-labelledby="hA">
+      <div class="banner hide" id="exBar"><span><b>This is an example.</b> Change anything you like: nothing here is saved.</span><button class="btn sm" type="button" data-act="mine">Use my own list</button></div>
+      <h2 id="hA">Activities <span class="sub">Most important first</span></h2>
+      <div class="stats" id="stats"></div>
+      <p class="msg warn" id="load" style="margin:0 0 18px"></p>
+      <div class="stackd" id="acts"></div>
+    </section>
+
+    <section class="sec hide" id="secHon" aria-labelledby="hH">
+      <h2 id="hH">Honors <span class="sub">Awards for school work, grade 9 on</span></h2>
+      <div class="stackd" id="hons"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="hM">
+      <h2 id="hM">Start from a quick list</h2>
+      <div class="card">
+        <p>Write everything you've done since the start of ninth grade, one per line. Clubs, sports, jobs, looking after family, things you do on your own: it all counts. You can sort out which ten to keep later.</p>
+        <textarea id="many" rows="5" aria-label="Everything you've done, one per line" placeholder="Cross country&#10;Shifts at the bakery&#10;Looking after my brother&#10;Coding club"></textarea>
+        <button class="btn" type="button" data-act="many">Add these</button>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="hT">
+      <h2 id="hT">Take it with you</h2>
+      <div class="two">
+        <div class="card">
+          <h3>Copy it out</h3>
+          <p>Each box has its own Copy button for the form. To show a counselor or parent, copy the whole list as text.</p>
+          <div class="acts"><button class="btn sm" type="button" data-act="copy-all">Copy the whole list</button></div>
+          <p class="small" style="margin-top:14px">Limits used here: activities 50 for your role, 100 for the organization and 150 for the description, honors 100. Common App says the activity limits stay the same for 2026–27. It doesn't publish the honors one, so check that box on the form. This page isn't connected to Common App.</p>
+          <p class="small">Working on essays too? <a href="../prompted/">Prompted</a> keeps every college's prompts in one place.</p>
+        </div>
+        <div class="card">
+          <h3>Your data</h3>
+          <p>Everything is saved in this browser on this device only. There's no account, and we never see your list. Clearing your browser's data erases it, so keep a backup.</p>
+          <div class="acts"><button class="btn sm" type="button" data-act="backup">Download a backup</button><button class="btn sm" type="button" data-act="restore">Restore a backup</button><button class="btn sm danger" type="button" data-act="erase">Erase everything</button></div>
+          <input type="file" id="file" accept=".json,application/json" class="hide" aria-label="Backup file">
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+  <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const str = (v, n) => typeof v === 'string' ? v.slice(0, n || 300) : typeof v === 'number' && isFinite(v) ? String(v) : '';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const KEY = 'activities-list:v1';
+const MAX = { act: 10, hon: 5 }, LIM = { role: 50, org: 100, desc: 150, title: 100 };
+const TYPES = ['Academic', 'Art', 'Athletics: club', 'Athletics: JV or varsity', 'Career', 'Community service', 'Computers or technology', 'Cultural', 'Dance', 'Debate or speech', 'Environmental', 'Family responsibilities', 'Foreign exchange', 'Internship', 'Job (paid)', 'Journalism or publications', 'LGBTQ+', 'Music: instrumental', 'Music: vocal', 'Religious', 'Research', 'Robotics', 'ROTC or military', 'School spirit', 'Science or math', 'Social justice', 'Student government or politics', 'Theater', 'Something else'];
+const GR = [['9', '9'], ['10', '10'], ['11', '11'], ['12', '12'], ['P', 'After high school']];
+const WHEN = [['school', 'During the school year'], ['break', 'During breaks'], ['year', 'All year']];
+const LEV = [['school', 'School'], ['state', 'State or regional'], ['nation', 'National'], ['world', 'International']];
+/* ---- trims: start (no page in here, so _tests can run it) */
+const NUM = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const NW = Object.keys(NUM).join('|');
+/* safest first. Each one only cuts or shortens: nothing here adds a claim the student didn't write. */
+const TRIMS = [
+  ['Extra spaces', /\s{2,}|^\s+|\s+$/g, (m, i, s) => i === 0 || i + m.length === s.length ? '' : ' '],
+  ['Last full stop', /([^.])\.\s*$/, '$1'],
+  ['“I”', /(^|[.;!]\s+)I (?:have |also |was |am )?(?=[a-z])/g, '$1'],
+  ['Wordy phrases', /\b(?:(?:was |am |is )?responsible for |was able to |a total of |in charge of )/gi, ''],
+  ['“in order to” → “to”', /\bin order to\b/gi, 'to'],
+  ['Filler words', /\b(?:very|really|also|successfully|actively|currently|various|basically) /gi, ''],
+  ['Numbers as digits', new RegExp('(?<![-\\w])(' + NW + ')\\b(?![- ](?:one|' + NW + '|hundred|thousand|million|of)\\b)', 'gi'), m => NUM[m.toLowerCase()]],
+  ['“over 200” → “200+”', /\b(?:more than|over) (\$?\d+(?:[.,]\d+)*)(?![\d%k-]|[.,]\d)/gi, '$1+'],
+  ['“percent” → “%”', /(\d) percent\b/gi, '$1%'],
+  ['“as well as” → “&”', /\bas well as\b/gi, '&'],
+  ['“and” → “&”', / and (?=\S)/g, ' & '],
+  ['“a week” → “/wk”', /(\w) (?:per|each|every|a) (week|month|year)\b/gi, (m, a, w) => a + { week: '/wk', month: '/mo', year: '/yr' }[w.toLowerCase()]],
+  ['“hours” → “hrs”', /\b(hour|minute)(s?)\b/gi, (m, w, s) => w.toLowerCase() === 'hour' ? 'hr' + s : 'min'],
+  ['“about 50” → “~50”', /\b(?:approximately|about|around|roughly) (?=\$?\d)/gi, '~'],
+  ['“the”, “a”, “an”', /(^|\s)(?:the|an|a(?! cappella| la\b)) (?=[\w$])|((?:^|[.;!]\s+))(?:The|An|A(?! cappella| la\b)) (?=[a-z\d$])/g, '$1$2'],
+  ['“with” → “w/”', /\bwith (?=\S)/g, 'w/ ']
+];
+const upTop = (was, now) => /^\s*[A-Z]/.test(was) ? now.replace(/^[a-z]/, c => c.toUpperCase()) : now;
+const useTrim = (t, n) => upTop(t, t.replace(TRIMS[n][1], TRIMS[n][2]));
+const trims = t => TRIMS.map((r, n) => ({ n, label: r[0], save: t.length - useTrim(t, n).length })).filter(r => r.save > 0);
+function fit(t, max){ for (let n = 0; n < TRIMS.length && t.length > max; n++) { const u = useTrim(t, n); if (u.length < t.length) t = u; } return t; }
+/* ---- trims: end */
+const id = v => str(v, 40).replace(/[^\w-]/g, '');
+const numIn = (v, max) => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) && n > 0 ? Math.min(max, Math.round(n * 10) / 10) : null; };
+const pick = (v, from) => from.map(q => q[0]).filter(k => Array.isArray(v) && v.includes(k));
+function cleanEnt(o){
+  if (!o || typeof o !== 'object') return null;
+  const at = Number(o.at), pos = Number(o.pos), e = { id: id(o.id) || uid(), at: at > 0 && at < 9e15 ? at : 0, pos: isFinite(pos) ? pos : 0, kind: o.kind === 'hon' ? 'hon' : 'act', grades: pick(o.grades, GR) };
+  if (e.kind === 'hon') return Object.assign(e, { title: str(o.title, 600), levels: pick(o.levels, LEV) });
+  return Object.assign(e, { type: TYPES.includes(o.type) ? o.type : '', role: str(o.role, 600), org: str(o.org, 600), desc: str(o.desc, 1500), when: pick(o.when, WHEN), hrs: numIn(o.hrs, 168), wks: numIn(o.wks, 52), go: o.go === 'y' || o.go === 'n' ? o.go : '' });
+}
+function clean(o){
+  const gone = {}, seen = new Set(), g = o.gone && typeof o.gone === 'object' ? o.gone : {};
+  Object.keys(g).slice(-300).forEach(k => { const t = Number(g[k]); if (id(k) === k && t > 0 && t < 9e15) gone[k] = t; });
+  const s = Number(o.setAt);
+  return { v: 1, entries: o.entries.slice(0, 80).map(cleanEnt).filter(e => e && !seen.has(e.id) && seen.add(e.id)), gone, setAt: s > 0 && s < 9e15 ? s : 0 };
+}
+const fresh = () => clean({ entries: [] });
+/* ---------------------------------------------------------------- saving: this browser only.
+   Two tabs can be open at once: each entries entry carries `at`, when it last changed, and `gone` remembers what was deleted, so a save
+   keeps the newer copy of each one instead of writing over the other tab's work. */
+const parse = raw => { try { const o = JSON.parse(raw); return o && typeof o === 'object' && o.v === 1 && Array.isArray(o.entries) ? clean(o) : null; } catch (e) { return null; } };
+function merge(a, b){   // b wins a tie
+  const gone = Object.assign({}, a.gone, b.gone), m = new Map();
+  for (const o of [a, b]) for (const c of o.entries) { const h = m.get(c.id); if (!h || c.at >= h.at) m.set(c.id, c); }
+  for (const id in a.gone) if (b.gone[id] > 0) gone[id] = Math.max(a.gone[id], b.gone[id]);
+  const order = [...b.entries, ...a.entries].map(c => c.id), base = b.setAt >= a.setAt ? b : a;
+  return Object.assign({}, base, { gone, entries: [...new Set(order)].map(id => m.get(id)).filter(c => !(gone[c.id] >= c.at)) });
+}
+let S = null, last = null, saveOk = true;
+const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+function load(){
+  last = read(); S = last ? parse(last) : null;
+  if (last && !S) {   // unreadable: keep a copy before anything is written over it
+    try { localStorage.setItem(KEY + ':unread', last); } catch (e) {}
+    const raw = last; setTimeout(() => toast('Your saved work couldn’t be read. A copy is kept.', 'Download it', () => download('activities-list-unread.txt', raw, 'text/plain')), 300);
+  }
+  S = S || fresh();
+}
+function save(){
+  if (S.example) return false;   // the example is never saved, so it can't replace real work
+  const now = read(), theirs = now && now !== last ? parse(now) : null;
+  if (theirs) S = merge(theirs, S);
+  const raw = JSON.stringify(S);
+  try { localStorage.setItem(KEY, raw); last = raw; saveOk = true; }
+  catch (e) { if (saveOk) toast('This browser isn’t letting the page save. Download a backup before you close it.', 'Download', backup); saveOk = false; }
+  return !!theirs;
+}
+const backup = () => download('activities-list-backup-' + new Date().toLocaleDateString('en-CA') + '.json', JSON.stringify(S), 'application/json');
+function download(name, text, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+let toastT = 0;
+function toast(msg, act, fn){
+  document.querySelectorAll('.toast').forEach(t => t.remove()); clearTimeout(toastT);
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+  const s = document.createElement('span'); s.textContent = msg; t.append(s);
+  if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act; b.onclick = () => { t.remove(); fn(); }; t.append(b); }
+  document.body.append(t); toastT = setTimeout(() => t.remove(), act ? 9000 : 4000);
+}
+function restore(file){
+  const r = new FileReader();
+  r.onload = () => {
+    const o = parse(String(r.result));
+    if (!o) { toast('That file isn’t a Activities list backup.'); return; }
+    if (S.example) load();
+    const was = JSON.stringify(S), stamp = Date.now();
+    o.entries.forEach(c => { c.at = stamp; }); o.setAt = stamp; o.gone = {};
+    S = merge(S, o); save(); draw();
+    toast('Backup restored.', 'Undo', () => { const p = parse(was); p.entries.forEach(c => { c.at = Date.now(); }); S.entries.forEach(c => { if (!p.entries.some(q => q.id === c.id)) p.gone[c.id] = Date.now(); }); p.setAt = Date.now(); S = p; save(); draw(); });
+  };
+  r.readAsText(file);
+}
+window.addEventListener('storage', e => {
+  if (S.example) return;
+  if (e.key !== KEY && e.key !== null) return;
+  const now = read(), theirs = now && now !== last ? parse(now) : null;
+  if (theirs) { S = merge(theirs, S); last = now; draw(); } else if (!now) { last = null; S = fresh(); draw(); }
+});
+
+const open = new Set();
+const of = k => S.entries.filter(e => e.kind === k).sort((a, b) => a.pos - b.pos || (a.id < b.id ? -1 : 1));
+const ent = i => S.entries.find(e => e.id === i);
+const touch = e => { e.at = Math.max(Date.now(), e.at + 1); };
+const done = f => { save(); draw(f); };
+const start = () => { if (S.example) { load(); open.clear(); } };
+const blank = e => !['title', 'role', 'org', 'desc', 'type', 'hrs', 'wks'].some(k => e[k]) && !e.grades.length;
+const nameOf = e => (e.kind === 'hon' ? e.title : [e.role, e.org].filter(Boolean).join(', ')).trim();
+const FIELDS = e => e.kind === 'hon' ? ['title'] : ['role', 'org', 'desc'];
+const over = e => FIELDS(e).filter(f => e[f].trim().length > LIM[f]);
+const has = (a, v) => a.includes(v);
+function needs(e){
+  if (e.kind === 'hon') return [!e.title.trim() && 'a title', !e.grades.length && 'grades', !e.levels.length && 'the level'].filter(Boolean);
+  return [!e.type && 'a type', !e.org.trim() && !e.role.trim() && 'a name', !e.desc.trim() && 'a description', !e.grades.length && 'grades', !e.when.length && 'when', (!e.hrs || !e.wks) && 'hours', !e.go && 'your college plan'].filter(Boolean);
+}
+const NAMES = { role: 'Your role or position', org: 'Organization or activity name', desc: 'What you did', title: 'Honor' };
+const HINT = { role: 'Captain, cashier, member. Optional from 2026–27', org: 'School, team, employer or what it is', desc: 'Start with what you did, then how much or how many', title: 'The award, and who gave it if that isn’t obvious' };
+const fieldHTML = (e, f) => `<div class="fl" data-f="${f}"><div class="hd"><label for="${f}-${e.id}">${NAMES[f]}</label><span class="ct"></span><button class="btn sm ghost" type="button" data-do="copy" aria-label="Copy ${NAMES[f].toLowerCase()}">Copy</button></div>${f === 'desc' ? `<textarea id="${f}-${e.id}" data-t="${f}" maxlength="1500" placeholder="${HINT[f]}">${esc(e[f])}</textarea>` : `<input type="text" id="${f}-${e.id}" data-t="${f}" maxlength="600" autocomplete="off" placeholder="${HINT[f]}" value="${esc(e[f])}">`}<div class="fix"></div><p class="tip"></p></div>`;
+const pills = (e, k, list, name) => `<fieldset><legend>${name}</legend><div class="pills">${list.map(([v, t]) => `<label><input type="checkbox" id="${k}-${v}-${e.id}" data-p="${k}" value="${v}"${has(e[k], v) ? ' checked' : ''}>${t}</label>`).join('')}</div></fieldset>`;
+function entHTML(e, n, all){
+  const cut = n === MAX[e.kind] ? `<div class="cutline">The form stops here: only ${MAX[e.kind]} fit</div>` : '', thing = e.kind === 'hon' ? 'honor' : 'activity';
+  return cut + `<details class="ent${n >= MAX[e.kind] ? ' off' : ''}" data-id="${e.id}"${open.has(e.id) ? ' open' : ''}><summary id="s-${e.id}"><span class="no">${n + 1}</span><span><span class="nm"></span><br><span class="sb"></span></span><span class="chip"></span></summary><div class="in">` +
+    (e.kind === 'hon' ? fieldHTML(e, 'title') + pills(e, 'grades', GR, 'Grades') + pills(e, 'levels', LEV, 'Level of recognition') :
+      `<label class="f">Type<select id="type-${e.id}" data-t="type"><option value="">Pick the closest</option>${TYPES.map(t => `<option${t === e.type ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+      <div class="row2">${fieldHTML(e, 'role')}${fieldHTML(e, 'org')}</div>${fieldHTML(e, 'desc')}
+      <div class="row2">${pills(e, 'grades', GR, 'Grades')}${pills(e, 'when', WHEN, 'When')}</div>
+      <div class="hrs"><label class="f">Hours a week<input type="text" inputmode="decimal" id="hrs-${e.id}" data-t="hrs" value="${e.hrs || ''}" autocomplete="off"></label><label class="f">Weeks a year<input type="text" inputmode="decimal" id="wks-${e.id}" data-t="wks" value="${e.wks || ''}" autocomplete="off"></label><span class="tot"></span></div>
+      <label class="f" style="max-width:340px">Will you do something like this in college?<select id="go-${e.id}" data-t="go"><option value="">Not answered</option><option value="y"${e.go === 'y' ? ' selected' : ''}>Yes</option><option value="n"${e.go === 'n' ? ' selected' : ''}>No</option></select></label>`) +
+    `<div class="foot"><button class="btn sm" type="button" data-do="up" id="up-${e.id}"${n ? '' : ' disabled'}>Move up</button><button class="btn sm" type="button" data-do="down" id="dn-${e.id}"${n < all - 1 ? '' : ' disabled'}>Move down</button><button class="btn sm danger" type="button" data-do="del">Delete this ${thing}</button></div></div></details>`;
+}
+function draw(focus){
+  const a = document.activeElement, keep = focus || (a && a.id && $('#app').contains(a) ? a.id : ''), sel = !focus && a && a.selectionStart;
+  const A = of('act'), H = of('hon'), any = A.length + H.length > 0;
+  document.body.classList.toggle('in-use', any);
+  $('#secAct').classList.toggle('hide', !any); $('#secHon').classList.toggle('hide', !H.length);
+  $('#exBar').classList.toggle('hide', !S.example); $('#bSample').classList.toggle('hide', any);
+  $('#acts').innerHTML = A.length ? A.map((e, n) => entHTML(e, n, A.length)).join('') : '<div class="card"><p>No activities yet. Jobs and looking after family count as much as clubs.</p></div>';
+  $('#hons').innerHTML = H.map((e, n) => entHTML(e, n, H.length)).join('');
+  const el = keep && document.getElementById(keep);
+  if (el) { el.focus(); if (sel != null) try { el.setSelectionRange(sel, sel); } catch (x) {} }
+  S.entries.forEach(paintEnt); totals();
+}
+function tipFor(e, f){
+  const t = e[f].trim(); if (f !== 'desc' || t.length < 25 || t.length > LIM.desc) return '';
+  if (/^(I|My)\b/.test(t)) return 'You can drop “I” and “my”: start with the verb.';
+  if (!/\d|\b(two|three|four|five|six|seven|eight|nine|ten|dozen|hundred)/i.test(t)) return 'No number yet. How many people, how often or how much money says more than another adjective, if you have one.';
+  return '';
+}
+function paintEnt(e){
+  const d = document.querySelector(`.ent[data-id="${e.id}"]`); if (!d) return;
+  const o = over(e), miss = needs(e), chip = d.querySelector('summary .chip'), off = d.classList.contains('off');
+  d.querySelector('.nm').textContent = nameOf(e) || (e.kind === 'hon' ? 'New honor' : 'New activity');
+  const gr = e.grades.filter(g => g !== 'P').join(', ');
+  d.querySelector('.sb').textContent = [gr && 'Grade ' + gr, e.hrs && e.wks && `${e.hrs} hrs a week, ${plural(e.wks, 'week')} a year`, miss.length && miss.length < 4 && !blank(e) && 'still needs ' + miss.join(', ')].filter(Boolean).join(' · ');
+  chip.className = 'chip ' + (o.length ? 'bad' : off ? 'warn' : miss.length ? '' : 'good');
+  chip.textContent = o.length ? 'Too long' : off ? 'Won’t fit' : miss.length ? 'Not finished' : 'Ready';
+  for (const f of FIELDS(e)) {
+    const b = d.querySelector(`[data-f="${f}"]`), t = e[f].trim(), n = t.length, m = LIM[f], c = b.querySelector('.ct');
+    c.textContent = n > m ? `${n - m} over ${m}` : `${n} of ${m}`; c.classList.toggle('bad', n > m);
+    b.querySelector('.tip').textContent = tipFor(e, f);
+    const x = b.querySelector('.fix'); if (n <= m) { x.innerHTML = ''; continue; }
+    const l = trims(t), best = fit(t, m);
+    x.innerHTML = `Cut off: …${esc(t.slice(Math.max(0, m - 24), m))}<s>${esc(t.slice(m))}</s>` + (l.length ? `<div class="acts"><button class="btn sm primary" type="button" data-do="fit" style="background:var(--accent)">${best.length <= m ? 'Trim to fit' : `Trim ${n - best.length} characters`}</button>${l.map(r => `<button class="btn sm" type="button" data-do="trim" data-n="${r.n}">${esc(r.label)} <span class="muted">−${r.save}</span></button>`).join('')}</div>` : '') +
+      (best.length > m ? `<p style="margin:10px 0 0">${l.length ? `Shortening words still leaves it ${best.length - m} over.` : 'No easy words left to shorten.'} Drop the least important idea.</p>` : '');
+  }
+  const tot = d.querySelector('.tot'); if (tot) tot.textContent = e.hrs && e.wks ? `= ${Math.round(e.hrs * e.wks).toLocaleString('en-US')} hours a year` : '';
+}
+function totals(){
+  const A = of('act').slice(0, MAX.act), H = of('hon').slice(0, MAX.hon), all = [...A, ...H], ready = all.filter(e => !needs(e).length && !over(e).length).length, long = all.filter(e => over(e).length).length;
+  const wk = Math.round(A.reduce((t, e) => t + (has(e.when, 'school') || has(e.when, 'year') ? e.hrs || 0 : 0), 0) * 10) / 10, na = of('act').length, nh = of('hon').length;
+  const st = (k, v, s, c) => `<div class="stat ${c || ''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  $('#stats').innerHTML = st('Activities', `${na}<small> of 10</small>`, na > 10 ? `${na - 10} won’t fit` : na < 10 ? 'You don’t have to fill all ten' : 'Full', na > 10 ? 'warn' : '') +
+    st('Honors', `${nh}<small> of 5</small>`, nh > 5 ? `${nh - 5} won’t fit` : nh ? '' : 'Fine to leave empty', nh > 5 ? 'warn' : '') +
+    st('Hours a week', wk, 'in the school year, if all at once', wk > 40 ? 'warn' : '') +
+    st('Ready', `${ready}<small> of ${all.length}</small>`, long ? `${long} too long` : ready === all.length && ready ? 'All within the limits' : 'Finished and within the limits', long ? 'bad' : ready === all.length && ready ? 'good' : '');
+  $('#load').textContent = wk > 40 ? `Your school-year activities add up to ${wk} hours a week on top of classes. If some were in different years or seasons that’s fine, but check the numbers: a total nobody could manage makes the rest look doubtful.` : '';
+}
+/* ---------------------------------------------------------------- changing things */
+function add(kind, o){
+  start(); const l = of(kind), e = cleanEnt(Object.assign({ kind, pos: l.length ? l[l.length - 1].pos + 1 : 0, at: Date.now() }, o)); S.entries.push(e); return e;
+}
+const undoOf = e => { const was = JSON.stringify(e); return () => { const b = cleanEnt(JSON.parse(was)), i = S.entries.findIndex(q => q.id === b.id); b.at = Math.max(Date.now(), (S.gone[b.id] || 0) + 1, i >= 0 ? S.entries[i].at + 1 : 0); delete S.gone[b.id]; if (i >= 0) S.entries[i] = b; else S.entries.push(b); done('s-' + b.id); }; };
+async function copy(text, msg){
+  let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  if (!ok) { const f = document.activeElement, t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); if (f) f.focus(); }
+  toast(ok ? msg : 'This browser wouldn’t copy it. Select the text and copy it yourself.');
+}
+const label = (list, v) => list.filter(q => has(v, q[0])).map(q => q[1]).join(', ');
+function asText(){
+  const A = of('act').filter(e => !blank(e)), H = of('hon').filter(e => !blank(e)), out = [], put = (k, v) => v && out.push(`   ${k}: ${v}`);
+  if (A.length) out.push('ACTIVITIES', '');
+  A.forEach((e, n) => { if (n === MAX.act) out.push('--- Doesn’t fit on the form ---', ''); out.push(`${n + 1}. ${nameOf(e) || 'Untitled'}`); put('Type', e.type); put('What I did', e.desc.trim()); put('Grades', label(GR, e.grades)); put('When', label(WHEN, e.when)); put('Time', e.hrs && e.wks && `${e.hrs} hours a week, ${e.wks} weeks a year`); put('In college', { y: 'Yes', n: 'No' }[e.go]); out.push(''); });
+  if (H.length) out.push('HONORS', '');
+  H.forEach((e, n) => { if (n === MAX.hon) out.push('--- Doesn’t fit on the form ---', ''); out.push(`${n + 1}. ${e.title.trim() || 'Untitled'}`); put('Grades', label(GR, e.grades)); put('Level', label(LEV, e.levels)); out.push(''); });
+  return out.join('\n').trim();
+}
+$('#app').addEventListener('input', ev => {
+  const b = ev.target.closest('.ent'), e = b && ent(b.dataset.id), f = ev.target.dataset.t, k = ev.target.dataset.p; if (!e) return;
+  if (k) { const l = { grades: GR, when: WHEN, levels: LEV }[k]; e[k] = pick(ev.target.checked ? [...e[k], ev.target.value] : e[k].filter(v => v !== ev.target.value), l); }
+  else if (f) e[f] = f === 'hrs' ? numIn(ev.target.value, 168) : f === 'wks' ? numIn(ev.target.value, 52) : ev.target.value;
+  else return;
+  touch(e); if (save()) draw(); else { paintEnt(ent(e.id)); totals(); }
+});
+$('#app').addEventListener('change', ev => { const f = ev.target.dataset.t; if (f === 'hrs' || f === 'wks') { const e = ent(ev.target.closest('.ent').dataset.id); ev.target.value = e[f] || ''; } });
+$('#app').addEventListener('toggle', ev => { const d = ev.target; if (d.classList && d.classList.contains('ent')) d.open ? open.add(d.dataset.id) : open.delete(d.dataset.id); }, true);
+$('#app').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-do]'); if (!b) return;
+  const e = ent(b.closest('.ent').dataset.id), fb = b.closest('[data-f]'), f = fb && fb.dataset.f, undo = undoOf(e);
+  switch (b.dataset.do) {
+    case 'copy': { const t = e[f].trim(); if (!t) toast('That box is empty.'); else copy(t, t.length > LIM[f] ? `Copied, but it’s ${t.length - LIM[f]} characters too long for the form.` : 'Copied.'); break; }
+    case 'fit': case 'trim': { const t = e[f].trim(); e[f] = b.dataset.do === 'fit' ? fit(t, LIM[f]) : useTrim(t, +b.dataset.n); touch(e); done(f + '-' + e.id); toast(`${t.length - e[f].length} characters shorter. Read it back.`, 'Undo', undo); break; }
+    case 'up': case 'down': {
+      const l = of(e.kind), i = l.indexOf(e), up = b.dataset.do === 'up', j = i + (up ? -1 : 1); if (!l[j]) return;
+      l.splice(j, 0, l.splice(i, 1)[0]); l.forEach((q, n) => { if (q.pos !== n) { q.pos = n; touch(q); } });
+      done(); const a = $('#' + (up ? 'up-' : 'dn-') + e.id); (a.disabled ? $('#s-' + e.id) : a).focus(); break;
+    }
+    case 'del': S.entries = S.entries.filter(q => q !== e); S.gone[e.id] = Math.max(Date.now(), e.at); done(); if (!blank(e)) toast(`Deleted ${nameOf(e) || 'it'}.`, 'Undo', undo); break;
+  }
+});
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  switch (b.dataset.act) {
+    case 'add': case 'add-hon': { const k = b.dataset.act === 'add' ? 'act' : 'hon', e = add(k); open.add(e.id); done((k === 'act' ? 'role-' : 'title-') + e.id); document.querySelector(`.ent[data-id="${e.id}"]`).scrollIntoView({ block: 'nearest' }); break; }
+    case 'many': {
+      const l = $('#many').value.split('\n').map(t => t.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '').trim()).filter(Boolean).slice(0, 40); if (!l.length) { $('#many').focus(); toast('Write at least one line first.'); return; }
+      const ids = l.map(t => add('act', { org: t }).id); $('#many').value = ''; done('s-' + ids[0]);
+      toast(`Added ${plural(l.length, 'activity').replace('activitys', 'activities')}.`, 'Undo', () => { S.entries = S.entries.filter(e => !ids.includes(e.id)); ids.forEach(i => { S.gone[i] = Date.now() + 1; }); done(); $('#many').value = l.join('\n'); }); break;
+    }
+    case 'copy-all': { const t = asText(); if (t) copy(t, 'Copied the whole list.'); else toast('There’s nothing to copy yet.'); break; }
+    case 'sample': sample(); break;
+    case 'mine': load(); open.clear(); draw(); break;
+    case 'backup': if (S.example) { toast('This is the example, so there’s nothing of yours to back up.'); return; } backup(); break;
+    case 'restore': $('#file').click(); break;
+    case 'erase': {
+      start(); if (!S.entries.length) { draw(); toast('There’s nothing saved here.'); return; }
+      const was = JSON.stringify(S); S.entries.forEach(e => { S.gone[e.id] = Math.max(Date.now(), e.at); }); S.entries = []; done();
+      toast('Everything is erased.', 'Undo', () => { const p = parse(was), t = Date.now() + 1; p.entries.forEach(e => { e.at = Math.max(t, e.at + 1); }); p.setAt = t; S = p; done(); });
+    }
+  }
+});
+$('#file').addEventListener('change', e => { if (e.target.files[0]) restore(e.target.files[0]); e.target.value = ''; });
+function sample(){
+  S = Object.assign(fresh(), { example: true }); open.clear();
+  const L = [
+    { type: 'Job (paid)', role: 'Shift lead', org: 'Corner Street Bakery', desc: 'I was responsible for opening the store and training six new staff; handled over $900 in sales every week and reorganized the stock room, which cut our weekly waste by a third.', grades: ['10', '11', '12'], when: ['school', 'break'], hrs: 12, wks: 44, go: 'n' },
+    { type: 'Family responsibilities', role: 'Caregiver', org: 'My two younger brothers', desc: 'Cook dinner 4 nights/wk, walk brothers to school & check homework while parents work evenings. The older one went from Cs to Bs in math', grades: ['9', '10', '11', '12'], when: ['year'], hrs: 10, wks: 50, go: 'n' },
+    { type: 'Athletics: JV or varsity', role: 'Varsity runner, JV captain in grade 10', org: 'Cross country, Lakeside High School', desc: 'Led summer training for 15 runners; cut own 5K time from 22:10 to 18:45; team placed 3rd in the county', grades: ['9', '10', '11', '12'], when: ['school'], hrs: 11, wks: 16, go: 'y' },
+    { type: 'Computers or technology', role: 'Founder', org: 'Coding club', desc: 'Taught beginners to build websites and games after school', grades: ['11', '12'], when: ['school'], hrs: 2, wks: 30, go: '' }];
+  L.forEach(o => { S.entries.push(cleanEnt(Object.assign({ kind: 'act', pos: S.entries.length }, o))); });
+  S.entries.push(cleanEnt({ kind: 'hon', title: 'AP Scholar with Distinction', grades: ['11'], levels: ['nation'] }), cleanEnt({ kind: 'hon', pos: 1, title: '2nd place, county science fair (soil and water use project)', grades: ['10'], levels: ['state'] }));
+  open.add(S.entries[0].id); draw(); window.scrollTo(0, 0);
+}
+load(); draw();
+const hash = () => { if (location.hash === '#sample') { history.replaceState(null, '', location.pathname); sample(); } };
+addEventListener('hashchange', hash); hash();
+})();
+</script>
+<script src="/offline.js" data-note="Offline · Activities list still works on this device" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
+<script src="/analytics/tracker.js" data-site="activities-list" defer></script>
+<script src="/account/account.js" defer></script>
+</body>
+</html>
