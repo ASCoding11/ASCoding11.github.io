@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "New tool: Test me",
+  "tags": [
+    "Tool"
+  ],
+  "items": [
+    "Paste your notes and get quizzed on the terms in them.",
+    "What you miss comes back in the same round, then again on later days.",
+    "It's on the Productivity page, free, with no account and no AI."
+  ],
+  "es": {
+    "Tool": "Herramienta",
+    "New tool: Test me": "Nueva herramienta: Test me",
+    "Paste your notes and get quizzed on the terms in them.": "Pega tus apuntes y pon a prueba lo que sabes de sus términos.",
+    "What you miss comes back in the same round, then again on later days.": "Lo que fallas vuelve en la misma ronda y otra vez en los días siguientes.",
+    "It's on the Productivity page, free, with no account and no AI.": "Está en la página Productivity, gratis, sin cuenta y sin IA."
+  }
+}
