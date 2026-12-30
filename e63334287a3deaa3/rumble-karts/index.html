@@ -2889,17 +2889,18 @@ function handleEvent(e) {
       break;
     }
     case 'kill': {
+      const live = S.phase === 'play';   // after the time is up a hit counts for nothing: not the score, not this round's K/D
       if (!(GARAGE && GARAGE.wreck(e))) explodeFX(e.x, e.z, 1.35);
       if (GARAGE) GARAGE.onKill(e);
       addFeed(e);
       if (S.me && e.v === S.me.id && window.BackRoomStats) BackRoomStats.add('deaths', 1);
-      if (S.me && e.v === S.me.id && S.round) S.me.rdK === S.round.id ? S.me.rdN++ : (S.me.rdK = S.round.id, S.me.rdN = 1);   // this round's deaths, for the results' K/D
+      if (live && S.me && e.v === S.me.id && S.round) S.me.rdK === S.round.id ? S.me.rdN++ : (S.me.rdK = S.round.id, S.me.rdN = 1);   // this round's deaths, for the results' K/D
       const killer = karts.get(e.o);
       if (killer && killer.local && e.o !== e.v) creditKill(killer, e);
       if (S.me && e.o === S.me.id && e.o !== e.v && window.BackRoomStats) { BackRoomStats.add('wrecks', 1); BackRoomStats.add('kdkills', 1); }
-      if (S.me && e.o === S.me.id && e.o !== e.v && S.round && window.BackRoomStats) { S.me.rwK === S.round.id ? S.me.rwN++ : (S.me.rwK = S.round.id, S.me.rwN = 1); BackRoomStats.max('rwrecks', S.me.rwN); }
+      if (live && S.me && e.o === S.me.id && e.o !== e.v && S.round && window.BackRoomStats) { S.me.rwK === S.round.id ? S.me.rwN++ : (S.me.rwK = S.round.id, S.me.rwN = 1); BackRoomStats.max('rwrecks', S.me.rwN); }
       if (S.me && e.v === S.me.id) showBanner('Wrecked!', e.on ? (e.w === 'lava' ? 'knocked into the lava by ' : e.w === 'cream' ? 'creamed by ' : e.w === 'whip' ? 'whipped by ' : 'by ') + e.on : (e.w === 'lava' ? 'you drove into the lava' : ''), 0, true);
-      else if (S.me && e.o === S.me.id && S.gm !== 'gun') { showBanner('Wrecked ' + e.vn, S.gm === 'zone' ? '' : '+1', 1300); Snd.play('ko'); }
+      else if (S.me && e.o === S.me.id && S.gm !== 'gun') { showBanner('Wrecked ' + e.vn, S.gm === 'zone' || !live ? '' : '+1', 1300); Snd.play('ko'); }
       break;
     }
   }
@@ -2942,9 +2943,9 @@ const GG_CD = { rocket: 1, blaster: 1.4, boomerang: 1.9, freeze: .9, cream: 1.6,
 const GG_TAGS = { shrink: ['shrink', 'squash'] };
 function ggCounts(weapon, tag, lavaBy) { if (tag === 'lava') tag = lavaBy; return tag === weapon || (GG_TAGS[weapon] || []).includes(tag); }
 function creditKill(k, e) {
+  if (S.phase !== 'play') return;                      // the time is up: the results and the win are out already
   if (S.gm === 'zone') return;                         // Zone: only zone time scores
   if (S.gm !== 'gun') { k.score++; return; }
-  if (S.phase !== 'play') return;
   const w = GG_LADDER[k.gg]; if (!w) return;
   if (!ggCounts(w, e.w, e.lw)) { if (k.isMe) showNote("Doesn't count", `Wreck someone with your ${ITEMS[w].full || ITEMS[w].name} to level up`); return; }
   k.gg++; k.score = k.gg; k.item = null; k.blast = 0; k.ggCd = 0;
