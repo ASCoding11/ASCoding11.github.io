@@ -873,5 +873,25 @@
    "Steering help starts at 80%. Turn it down in Settings as you get better.",
    "The frozen lake is the slipperiest place: brake early and steer gently."
   ]
+ },
+ {
+  "slug": "crosswind",
+  "folder": "crosswind",
+  "name": "Crosswind",
+  "cat": "Arcade",
+  "players": "1",
+  "tag": "A realistic flight simulator: learn to fly, then land an airliner.",
+  "about": "Crosswind is an original flight simulator that runs in your browser. Fly a four-seat trainer, a bush plane or a twin-jet airliner along the made-up Merrin Coast, with working cockpit instruments, four airfields, a city, snowy mountains and weather you choose. Eight lessons take you from your first takeoff to an instrument approach, and six challenges score how well you land when things get difficult.",
+  "how": [
+   "Hold full power, keep the nose on the centreline and ease back when you reach flying speed.",
+   "To turn, bank gently and add a little back pressure to hold your height.",
+   "To land, slow down, lower the flaps, aim at the start of the runway and raise the nose just before you touch."
+  ],
+  "controls": "Arrow keys for the nose and wings, plus keys for power, flaps, gear, brakes and views (shown as you fly). A mouse or a controller works too, and touch controls appear on phones.",
+  "tips": [
+   "Start with Flight school on Easy: it tells you the next thing to do and which key does it.",
+   "If the wings stop lifting, push the nose down first, then add power.",
+   "Land into the wind. It shortens your landing and keeps you straight."
+  ]
  }
 ]

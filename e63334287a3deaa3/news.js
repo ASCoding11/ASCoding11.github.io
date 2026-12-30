@@ -117,6 +117,25 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.253', title: 'Jarvis: a 3D workbench you talk to', kind: 'feature',
+     tags: ['Engineering', 'Voice'], link: {text: 'Open Jarvis', href: '/jarvis/'}, items: [
+      'Say “build me a robot arm”, then “blow it up” to see every part.',
+      'Teach it your voice, and it ignores most other people.',
+      'Save what you make for 3D printing.']},
+    {date: '2026-12-29', version: '2.252.1', title: 'Handwriting reads your photos better', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The photo reader has a new brain, about three times bigger, that trained overnight on the same handwriting.',
+      'It gets more words right in photos it has never seen, and fewer wrong letters get saved as your handwriting.',
+      'Reading a photo takes a little longer than before.']},
+    {date: '2026-12-29', version: '2.252', title: 'Crosswind: a realistic flight simulator', kind: 'game',
+     games: ['Crosswind'], img: 'm/thumbs/crosswind.jpg', tags: ['Crosswind', 'Flight simulator'], items: [
+      'Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.',
+      'Learn from scratch in eight lessons, from your first takeoff to an instrument approach.',
+      'Take on six scored challenges, including an engine-out glide and a night landing in low cloud.',
+      'Choose the airfield, the time of day, the clouds and the wind in Free flight.']},
+    {date: '2026-12-29', version: '2.251.10', title: 'Dark Splash: standing still really is safe', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.']},
     {date: '2026-12-29', version: '2.251.9', title: 'Deepword: bots answer like people', kind: 'fix',
      tags: ['Deepword'], items: [
       'In Blowfish Brawl, bots no longer give obscure spellings like "krung thep". They say Bangkok.']},
