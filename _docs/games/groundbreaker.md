@@ -59,6 +59,8 @@ why) before changing it.
   every blow winds up, lands with the hit, carries on past the mark and comes back to a guard. On the ground they are
   captured moves taken from MotionKit by `tools/moves/bake.js` (`right`, `left`, `haymaker`, `lunge`, and the landings
   `absorb` and `absorbRun`); in the air they are poses run by `Poses.strike`, hips and back first and the arm after them.
+  A blow done as a pose can name the one it goes on to (`S.show.out`), so nobody stands frozen at the end of it, and how far the arms
+  carry past the mark (`S.show.arm`, .8 if not given). The clap uses both: the fists meet, then his own blast throws the hands apart.
   In `MOVES` (`js/chars.js`) `hit` is when the game deals the blow, `go` where the wind-up ends, `step` that the clip has
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
   not drop it. When the hand that strikes is the one that has just struck (the `right` after the `haymaker`),
