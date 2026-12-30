@@ -1,5 +1,5 @@
 // Listens to the microphone inside this page: finds speech, and checks whose voice it is. The sound never leaves the browser from here.
-import { DOUBT, RATE, VoiceLock, elsewhere } from './voicelock.js';
+import { BRIEF as WORD, DOUBT, RATE, VoiceLock, elsewhere } from './voicelock.js';
 
 const FILES = ['silero.onnx', 'eres2net.onnx', 'campplus.onnx', 'strangers.bin'], ENGINE = 'ort-wasm-simd-threaded.wasm';
 const at = (name) => new URL(`./${name}`, import.meta.url).href, say = (t, more) => postMessage({ t, ...more });
@@ -41,12 +41,12 @@ async function hear(x) {
 }
 
 // ---- whose voice? ----
-let enrolling = null;
+let enrolling = null, testing = false;
 function join(parts) { const clips = parts.map((p) => clip(p.from, p.to)), all = new Float32Array(clips.reduce((n, c) => n + c.length, 0)); let i = 0; for (const c of clips) { all.set(c, i); i += c.length; } return all; }
 async function learn(parts) {
   parts = parts.filter((p) => p.to - p.from > 3 * BRIEF); if (!parts.length) return; // a click or a cough
   const c = join(parts), prints = await lock.embed(c); if (!prints || !enrolling) return;
-  const line = { prints }; enrolling.push(line); say('line', { seconds: c.length / RATE }); line.distant = await lock.embed(elsewhere(c, enrolling.length - 1));
+  const line = { prints, samples: c.length }; enrolling.push(line); say('line', { seconds: c.length / RATE }); if (!testing) line.distant = await lock.embed(elsewhere(c, enrolling.length - 1));
 }
 /** Everything said since the last time it was asked: is it you? */
 async function judge(id) {
@@ -54,7 +54,7 @@ async function judge(id) {
   if (!parts.length && piece) { const from = Math.max(piece.from, piece.judged); parts = [{ from: now - from > 0.3 * RATE ? from : piece.from, to: now }]; piece.judged = now; }
   const all = join(parts), prints = (parts.length === 1 && parts[0].prints) || (all.length > BRIEF && lock.profile ? await lock.embed(all) : null);
   const margin = prints ? lock.margin(prints, all.length) : null; if (margin !== null && margin - strict >= DOUBT) tries = [...tries.slice(-1), { prints, samples: all.length }];
-  say('verdict', { id, margin });
+  say('verdict', { id, margin, keen: margin !== null && lock.keen(prints, all.length), word: all.length < WORD * RATE });
 }
 let tries = [], strict = 0; // the last clips that were or may have been you, in case they turn out to be worth remembering
 
@@ -65,7 +65,8 @@ onmessage = ({ data: m, ports }) => {
   if (m.t === 'profile') next(() => { if (m.profile) lock.load(m.profile); lock.keepOut(m.others); strict = m.strict; tries = []; });
   if (m.t === 'remember') next(() => { say('kept', { profile: lock.remember(tries.slice(-m.tries), m.sure) }); tries = []; });
   if (m.t === 'judge') next(() => judge(m.id));
-  if (m.t === 'enroll') next(() => { enrolling = m.on ? [] : null; finished = []; });
+  if (m.t === 'enroll') next(() => { enrolling = m.on ? [] : null; testing = !!m.test; finished = []; });
   if (m.t === 'again') next(() => { enrolling?.pop(); }); // that line didn't come out well
   if (m.t === 'learn') next(() => { const lines = [enrolling.map((e) => e.prints), enrolling.map((e) => e.distant)], got = m.other ? lock.outsider(...lines) : lock.enroll(...lines); enrolling = null; say('learnt', got); });
+  if (m.t === 'test') next(() => { const got = m.other ? lock.rival(enrolling) : { after: lock.test(enrolling) }; enrolling = null; say('learnt', { ...got, profile: lock.saved() }); }); // somebody else's voice isn't kept
 };

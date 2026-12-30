@@ -3,7 +3,7 @@
 :root { --edge: #04102b; --deep: #030b1f; --ink: #a3c0ea; --chalk: #f2f8ff; --live: #ffb85c; --shut: #7f9bc8; --hair: #a3c0ea40; --ice: #8fd0ff; } /* a blueprint at night: deep blue, hairlines, and amber only for what's live */
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html, body { height: 100%; overflow: hidden; background: var(--edge); color: var(--chalk); font: 400 15px/1.5 Mona, 'Helvetica Neue', sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+html, body { height: 100%; overflow: hidden; background: var(--edge); color: var(--chalk); font: 400 15px/1.5 Mona, 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, #phrase, #reply, #confirm-text { font-weight: 300; font-stretch: 125%; letter-spacing: -.012em; }
 #bench, #notes { position: fixed; inset: 0; width: 100%; height: 100%; }
 #bench { outline: none; cursor: grab; } #bench:active { cursor: grabbing; }

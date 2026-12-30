@@ -43,6 +43,7 @@
 
 <section id="empty" hidden>
   <h2>What are we building?</h2>
+  <p id="own" hidden>Jarvis designs with your own Claude account.</p>
   <ul id="tries" class="ideas">
     <li><button data-say="Blow it up">Blow it up</button></li>
     <li><button data-say="Zoom in on the sun gear">Zoom in on the sun gear</button></li>
@@ -55,18 +56,24 @@
   </ul>
 </section>
 
+<section id="sign-in" hidden role="dialog" aria-labelledby="sign-in-title">
+  <h2 id="sign-in-title"></h2>
+  <p id="sign-in-why"></p>
+  <div class="choices"><a id="sign-in-go" href="https://claude.ai/login" target="_blank" rel="noopener">Sign in to Claude</a><button id="sign-in-again"></button><button id="sign-in-close" class="quiet">Look around first</button></div>
+</section>
+
 <section id="enroll" hidden role="dialog" aria-labelledby="enroll-title">
   <p id="enroll-title"></p>
   <p id="phrase"></p>
   <p id="enroll-note" aria-live="polite"></p>
-  <progress id="enroll-bar" max="12" value="0" hidden></progress>
+  <progress id="enroll-bar" max="1" value="0" hidden></progress>
   <div class="choices"><span id="enroll-choices"></span><button id="enroll-close" class="quiet">Close</button></div>
 </section>
 
 <section id="borrow" hidden role="dialog" aria-labelledby="borrow-title">
   <h2 id="borrow-title">Ask Claude for this one</h2>
   <p id="borrow-note" aria-live="polite"></p>
-  <div class="choices"><button id="borrow-ask">Copy my question</button><a href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+  <div class="choices"><a id="borrow-go" target="_blank" rel="noopener" hidden>Carry on with Claude</a><button id="borrow-hand" class="quiet" hidden>Copy and paste instead</button><button id="borrow-ask">Copy my question</button><a id="borrow-new" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
   <label for="borrow-answer">Claude’s answer</label>
   <textarea id="borrow-answer" rows="5" spellcheck="false" placeholder="Paste it here"></textarea>
   <div class="choices"><button id="borrow-build">Build it</button><button id="borrow-close" class="quiet">Close</button></div>
@@ -110,7 +117,7 @@
     <button id="mine" hidden>That was me</button>
     <form id="type"><label for="words" id="state"></label><input id="words" autocomplete="off" spellcheck="false" placeholder="or type here"></form>
   </div>
-  <nav id="tools" aria-label="Tools"><button id="show-rooms" hidden>ASCoding</button><button id="show-help">What can I say?</button><button id="show-voice">My voice</button><button id="mute" aria-pressed="false">Mute</button><button id="whole-screen">Full screen</button><a href="../">ASCoding</a><a href="../privacy.html#jarvis">Privacy</a></nav>
+  <nav id="tools" aria-label="Tools"><button id="show-rooms" hidden>ASCoding</button><button id="show-help">What can I say?</button><button id="show-voice">My voice</button><button id="mute" aria-pressed="false">Mute</button><button id="whole-screen">Full screen</button><a id="show-website" target="_blank" rel="noopener" hidden>Talk to Jarvis</a><a href="../">ASCoding</a><a href="../privacy.html#jarvis">Privacy</a></nav>
 </footer>
 <script type="module" src="main.js"></script>
 <script src="/offline.js" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
