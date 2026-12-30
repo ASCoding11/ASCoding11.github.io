@@ -231,8 +231,16 @@ Keeping its spots inside the map cured 96 to 98% but took 1.4 ± 0.3 points off 
 **Stringwatch** (December 2026): from Night 3 the Prompter could share a doorway with Vell or Pirouette, so one banged and left, the
 player opened up as the game teaches, and the other walked in. Now one puppet uses a doorway at a time. In 3,000 scripted nights a
 cell, false bangs fell over 99%; an ordinary stand-in wins 8 to 9 points more of Nights 4 to 6 and a careful one about 3 points
-less of the Encore. Left alone: keeping everything shut and holding the crank wins every night (300 of 300), because any cure makes
-the game harder.
+less of the Encore.
+
+A second study (29 December 2026) tried to answer shutting both sides and the vent and holding the crank, which wins every night (100% of simulated
+nights). Two tries, both missed limits set beforehand, so nothing shipped. Try 1, no charge from Night 3 while both shutters are down:
+that plan went from 100% to 0% on Nights 3 to 6 and no kind of simulated player lost more than 2.3 points, but on Night 3 the best
+plan that never looks still won 44.8% against 42.2% for an ordinary player. Try 2, half the charge for each lowered shutter: that
+came down to 31.9%, but careless crankers lost up to 4.9 points (3 was allowed). An owner may still want try 1: in
+the power part of `step()`, skip the charge when `S.night >= 3 && S.doorL && S.doorR`, and tell the player why. It would leave
+two other plans alone: shutting everything without cranking wins Nights 1 and 2, and both shutters down with the vent shut only
+on the bells wins Night 3.
 
 **Groundbreaker** (December 2026): an enemy hauling you in on its chalk line went on pulling after you staggered or threw it, and its
 follow-up palm wiped out the stagger you had earned (about one stagger in ten for a scripted beginner on Normal). Now either cuts the
