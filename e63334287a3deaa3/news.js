@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.5', title: 'Jarvis has a deeper voice', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis is now spoken by Lewis, a different British man with a much deeper voice.']},
     {date: '2026-12-30', version: '2.254.4', title: 'Jarvis has a proper voice now', kind: 'fix',
      tags: ['Jarvis'], items: [
       'Jarvis now speaks as a British man, on every computer. Before, it used whatever voice your browser happened to have.']},
