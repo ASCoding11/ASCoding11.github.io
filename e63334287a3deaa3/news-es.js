@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Signing in anywhere keeps your play time": "Inicia sesión donde quieras y conserva tu tiempo de juego",
+    "Leaderboards": "Clasificaciones",
+    "Play as a guest, then sign in with Google from any page: your hours and records on the Leaderboards now come with you.": "Juega como invitado e inicia sesión con Google desde cualquier página: tus horas y récords de las clasificaciones ahora se vienen contigo.",
+    "Before, that only worked if you signed in on the home page or in the Back Room.": "Antes solo funcionaba si iniciabas sesión en la página de inicio o en el Back Room.",
     "Tool": "Herramienta",
     "New tool: Test me": "Nueva herramienta: Test me",
     "Paste your notes and get quizzed on the terms in them.": "Pega tus apuntes y pon a prueba lo que sabes de sus términos.",
