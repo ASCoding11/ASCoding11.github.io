@@ -18,7 +18,7 @@ the three `preview` pictures here. Its tests and design notes are there too.
 - `prompt.js`, `rules.js` and `sheet.js`: "make me a prompt for ..." turns rough speech into something to paste into Claude. The page never sends it.
 - `alone.js`: Chrome's own speech recognition, and saving in localStorage (`jarvis-…`). In Chrome, Google turns speech into words.
 - `talk.js` and `speech/`: Jarvis's voice. Every line that never changes is a recording (`spoken.mp3`, with `spoken.json` saying where each
-  line starts), made with Kokoro-82M by hexgrad (https://huggingface.co/hexgrad/Kokoro-82M, Apache 2.0, voice `bm_george`), the same set
+  line starts), made with Kokoro-82M by hexgrad (https://huggingface.co/hexgrad/Kokoro-82M, Apache 2.0, voice `bm_lewis`), the same set
   as the intro film's narrator. A line with a name in it uses a shorter recording, or the computer's own British man if it has one. It
   never uses another voice.
 - `door.js`: lets someone with their own Jarvis page on claude.ai be taken there when the page recognises their voice. They paste a setup

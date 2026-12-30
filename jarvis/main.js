@@ -201,7 +201,7 @@ if (door?.hello && here.get('name')) mouth.extra[`Welcome, ${here.get('name')}.`
 async function setUpWebsite() {
   const key = here.get('key') ?? newKey(), name = here.get('name') || rooms.name || '', show = (phrase, small, copied) => panel({ title: 'Know me on ascoding11.com', phrase, note: small, choices: [...(copied ? [['Open the website', website]] : [['Try again', setUpWebsite]]), ['Back', () => voicePanel()]] });
   if (!here.set('key', key)) return show('This browser won’t let me keep that.', 'The website needs a key that this page remembers.');
-  try { await navigator.clipboard.writeText(wrap({ link: rooms.self, key, name, hello: name ? await mouth.recording(`Welcome, ${name}.`) : '', voice: ears.profile, others: ears.others, strict: ears.strict })); } catch { return show('This browser won’t let me copy.', 'Allow the clipboard for this page, then try again.'); }
+  try { await navigator.clipboard.writeText(wrap({ link: rooms.self, key, name, hello: name ? await mouth.recording(`Welcome, ${name}.`) : null, voice: ears.profile, others: ears.others, strict: ears.strict })); } catch { return show('This browser won’t let me copy.', 'Allow the clipboard for this page, then try again.'); }
   show('Copied. Open the website, then press ⌘V.', 'You only do this once in each browser. After that, the website listens when you open it. When it hears you, it brings you here with what you said. The copy has your voiceprint in it, so don’t paste it anywhere else.', true);
 }
 /** On the website: takes the setup you paste, anywhere on the page. */

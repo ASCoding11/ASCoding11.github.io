@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Jarvis has a deeper voice",
+  "tags": [
+    "Jarvis"
+  ],
+  "items": [
+    "Jarvis is now spoken by Lewis, a different British man with a much deeper voice."
+  ],
+  "es": {
+    "Jarvis has a deeper voice": "Jarvis tiene una voz más grave",
+    "Jarvis": "Jarvis",
+    "Jarvis is now spoken by Lewis, a different British man with a much deeper voice.": "La voz de Jarvis ahora es la de Lewis, otro hombre británico con una voz mucho más grave."
+  }
+}
