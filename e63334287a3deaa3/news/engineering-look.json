@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "New look for the engineering projects",
+  "items": [
+    "Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre."
+  ],
+  "es": {
+    "New look for the engineering projects": "Nuevo aspecto para los proyectos de ingeniería",
+    "Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre.": "Joukowsky Dynamics, Tideline y Applied Robotics tienen un nuevo diseño, con los modelos 3D y los planos de circuitos como protagonistas."
+  }
+}
