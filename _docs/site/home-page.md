@@ -4,7 +4,7 @@
 
 the home page. **Layout:** the shared top bar; a hero that fills the first screen (the logo and the name in very
 large type, side by side, or the logo above the name on screens up to 860 px wide or taller than they are wide, see
-`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button that opens the games, the "Install app" button with a line about
+`logo/`; the line "Study tools, 3D places, engineering & games", a "Play games" button that opens the games, a "Study tools" button, the "Install app" button with a line about
 offline use, see `install.js`, and a row of six game pictures) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
 applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
 the footer.
@@ -102,6 +102,15 @@ version on a phone), like the Games band's button, but already scrolled down to 
 `landOnGames()` holds that spot for 8 seconds while the panels above are still arriving, and lets go at the first touch,
 scroll or key. The link itself is still `play/`, for search engines, new tabs, and when the Back Room can't be fetched.
 For its first day the button went to `play/`, a list to read about the games that leaves some of them out.
+
+**The Study tools button and the Learn and explore row** (`#learnGo` and `.learn`; December 2026, taken from a home page
+redesign that was not used as a whole): the button beside Play games is a plain link to `productivity/`. The row is the
+first thing under the hero, inside `section[aria-label="Sections"]` so that `reveal()` takes it away with that section when
+the Back Room opens. It has six plain links, study tools and 3D places in turn (Docket, Colosseum, Handwriting Typewriter,
+Pyramids of Giza, Boxed, Eiffel Tower), and links to all of each. Names go under the pictures, not on them, because the
+study tools' pictures are pale and busy. Pictures load only when the row comes near the screen, from each page's
+`preview-640.webp`; a page added here needs that file as well as `preview-1280.webp`, made again when its picture changes.
+On phones the row swipes sideways.
 
 **The game pictures in the hero** (`.hero-play`; December 2026, so a first visit shows something to play): six games,
 picked on 25 December 2026 as the most played and the newest. The first four are the most played game of each of the
