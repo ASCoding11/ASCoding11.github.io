@@ -10,6 +10,14 @@ const duel = (t, item, behind = true) => t.eval(([item, behind]) => {
 const go = async (t, mode = 'classic') => { await t.press(`#modes [data-m=${mode}]`); await t.press('#bBots'); await t.needs(() => __rumble.S.mode === 'offline' && __rumble.S.me && !__rumble.S.me.dead, 3000, 'the round did not start'); await t.run(300); };
 const over = async t => { await t.eval(() => { __rumble.S.round.ends = __rumble.Net.now() + 200; }); await t.needs(() => !document.querySelector('#results').hidden, 3000, 'the three minutes are over and there are no results'); };
 
+const PAUSE = 'Esc stops a round against the bots, and Resume goes on from there';
+const AWAY = 'a paused round stays paused while you are in another app';
+const ENDPAUSE = 'a pause on the results holds the next round back';
+const card = t => t.eval(() => !document.querySelector('#pause').hidden);
+// everything that moves or counts down in a round
+const round = t => t.eval(() => { const R = __rumble; return JSON.stringify([R.S.round.id, R.S.round.ends - R.Net.now(), document.querySelector('#tClock').textContent, [...R.karts.values()].map(k => [k.x, k.z, k.dead, k.respawnT, k.shield]), R.projectiles.map(p => [p.x, p.z])]); });
+const left = t => t.eval(() => __rumble.S.round.ends - __rumble.Net.now());
+
 const LATE = 'the results and the wins counted agree when a shot lands after the end';
 
 export default {
@@ -18,12 +26,36 @@ export default {
   playing: () => __rumble.S.mode === 'offline' && __rumble.S.phase === 'play' && document.querySelector('#menu').hidden,
   now: () => { const k = __rumble.S.me; return k && [k.x.toFixed(2), k.z.toFixed(2), k.h.toFixed(2)]; },
   play: async t => { if (t.touch) { const [x, y] = await t.mid('#joy'); await t.drag(x, y, x + 15, y - 40, 2500); await t.press('#fire'); } else { await t.page.keyboard.down('w'); await t.run(1200); await t.key('d', 500); await t.key(' ', 100); await t.run(700); await t.page.keyboard.up('w'); } },
-  // it has no pause: Esc and Leave go back to the menu (see the bug list)
+  pause: async t => { if (t.touch) await t.press('#bPause'); else await t.key('Escape', 50); },
+  paused: () => !document.querySelector('#pause').hidden,
+  resume: async t => { await t.press('#bResume'); },
   more: async t => { if (t.touch) { const [x, y] = await t.mid('#joy'); await t.drag(x, y, x, y - 40, 900); } else await t.key('s', 900); },
   restart: async t => { await over(t); await t.fits('the results'); await t.needs(() => __rumble.S.round.id === 2, 12000, 'the next round never came'); }, fresh: () => __rumble.S.me.score === 0 && document.querySelector('#results').hidden,
   saves: ['rk_name', 'rk_mode', 'rk_color'], saved: () => [document.querySelector('#inName').value, document.querySelector('#modes [aria-checked=true]').textContent, document.querySelector('#swatches [aria-checked=true]').getAttribute('aria-label')],
 
   rules: {
+    [PAUSE]: async t => {
+      await go(t); await duel(t, 'rocket', false); await t.eval(() => { __bot.shoot = true; }); await t.needs(() => __rumble.projectiles.length, 1000, 'no rocket in the air'); await t.key('Escape', 50); await t.eval(() => { __bot.shoot = false; });
+      t.need(await card(t), 'Esc did not open the pause card'); t.same(await t.text('#pTitle'), 'Paused', 'the title of the card'); await t.needs(() => __rumble.Snd.ctx.state === 'suspended', 2000, 'the sound goes on');
+      for (const key of ['Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Tab', 'Tab', 'Tab', 'Tab']) { await t.page.keyboard.press(key); t.check(await t.eval(() => !document.activeElement.closest('#hud, #touch')), key + ' left the card for a covered button: ' + await t.eval(() => document.activeElement.id)); }
+      const snd = await t.text('#bMute'); await t.key('m', 50); t.check(await t.text('#bMute') !== snd, 'the mute key does nothing on the card'); await t.key('m', 50);
+      const was = await round(t); await t.run(5000); t.same(await round(t), was, 'five seconds on the pause card: the clock, the karts and the rocket');
+      const s = await left(t); await t.key('Escape', 50); t.check(!await card(t), 'Esc did not close the card again'); await t.needs(() => __rumble.Snd.ctx.state === 'running', 2000, 'the sound did not come back'); await t.needs(() => __rumble.S.me.dead, 3000, 'the rocket did not fly on');
+      await t.press('#bPause'); const w = await round(t); await t.run(4000); t.same(await round(t), w, 'four seconds paused while wrecked: the wait to come back'); t.check(s - await left(t) < 3500, `the clock jumped: ${s} then ${await left(t)} ms left`); await t.press('#bResume'); await t.needs(() => !__rumble.S.me.dead, 3500, 'you never came back after the pause');
+      await duel(t, 'rocket'); await t.press('#bPause'); await t.key('j', 100); await t.press('#bResume'); await t.run(500); t.same(await t.eval(() => __rumble.S.me.item), 'rocket', 'what you hold after pressing fire on the pause card');
+      await t.press('#bPause'); await t.press('#bQuit'); t.same(await t.eval(() => [__rumble.S.mode, document.querySelector('#menu').hidden, document.querySelector('#pause').hidden]), ['attract', false, true], 'after Leave match: mode, menu hidden, card hidden');
+      t.same(await t.eval(() => [document.querySelector('#hud').inert, document.querySelector('#touch').inert]), [false, false], 'the screen still cannot be pressed after leaving');
+      await go(t); const l = await left(t); await t.run(1000); t.check(!await card(t) && l - await left(t) > 800, 'the next practice after leaving does not run');
+    },
+    [AWAY]: async t => {
+      await go(t); await t.key('Escape', 50); const was = await round(t);
+      await t.eval(() => __clk.away(true)); await t.run(20000); await t.eval(() => __clk.away(false)); await t.run(2000); t.check(await card(t), 'the card is gone after coming back'); t.same(await round(t), was, 'the round after 20 seconds in another app and 2 back on the card');
+      const s = await left(t); await t.press('#bResume'); await t.run(1000); const gone = s - await left(t); t.check(gone > 700 && gone < 1400, `a second after Resume the clock had gone on ${gone} ms`);
+    },
+    [ENDPAUSE]: async t => {
+      await go(t); await over(t); await t.key('Escape', 50); t.need(await card(t), 'no pause card over the results'); const next = await t.text('#rNext'); await t.run(15000); t.same([await t.eval(() => __rumble.S.round.id), await t.text('#rNext')], [1, next], 'the round and the countdown after 15 seconds paused');
+      await t.press('#bResume'); await t.run(1500); t.same(await t.eval(() => __rumble.S.round.id), 1, 'the round a moment after Resume'); await t.needs(() => __rumble.S.round.id === 2, 12000, 'the next round never came');
+    },
     'a rocket wrecks, the wreck counts, and most wrecks win': async t => {
       await go(t); await duel(t, 'rocket'); await t.key(' ', 50); await t.needs(() => __bot.dead, 2500, 'a rocket fired straight at a kart did not wreck it'); await t.run(400); t.same(await t.eval(() => [__rumble.S.me.score, __rumble.S.me.item]), [1, null], 'your wrecks and what you hold after the shot');
       t.same(await t.text('#lb .lb-row.me .sc'), '1', 'wrecks on screen'); await over(t); t.same(await t.text('#rWinner'), 'You win with 1 wreck', 'the results');
@@ -85,9 +117,23 @@ export default {
       const see = await a.eval(() => { const k = [...__rumble.karts.values()].find(k => !k.local); return [k.x, k.z, k.name]; }); a.check(Math.hypot(see[0] - spot[0], see[1] - spot[1] - 14) < 1.5, 'the other kart is drawn somewhere else than where it is'); a.same(see[2], 'tester02', 'the name of the other kart');
       await a.eval(() => { __rumble.S.me.shield = 0; }); await b.eval(() => { __rumble.S.me.shield = 0; }); await a.key(' ', 50); a.need(await both(3000, () => b.eval(() => __rumble.S.me.dead)), 'a rocket from one window did not wreck the kart in the other'); await both(500);
       a.same([await a.eval(() => __rumble.S.me.score), await b.eval(() => [...__rumble.karts.values()].find(k => !k.local).score)], [1, 1], 'the wreck in both windows');
+      // the menu in an online room: it opens over a round that goes on
+      a.need(await both(6000, () => b.eval(() => !__rumble.S.me.dead)), 'the other never came back'); await put(b, 14, null); await both(700);
+      const left = () => a.eval(() => __rumble.S.round.ends - __rumble.Net.now()), there = () => a.eval(() => [...__rumble.karts.values()].find(k => !k.local).z);
+      await a.key('Escape', 50); a.same(await a.text('#pTitle'), 'Menu', 'the title of the card in an online room'); const l = await left(), z = await there(); await b.page.keyboard.down('w'); await both(1500); await b.page.keyboard.up('w'); await both(500);
+      a.check(l - await left() > 1500, 'the clock of the room stood still under the menu'); a.check(Math.abs(await there() - z) > 3, 'the other kart does not move under the menu'); a.same(await b.eval(() => __rumble.karts.size), 2, 'karts the other one sees');
+      await a.press('#bResume'); a.check(await a.eval(() => document.querySelector('#pause').hidden), 'Resume did not close the menu');
     },
   },
   breaks: [
+    { name: 'the round runs on under the pause card', find: 'if (halted()) { renderer.render(scene, camera); return; }', put: '', test: PAUSE },
+    { name: 'the clock runs on under the pause card', find: 'if (document.hidden || halted()) Net.left', put: 'if (document.hidden) Net.left', test: PAUSE },
+    { name: 'the sound goes on under the pause card', find: 'halted() ? Snd.ctx.suspend()', put: 'false ? Snd.ctx.suspend()', test: PAUSE },
+    { name: 'Tab reaches the buttons under the pause card', find: "$('#hud').inert = $('#touch').inert = on;", put: '', test: PAUSE },
+    { name: 'Leave on the pause card does nothing', find: "$('#bQuit').addEventListener('click', () => leaveToMenu());", put: '', test: PAUSE },
+    { name: 'coming back to the tab starts the clock of a paused round', find: "document.addEventListener('visibilitychange', holdClock);", put: "document.addEventListener('visibilitychange', () => { if (document.hidden) Net.left = Net.left || Date.now(); else if (Net.left) { Net.away += Date.now() - Net.left; Net.left = 0; } });", test: AWAY },
+    { name: 'the next round comes while paused on the results', find: 'if (document.hidden || halted()) Net.left', put: "if (document.hidden || (halted() && S.phase === 'play')) Net.left", test: ENDPAUSE },
+    { name: 'the menu stops an online room too', find: "const halted = () => menuUp && S.mode === 'offline';", put: 'const halted = () => menuUp;', test: 'online' },
     { name: 'a hit after the time is up counts for the K/D and gets a +1', find: "const live = S.phase === 'play';", put: 'const live = true;', test: LATE },
     { name: 'a hit after the time is up still counts', find: "if (S.phase !== 'play') return;                      // the time", put: "if (S.gm === 'gun' && S.phase !== 'play') return;    // the time", test: LATE },
     { name: 'wrecks do not count', find: "if (S.gm !== 'gun') { k.score++; return; }", put: "if (S.gm !== 'gun') return;", test: 'a rocket wrecks, the wreck counts, and most wrecks win' },
