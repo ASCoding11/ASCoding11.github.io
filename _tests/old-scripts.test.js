@@ -80,3 +80,14 @@ test('never round and round: twice a minute at most', async () => {
 test('no connection, the worker in charge, or not a game: it stays out of the way', async () => {
   for (const o of [{ offline: true }, { worker: true }, { notGame: true }]) { const p = page(OLD, o); await p.loads(['/g/game.js']); await p.loaded(); assert.equal(p.reloads, 0, JSON.stringify(o)); }
 });
+test('the party presses Join on the new page only once that page has loaded', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'e63334287a3deaa3/party.js'), 'utf8'), from = src.indexOf('  function autoJoin('), code = src.slice(from, src.indexOf('\n  }\n', from) + 4);
+  const doc = (state, off) => { const d = { readyState: state, clicks: 0 }, el = { joinRoom: { disabled: off, click: () => { d.clicks++; } }, room: { dispatchEvent() {} } }; d.getElementById = id => el[id] || null; return d; };
+  const timers = [], step = () => timers.splice(0).forEach(f => f()), first = doc('complete', true), next = doc('interactive', false); let load;
+  const fr = { isConnected: true, contentDocument: first, addEventListener: (n, f) => { load = f; } };
+  const go = vm.runInNewContext('(function (members, setTimeout, Event) {' + code + '; return autoJoin; })')([1, 2], f => timers.push(f), class {});
+  go(fr, {}, 'pabc123'); load(); step(); assert.equal(first.clicks, 0, 'the page on its way out');
+  fr.contentDocument = next; step(); step(); assert.equal(next.clicks, 0, 'the new page is still loading');
+  next.readyState = 'complete'; step(); step(); assert.equal(next.clicks, 1); step(); assert.equal(next.clicks, 1, 'once');
+  const usual = fr.contentDocument = doc('complete', false); go(fr, {}, 'pabc123'); load(); step(); assert.equal(usual.clicks, 1, 'no page opened again: at the first look, as before');
+});

@@ -48,7 +48,7 @@ makes sure a new page never runs with an old script (before, a game could fail t
   the party pressing Join for them, count), unless a script of the page failed in its first 10 seconds. Later than 30 seconds after loading it does so only if
   a script failed while starting and nobody has pressed anything (a slow connection). Never more than twice a minute.
   Just before it does, it switches the page's buttons off, so `autoJoin` in `party.js` presses Join on the new page and not on the one
-  that is about to go.
+  that is about to go. `autoJoin` waits until that new page has loaded: its button is there before the game listens to it.
 
 Known gaps in `freshen()`: a promise that fails (`import()`) doesn't count as a failed script, on purpose, because browsers also
 reject promises for harmless things. And WWII: Frontline's change of map comes back to its room by itself, once: if that very
