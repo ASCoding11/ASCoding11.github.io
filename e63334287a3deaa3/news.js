@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.257', title: 'New tool: Rubric check', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Paste a rubric and your draft, then tap the sentences that meet each point.',
+      'Paste a new version and your marks move with it.',
+      'It\'s on the Productivity page, free, with no account and no AI.']},
     {date: '2026-12-30', version: '2.256', title: 'New tool: Activities list', kind: 'feature',
      tags: ['Tool'], items: [
       'Write your college activities to the Common App\'s limits and see exactly what would get cut off.',
