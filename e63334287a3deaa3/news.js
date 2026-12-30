@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.14', title: 'Handwriting shows your page sooner', kind: 'fix',
+     tags: ['Handwriting'], items: [
+      'On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.',
+      'Saving a picture of a longer piece now tells you which page you saved, and how to get the rest.']},
     {date: '2026-12-30', version: '2.254.13', title: 'Canvas Wrapped tells you what to try next', kind: 'fix',
      tags: ['Canvas Wrapped'], items: [
       'A new slide turns your numbers into up to three things to do, like which class to start a day sooner or which missing work to ask about.',
