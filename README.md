@@ -245,6 +245,7 @@ What each part of the site is, in the order it was written.
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
 - `handwriting/` [notes](_docs/site/handwriting.md): Handwriting Typewriter, photograph your handwriting and type in it
+- `group-board/` [notes](_docs/site/group-board.md): Group board, a shared list of who's doing what in a group project, opened by one link
 - `test-me/` [notes](_docs/site/test-me.md): Test me, quizzes from terms and definitions in pasted notes, with missed cards brought back
 - `rubric-check/` [notes](_docs/site/rubric-check.md): Rubric check, a rubric and a draft side by side, checked point by point by the student
 - `activities-list/` [notes](_docs/site/activities-list.md): Activities list, college activities and honors written to the Common App's limits
