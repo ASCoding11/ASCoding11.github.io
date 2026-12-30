@@ -204,6 +204,9 @@ shows no `spawn moved` or `spawn blocked` warning. Other eggs are drawn with `ne
 the same way as above, and when carried on, no more than half a metre below or a quarter metre above where they were
 heading), so nobody is drawn, or shot at, inside a wall or a floor.
 
+**Alone in a public match (December 2026):** the line under the clock (`#netline`) says nobody else is here yet and how to
+play bots instead (open the menu, leave, pick Practice vs bots). Text only: the match keeps running and others can still join.
+
 **Capture the flag** (the menu's mode switch, `gmode`; Quick match, Play in room and Practice all start the mode
 picked): two teams, Red and Blue, a flag each. Touch the other team's flag to pick it up and carry it to your own
 stand while your own flag is home to score; a dropped flag goes home when one of its own team touches it or after 20

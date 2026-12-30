@@ -30,10 +30,14 @@
   TW.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   TW.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the chapter in hand and its last save point, silver, runes, finds: see runes.js }
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the story's chapter and save point, where Continue goes, ct: the seconds that took;
+  // at: { ch: save point }: how far one has got in every chapter that is begun and not finished, tm: { ch: the seconds that took } (0 seconds: not known); silver, runes, finds: see runes.js }
   var GKEY = 'thunderwake:save';
-  TW.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0, silver: 0, runes: {}, finds: {} };
+  TW.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0, ct: 0, at: {}, tm: {}, silver: 0, runes: {}, finds: {} };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in TW.save) if (g[k] != null && typeof g[k] === typeof TW.save[k]) TW.save[k] = g[k]; } } catch (e) {}
+  if (TW.save.cpc && TW.save.cp > (TW.save.at[TW.save.cpc] || 0)) TW.save.at[TW.save.cpc] = TW.save.cp;   // (a save from before `at`)
+  // such a save had one place only, and Continue went to the furthest chapter: from its save point if that was the chapter in hand. It still does
+  if (g && g.v === 1 && !g.at) { var c0 = Math.min(5, TW.save.ch); if (TW.save.cpc !== c0) { TW.save.cpc = c0; TW.save.cp = 0; } }
   TW.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(TW.save)); } catch (e) {} };
 
   TW.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72 } };
