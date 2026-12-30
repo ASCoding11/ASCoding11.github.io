@@ -117,6 +117,22 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258.4', title: 'Games start right after an update', kind: 'fix',
+     items: [
+      'Over 100 games no longer get stuck on loading because your browser kept an old piece of them.',
+      'Games you open straight from their link are now saved for playing without internet too. Big ones may need a second visit.']},
+    {date: '2026-12-30', version: '2.258.3', title: 'Alone in a lobby? Now it tells you how to play bots', kind: 'fix',
+     tags: ['Shell Crackers', 'Props vs Hunters', 'Chromaflage'], items: [
+      'Shell Crackers, Props vs Hunters and Chromaflage: if nobody else is online yet, the waiting screen says how to jump into practice with bots.',
+      'Props vs Hunters: the lobby panel no longer covers the key hints at the bottom of the screen.']},
+    {date: '2026-12-30', version: '2.258.2', title: 'Slide Squad: the Look tab shows what is yours and what is free', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'The Look tab shows free paint, wheel colours and the looks you own for now.',
+      'Every look you bought stays on your car. Cars and parts are as they were.']},
+    {date: '2026-12-30', version: '2.258.1', title: 'Signing in anywhere keeps your play time', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'Play as a guest, then sign in with Google from any page: your hours and records on the Leaderboards now come with you.',
+      'Before, that only worked if you signed in on the home page or in the Back Room.']},
     {date: '2026-12-30', version: '2.258', title: 'New tool: Test me', kind: 'feature',
      tags: ['Tool'], items: [
       'Paste your notes and get quizzed on the terms in them.',

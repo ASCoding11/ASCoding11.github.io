@@ -180,7 +180,7 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   rarities (`drop:boostball:decal`). 95 in all. A new item joins its game's drops by itself.
   - **Odds:** common 60%, uncommon 20%, rare 12.5%, epic 5%, legendary 2.5% (weights out of 10,000), shared out
     again when a pool lacks a rarity; every item of a rarity is equally likely. The shop shows the odds on every
-    drop and, in "What's inside", each item's own chance; lockers show it for the look being tried on (`odds(id)`).
+    drop and, in its sheet ("See all"), every item with its picture and its own chance; lockers show it for the look being tried on (`odds(id)`).
     The roll is an unbiased whole-number one, on the server.
   - **Price:** the Skin Chest is `CHEST_USD` ($0.59, 71 mangos). Any other drop costs a fifth (`DROP_SHARE`) of what
     its average roll is worth at list price, at a store price: $0.29 (35 mangos) for most, up to $0.99 for Battle
@@ -196,6 +196,16 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
     (the month of the last reroll).
   - `buy(id)` takes a drop's pack id (`draw-1/5/10`, `drop:<game>`, `drop:<game>:<kind>`, `*5` or `*10` after it for
     more). `item:<id>` and the old pack ids are refused, in the page and on the server.
+- **The shop page's look** (December 2026, `shop/index.html`). The site's own near-black and Inter Tight, always dark
+  because it also opens over games. Emerald green is only for spending, white marks what is picked, and a rarity's
+  colour is only for that rarity. The two chests come first, each an open chest (`chest()`, drawn in code) with its
+  rarest things over it, an odds bar and the Open buttons; then the monthly reroll; then every game as a picture (its
+  `preview-640.webp`) with a search. A picture, or "See all", opens the **sheet** (`openSheet(id)`, `#dropdlg`): the
+  game's kinds, the odds, every item by rarity with its chance and a tick on what the player has, and the Open and Gift
+  buttons. Inside a game (`?in=`) the game's own drops are full cards instead. The first of the two taps only changes
+  the buttons (`buttons()`), so nothing moves under the finger. The locker lists what the player has first. Opening a
+  chest: it shakes, the lid goes up and the light is the colour of the best thing in it (still, for a player who asked
+  for less motion). Anything new in the shop that buys must keep `data-pack` and `setBuyState`.
 - **Captains.** Captains (`captains.js`, which asks miles.js's `OWNERS`; Vice Captains are not included) have no
   limit while the cosmetics are on: the shop's wallet and the Shop chip show "∞", `spend()` never charges them (a
   log line says it was free), every skin, accessory and game item counts as owned (`load()` in `cosmetics.js` lists
