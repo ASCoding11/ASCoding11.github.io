@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.259', title: 'New tool: Group board', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Send your group one link and see who\'s doing what, by when.',
+      'Late tasks and tasks nobody has taken stand out, so nothing gets missed.',
+      'It\'s on the Productivity page, free, with no account.']},
     {date: '2026-12-30', version: '2.258.6', title: 'Slide Squad and Keyed Up: online races survive a bad signal', kind: 'fix',
      tags: ['Slide Squad', 'Keyed Up'], items: [
       'Slide Squad: lose the signal as a battle ends and you come back to the battle your friends are in, instead of pulling them out of it.',
