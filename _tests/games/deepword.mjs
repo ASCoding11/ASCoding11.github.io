@@ -7,7 +7,8 @@ const answer = async (t, place) => { await asked(t); await send(t, await word(t,
 const next = async t => { await t.run(500); await t.press('#next'); };
 const rest = async (t, place) => { for (let i = await t.eval(() => __dw.D.i); i < 8; i++) { await answer(t, place); await next(t); } await t.needs(() => __dw.G.scene === 'results', 3000, 'no results after eight questions'); };
 
-const NIGHT = 'a dive finished after midnight counts for its own day, streak and all', TAB = 'finishing yesterday\'s dive in an old tab leaves today\'s half-done one alone';
+const NIGHT = 'a dive finished after midnight counts for its own day, streak and all', TAB = 'finishing yesterday\'s dive in an old tab leaves today\'s half-done one alone',
+  AHEAD = 'a dive saved while the clock was wrong does not stop today\'s from being kept', DONE = 'finishing yesterday\'s dive in an old tab leaves the answers of today\'s finished one alone';
 const late = { date: '2026-12-20T23:59:40-05:00', flags: { 'deepword:days': '{"20261218":600,"20261219":300}', 'deepword:best': '600', 'deepword:dives': '2' } }, midnight = t => t.needs(() => new Date().getDate() === 21, 40000, 'midnight never came');
 
 export default {
@@ -52,6 +53,13 @@ export default {
     [TAB]: { spec: late, test: async t => {
       await t.press('#daily'); await answer(t, 1); await midnight(t); const newer = await t.eval(() => localStorage['deepword:today'] = JSON.stringify({ ...JSON.parse(localStorage['deepword:today']), day: '20261221', ans: ['a', 'b', 'c'], pts: [10, 10, 10] }));
       await next(t); await rest(t, 1); t.same(await t.eval(() => localStorage['deepword:today']), newer, 'the half-done dive of the new day, once the old one is finished');
+    } },
+    [DONE]: { spec: late, test: async t => {
+      await t.press('#daily'); await answer(t, 1); await midnight(t); await next(t); const newer = await t.eval(() => { localStorage.removeItem('deepword:today'); return localStorage['deepword:last'] = JSON.stringify({ day: '20261221', picks: __dw.D.picks, ans: Array(8).fill('a'), pts: Array(8).fill(10), rs: Array(8).fill(10), ks: [], ns: [] }); });
+      await rest(t, 1); t.same(await t.eval(() => localStorage['deepword:last']), newer, 'the answers of today, once the old dive is finished'); t.same(await t.eval(() => Object.keys(JSON.parse(localStorage['deepword:days'])).sort()), ['20261218', '20261219', '20261220'], 'days with a dive');
+    } },
+    [AHEAD]: { spec: { flags: { 'deepword:today': '{"day":"20270105","picks":[],"ans":[],"pts":[]}' } }, test: async t => {
+      await t.press('#daily'); await answer(t, 1); await t.load(true); t.same(await t.eval(() => { const s = JSON.parse(localStorage['deepword:today']); return [s.day, s.ans.length]; }), ['20261220', 1], 'the day of the dive that is kept, and its answers');
     } },
     'a small slip in a well-known answer still counts': async t => {
       await t.press('#practice'); await answer(t, 1); await t.eval(() => { __dw.D.picks[1] = __dw.P.findIndex(p => p.q === 'Name a country in Africa'); }); await next(t); await asked(t);
@@ -105,10 +113,11 @@ export default {
       a.need(await both(9000, async () => await b.eval(() => __dw.G.scene === 'over')), 'the match did not end with one left'); a.same([await a.text('#oTitle'), await b.text('#oTitle')], ['You win!', 'tester01 wins!'], 'who won, in the two windows');
     },
   },
-  known: [
-    { test: TAB, has: 'the half-done dive of the new day', bug: 'finish yesterday\'s dive in an old tab while today\'s is half done in another: today\'s is taken out of the save, so close that tab and today\'s answers are gone' },
-  ],
   breaks: [
+    { name: 'an older dive deletes the one of today', find: "if(!newer('today'))store.del('today');", put: "store.del('today');", test: TAB },
+    { name: 'an older dive writes over the one of today', find: "if(D.daily&&!newer('today'))store.set(", put: "if(D.daily)store.set(", test: TAB },
+    { name: 'a dive from a day to come blocks the one of today', find: '&&s.day<=dayKey()}', put: '}', test: AHEAD },
+    { name: 'an older dive takes the place of the finished one', find: "if(!newer('last'))store.set(", put: "store.set(", test: DONE },
     { name: 'after midnight the dive counts for the new day', find: 'if(!days[D.day]){days[D.day]=depth;', put: 'if(!days[dayKey()]){days[dayKey()]=depth;', test: NIGHT },
     { name: 'every answer is worth the same', find: 'function pointsFor(R){return Math.max(10,Math.round(R))}', put: 'function pointsFor(R){return 50}', test: 'the rarer the answer, the more it scores and the deeper you go' },
     { name: 'a point is 10 m', find: 'const M_PER_PT=15;', put: 'const M_PER_PT=10;', test: 'the rarer the answer, the more it scores and the deeper you go' },
@@ -124,7 +133,7 @@ export default {
     { name: 'a suggestion you press is only typed in', find: "$('ans').value=e.raw;submitDive(false,e)", put: "$('ans').value=e.raw", test: 'a near miss offers what you may have meant, and pressing it gives the full points' },
     { name: 'everyone can pop at once', find: 'if(popped.length===alive.length&&alive.length>1)', put: 'if(false)', test: 'with bots: silence is a puff, three pop you, but never everyone at once; the last one swimming wins' },
     { name: 'silence costs nothing', find: "if(res[u].w!=='ok'){pf[u]", put: "if(res[u].w!=='ok'&&res[u].w!=='none'){pf[u]", test: 'with bots: silence is a puff, three pop you, but never everyone at once; the last one swimming wins' },
-    { name: 'the dive in progress is not kept', find: "if(D.daily)store.set('today',", put: "if(D.daily)store.set('todayy'," },
+    { name: 'the dive in progress is not kept', find: "if(D.daily&&!newer('today'))store.set('today',", put: "if(D.daily)store.set('todayy'," },
     { name: 'the pause does not stop the air', find: 'D.deadline=performance.now()+D.left;', put: '' },
     { name: 'the Pause button does nothing', find: "$('pauseBtn').addEventListener('click',pauseDive);", put: '', test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
     { name: 'the Daily gets a Pause button', find: "name!=='dive'||G.mode!=='practice';", put: "name!=='dive';", test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
