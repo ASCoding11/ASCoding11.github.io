@@ -45,8 +45,10 @@ makes sure a new page never runs with an old script (before, a game could fail t
   `offline.js` looks at which of those files the browser took from its own store. It compares each one with the server's (ETag
   first, then the text), which also puts the new one in the store, and if one was old it opens the page again. A first visit
   asks for nothing extra. It never opens a page again for somebody who has already pressed something (a gamepad, and
-  the party pressing Join for them, count), unless a script of the page failed. Later than 30 seconds after loading it does so only if
+  the party pressing Join for them, count), unless a script of the page failed in its first 10 seconds. Later than 30 seconds after loading it does so only if
   a script failed while starting and nobody has pressed anything (a slow connection). Never more than twice a minute.
+  Just before it does, it switches the page's buttons off, so `autoJoin` in `party.js` presses Join on the new page and not on the one
+  that is about to go.
 
 Known gaps in `freshen()`: a promise that fails (`import()`) doesn't count as a failed script, on purpose, because browsers also
 reject promises for harmless things. And WWII: Frontline's change of map comes back to its room by itself, once: if that very

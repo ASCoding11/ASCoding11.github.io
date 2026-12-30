@@ -144,11 +144,11 @@
   // Every script, style and JSON file this page took from the browser's own store without asking the server (one that came over the
   // network is new, and costs nothing here) is compared with the server's. If one was old, the page opens again: by then the store
   // holds the new ones. It doesn't pull the page away from somebody who has begun to play (a press, a key, a gamepad, or the party pressing
-  // Join for them: a click made by a script), unless a script of the page failed while starting. After 30 seconds only a page that
+  // Join for them: a click made by a script), unless a script of the page failed while starting (up to 10 seconds after loading). After 30 seconds only a page that
   // failed and that nobody has touched opens again, so a slow connection still gets a working game.
   function freshen() {
     if (!window.PerformanceObserver || !window.fetch || (navigator.serviceWorker && navigator.serviceWorker.controller)) return;
-    var seen = {}, checking = 0, old = false, used = false, failed = false, late = false, gone = false, KEY = 'fresh:' + location.pathname;
+    var seen = {}, checking = 0, old = false, used = false, failed = false, late = false, begun = false, gone = false, KEY = 'fresh:' + location.pathname;
     var tag = function (r) { return (r.headers.get('etag') || '').replace(/^W\//, ''); };
     var drop = function (r) { if (r.body && r.body.cancel) r.body.cancel().catch(function () {}); };
     function check(url) {
@@ -175,12 +175,16 @@
         if (before.length > 1) return;
         sessionStorage.setItem(KEY, before.concat(now).join(','));
       } catch (e) { return; }
-      gone = true; location.reload();
+      gone = true;
+      // This page stays live until the server answers. With its buttons off, the party (party.js, autoJoin) waits and presses Join on
+      // the new page instead of this one. autocomplete: so Firefox doesn't bring them back switched off.
+      document.querySelectorAll('button').forEach(function (b) { b.setAttribute('autocomplete', 'off'); b.disabled = true; });
+      location.reload();
     }
     ['pointerdown', 'keydown', 'click', 'gamepadconnected'].forEach(function (n) { window.addEventListener(n, function () { used = true; }, { capture: true, once: true }); });
-    window.addEventListener('error', function (e) { if (!late && e.filename && e.filename.indexOf(location.origin) === 0) { failed = true; done(); } });
+    window.addEventListener('error', function (e) { if (!begun && e.filename && e.filename.indexOf(location.origin) === 0) { failed = true; done(); } });
     try { new PerformanceObserver(look).observe({ type: 'resource', buffered: true }); } catch (e) { return; }
-    var loaded = function () { setTimeout(done, 0); setTimeout(function () { late = true; }, 3e4); };
+    var loaded = function () { setTimeout(done, 0); setTimeout(function () { begun = true; }, 1e4); setTimeout(function () { late = true; }, 3e4); };
     if (document.readyState === 'complete') loaded(); else window.addEventListener('load', loaded, { once: true });
   }
 })();

@@ -15,12 +15,12 @@ test('every game has offline.js', async () => {
 
 // A game's page in a pretend browser. files: { address: [what the browser kept, what the server has] }; from: 'store' or 'network'.
 function page(files, o = {}) {
-  const on = {}, timers = [], w = { reloads: 0, asked: [] }, session = o.session || {};
+  const on = {}, timers = [], w = { reloads: 0, asked: [], join: { set: {}, setAttribute(k, v) { this.set[k] = v; }, disabled: false } }, session = o.session || {};
   let see; const url = u => new URL(u, SITE).href, etag = s => (o.noTags ? null : 'W/"' + s + '"');
   const env = { URL, console, Date: class extends Date { static now() { return o.now || 1e12; } },
-    document: { readyState: 'loading', currentScript: { hasAttribute: n => n === 'data-game' && !o.notGame, getAttribute: () => null } },
+    document: { readyState: 'loading', currentScript: { hasAttribute: n => n === 'data-game' && !o.notGame, getAttribute: () => null }, querySelectorAll: q => (q === 'button' ? [w.join] : []) },
     navigator: o.worker ? { serviceWorker: { controller: {} } } : {}, isSecureContext: !o.worker,
-    location: { href: SITE + '/g/', origin: SITE, pathname: '/g/', reload() { w.reloads++; } },
+    location: { href: SITE + '/g/', origin: SITE, pathname: '/g/', reload() { w.reloads++; w.offAtReload = w.join.disabled; } },
     sessionStorage: { getItem: k => session[k] || null, setItem: (k, v) => { session[k] = String(v); } },
     PerformanceObserver: class { constructor(f) { see = f; } observe() {} },
     addEventListener: (n, f) => { (on[n] = on[n] || []).push(f); }, setTimeout: (f, ms) => { timers.push([f, ms]); },
@@ -60,6 +60,11 @@ test('somebody already playing is left alone, unless a script of the page failed
 });
 test('a join pressed by the party, or a gamepad, counts as playing', async () => {
   for (const how of ['click', 'gamepadconnected']) { const p = page(OLD); await p.loaded(); p.fire(how); await p.loads(['/g/game.js']); assert.equal(p.reloads, 0, how); }
+});
+test('while the page is on its way out its buttons are off, so the party presses Join on the new one', async () => {
+  const p = page(OLD); await p.loaded(); assert.equal(p.join.disabled, false, 'not before'); await p.loads(['/g/game.js']);
+  assert.equal(p.reloads, 1); assert.equal(p.offAtReload, true); assert.equal(p.join.set.autocomplete, 'off', 'Firefox would keep them off');
+  const q = page(OLD); await q.loaded(); q.fire('click'); await q.loads(['/g/game.js']); assert.equal(q.join.disabled, false, 'no reload, no change');
 });
 test('a slow connection: a game that failed to start still opens again after 30 seconds, but not under somebody who is playing', async () => {
   const bad = { filename: SITE + '/g/game.js' };
