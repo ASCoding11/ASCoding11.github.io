@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New look for the engineering projects": "Nuevo aspecto para los proyectos de ingeniería",
+    "Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre.": "Joukowsky Dynamics, Tideline y Applied Robotics tienen un nuevo diseño, con los modelos 3D y los planos de circuitos como protagonistas.",
     "A sleeker look for the study apps": "Un aspecto más elegante para las apps de estudio",
     "Docket, Prompted, Boxed and Hype Cycle Exchange have a new dark look, with bigger headings and calmer panels.": "Docket, Prompted, Boxed y Hype Cycle Exchange estrenan un aspecto oscuro, con títulos más grandes y paneles más tranquilos.",
     "Handwriting Typewriter is now a clean desk with your page in the middle, and it has a proper dark mode.": "Handwriting Typewriter ahora es un escritorio limpio con tu página en el centro, y tiene un modo oscuro de verdad.",

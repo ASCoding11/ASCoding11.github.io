@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.253.4', title: 'New look for the engineering projects', kind: 'fix',
+     items: [
+      'Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre.']},
     {date: '2026-12-30', version: '2.253.3', title: 'A sleeker look for the study apps', kind: 'fix',
      items: [
       'Docket, Prompted, Boxed and Hype Cycle Exchange have a new dark look, with bigger headings and calmer panels.',
