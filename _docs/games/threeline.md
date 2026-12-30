@@ -144,6 +144,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **One blow into the next** (December 2026; `tests/moves.js`, "blow after blow"): the old blow stays whole (`m.keep` in `AP.move`) until the new
   one is all there, then goes over .10 s. Fading both at once let the arms drop to the guard and shoot out again in one frame. Moves that spin
   (`turns`) don't get this: held whole they throw the hips about. They fade evenly over .165 s, measured: .15 and .18 both leave more jumps.
+  A move made in code (`proc`: the landing, getting up) fades under the next one like any other. It used to be dropped whole, and the hips jumped
+  19 cm out of a landing and 28 cm when a man struck as he got to his feet (`tests/moves.js`, `jumps.short`).
   `tests/chain.js` throws blow after blow for a few minutes of play and counts the times a hand or a foot jumps. The jab, cross and kick come in over .09 s, not less, or the hand jumps on frame one.
   The two kicks that spin (`whirl`, `hopKick`) bring their turn in on its own (`turnIn`, `spinOf` in `js/chars.js`), not with the pose: at an
   even speed from the press until the blow lands. Their clips start facing up to half a turn away, and with the pose all of that went by in
