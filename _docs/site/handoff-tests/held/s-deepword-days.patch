@@ -1,5 +1,5 @@
 diff --git a/_docs/games/deepword.md b/_docs/games/deepword.md
-index cd7c06bc31..ee1ce48cd9 100644
+index 22f0b73..8d9ef31 100644
 --- a/_docs/games/deepword.md
 +++ b/_docs/games/deepword.md
 @@ -249,7 +249,8 @@ Daily prompts as practice (no streak, no database). 30 seconds of air per prompt
@@ -13,19 +13,19 @@ index cd7c06bc31..ee1ce48cd9 100644
  `best`, which still only ever goes up. `RULES_FROM` is the device's first day on the six-value scoring, saved in
  `rulesFrom` the first time the new page runs: that day, or the next one when that day's Daily was already started or
 diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
-index 0afb6514c6..54a6d82e7f 100644
+index d0d5eb2..5414814 100644
 --- a/_docs/site/test-bugs.md
 +++ b/_docs/site/test-bugs.md
-@@ -15,7 +15,6 @@ progress is written.
+@@ -15,7 +15,6 @@ progress is written or how online play scores.
  | Starhop (secret) | Close the page in a run and a new best is lost, though the game has already announced it. | `finalizeRun` in `starhop/index.html` only runs at the end and with Quit (**fix ready**) |
- | Spire | Finishing the whole obby for the first time pays 10 coins and 40 XP, as on any later finish, not the 100 and 300 it should. And the last stage of a world pays its 20 coins again every time you clear it, as long as you go no further. | `onCheckpoint` in `spire/index.html` raises `obbyBest` before the world prize and `onFinish` look whether this is new (#1343 is open for this game) |
- | Rimshot | Pass your best Shootout and leave before the minute is over (Menu or Restart in the pause card, or close the page): the new best is lost. | `sbest` is only saved in `shootoutOver` in `rimshot/index.html` (#1343 is open for this game) |
--| Deepword | Finish yesterday's dive in an old tab while today's is half done in another: today's is taken out of the save. Close that tab, and today's answers are gone. | `finishDive` in `deepword/index.html` deletes `deepword:today` whatever day it is from, and `answer` writes over it (#1343 is open for this game) |
- | WWII: Frontline | Fall after a checkpoint, press Quit on the death screen and then Continue: the fall never happened. The end shows 0 retries, the top grade is still there to be had, and the time since the checkpoint is gone. Try again counts it. | `keep` in `ironveil/js/mission.js` only runs at a checkpoint (#1743 is open for this game) (**fix ready**) |
- | Rumble Karts | A shot that lands just after the time is up still counts: the results first say that nobody scored, then that you win, and no win is counted. | `creditKill` in `rumble-karts/index.html` checks that the round is still on for Gun Game only (#1343 is open for this game) |
+ | Spire | Finishing the whole obby for the first time pays 10 coins and 40 XP, as on any later finish, not the 100 and 300 it should. And the last stage of a world pays its 20 coins again every time you clear it, as long as you go no further. | `onCheckpoint` in `spire/index.html` raises `obbyBest` before the world prize and `onFinish` look whether this is new (**fix ready**) |
+ | Rimshot | Pass your best Shootout and leave before the minute is over (Menu or Restart in the pause card, or close the page): the new best is lost. | `sbest` is only saved in `shootoutOver` in `rimshot/index.html` (**fix ready**) |
+-| Deepword | Finish yesterday's dive in an old tab while today's is half done in another: today's is taken out of the save. Close that tab, and today's answers are gone. | `finishDive` in `deepword/index.html` deletes `deepword:today` whatever day it is from, and `answer` writes over it (**fix ready**) |
+ | WWII: Frontline | Fall after a checkpoint, press Quit on the death screen and then Continue: the fall never happened. The end shows 0 retries, the top grade is still there to be had, and the time since the checkpoint is gone. Try again counts it. | `keep` in `ironveil/js/mission.js` only runs at a checkpoint (**fix ready**) |
+ | Rumble Karts | A shot that lands just after the time is up still counts: the results first say that nobody scored, then that you win, and no win is counted. | `creditKill` in `rumble-karts/index.html` checks that the round is still on for Gun Game only (**fix ready**) |
  | Patchwork Tower (archived) | Pass your best in the middle of a floor and go back to the Back Room or close the page: the new best is lost. | `saveBest` in `patchwork-tower/index.html` only runs at the end of a floor and of the game (**fix ready**) |
 diff --git a/_tests/games/deepword.mjs b/_tests/games/deepword.mjs
-index bfc1d09ae9..bae3917614 100644
+index bfc1d09..bae3917 100644
 --- a/_tests/games/deepword.mjs
 +++ b/_tests/games/deepword.mjs
 @@ -7,7 +7,8 @@ const answer = async (t, place) => { await asked(t); await send(t, await word(t,
@@ -77,7 +77,7 @@ index bfc1d09ae9..bae3917614 100644
      { name: 'the Pause button does nothing', find: "$('pauseBtn').addEventListener('click',pauseDive);", put: '', test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
      { name: 'the Daily gets a Pause button', find: "name!=='dive'||G.mode!=='practice';", put: "name!=='dive';", test: 'a practice dive pauses with its button, with Esc and by itself when you leave; the Daily never does' },
 diff --git a/e63334287a3deaa3/deepword/index.html b/e63334287a3deaa3/deepword/index.html
-index f05a8a2149..a115342252 100644
+index fcf3276..bbb7d91 100644
 --- a/e63334287a3deaa3/deepword/index.html
 +++ b/e63334287a3deaa3/deepword/index.html
 @@ -2432,7 +2432,7 @@ function submitDive(timeout,picked){
@@ -111,7 +111,7 @@ index f05a8a2149..a115342252 100644
      if(window.BackRoomStats){try{BackRoomStats.max('depth',Math.round(depth));BackRoomStats.add('dives',1)}catch(e){}}
 diff --git a/e63334287a3deaa3/news/deepword-two-days.json b/e63334287a3deaa3/news/deepword-two-days.json
 new file mode 100644
-index 0000000000..6fb3391a5b
+index 0000000..6fb3391
 --- /dev/null
 +++ b/e63334287a3deaa3/news/deepword-two-days.json
 @@ -0,0 +1,15 @@

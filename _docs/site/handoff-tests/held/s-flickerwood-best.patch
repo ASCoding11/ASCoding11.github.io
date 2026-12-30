@@ -1,17 +1,17 @@
 diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
-index fbc7eb2575..b818da429e 100644
+index d0d5eb2..92c1c31 100644
 --- a/_docs/site/test-bugs.md
 +++ b/_docs/site/test-bugs.md
-@@ -21,7 +21,6 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
- | WWII: Frontline | Fall after a checkpoint, press Quit on the death screen and then Continue: the fall never happened. The end shows 0 retries, the top grade is still there to be had, and the time since the checkpoint is gone. Try again counts it. | `keep` in `ironveil/js/mission.js` only runs at a checkpoint (#1743 is open for this game) |
- | Rumble Karts | A shot that lands just after the time is up still counts: the results first say that nobody scored, then that you win, and no win is counted. | `creditKill` in `rumble-karts/index.html` checks that the round is still on for Gun Game only (#1343 is open for this game) |
- | Patchwork Tower (archived) | Pass your best in the middle of a floor and go back to the Back Room or close the page: the new best is lost. | `saveBest` in `patchwork-tower/index.html` only runs at the end of a floor and of the game |
--| Flickerwood | Pass your best, then leave from the pause or close the page before the glade is cleared or the game is over: the old best is back, though the bar already showed the new one. | `saveBest()` in `flickerwood/index.html` only runs on `clear` and `over` |
- | Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending |
- | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best |
- | Powder Flip (admin preview) | Pass your best and leave the run in the pause, start again, or close the page: the new best score, distance or daily best is lost. | `finished` in `ski/js/game.js` only runs after a fall |
+@@ -19,7 +19,6 @@ progress is written or how online play scores.
+ | WWII: Frontline | Fall after a checkpoint, press Quit on the death screen and then Continue: the fall never happened. The end shows 0 retries, the top grade is still there to be had, and the time since the checkpoint is gone. Try again counts it. | `keep` in `ironveil/js/mission.js` only runs at a checkpoint (**fix ready**) |
+ | Rumble Karts | A shot that lands just after the time is up still counts: the results first say that nobody scored, then that you win, and no win is counted. | `creditKill` in `rumble-karts/index.html` checks that the round is still on for Gun Game only (**fix ready**) |
+ | Patchwork Tower (archived) | Pass your best in the middle of a floor and go back to the Back Room or close the page: the new best is lost. | `saveBest` in `patchwork-tower/index.html` only runs at the end of a floor and of the game (**fix ready**) |
+-| Flickerwood | Pass your best, then leave from the pause or close the page before the glade is cleared or the game is over: the old best is back, though the bar already showed the new one. | `saveBest()` in `flickerwood/index.html` only runs on `clear` and `over` (**fix ready**) |
+ | Nearword and Warmer | Begin an Unlimited word, go and find the word of the day, then press Play unlimited on its end card: a new word opens, and the one you had begun is gone with all its guesses. The Unlimited button at the top keeps it. | The last button of the end card in `sem-data/sem.js` starts a new word (`start('free', null, true)`) whatever you come from (**fix ready**) |
+ | Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending (**fix ready**) |
+ | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best (**fix ready**) |
 diff --git a/_tests/games/flickerwood.mjs b/_tests/games/flickerwood.mjs
-index 94cead5dca..f820545682 100644
+index 94cead5..f820545 100644
 --- a/_tests/games/flickerwood.mjs
 +++ b/_tests/games/flickerwood.mjs
 @@ -8,7 +8,7 @@ const only = (t, spots) => G(t, spots => { const g = __fw.g; g.pol.fill(0); spot
@@ -45,7 +45,7 @@ index 94cead5dca..f820545682 100644
      { name: 'the third and fourth pay no more than the second', find: 'CATCH=[100,250,500,1000]', put: 'CATCH=[100,250,250,250]', test: FOUR },
      { name: 'a turn is only taken at a gap', find: "if(g.state==='ready'||g.state==='play')g.p.want=d;", put: "if((g.state==='ready'||g.state==='play')&&open(g.M,g.p.c,g.p.r,d))g.p.want=d;", test: EARLY },
 diff --git a/e63334287a3deaa3/flickerwood/index.html b/e63334287a3deaa3/flickerwood/index.html
-index 0abc5842ed..3c7d25fba7 100644
+index 0abc584..3c7d25f 100644
 --- a/e63334287a3deaa3/flickerwood/index.html
 +++ b/e63334287a3deaa3/flickerwood/index.html
 @@ -643,7 +643,9 @@ function music(on){

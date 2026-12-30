@@ -1,5 +1,0 @@
-- **Spire:** reaching the summit of the obby for the first time pays the full prize, 100 coins and 300 XP. It paid 10 and 40, the prize for a repeat, because the checkpoint after the last stage already marked the obby as finished.
-- **Spire:** the 20 coins for finishing a world come once. Clearing its last stage again paid them again.
-- **This changes when saved progress is written:** the last stage is saved at the summit and not at the checkpoint before it. The menu and Continue show the same stage in both cases, and the key and format stay the same. Nobody gets coins afterwards for an earlier finish.
-- Page: Spire only, with its notes, its test, the list of known faults and a What's new line.
-- Tested at computer size: 14 tests, 10 times each, the 12 rules with five sets of random numbers, and 36 breaks.

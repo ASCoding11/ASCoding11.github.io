@@ -1,5 +1,5 @@
 diff --git a/_docs/games/ski.md b/_docs/games/ski.md
-index 53b8915ffa..3a944db8f7 100644
+index 53b8915..3a944db 100644
 --- a/_docs/games/ski.md
 +++ b/_docs/games/ski.md
 @@ -37,7 +37,10 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
@@ -15,19 +15,19 @@ index 53b8915ffa..3a944db8f7 100644
    ranking aren't touched; it disappears when the game opens. With Graphics on Auto, a slow machine steps itself down
    on the title screen, or to Low behind a short fade in the middle of a run (`slow` in the save, `pace()` and
 diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
-index fbc7eb2575..392c4563bf 100644
+index d0d5eb2..9874df0 100644
 --- a/_docs/site/test-bugs.md
 +++ b/_docs/site/test-bugs.md
-@@ -24,7 +24,6 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
- | Flickerwood | Pass your best, then leave from the pause or close the page before the glade is cleared or the game is over: the old best is back, though the bar already showed the new one. | `saveBest()` in `flickerwood/index.html` only runs on `clear` and `over` |
- | Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending |
- | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best |
--| Powder Flip (admin preview) | Pass your best and leave the run in the pause, start again, or close the page: the new best score, distance or daily best is lost. | `finished` in `ski/js/game.js` only runs after a fall |
+@@ -23,7 +23,6 @@ progress is written or how online play scores.
+ | Nearword and Warmer | Begin an Unlimited word, go and find the word of the day, then press Play unlimited on its end card: a new word opens, and the one you had begun is gone with all its guesses. The Unlimited button at the top keeps it. | The last button of the end card in `sem-data/sem.js` starts a new word (`start('free', null, true)`) whatever you come from (**fix ready**) |
+ | Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending (**fix ready**) |
+ | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best (**fix ready**) |
+-| Powder Flip (admin preview) | Pass your best and leave the run in the pause, start again, or close the page: the new best score, distance or daily best is lost. | `finished` in `ski/js/game.js` only runs after a fall (**fix ready**) |
  | Thunderwake (admin preview) | Leave in the middle of a chapter, come back with Continue and finish it: the end page and the best time count only the part since you came back. Open an older chapter, and the save point of the newest one is gone: Continue starts it from the beginning. | `N.play` and `N.checkpoint` in `thunderwake/js/menu.js`: the save has one place for all chapters and no time played (Groundbreaker and Threeline: #1632) |
  | Kartwheel (archived) | On a phone every race begins with a stall: the gas is always on with touch, also in the countdown, where the game punishes it. | `humanInput` in `kartwheel/index.html` |
  | Hail Mary (archived) | On a phone there is no way to pause or leave a match. | `hail-mary/index.html`, `pauseGame` |
 diff --git a/_tests/games/ski.mjs b/_tests/games/ski.mjs
-index 2e8f88ce08..557b6c7f21 100644
+index 2e8f88c..557b6c7 100644
 --- a/_tests/games/ski.mjs
 +++ b/_tests/games/ski.mjs
 @@ -21,7 +21,7 @@ const MOUNTAIN = { query: '?seed=2' }, on = (t, o) => t.eval(o => { __pf.jump(o.
@@ -103,7 +103,7 @@ index 2e8f88ce08..557b6c7f21 100644
      { name: 'the Daily mountain is a new one every time', file: 'js/game.js', find: 'daily ? PF.Board.seed(daily) :', put: '', test: 'the Daily mountain is the same all day, with its own best' },
      { name: 'letting go does not jump', file: 'js/core.js', find: 'up = !j && S.held;', put: 'up = false;', test: HOP },
 diff --git a/e63334287a3deaa3/ski/js/game.js b/e63334287a3deaa3/ski/js/game.js
-index 4d1b714723..f23ccc278b 100644
+index 4d1b714..f23ccc2 100644
 --- a/e63334287a3deaa3/ski/js/game.js
 +++ b/e63334287a3deaa3/ski/js/game.js
 @@ -12,11 +12,14 @@

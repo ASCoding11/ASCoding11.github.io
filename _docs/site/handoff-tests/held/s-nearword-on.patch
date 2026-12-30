@@ -1,5 +1,5 @@
 diff --git a/_docs/games/nearword.md b/_docs/games/nearword.md
-index 58fac62d9c..ea31931c58 100644
+index 58fac62..ea31931 100644
 --- a/_docs/games/nearword.md
 +++ b/_docs/games/nearword.md
 @@ -5,7 +5,8 @@
@@ -13,7 +13,7 @@ index 58fac62d9c..ea31931c58 100644
  **Spanish:** the page around the game is in Spanish (`sem-data/es.js` for the shared parts, `nearword/es.js` for its
  own); the words are English by design, kept out of translation (`data-noi18n`) and tagged "En inglés".
 diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
-index d0d5eb25f7..924643e69c 100644
+index d0d5eb2..924643e 100644
 --- a/_docs/site/test-bugs.md
 +++ b/_docs/site/test-bugs.md
 @@ -20,7 +20,6 @@ progress is written or how online play scores.
@@ -25,7 +25,7 @@ index d0d5eb25f7..924643e69c 100644
  | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best (**fix ready**) |
  | Powder Flip (admin preview) | Pass your best and leave the run in the pause, start again, or close the page: the new best score, distance or daily best is lost. | `finished` in `ski/js/game.js` only runs after a fall (**fix ready**) |
 diff --git a/_tests/games/nearword.mjs b/_tests/games/nearword.mjs
-index 8c96cb47b4..34c3ec876b 100644
+index 8c96cb4..34c3ec8 100644
 --- a/_tests/games/nearword.mjs
 +++ b/_tests/games/nearword.mjs
 @@ -105,7 +105,6 @@ G.rules[ON] = async t => {
@@ -46,7 +46,7 @@ index 8c96cb47b4..34c3ec876b 100644
  export default G;
 diff --git a/e63334287a3deaa3/news/nearword-unlimited-waits.json b/e63334287a3deaa3/news/nearword-unlimited-waits.json
 new file mode 100644
-index 0000000000..28ec9b21eb
+index 0000000..28ec9b2
 --- /dev/null
 +++ b/e63334287a3deaa3/news/nearword-unlimited-waits.json
 @@ -0,0 +1,15 @@
@@ -66,7 +66,7 @@ index 0000000000..28ec9b21eb
 +  }
 +}
 diff --git a/e63334287a3deaa3/sem-data/sem.js b/e63334287a3deaa3/sem-data/sem.js
-index efddaaf2b4..70da77a3b2 100644
+index efddaaf..70da77a 100644
 --- a/e63334287a3deaa3/sem-data/sem.js
 +++ b/e63334287a3deaa3/sem-data/sem.js
 @@ -543,7 +543,7 @@

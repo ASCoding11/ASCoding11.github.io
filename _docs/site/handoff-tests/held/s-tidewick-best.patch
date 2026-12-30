@@ -1,5 +1,5 @@
 diff --git a/_docs/games/tidewick.md b/_docs/games/tidewick.md
-index 883a70ebfc..e28e9413c7 100644
+index 883a70e..e28e941 100644
 --- a/_docs/games/tidewick.md
 +++ b/_docs/games/tidewick.md
 @@ -63,8 +63,9 @@ hit it with 5 sparks; either way 5000 points, then the hut, the count, and an en
@@ -15,19 +15,19 @@ index 883a70ebfc..e28e9413c7 100644
  debug view (hitboxes, position, speed, state, fps) and, while paused in it, P steps one update. On touch screens
  (`body.touch`): a pad bottom left (slide a thumb between left and right), RUN and JUMP bottom right, sound and pause
 diff --git a/_docs/site/test-bugs.md b/_docs/site/test-bugs.md
-index fbc7eb2575..b24cc1e2f3 100644
+index d0d5eb2..deae109 100644
 --- a/_docs/site/test-bugs.md
 +++ b/_docs/site/test-bugs.md
-@@ -22,7 +22,6 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
- | Rumble Karts | A shot that lands just after the time is up still counts: the results first say that nobody scored, then that you win, and no win is counted. | `creditKill` in `rumble-karts/index.html` checks that the round is still on for Gun Game only (#1343 is open for this game) |
- | Patchwork Tower (archived) | Pass your best in the middle of a floor and go back to the Back Room or close the page: the new best is lost. | `saveBest` in `patchwork-tower/index.html` only runs at the end of a floor and of the game |
- | Flickerwood | Pass your best, then leave from the pause or close the page before the glade is cleared or the game is over: the old best is back, though the bar already showed the new one. | `saveBest()` in `flickerwood/index.html` only runs on `clear` and `over` |
--| Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending |
- | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best |
- | Powder Flip (admin preview) | Pass your best and leave the run in the pause, start again, or close the page: the new best score, distance or daily best is lost. | `finished` in `ski/js/game.js` only runs after a fall |
+@@ -21,7 +21,6 @@ progress is written or how online play scores.
+ | Patchwork Tower (archived) | Pass your best in the middle of a floor and go back to the Back Room or close the page: the new best is lost. | `saveBest` in `patchwork-tower/index.html` only runs at the end of a floor and of the game (**fix ready**) |
+ | Flickerwood | Pass your best, then leave from the pause or close the page before the glade is cleared or the game is over: the old best is back, though the bar already showed the new one. | `saveBest()` in `flickerwood/index.html` only runs on `clear` and `over` (**fix ready**) |
+ | Nearword and Warmer | Begin an Unlimited word, go and find the word of the day, then press Play unlimited on its end card: a new word opens, and the one you had begun is gone with all its guesses. The Unlimited button at the top keeps it. | The last button of the end card in `sem-data/sem.js` starts a new word (`start('free', null, true)`) whatever you come from (**fix ready**) |
+-| Tidewick (archived) | Pass your best score and close the page or go back in the middle of a game: the new best is lost. | `saveHi` in `tidewick/js/game.js` only runs at game over and at the ending (**fix ready**) |
+ | Stat Duel (archived) | Open the page again within about a second of a miss in the daily run, and the miss never happened: the same call is asked again. A best streak in Unlimited is lost if you leave before you miss. | `call` in `stat-duel/index.html` saves only after the wait, and `end` alone keeps the best (**fix ready**) |
+ | Powder Flip (admin preview) | Pass your best and leave the run in the pause, start again, or close the page: the new best score, distance or daily best is lost. | `finished` in `ski/js/game.js` only runs after a fall (**fix ready**) |
  | Thunderwake (admin preview) | Leave in the middle of a chapter, come back with Continue and finish it: the end page and the best time count only the part since you came back. Open an older chapter, and the save point of the newest one is gone: Continue starts it from the beginning. | `N.play` and `N.checkpoint` in `thunderwake/js/menu.js`: the save has one place for all chapters and no time played (Groundbreaker and Threeline: #1632) |
 diff --git a/_tests/games/tidewick.mjs b/_tests/games/tidewick.mjs
-index ac07000757..43b1024f74 100644
+index ac07000..43b1024 100644
 --- a/_tests/games/tidewick.mjs
 +++ b/_tests/games/tidewick.mjs
 @@ -8,7 +8,7 @@ const has = t => G(t, () => { const g = __tw.game; return [g.score, g.buttons, g
@@ -62,7 +62,7 @@ index ac07000757..43b1024f74 100644
      { name: 'a bump does nothing to whoever stands on top', file: 'js/game.js', find: 'E.flipEnemy(e, e.x + e.w / 2 < l + 8 ? -1 : 1);\n        this.addScore(C.BUMP_KILL_POINTS, e.x, e.y);', put: '', test: PLANKS },
      { name: 'the glow fells nobody', file: 'js/game.js', find: "if (this.star > 0) { E.flipEnemy(e, Math.sign(e.x - p.x) || 1);", put: 'if (false) {', test: GLOW },
 diff --git a/e63334287a3deaa3/tidewick/js/game.js b/e63334287a3deaa3/tidewick/js/game.js
-index 644698889c..09008d3d4e 100644
+index 6446988..09008d3 100644
 --- a/e63334287a3deaa3/tidewick/js/game.js
 +++ b/e63334287a3deaa3/tidewick/js/game.js
 @@ -251,6 +251,7 @@ export class Game {
@@ -74,7 +74,7 @@ index 644698889c..09008d3d4e 100644
      this.onScore(this.score);
    }
 diff --git a/e63334287a3deaa3/tidewick/js/main.js b/e63334287a3deaa3/tidewick/js/main.js
-index 05d161042c..0679ae10aa 100644
+index 05d1610..0679ae1 100644
 --- a/e63334287a3deaa3/tidewick/js/main.js
 +++ b/e63334287a3deaa3/tidewick/js/main.js
 @@ -152,7 +152,8 @@ function autoPause() {

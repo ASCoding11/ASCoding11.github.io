@@ -1,4 +1,0 @@
-- Starhop (a secret game): a new best, and the shards you picked up, are now kept when you close the page in the middle of a run. Before, only the end screen and Quit saved them.
-- Only what the run changed is written, into the save as it is at that moment, so a tab left open can't undo what another tab has done.
-- **Risky part: this changes how saved progress works.** The saved data keeps the same shape, and old saves work as before.
-- Its row comes off the list of faults in `_docs/site/test-bugs.md`. No What's new line: it's a secret game, so its news would give it away.
