@@ -251,7 +251,7 @@ function sound(time) {
 function dial(time) {
   const el = $('dial'), size = Math.round(el.clientWidth * (devicePixelRatio > 1 ? 3 : 2)); if (el.width !== size) el.width = el.height = size;
   const g = el.getContext('2d'), { mode } = ui, awake = !['asleep', 'offline', 'off'].includes(mode), blocked = performance.now() < ui.shut, talk = ui.speaking || mode === 'enrolling';
-  if (ui.speaking && !calm) ui.level = Math.max(ui.level, 0.45 + 0.3 * Math.sin(time / 130) * Math.sin(time / 47)); // the browser doesn't say how loud its own voice is
+  if (ui.speaking && !calm) ui.level = Math.max(ui.level, ui.loud?.() ?? 0.45 + 0.3 * Math.sin(time / 130) * Math.sin(time / 47)); // the browser doesn't say how loud its own voice is, but the page's voice does
   el.classList.toggle('talking', talk); sound(time); power += (Math.max(ui.level, bars.reduce((x, y) => x + y, 0) / BARS) - power) * 0.25; ui.level *= 0.86; lit += ((awake || ui.speaking ? 1 : 0.7) - lit) * 0.08; filled += ((ui.progress ?? 0) - filled) * 0.08;
   const want = blocked ? COLOR.shut : ui.speaking ? COLOR.jarvis : awake ? COLOR.you : COLOR.rest; for (let i = 0; i < 3; i++) tint[i] += (want[i] - tint[i]) * 0.14;
   const rgb = tint.map(Math.round).join(), color = (a) => `rgba(${rgb},${a})`, white = (a) => `rgba(255,255,255,${a})`, t = calm ? 0 : time / 1000, fast = mode === 'working' ? 3.2 : talk ? 1.5 : awake ? 1 : 0.35;

@@ -62,7 +62,7 @@ export class Ears {
       const context = (this.#context = new AudioContext({ sampleRate: 16000 })); this.#stream = stream; await context.audioWorklet.addModule(new URL('./voice/tap.js', import.meta.url));
       const tap = new AudioWorkletNode(context, 'tap', { numberOfOutputs: 0 }), { port1, port2 } = new MessageChannel(); await this.#start();
       this.#worker.postMessage({ t: 'sound' }, [port1]); tap.port.postMessage(0, [port2]);
-      const source = context.createMediaStreamSource(stream), pitches = (this.#pitches = new AnalyserNode(context, { fftSize: 256, smoothingTimeConstant: 0.6, minDecibels: -80, maxDecibels: -25 })); source.connect(tap); source.connect(pitches); await context.resume();
+      const source = context.createMediaStreamSource(stream), pitches = (this.#pitches = new AnalyserNode(context, { fftSize: 256, smoothingTimeConstant: 0.6, minDecibels: -80, maxDecibels: -25 })); source.connect(tap); source.connect(pitches); await Promise.race([context.resume(), new Promise((ok) => { setTimeout(ok, 1500); })]); if (context.state !== 'running') throw Object.assign(new Error('needs a click'), { code: 'click' }); // it was started without one
     } catch (e) { stream.getTracks().forEach((t) => t.stop()); this.#closeMicrophone(); throw e; }
   }
   #closeMicrophone() { this.#stream?.getTracks().forEach((t) => t.stop()); this.#context?.close(); this.#stream = this.#context = this.#pitches = null; this.talking = false; }
@@ -102,6 +102,10 @@ export class Ears {
       });
       return await then();
     } finally { this.on.line = () => {}; this.#worker?.postMessage({ t: 'enroll', on: false }); this.#closeMicrophone(); }
+  }
+  /** Takes over what another copy learnt about your voice. False if it can't be used here. */
+  adopt({ voice, others, strict }) {
+    if (!current(voice)) return false; this.profile = voice; this.others = Array.isArray(others) ? others : []; this.strict = Number(strict) || 0; here.set('outsiders', this.others.length ? this.others : null); return here.set('voiceprint', voice);
   }
   /** Deletes your voiceprint, and those of the people to keep out. */
   forget() { this.stop(); this.profile = null; this.strict = 0; here.set('voiceprint', null); this.forgetOthers(); }
