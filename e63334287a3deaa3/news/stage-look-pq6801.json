@@ -1,0 +1,27 @@
+{
+  "kind": "feature",
+  "theme": true,
+  "title": "The whole site has a new look",
+  "cover": "A sleek new look",
+  "img": "look-stage.jpg",
+  "tags": [
+    "New look"
+  ],
+  "items": [
+    "Big wide lettering, warm black and large pictures on every page.",
+    "The home page opens on study tools and 3D places, with the games in their own band below.",
+    "The menu floats at the top, and on a phone it's one row you swipe.",
+    "Projects open with their picture first, with the details one tap away.",
+    "Docket, Prompted, Boxed and Hype Cycle Exchange got the same makeover."
+  ],
+  "es": {
+    "The whole site has a new look": "Todo el sitio estrena diseño",
+    "A sleek new look": "Un diseño nuevo y elegante",
+    "New look": "Nuevo diseño",
+    "Big wide lettering, warm black and large pictures on every page.": "Letras grandes y anchas, negro cálido e imágenes grandes en cada página.",
+    "The menu floats at the top, and on a phone it's one row you swipe.": "El menú flota arriba y, en el teléfono, es una sola fila que se desliza.",
+    "Projects open with their picture first, with the details one tap away.": "Los proyectos muestran primero su imagen, con los detalles a un toque.",
+    "Docket, Prompted, Boxed and Hype Cycle Exchange got the same makeover.": "Docket, Prompted, Boxed y Hype Cycle Exchange también se renovaron.",
+    "The home page opens on study tools and 3D places, with the games in their own band below.": "La página de inicio empieza con herramientas de estudio y lugares en 3D, con los juegos en su propia sección más abajo."
+  }
+}

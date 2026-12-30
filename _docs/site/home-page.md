@@ -4,9 +4,9 @@
 
 the home page. **Layout:** the shared top bar; a hero that fills the first screen (the logo and the name in very
 large type, side by side, or the logo above the name on screens up to 860 px wide or taller than they are wide, see
-`logo/`; the line "Engineering, games, productivity & experiments", a "Play games" button that opens the games, the "Install app" button with a line about
-offline use, see `install.js`, and a row of six game pictures) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
-applications, Engineering, Experiments); a Games band, and a slim Outreach band (`.hm-give`, see `outreach/`) above
+`logo/`; the line "Study tools, 3D places, engineering & games", a "Study tools" button (`#learnGo`, to `productivity/`), the "Install app" button with a line about
+offline use, see `install.js`, and a row of six study tools and 3D places) with a live wind tunnel behind it; one sliding tab bar with three panels (Web
+applications, Engineering, Experiments); a Games band with Play games and six games, and a slim Outreach band (`.hm-give`, see `outreach/`) above
 the footer.
 
 **Look (December 2026 redesign):** it loads `site.css` and `pages.css` (see `pages.md`) and adds an inline `<style>`
@@ -99,21 +99,27 @@ so the land moves straight across as it turns; drag it sideways to turn it). Unt
 was a "coming soon" card with a countdown to the new year (in the git history). When a page is added to the site,
 add it to the matching panel here.
 
-**The Play games button** (`#playGames`; changed 26 December 2026): a click opens the Back Room on the page (the phone
-version on a phone), like the Games band's button, but already scrolled down to the game search and types.
+**Learning first** (Arjun, 30 December 2026: the site's main purpose is productivity tools and education). The hero's
+row (`.hero-play`, headed "Learn and explore") is three study tools and three 3D places in turn: Docket, Colosseum,
+Handwriting, Pyramids of Giza, Boxed, Eiffel Tower. Each is a plain link with its page's own preview picture, and "All
+study tools" and "All 3D places" sit beside the heading. The row is on the bottom of the first screen on a computer (the
+wind tunnel stops above it, `--play-h`, which counts the heading's line too) and swipes under the buttons on a phone or
+a tall screen. Everything about games is further down, in the Games band.
+
+**The Play games button** (`#playGames`, in the Games band; it was in the hero until 30 December 2026): a click opens
+the Back Room on the page (the phone version on a phone), already scrolled down to the game search and types.
 `landOnGames()` holds that spot for 8 seconds while the panels above are still arriving, and lets go at the first touch,
 scroll or key. The link itself is still `play/`, for search engines, new tabs, and when the Back Room can't be fetched.
 For its first day the button went to `play/`, a list to read about the games that leaves some of them out.
 
-**The game pictures in the hero** (`.hero-play`; December 2026, so a first visit shows something to play): six games,
+**The six games** (`.gm-play`, in the Games band; they were in the hero until 30 December 2026): six games,
 picked on 25 December 2026 as the most played and the newest. The first four are the most played game of each of the
 four most played types, in the Back Room's own order (Slipstream for Cars, Shell Crackers for Shooters, Updraft for
 Parkour, Chromaflage for Party games; that order comes from the play-time count of 13 November 2026, see
 `back-room-page.md`, so re-pick after a new count). The last two are the newest games in What's new that have a page
 in `play/` and that one person can play straight away, on a phone too (Long Hunt, 21 December, and Blitzline,
 11 December). Until then the row was Slipstream, Shell Crackers, Bed Battles, Smash Dudes, Blitzline and Long Hunt.
-They sit on the bottom of the first screen on a computer (the wind tunnel stops above them, `--play-h`) and a
-row to swipe under the buttons on a phone or a tall screen. A click plays the game right there (`data-play` is its
+They are six across on a computer and a row to swipe on a phone or a tall screen. A click plays the game right there (`data-play` is its
 folder; `openPlay()`, the same as a typed game address), and the link is the game's page in `play/`, for search engines,
 new tabs, and when the Back Room can't be fetched. Pictures are `play/img/<slug>.webp`, about 160 KB for the six (the JPG is the fallback), loaded
 at low priority. To change one, swap its `<a>`: slug, folder, name and type as in `play/games.json`.
@@ -126,15 +132,16 @@ band's button still opens it. Until then the room was only held, from when the s
 the home page with nothing about the invite. An invite or game address pasted while the page is already open only changes
 the part after the `#`, so a `hashchange` listener loads the page again.
 
-**The Games band** (`.br-door`): the heading "Games" and a "Take me to the games →" button (`#brOpen`, a `<button>`
+**The Games band** (`.br-door`): the heading "Games", Play games, the six games and a link to every
+game. A second button, "Take me to the games →", is hidden except at the old `#new` address (`#brOpen`, a `<button>`
 rather than a link, so it isn't a crawlable link to the hidden folder), which opens the Back Room on the page
 without the code, the same way the code does (`reveal()`; on a phone, the phone version); the band hides once the
 Back Room is showing. The code (triple-click the © in the footer) still works too. A share link, the home page
 address followed by `#` and the Back Room's folder name (`ascoding11.com/#e63334287a3deaa3`), opens the Back Room
 there without the code. The folder name isn't written in the home page's markup, and without the link the code is
 still needed. A second link, `ascoding11.com/#new` (made for the old showcase page, and still working), leaves the
-home page as it is but gives the Games band a fuller description and three game pictures (a click on them presses
-the button), and the button then opens the whole Back Room there, with its Party, Online (chat) and Leaderboard
+home page as it is but gives the Games band a fuller description, swaps Play games for `#brOpen` and the six games for
+three pictures (a click on them presses the button), and the button then opens the whole Back Room there, with its Party, Online (chat) and Leaderboard
 panels; this happens on phones too (`reveal(html, dir, true)`), because the phone version has no Online panel. It
 also loads the Back Room's "Tell us" feedback bar (`feedback.js`) at the top of the page straight away; its "Which
 game?" list starts with "The website, not a game" (`game: "site"`) for notes about the rest of the site.

@@ -79,3 +79,5 @@ themes, and leaves out the top bar, buttons and pop-up messages. It is print onl
 (about 630 x 700), so the picture has to be about 1,200 px wide to fill it. That is why `sizes` says 1200px even though
 the card looks half that wide. A Retina screen therefore takes the 1920 px file: Princeton's is
 `explore/princeton/preview-1920.webp` (238 KB), and `preview.jpg` (526 KB) is only the fallback and the link picture.
+
+**Numbers:** don't use `font-variant-numeric:tabular-nums` with Mona Sans: its tabular figures have a slashed zero.

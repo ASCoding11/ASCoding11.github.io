@@ -218,24 +218,35 @@ header.hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;
   .aero-bar .s{display:inline}
 }
 
-/* the row of games along the bottom of the first screen; the wind tunnel stops above it (--play-h) */
-@media (min-width:861px) and (min-aspect-ratio:1/1){header.hero{--play-h:calc(min(1180px,100vw - 48px)/6*.625 + 18px)}.aero{bottom:var(--play-h)}}
+/* the row of study tools and 3D places along the bottom of the first screen; the wind tunnel stops above it (--play-h).
+   .hp-row is also the Games band's row of six games. */
+@media (min-width:861px) and (min-aspect-ratio:1/1){header.hero{--play-h:calc(min(1180px,100vw - 48px)/6*.625 + 66px)}.aero{bottom:var(--play-h)}}
 .hero-play{position:relative;z-index:1;order:1;padding-bottom:18px;box-sizing:border-box}
+.hp-top{display:flex;align-items:center;gap:4px;height:44px;margin-bottom:4px}
+.hp-head{margin:0 auto 0 0;font:expanded 650 19px/1.2 var(--head);letter-spacing:-.025em;color:var(--ink)}
+.hp-all{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;font:600 14.5px/1 var(--body);color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:color .16s}
+.hp-all:last-child{margin-right:-14px}
+@media (hover:hover) and (pointer:fine){.hp-all:hover{color:var(--ink)}}
+.hp-all:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .hp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .hp-row a{position:relative;display:block;border-radius:18px;overflow:hidden;background:var(--panel);aspect-ratio:8/5;transition:transform .2s var(--ease)}
 @media (hover:hover) and (pointer:fine){.hp-row a:hover{transform:translateY(-4px)}}
 .hp-row a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .hp-row a[aria-busy]{opacity:.6}
 .hp-row img{display:block;width:100%;height:100%;object-fit:cover}
-.hp-row span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:30px 12px 10px;font:650 14px/1.2 var(--body);color:#fff;background:linear-gradient(transparent,rgba(4,5,7,.86))}
-.hp-row b{font-weight:600}.hp-row i{font:500 12px/1.2 var(--body);color:rgba(255,255,255,.8)}
+.hp-row span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:last baseline;gap:8px;padding:30px 12px 10px;font:650 14px/1.2 var(--body);color:#fff;background:linear-gradient(transparent,rgba(4,5,7,.86))}
+.hp-row b{font-weight:600}.hp-row i{white-space:nowrap;font:500 12px/1.2 var(--body);color:rgba(255,255,255,.8)}
 @media (max-width:1100px){.hp-row i{display:none}}
 @media (min-width:861px) and (max-height:720px){.aero-bar > i,.aero-bar > span{display:none}}   /* no room for the caption beside the shapes */
 @media (max-width:860px),(max-aspect-ratio:1/1){
   .hero-play{order:0;margin:22px calc(50% - 50vw) 0;padding:0}
+  .hp-top{flex-wrap:wrap;height:auto;margin:0;padding:0 max(16px,calc(50vw - 50%))}
+  .hp-head{flex:1 0 100%}
+  .hp-all{padding:0 18px 0 0}.hp-all:last-child{margin:0}
   .hp-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px max(16px,calc(50vw - 50%));scroll-padding:0 16px}
   .hp-row::-webkit-scrollbar{display:none}
-  .hp-row a{flex:0 0 min(42vw,220px);scroll-snap-align:start}
+  .hp-row a{flex:0 0 min(60vw,260px);scroll-snap-align:start}
+  .gm-play .hp-row a{flex-basis:min(42vw,220px)}
 }
 
 
@@ -397,6 +408,11 @@ section#work{padding-top:clamp(56px,8vh,104px)}
 .br-door h2{font:expanded 760 clamp(56px,10vw,128px)/.9 var(--head);letter-spacing:-.05em;margin:0 0 0 -.04em}
 .br-door p{margin:16px 0 0;max-width:31.2em;color:var(--ink);font-size:17px}
 .br-door .hm-btn{min-height:58px;padding:0 30px;font-size:16.5px}
+.br-door .hm-btn[hidden]{display:none}
+/* the six games to try: the same pictures as the hero's row; on phones they run to the band's edges to be swiped */
+.gm-play{flex:1 1 100%;min-width:0;margin-top:8px}
+@media (max-width:860px),(max-aspect-ratio:1/1){.gm-play{--in:clamp(28px,5vw,68px);margin:4px calc(-1*var(--in)) 0}.gm-play .hp-row{padding:3px var(--in);scroll-padding:0 var(--in)}}
+.br-door:has(.br-art) .gm-play{display:none}   /* #new shows its own three pictures instead */
 /* #new (the old showcase page's link) adds three game pictures to the band (script at the bottom) */
 .br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 .br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:18px}
@@ -456,27 +472,30 @@ body:not(:has(.hero)) .hm-film{display:none}
   <header class="hero">
     <div class="hero-copy">
       <h1 class="hero-title"><span class="hero-logo" aria-hidden="true"></span>ASCoding</h1>
-      <!-- "experiments" is the name for the other sites that are on the way; change the word here and in the third tab. -->
-      <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
+      <!-- What the site is for, in the order the page shows it: the learning side first, then engineering and the games. -->
+      <p class="hero-sub"><b>Study tools</b>, <b>3D places</b>, <b>engineering</b> &amp; <b>games</b>.</p>
       <div class="hero-app">
-        <!-- A click opens the Back Room here, down at its games (the last script); the link itself goes to the public Games
-             pages, for search engines, new tabs and when the Back Room can't be fetched. -->
-        <a class="hm-btn go" id="playGames" href="/play/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Play games</a>
+        <!-- The hero leads with the study tools: this goes to Productivity. Play games is in the Games band further down. -->
+        <a class="hm-btn go" id="learnGo" href="productivity/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>Study tools</a>
         <button type="button" class="hm-btn" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
     </div>
-    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
-         then the two newest games that one person can play straight away. A click plays the game right here (the last
-         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
-    <nav class="hero-play" aria-label="Games to try">
+    <!-- Six places to start: three study tools and three of the 3D places, in turn. Plain links to their own pages. The
+         pictures are each page's own preview (WebP copies, the preview.jpg for old browsers). The six games to try are
+         in the Games band further down. -->
+    <nav class="hero-play" aria-label="Tools and places to try">
+      <div class="hp-top">
+        <p class="hp-head" aria-hidden="true">Learn and explore</p>
+        <a class="hp-all" href="productivity/">All study tools <span aria-hidden="true">→</span></a><a class="hp-all" href="explore/">All 3D places <span aria-hidden="true">→</span></a>
+      </div>
       <div class="hp-row">
-        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
-        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
-        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i></span></a>
-        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i></span></a>
-        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i></span></a>
-        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i></span></a>
+        <a href="docket/"><picture><source type="image/webp" srcset="docket/preview-1280.webp 1280w" sizes="(max-width:860px) 62vw, (max-aspect-ratio:1/1) 300px, 190px"><img src="docket/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Docket</b><i>Planner</i></span></a>
+        <a href="explore/colosseum/"><picture><source type="image/webp" srcset="explore/colosseum/preview-640.webp 640w, explore/colosseum/preview-1280.webp 1280w" sizes="(max-width:860px) 62vw, (max-aspect-ratio:1/1) 300px, 190px"><img src="explore/colosseum/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Colosseum</b><i>3D place</i></span></a>
+        <a href="handwriting/"><picture><source type="image/webp" srcset="handwriting/preview-1280.webp 1280w" sizes="(max-width:860px) 62vw, (max-aspect-ratio:1/1) 300px, 190px"><img src="handwriting/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Handwriting</b><i>Writing</i></span></a>
+        <a href="explore/giza/"><picture><source type="image/webp" srcset="explore/giza/preview-640.webp 640w, explore/giza/preview-1280.webp 1280w" sizes="(max-width:860px) 62vw, (max-aspect-ratio:1/1) 300px, 190px"><img src="explore/giza/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Pyramids of Giza</b><i>3D place</i></span></a>
+        <a href="boxed/"><picture><source type="image/webp" srcset="boxed/preview-1280.webp 1280w" sizes="(max-width:860px) 62vw, (max-aspect-ratio:1/1) 300px, 190px"><img src="boxed/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Boxed</b><i>Math</i></span></a>
+        <a href="explore/eiffel-tower/"><picture><source type="image/webp" srcset="explore/eiffel-tower/preview-640.webp 640w, explore/eiffel-tower/preview-1280.webp 1280w" sizes="(max-width:860px) 62vw, (max-aspect-ratio:1/1) 300px, 190px"><img src="explore/eiffel-tower/preview.jpg" width="1920" height="1200" alt="" fetchpriority="low"></picture><span><b>Eiffel Tower</b><i>3D place</i></span></a>
       </div>
     </nav>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
@@ -611,16 +630,33 @@ body:not(:has(.hero)) .hm-film{display:none}
     </div>
   </section>
 
-  <!-- The games, at the bottom. The button opens the Back Room here without the code (the last script below), like the
-       code does; the code (triple-click the © in the footer) still works too. It is a button, not a link, on purpose:
-       the Back Room's address is never written in this page's markup. The "browse all games" link goes to the public
-       Games pages (play/), which link to each game's typed address, not the Back Room folder. -->
+  <!-- The games, below the learning side: the Play games button, six games to try and the "browse every game" link,
+       which goes to the public Games pages (play/). The code (triple-click the © in the footer) still works too. The
+       Back Room's address is never written in this page's markup. reveal() hides this band when the Back Room opens,
+       so keep everything about games inside it. -->
   <div class="br-door">
     <div>
       <h2>Games</h2>
-      <p>Looking for the games? They're through here. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
+      <p>Time for a break? Tap a game to play it right here. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
     </div>
-    <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
+    <!-- A click opens the Back Room here, down at its games (the last script); the link itself goes to the public Games
+         pages, for search engines, new tabs and when the Back Room can't be fetched. The second button is hidden: it is
+         the one the old #new address uses, which opens the whole Back Room (the last script shows it then). -->
+    <a class="hm-btn go" id="playGames" href="/play/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Play games</a>
+    <button type="button" class="hm-btn go" id="brOpen" hidden>Take me to the games <span class="arr" aria-hidden="true">→</span></button>
+    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
+         then the two newest games that one person can play straight away. A click plays the game right here (the last
+         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
+    <nav class="gm-play" aria-label="Games to try">
+      <div class="hp-row">
+        <a href="/play/slipstream/" data-play="slipstream"><picture><source type="image/webp" srcset="/play/img/slipstream.webp"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Slipstream</b><i>Racing</i></span></a>
+        <a href="/play/shell-crackers/" data-play="shell-crackers"><picture><source type="image/webp" srcset="/play/img/shell-crackers.webp"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Shell Crackers</b><i>Shooter</i></span></a>
+        <a href="/play/updraft/" data-play="updraft"><picture><source type="image/webp" srcset="/play/img/updraft.webp"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Updraft</b><i>Obby</i></span></a>
+        <a href="/play/chromaflage/" data-play="chromaflage"><picture><source type="image/webp" srcset="/play/img/chromaflage.webp"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Chromaflage</b><i>Party</i></span></a>
+        <a href="/play/long-hunt/" data-play="longhunt"><picture><source type="image/webp" srcset="/play/img/long-hunt.webp"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Long Hunt</b><i>Shooter</i></span></a>
+        <a href="/play/blitzline/" data-play="blitzline"><picture><source type="image/webp" srcset="/play/img/blitzline.webp"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"></picture><span><b>Blitzline</b><i>Sports</i></span></a>
+      </div>
+    </nav>
   </div>
 
   <!-- The trailer (the intro film), small on purpose. Pressing it plays the film right here (the script in the <head>
@@ -1518,6 +1554,8 @@ body:not(:has(.hero)) .hm-film{display:none}
     var door=document.querySelector('.br-door');
     if(door){
       var BR='/e63334287a3deaa3/',dp=door.querySelector('p'),art=document.createElement('div');
+      var pg=document.getElementById('playGames'),bo=document.getElementById('brOpen');
+      if(pg)pg.hidden=true;if(bo)bo.hidden=false;
       if(dp)dp.textContent='Original browser games for a computer or a phone, most of them multiplayer. Make a party with friends, see who else is online, chat, send invites, and climb the leaderboards.';
       art.className='br-art';art.setAttribute('aria-hidden','true');art.style.cursor='pointer';
       art.innerHTML=['rumble-karts','shell-crackers','slipstream'].map(function(g){return '<img src="'+BR+'m/thumbs/'+g+'.jpg" alt="" loading="lazy">'}).join('');
@@ -1574,7 +1612,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     }).catch(function(){if(failed&&!shown)failed()});
   }
   if(play)openPlay(play);
-  // The game pictures in the hero play their game here, the same way. If that can't load, the link opens as usual.
+  // The game pictures in the Games band play their game here, the same way. If that can't load, the link opens as usual.
   document.querySelectorAll('.hp-row a[data-play]').forEach(function(a){
     a.addEventListener('click',function(e){
       if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -1584,7 +1622,7 @@ body:not(:has(.hero)) .hm-film{display:none}
       openPlay(a.getAttribute('data-play'),function(){location.href=a.href});
     });
   });
-  // The hero's "Play games" button opens the Back Room here too, right at the games: its search box and game types sit a
+  // The band's "Play games" button opens the Back Room here too, right at the games: its search box and game types sit a
   // few screens down, under What's new, Party and Online. If it can't be fetched, the link opens the Games pages as usual.
   var playBtn=document.getElementById('playGames');
   if(playBtn)playBtn.addEventListener('click',function(e){
@@ -1651,8 +1689,8 @@ body:not(:has(.hero)) .hm-film{display:none}
   window.addEventListener('hashchange',function(){
     if(!ov&&(/^#play=[a-z0-9-]{1,40}$/.test(location.hash)||/^#[a-z0-9-]{1,20}$/.test(location.hash)))location.reload();
   });
-  // The button in the Games band above the footer opens the hidden page without the code (on a phone, the phone
-  // version; with #new, the whole page on a phone too).
+  // The band's second button, which only the #new address shows, opens the hidden page without the code (the whole
+  // page on a phone too).
   var brBtn=document.getElementById('brOpen');
   if(brBtn)brBtn.addEventListener('click',function(){
     if(shown)return;

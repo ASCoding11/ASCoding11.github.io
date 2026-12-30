@@ -30,11 +30,11 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
 .card{background:var(--card);border-radius:24px;padding:22px;min-width:0}
 .full{margin-top:12px}
 .kpi .label{color:var(--muted);font-size:13px}
-.kpi .value{font-size:30px;font-weight:700;font-stretch:118%;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .value{font-size:30px;font-weight:700;font-stretch:118%;letter-spacing:-.03em;margin-top:4px}
 .kpi .sub{color:var(--muted);font-size:12px;margin-top:2px}
 h2{font-size:16px;margin:0 0 4px;font-weight:700;font-stretch:115%;letter-spacing:-.02em}
 .hint{color:var(--muted);font-size:12px;margin:0 0 12px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);font-weight:500;font-size:12px}
 .num{text-align:right}
@@ -57,7 +57,7 @@ details.game>summary::-webkit-details-marker{display:none}
 details.game .nm{font-weight:650;font-size:15px;display:flex;align-items:center;gap:8px}
 details.game .nm::before{content:'\25B8';color:var(--muted);display:inline-block;transition:transform .15s}
 details.game[open] .nm::before{transform:rotate(90deg)}
-details.game .qs{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+details.game .qs{color:var(--muted);font-size:12.5px}
 details.game .inner{padding:2px 14px 14px}
 details.game .kpis{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
 details.game .kpi .value{font-size:20px}
@@ -85,8 +85,8 @@ tr.vrow:hover td{background:rgba(var(--cell),.07)}
 .sess .sh span{color:var(--muted);font-weight:400;font-size:12.5px}
 .steps{list-style:none;margin:6px 0 0;padding:0}
 .steps li{display:grid;grid-template-columns:62px 1fr auto;gap:10px;padding:4px 0;font-size:13px;align-items:baseline}
-.steps .t{color:var(--muted);font-variant-numeric:tabular-nums}
-.steps .d{font-variant-numeric:tabular-nums}
+.steps .t{color:var(--muted)}
+.steps .d{}
 </style>
 </head>
 <body>
