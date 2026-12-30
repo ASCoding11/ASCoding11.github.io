@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.8', title: 'Rimshot: your best Shootout is kept when you leave early', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Pass your best Shootout score and it is saved with that basket, even if you go to the menu, restart or close the page before the minute is up.']},
     {date: '2026-12-30', version: '2.254.7', title: 'Spire: your first finish of the sky obby pays in full', kind: 'fix',
      tags: ['Spire'], items: [
       'Reach the summit of the obby for the first time and you get the full prize: 100 coins and 300 XP. It was paying 10 and 40.',
