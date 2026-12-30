@@ -1,57 +1,61 @@
 // The 3D bench: parts, camera, view commands, labels and the dial. Shared by the Mac window and the browser version.
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/addons/OrbitControls.js';
-import { RoomEnvironment } from './vendor/addons/RoomEnvironment.js';
 import { toCreasedNormals } from './vendor/addons/BufferGeometryUtils.js';
 import Manifold from './vendor/manifold.js';
 import { buildSolid, measure, material, explodeOffsets, stl } from './geometry.js';
 
 export const $ = (id) => document.getElementById(id);
 /** What the page around the bench sets: `built` hears about each finished part, and the rest drive the dial. Optional: `bands()` gives the
-    pitches the microphone hears (0 to 255 each), `speaking` is true while Jarvis talks, `progress` (0 to 1) draws the outer arc. */
+    pitches the microphone hears (0 to 255 each), `speaking` is true while Jarvis talks, `progress` (0 to 1) draws the outer arc,
+    `frame(dt)` runs before each picture, and `away` is true while something else covers the bench. */
 export const ui = { built() {}, busy: false, welcome: false, mode: 'offline', level: 0, shut: 0, hasMic: false };
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
 // ---------- stage ----------
 const renderer = new THREE.WebGLRenderer({ canvas: $('bench'), antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-const stage = new THREE.Scene(); stage.background = new THREE.Color('#0a2352');
-stage.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; stage.environmentIntensity = 0.75;
+renderer.toneMapping = THREE.NeutralToneMapping;
+const stage = new THREE.Scene();
+{ // behind everything: a pool of blue light that falls off into the dark
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), f = g.createRadialGradient(256, 250, 0, 256, 256, 370); f.addColorStop(0, '#0f3474'); f.addColorStop(0.45, '#081f4c'); f.addColorStop(1, '#030d24'); g.fillStyle = f; g.fillRect(0, 0, 512, 512); stage.background = new THREE.CanvasTexture(c); stage.background.colorSpace = THREE.SRGBColorSpace;
+}
+{ // what the metal reflects: a dark photo studio with long lamps, so edges catch thin bright lines
+  const room = new THREE.Scene(), put = (w, h, at, color, power) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), side: THREE.DoubleSide })); m.position.set(...at); m.lookAt(0, 0, 0); room.add(m); };
+  const walls = new THREE.SphereGeometry(9, 32, 24), from = ['#0d2350', '#2b3548', '#8795ad', '#eef3fb'].map((c) => new THREE.Color(c)), c = new THREE.Color(); walls.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: walls.attributes.position.count }, (_, i) => { const h = Math.min(2.999, (walls.attributes.position.getZ(i) / 9 + 1) * 1.5), k = Math.floor(h); return c.copy(from[k]).lerp(from[k + 1], h - k).toArray(); }).flat(), 3)); room.add(new THREE.Mesh(walls, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }))); // darker towards the floor
+  put(7, 3, [0, -1, 6], '#ffffff', 5); put(1, 9, [-6, -2, 1.5], '#eaf3ff', 9); put(1.4, 8, [5, 4, 1], '#a9d6ff', 8); put(8, 1, [1, -6, -1.5], '#9fbfff', 2); put(12, 12, [0, 0, -6], '#0e3f94', 0.9);
+  stage.environment = new THREE.PMREMGenerator(renderer).fromScene(room, 0.02).texture; stage.environmentIntensity = 1.15;
+}
 export const camera = new THREE.PerspectiveCamera(36, 1, 1, 10000); camera.up.set(0, 0, 1);
 const controls = new OrbitControls(camera, $('bench')); controls.enableDamping = true; controls.dampingFactor = 0.12;
 controls.addEventListener('start', () => { fly = null; });
-const sun = new THREE.DirectionalLight('#fff7ea', 2.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.6;
+const sun = new THREE.DirectionalLight('#f4f8ff', 1.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.6;
 stage.add(sun, sun.target);
 const model = new THREE.Group(); stage.add(model);
 
-// The sheet of blueprint paper: its grid and rulers show real millimetres.
+// The floor: a fine blueprint grid in real millimetres that fades into the dark.
 const matCanvas = document.createElement('canvas'); matCanvas.width = matCanvas.height = 2048;
 const matTexture = new THREE.CanvasTexture(matCanvas); matTexture.colorSpace = THREE.SRGBColorSpace; matTexture.anisotropy = 8;
-const mat = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: matTexture, color: '#98a3b8', envMapIntensity: 0.45, roughness: 0.95, transparent: true })); mat.receiveShadow = true; stage.add(mat);
+const mat = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: matTexture, color: '#b9c4d8', envMapIntensity: 0.35, roughness: 0.9, transparent: true })); mat.receiveShadow = true; stage.add(mat);
+export const world = { stage, model, controls, paper: mat }; // for what else the page puts in the scene
 let matStep = 0;
 function printMat(step) {
   if (step === matStep) return; matStep = step;
-  const g = matCanvas.getContext('2d'), W = 2048, edge = 74, cells = 20, c = (W - 2 * edge) / cells;
-  g.clearRect(0, 0, W, W); g.fillStyle = '#1b56b4'; g.fillRect(4, 4, W - 8, W - 8);
-  g.strokeStyle = g.fillStyle = '#eaf2ff'; g.globalAlpha = 0.75; g.lineWidth = 3; g.strokeRect(12, 12, W - 24, W - 24); g.lineWidth = 5; g.strokeRect(edge, edge, W - 2 * edge, W - 2 * edge); // the drawing's double border
-  for (const x of [edge, W - edge]) for (const y of [edge, W - edge]) { g.lineWidth = 3; g.beginPath(); g.arc(x, y, 17, 0, 7); g.moveTo(x - 30, y); g.lineTo(x + 30, y); g.moveTo(x, y - 30); g.lineTo(x, y + 30); g.stroke(); } // and its corner marks
+  const g = matCanvas.getContext('2d'), W = 2048, edge = 24, cells = 20, c = (W - 2 * edge) / cells, mid = W / 2, fade = (stops) => { const f = g.createRadialGradient(mid, mid, 0, mid, mid, mid); for (const [at, a] of stops) f.addColorStop(at, `rgba(0,0,0,${a})`); return f; };
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, W); g.fillStyle = '#0d3b8c'; g.fillRect(0, 0, W, W); g.strokeStyle = g.fillStyle = '#cfe6ff';
   for (let i = 0; i <= cells * 5; i++) {
-    const p = edge + (i * c) / 5, major = i % 25 === 0, cell = i % 5 === 0;
-    g.globalAlpha = major ? 0.62 : cell ? 0.34 : 0.13; g.lineWidth = major ? 3 : 1.6;
-    g.beginPath(); g.moveTo(p, edge); g.lineTo(p, W - edge); g.moveTo(edge, p); g.lineTo(W - edge, p); g.stroke();
+    const p = edge + (i * c) / 5, axis = i === cells * 2.5, cell = i % 5 === 0;
+    g.globalAlpha = axis ? 0.75 : cell ? 0.3 : 0.1; g.lineWidth = axis ? 2 : 1.2; g.beginPath(); g.moveTo(p, 0); g.lineTo(p, W); g.moveTo(0, p); g.lineTo(W, p); g.stroke();
   }
-  g.globalAlpha = 0.85; g.font = '500 29px Jost, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let i = 2; i < cells; i += 2) {
-    const label = String(+((i - cells / 2) * step).toFixed(2)), p = edge + i * c;
-    g.fillText(label, p, W - edge / 2); g.fillText(label, edge / 2, W - p);
-  }
-  g.fillText('mm', W - edge - c, W - edge / 2);
+  g.globalAlpha = 0.9; g.lineWidth = 1.6; for (let x = 0; x <= cells; x += 5) for (let y = 0; y <= cells; y += 5) { const u = edge + x * c, v = edge + y * c; g.beginPath(); g.moveTo(u - 12, v); g.lineTo(u + 12, v); g.moveTo(u, v - 12); g.lineTo(u, v + 12); g.stroke(); }
+  g.globalAlpha = 0.8; g.font = '400 19px Mona, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'top';
+  for (let i = 2; i < cells; i += 2) { const v = (i - cells / 2) * step; if (!v) continue; const label = `${+v.toFixed(2)}${i === cells - 2 ? ' mm' : ''}`, p = edge + i * c; g.fillText(label, p + 7, mid + 7); g.fillText(label, mid + 7, W - p + 7); }
+  g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1; g.fillStyle = fade([[0, 1], [0.35, 0.92], [0.7, 0.4], [1, 0]]); g.fillRect(0, 0, W, W);
   matTexture.needsUpdate = true; mat.scale.setScalar(((W * step) / c));
 }
-document.fonts.load('500 29px Jost').finally(() => { const s = matStep; matStep = 0; printMat(s || 10); });
+document.fonts.load('400 19px Mona').finally(() => { const s = matStep; matStep = 0; printMat(s || 10); });
 
 // ---------- the parts ----------
 let M; // the geometry engine
@@ -77,8 +81,8 @@ function paint(item) {
   const look = material(item.part.material), ghost = view.xray.has(item.part.id), o = ghost ? 0.2 : look.opacity || 1, mm = item.mesh.material;
   mm.color.set(item.part.color || look.color); mm.metalness = item.part.color ? Math.min(look.metal, 0.35) : look.metal; mm.roughness = look.rough;
   if (mm.transparent !== o < 1) { mm.transparent = o < 1; mm.needsUpdate = true; }
-  mm.opacity = o; mm.depthWrite = o === 1; item.mesh.castShadow = o === 1; item.lines.visible = view.edges; item.lines.material.opacity = ghost ? 0.7 : 0.4;
-  item.lines.material.color.set(ghost ? '#dce9ff' : '#08183a');
+  mm.opacity = o; mm.depthWrite = o === 1; item.mesh.castShadow = o === 1; item.lines.visible = view.edges; item.lines.material.opacity = ghost ? 0.8 : 0.45;
+  item.lines.material.color.set(ghost ? '#dcefff' : '#a9d4ff');
   item.mesh.visible = !view.hidden.has(item.part.id) && (!view.isolated || view.isolated.has(item.part.id));
 }
 export function addPart(part, { fresh = true, n } = {}) {
@@ -213,7 +217,7 @@ function annotate() {
       side.sort((a, b) => a.at[1] - b.at[1]); const gap = Math.min(30, (H - 100 - foot) / Math.max(1, side.length)); let y = small ? 130 : 100;
       const ys = side.map((t) => (y = Math.max(y, t.at[1] - 10) + gap) - gap), over = Math.max(0, (ys.at(-1) || 0) - (H - foot));
       side.forEach((t, k) => {
-        const ty = ys[k] - over, g = el('g', {}), name = t.i.part.name, way = right ? -1 : 1, from = x + way * (small ? name.length * 7.6 + 6 : 6), bend = from + way * 16;
+        const ty = ys[k] - over, g = el('g', {}), name = t.i.part.name, way = right ? -1 : 1, from = x + way * (small ? name.length * 7 + 6 : 6), bend = from + way * 16;
         g.append(el('path', { d: `M${t.at[0]} ${t.at[1]}L${bend} ${ty}H${from}` }), el('circle', { cx: t.at[0], cy: t.at[1], r: 2.6 }), el('text', { x, y: ty + 4.5, 'text-anchor': !!right !== small ? 'start' : 'end' }, name)); out.push(g);
       });
     });
@@ -234,13 +238,13 @@ function annotate() {
 // ---------- voice dial ----------
 export const UNSURE = 'I’m not sure that was you, so I didn’t do it.';
 export const STATES = { asleep: 'Say “Jarvis”', awake: 'Listening', working: 'Working', confirm: 'Waiting for your yes', enrolling: 'Listening', typing: 'Ready', offline: 'Jarvis isn’t running' };
-const COLOR = { you: [255, 154, 74], jarvis: [140, 236, 255], rest: [185, 211, 255], shut: [157, 178, 214] }, BARS = 64, TURN = Math.PI * 2;
+const COLOR = { you: [255, 184, 92], jarvis: [150, 226, 255], rest: [160, 196, 245], shut: [120, 145, 190] }, BARS = 96, TURN = Math.PI * 2;
 const bars = new Float32Array(BARS), tint = [...COLOR.rest]; let power = 0, lit = 0, filled = 0, spin = 0;
 /** What each bar around the core should be: the real pitches of your voice if the page can hear them, or else made up from how loud it is. */
 function sound(time) {
   const real = ui.speaking ? null : ui.bands?.(), half = BARS / 2;
   for (let i = 0; i < half; i++) {
-    const made = ui.level * (0.35 + 0.65 * Math.abs(Math.sin(i * 0.9 + time / 90) * Math.sin(i * 0.37 - time / 210))), v = real ? (real[2 + Math.floor((i / half) ** 1.4 * 90)] / 255) ** 1.6 : made;
+    const made = (calm ? 0 : 0.05 + 0.04 * Math.sin(i * 0.55 + time / 700) * Math.sin(i * 0.21 - time / 1100)) + ui.level * (0.35 + 0.65 * Math.abs(Math.sin(i * 0.9 + time / 90) * Math.sin(i * 0.37 - time / 210))), v = real ? (real[2 + Math.floor((i / half) ** 1.4 * 90)] / 255) ** 1.6 + 0.04 : made;
     for (const k of [i, BARS - 1 - i]) bars[k] += (v - bars[k]) * (v > bars[k] ? 0.55 : 0.16); // jumps up, falls slowly; the same on both sides
   }
 }
@@ -254,20 +258,17 @@ function dial(time) {
   const ring = (r, from, to, width, style) => { g.beginPath(); g.arc(0, 0, r, from, to); g.lineWidth = width; g.strokeStyle = style; g.stroke(); };
   spin += calm ? 0 : fast * 0.012; g.setTransform(size / 200, 0, 0, size / 200, size / 2, size / 2); g.clearRect(-100, -100, 200, 200); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
 
-  const glow = g.createRadialGradient(0, 0, 4, 0, 0, 96); glow.addColorStop(0, color((0.26 + power * 0.4) * lit)); glow.addColorStop(0.55, color(0.07 * lit)); glow.addColorStop(1, color(0)); g.fillStyle = glow; g.fillRect(-100, -100, 200, 200);
-  // outside: a fine scale, and arcs turning opposite ways. While you read the lines, the outermost arc shows how far you are.
-  for (let i = 0; i < 90; i++) { const a = (i / 90) * TURN - spin * 0.4, r = i % 15 ? 86 : 83; g.beginPath(); g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a) * 89, Math.sin(a) * 89); g.lineWidth = i % 15 ? 0.8 : 1.8; g.strokeStyle = color((i % 15 ? 0.4 : 0.9) * lit); g.stroke(); }
-  if (ui.progress != null) { ring(95, 0, TURN, 1.6, color(0.2)); if (filled > 0.004) { ring(95, -TURN / 4, -TURN / 4 + filled * TURN, 6, color(0.25)); ring(95, -TURN / 4, -TURN / 4 + filled * TURN, 2.4, white(0.9)); } }
-  for (const [r, start, length, way, width] of [[78, 0, 1.5, 1, 2.6], [78, 2.5, 0.5, 1, 2.6], [78, 3.9, 1.1, 1, 2.6], [73, 1, 2.2, -1.6, 1], [73, 4.2, 0.9, -1.6, 1]]) { const a = start + spin * way; ring(r, a, a + length, width * 2.6, color(0.12 * lit)); ring(r, a, a + length, width, color(0.85 * lit)); }
-  // the voice: bars, and a loop of light running through their tips
-  const tip = (i, by) => { const a = ((i + 0.5) / BARS) * TURN - TURN / 4, r = 41 + bars[i % BARS] * by; return [Math.cos(a) * r, Math.sin(a) * r, a]; };
-  for (let i = 0; i < BARS; i++) { const [x, y, a] = tip(i, 27); g.beginPath(); g.moveTo(Math.cos(a) * 41, Math.sin(a) * 41); g.lineTo(x, y); g.lineWidth = 1.9; g.strokeStyle = color((0.35 + bars[i] * 0.65) * lit); g.stroke(); }
-  for (const [by, width, style] of [[29, 5, color(0.16 * lit)], [29, 1.2, white(0.75 * lit)], [-13, 1, color(0.6 * lit)]]) {
-    g.beginPath(); for (let i = 0; i <= BARS; i++) { const [x, y] = tip(i, by), [u, v] = tip(i + 1, by); if (!i) g.moveTo((x + u) / 2, (y + v) / 2); else g.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); } g.lineWidth = width; g.strokeStyle = style; g.stroke();
+  const glow = g.createRadialGradient(0, 0, 0, 0, 0, 96); glow.addColorStop(0, color((0.1 + power * 0.3) * lit)); glow.addColorStop(1, color(0)); g.fillStyle = glow; g.fillRect(-100, -100, 200, 200);
+  // a hairline scale with one light going round it. While you read the lines, the arc shows how far you are.
+  for (let i = 0; i < 120; i++) { const a = (i / 120) * TURN, r = i % 30 ? 86 : 82; g.beginPath(); g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a) * 89, Math.sin(a) * 89); g.lineWidth = 0.7; g.strokeStyle = color((i % 30 ? 0.35 : 0.9) * lit); g.stroke(); }
+  if (ui.progress != null) { ring(95, 0, TURN, 0.7, color(0.3)); if (filled > 0.004) ring(95, -TURN / 4, -TURN / 4 + filled * TURN, 1.8, white(0.95)); }
+  for (let i = 0; i < 24; i++) ring(78, spin + i * 0.05, spin + (i + 1) * 0.05, 1.1, color((i / 24) ** 2 * lit)); ring(78, 0, TURN, 0.6, color(0.2 * lit));
+  // the voice: three fine lines that swell with each pitch
+  const tip = (i, by, turn) => { const a = ((i + 0.5) / BARS) * TURN - TURN / 4 + turn, r = 46 + bars[i % BARS] * by; return [Math.cos(a) * r, Math.sin(a) * r]; };
+  for (const [by, turn, width, style] of [[30, 0, 1.3, white(0.9 * lit)], [21, spin * 0.25, 0.9, color(0.7 * lit)], [-24, -spin * 0.25, 0.9, color(0.45 * lit)]]) {
+    g.beginPath(); for (let i = 0; i <= BARS; i++) { const [x, y] = tip(i, by, turn), [u, v] = tip(i + 1, by, turn); if (!i) g.moveTo((x + u) / 2, (y + v) / 2); else g.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); } g.lineWidth = width; g.strokeStyle = style; g.stroke();
   }
-  // two rings orbiting the core, tilted in space, each carrying a point of light
-  for (const [i, tilt] of [[0, 0.5], [1, -0.9]]) { const flat = 0.22 + 0.72 * Math.abs(Math.sin(t * 0.5 * (i ? 0.8 : 1) + i * 1.4 + 0.6)), a = spin * (i ? -2.6 : 2.1), r = 30; g.save(); g.rotate(tilt + spin * 0.3); g.beginPath(); g.ellipse(0, 0, r, r * flat, 0, 0, TURN); g.lineWidth = 1.1; g.strokeStyle = color(0.6 * lit); g.stroke(); g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r * flat, 2.3, 0, TURN); g.fillStyle = white(0.95 * lit); g.fill(); g.restore(); }
-  const heart = 9 + power * 13 + (calm ? 0 : Math.sin(t * 2) * 0.7), core = g.createRadialGradient(0, 0, 0, 0, 0, heart * 1.7); core.addColorStop(0, white(lit)); core.addColorStop(0.35, color(0.95 * lit)); core.addColorStop(1, color(0)); g.fillStyle = core; g.beginPath(); g.arc(0, 0, heart * 1.7, 0, TURN); g.fill();
+  const heart = 2.6 + power * 9 + (calm ? 0 : Math.sin(t * 2) * 0.3); g.fillStyle = white(0.95 * lit); g.beginPath(); g.arc(0, 0, heart, 0, TURN); g.fill(); ring(0.1 + heart * 3.4, 0, TURN, 0.8, color(0.5 * lit));
 }
 let stateNote = '', noteUntil = 0;
 export function showState() { $('state').textContent = performance.now() < noteUntil ? stateNote : STATES[!ui.hasMic && (ui.mode === 'asleep' || ui.mode === 'awake') ? 'typing' : ui.mode] || ''; }
@@ -299,9 +300,11 @@ $('bench').addEventListener('dblclick', (e) => {
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 camera.position.copy(ISO).setLength(420); printMat(10);
-let last = performance.now(), floor = 0;
+let last = performance.now(), floor = 0, slow = 0, sharp = Math.min(devicePixelRatio, 2);
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const took = now - last, dt = Math.min(0.05, took / 1000); last = now;
+  if (took < 1000) slow = Math.max(0, slow + (took > 42 ? 1 : -2)); if (slow > 24 && sharp > 0.6) { slow = 0; sharp *= 0.75; renderer.setPixelRatio(sharp); } // a slow computer gets a slightly softer picture that keeps moving
+  if (ui.away) { dial(now); requestAnimationFrame(frame); return; }
   for (const i of bench.values()) i.mesh.position.lerp(i.goal, calm ? 1 : 1 - Math.exp(-dt * 6));
   step(dt);
   if (view.spin && !fly) camera.position.sub(controls.target).applyAxisAngle(new THREE.Vector3(0, 0, 1), dt * 0.5 * view.spin).add(controls.target);
@@ -312,7 +315,7 @@ function frame(now) {
   const d = camera.position.distanceTo(controls.target), far = items.length ? box.getSize(new THREE.Vector3()).length() : 200; camera.near = Math.max(0.01, d / 200); camera.far = d + far * 4 + mat.scale.x * 2; camera.updateProjectionMatrix();
   const c = items.length ? box.getCenter(new THREE.Vector3()) : new THREE.Vector3(), R = Math.max(far, size) * 0.75; sun.target.position.copy(c); sun.position.copy(c).add(new THREE.Vector3(-0.5, -0.65, 1.5).multiplyScalar(R * 2));
   Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: R * 0.2, far: R * 6 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias = size * 0.002;
-  renderer.render(stage, camera); annotate(); dial(now); requestAnimationFrame(frame);
+  ui.frame?.(dt); renderer.render(stage, camera); annotate(); dial(now); requestAnimationFrame(frame);
 }
 const engine = Manifold({ locateFile: () => new URL('./vendor/manifold.wasm', import.meta.url).href }).then((m) => { m.setup(); M = m; });
 engine.catch((e) => { console.error(e); $('reply').textContent = 'The 3D engine didn’t start. Reload this window.'; });

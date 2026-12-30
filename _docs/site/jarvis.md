@@ -2,8 +2,8 @@
 
 `jarvis/` · [All notes](../../README.md)
 
-Jarvis: a 3D engineering workbench you talk to or type to (plain JavaScript, no backend, no ads). It has its own blueprint look and
-doesn't load `site.css` or `theme.js`.
+Jarvis: a 3D engineering workbench you talk to or type to (plain JavaScript, no backend, no ads). It has its own blueprint look (one
+typeface, Mona Sans, in `vendor/fonts/`) and doesn't load `site.css` or `theme.js`.
 
 **Don't edit the files in `jarvis/` by hand.** They are a copy made by `page/pack.py --site` in the `jarvis` folder of Arjun's
 `miscellaneous-` repo, which also makes a private version for claude.ai. Change it there, pack it again and copy the folder over, keeping
@@ -13,6 +13,9 @@ the three `preview` pictures here. Its tests and design notes are there too.
   shapes ("a brass gear with 40 teeth"), and `designs.json` holds ten ready-made machines. For anything else, the page writes a question to
   paste into Claude, and builds the answer pasted back. It never sends anything to Claude itself.
 - `bench.js`, `geometry.js`: the 3D view (three.js) and the solids (Manifold), both our own copies in `vendor/`.
+- `flow.js` and `air.js`: the progress panel and the 3D scene while something is being made. Your words float round the model, and a ring
+  fills as parts land. `rooms.js` opens other parts of this site by name ("open the games"); the list is `rooms.json`.
+- `prompt.js`, `rules.js` and `sheet.js`: "make me a prompt for ..." turns rough speech into something to paste into Claude. The page never sends it.
 - `alone.js`: Chrome's own speech recognition, and saving in localStorage (`jarvis-…`). In Chrome, Google turns speech into words.
 - `voice/`: the voice check. It runs in a worker with ONNX Runtime Web. It has two speaker models from 3D-Speaker (Apache 2.0, shrunk
   to 8 bits) and Silero's speech detector (MIT). The biggest file is 15 MB; Cloudflare refuses anything over 25 MB. They only load

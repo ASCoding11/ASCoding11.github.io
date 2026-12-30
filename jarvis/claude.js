@@ -1,5 +1,6 @@
 // Asks Claude, on the account of whoever has the page open. Claude answers with one small JSON action per line,
-// so parts appear while it is still writing. It never writes code. The prompts match ../jarvis/brain.py and claude.py.
+// so parts appear while it is still writing. It never writes code. The prompts match ../jarvis/brain.py and claude.py, apart from
+// the "plan" line, which tells flow.js how many parts to expect.
 
 export const PROMPT = `You are Jarvis, a calm, quick, slightly dry engineering assistant. You run a 3D workbench on a web page. You hear them through speech recognition, so expect misheard words and work out what they meant.
 
@@ -39,7 +40,9 @@ MEMORY
 If they ask a question, answer it with "say" in at most three sentences. If a request is unclear, make a sensible choice and say what you chose.`;
 const DESIGNING = `
 
-The user is watching an empty bench and wants to see parts appear while they are still talking. Answer at once: do not think the design through first. Say your one sentence, then send parts one after another, choosing each size as you write it. A good first version now beats a perfect one later; if something turns out wrong, send that part again.`;
+The user is watching an empty bench and wants to see parts appear while they are still talking. Answer at once: do not think the design through first. Say your one sentence, then send parts one after another, choosing each size as you write it. A good first version now beats a perfect one later; if something turns out wrong, send that part again.
+
+Right after that sentence, before the first part, send {"do":"plan","parts":12} with how many part actions you are about to send. They are watching a progress ring, so make it your honest count.`;
 const HAND_OVER = `
 
 You take the quick jobs. If this one means designing something, or changing the shape, size or position of any part, reply with only {"do":"design"} and a stronger designer takes over. Everything else is yours, including changes of colour or view.`;
@@ -75,7 +78,7 @@ export class Actions {
 
 /** A problem worded for the user. */
 export class Trouble extends Error {}
-function explain(e, opus) {
+export function explain(e, opus) {
   const words = {
     rate_limited: e?.reason === 'usage_limit' ? `You've reached your Claude limit for now. View commands still work.${opus ? ' You could also say “use Sonnet” and ask again.' : ''}` : 'That was a lot of requests at once. Wait a minute, then ask again.',
     not_granted: 'This page isn’t allowed to use Claude. You can change that in its Permissions menu, then reload. View commands still work.',
