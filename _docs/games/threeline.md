@@ -150,6 +150,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   five frames. Once round and facing the front they stop, or one of them goes round again on the way out ("a kick that spins" in the test).
   Their clips also step a metre to one side. `onSpot` keeps the hips within about 0.2 m of the hero's own spot, or the foot lands beside the man
   it was meant for and the body slides home along the floor afterwards.
+  The haymaker, the throw and the front kick use it too (`near: true` in `MOVES`). Measured on Dez, the furthest the hips got from his spot
+  was 24, 29 and 31 cm; now it is 15, 19 and 27 (over all three heroes: 12 to 15, 19 to 23 and 21 to 27). `tests/moves.js` stops them at 20, 25 and 28.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
