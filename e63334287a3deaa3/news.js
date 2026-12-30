@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.16', title: 'Battle Royale: hands that look right', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Pick something up down a ramp and it comes up to your hand, then in to your chest, instead of vanishing.',
+      'Pick something up beside a wall and your gun swings down out of the way, then comes back up.',
+      'Open a Medkit and your fist stays below your chin, not in front of your face.']},
     {date: '2026-12-30', version: '2.254.15', title: 'Bot team-mates come for you', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor']},
