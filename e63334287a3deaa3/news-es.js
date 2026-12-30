@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Prompted puts your draft first": "Prompted pone tu borrador primero",
+    "Prompted": "Prompted",
+    "On a phone, opening an essay now shows your draft straight away, and the word count stays in view while you write.": "En el teléfono, al abrir un ensayo ahora ves tu borrador enseguida, y el conteo de palabras sigue a la vista mientras escribes.",
+    "Track your main 650-word Common App essay next to your supplements, due with your first school.": "Lleva tu ensayo principal de Common App, de 650 palabras, junto a tus suplementos, con la fecha de tu primera universidad.",
+    "Paste \"respond to one of the following\" and Prompted knows you only have to write one.": "Pega \"respond to one of the following\" y Prompted sabe que solo tienes que escribir uno.",
+    "Prompts copied from a form with * marks no longer run together.": "Las preguntas copiadas de un formulario con marcas * ya no se juntan.",
     "Nearword: your Unlimited word waits for you": "Nearword: tu palabra ilimitada te espera",
     "Nearword": "Nearword",
     "Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one.": "Jugar ilimitado, después de la palabra del día, ahora sigue con la palabra que ya habías empezado, con todos tus intentos. Antes empezaba una nueva.",

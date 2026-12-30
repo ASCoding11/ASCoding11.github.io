@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.12', title: 'Prompted puts your draft first', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'On a phone, opening an essay now shows your draft straight away, and the word count stays in view while you write.',
+      'Track your main 650-word Common App essay next to your supplements, due with your first school.',
+      'Paste "respond to one of the following" and Prompted knows you only have to write one.',
+      'Prompts copied from a form with * marks no longer run together.']},
     {date: '2026-12-30', version: '2.254.11', title: 'Nearword: your Unlimited word waits for you', kind: 'fix',
      tags: ['Nearword'], items: [
       'Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one.']},
