@@ -17,7 +17,7 @@ Nothing is for sale.
 - **Files.** `core.js` (window.CC) is the world and the skating with no drawing, stepped at 120 a second, and runs
   in Node; its tuning is all in `CC.PH` and the trick tables under it. `levels.js` has the level builder
   (`CC.Builder`), the four levels and their goals (`CC.LEVELS`: After Hours, Block Party, Loading Bay, Overlook
-  Park) and the lesson yard. `bots.js` has the bots (they press the same buttons as a player) and `CC.Duel`, the
+  Park) and the lesson yard. `bots.js` has the bots (they press the same buttons as a player; to copy a grind they hold its direction from the start of the hop, on a share of lines that grows with skill) and `CC.Duel`, the
   trick duel's rules. A duel turn runs on the computer's clock, so against bots `frame()` moves its end (`d.end`)
   on by the time the game stood still (paused, or the app away); online the clock belongs to the room and isn't
   touched. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`

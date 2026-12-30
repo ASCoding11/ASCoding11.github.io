@@ -216,13 +216,18 @@ where a shot counts it. So the figure can't crouch: for something low the should
 upper arm draws out (`REACH_LONG`, `armIK`'s last argument) until the hand is about at the ground, and `posePut` puts
 both back every frame. Something farther off than the arm is long gets the hand down toward it, short of it.
 For a thing on the floor (not a chest) the right foot also steps out toward it and the left goes back (`PL_STEP`, in
-`plantFeet`; only standing still on level ground, so not on ramps), and for one a stride or more off the chest turns the
-reaching shoulder forward. Looks only: the head stays where it was, so a far item is still out of the hand's reach.
+`plantFeet`; only standing still), and for one a stride or more off the chest turns the reaching shoulder forward. Down a
+slope or a ramp, where the thing is below your feet (`u.rdn`, 0 to 1 by how far below), the foot steps down the slope too,
+the knees give (`kneeDip`, `REACH_SINK`; the head comes down with them by about 14 cm at most, still inside what a shot
+counts as your head) and the shoulder and arm draw further (`REACH_MORE`). Up a slope nothing steps. Looks only: you
+don't move, so a far item, or one well down the slope, is still out of the hand's reach.
 
 **Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
 behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
 stays where a shot counts it) while the right hand works from it to the wound. The Medkit does more (`medWork`, `medHand`):
-first the right hand draws the lid open, up and out to the side, then by turns winds a dressing round the left arm and pats a
+first the right hand lifts the lid, which swings up and away on a hinge along the case's far side (the held Medkit is
+two meshes, `MED_GEO`, `medIM`; `u.lid`), and at the end pushes it shut, with the left hand under the case meanwhile;
+then by turns winds a dressing round the left arm and pats a
 pad on the right side, twice each, while the chest breathes and leans to the place, the head turns to it and the hips give.
 The times are the heal's own (6 s) and nothing about the heal itself differs. A Fizz or Jug is drunk with the head back.
 Putting it away part-way, the chest and arms come back over a moment. Only your own heals and your machine's bots' are
@@ -492,8 +497,9 @@ while the old thing is still going down it keeps going (back to it, it comes str
 coming up that one goes down again from as low as it is. A rifle aimed with the camera at your eye (`atEye`: the two ARs) is drawn in front of the view instead of on the
 body, and swaps there the same way (`swDown`, in `syncLimbs`): down out of the view, nothing for a moment, the new one up; a
 thing that was not in that view (a pistol, the crowbar) is not shown going down there. Swapped for one of those, or for a sniper,
-the rifle carries on down in the view (`vmG`) until your body, putting it away too, is seen again; the scope waits for it
-(`gunLeaving`; you cannot fire during a swap anyway). Reloads show for you and for bots only, since a
+the rifle carries on down in the view (`vmG`) and the camera stays at your eye, aiming it, until it is down out of sight
+and your body, putting it away too, is seen again; then the camera goes back, so the two read as one motion. The scope
+waits for it (`gunLeaving`; you cannot fire during a swap anyway, and the new item is in your hand as soon as before). Reloads show for you and for bots only, since a
 reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
 magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
 with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a

@@ -19,21 +19,17 @@ problem can't be shown, the sheet links to it on LIVE by Po-Shen Loh first (`liv
 `past-contests/amc10/<year><A|B>` or `aime/<year><I|II>`, with the 2021 Fall contests as `2021C`/`2021D`), then the
 AoPS Wiki; Boxed only links to LIVE and never loads its pages.
 
-**Look (December 2026):** the home page's look in the grey used inside projects (the colours, type and pieces of
-`pages.css`), written into Boxed's own `<style>`: the page loads neither `site.css` nor `pages.css`, so if their
-colours change, copy them here too. It is dark unless Light is picked in the theme switch: Auto and Dark both give
-the charcoal grey (`:root:not([data-theme="light"])`, whatever the device is set to, with a faint maroon and orange
-glow at the top), and Light gives the light grey version (`:root[data-theme="light"]`), kept plain and high-contrast
-for projectors. `/theme.js` loads in the `<head>` before the styles and fills the empty `data-theme-switch` element
-at the right of the top bar, beside the Boxed mark (the `.theme-sw` rules keep the page's own button styles off the
-switch). Type: Inter Tight for headings, the Boxed wordmark and big numbers (points, timers and leaderboard scores
-use tabular figures), IBM Plex Mono for the small upper-case labels, IBM Plex Sans for everything else, and STIX Two
-Text for the maths: the problem sheet, the answer bubbles and the revealed answer. The wordmark keeps its box, drawn
-in the orange accent (`--accent`: #F58025 on grey, #B45309 on light grey). Answer bubbles are orange rings that fill
-orange when picked; after checking, the right answer turns green (`--ok`) and a wrong pick red (`--no`), and the
-feedback box is tinted to match. The problem sheet stays white in both themes, because the AoPS Wiki's maths images
-are black on a transparent background and would disappear on grey. Hover colours only apply on devices with a mouse
-(`@media (hover:hover)`), so a tapped bubble on a phone never looks unpicked.
+**Look (December 2026):** the site's look (see `_docs/site/pages.md`), written into Boxed's own `<style>`: the page
+loads neither `site.css` nor `pages.css`, so if their colours change, copy them here too. It is dark unless Light is
+picked in the theme switch (`:root:not([data-theme="light"])`), with a faint oxblood glow at the top; Light is white with
+warm grey panels, for projectors. `/theme.js` loads in the `<head>` before the styles and fills the empty
+`data-theme-switch` element at the right of the floating top bar, beside the Boxed mark. Type: Mona Sans (wide for
+headings and big numbers), and STIX Two Text for the maths: the problem sheet, the answer bubbles and the revealed
+answer. The wordmark keeps its box in the orange accent. Answer bubbles are orange rings that fill orange when picked;
+after checking, the right answer turns green (`--ok`) and a wrong pick red (`--no`). The problem sheet stays white in
+both themes, because the AoPS Wiki's maths images are black on a transparent background. Hover colours only apply on
+devices with a mouse, so a tapped bubble on a phone never looks unpicked. The result picture drawn on a canvas uses the
+same colours and Mona Sans.
 
 **Card picture:** `preview.jpg` (1920 × 1200) is the title screen in this dark look, taken wide enough to show all
 three ways to play with their buttons; it is the picture on the card, in the home page's preview window and the

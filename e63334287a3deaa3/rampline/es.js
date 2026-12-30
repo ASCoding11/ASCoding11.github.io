@@ -82,7 +82,7 @@
     'Keep it': 'Conservarla', 'My track': 'Mi pista', '{n} (copy)': '{n} (copia)', 'Pick one to copy into the builder. The copy is yours to change.': 'Elige una para copiarla al constructor. La copia es tuya para cambiarla.',
     'Imported "{n}" ({p} pieces).': 'Importaste "{n}" ({p} piezas).', 'Imported "{n}".': 'Importaste "{n}".',
     '{n} characters. Anyone can paste it into Track builder → Paste a track code.': '{n} caracteres. Cualquiera puede pegarlo en Constructor de pistas → Pega un código de pista.',
-    'Share "{n}"': 'Compartir "{n}"', 'Copy code': 'Copiar código', "Couldn't copy: select the code and copy it yourself.": 'No se pudo copiar: selecciona el código y cópialo tú.',
+    'Share "{n}"': 'Compartir "{n}"', 'Copy code': 'Copiar código', 'Put it in Community': 'Ponerla en Comunidad', "Couldn't copy: select the code and copy it yourself.": 'No se pudo copiar: selecciona el código y cópialo tú.',
     "That isn't a track code.": 'Eso no es un código de pista.', 'That code is too long to be a track.': 'Ese código es demasiado largo para ser una pista.',
     "That isn't a track code (they start with RL1.).": 'Eso no es un código de pista (empiezan con RL1.).', 'That code is from a newer version of the game.': 'Ese código es de una versión más nueva del juego.',
     'That code is broken or cut short.': 'Ese código está roto o incompleto.', "That code has been changed or cut short (its check doesn't match).": 'Ese código fue cambiado o está incompleto (su control no coincide).',
@@ -160,7 +160,7 @@
     'Tuxedo Black': 'Negro esmoquin', 'Parrot Green': 'Verde loro', 'Plank Brown': 'Marrón tablón', 'Circuit Green': 'Verde circuito', "Ship's Bell": 'Campana de barco', 'Ref Whistle': 'Silbato de árbitro',
     // builder
     'New track': 'Pista nueva', 'Start from a built-in track': 'Empezar desde una pista del juego', 'Import': 'Importar', 'Paste a track code': 'Pega un código de pista',
-    'Track code to import': 'Código de pista para importar', 'Your tracks stay in this browser. Share one as a code; anyone can paste it in below.': 'Tus pistas se guardan en este navegador. Comparte una como código; cualquiera puede pegarlo abajo.',
+    'Track code to import': 'Código de pista para importar', 'Your tracks stay in this browser. Share one as a code, or put it in Community for everyone to race.': 'Tus pistas se guardan en este navegador. Comparte una como código o ponla en Comunidad para que todos la corran.',
     'Test drive': 'Probar', 'Share': 'Compartir', 'Copy': 'Copiar', 'Delete': 'Borrar', 'Move': 'Mover', 'Check': 'Revisar', 'Ramp': 'Rampa', 'line': 'línea',
     'Back to the builder': 'Volver al constructor', 'Track name': 'Nombre de la pista', 'Undo': 'Deshacer', 'Redo': 'Rehacer', 'Raise': 'Subir', 'Lower': 'Bajar',
     'Turn piece': 'Girar pieza', 'Select pieces': 'Elegir piezas', 'Delete mode': 'Modo borrar', 'Side walls on or off': 'Paredes laterales sí o no',

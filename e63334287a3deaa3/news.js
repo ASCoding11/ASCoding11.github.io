@@ -117,6 +117,81 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.6', title: 'Jarvis always sounds like Jarvis', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis sometimes spoke in a completely different voice. Now it\'s always Lewis, and anything he can\'t say is shown on the screen.']},
+    {date: '2026-12-30', version: '2.254.5', title: 'Jarvis has a deeper voice', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis is now spoken by Lewis, a different British man with a much deeper voice.']},
+    {date: '2026-12-30', version: '2.254.4', title: 'Jarvis has a proper voice now', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis now speaks as a British man, on every computer. Before, it used whatever voice your browser happened to have.']},
+    {date: '2026-12-30', version: '2.254.3', title: 'Jarvis: find out if a friend could fool it', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'After someone else reads 10 lines, Jarvis says whether it would keep out at least 99 of 100 sentences they say, and gets stricter if it has to.']},
+    {date: '2026-12-30', version: '2.254.2', title: 'Jarvis: harder to fool with a single word', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'After "Test me", Jarvis is stricter about single words like "undo". If it isn\'t sure it\'s you, it asks for a whole sentence.']},
+    {date: '2026-12-30', version: '2.254.1', title: 'Jarvis: test how well it knows your voice', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Choose "Test me" and say 20 short things, and Jarvis sets itself to your voice, so someone who sounds like you has a harder time getting past.',
+      'Then dare a friend to try. Jarvis counts how often it would take them for you, and keeps nothing of their voice.']},
+    {date: '2026-12-30', version: '2.254', title: 'Jarvis: a sleeker look, and watch your design take shape', kind: 'feature',
+     cover: 'A sleeker Jarvis', tags: ['Jarvis'], items: [
+      'Jarvis has a new look, with finer lettering and more realistic metal.',
+      'While a design is being made, your words float around it in 3D and a ring shows how far along it is.',
+      'Say "make me a prompt for..." and Jarvis gets your words ready to paste into Claude, which writes it.',
+      'Say "open the games" to jump to another part of the site.']},
+    {date: '2026-12-30', version: '2.253.4', title: 'New look for the engineering projects', kind: 'fix',
+     items: [
+      'Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre.']},
+    {date: '2026-12-30', version: '2.253.3', title: 'A sleeker look for the study apps', kind: 'fix',
+     items: [
+      'Docket, Prompted, Boxed and Hype Cycle Exchange have a new dark look, with bigger headings and calmer panels.',
+      'Handwriting Typewriter is now a clean desk with your page in the middle, and it has a proper dark mode.']},
+    {date: '2026-12-30', version: '2.253.2', title: 'Boostball: the 3-2-1 countdown no longer hides behind the tip on phones', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'On a phone, the first kickoff\'s countdown and the controls tip now each have their own space.',
+      'In Spanish, the drift button\'s word fits inside its circle.']},
+    {date: '2026-12-30', version: '2.253.1', title: 'Long Hunt: animals run round the water', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'Frightened deer, zebras and other land animals now run round lakes and pools instead of galloping along the bottom.',
+      'Heat should be a little easier, because its animals stay where you can hit them. Some other hunts near water may be a little harder.']},
+    {date: '2026-12-30', version: '2.253', title: 'Jarvis: a 3D workbench you talk to', kind: 'feature',
+     tags: ['Engineering', 'Voice'], link: {text: 'Open Jarvis', href: '/jarvis/'}, items: [
+      'Say “build me a robot arm”, then “blow it up” to see every part.',
+      'Teach it your voice, and it ignores most other people.',
+      'Save what you make for 3D printing.']},
+    {date: '2026-12-29', version: '2.252.1', title: 'Handwriting reads your photos better', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The photo reader has a new brain, about three times bigger, that trained overnight on the same handwriting.',
+      'It gets more words right in photos it has never seen, and fewer wrong letters get saved as your handwriting.',
+      'Reading a photo takes a little longer than before.']},
+    {date: '2026-12-29', version: '2.252', title: 'Crosswind: a realistic flight simulator', kind: 'game',
+     games: ['Crosswind'], img: 'm/thumbs/crosswind.jpg', tags: ['Crosswind', 'Flight simulator'], items: [
+      'Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.',
+      'Learn from scratch in eight lessons, from your first takeoff to an instrument approach.',
+      'Take on six scored challenges, including an engine-out glide and a night landing in low cloud.',
+      'Choose the airfield, the time of day, the clouds and the wind in Free flight.']},
+    {date: '2026-12-29', version: '2.251.10', title: 'Dark Splash: standing still really is safe', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.']},
+    {date: '2026-12-29', version: '2.251.9', title: 'Deepword: bots answer like people', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'In Blowfish Brawl, bots no longer give obscure spellings like "krung thep". They say Bangkok.']},
+    {date: '2026-12-29', version: '2.251.8', title: 'Sumo Duel: bots catch on to the sidestep', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'Sidestep the opening charge again and again and Normal, Hard and Expert bots now stop falling for it. Stop, and they soon go back to charging.',
+      'Easy plays exactly as before.']},
+    {date: '2026-12-29', version: '2.251.7', title: 'Rampline: race Arjun\'s track Shortcut in Community', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Shortcut is up under Community: ride the walls, climb the spiral and take the top spot on its own top 10.',
+      'Built a track? Share now has a Put it in Community button, so everyone can race it.']},
+    {date: '2026-12-28', version: '2.251.6', title: 'Battle Royale: cleaner Medkit, aiming and pickup moves', kind: 'fix',
+     items: [
+      'The Medkit\'s lid now visibly swings open while you heal and shuts at the end, with your arms kept outside the box.',
+      'Swap away from a rifle while aiming and the view now waits for the rifle to drop out of sight before pulling back.',
+      'Pick something up down a slope or ramp and your character bends, steps down and reaches closer to it.']},
     {date: '2026-12-28', version: '2.251.5', title: 'Battle Royale: better Medkit, swap and pickup moves', kind: 'fix',
      items: [
       'Your character now works with the Medkit while healing, instead of holding it still.',

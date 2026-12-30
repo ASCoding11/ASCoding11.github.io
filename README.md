@@ -79,6 +79,7 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Sandspike](_docs/games/sandspike.md) `e63334287a3deaa3/sandspike/`: beach volleyball in side view, two a side or one-on-one, for one player with a bot partner against bots, two players on one computer
 - [Long Hunt](_docs/games/longhunt.md) `e63334287a3deaa3/longhunt/`: a single-player long-range hunting game
 - [Stringwatch](_docs/games/stringwatch.md) `e63334287a3deaa3/stringwatch/`: a single-player night-shift survival horror game
+- [Crosswind](_docs/games/crosswind.md) `e63334287a3deaa3/crosswind/`: a realistic single-player flight simulator with three aircraft, four airfields, lessons and challenges
 - [Golf Tour](_docs/games/fairwild.md) `e63334287a3deaa3/fairwild/`: a full-length golf game
 - [Blitzline](_docs/games/blitzline.md) `e63334287a3deaa3/blitzline/`: original eleven-on-eleven American football against the computer, in 3D under stadium lights
 - [Fastbreak](_docs/games/fastbreak.md) `e63334287a3deaa3/fastbreak/`: original full-court basketball against the computer, five on five, in 3D seen from the sideline
@@ -230,6 +231,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/d06440218d1813a3/` [notes](_docs/site/admin-page.md): the admin page
 - `e63334287a3deaa3/d06440218d1813a3/codemap/` [notes](_docs/site/code-map.md): the admin page's Code map tab, how the shared files fit together, made from this repo by `.claude/scripts/gen_code_map.mjs`
 - `harvest-steps/` [notes](_docs/site/harvest-steps.md): the Harvest Steps workbench
+- `jarvis/` [notes](_docs/site/jarvis.md): Jarvis, a 3D workbench you talk to, which can learn to answer only to your voice
 - `daedalus/` [notes](_docs/site/daedalus.md): Project Daedalus, a build plan for a compact one-stick Bluetooth LE game controller made in a batch of about 30
 - `about/` [notes](_docs/site/about.md): the About page and the guides
 - `hype-cycle-exchange/teachers/` [notes](_docs/games/hype-cycle-exchange.md): the one-page teacher guide to Hype Cycle Exchange, made to print on one sheet
@@ -259,9 +261,10 @@ Too short to need a file of their own:
 - `showcase/`: only a short page that sends old links to the home page. It was the landing page for ascoding11.com until December 2026 (owner decision to remove it: both addresses now open straight on the home page; the old page is in the git history). `_redirects` does the same on ascoding11.com.
 - `projects/`: the Web Development Projects page, with a full card for each game
 - `productivity/`: the Productivity page, with a full card for each tool
-- `engineering/`: the Engineering Projects page, with a full card for each engineering project (four workbenches and one build plan, Project Daedalus)
+- `engineering/`: the Engineering Projects page, with a full card for each engineering project (five workbenches and one build plan, Project Daedalus)
 - `analytics/` [notes](_docs/site/analytics.md): the visit counter and the owner's visitor stats page, and how it stays inside Firebase's free daily reads
 - `account/account.js`: optional Google sign-in, added to every page with the shared top bar. Uses the `rumblekarts` Firebase project (same as the analytics and the Back Room games). Signed-in visitors get a row in Firestore `members/{uid}` (name, email, photo, first/last visit, page count and the analytics visitor IDs of their browsers), which the analytics dashboard shows under Signed-in visitors. The Back Room games reuse a signed-in account instead of switching to an anonymous one.
+- `stage/` [notes](_docs/site/stage.md): the look shared by the apps (Docket, Prompted, Boxed, Hype Cycle Exchange) and their guides: its own `site.css`, `pages.css` and `theme.js`
 - `site.css`: the shared base styles: page layout, the top bar, project cards, steps, buttons and the reading pages (`.guide`), with its own colours (pale green-white, or dark green in dark mode) and tall Big Shoulders Display headings. Those colours and that font show as they are only on the Back Room page, the admin page and the phone page; the home page has its own look on top, and the other public pages load `pages.css` straight after it. Change the public pages' look in `pages.css`, not here.
 - `logo/share-card.jpg`: the link preview, the picture messaging apps and social sites show when someone sends a link to the home page (`og:image` and `twitter:image` in `index.html`; 1200 × 630). Slanted strips of real gameplay and of Docket above the logo and name, in the home page's colours. `.claude/scripts/share_card.js` draws it from the pages' own `preview.jpg` pictures: `node .claude/scripts/share_card.js` from the repo root (needs Playwright); swap a game in `SLATS` at the top, released games only. Apps remember a picture by its address, so give a very different one a new file name. The other public pages keep their own preview pictures.
 - `.githooks/pre-commit`: stops a commit that adds a 3D model file (`.glb`, `.fbx`, `.obj` and so on), because the site's models are built in code. Files already here can still be changed or moved; one an owner approves goes in `.githooks/allowed-models.txt`. Claude Code sessions switch it on when they start (`.claude/settings.json`); by hand it is `git config core.hooksPath .githooks`.
