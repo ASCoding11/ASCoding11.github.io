@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.3', title: 'Jarvis: find out if a friend could fool it', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'After someone else reads 10 lines, Jarvis says whether it would keep out at least 99 of 100 sentences they say, and gets stricter if it has to.']},
     {date: '2026-12-30', version: '2.254.2', title: 'Jarvis: harder to fool with a single word', kind: 'fix',
      tags: ['Jarvis'], items: [
       'After "Test me", Jarvis is stricter about single words like "undo". If it isn\'t sure it\'s you, it asks for a whole sentence.']},

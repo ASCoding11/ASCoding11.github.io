@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Jarvis: find out if a friend could fool it": "Jarvis: descubre si un amigo podría engañarlo",
+    "Jarvis": "Jarvis",
+    "After someone else reads 10 lines, Jarvis says whether it would keep out at least 99 of 100 sentences they say, and gets stricter if it has to.": "Cuando otra persona lee 10 líneas, Jarvis dice si bloquearía al menos 99 de cada 100 frases suyas, y se vuelve más estricto si hace falta.",
     "Jarvis: harder to fool with a single word": "Jarvis: más difícil de engañar con una sola palabra",
     "Jarvis": "Jarvis",
     "After \"Test me\", Jarvis is stricter about single words like \"undo\". If it isn't sure it's you, it asks for a whole sentence.": "Después de «Test me», Jarvis es más estricto con palabras sueltas como «undo». Si no está seguro de que eres tú, te pide una frase completa.",
