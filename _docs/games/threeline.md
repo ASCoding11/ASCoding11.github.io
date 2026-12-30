@@ -267,3 +267,5 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   and the ground), so a change to how things are lit has to be looked at on Low too. The far edge of the city and the sky
   are drawn last (`renderOrder` 4 and 6). Blocks are kept as short typed arrays (`g.take()`), never as the lists they
   were built in, which held 90 to 200 MB; anything that leaves has its `dispose` called by `Main.tick`.
+  Every shader is made behind the loading screen (`R.warm` in `js/render.js`). The shadow ones need the scene drawn twice, with a tiny
+  set of things and a tiny single thing casting last; chapter 2 used to make one the first time a car came near.

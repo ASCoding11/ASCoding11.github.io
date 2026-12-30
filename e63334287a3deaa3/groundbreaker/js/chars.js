@@ -1107,12 +1107,14 @@
         if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
-        s = FS[i]; var f = L[s], up = M.smooth((_ft[s].y - ry - 0.17 * this.hs) / 0.08), uw = f.u = Math.min(up, (f.u == null ? 1 : f.u) + dt * 10);   // (lifted fast, a foot left 30 cm behind was let go in one frame and the hips went with it: a tenth of a second now)
+        s = FS[i]; var f = L[s], up = M.smooth((_ft[s].y - ry - 0.17 * this.hs) / 0.08), u0 = f.u == null ? 1 : f.u, uw = f.u = Math.min(up, u0 + dt * 10);   // (lifted fast, a foot left 30 cm behind was let go in one frame and the hips went with it: a tenth of a second now)
+        // coming down again, it is planted where it comes down (the old place on the ground had it back in one frame: the collector's foot jumped 20 cm as his levy landed)
+        if (uw < u0) { var kp = (1 - u0) / (1 - uw), pl = f.s >= 0 ? f.p0 : f.p; pl.x = _ft[s].x + (pl.x - _ft[s].x) * kp; pl.z = _ft[s].z + (pl.z - _ft[s].z) * kp; (f.s >= 0 ? f.q0 : f.q).slerp(_fq[s], 1 - kp); }
         _fe[i].copy(_ft[s]);
         if (uw > 0.99) { f.s = -1; f.p.copy(_ft[s]); f.q.copy(_fq[s]); }                // the clip has this foot well off the ground (a kick, a stamp): it is free
         else if (f.s >= 0) {
           f.s += dt / (f.d || 0.3); var u = M.smooth(Math.min(1, f.s));
-          f.p.lerpVectors(f.p0, _ft[s], u); f.p.y = _ft[s].y + Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
+          f.p.lerpVectors(f.p0, _ft[s], u); f.p.y += Math.sin(Math.PI * Math.min(1, f.s)) * 0.07; f.q.slerpQuaternions(f.q0, _fq[s], u);
           if (f.s >= 1) { f.p.copy(_ft[s]); f.q.copy(_fq[s]); f.s = -1; L.cool = 0.08; }
         }
         else if (f.p.y > ry + 0.14 * this.hs && f.p.y > _ft[s].y) f.p.y = Math.max(_ft[s].y, ry + 0.14 * this.hs);                                     // planted, never hanging over the floor (a foot that stands is left alone): the lock was made in the air, and kept that foot 29 cm over the floor after a landing until its next step
