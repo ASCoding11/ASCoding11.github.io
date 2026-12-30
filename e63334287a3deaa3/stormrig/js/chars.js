@@ -421,8 +421,8 @@
     this.aimP = 0; this.aimY = 0; this.aimPT = 0; this.aimYT = 0; this.aimW = 1;
     this.fulls = []; this.moves = []; this.held = null; this.lhW = 0; this.lhWant = null;
     this._upperName = null; this._upFade = 0.2;
-    this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
-    this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
+    this._mode = { shoulder: 0, hip: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
+    this._we = { shoulder: 0, hip: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
     this._jx = { x: 0, v: 0 }; this._jz = { x: 0, v: 0 }; this._nx = { x: 0, v: 0 }; this._nz = { x: 0, v: 0 }; this._fl = 0; this._give = { x: 0, v: 0 }; this._pace = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this._rm = { l: {}, r: {} }; this.after = null;
     this.visibleFlag = true; this.rag = null;
@@ -771,13 +771,13 @@
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
     this._pistol = pistol;
-    var want = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 0 };
+    var want = { shoulder: 0, hip: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 0 };
     var ru = this.reloadU == null ? -1 : this.reloadU;
     if (!gun || this.dead) want.hand = 1;
     else if (ru >= 0) want.reload = 1;
     else if (this.moveOf('blindFire')) want.blind = 1;
     else if (pistol) { if (/aim|fire|Cover/i.test(up)) want.pAim = 1; else if (/^hold/.test(up)) want.pLow = 1; else want.hand = 1; }
-    else { if (/aim|fire|Cover/i.test(up)) want.shoulder = 1; else if (up === 'holdRifle' || up === 'holdPistol') want.low = 1; else if (up === 'sprintRifle') want.port = 1; else want.hand = 1; }
+    else { if (/aim|fire|Cover/i.test(up)) want[held.userData.hip ? 'hip' : 'shoulder'] = 1; else if (up === 'holdRifle' || up === 'holdPistol') want.low = 1; else if (up === 'sprintRifle') want.port = 1; else want.hand = 1; }
     var rate = 1 / Math.max(0.06, this._upFade || 0.2);
     for (k in md) md[k] = snap ? want[k] : M.approach(md[k], want[k], k === 'reload' ? 6 : rate, dt);
     var H = Math.max(Fw, MW), we = this._we, keep = (1 - H) * (1 - reachW), tot = 0;
@@ -786,10 +786,10 @@
     we.butt = 0; if (buttW > 0) { for (k in we) we[k] *= 1 - buttW; we.butt = buttW; }
     // the stances' reference poses (over the whole upper body when aimed, over the arms when the gun is carried)
     var nb = 1 - Fb;
-    this._refW = { rU: we.shoulder * nb, rA: (we.low + we.port + we.reload + we.blind + we.butt) * nb, pU: we.pAim * nb, pA: we.pLow * nb, gU: guardW * nb * (held ? 0 : 1) };
+    this._refW = { rU: we.shoulder * nb, rA: (we.hip + we.low + we.port + we.reload + we.blind + we.butt) * nb, pU: we.pAim * nb, pA: we.pLow * nb, gU: guardW * nb * (held ? 0 : 1) };
     // the left hand on the gun
     var lt = 0;
-    if (gun) { lt = pistol ? we.pAim + we.pLow + we.reload : we.shoulder + we.low + we.port + we.reload + we.blind + we.butt; if (this.lhWant != null) lt = this.lhWant; }
+    if (gun) { lt = pistol ? we.pAim + we.pLow + we.reload : we.shoulder + we.hip + we.low + we.port + we.reload + we.blind + we.butt; if (this.lhWant != null) lt = this.lhWant; }
     this.lhW = snap ? lt : M.approach(this.lhW, lt, 7, dt);
     // recoil: a quick kick back and up, settling over a tenth of a second
     this._kickT += dt; var kt = this._kickT;
@@ -1003,7 +1003,7 @@
     var b = this.bones; if (!b.spine_03 || !b.upperarm_r) return;
     var rq = this.root.quaternion, lod = this.lodLevel, F = this._F, Fb = this._Fb, MF = this._MF, mW = this._mW, we = this._we, i, bb;
     AXL.set(1, 0, 0).applyQuaternion(rq); AXF.set(0, 0, 1).applyQuaternion(rq);
-    var free = (1 - Fb) * (1 - MF), aimNow = Math.min(1, we.shoulder + we.pAim), gd = this._guardW * (1 - this._stand);
+    var free = (1 - Fb) * (1 - MF), aimNow = Math.min(1, we.shoulder + we.hip + we.pAim), gd = this._guardW * (1 - this._stand);
     // in the water the head stays just clear of the surface while the body lies down into a stroke (the legs trailing lower
     // than the shoulders) or hangs upright under it
     if (this._swimW > 0.01 && this.waterY != null && b.Head) {
@@ -1020,7 +1020,7 @@
     var cs = Math.min(1, Math.max(aimNow, gd, 0.5 * (we.low + we.pLow), this._sw * mW, we.butt)) * free * (1 - this._strikeW);
     if (cs > 0.01 && lod < 2) {
       b.upperarm_l.getWorldPosition(_hv); b.upperarm_r.getWorldPosition(_wv); _hv.sub(_wv);
-      var cy = Math.atan2(-_hv.z, _hv.x), blade = (-24 * we.shoulder - 7 * we.pAim - 10 * we.low) * D + this._buttTurn() * we.butt;
+      var cy = Math.atan2(-_hv.z, _hv.x), blade = (-24 * we.shoulder - 34 * we.hip - 7 * we.pAim - 10 * we.low) * D + this._buttTurn() * we.butt;
       var dy = M.clamp(M.wrap(this.root.rotation.y + blade - cy), -1.4, 1.4) * cs;
       if (Math.abs(dy) > 1e-3) { rotWorld(b.spine_01, _q.setFromAxisAngle(UP, dy * 0.3)); rotWorld(b.spine_02, _q.setFromAxisAngle(UP, dy * 0.35)); rotWorld(b.spine_03, _q.setFromAxisAngle(UP, dy * 0.35)); }
     }
@@ -1083,7 +1083,7 @@
       if (lod === 0 && we.shoulder > 0.01) { _wv.y = 0; rotWorld(b.Head, _q.setFromAxisAngle(_wv.normalize(), 0.17 * we.shoulder)); }
     }
     // every shot rocks the shoulders back
-    if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
+    if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.hip + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
     // (a man standing easy has his feet placed further off too, where the quality would leave them to the clip. A second after he is out of
@@ -1094,7 +1094,7 @@
     if (this._eased && this._letLegs && !this._ikw) this._eased = false;
     this._strikes(dt);
     if (lod < 2 || this.held && this._d < 45) this._hands(dt); else this._handsFar();   // (a gun is held as it should be as far as anybody is shot at from)
-    if (this.handAt && lod < 2) this._reachOut(dt);
+    if (this.handAt && (lod < 2 || this._d < this.reachTo)) this._reachOut(dt);   // (reachTo: how far off somebody still keeps his hands where they belong, a man at a deck gun)
     var gu = this.moveOf('getUp');
     if (gu) {
       // (on a hill he gets up off the slope he lies on, not off a level floor through the middle of it)
@@ -1259,10 +1259,11 @@
     // the ground under each foot (stairs, kerbs, slopes): the hips come down at most 26 cm, so on ground falling away
     // faster than a leg can follow the far foot is left a little short rather than the legs folding into a kneel
     var fd = this._fd || (this._fd = { l: 0, r: 0 }), kg = snap ? 1 : Math.min(1, dt * 16);
-    var hill = this.up != null && !!SR.W.skin, ti = hill ? this._ft2 || (this._ft2 = { l: new T.Vector2(), r: new T.Vector2() }) : (this._ft2 = null);
+    var hill = this.up != null && !!SR.W.skin, lean = this.plane, ti = hill ? this._ft2 || (this._ft2 = { l: new T.Vector2(), r: new T.Vector2() }) : (this._ft2 = null);
+    // (while he still lies with the hill, a.lie, his feet are most of the way there: only what is left between the lean and the ground is made up here)
     for (i = 0; i < 2; i++) {
       s = FS[i];
-      var lift = _ft[s].y - ry, down = hill ? 1 - M.smooth((lift - 0.13 * this.hs) / 0.1) : 0;
+      var ly = lean ? lean.x * (_ft[s].x - R.position.x) + lean.y * (_ft[s].z - R.position.z) : 0, lift = _ft[s].y - ry - ly, down = hill ? 1 - M.smooth((lift - 0.13 * this.hs) / 0.1) : 0;
       var g = SR.W.ground(_ft[s].x, _ft[s].z, ry + 0.55, 0.05, _fg).y;
       // (his own feet: all the way onto what is drawn, not by the difference from a second look at what stops him, which on the rocks can be 15 cm out)
       if (this.up != null) g += SR.W.rise(_ft[s].x, g, _ft[s].z, true);
@@ -1278,12 +1279,12 @@
       if (snap) o.set(want ? want.x : 0, want ? want.y : 0);
       else { var ex = (want ? want.x : 0) - o.x, ez2 = (want ? want.y : 0) - o.y, el = Math.hypot(ex, ez2), most = 0.9 * dt; if (el > most) { ex *= most / el; ez2 *= most / el; } o.x += ex; o.y += ez2; }
       if (o.x * o.x + o.y * o.y > 1e-6) { _ft[s].x += o.x * free; _ft[s].z += o.y * free; changed = true; }
-      g += this.sole || 0; var dd = M.clamp(g - ry, -0.5, 0.5);
+      g += this.sole || 0; var dd = M.clamp(g - ry - ly, -0.5, 0.5);
       if (lift > 0.25) dd *= 0.4;                          // a foot swinging high through the air mostly keeps its arc
       fd[s] += (dd - fd[s]) * (Math.abs(dd - fd[s]) > 0.12 ? kg : kg + (1 - kg) * down);   // (a boot that is down on a hill is on it now, not a moment behind him; over an edge it takes a few frames)
       if (!hill) continue;
       // and the sole lies along the slope: the boot turns about the ankle, which goes up by what that takes off its height
-      slope(_ft[s].x, _ft[s].z, gs, _sl).multiplyScalar(down * M.sat(gfree));
+      slope(_ft[s].x, _ft[s].z, gs, _sl); if (lean) _sl.sub(lean); _sl.multiplyScalar(down * M.sat(gfree));
       var t = ti[s]; t.lerp(_sl, snap ? 1 : Math.min(1, dt * 16));
       var tl = t.lengthSq();
       if (tl > 1e-5) { _sn.set(-t.x, 1, -t.y).normalize(); _fq[s].premultiply(_fdq.setFromUnitVectors(UP, _sn)); _ft[s].y += 0.085 * this.hs * (Math.sqrt(1 + tl) - 1); changed = true; }
@@ -1597,6 +1598,11 @@
         gunQ(_mq, _v.copy(f).addScaledVector(wu, 0.1 * kk), wu);
         _me.copy(S).addScaledVector(wr, 0.4).addScaledVector(UP, -0.6).addScaledVector(f, 0.05);
         break;
+      case 'hip':        // a steam lance, too heavy to shoulder: the grip hugged to the hip, the elbow behind, level along the aim
+        _mp.copy(S).add(rv(rq, 0.03 * hs, -0.4 * hs, (0.07 - 0.02 * kk) * hs, _v));
+        gunQ(_mq, _v.copy(f).addScaledVector(wu, 0.03 * kk), wu);
+        _me.copy(S).add(rv(rq, -0.3, -0.35, -0.75, _v));
+        break;
       case 'low':        // low ready: the butt still near the shoulder, the muzzle down and to the left
         _mp.copy(S).add(rv(rq, 0.05 * hs, -0.28 * hs, 0.18 * hs, _v));
         gunQ(_mq, rv(rq, 0.45, -0.55, 0.7, _v), rv(rq, 0, 1, 0, _v2));
@@ -1647,7 +1653,7 @@
         this.bones.lowerarm_r.getWorldPosition(_me);
     }
   };
-  var MODES = ['shoulder', 'low', 'port', 'pAim', 'pLow', 'reload', 'blind', 'butt', 'reach', 'hand'];
+  var MODES = ['shoulder', 'hip', 'low', 'port', 'pAim', 'pLow', 'reload', 'blind', 'butt', 'reach', 'hand'];
   AP._hands = function (dt) {
     var b = this.bones, held = this.held, we = this._we, rq = this.root.quaternion, hs = this.hs;
     var g = gripOf(this);

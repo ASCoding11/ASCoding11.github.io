@@ -1,6 +1,6 @@
 // Teamsheet: a famous line-up with one player missing
 import { guessGame, name, mode, KIT } from './_football.mjs';
-import { seen, EVE, untouched } from './_daily.mjs';
+import { fourInARow, seen, EVE, untouched } from './_daily.mjs';
 const who = t => t.eval(() => __game.cur().p.name), others = async t => { const a = await who(t); return ['Zinedine Zidane', 'Wayne Rooney', 'Luka Modrić', 'Didier Drogba', 'Roberto Carlos', 'Manuel Neuer'].filter(n => n !== a); };
 const guessed = t => t.eval(() => __game.S.g.map(i => FBK.PL[i].name)), lit = t => t.eval(() => { const e = document.querySelector('.sugg li.on'); return e && e.firstChild.textContent; });
 // types in the box and leaves the list open; presses a Share button and gives back what was copied
@@ -8,6 +8,9 @@ const type = async (t, s) => { await t.press('#pick input'); await t.run(400); a
 const share = async (t, button) => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => window.__copied); };
 const HINTS = 'the hints are true, and the other ten stand where they played', FREE = 'Unlimited has a streak of its own and keeps a teamsheet half done', STATS = 'the stats show how it has gone, and sharing gives no name away', ARROWS = 'a name can be chosen from the list with the arrow keys or a click', EXACT = 'the name lit up in the list is the one Enter takes, whatever was typed';
 const MATCH = 'over every line-up stand its team and its final, and the eleven stand in the formation it names', DAILY = 'every gap comes round once before any comes again, and each day keeps its own guesses', LOSS = 'a loss shows the whole team, and the stats and what you share say that it was one', MORNING = 'a teamsheet left open overnight makes way for the new one, unless it was begun';
+const TYPED = 'whoever is missing, his own name fills the gap, and so does a nickname or a surname alone', SENT = 'only a teamsheet of the day that is filled counts for the leaderboards, with the guesses to spare', OVER = 'the teamsheet of the day is over for good, and what you share is that one, also with an unlimited one half done', MISSES = 'your wrong names stand under the pitch and the right one after them, and they and the hints are there again when you come back';
+// an Unlimited teamsheet with this one missing (`pick` is asked in the page about every gap: the player, all the players), begun but without a guess: gives back his name
+const gap = async (t, pick) => { const n = await t.eval(f => { const ok = (0, eval)(f), k = __game.POOL.findIndex(([i, y, x]) => { const p = FBK.PL.find(p => p.name === __game.LU[i].rows[y][x]); return ok(p, FBK.PL); }); if (k < 0) return null; localStorage['teamsheet:unlcur'] = JSON.stringify({ k, g: [], done: false, win: false }); __game.setMode('unl'); return __game.cur().p.name; }, String(pick)); t.need(n, 'nobody like that is missing anywhere'); return n; };
 export default guessGame('teamsheet', {
   max: 5, answer: () => __game.cur().p.name, end: ['Teamsheet complete', 'The missing starter was'],
   hint: async (t, n) => t.same(await t.eval(() => [document.querySelectorAll('#hints .tag').length, [...document.querySelectorAll('.pl span')].filter(e => e.textContent === '???').length, document.querySelectorAll('.pl').length, document.querySelector('#left').textContent]), [n, 1, 11, `· ${5 - n} guesses left`], `hints, gaps, players and guesses left after ${n} wrong names`),
@@ -67,8 +70,48 @@ export default guessGame('teamsheet', {
       const w = (await others(t))[0], b = await night(); t.check(b[0] === 'Dec 21' && b[1] !== a, `after a night away nobody had begun it, and the teamsheet is ${b[1] === a ? 'still the old one' : 'another'}, of ${b[0]}`);
       await t.load(true); await name(t, w); t.same(await night(), ['Dec 20', a, [w]], 'the day, the gap and the guesses of a teamsheet that was begun, after a night away');
     } },
+    [TYPED]: async t => {
+      const [n, lost] = await t.eval(() => {      // every gap there is, one after the other: his name in the box, and Guess
+        const lost = new Set(), box = document.querySelector('#pick input'), form = document.querySelector('#pick form'); __game.setMode('unl');
+        __game.POOL.forEach(([i, y, x], k) => { localStorage['teamsheet:unlcur'] = JSON.stringify({ k, g: [], done: false, win: false }); __game.load(); const who = __game.LU[i].rows[y][x]; box.value = who; box.dispatchEvent(new Event('input')); form.requestSubmit(); if (!__game.S.win) lost.add(`${who}: ${__game.S.g.map(i => FBK.PL[i].name).join() || 'nobody'}`); box.value = ''; }); return [__game.POOL.length, [...lost]];
+      }); t.check(n > 200, `there are only ${n} gaps`); t.same(lost.slice(0, 5), [], 'players whose own name fills the gap with somebody else or nobody');
+      const fills = async (typed, a) => { await name(t, typed); t.same([await guessed(t), await t.eval(() => __game.S.win)], [[a], true], `who “${typed}” is taken for, and whether he fills the gap`); };
+      // a nickname with nothing of his name in it; and a surname that others have as a first name, whom the box offers first
+      const a = await gap(t, p => p.aliases.some(n => /^[A-Z][a-z]{3,}$/.test(n) && ![n.slice(0, 2), n.slice(-2)].some(x => p.key.includes(x.toLowerCase())))), nick = await t.eval(() => { const p = __game.cur().p; return p.aliases.find(n => /^[A-Z][a-z]{3,}$/.test(n) && ![n.slice(0, 2), n.slice(-2)].some(x => p.key.includes(x.toLowerCase()))).toLowerCase(); }); await fills(nick, a);
+      const b = await gap(t, (p, all) => { const w = p.key.split(' '), l = w.pop(); return w.length && all.filter(q => q.key.split(' ').pop() === l).length === 1 && all.some(q => q.key.startsWith(l + ' ')) && !p.aliases.some(n => FBK.norm(n) === l); }), last = await t.eval(() => __game.cur().p.key.split(' ').pop()); await type(t, last); t.need(await lit(t) !== b, `the box offers ${b} first for “${last}”, so this shows nothing`); await t.page.fill('#pick input', ''); await fills(last, b);
+      await gap(t, () => true); await name(t, 'zzqx wvut'); t.same([await guessed(t), await t.eval(() => document.querySelectorAll('#hints .tag').length)], [[], 0], 'the guesses and the hints after a name nobody has'); t.check(await t.text('#pick .pmsg'), 'nothing says that nobody has this name');
+    },
+    [SENT]: { spec: fourInARow('teamsheet'), test: async t => {
+      await t.eval(() => { window.__sent = []; const S = BackRoomStats; for (const k of ['add', 'max', 'min']) { const f = S[k]; S[k] = (...a) => { window.__sent.push(a.join(' ')); return f.apply(S, a); }; } }); const sent = () => t.eval(() => window.__sent.splice(0).sort());
+      await mode(t, 'unl'); await name(t, await who(t)); t.need(await t.eval(() => __game.S.win), 'the right name did not win'); await t.press('#dailyB'); t.same(await sent(), [], 'sent after a teamsheet filled in Unlimited'); await name(t, (await others(t))[0]); const left = parseInt((await t.text('#left')).match(/\d+/)); t.same(await sent(), [], 'sent before it is over'); await name(t, await who(t)); t.same(await sent(), ['spare ' + left, 'streak 5', 'wins 1'], `sent after filling it with ${left} guesses left`);
+      await t.eval(() => { __fb.setToday('20261221'); __game.load(); }); for (const n of (await others(t)).slice(0, 5)) await name(t, n); t.need(await t.eval(() => __game.S.done && !__game.S.win), 'the fifth wrong name did not end it'); t.same(await sent(), [], 'sent after a day that was lost');
+    } },
+    [OVER]: { spec: fourInARow('teamsheet'), test: async t => {
+      const a = await who(t), w = (await others(t)).slice(0, 5), closed = async when => t.same([await t.text('#res .answer'), await t.seen('#pick input'), await guessed(t), await t.eval(() => [...document.querySelectorAll('.pl span')].some(e => e.textContent === '???'))], [a, false, w, false], `his name, whether there is a box to guess in, your guesses, and whether somebody is still missing ${when}`);
+      for (const n of w) await name(t, n); await closed('at the end'); const text = await share(t, '#shareB'); await t.run(4000); await t.press('#fbSt .x');
+      // on to Unlimited from the end, and a guess there
+      await t.press('#unlB'); t.same([await guessed(t), await t.seen('#pick input')], [[], true], 'guesses, and whether there is a box to guess in, in Unlimited'); await name(t, (await others(t))[0]); await t.eval(() => { window.__copied = null; }); await t.press('#fbStats'); t.same(await share(t, '#fbShare2'), text, 'what the stats share with an unlimited teamsheet half done'); await t.press('#fbSt .x'); await name(t, await who(t)); t.need(await t.eval(() => __game.S.win), 'the right name did not win in Unlimited'); t.check(!await t.seen('#shareB'), 'a teamsheet filled in Unlimited can be shared');
+      await t.press('#dailyB'); await closed('when you come back'); await t.load(true); await closed('after opening the game again'); await mode(t, 'unl'); t.same([await guessed(t), await t.eval(() => __game.S.done)], [[], false], 'guesses in Unlimited after opening the game again, and whether it is over: the last one was filled');
+    } },
+    [MISSES]: async t => {
+      const a = await who(t), w = (await others(t)).slice(0, 4), page = () => t.eval(() => [[...document.querySelectorAll('#guesses li')].map(e => [e.textContent.replace(/^\S+ /, ''), e.classList.contains('ok')]), [...document.querySelectorAll('#hints .tag')].map(e => e.textContent), document.querySelector('#left').textContent.match(/\d+/)?.[0]]), wrong = n => w.slice(0, n).map(x => [x, false]);
+      for (let i = 1; i < 4; i++) { await name(t, w[i - 1]); const [l, h, left] = await page(); t.same([l, h.length, left], [wrong(i), i, String(5 - i)], `the names under the pitch, how many hints and how many guesses left after ${i} wrong`); t.check((await t.text('#toast')).includes(w[i - 1]), `nothing says that it is not ${w[i - 1]}`); }
+      const half = await page(); await t.load(true); t.same(await page(), half, 'the names, the hints and the guesses left after opening the game again'); await name(t, w[3]); await name(t, a); t.same((await page())[0], [...wrong(4), [a, true]], 'the names under the pitch at the end, and which of them is right');
+    },
   },
   breaks: [
+    { name: 'only first names are known', file: KIT, find: 'var n = norm(p.name); p.key = n;', put: "var n = norm(p.name).split(' ')[0]; p.key = norm(p.name);", test: TYPED },
+    { name: 'a surname alone takes the first name in the box', file: KIT, find: 'if (w.length > 1 && surnameCount[w[w.length - 1]] === 1) addExact(w[w.length - 1], p.id);', put: '', test: TYPED },
+    { name: 'nicknames do not count', file: KIT, find: 'p.terms = [n].concat(p.aliases.map(norm));', put: 'p.terms = [n]; p.aliases.forEach(function (a) { delete exact[norm(a)]; });', test: TYPED },
+    { name: 'the guesses that were used are sent', find: "B.max('spare',MAX-n+1)", put: "B.max('spare',n)", test: SENT },
+    { name: 'a loss is sent as a win', file: KIT, find: "if (res.win) S.add('wins', 1);", put: "S.add('wins', 1);", test: SENT },
+    { name: 'the teamsheet of the day can be tried again', find: 'S=sv&&sv.k===k?sv:newState(k)', put: 'S=sv&&sv.k===k&&!sv.done?sv:newState(k)', test: OVER },
+    { name: 'what is shared is the teamsheet on the screen', find: "const st=K.store.get(dayKeyS(),null)||S;", put: 'const st=S;', test: OVER },
+    { name: 'the last teamsheet of Unlimited comes back', find: 'S=sv&&!sv.done&&POOL[sv.k]?sv', put: 'S=sv&&POOL[sv.k]?sv', test: OVER },
+    { name: 'only the last wrong name is shown', find: "$('guesses').innerHTML=S.g.map(", put: "$('guesses').innerHTML=S.g.slice(-1).map(", test: MISSES },
+    { name: 'your guesses are gone when you come back', find: 'S=sv&&sv.k===k?sv:newState(k)', put: 'S=newState(k)', test: MISSES },
+    { name: 'the right name looks like a wrong one', find: "(x===c.p.id?' class=\"ok\"':'')", put: "''", test: MISSES },
+    { name: 'nothing says who it was not', find: "K.toast('Not '+K.PL[id].name+'.');", put: '', test: MISSES },
     { name: 'a final with the year in its name says it twice', find: "l.comp+(l.comp.includes(l.year)?'':' '+l.year)+' v '", put: "l.comp+' '+l.year+' v '", test: MATCH },
     { name: 'the arrow keys choose, and a whole name typed goes first', file: '../football-data/kit.js', find: 'if (moved && !ul.hidden', put: 'if (false', test: EXACT },
     { name: 'a miss gives no hint', find: "if(S.done||miss>=1)", put: 'if(S.done)', test: 'a wrong name helps, the right one wins' },

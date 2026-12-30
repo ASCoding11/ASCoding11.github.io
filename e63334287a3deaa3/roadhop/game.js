@@ -48,7 +48,12 @@
   function home() { return TR && TR.w >= 0 ? TR.w : CAST.by(sv.ch).start || 0; }
   function anyWorld() { return TR && TR.w >= 0 ? TR.w : Math.floor(Math.random() * 5); }
   if (TR) unlockAll();
-  function save() { if (TR) { keepTR(); return; } try { localStorage.setItem('roadhop:save', JSON.stringify(sv)); } catch (e) {} }
+  // Every save first takes over what another tab has done better since this one read it: the best, and the best of today.
+  function catchUp() {
+    if (TR) return; var o = load(), d = o.day, m = sv.day; if (o.best > sv.best) sv.best = o.best;
+    if (d && d.d === N.day() && (!m || m.d !== d.d || d.s > m.s || (d.s === m.s && d.sent))) sv.day = d;
+  }
+  function save() { if (TR) { keepTR(); return; } catchUp(); try { localStorage.setItem('roadhop:save', JSON.stringify(sv)); } catch (e) {} }
 
   // ---------------- State ----------------
   var V = new window.RHView($('cv')), G = { mode: 'menu', Rn: null, me: null, acts: [], bots: [], ghost: null, paused: false, over: 0, acc: 0, menu: 1, day: 0, duo: null, res: false, lvl: 1, spec: null };
@@ -83,7 +88,7 @@
   function dayOpts(d) { var n = Math.floor(Date.UTC(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100) / 864e5); return { seed: R.hash('road-rascals-' + d), world: n % 5, rules: d < 20261224 ? 1 : 2 }; }      // the harder rules start with a new day, so runs already on the ranking still check out
   // The ranking is read again when it is over half a minute old, so the next go chases today's best as it is now.
   function startDaily() {
-    if (!G.rank || Date.now() - (G.rank.at || 0) > 30000) loadRank();
+    resend(); if (!G.rank || Date.now() - (G.rank.at || 0) > 30000) loadRank();
     var d = N.day(), o = dayOpts(d); fresh(o); G.mode = 'daily'; G.day = d; G.me = G.Rn.ps[0]; mine(G.me); G.snap = 1; G.menu = 0;
     if (sv.day && sv.day.d !== d) sv.day = null; var marks = []; if (sv.day && sv.day.s > 4) marks.push({ row: sv.day.s, label: T('You today {n}', { n: sv.day.s }), color: '#0d6b52' });
     (G.rank && G.rank.day === d ? G.rank.list : []).filter(function (e) { return !e.me; }).slice(0, 3).forEach(function (e, i) { if (!marks.some(function (m) { return m.row === e.s; })) marks.push({ row: e.s, label: e.n + ' ' + e.s, color: ['#c77700', '#1c55a8', '#7d5bc7'][i] }); }); V.setMarkers(marks);
@@ -234,10 +239,12 @@
     return b ? '<div>' + esc(T('Mission: {m}', { m: T(MIS[b.k][0], { n: num(misGoal(b)) }) }) + ' · ' + num(Math.floor(b.p)) + ' / ' + num(misGoal(b))) + '<div class="bar"><i style="width:' + Math.min(100, Math.round(100 * f)) + '%"></i></div></div>' : '';
   }
   function gotLines() { return earn().map(function (c) { return '<div class="good">' + esc(T('New character: {n}', { n: c.n })) + '</div>'; }); }
+  function keepBest() {     // the best of a run alone, also of one that is left before its end
+    catchUp(); var n = G.me.best, d = sv.day; if (n > sv.best) sv.best = n; stat('max', 'best', n);
+    if (G.mode === 'daily') { stat('max', 'daily', n); if (!d || d.d !== G.day || n > d.s) { sv.day = { d: G.day, s: n, rp: R.pack(G.Rn.log), sent: 0 }; postDay(); } }
+  }
   function endSolo() {
-    var p = G.me, n = p.best, was = G.mode === 'daily' ? (sv.day ? sv.day.s : 0) : sv.best, isBest = n > was, a = []; bank();
-    if (n > sv.best) sv.best = n; stat('max', 'best', n);
-    if (G.mode === 'daily') { stat('max', 'daily', n); if (isBest || !sv.day) { sv.day = { d: G.day, s: n, rp: R.pack(G.Rn.log), sent: 0 }; postDay(); } }
+    var mine = function () { return sv.day && sv.day.d === G.day ? sv.day.s : 0; }, b0 = mine(); catchUp(); var p = G.me, n = p.best, was = G.mode === 'daily' ? Math.max(b0, mine()) : sv.best, isBest = n > was, a = []; bank(); keepBest();
     a = gotLines(); a.push(nearLine(n, was, isBest)); if (G.bonus) a.push('<div>' + esc(T('+{n} coins for new worlds', { n: G.bonus })) + '</div>'); if (p.coins) a.push('<div>' + esc(T(p.coins === 1 ? '+1 coin picked up' : '+{n} coins picked up', { n: p.coins })) + '</div>'); a.push(nextLine()); a.push(misLine()); save();
     showRes(n, isBest && n > 5 ? T(G.mode === 'daily' ? 'Best today!' : 'New best!') : diedText(p), isBest && n > 5 ? diedText(p) : T(G.mode === 'daily' ? 'Your best today: {n}' : 'Your best: {n}', { n: Math.max(was, n) }), a); if (isBest && n > 5) S.best();
   }
@@ -288,7 +295,7 @@
   function pause() { if (G.mode === 'menu' || G.res) return; G.paused = G.mode !== 'online'; show('ovPause', true); $('pTitle').textContent = G.paused ? 'Paused' : 'The round goes on'; $('pMenu').textContent = G.mode === 'online' ? 'Leave room' : 'Menu'; S.hush(G.paused); segs(); }
   function resume() { show('ovPause', false); G.paused = false; S.hush(false); last = performance.now(); }
   function toMenu() { show('ovPause', false); show('res', false); G.paused = false; S.hush(false); bank2(); if (N.on) N.leave(); lobby(); G.go = 0; startMenu(); }
-  function bank2() { if (G.me && G.mode !== 'menu' && G.mode !== 'duo' && (G.me.hops || G.me.coins) && !G.me.banked) { if (G.mode === 'endless' && G.me.best > sv.best) { sv.best = G.me.best; stat('max', 'best', sv.best); } bank(); save(); } }
+  function bank2() { if (G.me && G.mode !== 'menu' && G.mode !== 'duo' && (G.me.hops || G.me.coins) && !G.me.banked) { if (G.mode === 'endless' || G.mode === 'daily') keepBest(); bank(); save(); } }
   function mute() { var on = !sv.set.fx && !sv.set.mu ? 1 : 0; sv.set.fx = sv.set.mu = on; document.body.classList.toggle('muted', !on); S.set(!!on, !!on); save(); segs(); }
 
   // ---------------- Menus ----------------
@@ -300,7 +307,10 @@
   }
   function drawRank() { var r = G.rank, e = $('dayRank'); if (!r || r.day !== N.day()) { e.innerHTML = '<li class="e">' + (G.rankErr ? 'Can’t reach the ranking right now.' : 'Loading…') + '</li>'; return; } e.innerHTML = r.list.length ? r.list.slice(0, 6).map(function (q, i) { return '<li' + (q.me ? ' class="me"' : '') + '><b>' + (i + 1) + '</b><img alt="" src="' + V.face(q.ch) + '"><span data-noi18n>' + esc(q.n) + '</span><b>' + q.s + '</b></li>'; }).join('') : '<li class="e">Nobody has played today’s course yet. Be first.</li>'; }
   function loadRank() { var d = N.day(); if (TEST && !window.__rhNet) return Promise.resolve(); return N.listDay(d, function (rp) { return R.verify(dayOpts(d), rp); }).then(function (r) { r.day = d; r.at = Date.now(); G.rank = r; G.rankErr = 0; drawRank(); }, function () { G.rankErr = 1; drawRank(); }); }
-  function postDay() { if (TR || (TEST && !window.__rhNet) || !sv.day || sv.day.s < 1 || sv.day.rp.length > 19000) return; var d = sv.day; N.postDay(d.d, { n: myName(), s: d.s, ch: chIdx(), rp: d.rp }).then(function () { d.sent = 1; save(); return loadRank(); }).then(function () { if (!G.res || G.mode !== 'daily' || !G.rank) return; var at = -1; G.rank.list.forEach(function (e, i) { if (e.me) at = i; }); if (at >= 0) $('resBits').insertAdjacentHTML('beforeend', '<div class="good">' + esc(T('{p} of {n} on today’s ranking', { p: ord(at + 1), n: G.rank.all })) + '</div>'); }).catch(function () {}); }
+  // a best of today that never got through (the page was closed, or there was no connection) goes out again
+  var posting = null;       // the best that is on its way now: it is not sent twice
+  function resend() { catchUp(); if (sv.day && !sv.day.sent && sv.day !== posting && sv.day.d === N.day()) postDay(); }
+  function postDay() { if (TR || (TEST && !window.__rhNet) || !sv.day || sv.day.s < 1 || sv.day.rp.length > 19000) return; var d = posting = sv.day, done = function () { if (posting === d) posting = null; }; N.postDay(d.d, { n: myName(), s: d.s, ch: chIdx(), rp: d.rp }, function (rp) { return R.verify(dayOpts(d.d), rp); }).then(function () { done(); d.sent = 1; save(); return loadRank(); }).then(function () { if (!G.res || G.mode !== 'daily' || !G.rank) return; var at = -1; G.rank.list.forEach(function (e, i) { if (e.me) at = i; }); if (at >= 0) $('resBits').insertAdjacentHTML('beforeend', '<div class="good">' + esc(T('{p} of {n} on today’s ranking', { p: ord(at + 1), n: G.rank.all })) + '</div>'); }).catch(done); }
   var look = 'basil';
   function testBar() {
     if (!window.RH_PREVIEW) return; var e = $('testBar'); if (!e) { e = document.createElement('div'); e.id = 'testBar'; $('castPick').parentNode.insertBefore(e, $('castPick'));
@@ -422,7 +432,7 @@
   addEventListener('pagehide', function () { bank2(); if (N.on) N.leave(); });
   function fromHash() { var m = /^#cr-([a-z0-9-]{1,12})$/.exec(location.hash); if (!m) return; $('room').value = m[1]; show('ovNet', true); lobby(); setTimeout(function () { $('joinRoom').focus(); }, 60); }
 
-  startMenu(); segs(); requestAnimationFrame(frame); fromHash(); (window.requestIdleCallback || setTimeout)(function () { setTimeout(loadRank, 1500); });
+  startMenu(); segs(); requestAnimationFrame(frame); fromHash(); (window.requestIdleCallback || setTimeout)(function () { setTimeout(function () { resend(); loadRank(); }, 1500); });
   if (document.fonts) document.fonts.ready.then(function () { if (G.mode === 'menu') markBest(); });
   if (TEST) window.__rh = { G: G, V: V, R: R, N: N, O: O, sv: sv, save: save, press: press, startEndless: startEndless, startDaily: startDaily, startRound: startRound, startDuo: startDuo, startMenu: startMenu, tick: tick, step: step, endSolo: endSolo, fresh: fresh, drawMenu: drawMenu, hud: hud,
     // jump to a row of a world for pictures and checks
