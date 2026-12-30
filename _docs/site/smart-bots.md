@@ -17,7 +17,7 @@ Mark each line when it is merged.
 
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
-   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
+   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing (done, #2316), WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel (done, #2303), Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
@@ -269,6 +269,12 @@ Stormrig (29 December 2026): left alone. A gunman whose turn it is to shoot some
 fix ended the waits without making Easy harder, and was not used because nobody would notice it. Guards who lose the player
 bunch up at the last place they saw them (within 1.5 m of each other for 2.4 of 11.6 seconds); spreading them out was not
 tried, because it would probably make hiding on Easy harder. Bosses, Normal, Hard and real players were not measured.
+
+**WWII: Ironwing** (December 2026): in the five island missions the computer's fighters spent 10-12 s of every flight inside hills. Now each
+looks ten seconds ahead and climbs in time, and one who sees a slope too late scrapes over it: 12.2, 12.3 and 9.7 s inside became 0.18, 0.08 and 0
+(Recruit, Regular, Veteran; 120 flights each, old and new). A scripted pilot wins as often as before within the limits (92 to 91%, 69 to 75%, 26 to
+25%), and the four missions with no island fly exactly as they did. An earlier, bigger rewrite of the pilots was dropped: it made the fights harder and
+took more of your wingmen. The `homing` check in `tests/play.js` fails now and then on the old game too (28 of 100 matched starts on both).
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
