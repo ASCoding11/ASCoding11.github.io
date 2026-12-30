@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Jarvis: a sleeker look, and watch your design take shape": "Jarvis: un aspecto más elegante, y mira cómo toma forma tu diseño",
+    "A sleeker Jarvis": "Un Jarvis más elegante",
+    "Jarvis": "Jarvis",
+    "Jarvis has a new look, with finer lettering and more realistic metal.": "Jarvis tiene un nuevo aspecto, con letras más finas y metal más realista.",
+    "While a design is being made, your words float around it in 3D and a ring shows how far along it is.": "Mientras se crea un diseño, tus palabras flotan a su alrededor en 3D y un anillo muestra cuánto falta.",
+    "Say \"make me a prompt for...\" and Jarvis gets your words ready to paste into Claude, which writes it.": "Di «make me a prompt for...» y Jarvis prepara tus palabras para pegarlas en Claude, que lo escribe.",
+    "Say \"open the games\" to jump to another part of the site.": "Di «open the games» para ir a otra parte del sitio.",
     "New look for the engineering projects": "Nuevo aspecto para los proyectos de ingeniería",
     "Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre.": "Joukowsky Dynamics, Tideline y Applied Robotics tienen un nuevo diseño, con los modelos 3D y los planos de circuitos como protagonistas.",
     "A sleeker look for the study apps": "Un aspecto más elegante para las apps de estudio",

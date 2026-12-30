@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254', title: 'Jarvis: a sleeker look, and watch your design take shape', kind: 'feature',
+     cover: 'A sleeker Jarvis', tags: ['Jarvis'], items: [
+      'Jarvis has a new look, with finer lettering and more realistic metal.',
+      'While a design is being made, your words float around it in 3D and a ring shows how far along it is.',
+      'Say "make me a prompt for..." and Jarvis gets your words ready to paste into Claude, which writes it.',
+      'Say "open the games" to jump to another part of the site.']},
     {date: '2026-12-30', version: '2.253.4', title: 'New look for the engineering projects', kind: 'fix',
      items: [
       'Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre.']},
