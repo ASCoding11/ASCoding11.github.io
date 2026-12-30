@@ -16,7 +16,7 @@ const audit = phone => { const W = innerWidth, H = innerHeight, out = [], app = 
   const ctl = [...app.querySelectorAll('button,input,select,a[href],.plate,.tc-zone,.tc-thr,.tc-rudder')].filter(seen).map(e => ({ e, b: box(e), n: name(e) }));
   for (const c of ctl) { const r = c.e.getBoundingClientRect(), sc = scroller(c.e);
     if (!sc && !/tc-zone/.test(c.n) && (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1)) out.push('off screen: ' + c.n + ' by ' + Math.round(Math.max(-r.left, -r.top, r.right - W, r.bottom - H)) + 'px');
-    if (phone && c.b.full && /^(BUTTON|INPUT|SELECT|A)$/.test(c.e.tagName) && (r.width < 47.5 || r.height < 47.5)) out.push('touch target under 48: ' + c.n + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+    if (phone && c.b.full && !c.e.closest('#brlb-open,#brlb-ranked') /* the site's own Leaderboard bar, the same on every game */ && /^(BUTTON|INPUT|SELECT|A)$/.test(c.e.tagName) && (r.width < 47.5 || r.height < 47.5)) out.push('touch target under 48: ' + c.n + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
   for (let i = 0; i < ctl.length; i++) for (let j = i + 1; j < ctl.length; j++) { const a = ctl[i], b = ctl[j]; if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
     const w = Math.min(a.b.r, b.b.r) - Math.max(a.b.l, b.b.l), h = Math.min(a.b.b, b.b.b) - Math.max(a.b.t, b.b.t); if (w > 1.5 && h > 1.5) out.push('overlap: ' + a.n + ' and ' + b.n + ' by ' + Math.round(w) + 'x' + Math.round(h)); }
   const tw = document.createTreeWalker(app, NodeFilter.SHOW_TEXT); const small = new Set(), cut = new Set();
@@ -49,7 +49,7 @@ const audit = phone => { const W = innerWidth, H = innerHeight, out = [], app = 
       await p.evaluate(async () => { await PILOT.begin({ mode: 'lesson', id: 'landing', assist: 'easy' }, 'good'); let s; do s = PILOT.advance(30); while (s.state === 'play' && s.t < 700); CW.test.render(); }); await at('report', lang);
       await p.evaluate(() => CW.app.menu('title')); }
     check(w.page.bad.length === 0, tag + ': clean console', w.page.bad.slice(0, 4).join(' | ')); }
-  const a = await open(), b = await open({ browser: a.browser, context: { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } });
+  const a = await open({ context: { reducedMotion: 'reduce' } }), b = await open({ browser: a.browser, context: { reducedMotion: 'reduce', viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } });
   await Promise.all([run(a, DESK, false, 'desk'), run(b, PHONE, true, 'phone')]); await a.browser.close();
   const kinds = {}; for (const [f, where] of faults) { const k = f.split(':')[0]; kinds[k] = (kinds[k] || 0) + 1; console.log('FAULT ' + f + '   <- ' + where.length + ' places, e.g. ' + where.slice(0, 3).join('; ')); }
   for (const k of ['overlap', 'off screen', 'touch target under 48', 'text under 14 px', 'words cut off', 'scrolls sideways', 'page scrolls sideways']) check(!kinds[k], 'no ' + k, kinds[k] ? kinds[k] + ' different' : undefined);

@@ -11,8 +11,10 @@
 
   // ---- inner loops: each writes c (the controls sent)
   function path(gT, dt) {                                   // hold a flight path angle with the elevator
+    if (S().jet && sim().craft.assist !== 'easy') { const o = O(), gam = Math.asin(clamp(o.vs / Math.max(o.tas, 8), -1, 1)), al = o.pitch - gam; m.al = m.al == null ? al : m.al + (al - m.al) * Math.min(1, dt * 0.8); m.gi = clamp(m.gi + (gT - gam) * dt * 0.15, -0.06, 0.06); m.pT = clamp(gT + m.al + m.gi + 0.4 * (gT - gam), -8 * DEG, 14 * DEG); return attitude(m.pT); }
     const o = O(), jet = S().jet, gam = Math.asin(clamp(o.vs / Math.max(o.tas, 8), -1, 1)), e = gT - gam; m.gi = clamp(m.gi + e * dt * (jet ? 0.9 : 1.2), -0.5, 0.5);
     c.pitch = clamp((jet ? 2.6 : 3.2) * e + m.gi - (jet ? 2.2 : 0.7) * sim().craft.omega.x, -1, 1); }
+  function attitude(pT) { const o = O(); c.pitch = clamp(1.6 * (pT - o.pitch) - 1.1 * sim().craft.omega.x, -0.6, 0.6); }   // Realistic jet: hold a nose angle, as an airline pilot does, instead of chasing the flight path
   function vsHold(vs, dt) { path(Math.asin(clamp(vs / Math.max(O().tas, 12), -0.4, 0.4)), dt); }
   function altHold(alt, dt, lim) { lim = lim || 3; vsHold(clamp(0.12 * (alt - O().alt), -lim, lim), dt); }
   function climbAt(ias, dt) { const o = O(), e = o.ias - ias; m.ci = clamp(m.ci + e * dt * 0.004, -0.05, 0.2); path(clamp(0.025 * e + m.ci, -0.3, 0.22), dt); }
@@ -29,12 +31,12 @@
   // down the approach to a stop. o: { ias, flare (m), bad }
   function land(dt, q) { const o = O(), s = S(), e = sim().tuned, a = appr(), f = CW.FIELDS[e.field], bad = v === 'bad';
     const ias = (q && q.ias) || s.v.app, side = bad ? 0.3 * f.wid : 0, flareH = bad ? -1 : (q && q.flare) || (s.jet ? 8 : 4);
-    if (m.down || (o.onGround && m.flown)) { m.down = true; c.throttle = m.thr = 0; c.pitch = s.tail && o.gs < 11 ? 0.6 : 0; c.roll = 0; c.brake = s.tail && o.gs > 8 ? 0 : 1; c.yaw = 0; if (s.jet) { c.reverse = o.gs > 25; c.spoilers = 1; }
+    if (m.down || (o.onGround && m.flown)) { m.down = true; c.throttle = m.thr = 0; c.pitch = s.tail && o.gs < 11 ? 0.6 : 0; if (sim().craft.assist === 'easy') c.roll = 0; else bank(0, dt); c.brake = s.tail && o.gs > 8 ? 0 : 1; c.yaw = 0; if (s.jet) { c.reverse = o.gs > 25; c.spoilers = 1; }
       steerGround(e.hdg - clamp((a.across - side) * (s.tail ? 0.01 : 0.03), -0.2, 0.2)); if (s.tail) c.yaw = clamp(3.5 * wrap(e.hdg - clamp((a.across - side) * 0.01, -0.2, 0.2) - o.hdg) + 1.2 * sim().craft.omega.y, -1, 1); return; }
     m.flown = true; c.flaps = (q && q.flaps != null) ? q.flaps : s.ldFlap; c.gear = 1; c.brake = 0; c.yaw = 0;
     const hT = e.hdg - clamp(Math.atan((a.across - side) / Math.max(150, Math.min(900, a.toThr * 0.35 + 150))), -0.6, 0.6); head(hT, dt, 22 * DEG, o.gs > 15);
     const rise = clamp(o.vs - (o.agl - (m.lastAgl == null ? o.agl : m.lastAgl)) / dt, -4, 4); m.rise = m.rise == null ? 0 : m.rise + (rise - m.rise) * 0.1; m.lastAgl = o.agl;   // how fast the ground itself climbs under him
-    if (o.agl < Math.max(flareH, s.jet && !bad ? -o.vs * 2.4 : 0)) { c.throttle = m.thr = 0; vsHold(m.rise + (o.agl > 1.2 ? -0.9 : -0.35), dt); if (o.agl < 2) bank(0, dt); if (sim().craft.assist !== 'easy' && o.agl < (s.jet ? 6 : 2.5)) { m.feet = true; c.yaw = clamp(0.9 * wrap(e.hdg - o.hdg) + 0.5 * sim().craft.omega.y, -0.6, 0.6); bank(clamp(-0.02 * (a.across - side), -0.07, 0.07), dt); } }
+    if (o.agl < Math.max(flareH, s.jet && !bad ? -o.vs * 2.4 : 0)) { c.throttle = m.thr = 0; if (s.jet && sim().craft.assist !== 'easy') { if (m.fp == null) m.fp = o.pitch; m.fp = Math.min(m.fp + dt * 1.3 * DEG, 7 * DEG); attitude(m.fp + clamp((-0.8 - o.vs) * 0.6 * DEG, -2 * DEG, 2 * DEG)); } else vsHold(m.rise + (o.agl > 1.2 ? -0.9 : -0.35), dt); if (o.agl < 2) bank(0, dt); if (sim().craft.assist !== 'easy' && o.agl < (s.jet ? 6 : 2.5)) { m.feet = true; c.yaw = clamp(0.9 * wrap(e.hdg - o.hdg) + 0.5 * sim().craft.omega.y, -0.6, 0.6); bank(clamp(-0.02 * (a.across - side), -0.07, 0.07), dt); } }
     else { const long = bad ? 250 : 0, high = a.high - long * Math.tan(e.gs); vsHold(clamp(-o.gs * Math.sin(e.gs) - 0.3 * high, -(s.jet ? Math.min(7.5, 4.2 + o.agl * 0.02) : 5.5), 1.5) - (bad && o.agl < 15 ? 1.6 : 0), dt); speed(ias, dt); } }
 
   // ---- what each flight's steps ask for

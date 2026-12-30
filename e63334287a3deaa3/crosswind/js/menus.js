@@ -38,6 +38,7 @@
     open(name, d); CW.audio.play('paper');
   };
   function open(name, d) {
+    $('screens').classList.toggle('still', M.cur === name);   // a redraw of the same sheet doesn't slide in again
     $('screens').textContent = ''; M.cur = name; data = d; document.body.dataset.screen = name;
     (SCREENS[name] || SCREENS.title)(d);
     const first = $('screens').querySelector('[data-first]') || $('screens').querySelector('button:not(.back)') || $('screens').querySelector('button');
