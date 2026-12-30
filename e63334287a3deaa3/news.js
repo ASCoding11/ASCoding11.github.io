@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.253', title: 'Jarvis: a 3D workbench you talk to', kind: 'feature',
+     tags: ['Engineering', 'Voice'], link: {text: 'Open Jarvis', href: '/jarvis/'}, items: [
+      'Say “build me a robot arm”, then “blow it up” to see every part.',
+      'Teach it your voice, and it ignores most other people.',
+      'Save what you make for 3D printing.']},
     {date: '2026-12-29', version: '2.252.1', title: 'Handwriting reads your photos better', kind: 'fix',
      tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
       'The photo reader has a new brain, about three times bigger, that trained overnight on the same handwriting.',

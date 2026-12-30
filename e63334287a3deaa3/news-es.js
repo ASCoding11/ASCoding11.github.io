@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Jarvis: a 3D workbench you talk to": "Jarvis: un taller 3D al que le hablas",
+    "Engineering": "Ingeniería",
+    "Voice": "Voz",
+    "Say “build me a robot arm”, then “blow it up” to see every part.": "Di «build me a robot arm» y luego «blow it up» para ver cada pieza.",
+    "Teach it your voice, and it ignores most other people.": "Enséñale tu voz y no hará caso a casi nadie más.",
+    "Save what you make for 3D printing.": "Guarda lo que hagas para imprimirlo en 3D.",
+    "Open Jarvis": "Abrir Jarvis",
     "Handwriting reads your photos better": "Handwriting lee mejor tus fotos",
     "Website": "Sitio web",
     "Open Handwriting": "Abrir Handwriting",
