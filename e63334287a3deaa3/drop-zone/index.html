@@ -2610,6 +2610,17 @@ let itemClock=0;
 function dropsUnder(){const out=[];for(const e of ents){if(e.alive||!e.model.visible)continue;
   const k=clamp((e.dieT-(RM?2:1.15))/.2,0,1);if(k<1)out.push('x'+shortId(e.id)+'.',.3+.7*k*k*(3-2*k))}
   return out}
+// Something just picked up (it is already taken): for as long as the reach shows, it is drawn leaving the ground to meet the
+// free hand, however far off it lay (an arm only reaches so far, above all down a ramp), then going with the hand to the chest,
+// where it shrinks away. A weapon that went straight into the hands isn't drawn twice. Drawing only.
+const TAKE_UP=.2,TAKE_IN=.3,TAKE_END=.44,_tk=new THREE.Vector3();
+function drawTaken(e,R){const it=R.it,t=(performance.now()-R.at)/1000,b=e.model.userData.bones,m=itemIM[it.gk];
+  if(t<0||t>=TAKE_END||!e.alive||!e.model.visible||!b||!m||m.count>=m.userData.cap||heldKey(e)===it.t)return;
+  const w=!!WEAP[it.t],k=sm01(t/TAKE_UP),q=1-sm01((t-TAKE_IN)/(TAKE_END-TAKE_IN));
+  b[4].updateWorldMatrix(true,false);_tk.set(.169,-.013,-.325).applyMatrix4(b[4].matrixWorld);
+  _o.position.set(R.x,it.y+(w?.62:.4),R.z).lerp(_tk,k);_o.rotation.set(w?.2:0,itemClock*.9+it.ph,0,'YXZ');
+  _o.scale.setScalar((w?1.45:ITEM_S[it.t]||.75)*(1-.35*k)*q);_o.updateMatrix();const i=m.count++;
+  m.setMatrixAt(i,w?_lm.multiplyMatrices(_o.matrix,GUN_MID[it.t]):_o.matrix);if(it.gk==='box')m.setColorAt(i,_col.setHex(it.col))}
 const ITEM_S={bd:.85,mk:1.25,sf:.9,sj:1.4,mt:.8};
 function drawItems(dt){
   itemClock+=dt;if(!glowIM)return;
@@ -2629,6 +2640,7 @@ function drawItems(dt){
     _o.position.set(it.x,it.y+.05,it.z);_o.rotation.set(0,0,0);_o.scale.setScalar(gs*(RM?1:1+.06*Math.sin(itemClock*3+it.ph)));_o.updateMatrix();glowIM.setMatrixAt(ng,_o.matrix);
     glowIM.setColorAt(ng++,_col.setHex(it.col));
   }
+  for(const e of ents)if(e.rch&&e.rch.it)drawTaken(e,e.rch);
   _o.scale.set(1,1,1);
   for(const k in itemIM){const m=itemIM[k];m.visible=m.count>0;if(m.count){m.instanceMatrix.needsUpdate=true;if(k==='box')m.instanceColor.needsUpdate=true}}
   // unopened chests glow gold underneath, so they stand out from the island's crates
@@ -5493,20 +5505,21 @@ function nearestItem(e,maxD,filter,stairs){let best=null,bd=maxD;for(const it of
 function doOpen(e,c){if(openChest(c)){reach(e,c.x,c.y+.55,c.z,1);if(e===player||(e.bot&&amHost()))Net.oc.push(c.id);sendEv({k:'o',c:c.id},e);return true}return false}
 // Opening a chest or taking something with G (December 2026) is seen: the free hand goes to it (reachPose). Drawing only:
 // the thing is opened or taken at once, as before. lid: a chest, whose lid the hand then lifts.
-function reach(e,x,y,z,lid){const n=performance.now();if(!(e.rch&&n-e.rch.at<REACH_END*1000))e.rch={at:n,x,y,z,lid}}   // (one at a time: a second never restarts it half way)
+// it: the thing taken, which is then drawn coming up into the hand (drawTaken).
+function reach(e,x,y,z,lid,it){const n=performance.now();if(!(e.rch&&n-e.rch.at<REACH_END*1000))e.rch={at:n,x,y,z,lid,it:it&&{t:it.t,r:it.r,gk:it.gk,col:it.col,ph:it.ph,y:it.y}}}   // (one at a time: a second never restarts it half way)
 // G (or the touch button): open the nearest chest, else pick up (or swap for) the nearest item
 function interact(e){
   if(!e.alive||e.st!=='ground')return;
   const c=nearestChest(e,2.8);if(c){doOpen(e,c);return}
   const it=nearestItem(e,2.4);if(!it)return;
-  reach(e,it.x,it.y+.2,it.z);if(canTake(e,it))pickUp(e,it);else swapPick(e,it);
+  reach(e,it.x,it.y+.2,it.z,0,it);if(canTake(e,it))pickUp(e,it);else swapPick(e,it);
 }
 let autoT=0;
 function autoPickup(e,dt){
   e.autoT=(e.autoT||0)-dt;if(e.autoT>0)return;e.autoT=.15;
   const it=nearestItem(e,1.5,it=>(it.t==='mt'||isAmmo(it.t)||HEALS[it.t]||WEAP[it.t])&&canTake(e,it));
   if(!it)return;
-  if(WEAP[it.t]||HEALS[it.t])reach(e,it.x,it.y+.2,it.z);pickUp(e,it);
+  if(WEAP[it.t]||HEALS[it.t])reach(e,it.x,it.y+.2,it.z,0,it);pickUp(e,it);
 }
 // what's in reach, for the prompt
 function reachable(e){if(!e.alive||e.st!=='ground')return null;const c=nearestChest(e,2.8);if(c)return{c};const it=nearestItem(e,2.4);return it?{it}:null}
@@ -6443,7 +6456,7 @@ function updateBot(b,dt,t){
       if(inOn()&&L<1.6&&(ai.goal.chest||ai.goal.item)&&Math.abs((ai.goal.chest||ai.goal.item).y-b.pos.y)>2.2){if(b.onGround)botElse(b)}   // (on the roof over it: somewhere else first, and that is down)
       else if(ai.goal.spot&&L<2.5){mx=mz=0;b.yaw=wrapAng(b.yaw+dt*3.4);if((ai.lookT+=dt)>1.8){const m=ai.mem.get(ai.goal.spot);if(m)m.done=true;setGoal(b,null)}}   // (where it last knew of them: a look all round, then on)
       else if(ai.goal.chest&&L<2.6&&(!inOn()||Math.abs(ai.goal.chest.y-b.pos.y)<=2.2)){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
-      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it)){reach(b,it.x,it.y+.2,it.z);pickUp(b,it)}setGoal(b,null);ai.think=.1}}}
+      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it)){reach(b,it.x,it.y+.2,it.z,0,it);pickUp(b,it)}setGoal(b,null);ai.think=.1}}}
     // reload while it's quiet
     const w=heldW(b),s=heldItem(b);if(w&&s.n<w.mag*.5&&b.ammo[w.am]>0)startReload(b);
   }
@@ -6628,7 +6641,7 @@ function handleEvent(from,e){
       if(pc&&mayEditPc(actorId,pc)&&e.n>pc.en)editPiece(pc,e.ed,false,e.n);
     }}}
   else if(e.k==='o'){const c=chests[e.c|0];if(c&&openChest(c)&&actor)reach(actor,c.x,c.y+.55,c.z,1)}
-  else if(e.k==='u'){const it=items.get(String(e.id));if(it&&actor&&(WEAP[it.t]||HEALS[it.t]))reach(actor,it.x,it.y+.2,it.z);removeItem(String(e.id))}
+  else if(e.k==='u'){const it=items.get(String(e.id));if(it&&actor&&(WEAP[it.t]||HEALS[it.t]))reach(actor,it.x,it.y+.2,it.z,0,it);removeItem(String(e.id))}
   else if(e.k==='dr'){const it=cleanItem(e.it);if(it)addItem(it)}
   else if(e.k==='x'){
     const v=actor;if(Array.isArray(e.it))for(const d of e.it.slice(0,12)){const it=cleanItem(d);if(it)addItem(it)}
@@ -8376,6 +8389,15 @@ function posedModel(e,dt){
 // thing back to the chest. Never behind the back or across to the far side: it reaches as near as that allows.
 const REACH_DROP=.2,REACH_LONG=.6,REACH_SINK=.17,REACH_MORE=.45,REACH_END=.68,REACH_POLE=new V3(-1,-.4,.4),_rcT=new V3();
 const _rchq=new THREE.Quaternion(),_rchy=new THREE.Vector3(0,1,0);   // (the head round to a thing: turned about the chest's upright, so the tip down stays as it is)
+// The gun's muzzle goes to the ground while the free hand reaches (REACH_TIP). Against a wall it was tipped up to fit (u.tk), and
+// straight down from there would swing it through the wall, so it goes round by the left, across the body, no nearer the wall
+// on the way (turned as far as before about an axis that itself turns half way round). The barrel is `up` over the grip, so
+// pointing down it is that much nearer the wall: what comes back is how far to draw the gun in for it.
+const REACH_TIP=.55,_glq=new THREE.Quaternion(),_glv=new V3();
+function gunLower(u,g,rx,ry,rz,dt,up){u.tr=(u.tr||0)+((u.rq||0)-(u.tr||0))*(1-Math.exp(-dt*30));if(u.tr<.002&&!u.rq){u.tr=0;return 0}
+  const k=sm01((u.tk||0)/.3),s=u.tr*k,f=Math.PI*s,A=rx+Math.max(0,REACH_TIP-rx)*s;
+  g.quaternion.setFromAxisAngle(_glv.set(0,1,0),ry).multiply(_glq.setFromAxisAngle(_glv.set(1,0,0),-REACH_TIP*(u.rq||0)*(1-k)))
+    .multiply(_glq.setFromAxisAngle(_glv.set(Math.cos(f),Math.sin(f),0),A)).multiply(_glq.setFromAxisAngle(_glv.set(0,0,1),rz));return up*Math.sin(A)*s}
 function reachArm(e,u,q){const R=e.rch,m=e.model,t=(performance.now()-R.at)/1000,f=sm01((t-.22)/.2);
   const c=Math.cos(m.rotation.y),s=Math.sin(m.rotation.y),dx=R.x-m.position.x,dz=R.z-m.position.z,x=(dx*c-dz*s)/BS,z=(dx*s+dz*c)/BS;
   _rcT.set(clamp(x,-.75,.05),(R.y-m.position.y)/BS,clamp(z,R.lid?-9:-.9,-.55));
@@ -8750,7 +8772,7 @@ function poseModel(e,dt){
   if(u.swp){if(H&&!hh){swq=swd;const a=GSTOW[H.one?1:0];x+=(a[0]-x)*swq;y+=(a[1]-y)*swq;z+=(a[2]-z)*swq;rx+=(a[3]-rx)*swq}
     else{y-=swd*.4;rx-=swd*1.2}}
   const ha=u.fp?u.fv[6]:0;if(ha>0){z+=.2*ha;x+=.08*ha;rx+=.45*ha}   // (hit on the right: the gun arm flung back)
-  if(u.rq){y-=.2*u.rq;rx-=.55*u.rq;z+=.04*u.rq}   // (reaching for something: the gun drops out of the way, muzzle to the ground)
+  if(u.rq){y-=.2*u.rq;z+=.04*u.rq}   // (reaching for something: the gun drops out of the way, muzzle to the ground: gunLower)
   // a wall, a ramp or a tree nearer than the barrel is long (drawing only; shots are unchanged): the weapon is drawn back and
   // its muzzle tipped up, just far enough not to go into it (or through it, for whoever is on the far side)
   let tb=0,ta=0;
@@ -8760,14 +8782,14 @@ function poseModel(e,dt){
       if(out>room){const h=clamp(room-len*ca,Math.min(h0,.14),h0);tb=h0-h;if(h+len*ca>room)ta=Math.max(0,Math.min(1.5,Math.acos(clamp((room-h)/len,0,1)))-rx)}}}
   u.tb=(u.tb||0)+(tb-(u.tb||0))*(1-Math.exp(-dt*(tb>(u.tb||0)?28:10)));u.tk=(u.tk||0)+(ta-(u.tk||0))*(1-Math.exp(-dt*(ta>(u.tk||0)?28:10)));
   if(H&&u.tk+u.tb>.002){z+=u.tb;rx+=u.tk;y-=.05*Math.min(1,u.tk)}else u.tk=u.tb=0;
-  g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
+  g.rotation.set(rx,ry,rz,'YXZ');z+=gunLower(u,g,rx,ry,rz,dt,GUN_TIP[gk]?GUN_TIP[gk][0]:0);_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
   if(R)g.position.add(_rca);
   if(hh){const q=u.hk,b1=u.bones[1],up=swd*.4;
     // a heal: before the chest in both hands, and in use a bottle's neck to the mouth, tipped further the emptier it gets, or the box
     // lower down, in the left hand
     let th=0;_healC.set(hh.h[0],hh.h[1]-up,hh.h[2]-.22);
     if(u.hd){th=(.95+.7*HL.p+.06*HL.b)*q;b1.updateMatrix();_ht.set(0,1.7-SPINE_Y,-.25).applyMatrix4(b1.matrix);_ht.y-=.26*Math.cos(th);_ht.z-=.26*Math.sin(th);_healC.lerp(_ht,q)}
-    else{th=(.3+(u.hm?.55*HL.o:0))*q;b1.updateMatrix();_ht.set(.08,1.36-SPINE_Y,-.46).applyMatrix4(b1.matrix).applyMatrix4(u.bones[0].matrix);_healC.lerp(_ht,q)}
+    else{th=(.3+(u.hm?.55*HL.o:0))*q;b1.updateMatrix();_ht.set(.08,(u.hm?1.24:1.36)-SPINE_Y,u.hm?-.54:-.46).applyMatrix4(b1.matrix).applyMatrix4(u.bones[0].matrix);_healC.lerp(_ht,q)}
     g.rotation.set(th,-(u.hd?.3:.5)*q,0,'YXZ');g.position.set(_healC.x,_healC.y-.1*Math.sin(th),_healC.z+.1*Math.cos(th))}
   if((!H&&!hh)||!g.visible){heldFollow(u);return}
   // with the hands on it: the weapon goes with the hips (so the chest's lean and sway don't tip the aim), then each hand
