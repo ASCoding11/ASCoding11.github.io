@@ -94,6 +94,7 @@ fixed the run says so, and the line comes out.
   keep everyone when thousands play.
 - `_tests/saved-numbers.test.js`: Putterby, Starhop and the football puzzles show a saved number as a number, or 0 if it isn't one.
 - `_tests/online-list.test.js`: the Online list's check-ins stay seldom, and every page that counts who is online waits longer than one takes.
+- `_tests/old-scripts.test.js`: every game has `offline.js`, and an old script in the browser's store makes the page open again, once, without disturbing somebody who is playing.
 - `_tests/offline-storage.test.js`: offline mode keeps one copy of each file, and drops the longest unopened games when it holds too much.
 - `_tests/code-map.test.js`: the admin page's Code map: the script makes it from the repo, the admin page opens what the script seals, and the viewer draws every file.
 - `_tests/private-names.test.js`: a Google player's own name and email are never readable in the leaderboard data (only sealed, for the admin page).

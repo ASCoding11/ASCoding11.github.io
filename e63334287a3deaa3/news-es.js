@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Games start right after an update": "Los juegos arrancan justo después de una actualización",
+    "Over 100 games no longer get stuck on loading because your browser kept an old piece of them.": "Más de 100 juegos ya no se atascan al cargar porque tu navegador guardaba una parte antigua.",
+    "Games you open straight from their link are now saved for playing without internet too. Big ones may need a second visit.": "Los juegos que abres directamente desde su enlace ahora también se guardan para jugar sin internet. Los más grandes pueden necesitar una segunda visita.",
     "Alone in a lobby? Now it tells you how to play bots": "¿Solo en una sala? Ahora te dice cómo jugar con bots",
     "Shell Crackers, Props vs Hunters and Chromaflage: if nobody else is online yet, the waiting screen says how to jump into practice with bots.": "Shell Crackers, Props vs Hunters y Chromaflage: si todavía no hay nadie conectado, la pantalla de espera explica cómo entrar a la práctica con bots.",
     "Props vs Hunters: the lobby panel no longer covers the key hints at the bottom of the screen.": "Props vs Hunters: el panel de la sala ya no tapa las teclas de ayuda de abajo.",
