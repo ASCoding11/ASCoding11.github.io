@@ -3126,7 +3126,7 @@ function planBots(n){
   B.bots={};const rn=n.rn,dur=n.dur,p=makePrompt(n.pr),ents=entriesOf(p);
   for(const u of n.pl){if(!isBot(u)||n.out.indexOf(u)>=0)continue;
     const fail=Math.random()<.1+rn*.02;
-    let a='';const known=ents.filter(e=>e.core);if(!fail&&known.length){const bag=[];for(const e of known)for(let i=0;i<e.w*e.w;i++)bag.push(e);a=pick(bag).al[0]} // bots stick to the hand-written answers
+    let a='';const known=p.L==='@words'?ents.filter(e=>e.core):filtered(listEntries(p.L),p.f?safeRe(p.f):null);if(!fail&&known.length){const bag=[];for(const e of known)for(let i=0;i<e.w*e.w;i++)bag.push(e);a=pick(bag).al[0]} // bots stick to the hand-written answers
     B.bots[u]={a,t:n.t0+rand(1500,Math.min(dur*.85,dur-800)),done:false};
   }
 }

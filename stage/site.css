@@ -1,0 +1,236 @@
+/* The site's base look ("Stage", December 2026): Mona Sans, a warm dark stage, filled rounded surfaces with no borders,
+   pill buttons and very wide headings. Colours here follow the device (only the admin page uses them bare);
+   pages.css, loaded after this file by every public page, makes them dark unless Light is picked. See _docs/site/pages.md. */
+
+/* Stand-ins shown for the moment before the web font arrives: Arial, resized to take the same room as Mona Sans, so the page
+   doesn't move when they swap. Measured from the font files (size-adjust = average width of English text against Arial;
+   ascent and descent = the font's own, divided by that). Body text is normal width; headings are width 125%, so they have
+   their own faces. Only letters and punctuation: arrows and symbols keep the device's own font.
+   Text widths are in em, not ch: 1ch is the width of "0" in whichever font is showing. */
+@font-face{font-family:"Mona Sans Fallback";font-weight:400 450;font-stretch:100%;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:104.7%;ascent-override:104.1%;descent-override:30.6%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Mona Sans Fallback";font-weight:451 599;font-stretch:100%;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:106.4%;ascent-override:102.5%;descent-override:30.1%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Mona Sans Fallback";font-weight:600 800;font-stretch:100%;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:101%;ascent-override:108%;descent-override:31.7%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Mona Sans Fallback";font-weight:400 800;font-stretch:125%;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:111%;ascent-override:98.2%;descent-override:28.8%;line-gap-override:0%;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+
+:root{
+  color-scheme:light;
+  --ground:#FFFFFF; --panel:#F6F3F1; --panel-2:#ECE7E4; --ink:#120D0D; --ink-2:#5A5150; --ink-3:#716765; --line:#E2DBD8;
+  --accent:#A84A00; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#1A1516; --tape-ink:#E9E1DE;
+  --body:"Mona Sans","Mona Sans Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:var(--body); --display:var(--body);
+  --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --mono:var(--code);
+  --r-big:28px; --r-card:18px; --r-field:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+/* Dark: the device's dark mode (Auto, unless Light was chosen), or Dark chosen with the theme switch (theme.js) */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0A0808; --panel:#151112; --panel-2:#1F1A1B; --ink:#F5F0EC; --ink-2:#AFA5A1; --ink-3:#8A807C; --line:#2A2324;
+    --accent:#FF8A1F; --accent-ink:#160B02; --up:#4CC98A; --down:#F2796C; --tape:#171213; --tape-ink:#D9CFCB;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0A0808; --panel:#151112; --panel-2:#1F1A1B; --ink:#F5F0EC; --ink-2:#AFA5A1; --ink-3:#8A807C; --line:#2A2324;
+  --accent:#FF8A1F; --accent-ink:#160B02; --up:#4CC98A; --down:#F2796C; --tape:#171213; --tape-ink:#D9CFCB;
+}
+
+*{box-sizing:border-box}
+/* clear of the notch on a sideways phone */
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;font-weight:420;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:0 max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+/* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:color-mix(in srgb,var(--accent) 32%,transparent)}
+code,pre,kbd,samp{font-family:var(--code)}
+
+/* ---------- headings ---------- */
+h1,h2,h3,h4{font-family:var(--head);font-stretch:125%;text-wrap:balance}
+h1{font-size:clamp(38px,4.9vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.035em;margin:0 0 0 -.02em}
+h2{font-size:clamp(24px,2.6vw,34px);font-weight:680;line-height:1.1;letter-spacing:-.03em;margin:0 0 18px}
+h3{letter-spacing:-.025em;line-height:1.15}
+
+/* ---------- top bar: a floating pill, always one row (theme.js scrolls the current page into view) ---------- */
+.topbar{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:56px;margin:8px -6px 0;padding:6px 8px 6px 14px;border-radius:999px;
+  background:color-mix(in srgb,var(--panel) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.wordmark{flex:none;display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:700;font-stretch:125%;line-height:1;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+/* the logo before the name: the white version, or the black one when Light is picked (both in logo/) */
+.wordmark::before{content:"";flex:none;width:36px;height:28px;background:url(/logo/as-logo-dark-mode.svg) center/contain no-repeat}
+:root[data-theme="light"] .wordmark::before{background-image:url(/logo/as-logo-light-mode.svg)}
+.nav{position:relative;flex:1 1 0;min-width:0;display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px}
+.nav::-webkit-scrollbar{display:none}
+.topbar:not(:has(.nav)) .wordmark{margin-right:auto}   /* the Back Room's bar has no menu */
+.nav a:first-child{margin-left:auto}
+.nav a{flex:none;white-space:nowrap;font-size:14px;font-weight:500;line-height:1;text-decoration:none;color:var(--ink-2);padding:12px 14px;border-radius:999px;transition:color .16s,background-color .16s}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--ink);background:var(--panel-2)}}
+.nav a[aria-current="page"]{color:var(--ground);background:var(--ink);font-weight:600}
+.nav a:focus-visible{outline-offset:-3px}
+/* theme.js adds these while there is more to swipe to that way */
+.nav.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+.nav.fade-r{-webkit-mask-image:linear-gradient(270deg,transparent,#000 28px);mask-image:linear-gradient(270deg,transparent,#000 28px)}
+.nav.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+/* Sign in (account.js writes its own rules after ours, so these carry more weight) */
+html body .topbar #acct{order:2;flex:none;margin-left:0}
+html body .topbar .nav{order:0;flex-basis:0;margin-left:0}
+html body .topbar #acct button{font-family:var(--body);font-size:14px;font-weight:600;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--panel-2);border:0;border-radius:999px;min-height:40px;padding:0 16px}
+html body .topbar #acct .menu button{width:100%}
+html body .topbar #acct .menu{border:0;border-radius:var(--r-card);background:var(--panel-2);padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+html body .topbar #acct .menu button{background:var(--panel)}
+html body .topbar .theme-sw{order:3;flex:none;margin:0}
+.topbar .theme-sw .tsw-b{width:40px;height:40px;border:0;border-radius:999px;background:var(--panel-2);color:var(--ink)}
+@media (max-width:640px){
+  .topbar{padding-left:12px;gap:6px;margin-inline:-6px}
+  .wordmark{font-size:0;gap:0}
+  .nav a{font-size:13.5px;padding:12px 12px}
+  html body .topbar #acct button{padding:0 12px;font-size:13px}
+}
+@media (max-height:500px){.topbar{position:relative;top:0;min-height:52px;margin-top:6px}}
+
+/* ---------- page heading: the title on the left; on a wide screen what goes with it (.lead) sits on the right,
+   along the title's baseline, so neither half is empty ---------- */
+header{padding:clamp(36px,6vh,64px) 0 clamp(28px,4vh,40px)}
+.page-head{display:grid;grid-template-columns:minmax(0,1fr)}
+.page-head > :not(.title,.lead){grid-column:1/-1}
+.page-head > .title,.page-head > .lead{min-width:0}
+.page-head .lead .intro{margin-top:18px}
+.page-head .title > .kicker:not(:has(a)){display:none}
+.page-head .title > :is(.crumbs,.kicker){margin-bottom:12px}
+@media (min-width:900px){
+  .page-head{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(40px,6vw,88px);align-items:end}
+  .page-head > .title{grid-column:1}
+  .page-head > .lead{grid-column:2}
+  .page-head:has(.lead :is(.actions,.pg-actions)){align-items:start}
+  .page-head .lead .intro{margin-top:0}
+}
+.kicker{font-size:14px;font-weight:550;color:var(--accent);margin:0 0 10px}
+.kicker a{text-underline-offset:3px}
+.intro{max-width:36em;font-size:clamp(16.5px,1.35vw,18px);line-height:1.55;color:var(--ink-2);margin:18px 0 0;text-wrap:pretty}
+.intro a{text-underline-offset:3px}
+.lead > .actions{margin-top:22px}
+.crumbs{font-size:13.5px;font-weight:500;color:var(--ink-3);margin:0 0 14px}
+.crumbs a{color:var(--ink-2);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+
+/* links to each project under a page's heading: one slim row of pills */
+.jump{margin-top:26px}
+.jump .related{display:flex;flex-wrap:nowrap;gap:8px;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.jump .related::-webkit-scrollbar{display:none}
+.jump .related li{flex:none}
+.jump .related a{display:block;padding:12px 18px;border-radius:999px;line-height:1.2}
+.jump .related b{font-size:14.5px;font-weight:550;font-stretch:100%;letter-spacing:0;margin:0}
+.jump .related span{display:none}
+.project[id]{scroll-margin-top:84px}
+
+section{padding-top:8px}
+
+/* ---------- project cards: the picture big and edge to edge beside the words ---------- */
+.stack{display:flex;flex-direction:column;gap:28px}
+.project{background:var(--panel);border-radius:var(--r-big);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-width:0}
+@media (max-width:860px){.project{grid-template-columns:minmax(0,1fr)}}
+.shot{display:block;background:var(--tape);position:relative;min-height:380px;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.02)}}
+.shot:focus-visible{outline-offset:-3px}
+@media (max-width:860px){.shot{min-height:0;aspect-ratio:16/10}}
+/* .whole: a drawing that only makes sense uncropped (Daedalus). Beside its text it shows whole on its own blueprint blue, top and bottom edges faded; 31.25cqw is half the height of a 16:10 picture as wide as the card's picture side */
+@media (min-width:861px){.shot.whole{background:#081522;container-type:inline-size}.shot.whole img{--h:31.25cqw;--m:linear-gradient(transparent calc(50% - var(--h)),#000 calc(50% - var(--h) + 14px),#000 calc(50% + var(--h) - 14px),transparent calc(50% + var(--h)));object-fit:contain;object-position:center;-webkit-mask-image:var(--m);mask-image:var(--m)}}
+.shot .ticker{position:absolute;left:0;right:0;bottom:0;background:var(--tape);color:var(--tape-ink);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;padding:9px 0}
+.ticker span{display:inline-block;animation:run 30s linear infinite}
+.ticker b{font-weight:700;margin:0 6px 0 22px}
+.ticker i{font-style:normal}
+.ticker .u{color:#6FE0A6} .ticker .d{color:#FF9A8E}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.body{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:0}
+.body h2,.body h3{font-size:clamp(28px,2.9vw,40px);font-weight:700;line-height:1.05;letter-spacing:-.035em;margin:0}
+.body > p{margin:0;color:var(--ink-2);line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:0;padding:0;margin:-6px 0 0;list-style:none;font-size:13.5px;font-weight:500;color:var(--ink-3)}
+.tags li:not(:last-child)::after{content:"·";padding:0 8px}
+.feats{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink-2)}
+.feats b{color:var(--ink);font-weight:600}
+.feats li::marker{color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.note{font-size:13.5px;color:var(--ink-3)}
+/* a card's long list of features, folded away until asked for */
+.more{font-size:15px}
+.more summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14.5px;font-weight:600;list-style:none;color:var(--ink);padding:6px 0;min-height:36px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease)}
+.more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.more .feats{margin-top:10px}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.places a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--panel-2);font-size:14px;font-weight:550;text-decoration:none}
+@media (hover:hover) and (pointer:fine){.places a:hover{background:color-mix(in srgb,var(--panel-2) 86%,var(--ink))}}
+.more .note{margin:12px 0 0}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid transparent;background:var(--panel-2);color:var(--ink);font-size:15px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;transition:background-color .16s,transform .16s,color .16s}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:color-mix(in srgb,var(--panel-2) 88%,var(--ink))}}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--ink);color:var(--ground)}
+@media (hover:hover) and (pointer:fine){.btn.primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.how{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--panel);border-radius:var(--r-card);padding:22px 24px}
+.step .n{font-size:13px;font-weight:600;color:var(--accent)}
+.step h3,.step h4{font-size:19px;font-weight:660;line-height:1.2;margin:8px 0 6px}
+.step p{margin:0;font-size:15px;color:var(--ink-2)}
+
+.empty{background:var(--panel);border-radius:var(--r-big);padding:36px 28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.empty h3{font-size:clamp(24px,2.8vw,32px);font-weight:700;line-height:1.1;margin:0}
+.empty p{margin:0;color:var(--ink-2);max-width:33.6em}
+
+footer{margin-top:72px;padding:24px 0 0;font-size:13.5px;color:var(--ink-3)}
+footer a{text-decoration:none;color:var(--ink-2)}
+@media (hover:hover) and (pointer:fine){footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+@media (pointer:coarse){footer a{display:inline-block;padding:13px 2px}}
+
+/* ---------- guides, About, Terms, Contact: long-form reading in a column down the middle ---------- */
+header:has(~ .guide),.guide,.guide ~ footer{max-width:720px;margin-inline:auto}
+header:has(~ .guide){padding-bottom:24px}
+header:has(~ .guide).page-head{grid-template-columns:minmax(0,1fr)}
+header:has(~ .guide).page-head > *{grid-column:1}
+header:has(~ .guide).page-head .lead .intro,header:has(~ .guide) .intro{margin-top:20px}
+.guide{padding-top:8px}
+.guide h2{font-size:clamp(23px,2.4vw,29px);margin:52px 0 14px;scroll-margin-top:88px}
+.guide > h2:first-child{margin-top:8px}
+.guide h3{font-size:19px;font-weight:660;margin:30px 0 8px}
+.guide p,.guide li{color:var(--ink);font-size:17px;line-height:1.72;text-wrap:pretty}
+.guide p{margin:0 0 16px}
+.guide ul,.guide ol{margin:0 0 18px;padding-left:22px}
+.guide li{margin:6px 0}
+.guide li::marker{color:var(--accent)}
+.guide a{color:var(--accent);text-underline-offset:3px}
+.guide .callout{background:var(--panel);border-radius:var(--r-card);padding:20px 24px;margin:22px 0}
+.guide .callout p:last-child{margin:0}
+.guide table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0 22px;font-size:15px;background:var(--panel);border-radius:var(--r-card);overflow:hidden}
+.guide th,.guide td{padding:11px 14px;text-align:left;vertical-align:top}
+.guide tr + tr > *{border-top:1px solid var(--line)}
+.guide th{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.guide .meta{font-size:14px;color:var(--ink-3);margin:0 0 8px}
+/* the list of a long page's headings, beside it on a wide screen (theme.js builds it) */
+.toc{display:none}
+@media (min-width:1220px){
+  .toc{display:block;float:left;width:200px;margin:12px 0 0 -250px;position:sticky;top:92px;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:thin}
+  .toc a{display:block;padding:7px 0;font-size:13.5px;line-height:1.35;text-decoration:none;color:var(--ink-3)}
+  .guide .toc a{color:var(--ink-3)}
+  .toc a[aria-current="true"],.guide .toc a[aria-current="true"]{color:var(--ink);font-weight:600}
+  @media (hover:hover) and (pointer:fine){.guide .toc a:hover{color:var(--ink)}}
+}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.related a{display:block;background:var(--panel);border-radius:var(--r-card);padding:18px 20px;text-decoration:none;color:var(--ink);height:100%;transition:background-color .16s}
+.guide .related a{color:var(--ink)}
+.guide .related li{margin:0}
+.guide ul.related{padding:0}
+@media (hover:hover) and (pointer:fine){.related a:hover{background:var(--panel-2)}}
+.related b{display:block;font-size:18px;font-weight:660;font-stretch:125%;letter-spacing:-.025em;line-height:1.2;margin-bottom:4px}
+.related span{font-size:14px;line-height:1.45;color:var(--ink-2)}
+
+@media (prefers-reduced-motion: reduce){.shot img,.nav a,.btn,.related a,.more summary::after{transition:none}.ticker span{animation:none}@media (hover:hover) and (pointer:fine){.shot:hover img{transform:none}}}
+
+/* Fingers: the menu, the fold-out headings and the chips are 44px tall */
+@media (pointer:coarse){.nav a{padding-top:15px;padding-bottom:15px}.more summary{min-height:44px;display:flex;align-items:center}.nav{align-items:center}.topbar .wordmark{min-height:44px;min-width:44px;display:inline-flex;align-items:center}.btn.sm,.guide>p>a:only-child{min-height:44px}}

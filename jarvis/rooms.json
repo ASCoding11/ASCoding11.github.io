@@ -1,0 +1,9 @@
+{
+  "rooms": [
+    { "title": "ASCoding", "names": ["home", "home page"], "link": "../" },
+    { "title": "Games", "names": ["game", "play", "arcade"], "link": "../play/" },
+    { "title": "Web Apps", "names": ["projects", "apps"], "link": "../projects/" },
+    { "title": "Productivity", "names": ["productivity tools"], "link": "../productivity/" },
+    { "title": "Engineering Projects", "names": ["engineering"], "link": "../engineering/" }
+  ]
+}

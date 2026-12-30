@@ -4,7 +4,7 @@
  *
  *   A.play(name, { vol, rate, delay })            in the player's ears        A.at(name, pos, { vol, k, rate })   out in the world
  *   A.loop(name) -> { set(vol, rate), stop() }    runs until stopped          A.loopAt(name, pos, vol)            the same, somewhere
- *   A.voice(line id, who) -> { dur, stop() }      a spoken line (js/story.js) A.bank(name)                        fetch a bank ahead of time
+ *   A.voice(line id, who) -> { dur, stop(), buf and t0 once it plays (js/speech.js) }      a spoken line (js/story.js) A.bank(name)                        fetch a bank ahead of time
  *   A.music(name | null, fade) · A.heat(0..1): how much of the track's fighting layer is heard (fight, serpent)
  *   A.space('cave' | 'sea' | 'room' | 'hall' | 'fog')
  *   A.step(1..10): the nine steps at the end, one drum and one note of the tune each; the tenth note is the one that comes home
@@ -60,10 +60,11 @@
   }
 
   // ---------------------------------------------------------------- voices: in the same room, out of the sea (the drowned), shouted from far off, or under a wedding veil
+  A.time = function () { return ctx ? ctx.currentTime - (ctx.outputLatency || 0) : 0; };      // (what is heard now; a voice's own beginning is h.t0)
   var how = {}; A.through = function (who, w) { how[who] = w; };
   A.voice = function (id, who) {
     var bank = 'vo' + (/^c(\d)/.test(id) ? RegExp.$1 : 'x'), e = idx && idx[bank] && idx[bank][id]; if (!e || !A.ok || held) return null; var h = { dur: e[2], src: null, dead: false, stop: function () { h.dead = true; if (h.src) { try { h.src.stop(); } catch (x) {} } } };
-    A.bank(bank).then(function () { return decode(bank, id); }).then(function (b) { delete bufs[bank + '/' + id]; if (!b || h.dead) return; var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; h.src = s; g.gain.value = 1; var w = how[who] || (who === 'drown' ? 'sea' : 'room'); chain(w, s, g); g.connect(bus.voice); var sd = ctx.createGain(); sd.gain.value = w === 'sea' ? 1.1 : w === 'far' ? .7 : .22; g.connect(sd); sd.connect(A.send); s.start(); s.onended = function () { g.disconnect(); sd.disconnect(); }; }).catch(function () {}); return h;
+    A.bank(bank).then(function () { return decode(bank, id); }).then(function (b) { delete bufs[bank + '/' + id]; if (!b || h.dead) return; var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; h.src = s; g.gain.value = 1; var w = how[who] || (who === 'drown' ? 'sea' : 'room'); chain(w, s, g); g.connect(bus.voice); var sd = ctx.createGain(); sd.gain.value = w === 'sea' ? 1.1 : w === 'far' ? .7 : .22; g.connect(sd); sd.connect(A.send); s.start(); h.buf = b; h.t0 = ctx.currentTime; s.onended = function () { g.disconnect(); sd.disconnect(); }; }).catch(function () {}); return h;
   };
   function chain(w, s, g) { var l = []; function f(t, fr, q, db) { var x = ctx.createBiquadFilter(); x.type = t; x.frequency.value = fr; if (q) x.Q.value = q; if (db) x.gain.value = db; l.push(x); } if (w === 'sea') { f('highpass', 140, .7); f('peaking', 430, 1.6, 6); f('lowpass', 1500, .9); f('lowpass', 2400, .7); } else if (w === 'far') { f('highpass', 320, .7); f('peaking', 1200, 1, 3); f('lowpass', 2600, .7); } else if (w === 'veil') { f('peaking', 350, 1, 2); f('lowpass', 3000, .7); } else f('peaking', 3000, .8, 1.5); var n = s; l.forEach(function (x) { n.connect(x); n = x; }); n.connect(g); }
 

@@ -5,6 +5,8 @@ const botRun = async (t, late = 0) => { const n = await t.eval(late => { const r
 const SHORT = ['start', 'straight', 'straight', 'cp', 'straight', 'straight', 'straight', 'finish'], code = (t, pieces) => t.eval(pieces => { const R = __rl.RL, ix = id => R.PIECES.findIndex(p => p.id === id); return R.encodeTrack({ name: 'Short one', theme: 0, pieces: pieces.map((id, z) => ({ t: ix(id), x: 0, y: 0, z, r: 0, w: 1 })) }); }, pieces);
 const own = async (t, pieces = SHORT) => { await t.press('#editBtn'); await t.page.fill('#mCode', await code(t, pieces)); await t.press('#mImport'); };
 const drive = async t => { await t.press('#mineList .btn.mint'); await t.press('#sheetBody .btn'); await t.needs(() => __rl.G.mode === 'race' && !__rl.G.overlay, 3000, 'the track did not open'); };
+// a clean run of the track Shortcut (HOUSE in the page), as the game records one
+const SHORTCUT = 'gYgBwAJCQMIBQIIDQMIBQIICQMICQIIEQEKAAkJAQsABwRfAA4IBQIIJwAPCAUCCAkCCAUBCQMEDgAOCA0DCAoABggJAwgFAggHABMEjwAVBgAVCQMIBQEKAAYEFwAXCAkCCAoABggOABIEcwAWCDkCKAUiKAUjKA0hLigJIS4oDSEuKAUhLygJIS4oBiBNJiAFJiAFJiAFJiAJJiAJJiAJJyAFJSIkBgQHFB4QFR0bEF0XEAUVERcQBRYQCRcQCRYQCRURAiAHJCYgFS0qIKkmIAcEBxQaEBUdGREdGhBZFxAFFhAFFhAFFhAJFxAFFxAJFhAJFxAFFxAFFxAFFhAJFhAFFhAJFxAFFxAFFhAJFxAFFhAFFxAFFhAFFhAFFhAFFhAFFhAFFREWEAUWEAUWEAUVERYQBRYQBRYQBRYQBRYQBRURFhAFFhAJFREXEAUWEAkXEAUWEAUXEAUXEAUWEAUWEAUXEAUXEAUWEAUXEAUXEAUVExQrEAkXEAUXEAUXEAUWEAkWEAUWEAUXEAUWEAUXEAUWEAUWEAUWEAUXEAUWEAUWEAUWEAUWEAUWEAkWEAUXEAUXEAUXEAUXEAUXEAUXEAcUBRIUVgQKJDYgCgANEhgFEQkpAigJIigFIigJIS8oBSEtKiAFLigJIS4gVSYgBSYgCSYgBScgCScgBSYgCSYgCSYgBSYgCScgBSYgCSYgBScgBScgBScgBScgBScgBSYgCSYgBScgBScgBSYgBScgCSYgCScgCSYgDSYgDSYgFiQzIAYkBiAGJGYEChRHBA8kH4SnBHIAFhAGGAkTCAkCCAkDCAUCCAcAEgSTABUHABUJAwgHAAYEq';
 const secs = s => { const [m, r] = s.split(':'); return Math.round((m * 60 + +r) * 1000); };
 
 export default {
@@ -103,8 +105,22 @@ export default {
       await t.press('#editBtn'); await t.press('#mNew'); await t.page.fill('#edName', 'High road'); await t.page.keyboard.press('Tab'); await t.page.selectOption('#edTheme', '2');
       // a slope up, a road without walls up there, a piece still higher and turned to the side, and a turned tree
       await t.eval(() => { __rl.edPut('slope', 0, 1, 0, 0); __rl.edPut('straight', 0, 3, 1, 0, 0); __rl.edPut('straight', 4, 3, 2, 1, 1); __rl.edPut('tree', -3, 2, 0, 3); }); await t.run(200); await t.press('#edBack'); const was = await tracks(); t.same([was.length, was[0][0], was[0][1], was[0][2].length], [1, 'High road', 2, 5], 'tracks, name, look and pieces after building'); t.check(['straight 0 1 3 0 0', 'straight 4 2 3 1 1'].every(p => was[0][2].includes(p)), 'the open piece and the raised and turned one were not kept: ' + was[0][2].join(', '));
-      await row(3); const c = await t.eval(() => document.querySelector('#dlg textarea').value); await answer(2); await row(5); t.same((await tracks()).length, 1, 'tracks while it still asks'); await answer(1); t.same(await tracks(), was, 'the tracks after Keep it');
+      await row(3); const c = await t.eval(() => document.querySelector('#dlg textarea').value); await answer(3); await row(5); t.same((await tracks()).length, 1, 'tracks while it still asks'); await answer(1); t.same(await tracks(), was, 'the tracks after Keep it');
       await row(5); await answer(2); await t.load(true); await t.press('#editBtn'); t.same([(await tracks()).length, await t.eval(() => document.querySelectorAll('#mineList .mrow').length)], [0, 0], 'tracks once it is deleted and the game opened again'); await t.page.fill('#mCode', c); await t.press('#mImport'); t.same(await tracks(), was, 'the track from its share code');
+    },
+    'the track from the owners is in Community, can be finished and gets a board': async t => {
+      await t.press('#commBtn'); await t.needs(() => document.querySelector('#commList .mrow'), 6000, 'nothing is listed in Community'); const row = await t.text('#commList .mrow'); t.check(/Shortcut/.test(row) && /Arjun/.test(row), 'the first track in Community is ' + row);
+      await t.press('#commList .mrow .btn'); t.same(await t.text('#sheetTitle'), 'Shortcut', 'the track that opens'); await t.press('#sheetBody .btn'); await t.needs(() => __rl.G.mode === 'race' && !__rl.G.overlay, 3000, 'the track did not open');
+      // a clean run of it, as a recording of the keys
+      await t.eval(g => { const r = Array.from(__rl.RL.decInputs(g, 72000, 2)); __rl.restart(); __rl.autoplay(r); __rl.advance((r.length - 150) / 120); }, SHORTCUT); await t.needs(() => !document.querySelector('#results').hidden, 6000, 'no results after the finish'); await t.eval(() => __rl.autoplay(null));
+      t.same(await t.eval(() => Object.values(__rl.save.pb).map(x => x.name)), ['Shortcut'], 'the bests saved after a clean run'); t.check(await t.until(() => /\(you\)/.test(document.querySelector('#resBoard').textContent), 6000), 'your time is not on its board: ' + await t.text('#resBoard'));
+    },
+    'Share can put a finished track in Community': async t => {
+      const share = async () => { await t.press('#mineList .mrow:first-child .btn:nth-of-type(3)'); await t.press('#dlgBtns .btn:nth-child(2)'); }; await own(t); await share(); t.same(await t.text('#dlgTitle'), 'Finish it first', 'sharing a track you never finished'); await t.press('#dlgBtns .btn');
+      await drive(t); await t.page.keyboard.down('w'); const ok = await t.until(() => !document.querySelector('#results').hidden, 9000); await t.page.keyboard.up('w'); t.need(ok, 'no results after the finish'); await t.load(true); await t.press('#editBtn');
+      // from the builder too, where See it has to leave the builder
+      await t.press('#mineList .btn:nth-of-type(2)'); await t.press('#edShare'); await t.press('#dlgBtns .btn:nth-child(2)'); await t.press('#dlgBtns .btn:nth-child(2)'); await t.needs(() => document.querySelector('#dlgTitle').textContent === 'Published!', 6000, 'it was not published'); await t.press('#dlgBtns .btn');
+      await t.needs(() => document.querySelectorAll('#commList .mrow').length === 2, 6000, 'your track is not in Community'); t.check(/Short one/.test(await t.text('#commList')), 'Community shows ' + await t.text('#commList')); t.same(await t.eval(() => [__rl.G.mode, document.querySelector('#ed').hidden]), ['menu', true], 'the builder after See it');
     },
     'a boost pad pushes you well past the speed of a plain road': async t => {
       // the same straight road with and without a pad, driven with nothing but the gas: the highest speed on the dial and the time
@@ -113,6 +129,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'the owners\' track is not listed', find: 'for(const h of HOUSE){', put: 'for(const h of []){', test: 'the track from the owners is in Community, can be finished and gets a board' },
+    { name: 'See it stays in the builder', find: "G.mode==='edit'?toMenu('comm'):openComm()", put: 'openComm()', test: 'Share can put a finished track in Community' },
     { name: 'the best it compares with is the saved one', find: 'G.pb=pb?{...pb}:null;', put: 'G.pb=pb;', test: 'beating your best shows by how much, and a medal it earned' },
     { name: 'the ghost switch waits for a restart', find: "if(G.mode==='race'&&G.overlay==='pause')ghostsReset()", put: '', test: 'the ghost goes as soon as you switch it off in the pause' },
     { name: 'the best is not saved', find: 'save.pb[key]=e;saveNow();', put: 'save.pb[key]=e;', test: 'a clean finish gives its time and the medals it earned' },

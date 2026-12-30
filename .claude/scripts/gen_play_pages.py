@@ -214,7 +214,9 @@ def main():
         others = [o for o in games if o['cat'] == g['cat'] and o['slug'] != g['slug']][:3]
         if len(others) < 3:
             others += [o for o in games if o['slug'] != g['slug'] and o not in others][:3 - len(others)]
-        title = f'{g["name"]}: play free online | ASCoding Games'
+        # what the game is, in the words people search for ("search" in the JSON); Google cuts a title at about 60
+        title = f'{g["name"]}: {g["search"]}' if g.get('search') else f'{g["name"]}: play free online | ASCoding Games'
+        assert len(title) <= 60, f'title over 60 characters: {title}'
         d = f'{g["name"]} is a free {g["cat"].lower()} game you can play in your browser. {g["tag"]}'
         out = HEAD.format(title=e(title), desc=e(d), url=f'{GH}/play/{g["slug"]}/', img=f'{GH}/play/img/{g["slug"]}.jpg', cur='')
         out += f'''  <main>

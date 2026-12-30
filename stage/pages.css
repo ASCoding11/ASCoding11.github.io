@@ -1,0 +1,73 @@
+/*
+ * The public pages' theme: dark unless Light is picked, over site.css's base look. Loaded straight after site.css and
+ * before the page's own <style>:
+ *
+ *   <link rel="stylesheet" href="../site.css?v=20261229r">
+ *   <link rel="stylesheet" href="../pages.css?v=20261229r">
+ *
+ * Pages inside a project say so on their <html> tag, data-look="project", and get an oxblood glow at the top of the
+ * same ground. See _docs/site/pages.md.
+ */
+:root{
+  --maroon:#7A0F16; --orange:#FF8A1F; --orange-hi:#FF8A1F; --red:#F0565C;
+  --mono:var(--body);             /* labels are set in the body face; real code uses --code (site.css) */
+  --theme-auto:dark;              /* Auto is dark here whatever the device says: the switch's menu (theme.js) says so */
+  --theme-bar:var(--ground);      /* the phone browser's own bar takes this colour, in either theme (theme.js) */
+}
+:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --ground:#0A0808; --panel:#151112; --panel-2:#1F1A1B; --ink:#F5F0EC; --ink-2:#AFA5A1; --ink-3:#8A807C; --line:#2A2324;
+  --accent:#FF8A1F; --accent-ink:#160B02; --up:#4CC98A; --down:#F2796C; --tape:#171213; --tape-ink:#D9CFCB;
+  --lift:none;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --ground:#FFFFFF; --panel:#F6F3F1; --panel-2:#ECE7E4; --ink:#120D0D; --ink-2:#5A5150; --ink-3:#716765; --line:#E2DBD8;
+  --red:#A3121B; --orange-hi:#C25700;
+  --accent:#A84A00; --accent-ink:#FFFFFF; --up:#0B7A43; --down:#B42318; --tape:#1A1516; --tape-ink:#E9E1DE;
+  --lift:none;
+}
+/* inside a project (data-look="project"): the same ground with an oxblood glow at the top */
+:root[data-look="project"]:not([data-theme="light"]){--glow-a:rgba(122,15,22,.42); --glow-b:rgba(255,138,31,.07)}
+:root[data-look="project"][data-theme="light"]{--glow-a:rgba(122,15,22,.07); --glow-b:rgba(255,138,31,.09)}
+[data-look="project"] body{
+  background:radial-gradient(70% 520px at 0% -120px,var(--glow-a),transparent 72%),radial-gradient(60% 480px at 100% -160px,var(--glow-b),transparent 70%),var(--ground);
+  background-repeat:no-repeat;
+}
+
+/* the Back Room has its own sticky bars (search, game types): its top bar scrolls away so they can have the top */
+:root:has(.br-games) .topbar{position:relative;top:0}
+
+/* touch: the logo is small, so its tap area reaches past it; the trail above a title gets unseen room too */
+@media (pointer:coarse){
+  .wordmark{position:relative}.wordmark::after{content:"";position:absolute;inset:-10px -8px}
+  .crumbs a,.kicker a{position:relative}.crumbs a::after,.kicker a::after{content:"";position:absolute;inset:-14px -7px}
+  .rules summary{padding-block:11px;margin-block:-11px}
+  .guide p a,.guide li a,.guide td a{padding-block:7px}   /* unseen room above and below a link: it doesn't move the lines */
+}
+@media (max-width:340px){.guide p a,.guide li a{overflow-wrap:anywhere}}   /* a long address wraps rather than push the page wider than a very narrow phone */
+
+/* ---------- touch: a press shows at once, like an app ----------
+   Hover looks are only for a mouse (the @media (hover:hover) and (pointer:fine) around each :hover rule here, in site.css and in the
+   pages): on a phone they used to stay on after a tap. Instead, whatever is under the finger dims while it's held, in place of the
+   browser's grey box. theme.js has the touch listener iPhones need for :active. Two quick taps on a button don't zoom the page. */
+/* the English / Español switch (lang.js writes its own styles; these out-rank them) */
+html body .lng .lng-opts{border:0;border-radius:999px;background:var(--panel-2);padding:3px}
+html body .lng .lng-opts button{border:0;border-radius:999px}
+html body .lng .lng-opts button[aria-checked="true"]{background:var(--ink);color:var(--ground)}
+
+@media (pointer:coarse){
+  :where(a,button,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+  :where(a,button,summary,[role="button"]):active{opacity:.65}
+}
+
+/* On paper: dark ink on white whatever the theme, no menus or buttons, and nothing cut in half by a page break. */
+@media print{
+  :root:root:root:root{color-scheme:light; --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F2F2EF; --ink:#101214; --ink-2:#43484E; --ink-3:#585E65; --line:#CFCFCA; --red:#A3121B; --orange-hi:#A34A00; --accent:#A34A00; --accent-ink:#101214; --up:#0B6B3B; --down:#B42318; --tape:#FFFFFF; --tape-ink:#101214; --lift:none; --glow-a:transparent; --glow-b:transparent;}
+  html:root body{background:#FFFFFF !important; color:var(--ink)}
+  .topbar,.btn,.toast,.skip,.toc{display:none !important}
+  .guide .callout,.guide table{border:1px solid var(--line)}
+  h1,h2,h3,h4{break-after:avoid}
+  img,svg,figure,tr,blockquote{break-inside:avoid}
+}

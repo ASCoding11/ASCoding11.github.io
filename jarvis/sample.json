@@ -1,0 +1,367 @@
+{
+ "title": "Planetary gearbox",
+ "parts": [
+  {
+   "id": "ring",
+   "name": "Ring gear",
+   "material": "steel",
+   "shape": {
+    "type": "subtract",
+    "from": {
+     "type": "ring_gear",
+     "teeth": 48,
+     "module": 2,
+     "h": 20,
+     "od": 124
+    },
+    "cut": [
+     {
+      "type": "cylinder",
+      "d": 5.5,
+      "h": 30,
+      "at": [
+       56,
+       0,
+       0
+      ],
+      "pattern": {
+       "count": 6
+      }
+     }
+    ]
+   },
+   "at": [
+    0,
+    0,
+    20
+   ],
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "back-plate",
+   "name": "Back plate",
+   "material": "aluminum",
+   "shape": {
+    "type": "subtract",
+    "from": {
+     "type": "cylinder",
+     "d": 124,
+     "h": 10
+    },
+    "cut": [
+     {
+      "type": "cylinder",
+      "d": 30,
+      "h": 20
+     },
+     {
+      "type": "cylinder",
+      "d": 5.5,
+      "h": 20,
+      "at": [
+       56,
+       0,
+       0
+      ],
+      "pattern": {
+       "count": 6
+      }
+     }
+    ]
+   },
+   "at": [
+    0,
+    0,
+    5
+   ],
+   "explode": [
+    0,
+    0,
+    -70
+   ]
+  },
+  {
+   "id": "cover",
+   "name": "Front cover",
+   "material": "aluminum",
+   "shape": {
+    "type": "subtract",
+    "from": {
+     "type": "union",
+     "of": [
+      {
+       "type": "cylinder",
+       "d": 124,
+       "h": 8
+      },
+      {
+       "type": "cylinder",
+       "d": 46,
+       "h": 14,
+       "at": [
+        0,
+        0,
+        5
+       ]
+      }
+     ]
+    },
+    "cut": [
+     {
+      "type": "cylinder",
+      "d": 26,
+      "h": 40
+     },
+     {
+      "type": "cylinder",
+      "d": 88,
+      "h": 8.4,
+      "at": [
+       0,
+       0,
+       -4
+      ]
+     },
+     {
+      "type": "cylinder",
+      "d": 5.5,
+      "h": 20,
+      "at": [
+       56,
+       0,
+       0
+      ],
+      "pattern": {
+       "count": 6
+      }
+     }
+    ]
+   },
+   "at": [
+    0,
+    0,
+    34
+   ],
+   "explode": [
+    0,
+    0,
+    120
+   ]
+  },
+  {
+   "id": "sun",
+   "name": "Sun gear",
+   "material": "brass",
+   "shape": {
+    "type": "union",
+    "of": [
+     {
+      "type": "gear",
+      "teeth": 18,
+      "module": 2,
+      "h": 16
+     },
+     {
+      "type": "cylinder",
+      "d": 16,
+      "h": 54,
+      "at": [
+       0,
+       0,
+       -21
+      ]
+     }
+    ]
+   },
+   "at": [
+    0,
+    0,
+    20
+   ],
+   "explode": [
+    0,
+    0,
+    -150
+   ]
+  },
+  {
+   "id": "planet-1",
+   "name": "Planet gear 1",
+   "material": "bronze",
+   "shape": {
+    "type": "gear",
+    "teeth": 15,
+    "module": 2,
+    "h": 15,
+    "bore": 10,
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "at": [
+    33,
+    0,
+    20
+   ],
+   "explode": [
+    0,
+    0,
+    38
+   ],
+   "group": "Planet carrier"
+  },
+  {
+   "id": "planet-2",
+   "name": "Planet gear 2",
+   "material": "bronze",
+   "shape": {
+    "type": "gear",
+    "teeth": 15,
+    "module": 2,
+    "h": 15,
+    "bore": 10,
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "at": [
+    -16.5,
+    28.579,
+    20
+   ],
+   "explode": [
+    0,
+    0,
+    38
+   ],
+   "group": "Planet carrier"
+  },
+  {
+   "id": "planet-3",
+   "name": "Planet gear 3",
+   "material": "bronze",
+   "shape": {
+    "type": "gear",
+    "teeth": 15,
+    "module": 2,
+    "h": 15,
+    "bore": 10,
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "at": [
+    -16.5,
+    -28.579,
+    20
+   ],
+   "explode": [
+    0,
+    0,
+    38
+   ],
+   "group": "Planet carrier"
+  },
+  {
+   "id": "carrier",
+   "name": "Carrier",
+   "material": "titanium",
+   "shape": {
+    "type": "union",
+    "of": [
+     {
+      "type": "hull",
+      "of": [
+       {
+        "type": "cylinder",
+        "d": 22,
+        "h": 5,
+        "at": [
+         33,
+         0,
+         0
+        ],
+        "pattern": {
+         "count": 3
+        }
+       }
+      ]
+     },
+     {
+      "type": "cylinder",
+      "d": 24,
+      "h": 40,
+      "at": [
+       0,
+       0,
+       20
+      ]
+     },
+     {
+      "type": "cylinder",
+      "d": 9.8,
+      "h": 18,
+      "at": [
+       33,
+       0,
+       -9
+      ],
+      "pattern": {
+       "count": 3
+      }
+     }
+    ]
+   },
+   "at": [
+    0,
+    0,
+    31
+   ],
+   "explode": [
+    0,
+    0,
+    72
+   ],
+   "group": "Planet carrier"
+  },
+  {
+   "id": "bolts",
+   "name": "Cover bolts",
+   "material": "stainless",
+   "shape": {
+    "type": "bolt",
+    "d": 5,
+    "length": 36,
+    "head": "socket",
+    "at": [
+     56,
+     0,
+     0
+    ],
+    "pattern": {
+     "count": 6
+    }
+   },
+   "at": [
+    0,
+    0,
+    20.1
+   ],
+   "explode": [
+    0,
+    0,
+    165
+   ]
+  }
+ ]
+}

@@ -59,6 +59,10 @@ green/purple, red/teal, yellow/violet or pink/cyan (each pair checked under simu
 everyone sees the host's pick. Settings and garage are saved only in the browser under `boostball-` keys (`teams`,
 `marker`, `gfx`, `name`, `body`, `accent`, …; `kit` only with the garage switch on, see Kit below).
 
+**The controls tip and the countdown (December 2026):** while the tip of the first seconds is up, `#hud` has the class
+`tip` (`setHint`), and on touch screens `#banner` (3, 2, 1, GO!) moves clear of it: above the tip on a phone held
+upright, under it on one held sideways. Without the tip the banner sits where it always did.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses. While paused against bots `nowMs()` stands still, so the scoreboard does too.
 
