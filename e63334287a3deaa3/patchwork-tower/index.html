@@ -360,9 +360,12 @@ const SFX={
 };
 function setMute(m){muted=m;store.set('patchwork-mute',m?'1':'0');if(master)master.gain.value=m?0:0.5;const b=$('bMute');b.setAttribute('aria-pressed',String(m));b.textContent=m?'MUTE':'SND'}
 function saveBest(){
+  best=Math.max(best,+store.get('patchwork-best',0)||0);   // another tab may have a better one by now
   if(G.score>best){best=G.score;newBest=true;store.set('patchwork-best',String(best))}
   if(window.BackRoomStats){try{BackRoomStats.max('score',G.score);BackRoomStats.max('floor',G.level)}catch(e){}}
 }
+// a game left before its end keeps its best too: the page closed, or put away
+function keepBest(){if(inPlay()&&G.score)saveBest()}
 function drain(){
   if(!G.ev.length)return;
   for(const e of G.ev){if(e==='start')newBest=false;if(e==='clear'||e==='over')saveBest();if(SFX[e])SFX[e]()}
@@ -627,7 +630,8 @@ $('bHelp').addEventListener('click',()=>toggleHow(!howOpen));
 $('howClose').addEventListener('click',()=>toggleHow(false));
 if(KB)$('bKeys').addEventListener('click',()=>{setPaused(true);KB.open()});else $('bKeys').hidden=true;
 addEventListener('blur',()=>{for(const k in G.held)hold(G,k,false);if(G.state==='play')setPaused(true)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.state==='play')setPaused(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G.state==='play')setPaused(true);keepBest()}});
+addEventListener('pagehide',keepBest);
 
 /* ---------- loop: fixed steps of the rules, drawn in between ---------- */
 let last=0,acc=0;
