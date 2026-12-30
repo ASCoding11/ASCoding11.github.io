@@ -62,3 +62,19 @@ school's Edit button, or the overview heading. New buttons inside the lists need
 its full length. The dark theme's colours sit inside `@media screen`, so they never reach the paper. The full length
 comes from `field-sizing: content`. Firefox and older Safari don't have it, so there each box is printed from a plain copy of
 its text (`.onpaper`), made on `beforeprint` and removed on `afterprint`. The copy is never saved.
+
+**The editor (December 2026).** The live count sits in the dialog's header, so it stays in view while a draft scrolls. Limit,
+unit, kind and required are folded into one line (`#edSetBox`, `setLine()`) unless the prompt has no limit yet, so on a phone
+the draft is on the first screen. Status is in the row under the draft.
+
+**"Choose one" sets in a paste.** `parsePrompts()` gives the options after "respond to one of the following" a shared `set`
+(`{id, n}`); a prompt with a different limit, or without the options' numbering, ends it. The preview shows them as "Choose 1
+of these", which can be changed. Adding them uses the library's own fields (`group`, `pick`, `pickLabel`, `groupOpt`), so only
+N count as required. A line ending in a form's `*` ends that question.
+
+**The main Common App essay.** Prompts belong to schools, and this one belongs to all of them, so once there's a Common App
+school from the library the overview offers it (`mainState()`, `#mainBanner`). It is added only on a press, as an ordinary
+school entry with `main: true` and one 650-word essay, and isn't counted as a school. It's due with the first Common App
+school; if an earlier one is added later the banner offers to move it. "No thanks" is kept in `prompted:nomain`.
+
+**Up next** shows a "choose 4 of 8" set nobody has started as one line, not as the first four.

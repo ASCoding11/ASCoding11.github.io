@@ -23,6 +23,16 @@ const field = async t => { await land(t); t.need(await foe(t), 'no clear ground 
 const hit = (t, who, amt, by) => t.eval(([who, amt, by]) => { const D = __dz, e = who === 'me' ? D.player : D.bots.get(who); D.damageEntity(e, amt, false, by, e.pos.clone(), 'ar'); }, [who, amt, by]);
 const mode = (id, opts) => ({ flags: { 'driftfall:mode': id, ['driftfall:opts:' + id]: JSON.stringify(opts || {}) } });
 
+// Duos or Trios on open ground: your bot team-mates alive (the first seven metres from you), every other bot parked far off
+const squad = async t => { await field(t); await t.eval(() => { const D = __dz, p = D.player, tm = D.teamOf(D.roster[0]), all = [...D.bots.values()]; clearInterval(__pin);
+  window.__mates = all.filter(b => D.teamOf(b.id) === tm); window.__mate = __mates[0]; window.__them = all.find(b => !__mates.includes(b)).id;
+  for (const b of all) if (!__mates.includes(b)) { b.ai = null; b.pos.set(232, D.groundAt(232, 232, 80), 232); }
+  window.__put = (b, x, z) => { b.st = 'ground'; b.local = b.alive = b.present = true; b.pos.set(x, D.groundAt(x, z, p.pos.y + 0.6), z); b.vel.set(0, 0, 0); b.hp = 100; b.ai.goal = null; b.ai.path = []; b.ai.target = null; };
+  __put(__mate, p.pos.x, p.pos.z + 7); }); };
+// knocks down you ('me') or a bot team-mate, and has the first team-mate think at once
+const down = (t, who) => t.eval(who => { const D = __dz, e = who === 'me' ? D.player : D.bots.get(who); D.damageEntity(e, 500, false, __them, e.pos.clone(), 'ar'); __mate.ai.think = 0; }, who);
+const goal = t => t.eval(() => { const g = __mate.ai.goal; return g ? g.rev || (g.storm ? 'storm' : 'other') : 'none'; });
+
 // on the page: the part of the belt's front that a thigh is in front of, looked at straight from the hips' front
 const beltHid = () => { const p = __dz.player, m = p.model, V = p.pos.constructor, M = m.matrix.constructor, P = __dz.LEG_GEO.attributes.position; m.updateMatrixWorld(true);
           const g = m.children.find(c => c.isSkinnedMesh).geometry, B = g.attributes.position, I = g.index, face = [], on = n => g.attributes.skinIndex.getY(n) === 0 && g.attributes.skinWeight.getY(n) > .999; for (let n = 0; n < (I || B).count; n += 3) { const t = [0, 1, 2].map(o => I ? I.getX(n + o) : n + o); if (t.every(on)) face.push(t.map(i => new V().fromBufferAttribute(B, i))); }
@@ -392,6 +402,88 @@ export default {
       await t.page.keyboard.down('g'); await t.run(3700); t.same((await at(mate))[1], true, 'your team-mate, still down after 3.7 seconds of picking up'); await t.run(500); await t.page.keyboard.up('g'); t.same(await at(mate), [true, false, 30], 'your team-mate after 4.2 seconds: picked up with a little health'); await hit(t, 'me', 500, other); t.same((await at('me')).slice(0, 2), [true, true], 'you, shot with your team-mate up: down, not out'); await t.run(2000); const hp = (await at('me'))[2]; t.check(hp < 97 && hp > 85, `health after two seconds down is ${hp}`);
       await hit(t, mate, 500, other); await t.run(100); t.same([(await at(mate))[0], (await at('me'))[0], await left()], [false, false, 10], 'the two of you with both down, and how many are left'); await t.needs(() => !document.querySelector('#end').hidden, 6000, 'the end screen never came'); t.same(await t.text('#endTitle'), '#6', 'your team’s place, first out of six');
     } },
+    'your bot team-mate comes to pick you up from far off, up or down a slope': { spec: mode('du'), test: async t => {
+      await field(t);
+      const set = await t.eval(() => { const D = __dz, p = D.player, tm = D.teamOf(D.roster[0]), mate = [...D.bots.values()].find(b => D.teamOf(b.id) === tm); clearInterval(__pin); window.__mate = mate;
+        for (const b of D.bots.values()) if (b !== mate) { b.ai = null; b.pos.set(232, D.groundAt(232, 232, 80), 232); }
+        // open ground 55 to 70 m off, and at least 2.2 m higher or lower than where you are
+        for (let r = 55; r <= 70; r += 3) for (let a = 0; a < 6.3; a += 0.2) { const x = p.pos.x + Math.cos(a) * r, z = p.pos.z + Math.sin(a) * r; if (x < 20 || z < 20 || x > 220 || z > 220 || D.bldAt(x, z)) continue; const y = D.groundAt(x, z, 80); if (y < 0.5 || Math.abs(y - p.pos.y) < 2.2 || Math.abs(y - D.walkH(x, z)) > 0.3) continue;
+          mate.st = 'ground'; mate.local = mate.alive = mate.present = true; mate.pos.set(x, y, z); mate.vel.set(0, 0, 0); mate.hp = 100; mate.ai.goal = null; mate.ai.path = []; mate.ai.target = null; return [Math.round(r), +(y - p.pos.y).toFixed(1)]; }
+        return null; });
+      t.need(set, 'no open ground at another height 55 to 70 m off');
+      await hit(t, 'me', 500, 'b1'); t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, true], 'you, shot with your team-mate up');
+      await t.run(29000); const got = await t.eval(() => [__dz.player.alive, !!__dz.player.dn, Math.round(__mate.pos.distanceTo(__dz.player.pos))]);
+      t.check(got[0] && !got[1], `your team-mate started ${set[0]} m off (${set[1]} m up or down) and did not pick you up: it is ${got[2]} m away and you are ${got[0] ? 'still down' : 'out'}`);
+    } },
+    'your bot team-mate still picks you up when you crawl a little way and stop': { spec: mode('du'), test: async t => {
+      await squad(t); await down(t, 'me'); await t.run(100); t.same(await goal(t), await t.eval(() => __dz.roster[0]), 'where your team-mate is going');
+      await t.eval(() => { const D = __dz, p = D.player; p.pos.z -= 3; p.pos.y = D.groundAt(p.pos.x, p.pos.z, p.pos.y + 0.6); });
+      await t.run(12000); const got = await t.eval(() => [__dz.player.alive, !!__dz.player.dn, +Math.hypot(__mate.pos.x - __dz.player.pos.x, __mate.pos.z - __dz.player.pos.z).toFixed(1)]);
+      t.check(got[0] && !got[1], `you moved three metres and were not picked up: your team-mate waits ${got[2]} m away`);
+    } },
+    'knocked down in mid-air, your bot team-mate heads for the height you come down at': { spec: mode('du'), test: async t => {
+      await squad(t); await t.eval(() => { const p = __dz.player; p.pos.y += 3.5; p.onGround = false; }); await down(t, 'me'); await t.run(40);
+      t.check(await t.eval(() => __mate.ai.goal.y - __dz.groundAt(__dz.player.pos.x, __dz.player.pos.z, __dz.player.pos.y) > 2), 'your team-mate never thought of you up in the air, so this shows nothing');
+      await t.run(1500); const off = await t.eval(() => __mate.ai.goal && __mate.ai.goal.rev ? +(__mate.ai.goal.y - __dz.player.pos.y).toFixed(1) : null);
+      t.check(off !== null && Math.abs(off) < 1, `you have landed, and your team-mate still heads for a spot ${off} m over you`);
+    } },
+    'where there is no way up to you, your bot team-mate leaves, tries again, and picks you up once you are down': { spec: mode('du'), test: async t => {
+      await squad(t); const me = await t.eval(() => __dz.roster[0]);
+      // somewhere the land is level and open all round, so nothing but the height keeps it from you
+      t.need(await t.eval(() => { const D = __dz, G = (x, z) => D.groundAt(x, z, 200);
+        for (let x = 40; x < 200; x += 4) for (let z = 40; z < 200; z += 4) { const y = G(x, z); if (y < 3) continue;
+          if ([[8, 0], [-8, 0], [0, 8], [0, -8], [0, 2]].every(([a, b]) => { if (Math.abs(G(x + a, z + b) - y) > 0.3) return false; __put(__mate, x + a, z + b); __mate.pos.y = y; D.setGoal(__mate, { x, z }); return !__mate.ai.path.length; })) { D.teleport(x, z, y); __mate.ai.goal = null; return true; } }
+        return false; }), 'no open level ground'); await t.run(100);
+      await t.eval(() => { const p = __dz.player, at = window.__at = p.pos.clone(); p.pos.y += 6; window.__up = setInterval(() => { p.pos.set(at.x, at.y + 6, at.z); p.vel.set(0, 0, 0); p.hp = 100; }, 16); __put(__mate, at.x, at.z + 2); });
+      await down(t, 'me'); await t.run(300); t.need(await goal(t) === me, 'it never set out for you, so this shows nothing');
+      let left = 0, back = false;
+      for (let i = 0; i < 60 && !back; i++) { await t.run(400); const [g, d] = [await goal(t), await t.eval(() => Math.hypot(__mate.pos.x - __at.x, __mate.pos.z - __at.z))]; if (g !== me) left = Math.max(left, d); else if (left > 4) back = true; }
+      t.check(left > 4, 'your team-mate stands under you and does nothing else'); t.check(back, 'your team-mate never came back to try again');
+      await t.eval(() => { clearInterval(__up); const p = __dz.player; p.pos.copy(__at); p.hp = 100; }); await t.run(25000);
+      t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, after you came down');
+    } },
+    'your bot team-mate does not go to and fro at the storm edge for you': { spec: mode('du'), test: async t => {
+      // a circle whose middle is 20 m beyond you: you are 2.5 m inside it, and it takes nobody nearer the line than 3 m (2 m for the next circle)
+      const circle = (i, r) => t.eval(([i, r]) => { const c = __dz.storm[i], p = window.__at; c.x = p.x; c.z = p.z + 20; c.r = r; }, [i, r]);
+      const watch = async () => { const seen = new Set(); for (let i = 0; i < 25; i++) { await t.run(200); seen.add(await goal(t)); } return [seen.has(await t.eval(() => __dz.roster[0])), seen.has('storm')]; };
+      await squad(t); await t.eval(() => { window.__at = __dz.player.pos.clone(); }); await circle(0, 22.5); await circle(1, 22.5); await down(t, 'me');
+      t.same(await watch(), [false, false], 'did it set off for you, past the line; was it turned back by the storm');
+      // the same with the storm about to move: inside the circle now, outside the next one
+      await circle(0, 150); await circle(1, 21.5); await t.eval(() => { __dz.MS.t0 -= 60000 - __dz.matchT() * 1000; __dz.player.hp = 100; });
+      t.need(await t.eval(() => { const S = __dz.stormAt(__dz.matchT()); return S.showNext && S.left < 35; }), 'the next circle is not showing, so this shows nothing');
+      t.same(await watch(), [false, false], 'with the storm about to move: did it set off for you; was it turned back');
+      // and well inside both, it comes as ever
+      await circle(0, 150); await circle(1, 30); await t.eval(() => { __dz.player.hp = 100; }); await t.run(25000);
+      t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, well inside the next circle');
+    } },
+    'your bot team-mate reaches you close to the storm line, nearer than it goes by itself': { spec: mode('du'), test: async t => {
+      const circle = (i, r) => t.eval(([i, r]) => { const c = __dz.storm[i], p = window.__at; c.x = p.x; c.z = p.z + 20; c.r = r; }, [i, r]);
+      const up = async what => { await down(t, 'me'); let back = 0; for (let i = 0; i < 60 && await t.eval(() => __dz.player.dn && __dz.player.alive); i++) { await t.run(200); back += await goal(t) === 'storm'; }
+        t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]).then(a => [...a, back]), [true, false, 0], `you, ${what}; times it was turned back by the storm`); };
+      await squad(t); await t.eval(() => { window.__at = __dz.player.pos.clone(); }); await circle(0, 23.5); await circle(1, 23.5); await up('3.5 m inside the storm line');
+      // the storm about to move, and you 2.5 m inside the next circle
+      await circle(0, 150); await circle(1, 22.5); await t.eval(() => { __dz.MS.t0 -= 60000 - __dz.matchT() * 1000; const p = __dz.player; p.pos.copy(__at); p.vel.set(0, 0, 0); p.hp = 100; __put(__mate, __at.x, __at.z + 7); });
+      t.need(await t.eval(() => { const S = __dz.stormAt(__dz.matchT()); return S.showNext && S.left < 35; }), 'the next circle is not showing, so this shows nothing');
+      await up('2.5 m inside the next circle');
+    } },
+    'with two team-mates down, a bot goes to the one on its level before one far over its head': { spec: mode('tr'), test: async t => {
+      await squad(t); const [me, other] = await t.eval(() => [__dz.roster[0], __mates[1].id]);
+      // you: 3 m along and 4 m up. The other: 8 m along, on the ground.
+      await t.eval(() => { const p = __dz.player, at = window.__at = p.pos.clone(), b = __mates[1]; __put(b, at.x, at.z - 1); window.__y = 4; window.__z = at.z + 4;
+        window.__up = setInterval(() => { p.pos.set(at.x, at.y + __y, __z); p.vel.set(0, 0, 0); p.hp = 100; }, 16); });
+      await down(t, other); await down(t, 'me'); await t.run(60); t.same(await goal(t), other, 'who it went for');
+      // both in reach, you a step up (1.5 m) and much nearer along the ground: it picks one of you up all the same
+      await t.eval(() => { const b = __mates[1]; __mate.pos.set(__at.x, __at.y, __at.z); __mate.vel.set(0, 0, 0); b.pos.set(__at.x, __at.y, __at.z - 1.6); b.hp = 100; window.__y = 1.5; window.__z = __at.z + 0.2; __mate.ai.goal = null; __mate.ai.path = []; __mate.ai.think = 0; });
+      // (your team-mate is held between you, so it cannot walk off to the far side of the one it is heading for)
+      await t.eval(() => { window.__hold = setInterval(() => { __mate.pos.set(__at.x, __at.y, __at.z - 0.2); __mate.vel.set(0, 0, 0); }, 16); });
+      await t.run(5000); t.check(await t.eval(() => { clearInterval(__up); clearInterval(__hold); return !__dz.player.dn || !__mates[1].dn; }), 'with both of you in reach, neither was picked up');
+    } },
+    'a bot stuck on the way to you walks its way round before it heads for you again': { spec: mode('du'), test: async t => {
+      await squad(t); await t.eval(() => { const at = __mate.pos.clone(); window.__hold = setInterval(() => { __mate.pos.copy(at); __mate.vel.set(0, 0, 0); }, 16); }); await down(t, 'me');
+      let g = ''; for (let i = 0; i < 80 && g !== 'other'; i++) { await t.run(100); g = await goal(t); } t.need(g === 'other', 'it never counted itself stuck, so this shows nothing');
+      await t.eval(() => clearInterval(__hold)); await t.run(1500); t.same(await goal(t), 'other', 'where it heads a second and a half after it gave up the straight way');
+      await t.eval(() => { __dz.player.hp = 100; }); await t.run(25000); t.same(await t.eval(() => [__dz.player.alive, !!__dz.player.dn]), [true, false], 'you, once it is free to come');
+    } },
     'down, you crawl on hands and knees that stay where you put them; picking up is done on one knee, and a drink goes to the mouth': { spec: mode('du'), test: async t => {
       await field(t); const [mate, other] = await t.eval(() => { const D = __dz, tm = D.teamOf(D.roster[0]); return [[...D.bots.keys()].find(id => D.teamOf(id) === tm), [...D.bots.keys()].find(id => D.teamOf(id) !== tm)]; });
       // where your hands, knees, head and mouth are, in metres above the ground and along the way you face
@@ -516,6 +608,30 @@ export default {
       t.check(r.split > 0.25, `the feet are only ${r.split.toFixed(2)} m apart, front to back: no step`);
       t.check(r.head > 1.24 && r.head < 1.41, `the head is at ${r.head.toFixed(2)} m at its lowest`);
       t.check(r.moved < 0.01, `you moved ${(r.moved * 100).toFixed(0)} cm`);
+    },
+    'a thing taken well down a ramp comes up to the reaching hand and is gone, for you and another player': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; p.inv = [null, null, null, null]; D.give('pi'); D.selectSlot(p, 0); D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1]; return true; }), 'the ramp could not be built');
+      await t.eval(onRamp, ['__build', 'down']);
+      await t.eval(() => { const D = __dz, p = D.player, x = p.pos.x - Math.sin(p.yaw) * 1.3, z = p.pos.z - Math.cos(p.yaw) * 1.3; D.teleport(x, z, D.rampH(__build, x, z)); p.vel.set(0, 0, 0); });
+      await t.run(900);
+      for (const other of [0, 1]) {
+        await t.eval(other => { const D = __dz, p = D.player, V = p.pos.constructor, s = Math.sin(p.yaw), c = Math.cos(p.yaw), x = p.pos.x - s, z = p.pos.z - c, e = other ? __b : p;
+          if (other) { p.rch = null; __b.st = 'ground'; __b.present = __b.hittable = true; __b.pos.copy(p.pos); __b.yaw = p.yaw; __b.aim = 0; __b.inv = [{ ...p.inv[0] }, null, null, null]; __b.sel = 0; }
+          const it = { id: 'low' + other, t: 'ar', r: 0, n: 3, x, y: D.rampH(__build, x, z), z }; D.addItem(it);
+          const all = () => { const M = D.itemIM.ar, m = e.model.matrixWorld.clone(), out = []; for (let i = 0; i < M.count; i++) { M.getMatrixAt(i, m); out.push(new V(0, 0, -.2).applyMatrix4(m)); } return out; };
+          window.__rs = { hand: 9, from: 9, left: -1, drop: p.pos.y - it.y };
+          if (other) D.handleEvent(__b.id || D.bots.keys().next().value, { k: 'u', m: D.curMatch, id: it.id }); else D.interact(p);
+          const t0 = performance.now(); window.__rsi = setInterval(() => { const t = (performance.now() - t0) / 1000; e.model.updateMatrixWorld(true); const h = new V(.169, -.013, -.325).applyMatrix4(e.model.userData.bones[4].matrixWorld), L = all().filter(q => q.distanceTo(p.pos) < 3);
+            if (t < .06) for (const q of L) __rs.from = Math.min(__rs.from, Math.hypot(q.x - it.x, q.z - it.z)); if (t > .19 && t < .32) for (const q of L) __rs.hand = Math.min(__rs.hand, q.distanceTo(h)); if (t > .5) __rs.left = L.length; }, 16); }, other);
+        await t.run(700);
+        const r = await t.eval(() => { clearInterval(__rsi); return __rs; }), who = other ? 'another player' : 'you';
+        t.need(r.drop > .7, `the thing is only ${r.drop.toFixed(2)} m down`);
+        t.check(r.from < .5, `${who}: it starts ${r.from.toFixed(2)} m from where it lay`);
+        t.check(r.hand < .15, `${who}: it gets no nearer the hand than ${r.hand.toFixed(2)} m`);
+        t.check(r.left === 0, `${who}: ${r.left} still drawn afterwards`);
+      }
     },
     'swapping while aiming a rifle, the view puts the old one down before the new one comes up': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('hr'); D.give('pi', 0); D.give('bd');
@@ -673,6 +789,23 @@ export default {
         const other = await past(1, w); t.need(other !== null, w + ': no gun on the other player'); t.check(other < .03, `${w}: another player's gun is ${(other * 100).toFixed(0)} cm past the wall`);
         await t.eval(() => __dz.keys.add('KeyS')); await t.run(900); await t.eval(() => __dz.keys.clear()); await t.run(700);
         const tip = await t.eval(() => __dz.player.model.userData.gun.rotation.x); t.check(Math.abs(tip) < .12, `${w}: stepped back, the gun is still tipped ${tip.toFixed(2)}`);
+      }
+    },
+    'picking something up right beside a wall, the gun goes down across the body, never through the wall, and comes up again': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); const D = __dz, p = D.player; p.mats = 999; p.pitch = 0; p.yaw = 0; D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(D.playerBuildSpec('wall'), p); D.mode = 'combat'; });
+      for (const w of ['ar', 'sr', 'sg', 'pi']) {
+        await t.eval(w => { const D = __dz, p = D.player; p.inv = [null, null, null, null]; D.give(w, 2); D.selectSlot(p, 0); }, w); await t.run(700);
+        await t.eval(() => __dz.keys.add('KeyW')); await t.run(1500); await t.eval(() => __dz.keys.clear()); await t.run(500);
+        await t.eval(w => { const D = __dz, p = D.player, u = p.model.userData, f = [-Math.sin(p.yaw), 0, -Math.cos(p.yaw)], face = D.raycast([p.pos.x, p.pos.y + 1, p.pos.z], f, 9, p, false).t, tip = () => { const q = D.gunTip(p, w); return [q.y - p.pos.y, (q.x - p.pos.x) * f[0] + (q.z - p.pos.z) * f[2] - face]; };
+          const R = window.__rs = { was: tip()[0], low: 9, past: -9, end: 0 }; D.addItem({ id: 'by' + w, t: 'mk', r: 0, n: 1, x: p.pos.x - .5, y: p.pos.y, z: p.pos.z }); p.rch = null; D.interact(p);
+          window.__rsi = setInterval(() => { const q = tip(); R.past = Math.max(R.past, q[1]); if (u.rq > .9) R.low = Math.min(R.low, q[0]); R.end = q[0]; }, 16); }, w);
+        await t.run(1300);
+        const r = await t.eval(() => { clearInterval(__rsi); return __rs; });
+        t.check(r.low < r.was - .5, `${w}: reaching, the muzzle is ${r.low.toFixed(2)} m up (${r.was.toFixed(2)} before): it stays upright`);
+        t.check(r.past < .03, `${w}: the muzzle goes ${(r.past * 100).toFixed(0)} cm past the wall`);
+        t.check(Math.abs(r.end - r.was) < .05, `${w}: afterwards the muzzle is ${r.end.toFixed(2)} m up, not back at ${r.was.toFixed(2)}`);
+        await t.eval(() => __dz.keys.add('KeyS')); await t.run(900); await t.eval(() => __dz.keys.clear()); await t.run(300);
       }
     },
     'a shot fired with the gun tipped up flashes out of the raised muzzle, with no streak into the wall right there': async t => {
@@ -1139,12 +1272,13 @@ export default {
       await t.key('2'); await t.run(600);
       const at = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
         const h = new V(-.03, -.01, -.33).applyMatrix4(u.bones[5].matrixWorld).sub(p.pos);
-        return { x: h.x, y: h.y, z: h.z, turn: u.bones[1].rotation.y, roll: u.bones[1].rotation.z, hips: m.position.y - p.pos.y, head: u.bones[7].getWorldPosition(new V()).sub(p.pos).setY(0).length() }; });
+        return { x: h.x, y: h.y, z: h.z, turn: u.bones[1].rotation.y, roll: u.bones[1].rotation.z, hy: new V(0, .1, 0).applyMatrix4(u.bones[7].matrixWorld).y - p.pos.y, hips: m.position.y - p.pos.y, head: u.bones[7].getWorldPosition(new V()).sub(p.pos).setY(0).length() }; });
       await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; });
       const seen = []; for (let i = 0; i < 28; i++) { await t.run(200); seen.push(await at()); }
       const span = f => Math.max(...seen.map(f)) - Math.min(...seen.map(f));
       t.check(Math.max(...seen.slice(0, 6).map(a => a.x)) > .28 && span(a => a.x) > .55 && span(a => a.y) > .35, `the right hand only moves ${span(a => a.x).toFixed(2)} across and ${span(a => a.y).toFixed(2)} up: the Medkit looks still`);
       t.check(span(a => a.turn) > .35 && span(a => a.roll) > .12 && span(a => a.hips) > .03, `the chest turns ${span(a => a.turn).toFixed(2)}, leans ${span(a => a.roll).toFixed(2)} and the hips give by ${span(a => a.hips).toFixed(2)}: the body stands like a post`);
+      const lid = seen.filter(a => a.x > .28 && a.z < -.2), gap = Math.min(...lid.map(a => a.hy - a.y)); t.check(gap > .28, `the fist on the lid is only ${gap.toFixed(2)} m below the middle of the head: in front of the face`);
       t.check(seen.every(a => a.head < .2), `the head got ${Math.max(...seen.map(a => a.head)).toFixed(2)} off the spot a shot counts it`);
       // put away half way round the arm: the lean, the twist and the hips come back over several pictures
       await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; }); await t.run(2200);
@@ -1338,6 +1472,18 @@ export default {
     { name: 'a knee raised for a slope comes forward over the belt', find: 'THIGH_BACK=.18,', put: 'THIGH_BACK=0,', test: 'running onto and off a ramp, the shoes stay on top of it and the thighs behind the belt' },
     { name: 'uphill the stride is cut to a shuffle', find: 'THIGH_MOST=1.6,', put: 'THIGH_MOST=.55,', test: 'running up a ramp, the stride stays a stride: a high front knee, a long back leg' },
     { name: 'the thighs have open ends', find: 'for(let k=0;k<UP.length-1;k++)', put: 'for(let k=0;k<0;k++)', test: 'running any way, no open trouser leg shows under the belt' },
+    { name: 'a bot only notices a team-mate down close by', find: 'sqDownMate(b,1e4,true,', put: 'sqDownMate(b,45,true,', test: 'your bot team-mate comes to pick you up from far off, up or down a slope' },
+    { name: 'a bot only notices a team-mate down on its own level', find: 'sqDownMate(b,1e4,true,', put: 'sqDownMate(b,1e4,false,', test: 'your bot team-mate comes to pick you up from far off, up or down a slope' },
+    { name: 'a bot only looks again when you have crawled far', find: '(g.rev?.6:4)', put: '4', test: 'your bot team-mate still picks you up when you crawl a little way and stop' },
+    { name: 'a bot keeps the height it first saw you at', find: '||Math.abs((o.y||0)-(g.y||0))>1', put: '', test: 'knocked down in mid-air, your bot team-mate heads for the height you come down at' },
+    { name: 'a bot waits under you for good', find: 'if((ai.under=(ai.under||0)+dt)<1.5)return;', put: 'return;', test: 'where there is no way up to you, your bot team-mate leaves, tries again, and picks you up once you are down' },
+    { name: 'a bot sets off for a team-mate past the storm line', find: 'Math.hypot(q.pos.x-S.x,q.pos.z-S.z)>S.r-3', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
+    { name: 'a bot sets off for a team-mate outside the next circle', find: '(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-2)', put: 'false', test: 'your bot team-mate does not go to and fro at the storm edge for you' },
+    { name: 'a bot on its way to pick you up is turned back as early as any other', find: 'S.r-(aid?2:6)', put: 'S.r-6', test: 'your bot team-mate reaches you close to the storm line, nearer than it goes by itself' },
+    { name: 'the same at the next circle', find: 'S.nr-(aid?1:well)', put: 'S.nr-well', test: 'your bot team-mate reaches you close to the storm line, nearer than it goes by itself' },
+    { name: 'a bot picks between two down by the distance along the ground alone', find: '+(anyY?2*Math.abs(m.pos.y-e.pos.y):0)', put: '', test: 'with two team-mates down, a bot goes to the one on its level before one far over its head' },
+    { name: 'a bot only picks up the one it was heading for', find: 'if(m){b.vel.x*=.3;', put: 'if(m&&sqId(m)===ai.goal.rev){b.vel.x*=.3;', test: 'with two team-mates down, a bot goes to the one on its level before one far over its head' },
+    { name: 'a stuck bot turns straight back', find: 'if(ai.det>performance.now())return;', put: '', test: 'a bot stuck on the way to you walks its way round before it heads for you again' },
     { name: 'walls are free', find: 'if(tryBuild(sp,p)){p.mats-=COST;', put: 'if(tryBuild(sp,p)){', test: 'a wall costs ten scrap, and there is none without' },
     { name: 'healing with the eyes ahead', find: 'u.bones[7].rotation.x-=.7*u.hk', put: 'u.bones[7].rotation.x-=0*u.hk', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
     { name: 'the eyes snap up when a heal is put away', find: 'u.hk<.01?0:u.hk*(1-k8)', put: '0', test: 'healing is seen from behind: the kit up at the chest and out past the body, the eyes on it, and putting it away part-way does not snap' },
@@ -1351,6 +1497,10 @@ export default {
     { name: 'a reach keeps both feet where they were', find: 'PL_STEP=.34,', put: 'PL_STEP=0,', test: 'reaching for a thing on the floor, one foot steps out toward it and the other stays back, and the head goes no lower' },
     { name: 'the camera leaves the sights at once', find: 'lw=self&&vmG&&player.alive', put: 'lw=0&&self&&vmG&&player.alive', test: 'swapping a rifle away while aiming, the camera stays at your eye until the rifle is down out of the view' },
     { name: 'a reach down a slope is the flat one', find: 'u.rdn=rq*clamp(', put: 'u.rdn=0*clamp(', test: 'picking a thing up down a ramp, the figure steps down to it and the hand follows, and you stay where you are' },
+    { name: 'a thing taken is gone from the ground at once', find: 'if(e.rch&&e.rch.it)drawTaken(e,e.rch)', put: 'if(0)drawTaken(e,e.rch)', test: 'a thing taken well down a ramp comes up to the reaching hand and is gone, for you and another player' },
+    { name: 'the gun stays upright while reaching beside a wall', find: 'k=sm01((u.tk||0)/.3),s=u.tr*k', put: 'k=1,s=0', test: 'picking something up right beside a wall, the gun goes down across the body, never through the wall, and comes up again' },
+    { name: 'the lowered gun goes through the wall', find: 'return up*Math.sin(A)*s', put: 'return 0', test: 'picking something up right beside a wall, the gun goes down across the body, never through the wall, and comes up again' },
+    { name: 'the Medkit is opened in front of the face', find: '(u.hm?1.24:1.36)', put: '(1.36)', test: 'a Medkit is worked with: the lid drawn open, the hand going round the arm and to the side, the chest and hips following, and the head still counts' },
     { name: 'the rifle view jumps to the new gun', find: 'vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),', put: 'vk=!vw?null:vw.id,vd=0*vsp,', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },

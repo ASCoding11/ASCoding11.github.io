@@ -57,6 +57,22 @@ signs of a Canvas or Classroom page (`PAGE_LINE`: points, "available until", "po
 Canvas reader, which must keep giving the same titles and dates as before. Saved items are the same as other pasted
 ones (`ext: 'paste-…'`), so pasting a list twice doesn't add it twice.
 
+**Tests with no time (December 2026).** A test or quiz added by hand or pasted with no time is saved as due 11:59pm like
+anything else, but `buildPlan` plans it to be finished before that day starts (`dayOf`), since tests are sat during the
+day. Only the plan uses that; the saved date doesn't change. Canvas and calendar work keeps its own time, since a quiz
+there really can close at 11:59pm. A test that is today still gets today's free time.
+
+**Class from the title (December 2026).** When a hand-added or pasted task has no class, `guessCourse` reads one from
+its title: a class the student already has (or its short name), else a school subject (`SUBJECTS`). Two matches, or
+none, means no class. It runs once, when the task is added, and the paste preview shows it. Add a subject only if the
+word isn't common in other classes' work ("French Revolution" is history, so it gets none).
+
+**Editing a title.** Hand-added and pasted tasks have a Title box in their details. Imported ones don't, because
+`findSame` matches them by title. Pasting the same list again keeps a changed title.
+
+**On phones** Today starts closed in the seven-day list, as it's in its own card above, and messages show near the top,
+clear of the Done buttons.
+
 **Times that look wrong are said out loud.** An activity or study hours that end before they start still run past
 midnight, as before, but the message after adding says so ("it runs until 5pm the next day") and the hours table shows
 "the next day" under the end time as soon as it's changed (`nextDay`; the table isn't redrawn while the cursor is in

@@ -2610,6 +2610,17 @@ let itemClock=0;
 function dropsUnder(){const out=[];for(const e of ents){if(e.alive||!e.model.visible)continue;
   const k=clamp((e.dieT-(RM?2:1.15))/.2,0,1);if(k<1)out.push('x'+shortId(e.id)+'.',.3+.7*k*k*(3-2*k))}
   return out}
+// Something just picked up (it is already taken): for as long as the reach shows, it is drawn leaving the ground to meet the
+// free hand, however far off it lay (an arm only reaches so far, above all down a ramp), then going with the hand to the chest,
+// where it shrinks away. A weapon that went straight into the hands isn't drawn twice. Drawing only.
+const TAKE_UP=.2,TAKE_IN=.3,TAKE_END=.44,_tk=new THREE.Vector3();
+function drawTaken(e,R){const it=R.it,t=(performance.now()-R.at)/1000,b=e.model.userData.bones,m=itemIM[it.gk];
+  if(t<0||t>=TAKE_END||!e.alive||!e.model.visible||!b||!m||m.count>=m.userData.cap||heldKey(e)===it.t)return;
+  const w=!!WEAP[it.t],k=sm01(t/TAKE_UP),q=1-sm01((t-TAKE_IN)/(TAKE_END-TAKE_IN));
+  b[4].updateWorldMatrix(true,false);_tk.set(.169,-.013,-.325).applyMatrix4(b[4].matrixWorld);
+  _o.position.set(R.x,it.y+(w?.62:.4),R.z).lerp(_tk,k);_o.rotation.set(w?.2:0,itemClock*.9+it.ph,0,'YXZ');
+  _o.scale.setScalar((w?1.45:ITEM_S[it.t]||.75)*(1-.35*k)*q);_o.updateMatrix();const i=m.count++;
+  m.setMatrixAt(i,w?_lm.multiplyMatrices(_o.matrix,GUN_MID[it.t]):_o.matrix);if(it.gk==='box')m.setColorAt(i,_col.setHex(it.col))}
 const ITEM_S={bd:.85,mk:1.25,sf:.9,sj:1.4,mt:.8};
 function drawItems(dt){
   itemClock+=dt;if(!glowIM)return;
@@ -2629,6 +2640,7 @@ function drawItems(dt){
     _o.position.set(it.x,it.y+.05,it.z);_o.rotation.set(0,0,0);_o.scale.setScalar(gs*(RM?1:1+.06*Math.sin(itemClock*3+it.ph)));_o.updateMatrix();glowIM.setMatrixAt(ng,_o.matrix);
     glowIM.setColorAt(ng++,_col.setHex(it.col));
   }
+  for(const e of ents)if(e.rch&&e.rch.it)drawTaken(e,e.rch);
   _o.scale.set(1,1,1);
   for(const k in itemIM){const m=itemIM[k];m.visible=m.count>0;if(m.count){m.instanceMatrix.needsUpdate=true;if(k==='box')m.instanceColor.needsUpdate=true}}
   // unopened chests glow gold underneath, so they stand out from the island's crates
@@ -5493,20 +5505,21 @@ function nearestItem(e,maxD,filter,stairs){let best=null,bd=maxD;for(const it of
 function doOpen(e,c){if(openChest(c)){reach(e,c.x,c.y+.55,c.z,1);if(e===player||(e.bot&&amHost()))Net.oc.push(c.id);sendEv({k:'o',c:c.id},e);return true}return false}
 // Opening a chest or taking something with G (December 2026) is seen: the free hand goes to it (reachPose). Drawing only:
 // the thing is opened or taken at once, as before. lid: a chest, whose lid the hand then lifts.
-function reach(e,x,y,z,lid){const n=performance.now();if(!(e.rch&&n-e.rch.at<REACH_END*1000))e.rch={at:n,x,y,z,lid}}   // (one at a time: a second never restarts it half way)
+// it: the thing taken, which is then drawn coming up into the hand (drawTaken).
+function reach(e,x,y,z,lid,it){const n=performance.now();if(!(e.rch&&n-e.rch.at<REACH_END*1000))e.rch={at:n,x,y,z,lid,it:it&&{t:it.t,r:it.r,gk:it.gk,col:it.col,ph:it.ph,y:it.y}}}   // (one at a time: a second never restarts it half way)
 // G (or the touch button): open the nearest chest, else pick up (or swap for) the nearest item
 function interact(e){
   if(!e.alive||e.st!=='ground')return;
   const c=nearestChest(e,2.8);if(c){doOpen(e,c);return}
   const it=nearestItem(e,2.4);if(!it)return;
-  reach(e,it.x,it.y+.2,it.z);if(canTake(e,it))pickUp(e,it);else swapPick(e,it);
+  reach(e,it.x,it.y+.2,it.z,0,it);if(canTake(e,it))pickUp(e,it);else swapPick(e,it);
 }
 let autoT=0;
 function autoPickup(e,dt){
   e.autoT=(e.autoT||0)-dt;if(e.autoT>0)return;e.autoT=.15;
   const it=nearestItem(e,1.5,it=>(it.t==='mt'||isAmmo(it.t)||HEALS[it.t]||WEAP[it.t])&&canTake(e,it));
   if(!it)return;
-  if(WEAP[it.t]||HEALS[it.t])reach(e,it.x,it.y+.2,it.z);pickUp(e,it);
+  if(WEAP[it.t]||HEALS[it.t])reach(e,it.x,it.y+.2,it.z,0,it);pickUp(e,it);
 }
 // what's in reach, for the prompt
 function reachable(e){if(!e.alive||e.st!=='ground')return null;const c=nearestChest(e,2.8);if(c)return{c};const it=nearestItem(e,2.4);return it?{it}:null}
@@ -6369,7 +6382,8 @@ function botThink(b,t){
   const dS=Math.hypot(b.pos.x-S.x,b.pos.z-S.z),dN=Math.hypot(b.pos.x-S.nx,b.pos.z-S.nz);
   // (with the storm about to move: well into the next circle before anything else, and no loot outside it, or the bot walks to and fro over the line)
   const late=S.showNext&&S.left<35,wary=inOn(),well=wary&&ai.goal&&ai.goal.storm?Math.max(4,Math.min(14,S.nr*.3)):4,safe=q=>(SQ||Math.hypot(q.x-S.x,q.z-S.z)<S.r-2)&&(!wary||!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-5);
-  const storm=dS>S.r-6||(late&&dN>S.nr-well);
+  // (on its way to pick a team-mate up it goes nearer the lines, 1 m past where sqBotGoal still takes someone: that covers a way round a wall)
+  const aid=SQ&&ai.goal&&ai.goal.rev,storm=dS>S.r-(aid?2:6)||(late&&dN>S.nr-(aid?1:well));
   const c0=SQ?{act:storm?'storm':ai.target?'fight':'go'}:botDecide(b,t,hasGun,storm,q=>Math.hypot(q.x-S.x,q.z-S.z)<S.r-7&&(!late||Math.hypot(q.x-S.nx,q.z-S.nz)<S.nr-well));
   if(c0.act==='storm'){if(!ai.goal||!ai.goal.storm){const a=Math.atan2(S.nz-b.pos.z,S.nx-b.pos.x),rr=Math.max(2,S.nr*.4);setGoal(b,{x:S.nx-Math.cos(a)*rr*.5,z:S.nz-Math.sin(a)*rr*.5,storm:true})}return}
   if(hasGun&&!heldW(b))botPickWeapon(b,30);
@@ -6377,7 +6391,8 @@ function botThink(b,t){
   if(c0.act==='fight'&&hasGun){setGoal(b,null);return}
   if(c0.act==='threat'||c0.act==='search'||c0.act==='heard'){botSeek(b,c0.spot);return}
   if(ai.goal&&(ai.goal.spot||ai.goal.cover))setGoal(b,null);
-  if(SQ){const g=sqBotGoal(b);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>4)setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
+  if(SQ){if(ai.det>performance.now())return;   // (stuck on the way to a team-mate: the way round first)
+    const g=sqBotGoal(b,S,late);if(!(g&&g.rev)&&ai.goal&&ai.goal.rev)setGoal(b,null);if(g){const o=ai.goal;if(!o||(o.rev||'')!==(g.rev||'')||Math.hypot(o.x-g.x,o.z-g.z)>(g.rev?.6:4)||Math.abs((o.y||0)-(g.y||0))>1)setGoal(b,g);return}}   // Duos and Trios: a downed team-mate, or keeping up with its person
   const now=performance.now(),bad=k=>(ai.bad.get(k)||0)>now;
   // loot nearby (with no gun, a gun before anything else; not in Duos and Trios)
   const near=want=>nearestItem(b,hasGun?40:90,it=>canTake(b,it)&&safe(it)&&!bad('i'+it.id)&&want(it),inOn());
@@ -6392,7 +6407,7 @@ function botThink(b,t){
     if(terrainH(g2.x,g2.z)>terrainH(g1.x,g1.z)&&Math.random()<.7)g1=g2;if(terrainH(g1.x,g1.z)<0)g1=g2;setGoal(b,g1);ai.wander=8+Math.random()*8}   // (of two places to go, usually the higher: bots like a hill)
 }
 // no getting there: leave that goal alone for a while and go somewhere else first
-function botElse(b){const ai=b.ai,k=goalKey(ai.goal);const sp=ai.goal&&ai.goal.spot&&ai.mem.get(ai.goal.spot);if(sp)sp.done=true;if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}
+function botElse(b){const ai=b.ai,k=goalKey(ai.goal);if(ai.goal&&ai.goal.rev)ai.det=performance.now()+3000;const sp=ai.goal&&ai.goal.spot&&ai.mem.get(ai.goal.spot);if(sp)sp.done=true;if(k)ai.bad.set(k,performance.now()+25000);const a=Math.random()*Math.PI*2;setGoal(b,{x:clamp(b.pos.x+Math.cos(a)*14,10,MAP-10),z:clamp(b.pos.z+Math.sin(a)*14,10,MAP-10)});ai.wander=3}
 function updateBot(b,dt,t){
   if(b.dummy){dummyTick(b,dt);return}   // Creative's practice targets just stand there
   if(b.prac&&!b.alive){pracTick(b,dt);return}   // (and its sparring bots come back)
@@ -6405,7 +6420,8 @@ function updateBot(b,dt,t){
   if(b.st==='fall'||b.st==='glide'){const dx=ai.land.x-b.pos.x,dz=ai.land.z-b.pos.z,L=Math.hypot(dx,dz);const k=L>3?1:L/3;b.yaw=yawTo(dx,dz);stepAir(b,dt,L?dx/L*k:0,L?dz/L*k:0,false);stormDamage(b,dt,t);return}
   ai.think-=dt;if(ai.think<=0){ai.think=.4+Math.random()*.2;if(GM==='br')botThink(b,t);else botThinkM(b,t)}
   ai.hurt-=dt;ai.jumpCd-=dt;ai.buildCd-=dt;ai.healCd-=dt;
-  if(SQ&&ai.goal&&ai.goal.rev&&!(ai.target&&ai.target.alive)){const m=sqDownMate(b,1.9);if(m&&sqId(m)===ai.goal.rev){b.vel.x*=.3;b.vel.z*=.3;b.yaw=yawTo(m.pos.x-b.pos.x,m.pos.z-b.pos.z);sqReviving(b,dt,true);moveEntity(b,dt);stormDamage(b,dt,t);return}b.revT=0}
+  if(SQ&&ai.goal&&ai.goal.rev&&!(ai.target&&ai.target.alive)){const m=sqDownMate(b,1.9);if(m){b.vel.x*=.3;b.vel.z*=.3;b.yaw=yawTo(m.pos.x-b.pos.x,m.pos.z-b.pos.z);sqReviving(b,dt,true);moveEntity(b,dt);stormDamage(b,dt,t);return}b.revT=0}
+  if(SQ&&ai.goal&&ai.goal.rev&&!(ai.target&&ai.target.alive))sqUnder(b,dt);
   let mx=0,mz=0,spd=SPEED*.92*(wading(b)?.72:1);
   const tg=ai.target&&ai.target.alive?ai.target:null;
   // the next step along the way to its goal (and the jumps and second looks that go with being indoors)
@@ -6440,7 +6456,7 @@ function updateBot(b,dt,t){
       if(inOn()&&L<1.6&&(ai.goal.chest||ai.goal.item)&&Math.abs((ai.goal.chest||ai.goal.item).y-b.pos.y)>2.2){if(b.onGround)botElse(b)}   // (on the roof over it: somewhere else first, and that is down)
       else if(ai.goal.spot&&L<2.5){mx=mz=0;b.yaw=wrapAng(b.yaw+dt*3.4);if((ai.lookT+=dt)>1.8){const m=ai.mem.get(ai.goal.spot);if(m)m.done=true;setGoal(b,null)}}   // (where it last knew of them: a look all round, then on)
       else if(ai.goal.chest&&L<2.6&&(!inOn()||Math.abs(ai.goal.chest.y-b.pos.y)<=2.2)){doOpen(b,ai.goal.chest);setGoal(b,null);ai.think=.2}
-      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it)){reach(b,it.x,it.y+.2,it.z);pickUp(b,it)}setGoal(b,null);ai.think=.1}}}
+      else if(ai.goal.item&&L<1.6){const it=items.get(ai.goal.item.id);if(it&&canTake(b,it)){reach(b,it.x,it.y+.2,it.z,0,it);pickUp(b,it)}setGoal(b,null);ai.think=.1}}}
     // reload while it's quiet
     const w=heldW(b),s=heldItem(b);if(w&&s.n<w.mag*.5&&b.ammo[w.am]>0)startReload(b);
   }
@@ -6625,7 +6641,7 @@ function handleEvent(from,e){
       if(pc&&mayEditPc(actorId,pc)&&e.n>pc.en)editPiece(pc,e.ed,false,e.n);
     }}}
   else if(e.k==='o'){const c=chests[e.c|0];if(c&&openChest(c)&&actor)reach(actor,c.x,c.y+.55,c.z,1)}
-  else if(e.k==='u'){const it=items.get(String(e.id));if(it&&actor&&(WEAP[it.t]||HEALS[it.t]))reach(actor,it.x,it.y+.2,it.z);removeItem(String(e.id))}
+  else if(e.k==='u'){const it=items.get(String(e.id));if(it&&actor&&(WEAP[it.t]||HEALS[it.t]))reach(actor,it.x,it.y+.2,it.z,0,it);removeItem(String(e.id))}
   else if(e.k==='dr'){const it=cleanItem(e.it);if(it)addItem(it)}
   else if(e.k==='x'){
     const v=actor;if(Array.isArray(e.it))for(const d of e.it.slice(0,12)){const it=cleanItem(d);if(it)addItem(it)}
@@ -7441,10 +7457,10 @@ function sqSetup(){sqEnd=sqGone=0;player.dn=false;player.revT=0;
 // is anyone else on e's team still up (not down, not out)?
 function mateUp(e){const me=sqId(e),t=teamOf(me);if(t==null)return false;
   for(const id of roster){if(id===me||teamOf(id)!==t)continue;const m=entById(id);if(m&&m.alive&&!m.dn&&(m===player?inMatch:m.bot||remoteFresh(id)))return true}return false}
-// the nearest downed team-mate within r of e (on about the same level)
-function sqDownMate(e,r){const me=sqId(e),tm=teamOf(me);if(tm==null)return null;let best=null,bd=r||REV_R;
+// the nearest downed team-mate within r of e (on about the same level; anyY: on any level)
+function sqDownMate(e,r,anyY,ok){const me=sqId(e),tm=teamOf(me);if(tm==null)return null;let best=null,bd=r||REV_R;
   for(const id of roster){if(id===me||teamOf(id)!==tm)continue;const m=entById(id);if(!m||!m.alive||!m.dn||(m!==player&&!m.present))continue;
-    const d=Math.hypot(m.pos.x-e.pos.x,m.pos.z-e.pos.z);if(d<bd&&Math.abs(m.pos.y-e.pos.y)<2){bd=d;best=m}}return best}
+    const d=Math.hypot(m.pos.x-e.pos.x,m.pos.z-e.pos.z)+(anyY?2*Math.abs(m.pos.y-e.pos.y):0);if(d<bd&&(anyY||Math.abs(m.pos.y-e.pos.y)<2)&&(!ok||ok(m))){bd=d;best=m}}return best}
 function downFeed(by,v){const nm=u=>u===myId()?T('You'):esc(nameOf(u))+(isBotId(u)?'<span class="bt">BOT</span>':'');feed((by?nm(by)+' <b>⟶</b> ':'')+nm(v)+T(' · down'),by===myId()?'you':v===myId()?'them':'info')}
 // "You picked up Ana", "Ana picked up you", "Ana picked up Leo" (one sentence each, so it reads right in Spanish too)
 function pickedUp(meA,meB,a,b){return meA?T('You picked up {b}',{b}):meB?T('{a} picked up you',{a}):T('{a} picked up {b}',{a,b})}
@@ -7477,10 +7493,20 @@ function botDown(b,dt,t){
   const k=Math.min(1,12*dt),spd=SPEED*DN_SPEED;b.vel.x+=(mx*spd-b.vel.x)*k;b.vel.z+=(mz*spd-b.vel.z)*k;moveEntity(b,dt);stormDamage(b,dt,t);
 }
 // where a bot goes in Duos and Trios before its own looting: to a downed team-mate, or back to its person when far behind
-function sqBotGoal(b){
-  const ai=b.ai,m=sqDownMate(b,45);if(m)return{x:m.pos.x,y:m.pos.y,z:m.pos.z,rev:sqId(m)};
+function sqBotGoal(b,S,late){
+  const ai=b.ai,now=performance.now(),m=sqDownMate(b,1e4,true,q=>{const s=ai.skip&&ai.skip.get(sqId(q));if(s&&s.till>=now&&q.pos.distanceTo(s.at)<=1.5)return false;
+    // not one the storm would turn it back from (botThink's lines for a pick-up are 1 m further out)
+    return !(Math.hypot(q.pos.x-S.x,q.pos.z-S.z)>S.r-3||(late&&Math.hypot(q.pos.x-S.nx,q.pos.z-S.nz)>S.nr-2))});if(m)return{x:m.pos.x,y:m.pos.y,z:m.pos.z,rev:sqId(m)};   // (however far off and on whatever floor: nobody else is coming)
   if(ai.follow){const h=entById(ai.follow);if(h&&h.alive&&(h===player||h.present)&&h.st==='ground'&&!h.dn&&Math.hypot(h.pos.x-b.pos.x,h.pos.z-b.pos.z)>24){if(!ai.fo)ai.fo=[(Math.random()-.5)*10,(Math.random()-.5)*10];return{x:clamp(h.pos.x+ai.fo[0],8,MAP-8),z:clamp(h.pos.z+ai.fo[1],8,MAP-8)}}}
   return null;
+}
+// no way up to a team-mate (on a tower or a roof): after a moment below them, back to other things for a while, then another try
+// (sooner if they move or come down)
+function sqUnder(b,dt){
+  const ai=b.ai,id=ai.goal.rev,m=entById(id);
+  if(!m||!m.dn||ai.path.length||Math.hypot(m.pos.x-b.pos.x,m.pos.z-b.pos.z)>REV_R||Math.abs(m.pos.y-b.pos.y)<2){ai.under=0;return}
+  if((ai.under=(ai.under||0)+dt)<1.5)return;
+  ai.under=0;(ai.skip||(ai.skip=new Map())).set(id,{till:performance.now()+8000,at:m.pos.clone()});setGoal(b,null);
 }
 // every frame of a Duos or Trios match: bleeding out, a team that is all down, bots following their person off the Drifter,
 // and the end panel once your whole team is out
@@ -8363,6 +8389,15 @@ function posedModel(e,dt){
 // thing back to the chest. Never behind the back or across to the far side: it reaches as near as that allows.
 const REACH_DROP=.2,REACH_LONG=.6,REACH_SINK=.17,REACH_MORE=.45,REACH_END=.68,REACH_POLE=new V3(-1,-.4,.4),_rcT=new V3();
 const _rchq=new THREE.Quaternion(),_rchy=new THREE.Vector3(0,1,0);   // (the head round to a thing: turned about the chest's upright, so the tip down stays as it is)
+// The gun's muzzle goes to the ground while the free hand reaches (REACH_TIP). Against a wall it was tipped up to fit (u.tk), and
+// straight down from there would swing it through the wall, so it goes round by the left, across the body, no nearer the wall
+// on the way (turned as far as before about an axis that itself turns half way round). The barrel is `up` over the grip, so
+// pointing down it is that much nearer the wall: what comes back is how far to draw the gun in for it.
+const REACH_TIP=.55,_glq=new THREE.Quaternion(),_glv=new V3();
+function gunLower(u,g,rx,ry,rz,dt,up){u.tr=(u.tr||0)+((u.rq||0)-(u.tr||0))*(1-Math.exp(-dt*30));if(u.tr<.002&&!u.rq){u.tr=0;return 0}
+  const k=sm01((u.tk||0)/.3),s=u.tr*k,f=Math.PI*s,A=rx+Math.max(0,REACH_TIP-rx)*s;
+  g.quaternion.setFromAxisAngle(_glv.set(0,1,0),ry).multiply(_glq.setFromAxisAngle(_glv.set(1,0,0),-REACH_TIP*(u.rq||0)*(1-k)))
+    .multiply(_glq.setFromAxisAngle(_glv.set(Math.cos(f),Math.sin(f),0),A)).multiply(_glq.setFromAxisAngle(_glv.set(0,0,1),rz));return up*Math.sin(A)*s}
 function reachArm(e,u,q){const R=e.rch,m=e.model,t=(performance.now()-R.at)/1000,f=sm01((t-.22)/.2);
   const c=Math.cos(m.rotation.y),s=Math.sin(m.rotation.y),dx=R.x-m.position.x,dz=R.z-m.position.z,x=(dx*c-dz*s)/BS,z=(dx*s+dz*c)/BS;
   _rcT.set(clamp(x,-.75,.05),(R.y-m.position.y)/BS,clamp(z,R.lid?-9:-.9,-.55));
@@ -8737,7 +8772,7 @@ function poseModel(e,dt){
   if(u.swp){if(H&&!hh){swq=swd;const a=GSTOW[H.one?1:0];x+=(a[0]-x)*swq;y+=(a[1]-y)*swq;z+=(a[2]-z)*swq;rx+=(a[3]-rx)*swq}
     else{y-=swd*.4;rx-=swd*1.2}}
   const ha=u.fp?u.fv[6]:0;if(ha>0){z+=.2*ha;x+=.08*ha;rx+=.45*ha}   // (hit on the right: the gun arm flung back)
-  if(u.rq){y-=.2*u.rq;rx-=.55*u.rq;z+=.04*u.rq}   // (reaching for something: the gun drops out of the way, muzzle to the ground)
+  if(u.rq){y-=.2*u.rq;z+=.04*u.rq}   // (reaching for something: the gun drops out of the way, muzzle to the ground: gunLower)
   // a wall, a ramp or a tree nearer than the barrel is long (drawing only; shots are unchanged): the weapon is drawn back and
   // its muzzle tipped up, just far enough not to go into it (or through it, for whoever is on the far side)
   let tb=0,ta=0;
@@ -8747,14 +8782,14 @@ function poseModel(e,dt){
       if(out>room){const h=clamp(room-len*ca,Math.min(h0,.14),h0);tb=h0-h;if(h+len*ca>room)ta=Math.max(0,Math.min(1.5,Math.acos(clamp((room-h)/len,0,1)))-rx)}}}
   u.tb=(u.tb||0)+(tb-(u.tb||0))*(1-Math.exp(-dt*(tb>(u.tb||0)?28:10)));u.tk=(u.tk||0)+(ta-(u.tk||0))*(1-Math.exp(-dt*(ta>(u.tk||0)?28:10)));
   if(H&&u.tk+u.tb>.002){z+=u.tb;rx+=u.tk;y-=.05*Math.min(1,u.tk)}else u.tk=u.tb=0;
-  g.rotation.set(rx,ry,rz,'YXZ');_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
+  g.rotation.set(rx,ry,rz,'YXZ');z+=gunLower(u,g,rx,ry,rz,dt,GUN_TIP[gk]?GUN_TIP[gk][0]:0);_gh.set(0,0,.12).applyQuaternion(g.quaternion);g.position.set(x-_gh.x,y-_gh.y,z+.12-_gh.z);   // turned about the hand, which stays put
   if(R)g.position.add(_rca);
   if(hh){const q=u.hk,b1=u.bones[1],up=swd*.4;
     // a heal: before the chest in both hands, and in use a bottle's neck to the mouth, tipped further the emptier it gets, or the box
     // lower down, in the left hand
     let th=0;_healC.set(hh.h[0],hh.h[1]-up,hh.h[2]-.22);
     if(u.hd){th=(.95+.7*HL.p+.06*HL.b)*q;b1.updateMatrix();_ht.set(0,1.7-SPINE_Y,-.25).applyMatrix4(b1.matrix);_ht.y-=.26*Math.cos(th);_ht.z-=.26*Math.sin(th);_healC.lerp(_ht,q)}
-    else{th=(.3+(u.hm?.55*HL.o:0))*q;b1.updateMatrix();_ht.set(.08,1.36-SPINE_Y,-.46).applyMatrix4(b1.matrix).applyMatrix4(u.bones[0].matrix);_healC.lerp(_ht,q)}
+    else{th=(.3+(u.hm?.55*HL.o:0))*q;b1.updateMatrix();_ht.set(.08,(u.hm?1.24:1.36)-SPINE_Y,u.hm?-.54:-.46).applyMatrix4(b1.matrix).applyMatrix4(u.bones[0].matrix);_healC.lerp(_ht,q)}
     g.rotation.set(th,-(u.hd?.3:.5)*q,0,'YXZ');g.position.set(_healC.x,_healC.y-.1*Math.sin(th),_healC.z+.1*Math.cos(th))}
   if((!H&&!hh)||!g.visible){heldFollow(u);return}
   // with the hands on it: the weapon goes with the hips (so the chest's lean and sway don't tip the aim), then each hand

@@ -41,7 +41,9 @@ down), mortars and shells too: whatever hurts the player passes its cause as the
 `BY` in `js/mission.js` has the words. On Regular, the second fall at one checkpoint or the third in a mission also
 shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes back in at the checkpoint. Men who fell
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
-whose post stays empty when you come back (`downs`) still counts.
+whose post stays empty when you come back (`downs`) still counts. A fall goes into the kept checkpoint at once (`keepFall()`:
+one retry more, the time and the rounds), so Quit and then Continue counts it just as Try again does. If another tab has
+reached a later checkpoint or finished meanwhile (`mine` is the one this tab wrote), that one stays.
 
 **From which side (26 December 2026; same test).** A bullet's line used to give only the distance, so you came back in
 without knowing where to look. It now ends with "in front of you", "behind you", "on your left" or "on your right", as
@@ -1601,7 +1603,8 @@ retries (`--menus` for those alone): the game's own release of the mouse, report
 player's (Esc) must; a double-click on Deploy or Retry starts the mission once; Retry and then Quit ends at the
 title; and four retries leave the same number of textures and geometries on the graphics card as two; Restart
 mission asks before it throws a run away (Quit too, before the first checkpoint); a checkpoint survives the page
-being opened again and an older save still loads; and only your own death says "Killed in action" (anything else is
+being opened again and an older save still loads; a death counts once however you leave the death screen, your own
+charge included; and only your own death says "Killed in action" (anything else is
 "Mission failed"). `--sight` (part of the full run) checks what can be seen on Low: a man 30 m off in The Battery
 against what is behind him, and how much of the picture the blood on the lens covers. `--sound` (not part of the
 full run; about three minutes) checks the mix: the scripted player plays a minute of mission 1 while the game's
@@ -1625,7 +1628,7 @@ itself mouse moves without end (145,000 in two pictures), and each picture takes
 **Saving:** `localStorage` `ironveil:save` = `{v: 2, settings: {quality, sens, invertY, vol, music, fov, blood,
 keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
 hintsSeen: {sprint: 1, reload: 9, ...}, seen: {nightdrop: 1, ...}, last, cp}` (`cp`, since 22 December 2026, is the
-last checkpoint reached: `{id, ids, pos, st, time, retries, vet}`, the mission, the targets done, where to come back
+last checkpoint reached: `{id, ids, pos, st, time, retries, tl}`, the mission, the targets done, where to come back
 in, the mission's own state and the debrief's numbers. One is kept, whichever mission it is from, and while it is
 for the mission on the title a **Continue** button there brings you back to it after a reload, a closed tab or Quit
 (`M.saved` and `M.resume` in `mission.js`; a damaged one is ignored). Finishing that mission or resetting the story
