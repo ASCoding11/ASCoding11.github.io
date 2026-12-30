@@ -8,7 +8,7 @@ const only = (t, spots) => G(t, spots => { const g = __fw.g; g.pol.fill(0); spot
 const die = async t => { await quiet(t); await G(t, () => { __fw.g.lives = 1; }); await touch(t, 0); await t.needs(() => __fw.g.state === 'over', 4000, 'the game never ended'); await t.run(1100); };
 // all four out of the stump, each in a place of its own: [column, row, way]
 const out = (t, places) => G(t, l => { l.forEach(([c, r, dir], k) => Object.assign(__fw.g.ch[k], { mode: 'out', c, r, dir, off: 0, daz: false, home: false, wait: 0 })); }, places), mood = (t, mode, waveT) => G(t, ([mode, waveT]) => { Object.assign(__fw.g, { mode, waveT, dazT: 0 }); }, [mode, waveT]);
-const FOUR = 'four critters on one moonbloom pay 100, 250, 500 and 1,000, and the next moonbloom begins at 100 again', EARLY = 'a turn pressed early is taken at the next gap, with the arrows and with WASD', MOODS = 'the critters all turn round when they stop hunting, go to a corner each, and then come for you again', WORSE = 'a worse game leaves your best score and furthest glade as they were', LEAVE = 'a new best is kept when you leave in the pause';
+const FOUR = 'four critters on one moonbloom pay 100, 250, 500 and 1,000, and the next moonbloom begins at 100 again', EARLY = 'a turn pressed early is taken at the next gap, with the arrows and with WASD', MOODS = 'the critters all turn round when they stop hunting, go to a corner each, and then come for you again', WORSE = 'a worse game leaves your best score and furthest glade as they were', LEAVE = 'a new best is kept when you leave in the pause', CLOSE = 'closing the page in the middle of a game keeps your best, and never over a better one from another tab';
 
 export default {
   ready: () => window.__fw && __fw.g.state === 'title',
@@ -81,11 +81,18 @@ export default {
       await game(500, 2); t.same(await best(), [2000, 4], 'the best score and glade after a worse game'); await t.load(true); t.same(await best(), [2000, 4], 'the best after that, the game opened again'); await game(900, 5); t.same(await best(), [2000, 5], 'the best after fewer points in a further glade'); await game(2600, 1); t.same(await best(), [2600, 5], 'the best after more points in the first glade'); await t.load(true); t.same(await best(), [2600, 5], 'the best of both, the game opened again');
     } },
     [LEAVE]: { spec: { flags: { 'flickerwood-best': '20' } }, test: async t => {
-      await begin(t); await quiet(t); await put(t, 18, 2); await t.needs(() => __fw.g.eaten === 8, 3000, 'eight specks were not eaten'); await t.key('p'); const n = await G(t, () => (__fw.paused ? __fw.g.score : 0)); t.need(n > 20, 'it did not pause with more points than the best'); await t.load(true); const b = await G(t, () => __fw.best); t.check(b === n, `left in the pause with ${n} points, and the best is ${b}`);
+      await begin(t); await quiet(t); await put(t, 18, 2); await t.needs(() => __fw.g.eaten === 8, 3000, 'eight specks were not eaten'); await t.key('p'); const n = await G(t, () => (__fw.paused ? __fw.g.score : 0)); t.need(n > 20, 'it did not pause with more points than the best'); t.same(await t.eval(() => +localStorage['flickerwood-best']), n, 'the best that is kept as soon as it is paused'); await t.load(true); const b = await G(t, () => __fw.best); t.check(b === n, `left in the pause with ${n} points, and the best is ${b}`);
+    } },
+    [CLOSE]: { spec: { flags: { 'flickerwood-best': '20', 'flickerwood-glade': '1' } }, test: async t => {
+      const best = () => G(t, () => [__fw.best, __fw.bestGlade]), other = (s, l) => t.eval(([s, l]) => { localStorage['flickerwood-best'] = s; localStorage['flickerwood-glade'] = l; }, [s, l]), at = (s, l) => G(t, ([s, l]) => { Object.assign(__fw.g, { score: s, level: l }); return __fw.paused; }, [s, l]);
+      await begin(t); await quiet(t); t.same(await at(90, 2), false, 'whether it is paused'); await t.load(true); t.same(await best(), [90, 2], 'the best score and glade after closing the page in the middle of a game'); await begin(t); await quiet(t); await at(150, 3); await other(5000, 7); await t.load(true); t.same(await best(), [5000, 7], 'the same after another tab did better and this one was closed');
+      await t.run(500); await t.load(true); t.same(await best(), [5000, 7], 'the same after opening and closing the game without playing');
     } },
   },
-  known: [{ test: LEAVE, has: 'left in the pause with', bug: 'pass your best in the middle of a glade, then go back to the Back Room or close the page: the new best is not kept' }],
   breaks: [
+    { name: 'a pause saves nothing', find: "if(v)saveBest();", put: '', test: LEAVE },
+    { name: 'closing the page saves nothing', find: "addEventListener('pagehide',()=>{if(inPlay())saveBest()});", put: '', test: CLOSE },
+    { name: 'a tab left open puts its old best back', find: "best=Math.max(best,+store.get('flickerwood-best',0)||0);", put: '', test: CLOSE },
     { name: 'the next moonbloom goes on where the last one stopped', find: 'g.dazT=g.T.daz;g.catchN=0;', put: 'g.dazT=g.T.daz;', test: FOUR },
     { name: 'the third and fourth pay no more than the second', find: 'CATCH=[100,250,500,1000]', put: 'CATCH=[100,250,250,250]', test: FOUR },
     { name: 'a turn is only taken at a gap', find: "if(g.state==='ready'||g.state==='play')g.p.want=d;", put: "if((g.state==='ready'||g.state==='play')&&open(g.M,g.p.c,g.p.r,d))g.p.want=d;", test: EARLY },
