@@ -177,6 +177,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Out of fast flight the arms open before they come forward** (`flare` in poses.js; `openK`, `brA` in bird.js). The brake pose started at full
   speed, and for a tenth of a second the arms hung from a half upright body. Both weights are now eased in twice, and while the flight ends
   the arms swing out wide, high enough to read as open from behind. From a pure side view they still point partly down on the way round.
+* **The arms of the flying suit have a top speed** (`easeArms` in bird.js): the four arm bones of the air poses gather pace and never turn
+  faster than 8.5 degrees a frame at the shoulder, so a sink or a hover dip does not snap them back as the flight takes over. The body and the flight are not slowed.
 * **A fast turn is led from the top** (`tn`, `tf` in `actor.flex`, bird.js). The chest rolls into it ahead of the hips and curves toward it; a
   slower, looser spring keeps the legs close behind the line and swings them once past straight afterwards. Before, the whole body rolled as one block.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
@@ -259,6 +261,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Who stays on his feet shows where the blow came from** (`a.struck`, chars.js; `MP.hurt` in foes.js). `a.flinch(x, z, k)` takes the way he is **pushed**, not
   the way it came from: chest and hips swing with it on two springs, the head a moment later. On top of that a captured jolt, laid over whatever he is doing
   (`A.over`), so his guard stays up; a heavy one on a big man sends him back on his heels, or stumbling on if it came from behind. None of it moves him or changes how long he is out of it.
+  A lighter one in the back (a bolt) folds him forward from the waist on planted feet (the `hitBack` move, the upper half of the stumble): with the springs alone his chest moved
+  11 degrees, against 32 from the front, now 28. From the sides it is the springs and the jolt, 10 to 16 degrees.
 * **Everybody walks his own way** (`WAY` and `STANDS`, chars.js): stokers roll, foremen stroll, deckhands take turns, Vane is sure of herself. The lampmen stand
   plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
 * **Getting up is posed, not captured** (`_getUpPose`, `_getUpArms`, `GU` in chars.js): the captures squatted with the knees
@@ -423,6 +427,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
   together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
   The broken stone it leaves lies along the slope too, or half of it is in the hill and half in the air.
+* **The slide lets go of the arms gently** (`slideArms` in bird.js): through the slide and 0.35 s after it the drawn arms turn no more
+  than 11 degrees a frame. Blended with a running arm the slide's arm can be over half a turn away, and the blend then flips to the
+  other way round (40 degrees a frame before). A blow or aiming takes the arms at once.
 * **The slide lies with the ground too.** While the landing slide has the legs it tilts with the hill and takes
   the height of the drawn rock at once instead of easing to it (boots were up to 50 cm inside a slope). The sparks come off the ground under the boot. The player does not move.
 * **The take-off pushes.** Off the ground the suit is drawn as one long line, legs straight and toes down, arms
@@ -722,4 +729,4 @@ One world for chapters 3 to 5, Patrol and the end of chapter 2. The land is on t
 
 Skerries and small stacks between, so there is always something to fly past.
 
-**The knee cap stays on the knee.** Its shell stands further off the joint than the leg under it, so on a folded knee (a slide, a landing, the crouch before take-off, braking) it hung in the air; it is now drawn in as the knee bends (`SP.bird` in suit.js). Drawing only.
+**The knee cap stays on the knee.** Its shell stands further off the joint than the leg under it, so on a folded knee (a slide, a landing, the crouch before take-off, braking) it hung in the air; it is now drawn in as the knee bends (`fold` in suit.js). The heavy suit's caps do the same, by up to 6 cm: folded they stood 9 to 12 cm off the leg against 4.5 standing, now 5.4 at most. Drawing only.

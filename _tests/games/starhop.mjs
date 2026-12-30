@@ -55,9 +55,15 @@ export default {
     'a new best is kept when you close the page in the middle of a run': { spec: saved({ best: 2, missions: FAR }), test: async t => {
       await t.press('#btnPlay'); for (let i = 0; i < 3; i++) await hop(t); const n = await t.text('#score'); t.same([n, await t.eval(() => run.newBest)], ['9', true], 'the points after three perfect landings, and whether it said that is a new best'); await t.press('#btnPause'); await t.load(true); t.check(await t.text('#mBest') === n, `the page was closed in the pause at ${n} points, and the best on the menu is ${await t.text('#mBest')}`);
     } },
+    'a paused run in an old tab leaves alone what another tab has done since': { spec: saved({ best: 2, shards: 5, missions: FAR }), test: async t => {
+      await t.press('#btnPlay'); for (let i = 0; i < 3; i++) await hop(t); const up = await t.eval(() => (save.shards += 4) - 5); await t.press('#btnPause'); await t.eval(() => { const s = JSON.parse(localStorage['starhop.save.v1']); s.best = 80; s.shards = 35; s.owned.push('ember'); localStorage['starhop.save.v1'] = JSON.stringify(s); }); await t.load(true); t.same(await t.eval(() => [save.best, save.shards, save.owned.length]), [80, 35 + up, 2], `best, shards (35, and the ${up} picked up here) and ships after the old tab was closed`);
+    } },
   },
   breaks: [
     { name: 'the closed hangar shows every ship', find: 'SKINS.filter(k => SHOP_OPEN || save.owned.includes(k.id))', put: 'SKINS', test: 'a ship that is yours stays on, and one that is not can’t be taken' },
+    { name: 'an old tab writes its whole save over a newer one', find: 'if (JSON.stringify(o) !== was) localStorage.setItem(SAVE_KEY, JSON.stringify(o));', put: 'persist();', test: 'a paused run in an old tab leaves alone what another tab has done since' },
+    { name: 'what a left run picked up is lost', find: '+ save[k] - kept[k];', put: ';', test: 'a paused run in an old tab leaves alone what another tab has done since' },
+    { name: 'closing the page loses the best', find: "addEventListener('pagehide', keepRun);", put: '', test: 'a new best is kept when you close the page in the middle of a run' },
     { name: 'every landing is a plain one', find: 'const perfect = b <= n.r + 1.5;', put: 'const perfect = false;', test: 'a landing is a point, and perfect ones in a row are worth more and more' },
     { name: 'it can be bought back again and again', find: 'run.revived = true;', put: '', test: 'drifting off ends the run, and once 30 shards buy it back' },
     { name: 'the best is not saved', find: "save.best = Math.max(save.best, run.score); save.bestNode", put: 'save.bestNode', test: 'drifting off ends the run, and once 30 shards buy it back' },
@@ -73,5 +79,4 @@ export default {
     { name: 'taps on the screen do nothing', find: "cv.addEventListener('pointerdown', e => { e.preventDefault(); onTap(); });", put: '', size: 'phone' },
     { name: 'the pause does not stop it', find: "if (G.state !== 'paused' && G.state !== 'hangar') update(dt);", put: "if (G.state === 'paused') { G.state = 'play'; update(dt); G.state = 'paused'; } else update(dt);" },
   ],
-  known: [{ test: 'a new best is kept when you close the page in the middle of a run', has: 'the page was closed in the pause at', bug: 'a new best, and the shards picked up since the last save, are lost when the page is closed before the run ends' }],
 };

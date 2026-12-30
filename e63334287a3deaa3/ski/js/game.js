@@ -12,11 +12,14 @@
 
   // ---------- the save ----------
   const KEY = 'powderflip:v1', S0 = { v: 1, slow: 0, best: { s: 0, d: 0, n: '', p: 0 }, runs: 0, done: {}, kit: { r: 0, o: 0, s: 0 }, told: {}, day: {}, set: { gfx: 'auto', music: 0.7, sfx: 0.9, calm: REDUCE } };
-  let save = JSON.parse(JSON.stringify(S0)); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 1) for (const k in S0) if (o[k] != null) save[k] = typeof S0[k] === 'object' ? Object.assign({}, S0[k], o[k]) : o[k]; } catch (e) {}
+  const saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } }, made = (s) => { const v = JSON.parse(JSON.stringify(S0)); try { const o = JSON.parse(s); if (o && o.v === 1) for (const k in S0) if (o[k] != null) v[k] = typeof S0[k] === 'object' ? Object.assign({}, S0[k], o[k]) : o[k]; } catch (e) {} return v; };
+  let seen = saved(), save = made(seen);   // seen: the save as this page last read or wrote it
   // While the game is a preview, testers get "Unlock everything" in Settings (powderflip:test = { on, at, kit }): every skier, outfit and ski, and a start
   // in any part of the mountain. It plays on a copy of the save, so only settings are written back: no bests, goals, stats or daily scores.
   const PRE = window.SKI_PREVIEW === true, TK = 'powderflip:test'; let test = { on: false, at: 0, kit: null }, kept = null; if (PRE) try { Object.assign(test, JSON.parse(localStorage.getItem(TK)) || {}); } catch (e) {}
-  const store = () => { try { if (kept) { kept.set = save.set; kept.slow = save.slow; test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } localStorage.setItem(KEY, JSON.stringify(kept || save)); } catch (e) {} };
+  const store = () => { try { if (kept) { kept.set = save.set; kept.slow = save.slow; test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } const s = JSON.stringify(kept || save); localStorage.setItem(KEY, s); if (saved() === s) seen = s; } catch (e) {} };
+  // another tab may have saved since: go on from that one, so only what this run adds is written over it
+  const newest = () => { const s = saved(); if (s === seen) return; seen = s; if (kept) kept = made(s); else save = made(s); };
   const testing = (on) => { test.on = on; if (on && !kept) { kept = save; save = JSON.parse(JSON.stringify(save)); if (test.kit) save.kit = Object.assign({}, S0.kit, test.kit); } else if (!on && kept) { try { test.kit = save.kit; localStorage.setItem(TK, JSON.stringify(test)); } catch (e) {} kept.set = save.set; save = kept; kept = null; } store(); };
   if (PRE && test.on === true) testing(true);
   const stat = (f, k, v) => { if (kept) return; try { if (window.BackRoomStats) BackRoomStats[f](k, v); } catch (e) {} };
@@ -49,7 +52,7 @@
     if (KB.busy() || /^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName) && e.target.type !== 'range') return; const act = KB.actionsFor(e.code); if (mode === 'play' && act.length) e.preventDefault(); if (e.repeat) return; keys[e.code] = true; A.start();
     if (mode === 'play') { if (KB.is('pause', e.code)) pause(); else if (KB.is('again', e.code)) begin(run.daily); } else if (mode === 'pause' && KB.is('pause', e.code)) resume(); else if (mode === 'over') { if (KB.is('again', e.code) || (KB.is('jump', e.code) && over > 0.45)) { e.preventDefault(); begin(run.daily); } else if (KB.is('pause', e.code)) home(); } else if (mode === 'title' && KB.is('jump', e.code) && (document.activeElement === document.body || !document.activeElement)) { e.preventDefault(); begin(''); }
   });
-  addEventListener('keyup', (e) => { delete keys[e.code]; }); addEventListener('blur', () => { for (const k in keys) delete keys[k]; if (mode === 'play' && !TEST) pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') pause(); }); addEventListener('contextmenu', (e) => { if (mode === 'play') e.preventDefault(); });
+  addEventListener('keyup', (e) => { delete keys[e.code]; }); addEventListener('blur', () => { for (const k in keys) delete keys[k]; if (mode === 'play' && !TEST) pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (mode === 'play') pause(); leave(); } }); addEventListener('pagehide', () => leave()); addEventListener('contextmenu', (e) => { if (mode === 'play') e.preventDefault(); });
   const nub = document.querySelector('#stick i'), tj = $('t-jump');
   function touchOn() { tch.on = true; document.body.classList.add('touch'); $('touch').hidden = mode !== 'play'; } if (COARSE) document.body.classList.add('touch');
   // the left half steers from wherever the thumb lands, the right half is the button
@@ -68,23 +71,34 @@
   function mountain(seed, o) { if (W) W.dispose(); M = new PF.Mountain(seed, o); W = new PF.World(M, scene, q, KIT); S = PF.newRun(M, { gentle: o && o.first }); trail.clear(); skier.reset(); W.update(S.d, 1e9); W.la = -1; px = S.x; py = S.y; pd = S.d; light(S.d); peaks.userData.u.forEach((u) => { u.uLift.value = 0; }); }
   function startAt(i) { let d = 0, p; while (!(p = M.places.find((q2) => q2.i === i)) && d < 9000) M.ensure(d += 400); if (!p) return; S.d = S.dist = p.d0 + 8; M.ensure(S.d + 700); S.x = M.at(M.L, S.d); S.y = M.surface(S.x, S.d); S.v = 12; px = S.x; py = S.y; pd = S.d; W.update(S.d, 1e9); W.update(S.d, 1e9); trail.clear(); light(S.d); }
   function begin(daily) {
-    if (mode === 'play' && S && S.t < 0.3) return; A.start(); A.hold(false); $('fade').classList.add('on'); const first = !daily && save.runs === 0, seed = Q.has('seed') && TEST ? +Q.get('seed') : daily ? PF.Board.seed(daily) : first ? 20261 : (Math.random() * 4294967296) >>> 0;
+    if (mode === 'play' && S && S.t < 0.3) return; leave(); A.start(); A.hold(false); $('fade').classList.add('on'); const first = !daily && save.runs === 0, seed = Q.has('seed') && TEST ? +Q.get('seed') : daily ? PF.Board.seed(daily) : first ? 20261 : (Math.random() * 4294967296) >>> 0;
     const from = mode; mode = 'load'; setTimeout(() => {
-      mountain(seed, { first }); if (kept && test.at > 0) startAt(test.at); skier.wear(save.kit); run = { daily: daily || '', first, lip: 0, grabs: {}, close: 0, stomp: 0, roof: 0, row: 0, did: [], lv0: PF.level(save.done), bestS: save.best.s, bestD: save.best.d, pastD: false }; mode = 'play'; bot = null; over = 0; acc = 0; slow = 1; c.k = from === 'title' ? 0 : 1; c.yaw = 0; shake = 0; place(1); show(null); $('hud').hidden = false; $('pauseb').hidden = false; $('touch').hidden = !tch.on; $('trick').textContent = ''; $('toast').textContent = ''; hint(''); hs = {}; hud(true); $('fade').classList.remove('on'); stat('add', 'runs', 1); last = 0;
+      mountain(seed, { first }); if (kept && test.at > 0) startAt(test.at); skier.wear(save.kit); run = { daily: daily || '', first, lip: 0, grabs: {}, close: 0, stomp: 0, roof: 0, row: 0, did: [], lv0: PF.level(save.done), bestS: save.best.s, bestD: save.best.d, bestT: save.day[daily] || 0, pastD: false }; mode = 'play'; bot = null; over = 0; acc = 0; slow = 1; c.k = from === 'title' ? 0 : 1; c.yaw = 0; shake = 0; place(1); show(null); $('hud').hidden = false; $('pauseb').hidden = false; $('touch').hidden = !tch.on; $('trick').textContent = ''; $('toast').textContent = ''; hint(''); hs = {}; hud(true); $('fade').classList.remove('on'); stat('add', 'runs', 1); last = 0;
       for (const k in keys) delete keys[k];
     }, from === 'title' ? 90 : 40);
   }
   function pause() { if (mode !== 'play' || S.over) return; mode = 'pause'; A.hold(true); $('touch').hidden = true; $('pauseb').hidden = true; tch.id = tch.j = null; tj.classList.remove('on'); show('pause'); }
   function resume() { mode = 'play'; A.hold(false); show(null); $('touch').hidden = !tch.on; $('pauseb').hidden = false; last = 0; }
   $('pauseb').onclick = pause;
-  function home() { mode = 'title'; A.hold(false); $('hud').hidden = true; $('pauseb').hidden = true; $('touch').hidden = true; mountain(4242, { first: true }); skier.wear(save.kit); idle = 0; show('title'); }
+  function home() { leave(); mode = 'title'; A.hold(false); $('hud').hidden = true; $('pauseb').hidden = true; $('touch').hidden = true; mountain(4242, { first: true }); skier.wear(save.kit); idle = 0; show('title'); }
 
   const WHY = { under: ['Not enough flip', 'You came down before the flip was finished.'], over: ['Too much flip', 'You came down with the flip still turning. Let go a little sooner.'], side: ['Landed sideways', 'Your skis weren\'t pointing down the hill. Let go of the spin and they line up.'], tree: ['Hit a tree', 'Look past the jump, and carve early.'], rock: ['Hit a rock', 'Look past the jump, and carve early.'], ice: ['Hit the ice', 'Ice turns slowly. Start carving sooner.'], house: ['Hit a cabin', 'Go over the roof from the snowy end, or go round.'], gap: ['Into the crevasse', 'Take the jump in the middle, fast, or go round.'] };
+  // the bests of this run so far, kept when it ends and when it is left before that: Menu, Start again, R, or the page closed or put away
+  // a best of the day goes to its ranking as well. ended: the run is over, so send it again unless the ranking has answered (a page put away can stop a send half way)
+  function rank(s, ended) {
+    const r = run; if (kept || s <= r.bestT || s < save.day[r.daily] || (ended ? r.sent : r.sending) === s) return; r.sending = s;
+    PF.Board.send(r.daily, { s, m: S.dist, k: S.best.n, p: S.best.p }).then(() => { r.sent = s; }, () => { if (r.sending === s) r.sending = 0; });
+  }
+  function keepBests(ended) {
+    const s = Math.round(S.score), was = JSON.stringify([save.best, save.day]); if (s > save.best.s) save.best.s = s; if (S.dist > save.best.d) save.best.d = Math.round(S.dist); if (S.best.p > save.best.p) { save.best.p = S.best.p; save.best.n = S.best.n; }
+    if (run.daily) { if (s > (save.day[run.daily] || 0)) save.day[run.daily] = s; rank(s, ended); const ks = Object.keys(save.day).filter((k) => k !== run.daily).sort(); while (ks.length > 9) delete save.day[ks.shift()]; }   // (never the one just ridden: a clock that ran ahead leaves days that are still to come)
+    stat('max', 'score', s); stat('max', 'dist', Math.round(S.dist)); if (S.best.p) stat('max', 'trick', S.best.p); return JSON.stringify([save.best, save.day]) !== was;
+  }
+  function leave() { if ((mode === 'play' || mode === 'pause') && !S.over && !kept) { newest(); if (keepBests()) store(); } }
   function finished() {
-    const s = Math.round(S.score); save.runs++; run.newS = s > save.best.s; if (run.newS) save.best.s = s; if (S.dist > save.best.d) save.best.d = Math.round(S.dist); if (S.best.p > save.best.p) { save.best.p = S.best.p; save.best.n = S.best.n; }
-    if (run.daily) { const b = save.day[run.daily] || 0; run.newD = s > b; if (run.newD) { save.day[run.daily] = s; if (!kept) PF.Board.send(run.daily, { s, m: S.dist, k: S.best.n, p: S.best.p }).catch(() => {}); } const ks = Object.keys(save.day).sort(); while (ks.length > 10) delete save.day[ks.shift()]; }
+    newest(); keepBests(true); const s = Math.round(S.score); save.runs++; run.newS = s > run.bestS && s >= save.best.s; run.newD = !!run.daily && s > run.bestT && s >= save.day[run.daily];
     if (window.AutoRes && AutoRes.scale <= 0.6 && save.set.gfx === 'auto' && S.t > 15 && (save.slow || 0) < 2 && !TEST) { save.slow = (save.slow || 0) + 1; }
-    store(); stat('max', 'score', s); stat('max', 'dist', Math.round(S.dist)); if (S.best.p) stat('max', 'trick', S.best.p); if (S.flips) stat('add', 'flips', Math.min(100, S.flips)); stat('max', 'goals', PF.GOALS.filter((g) => save.done[g.id]).length);
+    store(); if (S.flips) stat('add', 'flips', Math.min(100, S.flips)); stat('max', 'goals', PF.GOALS.filter((g) => save.done[g.id]).length);
   }
 
   // ---------- what the core says happened ----------
@@ -226,7 +240,7 @@
       const r = el('div', 'row'); for (const [t, v] of [['Best trick', S.best.n ? trickName(S.best.n) + '  ' + num(S.best.p) : '–'], ['Distance', num(S.dist) + ' m'], ['Top speed', num(S.top * 3.6) + ' km/h'], ['Best multiplier', '×' + S.maxMult]]) { const d = el('div'); d.append(el('b', '', v), el('span', '', tr(t))); r.append(d); } p.append(r); if (!run.newS) p.append(el('p', 'note', tr(w[1])));
       const lv = PF.level(save.done); for (let i = run.lv0; i < lv; i++) p.append(el('p', 'new', tr('Unlocked: {n}', { n: tr(itemName(PF.LEVELS[i])) }))); p.append(goalList(run.did)); if (lv < PF.LEVELS.length) p.append(el('p', 'lv', lvText()));
       const a = acts(btn('go', tr('Ride again'), () => begin(run.daily)), run.daily ? btn('b2', tr('Today\'s ranking'), () => show('daily')) : btn('b2', tr('Skier'), () => { back = 'over'; home(); show('gear'); }), btn('b2', tr('Menu'), home)); a.style.marginTop = '14px';
-    } else if (n === 'pause') { H(tr('Paused')); p.append(goalList(run.did)); if (run.daily) p.append(el('p', 'note', tr('Daily mountain'))); acts(btn('go', tr('Keep riding'), resume), btn('b2', tr('Start again'), () => { mode = 'over'; begin(run.daily); }), btn('b2', tr('Menu'), home)); }
+    } else if (n === 'pause') { H(tr('Paused')); p.append(goalList(run.did)); if (run.daily) p.append(el('p', 'note', tr('Daily mountain'))); acts(btn('go', tr('Keep riding'), resume), btn('b2', tr('Start again'), () => { leave(); mode = 'over'; begin(run.daily); }), btn('b2', tr('Menu'), home)); }
     else if (n === 'how') {
       H(tr('How to play')); const u = el('ul', 'how'), L = tch.on ? [['Left thumb', 'Carve on the snow. In the air: sideways spins, up is a frontflip, down is a backflip. Hold a corner for both at once.'], ['Button', 'Hold it to tuck and go faster, let go at the lip to jump. Hold it in the air to grab your skis.']] : [[KB.label(['left', 'right'], ' / ', ' ', 1), 'Carve on the snow, spin in the air'], [KB.label('jump', ' / ', ' ', 1), 'Hold to tuck and go faster, let go at the lip to jump. Hold in the air to grab'], [KB.label('up', ' / ', ' ', 1), 'Tuck, or a frontflip in the air'], [KB.label('down', ' / ', ' ', 1), 'Brake, or a backflip in the air']];
       for (const [k, t] of L) { const l = el('li'); l.append(el('b', '', tr(k)), el('span', '', tr(t))); u.append(l); } p.append(u); for (const t of ['The ring on the snow is where you\'ll land. A whole teal ring means you\'re lined up. A broken one means keep turning, or let go.', 'More turns, both kinds of turn at once, and long grabs score more. The same trick again scores less.', 'Land the next trick before the bar runs out and the multiplier climbs. One fall ends the run.']) p.append(el('p', '', tr(t))); [...p.querySelectorAll('p')].forEach((e) => { e.style.marginBottom = '10px'; }); acts(btn('go', tr('Ride'), () => begin('')), btn('b2', tr('Back'), () => show('title')));

@@ -354,6 +354,7 @@
     shellLoad: { dur: 0.48 },
     guard: { dur: 1, hold: true, pose: 'guard', fist: true, in: 0.15 },
     stumble: { dur: 0.9, clip: 'stumble', c1: 1.2, mask: 'upper', keepWeapon: true },
+    hitBack: { dur: 0.9, clip: 'stumble', c1: 1.2, mask: 'upper', keepWeapon: true, in: 0.3, out: 0.3 },   // (a bolt in the back: chest thrown forward, feet where they are)
     blindFire: { dur: 1, hold: true, proc: 'blind', in: 0.15 },
     swim: { dur: 1.3, loop: true, hold: true, proc: 'swim', in: 0.2 },
     brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true }
@@ -509,7 +510,7 @@
   // back on his heels, or on down the way he was facing if it came from behind. Anything less is a jolt on top of whatever he is doing
   AP.struck = function (dx, dz, k, big) {
     var yaw = this.root.rotation.y, f = (dx * Math.sin(yaw) + dz * Math.cos(yaw)) / (Math.hypot(dx, dz) || 1); this.flinch(dx, dz, big && Math.abs(f) > 0.4 ? k * 0.5 : k);
-    if (big && f < -0.4) this.playFull('stagger', { fade: 0.06, speed: 1.2, outFade: 0.22 }); else if (big && f > 0.4) this.playFull('stumble', { fade: 0.06, speed: 1.9, outFade: 0.2 }); else if (f < 0.4) this.playFull('hit', { fade: 0.05, speed: 1.2, outFade: 0.12, w: f < -0.4 ? 1 : 0.5 });
+    if (big && f < -0.4) this.playFull('stagger', { fade: 0.06, speed: 1.2, outFade: 0.22 }); else if (big && f > 0.4) this.playFull('stumble', { fade: 0.06, speed: 1.9, outFade: 0.2 }); else if (f > 0.4) this.move('hitBack', { speed: 1.6, stack: true }); else this.playFull('hit', { fade: 0.05, speed: 1.2, outFade: 0.12, w: f < -0.4 ? 1 : 0.5 });
   };
   // whose eyes are meant: a man, the player (or their pos), a point, or a function giving one of these. false: nobody
   C.headOf = function (t, out) {
