@@ -141,7 +141,7 @@ export default {
     { name: 'three buttons squeezed into one row', find: '.solo2 .btn{flex:1 1 auto;min-width:max-content;', put: '.split.solo2{flex-wrap:nowrap}.solo2 .btn{flex:1 1 auto;min-width:0;', test: 'the menu buttons hold their words, in English and Spanish', size: 'phone' },
     { name: 'half the free play hint left in English', file: 'es.js', find: "'Boost is unlimited in free play ·': 'En juego libre el turbo es ilimitado ·',", put: '', test: 'the free play hint for touch is all in Spanish' },
     { name: 'the scorer gets nothing', find: 'sc.stats.g++;', put: '', test: 'a goal is yours, and a lead when time is up wins' },
-    { name: 'blue and orange swapped at the end', find: 'const win=R.sb>R.so?0:1', put: 'const win=R.sb>R.so?1:0', test: 'the ball in your own net loses' },
+    { name: 'blue and orange swapped at the end', find: 'const win=R.sb>R.so?0:1,mine', put: 'const win=R.sb>R.so?1:0,mine', test: 'the ball in your own net loses' },
     { name: 'no overtime', find: 'else if(R.sb===R.so)overtimeKick(now);', put: 'else if(false){}', test: 'a draw goes to overtime, and the next goal wins' },
     { name: 'every try is worth 100', file: 'solo.js', find: 'TRY_PTS[Math.min(l.tries,TRY_PTS.length-1)]', put: 'TRY_PTS[0]', test: 'training gives 100 a shot, less for a second try, and keeps the best' },
     { name: 'training is not saved', file: 'solo.js', find: "store.set('training',", put: "(()=>{})('training',", test: 'training gives 100 a shot, less for a second try, and keeps the best' },
