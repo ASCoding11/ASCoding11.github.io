@@ -120,7 +120,7 @@
   // the card's programs are built while somebody reads the title (what is left of them is built in the dark after New game: 'Light and color')
   function brew() { if (G.running || warmed) return; var more = document.hidden || R.brew(); setTimeout(brew, more ? 120 : 1000); }
   function early() { var cur = (RP.save.story || {}).cur, first = RP.missions.order[0], id = cur && RP.missions.list[cur.id] ? cur.id : first; if (id && RP.Run && RP.Run.cast) RP.Run.cast(id); }
-  Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer();
+  Game.title = function () { var o = RP.save.story, cur = o && o.cur; G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); if (cur) { o.cur = cur; RP.writeSave(); }   /* (clearing the place ends the job you are in: Continue goes on from its checkpoint, as when the page is closed) */ sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer();
     // (the dial stays dark until Broadway is in: it showed the street you left, then houses coming in one by one)
     if (!here(VIEW.x, VIEW.z)) { dark(true); clearTimeout(dark.t); wait(VIEW.x, VIEW.z).then(function () { if (!G.running && !G.loading) dark(false); }); }
   };

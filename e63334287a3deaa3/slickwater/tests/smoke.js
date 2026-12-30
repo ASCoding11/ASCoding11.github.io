@@ -7,8 +7,9 @@ b = await ev(() => { __RP__.move(0, 1); return __RP__.sim(120); }); log(S(b)); o
 a = await ev(() => { __RP__.press('sprint', true); const s = __RP__.sim(150); __RP__.press('sprint', false); __RP__.move(0, 0); __RP__.sim(30); return s; }); log(S(a)); ok('runs', to(a, b) > 8); await shot('2run');
 b = await ev(() => { RP.Player.equip(RP.G.player, 'corsa', true); __RP__.press('aim', true); __RP__.sim(40); return __RP__.state(); }); await shot('3aim');
 a = await ev(() => { for (let i = 0; i < 3; i++) { __RP__.press('fire', true); __RP__.sim(3); __RP__.press('fire', false); __RP__.sim(14); } __RP__.press('aim', false); return __RP__.sim(20); }); log(S(a)); ok('shoots', a.mag < b.mag);
+// (the street is cleared first: a car put down on top of moving traffic was knocked away one time in four)
 b = await ev(async () => {
-  await __RP__.go(1010, 1700, 0); const G = RP.G, V = RP.Vehicles, p = G.player, at = RP.Roads.snap(p.pos.x, p.pos.z), T = Object.keys(V.TYPES); __RP__.sim(20);
+  RP.Traffic.density = 0; await __RP__.go(1010, 1700, 0); RP.Traffic.clear(); const G = RP.G, V = RP.Vehicles, p = G.player, at = RP.Roads.snap(p.pos.x, p.pos.z), T = Object.keys(V.TYPES); __RP__.sim(20);
   const v = V.spawn(T[0], at.x, at.z, at.yaw, '#8a2f2b'), s = Math.sin(v.yaw), c = Math.cos(v.yaw), w = v.ty.wid / 2 + 0.7; p.pos.set(v.pos.x + c * w, v.pos.y, v.pos.z - s * w); __RP__.sim(20); __RP__.press('enter', true); __RP__.sim(2); __RP__.press('enter', false); return __RP__.sim(90);
 }); log(S(b)); ok('gets into a car', !!b.car); await shot('4in');
 a = await ev(() => { __RP__.move(0, 1); const s = __RP__.sim(240); return s; }); log(S(a)); ok('drives', a.kmh > 25 && to(a, b) > 15); await shot('5drive');

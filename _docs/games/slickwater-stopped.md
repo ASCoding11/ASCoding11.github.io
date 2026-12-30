@@ -8,8 +8,10 @@ Work stopped on 28 December. On 30 December an owner asked for the four things u
 ## Where it stands
 - Branch `claude/ecstatic-allen-1pgd6h`, pull request #1191 (draft), which goes into `claude/peaceful-cori-5rai6h`, pull request #980, which goes into `main`.
 - **Nothing of the rebuild is in `main`.** The admin preview still shows the old game.
-- `main` was merged into the branch on 30 December (`fbb069bac`).
-- Size: `main` is about 508 MB, the branch about 829 MB (874 before the rooms were packed again on 30 December, with nothing lost: `tools/rooms/packs.py`), and this game 323 MB of it (rooms 88, voices 50, people 37, sound 35, city 34). GitHub Pages' limit is about 1 GB.
+- `main` was merged into the branch on 30 December, twice (last `79a2c80ca`).
+- Size on 30 December: `main` about 548 MB, the site with this branch in it about 869 MB (the rooms were packed again that day, 45 MB less with nothing lost: `tools/rooms/packs.py`), and this game 323 MB of it (rooms 88, voices 50, people 37, sound 35, city 34). GitHub Pages' limit is about 1 GB.
+
+- The save code was reviewed on 30 December, before `main`. Two ways of losing progress were found and mended: opening the first version wiped the new game's part of the save, and Quit to title threw away the checkpoint of the job you were in (`tests/keeps-check.js`).
 
 ## Done, on the branch, tested at `bd35d1f22`
 - All 16 missions replayed and the 210 checks run. Site tests: 315 pass, 0 fail. Long site test: all fine.

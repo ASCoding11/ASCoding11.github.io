@@ -24,11 +24,18 @@ export default {
   saves: ['slickwater:save'], saved: () => [RP.save.cash || 0, Object.keys((RP.save.story || {}).done || {})],
 
   rules: {
-    'a scene that holds you: Space shows the important part on a slide, Space again goes on, and the job is where it would have been': async t => {
-      await t.press('#btnPlay'); await t.needs(free, 60000, 'New game did not start'); await t.needs(() => !!RP.Talk.scene(), 30000, 'the first scene does not hold you'); await t.run(1500);
-      const step = await t.eval(() => RP.Run.cur.step), clock = () => t.eval(() => RP.G.time); await t.key(' ', 60); await t.needs(() => RP.Talk.slide(), 1500, 'Space in a scene brought no slide'); await t.run(400);
-      t.check((await t.text('#slide section')).length > 20, 'the slide says nothing'); await t.fits('the slide'); const a = await clock(); await t.run(2000); t.same(await clock(), a, 'the clock of the world while the slide is up');
-      await t.key(' ', 60); await t.needs(() => !RP.Talk.slide() && !RP.Story.locked, 8000, 'the second press did not give the game back'); t.same(await t.eval(() => [RP.Run.cur.id, RP.Run.cur.step >= 0]), ['borrowed-time', true], 'the job after the skip'); t.check(await t.eval(() => RP.Run.cur.step) >= step, 'the skip went back in the job');
+    'a scene that holds you: the start says who is who by itself and Space goes on; later Space shows the important part on a slide, and Space again leaves the scene': async t => {
+      const clock = () => t.eval(() => RP.G.time), slide = () => RP.Talk.slide(), gone = () => !RP.Talk.slide() && !RP.Story.locked;
+      const reads = async what => { t.check((await t.text('#slide section')).length > 20, what + ' says nothing'); await t.fits(what); const a = await clock(); await t.run(2000); t.same(await clock(), a, 'the clock of the world during ' + what); };
+      // the first scene: its slide comes by itself, then the scene is watched as usual, and may be left
+      await t.press('#btnPlay'); await t.needs(free, 60000, 'New game did not start'); await t.needs(slide, 30000, 'the start does not say who is who'); const step = await t.eval(() => RP.Run.cur.step); await reads('the slide at the start');
+      await t.key(' ', 60); await t.needs(() => !RP.Talk.slide(), 1500, 'Space did not close the slide at the start'); await t.run(800); t.check(await t.eval(() => !!RP.Talk.scene()), 'the first scene did not go on after its slide');
+      await t.key(' ', 60); await t.needs(gone, 8000, 'Space did not leave the first scene'); t.check(await t.eval(k => RP.Run.cur && RP.Run.cur.id === 'borrowed-time' && RP.Run.cur.step >= k, step), 'the skip went back in the job');
+      // the job's last scene has none by itself: Space brings it, and what the scene does is still done
+      await t.eval(() => RP.Run.start('borrowed-time', RP.missions.list['borrowed-time'].steps.length - 1)); await t.needs(() => !!RP.Talk.scene(), 60000, 'the last scene does not hold you'); await t.run(1500); t.check(!await t.eval(slide), 'a slide nobody asked for');
+      await t.key(' ', 60); await t.needs(slide, 1500, 'Space in a scene brought no slide'); await t.run(400); await reads('the slide');
+      await t.key(' ', 60); await t.needs(() => !!RP.Talk.choice, 8000, 'the skip did not stop at the question'); await t.run(600); await t.key('1', 60); await t.needs(() => !RP.Talk.choice, 2000, '1 did not answer'); await t.run(300);
+      await t.key(' ', 60); await t.needs(slide, 1500, 'the rest of the scene has no slide'); await t.run(400); await t.key(' ', 60); await t.needs(() => !!RP.save.story.done['borrowed-time'], 30000, 'the job was not done after the skip');
     },
     'a save of the first version opens, and nothing in it is lost': { spec: { flags: flags(save({ cash: 730, missions: { 'borrowed-time': { done: true, best: 88 } }, orders: 3, gold: { 'borrowed-time': 1 }, garage: { owned: { car: [1, 3] }, worn: { car: 3 } } })) }, test: async t => {
       await play(t); await t.key('w', 1500); await t.key('Escape'); await t.needs(() => !document.querySelector('#pause').hidden, 3000, 'it did not pause'); const s = JSON.parse((await t.store())['slickwater:save']);
@@ -49,7 +56,7 @@ export default {
     } }
   },
   breaks: [
-    { name: 'Space does nothing in a scene', file: 'js/story/skip.js', find: 'T.short = function', put: 'T.short = function () { return false; }; T.short0 = function', test: 'a scene that holds you: Space shows the important part on a slide, Space again goes on, and the job is where it would have been' },
+    { name: 'Space does nothing in a scene', file: 'js/story/skip.js', find: 'T.short = function', put: 'T.short = function () { return false; }; T.short0 = function', test: 'a scene that holds you: the start says who is who by itself and Space goes on; later Space shows the important part on a slide, and Space again leaves the scene' },
     { name: 'Try again begins somewhere else', file: 'js/missions.js', find: 'step: c ? c.step : 0, cp: c', put: 'step: (c ? c.step : 0) + 1, cp: c', test: 'a job that goes wrong: the reason is on the screen, and Try again puts you back in it, alive' },
     { name: 'a job pays nothing', file: 'js/missions.js', find: 'if (pay) RP.Cash.add(pay, d.title);', put: '', test: 'a job done pays, opens the next one, and all of it is there after the page is opened again' },
     { name: 'nothing is saved', file: 'js/core.js', find: 'RP.writeSave = function () { try', put: 'RP.writeSave = function () { return; try', test: 'the page closed in the middle of a job: Continue goes on there, with your money' }

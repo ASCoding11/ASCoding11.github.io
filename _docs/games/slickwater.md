@@ -58,12 +58,13 @@ players find it under Credits in Settings.
 **Storage:** `localStorage` `slickwater:save` = `{ v: 1, done: {}, cash, story: { done: { id: { n, best, medals } },
 cur: { id, step, cp }, flags }, you (where you are, health, guns), two (the other one of the pair), cars, garage, rooms,
 wear, phone, radio, hints }`, every part's own corner through `RP.part(name, defaults)`; the first version's fields
-(`missions`, `orders`, `gold`, `left`, `settings`, its `garage`) stay in it untouched, so its saves load;
+(`missions`, `orders`, `gold`, `left`, `settings`, its `garage`) stay in it untouched, so its saves load. The first version (`old/`) writes
+the same key and keeps every field it doesn't know (`SW.store` in `old/js/core.js`), so opening it costs the new game nothing;
 `slickwater:settings` has the settings and changed keys, `slickwater:note` whether the first note was read. `slickwater:runs` is how well it ran here, this time and the time before (Settings, Screen, How it runs here); it is never sent anywhere. Spanish
 is in `js/es/<part>.js`, one entry for every string.
 `story.cur.cp` (since 25 December 2026; older saves have none and still load) is the last checkpoint of the job you are in: where, health,
 what you carried, the time taken. A phone's browser may load the page anew in the middle of a job; Continue goes on from there, as Try again
-does. `tests/resume-check.js` loads the page anew in all 16. `cp.two` is what the other of the two had on them and where they were left, because a step
+does. Quit to title keeps it too (`Game.title`); only Leave the job drops it. `tests/resume-check.js` loads the page anew in all 16, `tests/keeps-check.js` quits to the title and opens the first version. `cp.two` is what the other of the two had on them and where they were left, because a step
 may change you over (`K.be`): Try again put the one you play back without a bullet. The save is written after the step's `enter`, so what that puts in the
 job's own corner of the save is there too (`tests/pockets-check.js`).
 

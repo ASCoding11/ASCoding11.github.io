@@ -55,7 +55,7 @@ the loop itself, and the park paths by the ramps end at the wall.
    (5 Beekman Street) is missing.
 8. Compare with Agent 00X and WWII: Frontline; what is worth carrying over is in `credits/action.md`.
 9. Before `main`: Spanish, desktop and phone, credits, renew the pull request's text, delete `old/`, `tools/letters.txt` and
-   `tools/lead/`, run `/code-review` (the game has saved progress).
+   `tools/lead/`, run `/code-review` (the game has saved progress; the save code was reviewed on 30 December).
 
 ## Reported in the last minutes, not followed up
 
