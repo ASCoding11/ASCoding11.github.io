@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Handwriting shows your page sooner",
+  "tags": [
+    "Handwriting"
+  ],
+  "items": [
+    "On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.",
+    "Saving a picture of a longer piece now tells you which page you saved, and how to get the rest."
+  ],
+  "es": {
+    "Handwriting shows your page sooner": "Handwriting muestra tu página antes",
+    "Handwriting": "Handwriting",
+    "On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.": "En el teléfono, el papel aparece en pantalla al abrirlo, con las opciones de papel, tinta y guardado recogidas en una sola fila.",
+    "Saving a picture of a longer piece now tells you which page you saved, and how to get the rest.": "Al guardar una imagen de un texto largo, ahora te dice qué página guardaste y cómo obtener las demás."
+  }
+}
