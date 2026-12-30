@@ -43,6 +43,7 @@
   { "@type": "WebApplication", "name": "Handwriting Typewriter", "url": "https://ascoding11.github.io/handwriting/" },
   { "@type": "CollectionPage", "name": "Explore real places in 3D", "url": "https://ascoding11.github.io/explore/" },
   { "@type": "CollectionPage", "name": "Engineering Projects", "url": "https://ascoding11.github.io/engineering/" },
+  { "@type": "WebApplication", "name": "Jarvis", "url": "https://ascoding11.github.io/jarvis/" },
   { "@type": "WebApplication", "name": "Joukowsky Dynamics", "url": "https://ascoding11.github.io/Joukowsky-Dynamics/" },
   { "@type": "WebApplication", "name": "Tideline", "url": "https://ascoding11.github.io/Joukowsky-Dynamics/satellite/" }
  ]
@@ -343,9 +344,9 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 /* engineering: the renders as a mosaic; Applied Robotics is listed without its picture */
 .eng-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(20px,2.4vw,30px)}
 .eng-head h2{max-width:12.6em}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(260px,29vw,350px) clamp(176px,18vw,216px);gap:14px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(260px,29vw,350px) clamp(176px,18vw,216px) 148px;gap:14px}
 .bento a{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#070B10;color:#FFFFFF;text-decoration:none}
-.bento .b-jd{grid-column:span 4}.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 2}
+.bento .b-jd{grid-column:span 4}.bento .b-td,.bento .b-jv,.bento .b-hs,.bento .b-dd{grid-column:span 2}.bento .b-ar{grid-column:1/-1}
 .bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .9s var(--ease)}
 @media (hover:hover) and (pointer:fine){.bento a:hover img{transform:scale(calc(var(--z,1) + .045))}}
 /* Each picture is a screenshot of its project's page (1920 x 1200), menus and all. --w --h say how much of it to show
@@ -354,6 +355,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .bento .b-jd{--w:.70;--h:.51;--cx:.56;--cy:.545}
 .bento .b-td{--w:.50;--h:.74;--cx:.75;--cy:.495}
 .bento .b-hs{--w:.70;--h:.63;--cx:.605;--cy:.555}
+.bento .b-jv{--w:.66;--h:.60;--cx:.50;--cy:.45}
 .bento .b-dd{--w:.72;--h:.65;--cx:.56;--cy:.475}
 @supports (width:1cqw){
   .bento a{container-type:size}
@@ -366,6 +368,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   .bento .b-td img{object-position:57% 50%;transform-origin:50% 100%;--z:1.11}
   .bento .b-hs img{object-position:50% 46%;transform-origin:100% 60%;--z:1.3}
   .bento .b-dd img{object-position:50% 60%;transform-origin:48% 78%;--z:1.25}
+  .bento .b-jv img{object-position:50% 45%;--z:1.3}
 }
 .bento a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,9,0) 38%,rgba(4,6,9,.9) 100%)}
 .bento .cap{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:4px}
@@ -382,19 +385,20 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .bento .b-ar .tag{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
 .bento .b-ar .cap > span:last-child{color:var(--ink-2)}
 .bento .b-ar .go{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
-.bento .b-ar svg.sch{position:absolute;right:-6px;top:-4px;width:74%;height:auto;color:var(--ink-3);opacity:.5}
+.bento .b-ar svg.sch{position:absolute;right:70px;top:10px;width:auto;height:128px;color:var(--ink-3);opacity:.5}
 @media (max-width:900px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
   .bento a{aspect-ratio:16/11}
   .bento .b-jd{grid-column:span 2;aspect-ratio:16/9}
-  .bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 1}
-  .bento .b-ar svg.sch{right:14px;top:16px;width:min(62%,250px);opacity:.42}
+  .bento .b-td,.bento .b-jv,.bento .b-hs,.bento .b-dd{grid-column:span 1}
+  .bento .b-ar{aspect-ratio:auto;min-height:150px}
+  .bento .b-ar svg.sch{right:14px;top:16px;width:min(42%,250px);height:auto;opacity:.42}
   .bento .b-jd{--h:.58;--cy:.55}
   .bento .b-td{--w:.78;--h:.75;--cx:.61}
 }
 @media (max-width:560px){
   .bento{grid-template-columns:minmax(0,1fr)}
-  .bento .b-jd,.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:auto}
+  .bento .b-jd,.bento .b-td,.bento .b-jv,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:auto}
   .bento a,.bento .b-jd{aspect-ratio:16/10}
   .bento .b-ar{aspect-ratio:auto;min-height:150px}
   .bento .b-ar svg.sch{right:12px;top:14px;width:min(42%,250px)}
@@ -629,6 +633,7 @@ body:not(:has(.hero)) .hm-film{display:none}
         <div class="bento">
           <a class="b-jd" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><picture><source type="image/webp" media="(max-width:560px)" srcset="joukowsky-dynamics/preview-1280.webp"><source type="image/webp" srcset="joukowsky-dynamics/preview-1280.webp 1280w, joukowsky-dynamics/preview-1920.webp 1920w" sizes="(max-width:560px) 162vw, (max-width:900px) 150vw, (max-width:1210px) 92vw, 1120px"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
           <a class="b-td" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><picture><source type="image/webp" media="(max-width:900px)" srcset="tideline/preview-1280.webp"><source type="image/webp" srcset="tideline/preview-1280.webp 1280w, tideline/preview-1920.webp 1920w" sizes="(max-width:560px) 125vw, (max-width:900px) 70vw, (max-width:1220px) 63vw, 770px"><img src="tideline/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
+          <a class="b-jv" href="jarvis/"><picture><source type="image/webp" media="(max-width:900px)" srcset="jarvis/preview-1280.webp"><source type="image/webp" srcset="jarvis/preview-1280.webp 1280w, jarvis/preview-1920.webp 1920w" sizes="(max-width:560px) 155vw, (max-width:900px) 85vw, (max-width:990px) 465px, (max-width:1200px) 48vw, 580px"><img src="jarvis/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Voice</span><b>Jarvis</b><span>A 3D workbench you talk to</span></span></a>
           <a class="b-hs" href="harvest-steps/"><picture><source type="image/webp" media="(max-width:900px)" srcset="harvest-steps/preview-1280.webp"><source type="image/webp" srcset="harvest-steps/preview-1280.webp 1280w, harvest-steps/preview-1920.webp 1920w" sizes="(max-width:560px) 149vw, (max-width:900px) 83vw, (max-width:990px) 446px, (max-width:1200px) 46vw, 550px"><img src="harvest-steps/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
           <a class="b-dd" href="daedalus/"><picture><source type="image/webp" media="(max-width:900px)" srcset="daedalus/preview-1280.webp"><source type="image/webp" srcset="daedalus/preview-1280.webp 1280w, daedalus/preview-1920.webp 1920w" sizes="(max-width:560px) 145vw, (max-width:900px) 80vw, (max-width:990px) 432px, (max-width:1200px) 45vw, 535px"><img src="daedalus/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
           <a class="b-ar" href="https://ascoding11.github.io/applied-robotics/">

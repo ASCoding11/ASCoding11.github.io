@@ -4,7 +4,7 @@
  * See _docs/site/lang.md.
  */
 if (window.BackRoomLang) BackRoomLang.add({
-  'Home': 'Inicio', 'Games': 'Juegos', 'Web Apps': 'Apps web', 'Productivity': 'Productividad', 'Engineering Projects': 'Proyectos de ingeniería',
+  'Home': 'Inicio', 'Games': 'Juegos', 'Web Apps': 'Apps web', 'Productivity': 'Productividad', 'Engineering Projects': 'Proyectos de ingeniería', 'Engineering': 'Ingeniería', 'On this page': 'En esta página',
   'Site': 'Sitio', 'Sign in': 'Iniciar sesión', 'Account': 'Cuenta', 'Signed in': 'Sesión iniciada',
   'About': 'Acerca de', 'Outreach': 'Difusión', 'Contact': 'Contacto', 'Privacy policy': 'Política de privacidad',
   // theme.js, the Auto / Light / Dark button

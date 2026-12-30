@@ -152,7 +152,8 @@ function autoPause() {
   resetClock();
 }
 addEventListener('blur', autoPause);
-document.addEventListener('visibilitychange', () => { if (document.hidden) autoPause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { autoPause(); game.saveHi(); } });
+addEventListener('pagehide', () => game.saveHi());   // a game left before its end keeps its best too
 
 // ---------- the loop: fixed 60 updates a second, whatever the display's refresh rate ----------
 let debug = false, last = null, simMs = 0, done = 0, fps = 0, fpsN = 0, fpsT = 0;

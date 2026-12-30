@@ -3,7 +3,7 @@
 `handwriting/` · [All notes](../../README.md)
 
 Handwriting Typewriter: photograph your handwriting, then type in it (plain JavaScript, no backend, no ads). It has its own
-orange and ballpoint blue look (it doesn't load `site.css`, `pages.css` or `theme.js`) and follows the device's light or dark setting.
+look, a sheet of paper on a pale blue-grey desk with ballpoint blue for everything you press (it doesn't load `site.css`, `pages.css` or `theme.js`) and follows the device's light or dark setting.
 
 - `vision.js`: photo to letters. `read` finds the sheet of paper (`paper`: its four sides, else the patch of paper colour), flattens it as if
   seen from straight above, works out paper and ink (`ink`), erases printed lines (`ruled`, `erase`), lifts faint pencil (`even`) and finds the
@@ -117,3 +117,7 @@ its widest cell, and a long last cell wraps under itself. A table too wide for t
 tab. Bullets from Word and other apps are swapped for ones we can draw in `LIKE` (`marks.js`). A `.txt` or `.md` file dropped on the
 page is typed in at the caret (`addFile`, 300 KB at most) and never opens the photo view; a Word or PDF file gets a message saying to
 paste its words instead.
+
+**Phones:** the paper has to be on the first screen, so the tools are one row: Save as PDF, and a closed "Paper, ink and options". Image,
+Font file and Plain text (`#more`) show only while that is open. Computers always show everything. Image saves the page the caret is on,
+and its message says which one when there are several.

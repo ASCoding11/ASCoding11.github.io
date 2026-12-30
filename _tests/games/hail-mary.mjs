@@ -29,8 +29,7 @@ export default {
     if (await t.seen('#callGrid .card')) { if (t.touch) await t.press('#callGrid .card'); else await t.key('1'); }
     await t.run(500); if (t.touch) await t.drag(250, 300, 300, 260, 600); else { await t.key('w', 500); await t.drag(700, 384, 800, 320, 400); } await t.run(300);
   },
-  // on a phone nothing opens the pause screen: it is on the list
-  noPause: ['phone'], pause: t => t.key('Escape'), paused: () => !document.querySelector('#pause').hidden, resume: t => t.press('#resume'),
+  pause: t => t.touch ? t.press('#tPause') : t.key('Escape'), paused: () => !document.querySelector('#pause').hidden, resume: t => t.press('#resume'),
   more: t => t.run(1200),
   restart: async t => {
     for (let i = 0; i < 6 && !await t.seen('#end'); i++) { await t.eval(() => { Object.assign(__hm.G, { q: 4, ck: 0.1, sH: 9, sA: 0 }); }); await t.until(() => __hm.stage === 'call' || __hm.stage === 'over', 9000); if (await t.seen('#callGrid .card')) await t.press('#callGrid .card'); await t.until(() => !document.querySelector('#end').hidden, 12000); }
@@ -110,6 +109,9 @@ export default {
       await ball(t, {}); await wait(); t.same(await t.eval(() => [__hm.stage, __hm.play && __hm.play.O]), ['live', 'H'], 'what is going on after it, and who has the ball'); await leave(t);
       await ball(t, { ph: 'P', sH: 6, los: 110, fd: 110 }); await wait(); t.same(await t.eval(() => [__hm.stage, !!__hm.kickSt && __hm.kickSt.kind]), ['kick', 'xp'], 'the same after a touchdown'); await kick(t, true); await next(t); t.same(await score(t), [7, 0, 'A'], 'the score and whose ball after that kick');
     },
+    'on a phone the pause button stops the game, and Leave there goes back to the menu': { size: 'phone', test: async t => {
+      await ball(t, {}); await t.press('#tPause'); t.need(await t.until(() => !document.querySelector('#pause').hidden, 2000), 'the pause button did not open the pause screen'); const clock = () => t.text('#callTimer'), was = await clock(); await t.run(3000); t.same(await clock(), was, 'the time to pick, three seconds into the pause'); await t.press('#leave'); t.need(await t.until(() => !document.querySelector('#menu').hidden, 2000), 'Leave game did not go back to the menu');
+    } },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#hud').hidden && __hm.mode === 'online', 12000, 'could not get into the room'); },
@@ -139,6 +141,7 @@ export default {
     { name: 'every setting is the same', find: "return mode==='practice'&&t!==myTeam?DIFF[diffKey]:NEUT", put: 'return NEUT', test: 'the harder the setting, the faster the other team, and never your own' },
     { name: 'the setting is for your own team too', find: "return mode==='practice'&&t!==myTeam?DIFF", put: "return mode==='practice'?DIFF", test: 'the harder the setting, the faster the other team, and never your own' },
     { name: 'the time to pick never runs out', find: 'if(left>0)return;', put: 'return;', test: 'if you never pick, a play is called when the time shown is up, and after a touchdown the kick' },
+    { name: 'the pause button does nothing', size: 'phone', find: "touchBtn('tPause',escPressed);", put: '', test: 'on a phone the pause button stops the game, and Leave there goes back to the menu' },
     { name: 'the pause screen does not stop the game', find: "if(mode==='practice')paused=true;", put: '' },
     { name: 'the team name is not kept', find: "||'Rivals';store.set('team',myName)});", put: "||'Rivals'});" },
     { name: 'the result of a play stays in one window', find: "if(mode==='online')Net.send(e);", put: '', test: 'online' },

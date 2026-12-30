@@ -1,0 +1,50 @@
+/* One typeface, Mona Sans: light and wide for titles and for what Jarvis says, plain for everything small. */
+@font-face { font-family: Mona; src: url(vendor/fonts/mona-sans.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; }
+:root { --edge: #04102b; --deep: #030b1f; --ink: #a3c0ea; --chalk: #f2f8ff; --live: #ffb85c; --shut: #7f9bc8; --hair: #a3c0ea40; --ice: #8fd0ff; } /* a blueprint at night: deep blue, hairlines, and amber only for what's live */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--edge); color: var(--chalk); font: 400 15px/1.5 Mona, 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, #phrase, #reply, #confirm-text { font-weight: 300; font-stretch: 125%; letter-spacing: -.012em; }
+#bench, #notes { position: fixed; inset: 0; width: 100%; height: 100%; }
+#bench { outline: none; cursor: grab; } #bench:active { cursor: grabbing; }
+#notes { pointer-events: none; font: 400 13px Mona, sans-serif; }
+#notes text { fill: var(--chalk); paint-order: stroke; stroke: var(--edge); stroke-width: 3px; stroke-linejoin: round; }
+#notes path { fill: none; stroke: var(--ink); stroke-width: .8; } #notes circle { fill: var(--chalk); }
+#notes .dim text { fill: var(--live); } #notes .dim path { stroke: var(--live); }
+
+header { position: fixed; left: 32px; top: 26px; pointer-events: none; }
+h1 { font-size: 22px; line-height: 1.25; } #total { color: var(--ink); font-size: 13.5px; margin-top: 3px; }
+
+#parts { position: fixed; right: 28px; top: 28px; width: 224px; max-height: calc(100vh - 230px); overflow: auto; scrollbar-width: none; }
+#parts ul { list-style: none; padding: 0; }
+#parts button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 7px 1fr auto; align-items: center; width: 100%; gap: 0 11px; padding: 6px 0; cursor: pointer; font-size: 13.5px; }
+#parts button::before { content: ''; width: 7px; height: 7px; background: var(--swatch); }
+#parts li + li { border-top: 1px solid #a3c0ea24; } #parts small { color: var(--ink); font-size: 13px; }
+#parts button:hover, #parts button.on { color: var(--ice); } #parts button.off { opacity: .4; }
+
+#empty { position: fixed; left: 32px; top: 24vh; max-width: 460px; text-shadow: 0 0 16px var(--edge); }
+#empty h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 250; line-height: 1.12; letter-spacing: -.025em; margin-bottom: 26px; }
+#ideas { list-style: none; padding: 0; }
+#ideas button { all: unset; cursor: pointer; padding: 8px 0; color: var(--ink); }
+#ideas button:hover { color: var(--chalk); }
+
+footer { position: fixed; left: 24px; right: 28px; bottom: 20px; display: flex; align-items: flex-end; gap: 18px; pointer-events: none; }
+footer > * { pointer-events: auto; }
+#dial { width: 132px; height: 132px; margin: -8px -4px -10px -8px; flex: none; cursor: pointer; transform-origin: 0 100%; transition: transform .6s cubic-bezier(.2, .8, .2, 1), margin .6s cubic-bezier(.2, .8, .2, 1); }
+@media (min-width: 1001px) and (min-height: 600px) { #dial.talking { transform: scale(1.45); margin-right: 54px; } }
+@media (prefers-reduced-motion: reduce) { #dial { transition: none; } }
+#talk { min-width: 0; flex: 1; max-width: 640px; padding-bottom: 6px; text-shadow: 0 0 12px var(--edge), 0 0 3px var(--edge); }
+#reply { font-size: 20px; line-height: 1.35; margin-bottom: 3px; } #heard { color: var(--ink); min-height: 1.5em; font-size: 14px; }
+#mine { font: 500 14px Mona, sans-serif; padding: 8px 14px; margin: 8px 0 12px; cursor: pointer; border: 1px solid var(--live); background: none; color: var(--chalk); } #mine:hover { background: var(--live); color: var(--deep); }
+#type { display: flex; align-items: baseline; gap: 12px; margin-top: 5px; } #state { white-space: nowrap; font-size: 14px; }
+#words { flex: 1; min-width: 60px; max-width: 380px; background: none; border: 0; border-bottom: 1px solid var(--hair); color: var(--chalk); font: inherit; padding: 6px 0; }
+#words::placeholder { color: var(--shut); } #words:focus { outline: none; border-color: var(--ice); }
+
+#enroll, #confirm { position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%); width: min(640px, calc(100vw - 40px)); background: #04102bfa; padding: 32px 36px; border: 1px solid var(--hair); }
+#enroll-title { color: var(--ink); } #phrase { font-size: clamp(22px, 2.9vw, 32px); line-height: 1.28; margin: 10px 0 20px; }
+#enroll-note { min-height: 1.5em; color: var(--ink); } progress { appearance: none; width: 100%; height: 2px; margin-top: 18px; border: 0; background: var(--hair); } progress::-webkit-progress-bar { background: var(--hair); } progress::-webkit-progress-value { background: var(--ice); } progress::-moz-progress-bar { background: var(--ice); }
+#enroll > button, #confirm button { font: 500 14.5px Mona, sans-serif; padding: 11px 20px; margin: 20px 8px 0 0; cursor: pointer; border: 1px solid var(--chalk); background: var(--chalk); color: var(--deep); }
+#confirm { top: auto; bottom: 150px; transform: translateX(-50%); border-color: var(--live); padding: 24px 28px; } #confirm-text { font-size: 20px; overflow-wrap: anywhere; }
+#confirm #no { background: none; color: var(--chalk); border-color: var(--hair); }
+:focus-visible { outline: 1px solid var(--ice); outline-offset: 3px; }
+@media (max-width: 760px) { #parts { display: none; } #dial { width: 88px; height: 88px; } #reply { font-size: 17px; } h1 { font-size: 20px; } header, #empty { left: 20px; } footer { left: 12px; right: 12px; gap: 12px; } }

@@ -17,7 +17,7 @@ Mark each line when it is merged.
 
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
-   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
+   Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing (done, #2316), WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel (done, #2303), Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
@@ -25,7 +25,7 @@ Mark each line when it is merged.
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (done; see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (done, #2304; see below).
 6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash (done; see below), Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
-   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig (studied, left alone: see below), Grand Burglary.
+   Hunt (done, #2313; see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig (studied, left alone: see below), Grand Burglary (fix tested, waiting on Nico's #980 and #1191: see below).
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
@@ -53,8 +53,7 @@ game's team works in its own worktree.
 | Cards and words | take a certain win, block, build up, play safe, bluff | their own hand and what is face up | win rate on each level |
 | Enemies, guards and monsters | react to harm, chase, search, call for help, return to post, patrol | sight, sound and what another guard tells them | how often the player is caught, time to finish |
 
-**Before starting a game,** look for open pull requests on it and let them merge first (Stormrig, Grand Burglary,
-Warzone and Deepword had some on 24 December 2026).
+**Before starting a game,** look for open pull requests on it and let them merge first.
 
 **Merging:** a change only to how bots decide merges once tested. One that touches what is sent between players, rooms,
 hosts, sign-in or saved data waits for an owner, as `CLAUDE.md` says.
@@ -188,7 +187,11 @@ Bots play in online rooms here, planned by the host; what is sent and stored is 
 Hard rank in order. The gap: Normal judges a river bet against a random hand and ignores what the bet says, so with a 30-50% chance on that
 measure it called about 667 of 714 ordinary bets in 9,000 bot-only hands and won none. Fixing Normal alone cut weak calls by 69%, but
 Hard no longer clearly beat it; fixing Normal and Hard took Hard's heads-up lead from 24 to 8 big blinds per 100 hands (just under its limit), and
-Hard folded to 68% of bluffs (limit 65%, small sample). Dropped. A version only for three or more players is untried. Heads-up, Normal
+Hard folded to 68% of bluffs (limit 65%, small sample). Dropped. A version only for
+three or more players (30 December 2026) missed as well, judged once over 240,000 hands a player type: it cut weak calls by 72% on
+Normal and 44% on Hard, but a plain player did worse by 15 to 16 big blinds per 100 hands on Normal and 2 to 3 on Hard, and with
+three players Hard folded to 65.0% of bluffs (limit 65% including the error). Those weak calls are much of what keeps Normal
+beatable, so leave them. Heads-up, Normal
 folds 55% of its buttons and Hard 45% against Easy's 25%; the fix for that showed no clear gain.
 
 **Longspur** (December 2026): the gang's horses stood jammed against the edge of a Main Street porch in the last fight; now they slide
@@ -210,13 +213,17 @@ On another 12 and 10 fights Normal had been within its limits, so ten fights are
 the damage, about half on Normal was the mission's helicopter, with grenades next; the guards' bullets did about what they do today. A new
 try should start from those two and judge on many more fights.
 
-**Long Hunt** (December 2026, left alone): frightened land animals run into the lake or marsh pools and gallop along the bottom, where the
-player can't see or hit them. `Animal.move` in `js/wild.js` tries left and right in turn for a clear way every 0.12 to 0.2 s, so it keeps
-changing its mind and swings round through the water. In scripted hunts it happened in view for over half a second in 2 to 73% of hunts on the
-missions counted, and in 98% on Heat (m2). Following one side of the water until past it nearly ended that (Heat 11.6 to 0.13 animals a
-hunt) but missed two limits: on Heat animals galloped in circles for 10 s a hunt (0.3 today), and the animals' update cost 8 to 11% more
-(limit 5%). Heat also got much easier (wins 40 to 70%). An untried idea: work out dry routes round the water once a hunt and let
-animals look them up. Also seen, not studied: buffalo and bears run from a loud shot though p4's text says they run towards it.
+**Long Hunt** (December 2026): frightened land animals ran into the lake or marsh pools and galloped along the bottom, where the
+player can't hit them. `Animal.move` tried left and right in turn for a clear way, so it kept changing its mind. The first study
+followed one side of the water, but animals circled for 10 s a hunt and their update cost 8 to 11% more, so it was dropped. Now dry
+routes round the water are looked up (`js/wild.js`). Scripted hunts, 2,600 pairs: on Heat (m2) animals seen under water fell from 11.1 to 0.45
+a hunt, on the other five hunts pooled from 0.79 to 0.07, circling didn't rise and updates cost 11% less. The first judging missed on cost
+(13 to 15% on two hunts); one fix (reuse the ground under an animal that hasn't moved) and fresh seeds passed every limit.
+Two side effects: Heat is easier (wins 26 to 41%, exactly on its limit of 15 points), and the savanna and other marsh hunts with
+water came out harder. Those five together fell from 66 to 59% in the final judging and by 4.4±1.7 points over both; Long
+shadows (p5) by 12±4.6. The limit for later hunts passed (+0.3±2.3) only because it counted Heat with them. If that proves too hard,
+their time limits are the place to look. Also seen, not studied: buffalo and bears run from a loud shot though p4's text says they run
+towards it.
 
 **Wet Paint** (December 2026): each guard picked which doubles and corners to check without looking at the other guards' lists
 (`hunt()` in `js/heist.js`), so on levels 2 to 4 two guards in plain sight headed for the same spot in 451 of 1,843 searches. Now
@@ -231,8 +238,16 @@ Keeping its spots inside the map cured 96 to 98% but took 1.4 ± 0.3 points off 
 **Stringwatch** (December 2026): from Night 3 the Prompter could share a doorway with Vell or Pirouette, so one banged and left, the
 player opened up as the game teaches, and the other walked in. Now one puppet uses a doorway at a time. In 3,000 scripted nights a
 cell, false bangs fell over 99%; an ordinary stand-in wins 8 to 9 points more of Nights 4 to 6 and a careful one about 3 points
-less of the Encore. Left alone: keeping everything shut and holding the crank wins every night (300 of 300), because any cure makes
-the game harder.
+less of the Encore.
+
+A second study (29 December 2026) tried to answer shutting both sides and the vent and holding the crank, which wins every night (100% of simulated
+nights). Two tries, both missed limits set beforehand, so nothing shipped. Try 1, no charge from Night 3 while both shutters are down:
+that plan went from 100% to 0% on Nights 3 to 6 and no kind of simulated player lost more than 2.3 points, but on Night 3 the best
+plan that never looks still won 44.8% against 42.2% for an ordinary player. Try 2, half the charge for each lowered shutter: that
+came down to 31.9%, but careless crankers lost up to 4.9 points (3 was allowed). An owner may still want try 1: in
+the power part of `step()`, skip the charge when `S.night >= 3 && S.doorL && S.doorR`, and tell the player why. It would leave
+two other plans alone: shutting everything without cranking wins Nights 1 and 2, and both shutters down with the vent shut only
+on the bells wins Night 3.
 
 **Groundbreaker** (December 2026): an enemy hauling you in on its chalk line went on pulling after you staggered or threw it, and its
 follow-up palm wiped out the stagger you had earned (about one stagger in ten for a scripted beginner on Normal). Now either cuts the
@@ -253,6 +268,23 @@ Stormrig (29 December 2026): left alone. A gunman whose turn it is to shoot some
 fix ended the waits without making Easy harder, and was not used because nobody would notice it. Guards who lose the player
 bunch up at the last place they saw them (within 1.5 m of each other for 2.4 of 11.6 seconds); spreading them out was not
 tried, because it would probably make hiding on Easy harder. Bosses, Normal, Hard and real players were not measured.
+
+**WWII: Ironwing** (December 2026): in the five island missions the computer's fighters spent 10-12 s of every flight inside hills. Now each
+looks ten seconds ahead and climbs in time, and one who sees a slope too late scrapes over it: 12.2, 12.3 and 9.7 s inside became 0.18, 0.08 and 0
+(Recruit, Regular, Veteran; 120 flights each, old and new). A scripted pilot wins as often as before within the limits (92 to 91%, 69 to 75%, 26 to
+25%), and the four missions with no island fly exactly as they did. An earlier, bigger rewrite of the pilots was dropped: it made the fights harder and
+took more of your wingmen. The `homing` check in `tests/play.js` fails now and then on the old game too (28 of 100 matched starts on both).
+
+**Grand Burglary** (30 December 2026, tested, not in the game yet): Nico's open pull requests #980 and #1191 replace the
+whole game, so the new guards were studied on a copy of #1191 (3d6990c66), not on today's version. When guards lost the
+player they all walked to the same spot, then picked cover without checking what the others had picked: in 41% of
+moments two were looking in the same place (3 guards, 12 places). With a small fix in `search()` in `js/ai.js` one goes
+to where you were last seen and the others each take a place of their own: 0%, 54 different places searched instead of
+41, and all 36 still gave up. The first try missed one limit by one guard (35 of 36); the one tweak allowed passed.
+`smoke.js` passes and `fights-check.js` matches the original (its `cheap` timing check failed on both).
+`mission-fights.js` was run for `slow-tail` only, too few fights to say if it changes the difficulty, and the police
+weren't tested. The patch is in a [comment on #1191](https://github.com/ASCoding11/ASCoding11.github.io/pull/1191#issuecomment-8217239076) for Nico's side
+to take. If it isn't in the game once those pull requests are on `main`, apply it then and run the checks again.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
