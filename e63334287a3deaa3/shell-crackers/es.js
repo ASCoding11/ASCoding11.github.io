@@ -169,7 +169,7 @@
     'Bullseye!': '¡Al centro!', '{n} ring': 'anillo {n}', 'Edge': 'Borde', '{s} · {d} m board': '{s} · blanco a {d} m', 'Balloon popped': 'Globo reventado',
     'Next: {g}': 'Sigue: {g}', 'Last gun': 'Última arma', 'Last gun: crack to win': 'Última arma: casca para ganar', '{g} (Gun Game, {a} of {b})': '{g} (Gun Game, {a} de {b})',
     "The database wouldn't start this room's match ({e})": 'La base de datos no inició la partida de esta sala ({e})',
-    'Waiting for other eggs to join this lobby…': 'Esperando que entren otros huevos a esta sala…',
+    'No one else is here yet · To play bots, open the menu (Esc), leave and pick Practice vs bots': 'Todavía no hay nadie más · Para jugar con bots, abre el menú (Esc), sal y elige Práctica con bots',
     'Waiting for friends · Esc for the invite link': 'Esperando amigos · Esc para la invitación',
     'You have the flag: run it home': 'Tienes la bandera: llévala a tu base', 'You have the flag, but yours must be home to score': 'Tienes la bandera, pero la tuya debe estar en tu base para anotar',
     '{m} · unranked, nothing is saved': '{m} · sin ranking, no se guarda nada',

@@ -38,8 +38,17 @@ room, mode and sound setting in the browser; the Leaderboards get play time, wre
 touch screens it shows a stick and a Fire button; in automated browsers `window.__rumble` exposes the game's objects
 for tests.
 
-**Leaving the app (December 2026):** practice has no pause menu, so `Net.now()` stands still while the page is hidden and leaves
-that time out afterwards: the round's clock carries on where it was. Online keeps the server's clock.
+**Pause (December 2026):** Esc, or the Pause chip (`#bPause`, "Menu" online), opens `#pause` with Resume and Leave match
+(`setPause`; `menuUp`). Against the bots it is a real pause (`halted()`): `frame()` draws the same picture and runs no steps,
+`holdClock` stops `Net.now()` and the AudioContext is suspended, so the clock, karts, shots, respawn and power-up timers, the
+results countdown and the sounds all wait. In an online room nothing stops, even alone: the card opens over the running round,
+your own kart gets no input (it rolls to a stop) and can still be hit; what is sent to the room is as before. Esc again
+resumes; while the card is up the game takes no keys but Esc and mute, so Tab, Enter and Space work its buttons. Keys and the
+stick are let go when it opens and closes, and leaving the match closes it. Game timers must stay on `Net.now()` or `dt`: a
+timer on `Date.now()`, `performance.now()` or `setTimeout` would not wait for the pause.
+
+**Leaving the app (December 2026):** `Net.now()` also stands still in practice while the page is hidden and leaves that time
+out afterwards: the round's clock carries on where it was (and a paused round stays paused). Online keeps the server's clock.
 
 **How it is drawn** (looks only; none of it is sent to the room): each map's `look` has a `dome` entry that
 `buildSky` turns into two unlit meshes, a sky dome (a painted fade from deep sky to haze with clouds and the sun,
@@ -116,7 +125,10 @@ banners, the feed, results and the Garage; the banner and objective pointers are
 name Gun Game stay as they are.
 
 **Leave on a touch screen (December 2026):** in a match the first tap turns Leave red and says "Tap again" for 3 seconds; only a second
-tap leaves. It leaves at once when a round's results are on screen, and always on a computer (Esc too). Sideways, the big message
-(`#banner`) is at most the screen's width less 370 px, so it stays between the stick and Leave.
+tap leaves. It leaves at once when a round's results are on screen, and always on a computer (Esc pauses instead, see **Pause**);
+Leave match on the pause card takes one tap. Sideways, the big message
+(`#banner`) is at most the screen's width less 370 px (and less the notch on both sides), and the chips under the map wrap
+into rows no wider than 170 px, so the message stays between the stick and the chips; a new chip must not widen that column.
+Under 360 px wide the chips are tighter, so the four online ones keep to one row.
 `cleanRound` checks the shared round record (whole id, real times, no end later than a round from now) and `hn` holds what
 a hit event may do; `bumpRound` starts the next round when the stored end is impossible.

@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Alone in a lobby? Now it tells you how to play bots": "¿Solo en una sala? Ahora te dice cómo jugar con bots",
+    "Shell Crackers, Props vs Hunters and Chromaflage: if nobody else is online yet, the waiting screen says how to jump into practice with bots.": "Shell Crackers, Props vs Hunters y Chromaflage: si todavía no hay nadie conectado, la pantalla de espera explica cómo entrar a la práctica con bots.",
+    "Props vs Hunters: the lobby panel no longer covers the key hints at the bottom of the screen.": "Props vs Hunters: el panel de la sala ya no tapa las teclas de ayuda de abajo.",
+    "Slide Squad: the Look tab shows what is yours and what is free": "Slide Squad: la pestaña Estilo muestra lo tuyo y lo gratis",
+    "Slide Squad": "Slide Squad",
+    "The Look tab shows free paint, wheel colours and the looks you own for now.": "Por ahora, la pestaña Estilo muestra la pintura y los colores de llanta gratis, y los estilos que ya tienes.",
+    "Every look you bought stays on your car. Cars and parts are as they were.": "Todos los estilos que compraste siguen en tu coche. Los coches y las piezas no cambian.",
+    "Signing in anywhere keeps your play time": "Inicia sesión donde quieras y conserva tu tiempo de juego",
+    "Leaderboards": "Clasificaciones",
+    "Play as a guest, then sign in with Google from any page: your hours and records on the Leaderboards now come with you.": "Juega como invitado e inicia sesión con Google desde cualquier página: tus horas y récords de las clasificaciones ahora se vienen contigo.",
+    "Before, that only worked if you signed in on the home page or in the Back Room.": "Antes solo funcionaba si iniciabas sesión en la página de inicio o en el Back Room.",
     "Tool": "Herramienta",
     "New tool: Test me": "Nueva herramienta: Test me",
     "Paste your notes and get quizzed on the terms in them.": "Pega tus apuntes y pon a prueba lo que sabes de sus términos.",

@@ -132,7 +132,13 @@ the anonymous user the hub page had and, the moment a Google sign-in arrives on 
 `data-lib` and calls `BackRoomStatsLib.link()`: it writes `to: <Google uid>` on the anonymous node while it can
 still act as that account (a second Firebase app in memory, given that user with `updateCurrentUser`), then the
 Google node merges it in its next transaction (time counted since batches is added, legacy time keeps the larger,
-bests the better, `al[<anon uid>]` set; done once, and remembered in `lbs:v2` as `lk`/`lkd`). leaderboard.js leaves
+bests the better, `al[<anon uid>]` set; done once, and remembered in `lbs:v2` as `lk`/`lkd`). The top bar's
+`account.js` does the first half for a Google sign-in on any page: it remembers the anonymous user it had, asks for
+that user's token before the switch is over, and with two plain web requests to the database reads the entry,
+notes it in `lk` and only then writes `to` on it; `signIn()` waits for that, 1.5 s at most. It writes nothing when the entry has no play time, already belongs to
+another account, or `lbs:v2` can't be read (so the note couldn't be kept), and a failure never gets in the way of
+signing in. The second half is the next publish of any game, or `mergeLinks(P, G)` when a hub page opens.
+Tests: `_tests/signin-hours.test.js`. leaderboard.js leaves
 an entry out only when both sides agree, so nobody can hide someone else's. Entries split before this version can't
 be linked this way (the anonymous sign-in is gone from the browser); the admin page suggests them and can merge
 them. Firebase: inside the home, phone or party layer it borrows that page's sign-in (`window.parent.Party`), so
