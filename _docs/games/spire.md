@@ -73,7 +73,10 @@ is kept online after it ends. Saved only in the browser, under `spire:` keys: na
 checkpoints on your own (`spire:cpOn`), settings, the host's round options (now with `cp`), and a profile
 (`spire:profile`: coins, XP, towers climbed, best times, falls, the furthest obby stage, best practice times and the
 hats bought with coins, `hats`), `spire:awarded` (the last online round that paid out, so rejoining it doesn't pay
-twice) and `spire:climbed` (set after the first truss climb; until then a tip shows at the foot of a truss). Hats
+twice) and `spire:climbed` (set after the first truss climb; until then a tip shows at the foot of a truss). The obby
+pays each thing once: 3 coins a stage, 20 a world, and 100 (300 XP) at the summit, where later finishes pay 10 (40 XP).
+The last stage counts in `obbyBest` only at the summit (`onFinish`), not at the checkpoint before it, or no finish would
+ever be the first. Hats
 (`HATS`): a cap, party hat, beanie, top hat, crown and traffic cone unlock with your level, and a halo, Viking
 helmet, propeller cap and wizard hat cost 100 to 500 coins (the menu's Hat row; a locked one says what it needs, or
 offers to buy it). Captains (`captains.js`) wear every hat without the level or the coins (`capHats()`, since 17
