@@ -164,6 +164,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'no bots come when you are alone', find: 'FILL_WAIT=2', put: 'FILL_WAIT=1e9', test: FILL },
     { name: 'a stalled connection brings bots', find: 'if(!filling&&performance.now()-Net.heard>5000){fillT=0;return}', put: '', test: FILL },
     { name: 'a real player waits for the results of a bot match', find: "if(state==='end'&&endTimer>-5)endTimer=-5;", put: '', test: FILL },
     { name: 'the bots stay when a real player comes', find: 'clearBots();for(const n of nades)scene.remove(n.m)', put: 'for(const n of nades)scene.remove(n.m)', test: FILL },

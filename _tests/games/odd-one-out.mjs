@@ -143,6 +143,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'no bots come when you are alone', find: 'const FILL_WAIT=2;', put: 'const FILL_WAIT=1e9;', test: FILL },
+    { name: 'the bots stay when a real player comes', find: 'if(G.fill&&Net.now()-o.ts<=LIVE_MS)fillEnd();', put: '', test: FILL },
     { name: 'a paused bot round leaves the lobby looking empty', find: 'if(!Net.refs||!document.hidden&&!(G.fill&&G.paused))return;', put: 'if(!document.hidden||!Net.refs)return;', test: FILL },
     { name: 'time goes by during a pause', find: 'const d=now()-pausedAt;G.rs.t0+=d;G.pingTimes', put: 'const d=0;G.rs.t0+=d;G.pingTimes', test: 'a pause costs no time' },
     { name: 'hits do no damage', find: 'hf[u]=Math.min(1,(hf[u]||0)+d*DMG/maxHpOf(u,rs));', put: '', test: 'shots find a prop by its health, and finding all of them wins' },

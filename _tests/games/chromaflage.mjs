@@ -130,6 +130,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'no bots come when you are alone', find: 'const FILL_WAIT=2;', put: 'const FILL_WAIT=1e9;', test: FILL },
+    { name: 'the bots stay when a real player comes', find: 'if(G.fill&&Net.now()-o.ts<=LIVE_MS)fillEnd();', put: '', test: FILL },
     { name: 'the clock runs on behind the pause card', find: 'G.paused&&pausedAt?pausedAt:', put: '', test: 'the clock stands still behind the pause card' },
     { name: 'time goes by during a pause', find: 'const d=now()-pausedAt;G.rs.t0+=d;G.nextTaunt', put: 'const d=0;G.rs.t0+=d;G.nextTaunt', test: 'a pause costs no time' },
     { name: 'finds are not counted', find: 'fd[target]=[by,Math.round((now()-rs.t0)/1000)];', put: '', test: 'finding every hider wins the search' },
