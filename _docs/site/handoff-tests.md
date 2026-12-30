@@ -17,8 +17,8 @@ Stopped by the owner on 28 December 2026 to save usage, picked up again on 30 De
 ## Finished on 30 December
 
 - Sloped (`rollaway`, was Overdrop), Scout Report, Teamsheet and Thereabouts are merged (#2335), with both Sloped faults on the bug list.
-  Their fix is ready in #2375 (it holds #2367, by another chat, on the newest main): 24 tests and 47 proofs pass at computer size, and the
-  review found nothing important. An owner said to merge it if everything passes. The older draft that was kept here is gone.
+  Their fix is merged in #2375 (it holds #2367, by another chat, on the newest main): 24 tests and 47 proofs pass at computer size, and the
+  review found nothing important. The older draft that was kept here is gone.
 - New rules and proofs for Kartwheel, Bed Battles (`bunkfall`), Backrooms 1v1 and Thunderwake are merged as tests only (#2351), with two
   stale proofs repaired in Boostball and Say Squish!. Two Stormrig flight tests that failed on a gust of wind now fly in calmer air with looser
   limits; they pass on six seeds on main, and every fault they are there for is still caught.
@@ -31,10 +31,9 @@ their patches are gone from here. `held/phone-kartwheel.patch` is a phone fix an
 
 ## Next, in order
 
-1. Merge #2375 if it is still open. #2367 is in it, so it closes with it.
-2. New rules for the games with the fewest: `node _docs/site/handoff-tests/tools/count.mjs <repo folder>`. Leave Slide Squad, Keyed Up and Lokop
+1. New rules for the games with the fewest: `node _docs/site/handoff-tests/tools/count.mjs <repo folder>`. Leave Slide Squad, Keyed Up and Lokop
    (#2151) and Grand Burglary (#1191, #980) while those are open. Leave Surf to the chat that owns its test.
-3. When a game changes on main, run its tests again. `tools/stale.mjs <repo folder> <games>` finds proofs that no longer fit the code (`| 0 |`).
+2. When a game changes on main, run its tests again. `tools/stale.mjs <repo folder> <games>` finds proofs that no longer fit the code (`| 0 |`).
 
 ## Waiting for an owner
 
