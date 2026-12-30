@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Crosswind: a realistic flight simulator": "Crosswind: un simulador de vuelo realista",
+    "Crosswind": "Crosswind",
+    "Flight simulator": "Simulador de vuelo",
+    "Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.": "Pilota un avión escuela, un avión de montaña o un avión de pasajeros de dos motores, cada uno con una cabina que funciona.",
+    "Learn from scratch in eight lessons, from your first takeoff to an instrument approach.": "Aprende desde cero en ocho lecciones, desde tu primer despegue hasta una aproximación por instrumentos.",
+    "Take on six scored challenges, including an engine-out glide and a night landing in low cloud.": "Supera seis desafíos con puntuación, como planear sin motor y aterrizar de noche con nubes bajas.",
+    "Choose the airfield, the time of day, the clouds and the wind in Free flight.": "Elige el aeródromo, la hora del día, las nubes y el viento en el Vuelo libre.",
     "Dark Splash: standing still really is safe": "Dark Splash: quedarte quieto ahora sí es seguro",
     "Dark Splash": "Dark Splash",
     "Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.": "Quédate quieto y en silencio un segundo y el monstruo pasará de largo, aunque llegue a rozarte.",

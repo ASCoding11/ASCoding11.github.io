@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-29', version: '2.252', title: 'Crosswind: a realistic flight simulator', kind: 'game',
+     games: ['Crosswind'], img: 'm/thumbs/crosswind.jpg', tags: ['Crosswind', 'Flight simulator'], items: [
+      'Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.',
+      'Learn from scratch in eight lessons, from your first takeoff to an instrument approach.',
+      'Take on six scored challenges, including an engine-out glide and a night landing in low cloud.',
+      'Choose the airfield, the time of day, the clouds and the wind in Free flight.']},
     {date: '2026-12-29', version: '2.251.10', title: 'Dark Splash: standing still really is safe', kind: 'fix',
      tags: ['Dark Splash'], items: [
       'Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.']},
