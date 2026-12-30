@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en" data-look="project"> <!-- inside a project: the look the apps share (stage/, see README) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0808">
+<title>Group Board: who's doing what in a group project</title>
+<meta name="description" content="Share one link with your group and see who's doing what, by when, and what's late. Free, no accounts to make, nothing to install.">
+<link rel="canonical" href="https://ascoding11.github.io/group-board/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="Group Board: who's doing what in a group project">
+<meta property="og:description" content="Share one link with your group and see who's doing what, by when, and what's late. Free, no accounts to make, nothing to install.">
+<meta property="og:url" content="https://ascoding11.github.io/group-board/">
+<meta property="og:image" content="https://ascoding11.github.io/group-board/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ascoding11.github.io/group-board/preview.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Group board",
+ "url": "https://ascoding11.github.io/group-board/",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "description": "Share one link with your group and see who's doing what, by when, and what's late. Free, no accounts to make, nothing to install.",
+ "author": {"@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/"}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
+<script src="/stage/theme.js?v=20261230b"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="/stage/site.css?v=20261230b">
+<link rel="stylesheet" href="/stage/pages.css?v=20261230b">
+<style>
+:root{--warn:#9A5B00; --warn-bg:#FFF4DE; --track:#E3E8E1; --good-bg:#E4F4EA}
+/* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
+@media screen{:root:not([data-theme="light"]){--warn:#F2B35B; --warn-bg:#2E2618; --track:#353940; --good-bg:#14271C}}
+button{font:inherit;color:inherit}
+button.btn{cursor:pointer;color:var(--ink)}
+button.btn.primary{color:var(--accent-ink)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+@media (pointer:coarse){.btn.sm{min-height:44px}}
+.btn.ghost{background:none}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--panel-2)}.btn.danger:hover{color:var(--down)}}
+.btn:disabled{opacity:.5;cursor:default}
+.hide{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--ink-2)}
+.small{font-size:14px;color:var(--ink-2)}
+/* once there is work in it the page is a tool, not an introduction: the header shrinks */
+body.in-use header .kicker,body.in-use header .intro{display:none}
+body.in-use header{padding-top:20px;padding-bottom:20px}
+body.in-use header h1{font-size:clamp(30px,3.4vw,42px);margin:0}
+body.in-use .lead>.actions{margin-top:0}
+@media (min-width:900px){body.in-use .lead>.actions{justify-content:flex-end}}
+#app{display:flex;flex-direction:column}
+.sec{padding-top:44px}
+.sec>h2{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.sec>h2 .sub{font-size:15px;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--ink-2)}
+.sec>h2 .end{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sec>h2 .btn{font-stretch:100%;letter-spacing:0}
+.card{background:var(--panel);border-radius:var(--r-big);padding:clamp(18px,2.6vw,30px);min-width:0}
+.card h3{font-weight:680;font-size:20px;line-height:1.2;margin:0 0 6px}
+.card p{margin:0 0 12px;color:var(--ink-2)}
+.card p:last-child{margin-bottom:0}
+.stackd{display:flex;flex-direction:column;gap:18px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--warn-bg);border-radius:var(--r-card);padding:14px 18px;margin-bottom:16px;font-size:15px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
+input[type=text],input[type=date],select,textarea{font:inherit;font-size:15px;font-weight:400;background:var(--panel-2);border:1px solid transparent;border-radius:var(--r-field);padding:9px 13px;color:var(--ink);min-height:44px;min-width:0;width:100%}
+textarea{resize:vertical;line-height:1.55}
+/* iPhones zoom the page in when a box's text is under 16px */
+@media (pointer:coarse){input[type=text],input[type=date],select,textarea{font-size:16px}}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;cursor:pointer}
+.msg{font-size:14px;padding:12px 16px;border-radius:var(--r-field);background:var(--panel-2);margin:12px 0 0}
+.msg.warn{background:var(--warn-bg);color:var(--ink)}
+.msg:empty{display:none}
+.chip{display:inline-block;font-size:12.5px;font-weight:550;background:var(--panel-2);border:1px solid transparent;border-radius:999px;padding:2px 11px;color:var(--ink-2);white-space:nowrap}
+.chip.good{color:var(--up);border-color:var(--up)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.chip.bad{color:var(--down);border-color:var(--down)}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--ink-2);font-size:20px;line-height:1;flex:0 0 auto}
+@media (hover:hover) and (pointer:fine){.x:hover{background:var(--panel-2);color:var(--ink)}}
+@media (pointer:coarse){.x{width:44px;height:44px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel);border-radius:var(--r-card);padding:18px 20px;min-width:0}
+.stat .k{font-size:13px;font-weight:550;color:var(--ink-2)}
+.stat .v{font-stretch:125%;font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.stat .v small{font-size:.6em;color:var(--ink-2)}
+.stat .s{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.stat.bad .v{color:var(--down)} .stat.warn .v{color:var(--warn)} .stat.good .v{color:var(--up)}
+details.box{border-radius:var(--r-field);background:var(--panel-2);margin-top:12px}
+details.box>summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:14px;min-height:44px}
+details.box>div{padding:0 14px 14px}
+.toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;max-width:calc(100vw - 32px);margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-size:15px}
+.toast button{background:none;border:1px solid currentColor;border-radius:999px;padding:6px 12px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap;min-height:36px}
+@media (max-width:899px){body.in-use .lead>.actions{margin-top:14px}} /* phone header gap */
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+.picks button,.people button{border:0;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--panel);cursor:pointer;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .picks button{background:var(--panel-2)}
+.picks button[aria-pressed=true],.people button[aria-pressed=true]{background:var(--ink);color:var(--ground);font-weight:650}
+#hO{overflow-wrap:anywhere}
+#secOne,#secNew,#secWho{scroll-margin-top:90px}
+.state{margin:-6px 0 14px;min-height:20px}
+.state.bad{color:var(--warn)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.addrow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.addrow label.f{flex:0 1 280px}
+.add input,.add select{height:48px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 170px 170px auto;gap:12px;align-items:end}
+@media (max-width:820px){.add{grid-template-columns:repeat(2,minmax(0,1fr))}.add .grow,.add .btn{grid-column:1/-1}}
+.people{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.people .late{color:var(--down);font-weight:650}
+.people button[aria-pressed=true] .late{color:inherit}
+.grp{margin:20px 0 8px;font-size:17px;font-weight:680;display:flex;gap:8px;align-items:baseline}
+.grp small{font-weight:400;color:var(--ink-2);font-size:14px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.t{background:var(--panel);border-radius:var(--r-card);padding:6px 8px 6px 6px}
+.t .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center}
+.t .tick{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.t .nm{font-size:16px;font-weight:560;overflow-wrap:anywhere}
+.t .meta{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+.t .meta .late{color:var(--down);font-weight:650} .t .meta .soon{color:var(--warn);font-weight:650}
+.t .meta a{color:inherit}
+.t.done .nm{color:var(--ink-2);text-decoration:line-through;font-weight:400}
+.t .end{display:flex;gap:4px;align-items:center}
+.t .edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 8px 10px 50px}
+.t .edit .wide{grid-column:1/-1}
+@media (max-width:640px){.t .edit{padding-left:8px}.t .end{flex-direction:column;align-items:stretch;gap:2px}}
+.none{padding:22px;text-align:center;color:var(--ink-2)}
+.lbl{font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 4px}
+.folk{display:flex;flex-direction:column;gap:8px;max-width:420px}
+.folk .p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+details.box input{background:var(--panel)}
+details.box .btn.sm{background:var(--panel)}
+</style>
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="../">ASCoding</a>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering</a></nav>
+  </div>
+<main>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">For group projects</p>
+      <h1>Group board</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Share one link with your group. Everyone sees who's doing what, by when, and what's late. Nobody has to make an account.</p>
+      <div class="actions"><button class="btn primary" type="button" data-act="new" id="bNew">Start a board</button><button class="btn" type="button" data-act="sample" id="bSample">Look at an example</button></div>
+    </div>
+  </header>
+
+  <noscript><p class="msg warn">Group board needs JavaScript turned on.</p></noscript>
+
+  <div id="app">
+    <section class="sec hide" id="secPick" aria-label="Your boards">
+      <div class="banner hide" id="exBar"><span><b>This is an example.</b> Try anything you like: nothing here is saved or shared.</span><button class="btn sm" type="button" data-act="mine">Start my own</button></div>
+      <div class="picks" id="picks"></div>
+    </section>
+
+    <section class="sec" id="secNew" aria-labelledby="hN">
+      <h2 id="hN">Start a board</h2>
+      <form class="card" id="fNew">
+        <div class="two">
+          <label class="f">Project<input type="text" id="nTitle" maxlength="100" autocomplete="off" placeholder="History presentation"></label>
+          <label class="f">When it's due, if you know<input type="date" max="9999-12-31" id="nDue"></label>
+          <label class="f">Your first name<input type="text" id="nMe" maxlength="30" autocomplete="off"></label>
+          <label class="f">Who else is in the group<input type="text" id="nOthers" maxlength="300" autocomplete="off" placeholder="Sam, Priya, Leo"></label>
+        </div>
+        <p class="msg warn" id="nMsg" role="alert"></p>
+        <div class="acts" style="margin-top:16px"><button class="btn primary" type="submit" id="bMake">Make the board</button><button class="btn ghost" type="button" data-act="cancel" id="bCancel">Cancel</button></div>
+        <p class="small" style="margin:14px 0 0">You'll get a link to send to the group. First names are enough.</p>
+      </form>
+    </section>
+
+    <section class="sec hide" id="secWait" aria-live="polite"><div class="card"><h3 id="wHead"></h3><p id="wText"></p><div class="acts"><button class="btn sm" type="button" data-act="retry">Try again</button><button class="btn sm ghost" type="button" data-act="forget">Take it off this device</button></div></div></section>
+
+    <section class="sec hide" id="secWho" aria-labelledby="hW">
+      <h2 id="hW">Who are you?</h2>
+      <div class="card">
+        <p id="whoText"></p>
+        <div class="picks" id="whoList"></div>
+        <form id="fWho" class="addrow" style="margin-top:16px"><label class="f">Not listed? Type your first name<input type="text" id="whoName" maxlength="30" autocomplete="off"></label><button class="btn" type="submit">That's me</button></form>
+      </div>
+    </section>
+
+    <section class="sec hide" id="secOne" aria-labelledby="hO">
+      <h2 id="hO"><span id="oTitle"></span><span class="sub" id="oDue"></span><span class="end"><button class="btn sm primary" type="button" data-act="link" id="bLink">Copy the link</button><button class="btn sm" type="button" data-act="summary">Copy a summary</button></span></h2>
+      <p class="small state" id="state" role="status"></p>
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <form id="fAdd" class="add">
+          <label class="f grow">What needs doing<input type="text" id="aTitle" maxlength="200" autocomplete="off" placeholder="Find three sources"></label>
+          <label class="f">Who<select id="aWho"></select></label>
+          <label class="f">By when<input type="date" max="9999-12-31" id="aDue"></label>
+          <button class="btn primary" type="submit">Add it</button>
+        </form>
+      </div>
+      <div class="people" id="people" role="group" aria-label="Show tasks for"></div>
+      <div id="tasks"></div>
+      <details class="box" id="boxGroup"><summary>Project name, date and people</summary><div>
+        <div class="two"><label class="f">Project<input type="text" id="eTitle" maxlength="100" autocomplete="off"></label><label class="f">When it's due<input type="date" max="9999-12-31" id="eDue"></label></div>
+        <p class="lbl" style="margin-top:16px">People</p>
+        <div class="folk" id="folk"></div>
+        <form id="fFolk" class="addrow" style="margin-top:12px"><label class="f">Add someone<input type="text" id="folkName" maxlength="30" autocomplete="off"></label><button class="btn sm" type="submit">Add</button></form>
+        <div class="acts" style="margin-top:18px"><button class="btn sm" type="button" data-act="notme">I'm someone else</button><button class="btn sm" type="button" data-act="forget">Take it off this device</button><button class="btn sm danger" type="button" data-act="del" id="bDel">Delete it for everyone</button></div>
+      </div></details>
+    </section>
+
+    <section class="sec" id="secData" aria-labelledby="hD">
+      <h2 id="hD">Who can see it</h2>
+      <div class="card">
+        <p>Anyone with the link can see the board and change it, so send it only to your group. There's no way to lock someone out once they have it. It's for students 13 and over.</p>
+        <p>Names and tasks are scrambled in your browser before they're sent, and the key is part of the link. We store the board but can't read it, and if everyone loses the link nobody can open it again.</p>
+        <p>It doesn't send reminders. Copy a summary into your group chat when people need a nudge.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+  <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const str = (v, n) => typeof v === 'string' ? v.slice(0, n || 300) : typeof v === 'number' && isFinite(v) ? String(v) : '';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const KEY = 'group-board:v1';
+const KEY_OK = /^[A-Za-z0-9_-]{22}$/;
+/* board: start */
+/* A board is a flat list of facts, `t:<id>:due` and so on, each `[value, time, who changed it]`. The database lets a browser write only its own entry,
+   so everyone's entry holds the facts they set, and the newest one of each wins. Nobody's change can wipe out somebody else's. */
+const FACT = /^(?:b:(?:title|due|gone|owner)|p:[\w-]{1,20}:(?:name|gone)|t:[\w-]{1,20}:(?:title|who|due|done|gone|note))$/;
+const LONG = { title: 200, name: 30, note: 500, who: 20, owner: 20, due: 10 };
+const isDay = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !isNaN(Date.parse(v + 'T12:00:00'));
+function cleanFacts(o){
+  const out = {}, latest = Date.now() + 30 * 864e5; let n = 0;   // a time from the far future would beat every real change for good
+  if (!o || typeof o !== 'object') return out;
+  for (const k of Object.keys(o)) {
+    const f = o[k]; if (!FACT.test(k) || !Array.isArray(f) || ++n > 3000) continue;
+    const kind = k.slice(k.lastIndexOf(':') + 1), at = f[1], by = typeof f[2] === 'string' && /^[\w-]{1,20}$/.test(f[2]) ? f[2] : '';
+    let v = f[0];
+    if (typeof at !== 'number' || !(at > 0 && at < latest)) continue;
+    if (kind === 'gone' || kind === 'done') v = v ? 1 : 0;
+    else { if (typeof v !== 'string') continue; v = v.slice(0, LONG[kind]); if (kind === 'due' && v && !isDay(v)) continue; if ((kind === 'who' || kind === 'owner') && v && !/^[\w-]+$/.test(v)) continue; }
+    out[k] = [v, at, by];
+  }
+  return out;
+}
+// Same time twice: any fixed rule will do, as long as every browser picks the same one.
+const beats = (a, b) => a[1] !== b[1] ? a[1] > b[1] : JSON.stringify(a) > JSON.stringify(b);
+function mergeFacts(...all){
+  const out = {};
+  for (const o of all) for (const k in o) if (!out[k] || beats(o[k], out[k])) out[k] = o[k];
+  return out;
+}
+// A deleted task shrinks to its one `gone` fact after a day (Undo is long past), so old ones don't fill the board up.
+function prune(facts, now){
+  const out = {}; for (const k in facts) { const m = /^(t:[\w-]+:)(\w+)$/.exec(k), g = m && facts[m[1] + 'gone']; if (!g || !g[0] || m[2] === 'gone' || g[1] > now - 864e5) out[k] = facts[k]; }
+  return out;
+}
+// Both copies together: a fact dropped from the board is dropped from my own list too.
+function trim(b, now){
+  b.all = prune(b.all, now); const own = {}; for (const k in b.own) if (b.all[k] || !b.all[k.slice(0, k.lastIndexOf(':')) + ':gone']) own[k] = b.own[k]; b.own = own; return b;
+}
+// What belongs in my entry: the facts I set that nobody has changed since.
+function mineOnly(own, others){ const out = {}; for (const k in own) if (!others[k] || !beats(others[k], own[k])) out[k] = own[k]; return out; }
+const sameFacts = (a, b) => { const x = Object.keys(a), y = Object.keys(b); return x.length === y.length && x.every(k => b[k] && JSON.stringify(a[k]) === JSON.stringify(b[k])); };
+function view(facts){
+  const get = (k, d) => facts[k] ? facts[k][0] : d, P = {}, T = {};
+  for (const k in facts) {
+    const m = /^([pt]):([\w-]+):/.exec(k); if (!m) continue;
+    (m[1] === 'p' ? P : T)[m[2]] = 1;
+  }
+  const folk = Object.keys(P).map(id => ({ id, name: get(`p:${id}:name`, ''), gone: get(`p:${id}:gone`, 0) })).filter(p => p.name), people = folk.filter(p => !p.gone).sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1));
+  const known = new Set(people.map(p => p.id));
+  const tasks = Object.keys(T).filter(id => get(`t:${id}:title`, '') && !get(`t:${id}:gone`, 0)).map(id => {
+    const w = get(`t:${id}:who`, ''), d = facts[`t:${id}:done`];
+    return { id, title: get(`t:${id}:title`, ''), who: known.has(w) ? w : '', due: get(`t:${id}:due`, ''), note: get(`t:${id}:note`, ''), done: d ? d[0] : 0, doneAt: d ? d[1] : 0, doneBy: d ? d[2] : '' };
+  });
+  return { title: get('b:title', ''), due: get('b:due', ''), gone: get('b:gone', 0), goneBy: facts['b:gone'] ? facts['b:gone'][2] : '', owner: get('b:owner', ''), people, left: folk.filter(p => p.gone), tasks };
+}
+const dayGap = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+const stateOf = (t, today) => t.done ? 'done' : !t.due ? 'open' : t.due < today ? 'late' : dayGap(today, t.due) <= 2 ? 'soon' : 'open';
+function groups(v, today){
+  const by = (a, b) => (a.due || '9') < (b.due || '9') ? -1 : (a.due || '9') > (b.due || '9') ? 1 : a.id < b.id ? -1 : 1, open = v.tasks.filter(t => !t.done).sort(by);
+  return { late: open.filter(t => t.due && t.due < today), next: open.filter(t => t.due && t.due >= today), loose: open.filter(t => !t.due), done: v.tasks.filter(t => t.done).sort((a, b) => b.doneAt - a.doneAt) };
+}
+function dueWords(due, today){
+  const n = dayGap(today, due), d = new Date(due + 'T12:00:00'), o = { weekday: 'short', month: 'short', day: 'numeric' };
+  if (Math.abs(n) > 300) o.year = 'numeric';
+  if (n === 0) return 'due today'; if (n === 1) return 'due tomorrow';
+  if (n < 0) return n === -1 ? '1 day late' : -n + ' days late';
+  return 'due ' + d.toLocaleDateString('en-US', o);
+}
+function summary(v, today, link){
+  const g = groups(v, today), name = id => (v.people.find(p => p.id === id) || {}).name || 'Nobody yet', out = [];
+  out.push(v.title + (v.due ? ` (${dueWords(v.due, today)})` : ''), `${g.done.length} of ${v.tasks.length} done`);
+  const add = (h, l) => { if (l.length) { out.push('', h); l.forEach(t => out.push(`- ${name(t.who)}: ${t.title}${t.due ? ` (${dueWords(t.due, today)})` : ''}`)); } };
+  add('Late', g.late); add('Still to do', [...g.next, ...g.loose]);
+  if (link) out.push('', link);
+  return out.join('\n');
+}
+/* board: end */
+
+/* ---------------------------------------------------------------- this browser's copy: every board opened here, the changes made here (`own`), and the
+   last full board seen (`all`), so it opens at once, works offline, and a change that couldn't be sent goes out later. */
+function read(){
+  let raw = null, o = null; try { raw = localStorage.getItem(KEY); o = JSON.parse(raw); } catch (e) {}
+  if (o && o.v === 1 && o.boards && typeof o.boards === 'object') return o;
+  if (raw) try { if (!localStorage.getItem(KEY + ':unreadable')) localStorage.setItem(KEY + ':unreadable', raw); } catch (e) {}   // it may hold the only copy of a link: keep it aside
+  return { v: 1, boards: {} };
+}
+let mem = null, saveOk = true;   // when the browser won't save, the open board still works
+const boards = () => mem || (mem = read()).boards && mem;
+function put(k, fn){
+  const o = saveOk ? read() : boards(), was = o.boards[k], b = was && typeof was === 'object' ? was : { t: Date.now(), me: '', own: {}, all: {} };
+  b.all = cleanFacts(b.all); b.own = cleanFacts(b.own); trim(b, Date.now()); if (typeof b.me !== 'string') b.me = '';
+  fn(b); o.boards[k] = b; mem = o;
+  try { localStorage.setItem(KEY, JSON.stringify(o)); }
+  catch (e) { if (saveOk) toast('This browser isn’t letting the page save. Keep the link: it’s how you get back here.'); saveOk = false; }
+  return b;
+}
+function drop(k){ const o = saveOk ? read() : boards(); delete o.boards[k]; mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+const waiting = () => { const l = boards().boards; return Object.keys(l).filter(k => KEY_OK.test(k) && l[k].unsent); };   // boards with changes nobody else has yet
+let toastT = 0;
+function toast(msg, act, fn){
+  document.querySelectorAll('.toast').forEach(t => t.remove()); clearTimeout(toastT);
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+  const s = document.createElement('span'); s.textContent = msg; t.append(s);
+  if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act; b.onclick = () => { t.remove(); fn(); }; t.append(b); }
+  document.body.append(t); toastT = setTimeout(() => t.remove(), act ? 9000 : 4000);
+}
+
+/* ---------------------------------------------------------------- the key in the link: it scrambles the board and names its room */
+const b64 = a => { let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(s); };
+const un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const newKey = () => b64(crypto.getRandomValues(new Uint8Array(16))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+const keys = {};
+function keyFor(k){
+  return keys[k] || (keys[k] = (async () => {
+    const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('group-board room ' + k)));
+    // The database only lets rooms with short names be read (about 20 letters), so 'gb-' and 16 more.
+    const room = 'gb-' + Array.from(h.subarray(0, 16), x => 'abcdefghijkmnpqrstuvwxyz23456789'[x & 31]).join('');
+    return { room, aes: await crypto.subtle.importKey('raw', un64(k.replace(/-/g, '+').replace(/_/g, '/') + '=='), 'AES-GCM', false, ['encrypt', 'decrypt']) };
+  })());
+}
+async function lock(aes, o){
+  const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, new TextEncoder().encode(JSON.stringify(o)))), a = new Uint8Array(12 + c.length);
+  a.set(iv); a.set(c, 12); return b64(a);
+}
+async function unlock(aes, s){
+  if (typeof s !== 'string' || s.length > 600000) return {};
+  try { const a = un64(s); return cleanFacts(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: a.subarray(0, 12) }, aes, a.subarray(12))))); } catch (e) { return {}; }
+}
+
+/* ---------------------------------------------------------------- sending and fetching. Plain requests, not an open connection: the site's free database
+   allows a hundred connections at once, and the games need them. */
+const DB = 'https://rumblekarts-default-rtdb.firebaseio.com';
+async function whoami(){
+  for (let i = 0; !window.SiteAccount; i++) { if (i > 100) throw new Error('net'); await new Promise(r => setTimeout(r, 100)); }
+  await SiteAccount.boot();
+  // Boards have a guest sign-in of their own, one for each browser, kept apart from the games' and from Google. So a board is never tied to a real account,
+  // signing in or out can't strand an entry only the old sign-in could remove, and two devices never write over each other.
+  const auth = (firebase.apps.find(a => a.name === 'group-board') || firebase.initializeApp(firebase.apps.find(a => a.options.projectId === 'rumblekarts').options, 'group-board')).auth();
+  await new Promise(r => { const off = auth.onAuthStateChanged(() => { setTimeout(() => off()); r(); }); });
+  if (!auth.currentUser) await auth.signInAnonymously();
+  try { return { uid: auth.currentUser.uid, token: await auth.currentUser.getIdToken() }; }
+  catch (e) { if (/user-(not-found|disabled|token-expired)|invalid-user-token/.test(e.code)) await auth.signOut(); throw e; }
+}
+let cur = '', B = null, V = null, sample = null, who = '', open = '', net = 'load', busy = null, again = false, timer = 0, fails = 0, active = Date.now(), seen = false;
+const ask = async (url, o) => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  try { const r = await fetch(url, Object.assign({ signal: c.signal, cache: 'no-store' }, o)); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); } finally { clearTimeout(t); }
+};
+function sync(){
+  if (busy) { again = true; return busy; }
+  clearTimeout(timer);
+  return busy = (async () => {
+    const list = [...new Set([sample ? '' : cur, ...waiting()])].filter(k => k && boards().boards[k]);
+    let bad = 0;
+    for (const k of list) {
+      try { await (navigator.locks ? navigator.locks.request('group-board ' + k, () => one(k)) : one(k)); if (k === cur) { net = 'ok'; seen = true; } }
+      catch (e) { bad = 1; if (k === cur) net = /http 40[13]/.test(e.message) ? 'refused' : 'off'; if (!/^http /.test(e.message)) break; }   // one board refused: the others still go
+    }
+    fails = bad ? fails + 1 : 0;
+  })().finally(() => {
+    busy = null; if (cur && !sample) { B = boards().boards[cur] || B; draw(); }
+    if (again) { again = false; sync(); } else next();
+  });
+}
+// One board: fetch everybody's entries, put them together, and send mine if it changed.
+async function one(k){
+  const { room, aes } = await keyFor(k), u = await whoami(), at = `${DB}/rooms/${room}/players`, q = '.json?auth=' + encodeURIComponent(u.token);
+  const nodes = await ask(at + q) || {}, others = [], old = {};
+  for (const id of Object.keys(nodes).slice(0, 200)) { const f = await unlock(aes, nodes[id] && nodes[id].b); if (id === u.uid) Object.assign(old, f); else others.push(f); }
+  if (!boards().boards[k]) return;   // taken off this device meanwhile
+  const rest = mergeFacts(...others);
+  let b = put(k, b => { b.own = mineOnly(mergeFacts(old, b.own), rest); b.all = mergeFacts(b.all, rest, b.own); trim(b, Date.now()); });
+  const gone = view(b.all).gone, mine = Object.assign({}, gone ? b.own['b:gone'] && b.own['b:gone'][0] ? { 'b:gone': b.own['b:gone'] } : {} : b.own);   // deleted for everyone: only the deleter's note stays
+  if (!sameFacts(mine, old) || (nodes[u.uid] && !Object.keys(mine).length)) {
+    if (Object.keys(mine).length) await ask(`${at}/${u.uid}${q}`, { method: 'PUT', body: JSON.stringify({ n: 'Group', c: '#F28C28', x: 0, z: 0, h: 0, ts: { '.sv': 'timestamp' }, v: 1, b: await lock(aes, mine) }) });
+    else await ask(`${at}/${u.uid}${q}`, { method: 'DELETE' });
+  }
+  if (gone) { if (k === cur) B = b; drop(k); return; }
+  if (boards().boards[k]) put(k, x => { if (sameFacts(x.own, b.own)) delete x.unsent; });   // unless something changed while it was going out
+}
+function next(){
+  clearTimeout(timer); const w = waiting().length;
+  if (!w && (!cur || sample || document.hidden || !boards().boards[cur])) return;
+  timer = setTimeout(sync, fails ? Math.min(60, 4 * 2 ** fails) * 1000 : Date.now() - active < 18e4 ? 8000 : 60000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { active = Date.now(); sync(); } else if (waiting().length) sync(); });
+window.addEventListener('online', () => sync());
+for (const e of ['pointerdown', 'keydown']) document.addEventListener(e, () => { const slept = Date.now() - active > 18e4; active = Date.now(); if (slept) sync(); }, { passive: true });
+window.addEventListener('storage', e => { if (e.key !== KEY && e.key !== null) return; mem = null; if (cur && !sample) { const b = boards().boards[cur]; if (b) { b.own = cleanFacts(b.own); b.all = cleanFacts(b.all); B = b; draw(); } else if (!(V && V.gone)) leave(); } else draw(); });
+
+// Every change goes through here. The time is always later than any already on the board, so a computer with a slow clock can still change things.
+let sendT = 0;
+function set(o, k){
+  if (k === undefined) k = cur;
+  for (const f in o) if (/due$/.test(f) && o[f] && !isDay(o[f])) { toast('That date doesn’t look right. Check the year.'); if (k === cur && B) draw(true); return false; }
+  const go = b => { let t = Date.now(); for (const k in b.all) t = Math.max(t, b.all[k][1] + 1); for (const k in o) { b.own[k] = [o[k], t, b.me]; b.all[k] = b.own[k]; } };
+  if (!k) { if (sample) { go(sample); B = sample; draw(); } return; }
+  if (k !== cur && !boards().boards[k]) return;
+  // One browser's part of a board can be about 60 KB (checked against the live database). Finishing and deleting still fit after adding stops.
+  const mine = boards().boards[k] ? cleanFacts(boards().boards[k].own) : {}, size = x => new TextEncoder().encode(JSON.stringify(x)).length, then = Object.assign({}, mine);
+  for (const f in o) then[f] = [o[f], 1e12, 'x'.repeat(12)];
+  if (!o['b:gone'] && size(then) > (Object.keys(o).some(f => /:(title|name|note)$/.test(f)) ? 41000 : 44000) && size(then) > size(mine)) { toast('You’ve added as much as one person can to this board. Somebody else can add more, or shorten your notes.'); draw(true); return false; }
+  const b = put(k, b => { go(b); b.unsent = 1; }); if (k === cur) { B = b; if (net === 'ok') net = 'send'; draw(); }
+  clearTimeout(sendT); sendT = setTimeout(sync, 350); return true;
+}
+// Undo goes back to the board it came from, even if another one is open by then.
+const undo = o => { const k = cur, s = sample; return () => { if (k) set(o, k); else if (sample === s) set(o, ''); }; };
+const id8 = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), x => x.toString(16).padStart(2, '0')).join('');
+
+/* ---------------------------------------------------------------- the page */
+const today = () => new Date().toLocaleDateString('en-CA');
+const linkOf = k => location.origin + location.pathname.replace(/index\.html$/, '') + '#' + k;
+const nameOf = id => (V.people.find(p => p.id === id) || {}).name || '';
+const show = (s, on) => $(s).classList.toggle('hide', !on);
+const val = (s, v) => { const e = $(s); if (e !== document.activeElement && e.value !== v) e.value = v; };
+let making = false, waitDraw = false, press = 0;
+// Leaving a box saves it, and that redraw must not take away the button being pressed: hold it until the click has landed.
+const letGo = () => { clearTimeout(press); press = 0; if (waitDraw) draw(); };
+document.addEventListener('mousedown', () => { clearTimeout(press); press = setTimeout(letGo, 3000); }, true);
+document.addEventListener('mouseup', () => { if (press) { clearTimeout(press); press = setTimeout(letGo, 0); } }, true);
+document.addEventListener('click', () => { if (press) { clearTimeout(press); press = 0; setTimeout(letGo, 0); } }, true);
+// The address holds the board's key. Google's sign-in window is told the page's whole address, so the key comes out of it while that window opens.
+let hiding = false, guarded = false;
+const addr = () => history.replaceState(null, '', location.pathname + (cur && !hiding ? '#' + cur : ''));
+async function guard(){
+  for (let i = 0; !window.SiteAccount; i++) { if (i > 300) return; await new Promise(r => setTimeout(r, 100)); }
+  await SiteAccount.boot(); if (guarded) return;
+  const a = firebase.apps.find(a => a.options.projectId === 'rumblekarts' && a.name !== 'group-board').auth(), real = a.signInWithPopup.bind(a);
+  a.signInWithPopup = async p => { if (sample) return real(p); hiding = true; addr(); try { return await real(p); } finally { hiding = false; if (!sample) addr(); } };
+  guarded = true;
+}
+guard().catch(() => {});
+document.addEventListener('click', e => { if (!guarded && cur && e.composedPath().some(x => x.dataset && x.dataset.a === 'in')) { e.stopPropagation(); e.preventDefault(); toast('Sign-in is still loading. Try again in a moment.'); guard().catch(() => {}); } }, true);
+// Finish what's being typed before the board changes under it.
+const settle = () => { const a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); clearTimeout(press); press = 0; };
+function openBoard(k){ settle(); sample = null; if (cur !== k) V = null; making = false; cur = k; B = put(k, () => {}); who = ''; open = ''; net = 'load'; fails = 0; seen = false; addr(); draw(true); if (busy) again = true; else sync(); }
+function leave(){ settle(); cur = ''; B = null; sample = null; addr(); draw(true); next(); }
+function draw(force){
+  const a = document.activeElement;   // never redraw a box while somebody is typing in it
+  if (!force && (press || (a && a.closest && a.closest('#tasks,#folk') && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox'))) { waitDraw = true; V = B && view(B.all); state(); return; }
+  waitDraw = false; const f = a && a.id;
+  const list = boards().boards, ids = Object.keys(list).filter(k => KEY_OK.test(k)).sort((x, y) => (list[y].t || 0) - (list[x].t || 0));
+  V = B ? view(B.all) : null;
+  const there = V && V.title && !V.gone, me = there && nameOf(B.me);
+  document.body.classList.toggle('in-use', !!(cur || sample || ids.length));
+  show('#exBar', sample); show('#bNew', !making && !sample && (cur || ids.length)); show('#bSample', !cur && !sample && !ids.length);
+  show('#picks', !sample && ids.length); show('#secPick', sample || ids.length);
+  $('#picks').innerHTML = ids.map(k => `<button type="button" data-act="open" id="b-${k}" data-k="${k}" aria-pressed="${k === cur && !making}">${esc(view(cleanFacts(list[k].all)).title || 'New board')}</button>`).join('');
+  show('#secNew', making || (!cur && !sample)); show('#bCancel', making && ids.length);
+  show('#secWait', cur && !making && !there); show('#secWho', there && !making && !me); show('#secOne', there && !making && me);
+  if (cur && !there) {
+    const left = V && V.gone && list[cur];   // deleted here, but the group doesn't know yet
+    const w = left ? net === 'off' || net === 'refused' ? ['Not deleted yet', 'The rest of the group still has this board, because we couldn’t reach the storage. We’ll keep trying while this page is open.'] : ['Deleting the board…', ''] : V && V.gone ? ['This board was deleted', (nameOf(V.goneBy) || 'The person who made it') + ' deleted it for everyone.'] : seen ? ['Nothing at this link', 'Check that the whole link was copied. If the board was only just made, whoever made it may still be offline.'] : net === 'load' ? ['Opening the board…', ''] : ['Couldn’t open the board', net === 'refused' ? 'The storage said no. Try again in a few minutes.' : 'Check your internet connection.'];
+    $('#wHead').textContent = w[0]; $('#wText').textContent = w[1]; show('#secWait .acts', w[1] && (left || !V.gone)); show('#secWait [data-act=forget]', !left);
+  }
+  if (there && !me) {
+    $('#whoText').textContent = V.title + '. Pick your name so the group can see what you’re doing.';
+    $('#whoList').innerHTML = V.people.map(p => `<button type="button" data-act="iam" id="i-${p.id}" data-id="${p.id}">${esc(p.name)}</button>`).join('');
+  }
+  if (there && me) board();
+  if (f && document.activeElement === document.body) { const e = document.getElementById(f); if (e) e.focus({ preventScroll: true }); }   // keep a keyboard user's place
+}
+function state(){
+  const s = $('#state'), t = sample ? '' : net === 'ok' ? 'Up to date. Everyone with the link sees this.' : net === 'send' ? 'Sending your change…' : net === 'load' ? 'Checking for changes…' : net === 'refused' ? 'The storage said no, so your changes are only on this device for now. Trying again.' : 'Not connected. Your changes are kept on this device and go out when you’re back online.';
+  if (s.textContent !== t) s.textContent = t; s.classList.toggle('bad', net === 'off' || net === 'refused');
+}
+function board(){
+  const d = today(), g = groups(V, d), open = g.late.length + g.next.length + g.loose.length, free = V.tasks.filter(t => !t.done && !t.who).length, left = V.due ? dayGap(d, V.due) : null;
+  state(); $('#oTitle').textContent = V.title; $('#oDue').textContent = V.due ? (left < 0 ? 'was due ' : 'due ') + new Date(V.due + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '';
+  const st = (k, v, s, c) => `<div class="stat ${c || ''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  $('#stats').innerHTML = st('Done', `${g.done.length} <small>of ${V.tasks.length}</small>`, open ? open + ' to go' : V.tasks.length ? 'all of it' : 'add the first task') +
+    st('Late', g.late.length, g.late.length ? [...new Set(g.late.map(t => esc(nameOf(t.who) || 'nobody')))].slice(0, 3).join(', ') : 'nothing late', g.late.length ? 'bad' : '') +
+    st('Nobody’s doing', free, free ? free === 1 ? 'needs a name' : 'need a name' : 'all taken', free ? 'warn' : '') +
+    st('Project', left === null ? 'No date' : left < 0 ? 'Past due' : left === 0 ? 'Today' : plural(left, 'day'), left === null ? 'set one below' : left <= 0 ? '' : 'left');
+  const keep = $('#aWho').value, opts = (sel, none) => `<option value="">${none}</option>` + V.people.map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${esc(p.name)}${p.id === B.me ? ' (me)' : ''}</option>`).join('');
+  if (document.activeElement !== $('#aWho')) $('#aWho').innerHTML = opts(keep, 'Nobody yet');
+  if (who && (who === '-' ? !free : !nameOf(who))) who = '';
+  const chip = (id, n, tasks) => { const o = tasks.filter(t => !t.done), l = o.filter(t => t.due && t.due < d).length; return `<button type="button" data-act="who" data-id="${id}" id="who-${id || 'all'}" aria-pressed="${who === id}">${n} ${id ? o.length : ''}${id && l ? ` <span class="late">${l} late</span>` : ''}</button>`; };
+  $('#people').innerHTML = chip('', 'Everyone', V.tasks) + V.people.slice().sort((a, b) => (b.id === B.me) - (a.id === B.me)).map(p => chip(p.id, p.id === B.me ? 'Me' : esc(p.name), V.tasks.filter(t => t.who === p.id))).join('') + (free ? chip('-', 'Nobody yet', V.tasks.filter(t => !t.who)) : '');
+  const part = (h, l) => { l = l.filter(t => !who || t.who === (who === '-' ? '' : who)); return l.length ? `<h3 class="grp">${h} <small>${l.length}</small></h3><ul class="list">${l.map(t => row(t, d, opts)).join('')}</ul>` : ''; };
+  $('#tasks').innerHTML = part('Late', g.late) + part('Coming up', g.next) + part('No date yet', g.loose) + part('Done', g.done) || `<p class="none">${V.tasks.length ? 'Nothing here.' : 'No tasks yet. Add the first one above.'}</p>`;
+  val('#eTitle', V.title); val('#eDue', V.due); show('#bDel', V.owner === B.me && !sample); show('#boxGroup [data-act=forget]', !sample);
+  $('#folk').innerHTML = V.people.map(p => `<div class="p"><input type="text" maxlength="30" data-p="${p.id}" id="p-${p.id}" aria-label="Name" autocomplete="off" value="${esc(p.name)}">${p.id === B.me ? '<span class="small">you</span>' : p.id === V.owner ? '<span class="small">made this board</span>' : `<button class="x" type="button" data-act="rmp" id="x-${p.id}" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">×</button>`}</div>`).join('');
+}
+function noteHTML(n){
+  const m = /https?:\/\/[^\s<>"]+/.exec(n); if (!m) return esc(n);
+  let u = m[0].replace(/[.,;:!?'’”]+$/, ''); while (/\)[.,;:!?'’”]*$/.test(u) && u.split(')').length > u.split('(').length) u = u.replace(/\)[.,;:!?'’”]*$/, '');   // the sentence's punctuation isn't the link's
+  let host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return esc(n); }
+  return `${esc(n.slice(0, m.index))}<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(host)}</a>${esc(n.slice(m.index + u.length))}`;
+}
+function row(t, d, opts){
+  const s = stateOf(t, d), n = nameOf(t.who), bits = [];
+  if (t.done) { const w = nameOf(t.doneBy); bits.push(esc(n || 'Nobody'), 'done ' + new Date(t.doneAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + (w && w !== n ? ', ticked by ' + esc(w) : '')); }
+  else { bits.push(n ? esc(n) + (t.who === B.me ? ' (me)' : '') : '<span class="soon">Nobody yet</span>'); if (t.due) bits.push(`<span class="${s === 'open' ? '' : s}">${dueWords(t.due, d)}</span>`); }
+  if (t.note) bits.push(noteHTML(t.note));
+  const on = open === t.id;
+  return `<li class="t ${t.done ? 'done' : ''}" data-t="${t.id}"><div class="row"><label class="tick"><input type="checkbox" id="c-${t.id}" ${t.done ? 'checked' : ''} aria-label="Done: ${esc(t.title)}"></label><div><div class="nm">${esc(t.title)}</div><div class="meta">${bits.join(' · ')}</div></div><div class="end">${n || t.done ? '' : `<button class="btn sm take" type="button" data-act="take" id="k-${t.id}">I’ll do it</button>`}<button class="btn sm ghost" type="button" data-act="edit" id="e-${t.id}" aria-expanded="${on}" aria-label="${on ? 'Close' : 'Edit'}: ${esc(t.title)}">${on ? 'Close' : 'Edit'}</button></div></div>${on ? `<div class="edit"><label class="f wide">What needs doing<input type="text" data-f="title" id="f1-${t.id}" maxlength="200" autocomplete="off" value="${esc(t.title)}"></label><label class="f">Who<select data-f="who" id="f2-${t.id}">${opts(t.who, 'Nobody yet')}</select></label><label class="f">By when<input type="date" data-f="due" id="f3-${t.id}" value="${t.due}"></label><label class="f wide">Note or link<input type="text" data-f="note" id="f4-${t.id}" maxlength="500" autocomplete="off" value="${esc(t.note)}"></label><div class="wide acts"><button class="btn sm danger" type="button" data-act="rmt" id="d-${t.id}">Delete this task</button></div></div>` : ''}</li>`;
+}
+async function copy(text, said){
+  try { await navigator.clipboard.writeText(text); toast(said); }
+  catch (e) { prompt('Copy this:', text); }
+}
+const tidy = s => s.replace(/\s+/g, ' ').trim();
+function addPerson(n){   // the same name typed twice is the same person
+  const is = p => p.name.toLowerCase() === n.toLowerCase(), p = V.people.find(is), was = V.left.find(is); if (p) return [p.id, {}];
+  if (was) return [was.id, { [`p:${was.id}:gone`]: 0 }];   // somebody who was removed comes back as themselves
+  const id = id8(); return [id, { [`p:${id}:name`]: n }];
+}
+const stuffed = () => { if (Object.keys(B.all).length < 2900) return false; toast('This board has had so many tasks that it’s full. Start a new one to carry on.'); return true; };
+const full = o => { if (!Object.keys(o).length) return false; if (stuffed()) return true; if (V.people.length < 30) return false; toast('That’s 30 people, the most a board can hold.'); return true; };
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target.id;
+  if (f === 'fNew') {
+    const t = tidy($('#nTitle').value), n = tidy($('#nMe').value); $('#nMsg').textContent = !t ? 'Give the project a name.' : !n ? 'Add your first name, so the group knows who you are.' : '';
+    if (!t || !n) { (t ? $('#nMe') : $('#nTitle')).focus(); return; }
+    if ($('#nDue').value && !isDay($('#nDue').value)) { $('#nMsg').textContent = 'That date doesn’t look right. Check the year.'; $('#nDue').focus(); return; }
+    const k = newKey(), me = id8(), o = { 'b:title': t, 'b:due': $('#nDue').value, 'b:owner': me, [`p:${me}:name`]: n }, had = new Set([n.toLowerCase()]);
+    for (const p of $('#nOthers').value.split(/[,;\n]| and /).map(tidy).filter(Boolean).slice(0, 29)) if (!had.has(p.toLowerCase())) { had.add(p.toLowerCase()); o[`p:${id8()}:name`] = p.slice(0, 30); }
+    put(k, b => { b.me = me; }); sample = null; making = false; cur = k; net = 'load'; seen = false; who = ''; addr(); set(o); e.target.reset();
+    window.scrollTo(0, 0); toast('Board made. Now send the link to your group.', 'Copy the link', () => $('#bLink').click());
+  } else if (f === 'fAdd') {
+    const t = tidy($('#aTitle').value); if (!t) { $('#aTitle').focus(); return; }
+    if (V.tasks.length >= 200) { toast('That’s 200 tasks, the most a board can hold.'); return; }
+    if (stuffed()) return;
+    const id = id8(), w = $('#aWho').value; if (who && who !== w) who = '';
+    if (set({ [`t:${id}:title`]: t, [`t:${id}:who`]: w, [`t:${id}:due`]: $('#aDue').value }) !== false) $('#aTitle').value = ''; $('#aTitle').focus();
+  } else if (f === 'fWho') {
+    const n = tidy($('#whoName').value); if (!n) return; const [id, o] = addPerson(n); if (full(o)) return; $('#whoName').value = ''; iAm(id, o);
+  } else if (f === 'fFolk') {
+    const n = tidy($('#folkName').value); if (!n) return; const [, o] = addPerson(n); if (full(o)) return; $('#folkName').value = ''; if (Object.keys(o).length) set(o); else toast(n + ' is already here.');
+  }
+});
+function iAm(id, o){ if (sample) sample.me = id; else B = put(cur, b => { b.me = id; }); if (o && Object.keys(o).length) set(o); else draw(); window.scrollTo(0, 0); }
+document.addEventListener('change', e => {
+  const el = e.target, li = el.closest('.t');
+  if (li) {
+    const id = li.dataset.t, t = V.tasks.find(x => x.id === id); if (!t) { draw(true); return; }
+    if (el.type === 'checkbox') { const on = el.checked; if (set({ [`t:${id}:done`]: on ? 1 : 0 }) !== false && on) toast('Done: ' + t.title, 'Undo', undo({ [`t:${id}:done`]: 0 })); return; }
+    const f = el.dataset.f, v = f === 'title' || f === 'note' ? tidy(el.value) : el.value;
+    if (f === 'title' && !v) { el.value = t.title; return; }
+    if (v !== t[f]) set({ [`t:${id}:${f}`]: v });
+  } else if (el.dataset.p) { if (!nameOf(el.dataset.p)) return; const v = tidy(el.value); if (v) set({ [`p:${el.dataset.p}:name`]: v }); else el.value = nameOf(el.dataset.p); }
+  else if (el.id === 'eTitle') { const v = tidy(el.value); if (v) set({ 'b:title': v }); else el.value = V.title; }
+  else if (el.id === 'eDue') set({ 'b:due': el.value });
+});
+document.addEventListener('focusout', () => setTimeout(() => { if (waitDraw) draw(); }, 0));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, id = b.dataset.id, li = b.closest('.t'), t = li && V.tasks.find(x => x.id === li.dataset.t);
+  if (li && !t) return draw(true);
+  if (a === 'new' || a === 'mine') { if (sample) leave(); making = true; draw(); $('#nTitle').focus(); }
+  else if (a === 'cancel') { making = false; draw(); }
+  else if (a === 'sample') location.hash = 'sample';
+  else if (a === 'open') openBoard(b.dataset.k);
+  else if (a === 'retry') { net = 'load'; seen = false; draw(); sync(); }
+  else if (a === 'iam') iAm(id);
+  else if (a === 'notme') iAm('');
+  else if (a === 'who') { who = id; draw(); }
+  else if (a === 'link') { if (sample) toast('This is an example, so there’s no link to share. Start your own board first.'); else copy(linkOf(cur), net === 'ok' || net === 'send' ? 'Link copied. Send it to your group.' : net === 'load' ? 'Link copied. The board is still loading, so give it a moment before you send it.' : 'Link copied, but the board hasn’t been sent yet. Check your connection before you share it.'); }
+  else if (a === 'summary') copy(summary(V, today(), sample ? '' : linkOf(cur)), 'Summary copied. Paste it in your group chat.');
+  else if (a === 'edit') { open = open === t.id ? '' : t.id; draw(true); }
+  else if (a === 'take') set({ [`t:${t.id}:who`]: B.me });
+  else if (a === 'rmt') { open = ''; if (set({ [`t:${t.id}:gone`]: 1 }) !== false) toast('Task deleted for everyone.', 'Undo', undo({ [`t:${t.id}:gone`]: 0 })); }
+  else if (a === 'rmp') { const n = nameOf(id); if (set({ [`p:${id}:gone`]: 1 }) !== false) toast(n + ' removed. Their tasks need someone now.', 'Undo', undo({ [`p:${id}:gone`]: 0 })); }
+  else if (a === 'forget') { if (confirm(boards().boards[cur] && boards().boards[cur].unsent ? 'Some of your changes on this board haven’t been sent, so the group doesn’t have them. Taking it off this device loses them for good. Take it off anyway?' : 'Take this board off this device? The group keeps it. You’ll need the link to open it again.')) { drop(cur); leave(); } }
+  else if (a === 'del') { if (confirm(`Delete “${V.title}” for everyone in the group? This can’t be undone.`)) set({ 'b:gone': 1 }); }
+});
+function route(){
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {}
+  if (h === 'sample') { example(); return; }
+  if (KEY_OK.test(h)) { if (h !== cur || sample) openBoard(h); return; }
+  if (h && h !== 'notrack' && h !== 'track') setTimeout(() => toast('That link looks cut off. Ask for it again and copy the whole thing.'), 200);
+  settle(); sample = null; cur = ''; B = null; const ids = Object.keys(boards().boards); if (!h && ids.length === 1 && KEY_OK.test(ids[0])) openBoard(ids[0]); else { draw(true); if (waiting().length) sync(); }
+}
+function example(){
+  settle();
+  const d = n => { const x = new Date(); x.setHours(12); x.setDate(x.getDate() + n); return x.toLocaleDateString('en-CA'); }, now = Date.now(), o = {}, add = (k, v, by, ago) => { o[k] = [v, now - (ago || 9) * 36e5, by]; };
+  add('b:title', 'Dust Bowl presentation', 'ana'); add('b:due', d(8), 'ana'); add('b:owner', 'ana', 'ana');
+  for (const [i, n] of [['ana', 'Ana'], ['sam', 'Sam'], ['priya', 'Priya'], ['leo', 'Leo']]) add(`p:${i}:name`, n, 'ana');
+  [['Pick the topic', 'ana', -6, 1, ''], ['Find five sources', 'sam', -2, 0, ''], ['Write the script for the causes part', 'priya', 1, 0, ''], ['Make the map slide', 'leo', 3, 0, 'Use the one from chapter 9'], ['Write the ending', 'ana', 5, 0, ''], ['Practice together', '', 6, 0, ''], ['Works cited page', '', null, 0, ''], ['Set up the slides', 'leo', -3, 1, '']].forEach((r, i) => {
+    const t = 't:x' + i + ':'; add(t + 'title', r[0], 'ana'); add(t + 'who', r[1], 'ana'); if (r[2] !== null) add(t + 'due', d(r[2]), 'ana'); if (r[4]) add(t + 'note', r[4], 'leo'); if (r[3]) add(t + 'done', 1, r[1], 60 + i);
+  });
+  sample = { me: 'ana', own: {}, all: o }; B = sample; cur = ''; making = false; who = ''; open = ''; draw(true); window.scrollTo(0, 0); next();
+}
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+<script src="/offline.js" data-note="Offline · Group board still works on this device" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
+<script src="/analytics/tracker.js" data-site="group-board" defer></script>
+<script src="/account/account.js" defer></script>
+</body>
+</html>
