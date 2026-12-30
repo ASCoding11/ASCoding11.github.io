@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.1', title: 'Jarvis: test how well it knows your voice', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Choose "Test me" and say 20 short things, and Jarvis sets itself to your voice, so someone who sounds like you has a harder time getting past.',
+      'Then dare a friend to try. Jarvis counts how often it would take them for you, and keeps nothing of their voice.']},
     {date: '2026-12-30', version: '2.254', title: 'Jarvis: a sleeker look, and watch your design take shape', kind: 'feature',
      cover: 'A sleeker Jarvis', tags: ['Jarvis'], items: [
       'Jarvis has a new look, with finer lettering and more realistic metal.',

@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Jarvis: test how well it knows your voice": "Jarvis: comprueba lo bien que reconoce tu voz",
+    "Jarvis": "Jarvis",
+    "Choose \"Test me\" and say 20 short things, and Jarvis sets itself to your voice, so someone who sounds like you has a harder time getting past.": "Elige «Test me» y di 20 frases cortas, y Jarvis se ajusta a tu voz, así que a alguien que suena como tú le cuesta más pasar.",
+    "Then dare a friend to try. Jarvis counts how often it would take them for you, and keeps nothing of their voice.": "Después, reta a un amigo a intentarlo. Jarvis cuenta cuántas veces lo confundiría contigo y no guarda nada de su voz.",
     "Jarvis: a sleeker look, and watch your design take shape": "Jarvis: un aspecto más elegante, y mira cómo toma forma tu diseño",
     "A sleeker Jarvis": "Un Jarvis más elegante",
     "Jarvis": "Jarvis",
