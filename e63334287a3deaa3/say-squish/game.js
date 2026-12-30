@@ -40,7 +40,7 @@
   function size() {
     var w = innerWidth, h = innerHeight, d = Math.min(2, devicePixelRatio || 1), k = V ? V.kind : 'crowd', n = V ? V.n : 5, half = V ? V.half : 2, flat = h < 520 && w > h, wide = k === 'crowd' ? half * 2 + 0.6 : k === 'class' ? 1.1 + 0.16 * n + 1.5 : k === 'selfie' ? 1.65 + 0.07 * n + 1.5 : half * 2 + 1.2;
     if (view.W !== w || view.H !== h || view.dpr !== d || cv.width !== Math.round(w * d)) { view.W = w; view.H = h; view.dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-    if (k === 'crowd') { $('hud').classList.remove('side'); var low = page === 'lobby' || page === 'menu', sh = low && !flat ? $(page).querySelector('.sheet').offsetHeight + 26 : h * 0.3, top = page === 'menu' ? Math.min(210, h * 0.27) : 60; view.U = Math.max(24, Math.min(w * (low && flat ? 0.5 : 1) / wide, (h - sh - top) / 2.5)); view.y = h - sh - view.U * 0.25; view.cx = low && flat ? w * 0.27 : w / 2; return; }
+    if (k === 'crowd') { $('hud').classList.remove('side'); var low = page === 'lobby' || page === 'menu' || page === 'marks' && w >= 900 && h > 520, sh = low && !flat ? $(page).querySelector('.sheet').offsetHeight + 26 : h * 0.3, top = page === 'menu' ? Math.min(210, h * 0.27) : 60; view.U = Math.max(24, Math.min(w * (low && flat ? 0.5 : 1) / wide, (h - sh - top) / 2.5)); view.y = h - sh - view.U * 0.25; view.cx = low && flat ? w * 0.27 : w / 2; return; }
     var hi = k === 'seesaw' ? 6.4 : k === 'cake' ? 4.6 : 3.9, near = Math.min((w - (k === 'mirror' ? 360 : 520)) / wide, k === 'camera' ? (h - 76) / 4.55 : (h - 126) / ((k === 'hats' ? 4.6 : hi) + 0.02)), big = !flat && w > h && w >= 900, side = big && (k === 'seesaw' || near > (k === 'hats' ? 0.9 : 1.12) * Math.min(w / wide, (h - 290) / hi)); view.cx = w / 2; ['hud', 'hint', 'count'].forEach(function (id) { $(id).classList.toggle('side', id === 'count' ? big : side); }); if (side) { view.U = view.U0 = near; view.y = h - (k === 'camera' ? near * 1.3 : 54 + near * 0.17);     /* Bad Photographer keeps room below for whoever holds the camera */ /* and there the words about you go under the scores: at the bottom they sat on whoever holds the camera */ $('me').style.top = k === 'camera' ? '78px' : 'auto'; $('me').style.bottom = k === 'camera' ? 'auto' : '6px'; $('count').style.right = '0'; $('count').style.top = '32%'; return; } if (flat) { view.U = Math.min((w - 230) / wide, (h - 66) / (hi - 0.15)); view.U0 = view.U; view.y = h - 24; $('me').style.top = 'auto'; $('me').style.bottom = '6px'; $('count').style.top = '34%'; $('count').style.right = '70%'; return; }
     view.U = view.U0 = Math.min(w / wide, (h - 290) / hi); view.y = Math.round(h - Math.max(k === 'camera' ? 250 : 170, (h - 120 - view.U * hi) * 0.62 + 60)); $('me').style.bottom = 'auto'; $('me').style.top = (k === 'camera' ? Math.min(h - 54, view.y + Math.round(view.U * 1.5)) : view.y + (h < 720 ? 14 : 26)) + 'px'; $('count').style.right = '0'; $('count').style.top = big ? '32%' : Math.max(150, view.y - view.U * 4.3) + 'px';
   }
@@ -91,7 +91,7 @@
   function pickOpen(on) { $('pick').hidden = !on; $('lobby').classList.toggle('picking', on); if (on) pickList(); size(); }
   function pickList() {
     var h = had(); $('pickL').replaceChildren.apply($('pickL'), SQ.NAMES.map(function (k) {
-      var b = el('button', h.indexOf(k) < 0 ? 'new' : ''); b.type = 'button'; b.append(thumb(k, ''), el('span', '', Sh.ABOUT[k].n)); b.dataset.k = k;
+      var b = el('button', h.indexOf(k) < 0 ? 'new' : ''); b.type = 'button'; b.append(thumb(k, ''), cardName(k)); b.dataset.k = k;
       b.onclick = function () { var at = picks.indexOf(k); if (at < 0 && picks.length >= MOST) return; if (at < 0) picks.push(k); else picks.splice(at, 1); Snd.play('tap'); pickMark(); }; return b;
     })); $('pickL').scrollTop = 0; pickMark();
   }
@@ -121,7 +121,8 @@
   function mark(k) { store.set('had', had().filter(function (q) { return q !== k; }).concat(k).join()); }
   var small = {};
   function thumb(k, tw) { var q = small[k + tw] || (small[k + tw] = D.example(k, tw, 1, 0, 170)), c = document.createElement('canvas'); c.width = q.width; c.height = q.height; c.getContext('2d').drawImage(q, 0, 0); return c; }
-  function kinds() { var h = had(); $('kinds').replaceChildren.apply($('kinds'), SQ.NAMES.map(function (k) { var b = el('button', h.indexOf(k) < 0 ? 'new' : ''); b.type = 'button'; b.append(thumb(k, ''), el('span', '', Sh.ABOUT[k].n)); b.onclick = function () { Snd.play('card'); solo1(k); }; return b; })); }
+  function cardName(k) { var s = el('span'); Sh.ABOUT[k].n.split(' ').forEach(function (w, i) { if (i) s.append(' '); s.append(el('i', '', w.replace('togr', 'to\u00adgr'))); }); return s; }     // whole words, and only Photographer may break, on a card it doesn't fit
+  function kinds() { var h = had(); $('kinds').replaceChildren.apply($('kinds'), SQ.NAMES.map(function (k) { var b = el('button', h.indexOf(k) < 0 ? 'new' : ''); b.type = 'button'; b.append(thumb(k, ''), cardName(k)); b.onclick = function () { Snd.play('card'); solo1(k); }; return b; })); }
   function solo1(k) { mode = 'solo'; job = null; one = k; begin(Sh.make({ seed: seed(), seats: cast([{ name: myName(), look: look }], 6), skill: 0.4, plan: [{ kind: k, tw: '', dbl: false }] })); }
   function saved() { return String(store.get('solo') || '').split('.').map(function (v) { return v & 7; }); }
   function bits(v) { return (v & 1) + (v >> 1 & 1) + (v >> 2 & 1); }
