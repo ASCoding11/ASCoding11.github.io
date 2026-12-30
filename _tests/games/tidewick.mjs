@@ -8,7 +8,7 @@ const has = t => G(t, () => { const g = __tw.game; return [g.score, g.buttons, g
 const lost = async (t, words) => { await t.needs(() => __tw.game.mode === 'intro', 7000, words); await t.needs(() => __tw.game.mode === 'play', 4000, 'the stage never started again'); };
 const CELLAR = 'the smoking chimney leads down to the buttons and up again further on, and a hundred buttons are a life', SPARKS = 'a pepper throws sparks, two at a time, and five of them beat the Tollkeeper', SHELL = 'a stomped Whelk is a shell: kicked, it fells the others and hurts Pip when it comes back', SECOND = 'a life lost in the second stage starts that stage again, and a new game the first';
 const PLANKS = 'big Pip breaks the planks, small Pip only bumps them, and a bump fells whoever stands on them', GLOW = 'a firefly jar makes Pip glow: whoever touches him falls, until it runs out', HIDDEN = 'the hidden crate holds a life, once, and the loose planks a row of buttons, up to ten';
-const TOLL = 'the Tollkeeper hurts from above too, and big Pip can duck a bolt', KEPT = 'a best score is kept when the page is closed in the middle of a game';
+const TOLL = 'the Tollkeeper hurts from above too, and big Pip can duck a bolt', KEPT = 'a best score is kept when you leave in the middle of a game', TAB = 'a better score from another tab is not written over';
 
 export default {
   ready: () => window.__tw && __tw.game.mode === 'title',
@@ -91,10 +91,19 @@ export default {
       await stand(t, 77, 12); await t.page.keyboard.down('ArrowDown'); await t.run(100); await bolt(); await t.run(2500); await t.page.keyboard.up('ArrowDown'); t.same(await size(), [1, 'play'], 'Pip’s size and the game after a bolt over his head'); await t.run(100); await bolt(); await t.needs(() => __tw.game.player.power === 0, 2500, 'a bolt goes through big Pip'); await t.run(300);
       const [score, , lives] = await has(t); await G(t, () => { const g = __tw.game, p = g.player, b = g.scene.boss; g.invuln = 0; g.scene.bolts = []; p.place(b.x + 8, b.y - 12, 0); p.vy = 3; }); await t.needs(() => __tw.game.mode === 'dying', 1500, 'Pip can stand on the Tollkeeper'); t.same([await G(t, () => __tw.game.scene.boss.hits), (await has(t))[0]], [0, score], 'hits on the Tollkeeper, and points'); await lost(t, 'it cost nothing'); t.same((await has(t))[2], lives - 1, 'lives then');
     },
-    [KEPT]: async t => { await begin(t); await quiet(t); await stand(t, 18); await hold(t, 'jump', 400); await t.run(500); const [score] = await has(t); t.need(score > 0, 'the crate paid nothing'); await t.key('Escape'); await t.load(true); t.same(await G(t, () => __tw.game.hi), score, 'the best on the title after closing the page in a game'); },
+    [KEPT]: async t => {
+      const crate = async () => { await begin(t); await quiet(t); await stand(t, 18); await hold(t, 'jump', 400); await t.run(500); t.need((await has(t))[0] === 200, 'the crate did not pay 200'); }, kept = () => t.eval(() => localStorage['tidewick:hi']);
+      await crate(); await t.key('Escape'); await t.load(true); t.same(await G(t, () => __tw.game.hi), 200, 'the best on the title after closing the page in a game');
+      await crate(); await G(t, () => { __tw.game.addScore(300); }); await t.eval(() => __clk.away(true)); t.same(await kept(), '500', 'the best kept while the page is put away'); await t.eval(() => __clk.away(false)); await t.key('Escape'); await t.run(200); t.same([await G(t, () => [__tw.game.mode, __tw.game.paused]), await has(t)], [['play', false], [500, 1, 3]], 'the game, its pause, points, buttons and lives after coming back');
+      await G(t, () => { __tw.game.lives = 1; __tw.game.time = 1; }); await t.needs(() => __tw.game.mode === 'gameover', 6000, 'the game never ended'); t.same(await kept(), '500', 'the best after that game ended'); await t.load(true); await crate(); await t.load(true); t.same(await G(t, () => __tw.game.hi), 500, 'the best after leaving with less');
+    },
+    [TAB]: async t => { await begin(t); await quiet(t); await stand(t, 18); await hold(t, 'jump', 400); await t.run(500); t.need((await has(t))[0] === 200, 'the crate did not pay 200'); await t.eval(() => { localStorage['tidewick:hi'] = '9000'; }); await t.load(true); t.same(await G(t, () => __tw.game.hi), 9000, 'the best, with 9000 saved in another tab and 200 here'); },
   },
-  known: [{ test: KEPT, has: 'the best on the title after closing the page in a game', bug: 'a best score is lost when you close the page or go back in the middle of a game: it is only saved at game over and at the ending' }],
   breaks: [
+    { name: 'closing the page loses the best', file: 'js/main.js', find: "addEventListener('pagehide', () => game.saveHi());", put: '', test: KEPT },
+    { name: 'putting the page away loses the best', file: 'js/main.js', find: '{ autoPause(); game.saveHi(); }', put: 'autoPause();', test: KEPT },
+    { name: 'leaving with less takes the best away', file: 'js/game.js', find: 'if (this.score > this.hi) {', put: 'if (true) {', test: KEPT },
+    { name: 'the best of another tab is written over', file: 'js/game.js', find: "this.hi = Math.max(this.hi, Math.floor(+this.store.get('hi') || 0));", put: '', test: TAB },
     { name: 'small Pip breaks planks', file: 'js/game.js', find: "case 'B':\n        if (p.big) {", put: "case 'B':\n        if (true) {", test: PLANKS },
     { name: 'a bump does nothing to whoever stands on top', file: 'js/game.js', find: 'E.flipEnemy(e, e.x + e.w / 2 < l + 8 ? -1 : 1);\n        this.addScore(C.BUMP_KILL_POINTS, e.x, e.y);', put: '', test: PLANKS },
     { name: 'the glow fells nobody', file: 'js/game.js', find: "if (this.star > 0) { E.flipEnemy(e, Math.sign(e.x - p.x) || 1);", put: 'if (false) {', test: GLOW },
