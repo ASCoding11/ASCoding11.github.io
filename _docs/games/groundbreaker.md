@@ -87,6 +87,10 @@ why) before changing it.
   measure how fast he really moves over the ground: past walking pace the feet come with him, and in a dash (up to half a metre a
   frame) they ride along whole. The feet pass fades in and out (`_near` in `chars.js`) as he floats more than about half a metre up or
   goes far away. Switching it in one frame made hips jump about 30 cm (`tests/hips.js` checks it).
+- **A raised foot is planted where it comes down.** The lock lets go of a foot the pose lifts about 20 cm. As it came down again the lock took it back to its old
+  place on the ground in one frame: up to 20 cm on the collector, whose feet are high while he winds up. Now that place moves with the
+  foot while it is up. A step also starts from the height the foot was held at, not from the pose's (it dropped 12 cm in a frame).
+  `tests/hips.js` has no fixed seed, so it only caught this about once in six runs. Over the same 49 fixed seeds the worst jump went from 17.7 cm to 7.7.
 - **Touching the floor.** The landing's own move (`absorb`, `absorbRun` in `js/chars.js`) comes in over a tenth of a second, and a planted foot is
   never left hanging over the floor (only above standing height: a foot that stands is left where it is): a foot is often planted a frame or two before the body arrives, still in the air, and used to
   hang there until the next step (`tests/land.js` checks both).

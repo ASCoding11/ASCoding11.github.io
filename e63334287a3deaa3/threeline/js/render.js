@@ -276,8 +276,13 @@
   // the phone gave the graphics back: three.js makes its own things again, but what was drawn into a picture (what shiny things mirror) is gone
   R.back = function () { R.envRT = null; R.pmrem = new T.PMREMGenerator(R.renderer); if (R.atmos) { R.makeEnv(); R.warm(); } };
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
+  // Shadows need two more things. three.js makes a shadow shader for the number of lights it counted on the draw before, so the ones made on the first
+  // draw (it has counted none yet) are never used again: that takes a second draw. And a thing on its own borrows the shader of whatever cast before it, unless
+  // that was a set of things or a person: so a tiny set and then a tiny thing go last, or that shader is made mid-fight, the first time a car comes near.
+  var pair = null;
   R.warm = function () {
-    var hidden = []; R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
-    var r = R.renderer; try { r.setRenderTarget(R.post ? R.post.hdr : null); r.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } r.setRenderTarget(null); hidden.forEach(function (o) { o.visible = false; });
+    var hidden = [], r = R.renderer; R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
+    if (R.sun.castShadow) { if (!pair) { var g = TL.Geo(); g.box(0, 0, 0, .01, .01, .01); g = g.mesh(); pair = new T.Group(); pair.add(new T.InstancedMesh(g.geometry, g.material, 1), g); pair.children.forEach(function (o) { o.castShadow = true; o.frustumCulled = false; }); } R.scene.add(pair); }
+    try { r.setRenderTarget(R.post ? R.post.hdr : null); r.compile(R.scene, R.camera); R.draw(0); if (pair) R.draw(0); } catch (e) { console.warn(e); } r.setRenderTarget(null); if (pair) R.scene.remove(pair); hidden.forEach(function (o) { o.visible = false; });
   };
 })();
