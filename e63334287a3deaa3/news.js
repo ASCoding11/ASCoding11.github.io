@@ -117,6 +117,36 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-29', version: '2.252.1', title: 'Handwriting reads your photos better', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The photo reader has a new brain, about three times bigger, that trained overnight on the same handwriting.',
+      'It gets more words right in photos it has never seen, and fewer wrong letters get saved as your handwriting.',
+      'Reading a photo takes a little longer than before.']},
+    {date: '2026-12-29', version: '2.252', title: 'Crosswind: a realistic flight simulator', kind: 'game',
+     games: ['Crosswind'], img: 'm/thumbs/crosswind.jpg', tags: ['Crosswind', 'Flight simulator'], items: [
+      'Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.',
+      'Learn from scratch in eight lessons, from your first takeoff to an instrument approach.',
+      'Take on six scored challenges, including an engine-out glide and a night landing in low cloud.',
+      'Choose the airfield, the time of day, the clouds and the wind in Free flight.']},
+    {date: '2026-12-29', version: '2.251.10', title: 'Dark Splash: standing still really is safe', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.']},
+    {date: '2026-12-29', version: '2.251.9', title: 'Deepword: bots answer like people', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'In Blowfish Brawl, bots no longer give obscure spellings like "krung thep". They say Bangkok.']},
+    {date: '2026-12-29', version: '2.251.8', title: 'Sumo Duel: bots catch on to the sidestep', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'Sidestep the opening charge again and again and Normal, Hard and Expert bots now stop falling for it. Stop, and they soon go back to charging.',
+      'Easy plays exactly as before.']},
+    {date: '2026-12-29', version: '2.251.7', title: 'Rampline: race Arjun\'s track Shortcut in Community', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Shortcut is up under Community: ride the walls, climb the spiral and take the top spot on its own top 10.',
+      'Built a track? Share now has a Put it in Community button, so everyone can race it.']},
+    {date: '2026-12-28', version: '2.251.6', title: 'Battle Royale: cleaner Medkit, aiming and pickup moves', kind: 'fix',
+     items: [
+      'The Medkit\'s lid now visibly swings open while you heal and shuts at the end, with your arms kept outside the box.',
+      'Swap away from a rifle while aiming and the view now waits for the rifle to drop out of sight before pulling back.',
+      'Pick something up down a slope or ramp and your character bends, steps down and reaches closer to it.']},
     {date: '2026-12-28', version: '2.251.5', title: 'Battle Royale: better Medkit, swap and pickup moves', kind: 'fix',
      items: [
       'Your character now works with the Medkit while healing, instead of holding it still.',

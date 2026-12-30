@@ -87,15 +87,16 @@ const Words = (() => {
     }
     for (const e of H) e.s = add(e.b, e.n) + A * close(e.h) + len * e.h.n; H.sort((a, b) => b.s - a.s); const out = []; for (let h = H[0].h; h.up; h = h.up) out.unshift(h.ch); return out;
   }
-  // Where each letter of a known text is along the row, and how sure the network is of it
+  // Where each letter of a known text is along the row, and how sure the network is of it: p as it says itself, q softened, because it is right a little less often than it says
   function place(r, C) {
     const { o, T } = r, n = C.length * 2 + 1, sym = i => i % 2 ? C[i >> 1] + 1 : 0; let D = new Float64Array(n).fill(-1e9); const K = []; D[0] = o[0]; if (n > 1) D[1] = o[sym(1)];
     for (let t = 1; t < T; t++) { const E = new Float64Array(n), k = new Uint8Array(n); for (let i = 0; i < n; i++) { let b = D[i], j = 0; if (i && D[i - 1] > b) { b = D[i - 1]; j = 1; } if (i > 1 && i % 2 && C[i >> 1] !== C[(i >> 1) - 1] && D[i - 2] > b) { b = D[i - 2]; j = 2; } E[i] = b + o[t * NC + sym(i)]; k[i] = j; } K.push(k); D = E; }
     let i = n > 1 && D[n - 2] > D[n - 1] ? n - 2 : n - 1; const out = C.map(c => ({ c: CH[c], t0: 1e9, t1: -1, p: -1e9 })); if (D[i] < -1e8) return null;
-    for (let t = T - 1; t >= 0; t--) { if (i % 2) { const e = out[i >> 1]; e.t0 = t; e.t1 = Math.max(e.t1, t); e.p = Math.max(e.p, o[t * NC + sym(i)]); } if (t) i -= K[t - 1][i]; }
+    for (let t = T - 1; t >= 0; t--) { if (i % 2) { const e = out[i >> 1]; e.t0 = t; e.t1 = Math.max(e.t1, t); const v = o[t * NC + sym(i)]; if (v > e.p) { e.p = v; e.at = t; } } if (t) i -= K[t - 1][i]; }
+    const S = Words.tune.soft; for (const e of out) { const at = e.at * NC; let z = 0; for (let q = 0; q < NC; q++) z += Math.exp(o[at + q] / S); e.q = e.p / S - Math.log(z); }
     return out;
   }
   function read(s) { const r = run(s), C = text(r), p = place(r, C) || []; return { text: C.map(c => CH[c]).join('').trim(), at: p }; }
   return { run, text, place, read, CH, NC };
 })();
-Words.tune = { a: .9, word: .95, len: .7, beam: 80, cut: -6, pair: 1 }; // how much spelling counts against what the network saw, tuned on real photos
+Words.tune = { a: .9, word: .95, len: .7, beam: 80, cut: -6, pair: 1, soft: 2.2 }; // how much spelling counts against what the network saw, tuned on real photos

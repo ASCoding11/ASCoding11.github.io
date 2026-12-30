@@ -1,7 +1,7 @@
 /*
  * A braid that swings (TW.Braid): it hangs from the tie at the nape (tools/people/dress.py, hair style 'swept') and lies on the back.
  *   b = TW.Braid(actor, { len, r: how thick, col, at: [x, y, z] from the head joint, on a head of ordinary size })     b.dispose()
- * A string of points that fall, held at the top; three strands are laid round it every frame. One draw.
+ * A string of points that fall, held at the top; three strands are laid round it every frame, and over those a few hundred wisps of hair (strands.js), which stand off a little at their ends. Two draws.
  */
 (function () {
   'use strict';
@@ -16,10 +16,29 @@
     this.pin = L(o.at[0], o.at[1], o.at[2]); this.pin2 = L(o.at[0], o.at[1] - .026, o.at[2] - .030); this.cHead = L(0, .09, 0); this.side = L(1, 0, 0).sub(L(0, 0, 0)).normalize(); this.p = []; for (var i = 0; i < N; i++) this.p.push({ x: new V3(), o: new V3() }); this.seg = o.len * s / (N - 2);
     var nv = (NU + 1) * (NS + 1) * 3 + 0, ix = [], uv = [], q, j; for (q = 0; q < 3; q++) for (i = 0; i <= NU; i++) for (j = 0; j <= NS; j++) { uv.push(j / NS * .9 + q * .31, i / NU * 2); if (i < NU && j < NS) { var e = (q * (NU + 1) + i) * (NS + 1) + j; ix.push(e, e + 1, e + NS + 1, e + 1, e + NS + 2, e + NS + 1); } }
     var g = this.g = new T.BufferGeometry(); this.b = new Float32Array(nv * 3); this.n = new Float32Array(nv * 3); this.c = new Float32Array(nv * 3); g.setAttribute('position', new T.BufferAttribute(this.b, 3)); g.setAttribute('normal', new T.BufferAttribute(this.n, 3)); g.setAttribute('color', new T.BufferAttribute(this.c, 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(uv), 2)); g.setIndex(ix); this.k0 = TW.col(o.col); this.k1 = TW.col(o.tie); if (!tex) tex = strands();
-    this.mat = new T.MeshStandardMaterial({ vertexColors: true, map: tex, roughness: .62, metalness: 0 }); this.mat.onBeforeCompile = function (sh) { TW.R.light(sh); }; this.mat.customProgramCacheKey = function () { return 'braid'; }; this.mesh = new T.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.mesh.castShadow = true; TW.R.scene.add(this.mesh); list.push(this);
+    this.mat = new T.MeshStandardMaterial({ vertexColors: true, map: tex, roughness: .62, metalness: 0 }); this.mat.onBeforeCompile = function (sh) { TW.R.light(sh); }; this.mat.customProgramCacheKey = function () { return 'braid'; }; this.mesh = new T.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.mesh.castShadow = true; TW.R.scene.add(this.mesh); if (TW.Strands) this.wisps(); list.push(this);
   }
   var BP = Braid.prototype;
-  BP.dispose = function () { var i = list.indexOf(this); if (i >= 0) list.splice(i, 1); if (this.mesh.parent) this.mesh.parent.remove(this.mesh); this.g.dispose(); this.mat.dispose(); };
+  BP.dispose = function () { var i = list.indexOf(this); if (i >= 0) list.splice(i, 1); if (this.mesh.parent) this.mesh.parent.remove(this.mesh); this.g.dispose(); this.mat.dispose(); if (this.wm) { if (this.wm.parent) this.wm.parent.remove(this.wm); this.wg.dispose(); this.wm.material.dispose(); } };
+  // the wisps over it: which strand each lies on, where it begins and how far it goes, and where round the strand. The last few are the tuft under the tie
+  var NW = 5, wq = new V3(), wn = new V3(), wl = new V3(), wt = new V3(); BP.wisps = function () {
+    var n = TW.R.q && TW.R.q.small ? 260 : 760, w = this.W = [], nv = n * NW * 2, h = new Float32Array(nv * 4), c = new Float32Array(nv * 3), ix = [], i, j, m = TW.Strands.mean && TW.Strands.mean[this.a.body] || this.k0, g = this.wg = new T.BufferGeometry();
+    for (i = 0; i < n; i++) { var tuft = Math.random() < .16, l = .7 + .6 * Math.random(), y = (Math.random() - .5) * .16, o = { q: i % 3, u: tuft ? .885 + .03 * Math.random() : Math.random() * .74, l: tuft ? .10 + .07 * Math.random() : .07 + .05 * Math.random(), a: Math.random() * 6.283, d: (Math.random() - .5) * 1.2, up: tuft ? .5 * Math.random() : Math.random() < .12 ? .5 : .16 * Math.random(), tuft: tuft }; w.push(o); var r = Math.random();
+      for (j = 0; j < NW * 2; j++) { var k = i * NW * 2 + j, v = (j >> 1) / (NW - 1); h[k * 4] = .0016; h[k * 4 + 1] = .08 + .92 * v; h[k * 4 + 2] = r; h[k * 4 + 3] = .8; c[k * 3] = Math.sqrt(m.r * l); c[k * 3 + 1] = Math.sqrt(m.g * l * (1 + y)); c[k * 3 + 2] = Math.sqrt(m.b * l); if (j > 1 && j & 1) ix.push(k - 3, k - 2, k - 1, k - 2, k, k - 1); } }
+    this.wp = new Float32Array(nv * 3); this.wn = new Float32Array(nv * 3); this.wt = new Float32Array(nv * 4); for (i = 0; i < nv; i++) this.wt[i * 4 + 3] = i & 1 ? 1 : -1; g.setAttribute('position', new T.BufferAttribute(this.wp, 3)); g.setAttribute('normal', new T.BufferAttribute(this.wn, 3)); g.setAttribute('aTan', new T.BufferAttribute(this.wt, 4)); g.setAttribute('aHair', new T.BufferAttribute(h, 4)); g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setIndex(ix);
+    var me = this.wm = new T.Mesh(g, TW.Strands.material({})); me.frustumCulled = false; me.receiveShadow = true; me.userData.solid = 0; me.userData.all = ix.length; TW.Strands.wear(me, this.head, 1); TW.R.scene.add(me); this.k0 = this.k0.clone().multiplyScalar(.45);
+  };
+  // the middle and the thickness of strand q, u of the way down (past the end it goes straight on)
+  BP.rope = function (q, u, p) {
+    var F = this.F, s = this.s, r = this.o.r * s, e = Math.min(1, u) * NU, a = Math.min(NU - 1, Math.floor(e)), f = e - a, A = F[a], B = F[a + 1], ph = Math.min(1, u) * TURN * 6.283 + q * 2.0944, op = u < .05 ? u / .05 : u < .82 ? 1 : Math.max(.12, 1 - (u - .82) / .04); wl.lerpVectors(A.s, B.s, f); wn.lerpVectors(A.b, B.b, f); wt.subVectors(B.p, A.p).normalize(); p.lerpVectors(A.p, B.p, f).addScaledVector(wl, Math.sin(ph) * 1.02 * r * (1 - .3 * u) * op).addScaledVector(wn, Math.sin(ph * 2) * .62 * r * (1 - .3 * u) * op); if (u > 1) p.addScaledVector(wt, (u - 1) * this.o.len * s);
+    return r * (u < .84 ? 1 - .38 * u : u < .90 ? .40 : .5) * (u < .84 ? 1 + .05 * Math.sin(ph * 2) : 1.35);
+  };
+  BP.comb = function () {
+    var P = this.wp, N = this.wn, D = this.wt, i, j, k = 0, n = Math.min(this.W.length, Math.ceil(this.W.length * TW.Strands.share(this.p[0].x, 1) * 1.1) + 2);      // (only those that will be drawn)
+    for (i = 0; i < n; i++) { var o = this.W[i]; for (j = 0; j < NW; j++, k += 2) { var v = j / (NW - 1), R_ = this.rope(o.q, o.u + o.l * v, wq), w = o.a + o.d * v, off = o.tuft ? R_ * (.3 + v * (.5 + o.up)) : R_ * (.97 + .19 * Math.min(1, v * 3) + o.up * v * v), c = Math.cos(w), z = Math.sin(w), nx = wl.x * c + wn.x * z, ny = wl.y * c + wn.y * z, nz = wl.z * c + wn.z * z; for (var h = 0; h < 2; h++) { var t = (k + h) * 3; P[t] = wq.x + nx * off; P[t + 1] = wq.y + ny * off; P[t + 2] = wq.z + nz * off; N[t] = nx; N[t + 1] = ny; N[t + 2] = nz; } }
+      var b = (k - NW * 2), m; for (j = 0; j < NW; j++) { var a0 = (b + Math.max(0, j - 1) * 2) * 3, a1 = (b + Math.min(NW - 1, j + 1) * 2) * 3, x = P[a1] - P[a0], y = P[a1 + 1] - P[a0 + 1], q = P[a1 + 2] - P[a0 + 2], l = Math.sqrt(x * x + y * y + q * q) || 1; for (m = 0; m < 2; m++) { t = (b + j * 2 + m) * 4; D[t] = x / l; D[t + 1] = y / l; D[t + 2] = q / l; } } }
+    var A = this.wg.attributes; A.position.needsUpdate = A.normal.needsUpdate = A.aTan.needsUpdate = true;
+  };
   function out(p, c, r) { v1.subVectors(p, c); var d = v1.lengthSq(); if (d < r * r && d > 1e-9) p.addScaledVector(v1, r / Math.sqrt(d) - 1); }
   BP.sim = function (h) {
     var P = this.p, s = this.s, i, W = this.head.matrixWorld, b = this.a.bones, w = TW.FX.wind || v0.set(0, 0, 0), wx = (w.x || 0) * .10 + (M.noise2(G.time * 1.1, 4) - .5) * 1.4, wz = (w.z || 0) * .10 + (M.noise2(G.time * .9, 12) - .5) * 1.4; H.copy(this.cHead).applyMatrix4(W); b.upperarm_l.getWorldPosition(sl); b.upperarm_r.getWorldPosition(sr); b.spine_03.getWorldPosition(ch); b.spine_02.getWorldPosition(lo); nk.addVectors(sl, sr).multiplyScalar(.5).lerp(ch, .15);
@@ -27,7 +46,7 @@
     for (var it = 0; it < 6; it++) { for (i = 2; i < N; i++) { var A = P[i - 1].x, B = P[i].x; v0.subVectors(B, A); var d = v0.length() || 1e-6, k = (d - this.seg) / d, f = i === 2 ? 0 : .42; A.addScaledVector(v0, k * f); B.addScaledVector(v0, -k * (1 - f)); if (i > 2) { v0.copy(P[i - 1].x).multiplyScalar(2).sub(P[i - 2].x); B.lerp(v0, .035); } } for (i = 2; i < N; i++) { B = P[i].x; out(B, H, .112 * s); out(B, nk, .185 * s); out(B, sl, .165 * s); out(B, sr, .145 * s); out(B, ch, .222 * s); out(B, lo, .195 * s); } }
   };
   BP.draw = function (dt) {
-    var R = this.a.root, P = this.p, i, j, q; if (!R.parent) { this.gone = (this.gone || 0) + 1; this.mesh.visible = false; if (this.gone > 900) this.dispose(); return; } this.gone = 0; this.mesh.visible = R.visible !== false && !this.hide; if (!this.mesh.visible || this.head.matrixWorld.elements[15] !== 1) return; v0.copy(this.pin).applyMatrix4(this.head.matrixWorld);
+    var R = this.a.root, P = this.p, i, j, q; if (!R.parent) { this.gone = (this.gone || 0) + 1; this.mesh.visible = false; if (this.wm) this.wm.visible = false; if (this.gone > 900) this.dispose(); return; } this.gone = 0; this.mesh.visible = R.visible !== false && !this.hide; if (this.wm) this.wm.visible = this.mesh.visible; if (!this.mesh.visible || this.head.matrixWorld.elements[15] !== 1) return; v0.copy(this.pin).applyMatrix4(this.head.matrixWorld);
     if (this.fresh || v0.distanceTo(P[0].x) > 1.4) { for (i = 0; i < N; i++) { P[i].x.copy(v0); P[i].x.y -= i * this.seg; P[i].x.addScaledVector(v1.set(0, 0, -1).applyQuaternion(R.quaternion), .03 * i); P[i].o.copy(P[i].x); } for (i = 0; i < 30; i++) this.sim(1 / 60); this.fresh = 0; } this.t += Math.min(dt, .05); while (this.t > 1 / 60) { this.t -= 1 / 60; this.sim(1 / 60); }
     var s = this.s, r = this.o.r * s, b = this.b, n = this.n, c = this.c, k = 0, kA = this.k0, kB = this.k1; s0.copy(this.side).transformDirection(this.head.matrixWorld); v1.set(1, 0, 0).applyQuaternion(R.quaternion);
     if (!this.F) { this.F = []; for (i = 0; i <= NU; i++) this.F.push({ p: new V3(), s: new V3(), b: new V3() }); }
@@ -36,10 +55,10 @@
       t0.set(0, 0, 0).addScaledVector(p0, -1.5 * f2 + 2 * f - .5).addScaledVector(p1, 4.5 * f2 - 5 * f).addScaledVector(p2, -4.5 * f2 + 4 * f + .5).addScaledVector(p3, 1.5 * f2 - f).normalize(); c0.lerpVectors(s0, v1, M.sat(u * 2)); O.b.crossVectors(t0, c0).normalize(); O.s.crossVectors(O.b, t0).normalize();
     }
     for (q = 0; q < 3; q++) for (i = 0; i <= NU; i++) {
-      u = i / NU; O = this.F[i]; var ph = u * TURN * 6.283 + q * 2.0944, tp = u < .84 ? 1 - .38 * u : u < .90 ? .40 : (1 - (u - .90) / .10) * .62 + .02, op = u < .05 ? u / .05 : u < .82 ? 1 : Math.max(.12, 1 - (u - .82) / .04), A_ = 1.02 * r * (1 - .3 * u) * op, B_ = .62 * r * (1 - .3 * u) * op, R_ = r * tp * (u < .84 ? 1 + .05 * Math.sin(ph * 2) : 1.35), sx = Math.sin(ph) * A_, bz = Math.sin(ph * 2) * B_, dv = .72 + .28 * M.sat(.5 - bz / (B_ + 1e-6) * .5 + (op < 1 ? .3 : 0)), tie = u > .845 && u < .895; c0.copy(O.p).addScaledVector(O.s, sx).addScaledVector(O.b, bz);
+      u = i / NU; O = this.F[i]; var ph = u * TURN * 6.283 + q * 2.0944, tp = u < .84 ? 1 - .38 * u : u < .90 ? .40 : (1 - (u - .90) / .10) * .62 + .02, op = u < .05 ? u / .05 : u < .82 ? 1 : Math.max(.12, 1 - (u - .82) / .04), A_ = 1.02 * r * (1 - .3 * u) * op, B_ = .62 * r * (1 - .3 * u) * op, R_ = r * tp * (u < .84 ? 1 + .05 * Math.sin(ph * 2) : 1.35) * (this.wm && u < .84 ? .92 : 1), sx = Math.sin(ph) * A_, bz = Math.sin(ph * 2) * B_, dv = .72 + .28 * M.sat(.5 - bz / (B_ + 1e-6) * .5 + (op < 1 ? .3 : 0)), tie = u > .845 && u < .895; c0.copy(O.p).addScaledVector(O.s, sx).addScaledVector(O.b, bz);
       for (j = 0; j <= NS; j++) { var w = j / NS * 6.283, cs = Math.cos(w), sn = Math.sin(w); n0.set(0, 0, 0).addScaledVector(O.s, cs).addScaledVector(O.b, sn); b[k] = c0.x + n0.x * R_; b[k + 1] = c0.y + n0.y * R_; b[k + 2] = c0.z + n0.z * R_; n[k] = n0.x; n[k + 1] = n0.y; n[k + 2] = n0.z; var K = tie ? kB : kA, l = tie ? 1 : dv * (1 + .18 * Math.sin(q * 2.2)); c[k] = K.r * l; c[k + 1] = K.g * l; c[k + 2] = K.b * l; k += 3; }
     }
-    var at = this.g.attributes; at.position.needsUpdate = at.normal.needsUpdate = at.color.needsUpdate = true;
+    var at = this.g.attributes; at.position.needsUpdate = at.normal.needsUpdate = at.color.needsUpdate = true; if (this.wm) this.comb();
   };
   TW.Braid = function (a, o) { return new Braid(a, o); }; TW.Braid.clear = function () { list.slice().forEach(function (b) { b.dispose(); }); };
   TW.on('ribbons', function (dt) { if (!G.paused) for (var i = list.length - 1; i >= 0; i--) list[i].draw(dt || .016); });

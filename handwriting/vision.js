@@ -539,7 +539,7 @@ const Vision = (() => {
       rows.forEach((R, r) => {
         const L = F.line[R[0].line], s = strip(I, P, R, L), q = Words.read(s), at = q.at.filter(a => a.c.trim()), ok = at.some(a => /[a-z0-9]/i.test(a.c) && a.p > -.7), T = ok ? at.map(a => a.c) : []; if (ok) lines.push(q.text); // (a row of table edge or printed line has no sure letter in it)
         const near = (j, b) => { const c = s.to((b.x0 + b.x1) / 2) / 16, a = at[j].t0 / 4, e = (at[j].t1 + 1) / 4; return 3 * Math.min(2, Math.max(0, a - c - .25, c - e - .25)); };
-        const B = T.length ? walk(P, { rows, seg }, [r], T, near) : R.map(b => ({ ...b, ch: '', e: 0 })); for (const b of B) if (b.ch) b.e = Math.max(b.e, -at[b.j].p); all.push(...B);
+        const B = T.length ? walk(P, { rows, seg }, [r], T, near) : R.map(b => ({ ...b, ch: '', e: 0 })); for (const b of B) if (b.ch) b.e = Math.max(b.e, -at[b.j].q); all.push(...B);
       });
       return { text: lines.join('\n'), boxes: tidy(all) };
     }

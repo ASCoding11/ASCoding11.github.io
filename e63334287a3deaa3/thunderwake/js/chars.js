@@ -85,37 +85,14 @@
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; m.map.encoding = T.sRGBEncoding; if (m.normalMap) m.normalScale.set(1, 1);
-      if (hair) shadeHair(m); else shade(m);
+      if (hair) shadeHair(m);
     });
+    u.skin = TW.Skin.measure(root);         // (how a person is shaded: skin.js. Each one has a material of their own, for their eyes)
+    if (TW.Strands) { var bd = null; root.traverse(function (o) { if (o.isSkinnedMesh && o.name === 'Body') bd = o; }); TW.Strands.grow(name, root, bd, u.skin); TW.Mouth.build(root, bd, u.skin); }     // (hair and beards: strands.js; the mouth: mouth.js)
     TEMPLATES[name] = root;
     return Promise.all(jobs.map(halve));
   }
 
-  // How a person is shaded. The mesh carries what each part is made of (`_mat`: skin, gloss, eyeball, cloth that takes a
-  // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
-  // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
-  // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
-  function shade(m) {
-    m.metalness = 0; m.roughness = 1; m.side = T.DoubleSide; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
-    m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = TW.R.rimU; sh.uniforms.uTint = m.userData.tint; TW.R.light(sh);
-      sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, vMat.z);')
-        .replace('#include <lights_fragment_end>', [
-          '#include <lights_fragment_end>',
-          '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - vMat.z);',
-          '  reflectedLight.directDiffuse *= mix(vec3(1.0), vec3(1.1, 0.95, 0.9), (1.0 - nv) * 0.6 * vMat.x);',
-          '  reflectedLight.indirectDiffuse *= mix(vec3(1.0), vec3(1.03, 0.98, 0.97), vMat.x);',
-          '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
-          // (it fades out again at the very edge: at full strength there it drew a one-pixel pale outline round an arm
-          // in front of the chest)
-          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
-    };
-    m.customProgramCacheKey = function () { return 'tw-person'; };
-  }
   // Hair is a few layers of cut-out cards. They are lit as one round head of hair: the mesh carries normals pointing out
   // of the skull, which must not flip on a card seen from behind. And they cast no shadow, because at a shadow map's
   // resolution each card drew a hard black patch on the next one and on the forehead (the head under them still does).
@@ -378,12 +355,14 @@
     this.root = new T.Group();
     var model = this.model = T.SkeletonUtils.clone(tpl);
     this.root.add(model);
-    var bones = this.bones = {}, meshes = this.meshes = [], mats = {};
+    var bones = this.bones = {}, meshes = this.meshes = [], own = null, me0 = this;
     model.traverse(function (o) {
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
       meshes.push(o); o.visible = !!o.userData.lods[0];
+      if (o.name !== 'Strands' && o.name !== 'Hair') { if (!own) { own = o.material.clone(); me0.eyes = TW.Skin.dress(own, tpl.userData.skin, 1 + Math.random() * 50); me0.eyes.mat = own; } o.material = own; }
     });
+    if (TW.Strands) meshes.forEach(function (o) { if (o.name === 'Strands') TW.Strands.wear(o, bones.Head, def.big || 1, name, me0.eyes && me0.eyes.u); });
     this.lodLevel = 0;
     // near people cast the shadow of their simplest model: half the triangles of a fight were in the shadow map
     var far = meshes.filter(function (m) { return m.userData.lods[2]; }), all = meshes, me = this; if (far.length) C.casters.push({ a: me, far: far, all: all });
@@ -649,9 +628,9 @@
     var cam = TW.R && TW.R.camera;
     if (cam) {
       var d = cam.position.distanceTo(this.root.position), L = TW.R.q ? TW.R.q.lod : C.lod;
-      var lvl = d < L[0] * (TW.G.cine ? 1 : .62) || this.isPlayer ? 0 :   // (scenes come closer and hold longer)
+      var lvl = d < L[0] * (TW.G.cine ? 1 : .62) * (this.speaks > TW.G.time ? .9 * this.big / Math.tan(cam.fov / 114.6) : 1) || this.isPlayer ? 0 :   // (scenes come closer and hold longer; whoever speaks keeps a face that can, by how large they are in the picture)
         d < L[1] ? 1 : 2;
-      if (lvl === 0 && !this.isPlayer && this.rank >= (TW.R.q && TW.R.q.faces || 9)) lvl = 1;
+      if (lvl === 0 && !this.isPlayer && !(this.speaks > TW.G.time) && this.rank >= (TW.R.q && TW.R.q.faces || 9)) lvl = 1;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
@@ -660,6 +639,7 @@
       if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
+      if (this.eyes && lvl === 0 && !this.dead) this.eyes.tick(TW.R.time);
       // far actors update every other frame
       this._skip = !this._skip && d > 45 && !this.isPlayer;
       if (this._skip) { this._acc = (this._acc || 0) + dt; return; }
@@ -1530,7 +1510,7 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); };
+  AP.dispose = function () { if (this.eyes) this.eyes.mat.dispose(); this.meshes.forEach(function (o) { if (o.userData.own) o.userData.own.dispose(); }); if (this.root.parent) this.root.parent.remove(this.root); };
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
   function palmOf(body, side) {

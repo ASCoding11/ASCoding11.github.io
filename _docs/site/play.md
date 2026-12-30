@@ -12,6 +12,11 @@ tips and three more games like it. All of it is generated from `play/games.json`
 `play/img/<slug>.webp` from the thumbnail too, only when the thumbnail changed or the game is new, and needs
 Pillow (`pip install pillow`) for that part alone.
 
+**Titles (December 2026):** a game page's title is its name and then `search` from the JSON, a few plain words for what
+kind of game it is ("Shell Crackers: free online egg shooter game"), because people who don't know our names search for
+the kind of game. Say only what is true of the game ("online" and "2 player" included) and name no other company's game; the script
+stops if a title is over 60 characters. Without `search` a page keeps the old "play free online" title.
+
 **Pictures (December 2026):** the big picture on a game's page is the 1280 px copy on a computer (`<source>` with
 `min-width:700px` and `hover:hover`) and the small one everywhere else, so phones download no more than before; the
 cards and the link preview always use the small one. On the pages the small one is the WebP copy, a bit over half

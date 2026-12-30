@@ -384,7 +384,7 @@ body.touch #edHelp{display:none}
   <section id="mine" class="overlay" hidden>
     <div class="wrap card" style="max-width:720px">
       <div class="pick-head"><h2>Track builder</h2><button class="btn sm alt" id="mBack" type="button">Back</button></div>
-      <p class="sub">Your tracks stay in this browser. Share one as a code; anyone can paste it in below.</p>
+      <p class="sub">Your tracks stay in this browser. Share one as a code, or put it in Community for everyone to race.</p>
       <div class="row" style="margin-top:12px"><button class="btn coral" id="mNew" type="button">New track</button><button class="btn alt" id="mCopy" type="button">Start from a built-in track</button></div>
       <div class="mine-list" id="mineList"></div>
       <div class="label">Paste a track code</div>
@@ -2446,7 +2446,7 @@ function shareDialog(code,name){
   const ta=document.createElement('textarea');ta.className='code';ta.readOnly=true;ta.value=code;
   const note=document.createElement('p');note.className='note';note.textContent=code.length+' characters. Anyone can paste it into Track builder → Paste a track code.';
   const st=document.createElement('div');
-  dialog('Share "'+(name||'Untitled')+'"',[ta,note,st],[{t:'Copy code',c:'',keep:true,f:()=>{copyText(code).then(ok=>{st.className=ok?'ok':'err';st.textContent=ok?'Copied!':'Couldn\'t copy: select the code and copy it yourself.'});ta.select()}},{t:'Done',c:'alt'}]);
+  dialog('Share "'+(name||'Untitled')+'"',[ta,note,st],[{t:'Copy code',c:'',keep:true,f:()=>{copyText(code).then(ok=>{st.className=ok?'ok':'err';st.textContent=ok?'Copied!':'Couldn\'t copy: select the code and copy it yourself.'});ta.select()}},{t:'Put it in Community',c:'mint',f:()=>publishSlot({code,name})},{t:'Done',c:'alt'}]);
   setTimeout(()=>ta.select(),30);
 }
 function copyText(t){
@@ -2753,6 +2753,8 @@ const FB_CFG={apiKey:"AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM",authDomain:"rumbl
   projectId:"rumblekarts",storageBucket:"rumblekarts.firebasestorage.app",messagingSenderId:"910009166464",appId:"1:910009166464:web:cb0f8872c8f06749fc9465"};
 const FB_SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 const ROOM='rl',PUB_MAX=5,PUB_PIECES=800,PLAYS_MAX=150,GHOST_MAX_CHARS=24000,CODE_MAX=6000;
+// tracks the site's owners put in Community from here, as share codes: listed for everyone next to the published ones, with a board like theirs
+const HOUSE=[{by:'Arjun',at:Date.UTC(2026,11,29),code:'RL1.AQhTaG9ydGN1dAAcAIB_AAQAgH4ABAyAigACDICPAAIQgIAABACAgQAGAICCAAYAgIMABgCAhQAGHYCEAAYMgJAAABqAlQAEGX6WAQcZfJkBBRl7mQEHGXqbAgQZfJwDBQ19mQQAGn2YBAYZgJgEBgWAmgIGBYCcAAYRgJ0ABACAnwAEAICeAAQMgKAAAA2ApQAAEoCnAAQSjkSJ'}];
 const COLS=['#ef4444','#f59e0b','#3b82f6','#22c55e','#a855f7','#ec4899','#64748b','#1f2937'];
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)})}
 function withTimeout(p,ms){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error('timeout')),ms)})]).finally(()=>clearTimeout(t))}
@@ -2818,16 +2820,18 @@ const Online={
     return ok;
   },
   // ---- community tracks ----
-  // (every published track and everybody's races are one download, so it is kept for two minutes)
+  // (every published track and everybody's races are one download, so it is kept for two minutes; the tracks in HOUSE come with the page)
   async listTracks(){
     await this.init();if(this.tracks&&Date.now()-this.tracks.at<120000)return this.tracks.list;
     const [ts,ps]=await Promise.all([withTimeout(this.ref('tracks').once('value'),15000),withTimeout(this.ref('plays').once('value'),15000)]);
     const byKey=new Map(),t0=Date.now(),wk=t0-7*864e5;
+    for(const h of HOUSE){const d=RL.decodeTrack(h.code),k=RL.trackKey(d.track.pieces);
+      byKey.set(k,{key:k,uid:'house',author:h.by,name:d.track.name,code:h.code,track:d.track,at:h.at,pieces:d.track.pieces.filter(p=>!RL.PIECES[p.t].deco).length,plays:0,week:0,best:0,mine:false,house:true})}
     ts.forEach(c=>{const v=c.val();if(!v||typeof v.tr!=='object'||!v.tr)return;let n=0;
       for(const k of Object.keys(v.tr)){if(++n>PUB_MAX)break;const e=v.tr[k];if(!e||typeof e.code!=='string'||e.code.length>CODE_MAX)continue;
         const d=RL.decodeTrack(e.code);if(!d.track||d.track.pieces.length>PUB_PIECES||RL.trackKey(d.track.pieces)!==k||!RL.validate(d.track).ok)continue;
-        // Two people with the same track: whoever published it first, and a date in the future counts as none. Your own copy is always yours, whoever says they were first.
-        const old=byKey.get(k),at=typeof e.at==='number'&&e.at<=Date.now()+6e5?e.at:0,own=c.key===this.uid;if(old&&(old.mine||((old.at||Infinity)<=(at||Infinity)&&!own)))continue;
+        // Two people with the same track: whoever published it first, and a date in the future counts as none. A track from HOUSE keeps its author. Your own copy is always yours, whoever says they were first.
+        const old=byKey.get(k),at=typeof e.at==='number'&&e.at<=Date.now()+6e5?e.at:0,own=c.key===this.uid;if(old&&(old.mine||((old.house||(old.at||Infinity)<=(at||Infinity))&&!own)))continue;
         byKey.set(k,{key:k,uid:c.key,author:nf(v.n).slice(0,14)||'Racer',name:nf(e.nm||d.track.name).slice(0,40)||'Untitled',code:e.code,track:d.track,at,pieces:d.track.pieces.filter(p=>!RL.PIECES[p.t].deco).length,plays:0,week:0,best:0,mine:c.key===this.uid})}});
     ps.forEach(c=>{const v=c.val();if(!v||typeof v.p!=='object'||!v.p)return;let n=0;
       for(const k of Object.keys(v.p)){if(++n>PLAYS_MAX)break;const e=byKey.get(k),a=v.p[k];if(!e||!Array.isArray(a))continue;
@@ -2971,7 +2975,7 @@ function publishSlot(s){
   if(tr.pieces.length>PUB_PIECES){dialog('Too big to publish','Published tracks can have up to '+PUB_PIECES+' pieces (this one has '+tr.pieces.length+').');return}
   const name=nf(s.name).slice(0,40)||'Untitled';
   dialog('Publish "'+name+'"?',['Everyone in the Back Room will see it under Community, with your name ('+myName()+') and its own top 10. You can have '+PUB_MAX+' published at once and take any down later.'],
-    [{t:'Cancel',c:'alt'},{t:'Publish',c:'coral',f:()=>{Online.publish(Object.assign({},tr,{name}),RL.encodeTrack(Object.assign({},tr,{name})),key).then(()=>dialog('Published!','"'+name+'" is up under Community.',[{t:'See it',f:()=>openComm()},{t:'OK',c:'alt'}]),e=>dialog('Couldn\'t publish',String(e&&e.message||Online.err||e)))}}]);
+    [{t:'Cancel',c:'alt'},{t:'Publish',c:'coral',f:()=>{Online.publish(Object.assign({},tr,{name}),RL.encodeTrack(Object.assign({},tr,{name})),key).then(()=>dialog('Published!','"'+name+'" is up under Community.',[{t:'See it',f:()=>G.mode==='edit'?toMenu('comm'):openComm()},{t:'OK',c:'alt'}]),e=>dialog('Couldn\'t publish',String(e&&e.message||Online.err||e)))}}]);
 }
 
 // ================= replay viewer =================
