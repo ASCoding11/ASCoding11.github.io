@@ -1,0 +1,6 @@
+// The posters for the roofs: the sheet comes after the title, every poster stands on its own board, by day and lit at night.   OUT=/tmp/r_ node tests/play.js tests/screens/roofads.js
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1217, 4239, 0); __RP__.sim(20); RP.HUD.show && RP.HUD.show(false); const P = RP.G.player.pos, g = new THREE.Group(); for (let i = 0; i < 12; i++) { const m = RP.RoofAds.board(i, 15); m.position.set(P.x - 24 + (i % 4) * 16, P.y + 11 + Math.floor(i / 4) * 6, P.z - 26); g.add(m); } RP.R.scene.add(g); window.BOARDS = g; const c = RP.R.camera; window.HOLD = () => { c.position.set(P.x, P.y + 14, P.z + 6); c.lookAt(P.x, P.y + 16.5, P.z - 26); c.updateMatrixWorld(); }; HOLD(); });
+await p.waitForTimeout(1500); log('asked ' + JSON.stringify(await ev(() => RP.RoofAds.info())));
+for (let i = 0; i < 40 && !(await ev(() => RP.RoofAds.info().there)); i++) { await p.waitForTimeout(1000); await ev(() => __RP__.step(1)); }
+const there = await ev(() => RP.RoofAds.info().there); log((there ? 'ok   ' : 'BAD  ') + 'the sheet is there');
+for (const h of [13, 22]) { await ev(h => { RP.Clock.set ? RP.Clock.set(h) : (RP.G.hour = h); __RP__.sim(30); }, h); await ev(() => { HOLD(); RP.R.renderer.render(RP.R.scene, RP.R.camera); }); await shot('at' + h); }

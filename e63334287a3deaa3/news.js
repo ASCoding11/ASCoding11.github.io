@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258.5', title: 'Sloped: your best stays when you leave a run', kind: 'fix',
+     items: [
+      'A new best is now kept if you quit to the title, restart or press R in the middle of a run, or close the page.',
+      'A Daily drop that runs past midnight now counts for the day you started it.']},
     {date: '2026-12-30', version: '2.258.4', title: 'Games start right after an update', kind: 'fix',
      items: [
       'Over 100 games no longer get stuck on loading because your browser kept an old piece of them.',

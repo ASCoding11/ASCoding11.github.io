@@ -1,0 +1,9 @@
+// The radio's button on a phone lies where the left thumb steers: a tap is the next station, a drag from it steers and leaves the station alone.   TOUCH=1 W=844 H=390 node tests/play.js tests/screens/radio.js
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); __RP__.sim(60); __RP__.step(6); });
+const s = await ev(() => { const r = document.getElementById('radioBtn').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }), c = await p.context().newCDPSession(p);
+const T = (type, x, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] }), st = () => ev(() => ({ on: RP.Radio.station, steer: +RP.In.move.x.toFixed(2) })), step = n => ev(n => __RP__.step(n), n), a = await st();
+await T('touchStart', s.x, s.y); await T('touchMove', s.x + 40, s.y); await step(5); const b = await st(); await T('touchEnd'); await step(4); const d = await st(); log(JSON.stringify([a, b, d])); ok('a drag from the radio steers', b.steer > 0.5 && !d.steer); ok('and the station stays', d.on === a.on);
+await T('touchStart', s.x, s.y); await p.waitForTimeout(60); await T('touchEnd'); await step(4); const e = await st(); log(JSON.stringify(e)); ok('a tap on it is the next station', e.on !== a.on && !e.steer);
+await T('touchStart', s.x + 90, s.y + 30); await p.waitForTimeout(60); await T('touchEnd'); await step(4); ok('a tap beside it is nothing', (await st()).on === e.on);
+await T('touchStart', s.x, s.y); await p.waitForTimeout(700); await T('touchEnd'); await step(4); ok('nor is a thumb that rests there', (await st()).on === e.on);
+await ev(async () => { await __RP__.go(20, 1290, 0); __RP__.step(20); }); const w = await st(); await T('touchStart', s.x, s.y); await p.waitForTimeout(60); await T('touchEnd'); await step(4); ok('on foot neither', (await st()).on === w.on);

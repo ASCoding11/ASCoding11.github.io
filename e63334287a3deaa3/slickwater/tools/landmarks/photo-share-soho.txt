@@ -1,0 +1,285 @@
+HOUSES BESIDE THEIR PHOTOGRAPHS, SHARE OF "LANDMARKS": (-1200, 3500, 1250, 4480), 189 houses, numbers 1243-1565
+State on 24 December 2026. Work was stopped here: sheets 1-11 were looked at (numbers up to 1484), NOTHING of it is corrected yet and nothing is written with `done`.
+Sheets 12-16 (the numbers after 1484) were not looked at. First judgement from small pictures only: look at the bigger pair (`byaddress.py house`) before changing a house.
+  PORT=8971 python3 -B tools/photos/byaddress.py sheet <folder> <out.jpg> <numbers ...>     (needs `python3 -m http.server 8971` at the repo root)
+Often the camera looks at the neighbour, so check that the right house is in the picture.
+Plan: one file of our own, loaded after the data lists (V.IRON, V.SOHO, V.BLOCKS, V.CHLOFTS, V.ROWS, villagebigdata) and before their builders, that changes colour and kind by address;
+a few houses by hand in beside.js. Iron fronts: r[7] of a V.IRON line is the paint; V.SOHO: r[5] kind, r[6] colour, r[7] front, r[10] extras.
+
+TO CORRECT (photo; ours)
+1283 610 Broadway: glass corner house; check what stands there
+1289 628-630 Broadway: white front with iron, green cornice; ours seemed blank
+1295 54 Bleecker: greyish stone, single windows, green cornice; ours dark bands with arches
+1332 160 Leroy: curved front, white grid round large glass; ours a dark slab
+1333 395 Hudson: dark red-brown brick; ours tan
+1335 341 Hudson: brown-grey loft, big windows between piers; ours grey, small windows
+1336 201 Varick: grey stone foot, big loft windows; ours tan, small windows
+1339 171-175 Varick: greyer brown
+1341 200 Varick: grey-tan loft, wide windows, stepped corner; ours beaux with arched top
+1342 37 Charlton: three storeys, shutters; ours four, none
+1344 PS 8: white stone quoins, bands and window frames; ours plainer
+1345 40 Charlton: pale grey stone Tudor, arched top windows, battlements; ours buff piers
+1348 24 King: red and white banded brick, carved white door
+1355 203 Prince: Federal house, stoop, fanlight, no shop; ours has a shop
+1360 99 Wooster: old firehouse, red brick, stone bands, dark iron foot, red doors; ours red iron
+1361 120 Prince: two storeys, dark red brick, saw-tooth cornice, white shopfronts; ours cream
+1362 129 Spring: red brick, 3 storeys, dormers, purple shopfront; ours cream, arches
+1364 125 Greene: dark navy iron
+1366 139 Greene: low red brick Federal house with dormers; ours arched windows and white shopfront
+1367 102 Greene, 1370 132-136 Greene: cream-white iron; ours dark red
+1369 92-94 Greene: light grey iron with columns, 5 floors; ours dark brown
+1372 96 Prince: white and cream iron; ours dark red
+1373 105 Mercer: red brick, brown door arch with fanlight, stoop, no shop; ours has a grey shopfront
+1374 149 Mercer: red brick, two dormers, dark shopfront; ours no dormers
+1376 155 Mercer: brown stone with quoins, dark shopfront; ours cream
+1377 159 Mercer: dark brown stone, hooded windows, gable, cream shopfront; ours cream
+1378 169 Mercer: pale stone, big arches below, round corner shafts; check, camera hidden
+1379 537 Broadway: grey-white iron with columns; close
+1380 541 Broadway: brown-grey iron
+1381 547 Broadway: narrow, red brick with stone bands, fire stairs; camera shows a blank wall
+1382 549 Broadway: tall white loft with gables; camera hidden
+1383 577 Broadway: red brick with white bands, corner house; ours cream
+1384 583 Broadway: brown stone, gold window frames, arches; ours cream
+1386 591 Broadway: narrow white pillars, dark red iron bays, gable; ours cream arches
+1387 565 Broadway: white marble, columns below; camera shows the tall neighbour
+1388 542 Broadway: pale stone with carved figures; ours plain cream
+1389 552 Broadway: cream, arched windows, dark red two-storey foot
+1390 540 Broadway: dark grey, arched windows in threes; ours brown, plain
+1391 560 Broadway: red brick, arched windows, stone bands; ours brown, square
+1392 558 Broadway: two storeys, buff front with one big window; ours grey, taller
+1394 600 Broadway: white iron; ours dark red (1393 is the same or next door)
+1395 68 Prince: red brick corner house, 3 storeys, windows on both streets; ours has a blank side
+1397 129 Crosby: small two-storey white house, green door; camera shows a loft
+1398 298 Lafayette: glass house with white frames and terraces, 2021; ours a tan slab
+1431 486 Greenwich: two low brick houses with dormers; ours higher with shutters
+1432 310 Spring: plain, no shutters, flat top
+1433 32 Dominick: houses with stoops; ours a shop
+1434 570 Broome: the photo is a small buff brick church with a rose window and two bell towers; check whether it still stands
+1435 119 Varick: arched foot, brown brick with piers; ours plain
+1436 111 Varick: black tower with setbacks; ours a dark slab with one step
+1437 565 Broome: TWO glass towers on one base with a gap; ours one slab
+1438 101 Sixth Avenue: brown stone, glass, steps; mostly right
+1439 10 Sullivan: slim brown brick tower, rounded balconies; ours grey, square
+1445, 1447 40 Thompson: brown brick front with big windows and saw-tooth arches; ours grey
+1446 24 Thompson: grey, white arched French windows; ours has stripes, too many windows
+1448 514 Broome: red brick house with a gable and arched window; ours brown stone
+1449 499 Broome: grey painted corner house, pitched roof; ours red with cornice
+1450 495 Broome: narrow, dark iron bays in brick; ours low
+1451 496 Broome: two storeys, brick with stepped top, glass blocks; ours plain
+1452 492 Broome: dark iron and red stone; ours cream
+1453 489 Broome: right, add the gable
+1454 35 Wooster: two-storey red brick garage; ours a cream loft
+1455 484 Broome: dark red sandstone, great arches; ours small arches, cream foot
+1456 150 Spring: pale grey house, pitched roof, orange shopfront; ours cream iron
+1457 146 Spring: lilac-grey, dormers; ours flat, grey shopfront
+1463 78 Greene: cream-yellow, porch and gable; ours white
+1464 47 Mercer: WHITE iron with gable; ours black
+1466 106 Spring: buff brick, arched, rich ornament; ours plain
+1467 101 Spring: grey-blue iron corner house; ours is the one at the left, too dark
+1468 448 Broome: narrow, white, porches; ours far too tall and wide
+1470 487 Broadway: slim buff stone tower with a crown, dark cornice; ours a blank brown side
+1471 495 Broadway: pale stone, green copper top two storeys; check
+1472 511 Broadway: red brick with GREEN iron bays; ours white iron
+1473 499 Broadway: white iron, wide; camera shows a narrow neighbour
+1475 472 Broadway: dark red, arched windows
+1476 486 Broadway: orange-red brick, dark mansard with dormers; ours plain
+1477 510 Broadway: red brick piers, grey stone, arched top; ours grey
+1478 478 Broadway: right shape, white instead of cream
+1481 435 Broome: grey-green and cream pair, gables; ours no gables
+1482 433 Broome: arched gable, violet-grey; ours no gable
+1483 504 Broadway: white-grey, arched windows in rows; ours plain brown
+
+RIGHT, OR THE PHOTO CANNOT TELL
+1243 1252 1264 1278 1287 1301 1334 1337 1338 1340 1343 1346 1347 1349 1350 1351 1352 1353 1354 1356 1357 1358 1359 1363 1365 1368 1371 1375 1385 1393 1396 1399
+1430 (the salt shed stands, the camera looks elsewhere) 1440 1441 1442 1443 1444 1458 1459 1460 1461 1462 1465 1469 1474 1479 1480 1484
+
+WHO DRAWS WHICH HOUSE (number, id@file, name of the row)
+1243 hudson435@villagesspot
+1252 rows29@villageswest "3 St. Luke's Place"
+1264 carmineBaths@villagesleft
+1278 rows391@villageswest "168 Thompson"
+1283 iron72@villages "620 Broadway"
+1287 iron72@villages "620 Broadway"
+1289 iron64@villages "628-630 Broadway"
+1295 lofts320@chelsea-lofts "54 Bleecker"
+1301 lenew8_27_0@lowereastnew
+1332 vbig189@villagebig
+1333 vbig149@villagebig
+1334 hudson375@villagesspot
+1335 vblock876@villageblocks "Hudson St 3835" | vblock1391@villageblocks "Hudson St 3835 +5"
+1336 vblock861@villageblocks "W Houston St 72" | vblock1389@villageblocks "W Houston St 72 +2"
+1337 lofts341@chelsea-lofts "Varick St 3632"
+1338 hudson330@villagesspot
+1339 varick175@villagesspot
+1340 vbig87@villagebig
+1341 lofts342@chelsea-lofts "W Houston St 182 +"
+1342 rows306@villageswest "37 Charlton"
+1343 rows306@villageswest "35 Charlton"
+1344 ps8@villagesleft
+1345 irwinHigh@villagesleft
+1346 
+1347 rows431@villageswest "23 Vandam"
+1348 vblock234@villageblocks "24 King"
+1349 rows431@villageswest "17 Vandam"
+1350 rows116@villageswest "17 Charlton"
+1351 rows432@villageswest "15 Vandam"
+1352 rows604@villageswest "20 King"
+1353 rows15@villageswest "15 King"
+1354 rows658@villageswest "9 Vandam"
+1355 rows929@villageswest "203 Prince +"
+1356 rows921@villageswest "116 Sullivan"
+1357 convent190@villagesleft
+1358 
+1359 rows949@villageswest "120 Thompson"
+1360 iron42@villages "99 Wooster Street"
+1361 soho28@chelsea-soho "120-124 Prince"
+1362 soho39@chelsea-soho "129 Spring"
+1363 iron29@villages "112-114 Prince Street"
+1364 iron29@villages "125 Greene Street"
+1365 
+1366 soho14@chelsea-soho "139 Greene"
+1367 iron20@villages "102 Greene Street"
+1368 iron20@villages "112 Greene Street"
+1369 soho41@chelsea-soho "92-94 Greene"
+1370 iron21@villages "136 Greene Street"
+1371 iron19@villages "117-119 Mercer Street"
+1372 iron20@villages "96-98 Prince Street"
+1373 soho42@chelsea-soho "105 Mercer"
+1374 soho19@chelsea-soho "149 Mercer"
+1375 soho31@chelsea-soho "133 Mercer"
+1376 soho17@chelsea-soho "155-157 Mercer"
+1377 soho17@chelsea-soho "159-161 Mercer"
+1378 iron53@villages "169 Mercer Street"
+1379 iron38@villages "537-539 Broadway"
+1380 iron38@villages "541 Broadway"
+1381 
+1382 soho33@chelsea-soho "549-555 Broadway"
+1383 soho20@chelsea-soho "577 Broadway"
+1384 dlofts311@downtownlofts "583-587 Broadway"
+1385 singer561@villages
+1386 soho21@chelsea-soho "593 Broadway"
+1387 soho33@chelsea-soho "565-567 Broadway"
+1388 dlofts271@downtownlofts "542-544 Broadway"
+1389 dlofts313@downtownlofts "552 Broadway"
+1390 dlofts272@downtownlofts "78 Crosby"
+1391 dlofts314@downtownlofts "72-78 Prince"
+1392 dlofts313@downtownlofts "94-96 Crosby"
+1393 dlofts267@downtownlofts "598 Broadway"
+1394 iron56@villages "600-602 Broadway"
+1395 dlofts285@downtownlofts "68 Prince"
+1396 dlofts267@downtownlofts "115-119 Crosby" | dlofts268@downtownlofts "278-290 Lafayette"
+1397 dlofts269@downtownlofts "292-296 Lafayette"
+1398 vbig13@villagebig
+1399 lenew8_29_0@lowereastnew
+1430 lofts369@chelsea-lofts "Canal St 4161"
+1431 rows955@villageswest "486 Greenwich"
+1432 rows972@villageswest "310 Spring"
+1433 vblock253@villageblocks "32 Dominick"
+1434 vbig129@villagebig
+1435 varick119@villagesspot
+1436 vbig122@villagebig
+1437 vbig108@villagebig
+1438 vbig116@villagebig
+1439 vbig72@villagebig
+1440 rows915@villageswest "57 Sullivan"
+1441 rows909@villageswest "85 Sullivan"
+1442 vblock252@villageblocks "34 Watts"
+1443 rows909@villageswest "83 Sullivan"
+1444 lofts371@chelsea-lofts "6 Av 4133"
+1445 rows1880@villageswest "Thompson St 483"
+1446 vblock962@villageblocks "Thompson St 518"
+1447 lofts372@chelsea-lofts "Watts St 530"
+1448 rows1860@villageswest "Thompson St 533 +"
+1449 soho56@chelsea-soho "499 Broome"
+1450 soho67@chelsea-soho "495 Broome"
+1451 soho56@chelsea-soho "498 Broome"
+1452 soho57@chelsea-soho "492-494 Broome"
+1453 iron52@villages "489-493 Broome Street"
+1454 soho69@chelsea-soho "35-37 Wooster"
+1455 soho57@chelsea-soho "484-490 Broome"
+1456 iron42@villages "150 Spring Street"
+1457 soho47@chelsea-soho "146 Spring"
+1458 iron41@villages "477-479 Broome Street"
+1459 iron41@villages "469-475 Broome Street"
+1460 iron30@villages "65 Greene Street"
+1461 iron30@villages "73 Greene Street"
+1462 greene72@villages
+1463 iron2@villages "80-82 Greene Street"
+1464 iron47@villages "47-49 Mercer Street"
+1465 iron37@villages "453-455 Broome Street"
+1466 soho51@chelsea-soho "95-99 Mercer"
+1467 soho52@chelsea-soho "99 Spring"
+1468 soho62@chelsea-soho "448 Broome"
+1469 iron54@villages "483-485 Broadway"
+1470 soho76@chelsea-soho "443-449 Broome"
+1471 broadway495@villageseast
+1472 iron55@villages "507-509 Broadway"
+1473 soho64@chelsea-soho "499 Broadway"
+1474 dlofts294@downtownlofts "474 Broadway"
+1475 dlofts280@downtownlofts "472 Broadway"
+1476 dlofts294@downtownlofts "484 Broadway"
+1477 dlofts291@downtownlofts "508 Broadway"
+1478 hunt478@downtownmore
+1479 dlofts294@downtownlofts "476 Broadway"
+1480 iron11@villages "462-464 Broadway"
+1481 iron6@villages "435 Broome Street"
+1482 iron6@villages "433 Broome Street"
+1483 dlofts309@downtownlofts "48, 50, 52 Crosby"
+1484 dlofts292@downtownlofts "60-66 Crosby"
+1485 vbig59@villagebig
+1486 dlofts296@downtownlofts "429 Broome"
+1487 iron61@villages "134-140 Grand Street"
+1488 dlofts290@downtownlofts "53 Crosby"
+1489 iron62@villages "419-421 Broome Street"
+1490 dlofts264@downtownlofts "182 Lafayette"
+1491 dlofts273@downtownlofts "416-422 Broome"
+1492 lenew8_31_2@lowereastnew
+1493 dlofts301@downtownlofts "65 Spring"
+1494 dlofts276@downtownlofts "167-177 Lafayette"
+1495 le542@lowereast "231 Lafayette"
+1496 dlofts276@downtownlofts "241-245 Centre"
+1497 lenew8_30_1@lowereastnew
+1498 centre240@villageseast
+1499 le434@lowereast "6 Centre Market Place"
+1500 le457@lowereast "390 Broome"
+1501 lenew9_30_2@lowereastnew
+1502 le404@lowereast "375 Broome"
+1523 
+1524 
+1525 
+1526 dlofts202@downtownlofts "416-424 Washington"
+1527 vblock255@villageblocks "480 Greenwich"
+1528 dlofts244@downtownlofts "461-469 Greenwich"
+1529 dlofts209@downtownlofts "443-453 Greenwich"
+1530 dlofts123@downtownlofts "429-433 Greenwich"
+1532 dlofts60@downtownlofts "46 Laight"
+1533 dlofts252@downtownlofts "28 Laight"
+1534 
+1535 vblock979@villageblocks "Grand St 537"
+1536 
+1537 iron50@villages "371 Canal Street"
+1538 soho94@chelsea-soho "3 Wooster"
+1539 soho86@chelsea-soho "24-26 Wooster"
+1540 iron0@villages "23-25 Greene Street"
+1541 iron25@villages "83-87 Grand Street"
+1542 dlofts195@downtownlofts "315-317 Church"
+1543 iron17@villages "8 Greene Street"
+1544 iron40@villages "91 Grand Street"
+1545 greene28@villages
+1546 soho89@chelsea-soho "25 Mercer"
+1547 dlofts145@downtownlofts "302 Canal"
+1548 soho92@chelsea-soho "443-445 Broadway"
+1549 dlofts212@downtownlofts "407-409 Broadway"
+1551 iron60@villages "427-429 Broadway"
+1552 iron10@villages "441 Broadway"
+1553 soho91@chelsea-soho "459-461 Broadway"
+1554 soho91@chelsea-soho "455-457 Broadway"
+1555 dlofts256@downtownlofts "428-432 Broadway"
+1556 iron14@villages "446-448 Broadway"
+1558 iron14@villages "444 Broadway"
+1559 dlofts254@downtownlofts "34 Howard"
+1560 iron14@villages "452 Broadway"
+1562 iron16@villages "28 Howard Street"
+1563 canal254@villagesown
+1564 vbig131@villagebig
+1565 rows961@villageswest "149 Mulberry"

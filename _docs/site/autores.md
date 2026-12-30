@@ -3,7 +3,7 @@
 `e63334287a3deaa3/autores.js` · [All notes](../../README.md)
 
 automatic resolution for the 3D games, so they stay smooth on school laptops. Every three.js game except Quarry
-(which has its own version) loads it right after `three.min.js`. It watches the frame rate, and when frames drop
+and Grand Burglary (which have their own versions; Grand Burglary's is `slickwater/js/sharp.js`) loads it right after `three.min.js`. It watches the frame rate, and when frames drop
 below about 45 a second it makes every three.js renderer on the page draw at a lower resolution, a tenth at a time (two
 tenths under about 15 a second), down to half. When frames stay smooth for 5 seconds it tries a tenth sharper, and
 drops it again after about a second if that costs frames; each failed try makes it wait longer before the next one at that
