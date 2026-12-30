@@ -20,6 +20,12 @@ flock, buffalo and bears for the hide); `js/rifle.js` the rifle in your hands wi
 `js/audio.js` every sound; `js/game.js` the shot, the goals, the stars and money, the bullet camera, input and all
 the screens; `es.js` its Spanish.
 
+**Ways round the water** (`survey`, `wayTo`, `round` in `js/wild.js`): once a hunt, in places with a lake or pools, the
+land is split into 12 m squares, wet or dry. A frightened land animal picks somewhere it can run to dry, and when water is in
+the way it follows a route round it that is worked out once for each destination. Moose and alligators still use the water, and
+places without water run exactly as before. An animal that hasn't moved keeps last step's ground height and slope, which
+more than pays for the routes.
+
 **Goals** (`goal.type`): `take` n of some kinds, `only` one animal (anything else ends the hunt), `list` several
 kinds, `guard` a flock, `rush` (stop them passing the hide), `birds` and `stream` (waves crossing), `open`. Star 1
 is finishing; stars 2 and 3 are `s2` and `s3`. Places open at `LH.NEED` stars. A big animal goes down at once from a
