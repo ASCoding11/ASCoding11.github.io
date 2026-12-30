@@ -86,6 +86,21 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-l
 #album figure.night{outline:5px solid var(--star);outline-offset:0}#album figure.night::before{content:attr(data-r);position:absolute;left:-6px;top:-17px;background:var(--star);border:3px solid var(--ink);border-radius:8px;padding:5px 11px 6px;font:400 17px/1 var(--d);transform:rotate(-3deg)}
 #night{display:block;width:100%;min-height:44px;margin:-4px 0 8px;padding:6px 4px;background:none;border:0;color:var(--ink);font:400 20px/1.15 var(--h);text-align:center}#night.on{background:var(--star);border:3px solid var(--ink);border-radius:14px;cursor:pointer}
 @media (min-width:700px) and (min-height:560px){#album{grid-template-columns:1fr 1fr}}
+/* "On your own" and the ending on a computer: across the window instead of one long phone column. On the ending the picture and
+   who came where stand side by side, and the prizes and the album run across the whole sheet underneath */
+@media (min-width:900px) and (min-height:521px){
+  #solo .sheet,#end .sheet{width:min(100%,1120px);padding:20px 24px}
+  #kinds{grid-template-columns:repeat(7,1fr)}
+  #jobs{grid-template-columns:repeat(3,1fr)}
+  #end .sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;gap:0 24px;align-items:start}
+  #endT,#end h3,#night,#album{grid-column:1/-1}
+  #podium{grid-column:1;grid-row:2/8}#prizes{grid-column:1/-1;grid-template-columns:repeat(4,1fr);margin-top:16px}
+  #endAims,#endL,#endDares,#again,#end .two{grid-column:2}
+  #endAims{grid-row:2}#endL{grid-row:3}#endDares{grid-row:4}#again{grid-row:5}#end .two{grid-row:6}
+  #endT{margin-bottom:12px}#endL,#endDares{margin-bottom:12px}#end .two{margin-top:10px}#end h3{margin-top:20px}#night{margin:8px 0 14px}
+  #album{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:1600px) and (min-height:880px){#solo .sheet,#end .sheet{zoom:1.2}}
 /* the round card on a computer: the words on the left and big Yes and No pictures on the right, so it can be read across a room and still fits a low window */
 @media (min-width:900px) and (min-height:521px){
   #intro .sheet{width:min(100%,980px);padding:22px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-rows:auto 1fr repeat(7,auto) 1fr auto;gap:0 22px}
