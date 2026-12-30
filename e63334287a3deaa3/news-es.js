@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bot team-mates come for you": "Tus compañeros bot van a por ti",
+    "Battle Royale": "Battle Royale",
+    "Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor": "Si caes derribado en Dúos o Tríos, un compañero bot ahora viene a levantarte aunque esté lejos, más arriba o más abajo, o en otra planta",
+    "Handwriting shows your page sooner": "Handwriting muestra tu página antes",
+    "Handwriting": "Handwriting",
+    "On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.": "En el teléfono, el papel aparece en pantalla al abrirlo, con las opciones de papel, tinta y guardado recogidas en una sola fila.",
+    "Saving a picture of a longer piece now tells you which page you saved, and how to get the rest.": "Al guardar una imagen de un texto largo, ahora te dice qué página guardaste y cómo obtener las demás.",
     "Canvas Wrapped tells you what to try next": "Canvas Wrapped te dice qué probar ahora",
     "Canvas Wrapped": "Canvas Wrapped",
     "A new slide turns your numbers into up to three things to do, like which class to start a day sooner or which missing work to ask about.": "Una nueva diapositiva convierte tus números en hasta tres cosas que hacer, como qué clase empezar un día antes o por qué tarea pendiente preguntar.",
