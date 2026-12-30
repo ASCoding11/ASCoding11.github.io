@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.15', title: 'Bot team-mates come for you', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor']},
     {date: '2026-12-30', version: '2.254.14', title: 'Handwriting shows your page sooner', kind: 'fix',
      tags: ['Handwriting'], items: [
       'On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.',

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bot team-mates come for you": "Tus compañeros bot van a por ti",
+    "Battle Royale": "Battle Royale",
+    "Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor": "Si caes derribado en Dúos o Tríos, un compañero bot ahora viene a levantarte aunque esté lejos, más arriba o más abajo, o en otra planta",
     "Handwriting shows your page sooner": "Handwriting muestra tu página antes",
     "Handwriting": "Handwriting",
     "On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.": "En el teléfono, el papel aparece en pantalla al abrirlo, con las opciones de papel, tinta y guardado recogidas en una sola fila.",
