@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms 1v1–4v4: online wins count once": "Backrooms 1v1–4v4: las victorias en línea cuentan una vez",
+    "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
+    "Opening the page again on the end screen of a match you won no longer counts the win twice.": "Volver a abrir la página en la pantalla final de una partida que ganaste ya no cuenta la victoria dos veces.",
     "Tool": "Herramienta",
     "New tool: Group board": "Nueva herramienta: Group board",
     "Send your group one link and see who's doing what, by when.": "Envía un enlace a tu grupo y mira quién hace qué y para cuándo.",

@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.259.1', title: 'Backrooms 1v1–4v4: online wins count once', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Opening the page again on the end screen of a match you won no longer counts the win twice.']},
     {date: '2026-12-30', version: '2.259', title: 'New tool: Group board', kind: 'feature',
      tags: ['Tool'], items: [
       'Send your group one link and see who\'s doing what, by when.',
