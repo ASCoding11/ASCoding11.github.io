@@ -4,7 +4,7 @@
 
 `offline.js`, `sw.js`, `offline.html`: offline mode (version 2). `offline.js` (a deferred `<script>` on the home,
 `projects/`, `productivity/`, `engineering/` and `explore/` pages, the Back Room page, the phone page, and since 25 Dec 2026
-Docket, Prompted, Canvas Wrapped, Harvest Steps and Daedalus) registers `sw.js` once the page has finished loading, one
+Docket, Prompted, Canvas Wrapped, Harvest Steps, Daedalus and Jarvis) registers `sw.js` once the page has finished loading, one
 service worker for the whole site and the installed app. Every page, game and file of the site that a browser opens
 is kept in its Cache Storage (`site-v2`), so it opens again on that device with no internet; ahead of time it only
 saves the app shell (`CORE` in `sw.js`: home page, `404.html` (which opens a game's own address), `offline.html`, manifest, icons, `site.css`, `theme.js`,

@@ -1,0 +1,24 @@
+# jarvis
+
+`jarvis/` · [All notes](../../README.md)
+
+Jarvis: a 3D engineering workbench you talk to or type to (plain JavaScript, no backend, no ads). It has its own blueprint look and
+doesn't load `site.css` or `theme.js`.
+
+**Don't edit the files in `jarvis/` by hand.** They are a copy made by `page/pack.py --site` in the `jarvis` folder of Arjun's
+`miscellaneous-` repo, which also makes a private version for claude.ai. Change it there, pack it again and copy the folder over, keeping
+the three `preview` pictures here. Its tests and design notes are there too.
+
+- `main.js`: the page. `grammar.js` turns set commands ("blow it up", "zoom in on the gripper") into actions, `simple.js` makes single
+  shapes ("a brass gear with 40 teeth"), and `designs.json` holds ten ready-made machines. For anything else, the page writes a question to
+  paste into Claude, and builds the answer pasted back. It never sends anything to Claude itself.
+- `bench.js`, `geometry.js`: the 3D view (three.js) and the solids (Manifold), both our own copies in `vendor/`.
+- `alone.js`: Chrome's own speech recognition, and saving in localStorage (`jarvis-…`). In Chrome, Google turns speech into words.
+- `voice/`: the voice check. It runs in a worker with ONNX Runtime Web. It has two speaker models from 3D-Speaker (Apache 2.0, shrunk
+  to 8 bits) and Silero's speech detector (MIT). The biggest file is 15 MB; Cloudflare refuses anything over 25 MB. They only load
+  when someone teaches it their voice or has already.
+
+**The voice check** gives one of three answers: you (do it), not sure ("Say that again?", then **That was me**), or someone else (ignored).
+On recordings of about 250 people it had never heard, it refused at least 99 in 100 commands from most other people. From the three most
+similar voices, up to 5 in 100 got through. The owner was heard 97 to 100 times in 100 when speaking close up with at most one repeat, 86 in
+a different recording, and 58 through a microphone across a real room. So don't call it security, or "99% accurate", on the site.

@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: the 3-2-1 countdown no longer hides behind the tip on phones": "Boostball: la cuenta atrás 3-2-1 ya no queda detrás del consejo en el móvil",
+    "Boostball": "Boostball",
+    "On a phone, the first kickoff's countdown and the controls tip now each have their own space.": "En el móvil, la cuenta atrás del primer saque y el consejo de controles tienen ahora cada uno su sitio.",
+    "In Spanish, the drift button's word fits inside its circle.": "En español, la palabra del botón de derrape cabe dentro de su círculo.",
+    "Long Hunt: animals run round the water": "Long Hunt: los animales rodean el agua",
+    "Long Hunt": "Long Hunt",
+    "Frightened deer, zebras and other land animals now run round lakes and pools instead of galloping along the bottom.": "Los ciervos, cebras y otros animales de tierra asustados ahora rodean los lagos y charcas en vez de galopar por el fondo.",
+    "Heat should be a little easier, because its animals stay where you can hit them. Some other hunts near water may be a little harder.": "Calor debería ser algo más fácil, porque sus animales se quedan donde puedes darles. Otras cacerías junto al agua pueden ser algo más difíciles.",
+    "Jarvis: a 3D workbench you talk to": "Jarvis: un taller 3D al que le hablas",
+    "Engineering": "Ingeniería",
+    "Voice": "Voz",
+    "Say “build me a robot arm”, then “blow it up” to see every part.": "Di «build me a robot arm» y luego «blow it up» para ver cada pieza.",
+    "Teach it your voice, and it ignores most other people.": "Enséñale tu voz y no hará caso a casi nadie más.",
+    "Save what you make for 3D printing.": "Guarda lo que hagas para imprimirlo en 3D.",
+    "Open Jarvis": "Abrir Jarvis",
     "Handwriting reads your photos better": "Handwriting lee mejor tus fotos",
     "Website": "Sitio web",
     "Open Handwriting": "Abrir Handwriting",
