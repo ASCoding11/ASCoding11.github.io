@@ -4602,7 +4602,7 @@ const GONE_MS=60000;
 function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 const Net={
-  ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',loaded:false,lastSh:'',
+  ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,heard:0,lastPos:'',rsStr:'',loaded:false,lastSh:'',
   now(){return Date.now()+this.offset},
   async init(){
     if(this.ready)return;
@@ -4652,7 +4652,7 @@ const Net={
   // still there, so it neither picks a host nor runs the round: it would play on alone and bring that round back with it.
   ackT:0,sentAt(p){const t=performance.now(),a=()=>{this.ackT=Math.max(this.ackT,t)};p.then(a,a)},
   inTouch(){return !this.others.size||performance.now()-this.ackT<8000},
-  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.sentAt(this.refs.me.update(o))},
+  upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();const p=this.refs.me.update(o);this.sentAt(p);p.then(()=>{this.heard=performance.now()},()=>{})},
   pubPos(){
     if(!this.refs||!me)return;const e=me;
     const s=[r2(e.pos.x),r2(e.pos.y),r2(e.pos.z),r3(e.yaw),r2(e.aimPitch||0)].join(',');
@@ -4706,6 +4706,7 @@ function onNode(uid,v){
   if(!v||typeof v!=='object')return;
   if(v.bye)G.bye.add(uid);else G.bye.delete(uid);
   const o={n:cleanName(v.n)||'Player',c:/^#[0-9a-f]{6}$/i.test(v.c)?v.c:'#ff7a1a',j:+v.j||+v.ts||0,ts:Math.min(+v.ts||0,Net.now()+5000),rs:typeof v.rs==='string'?v.rs:'',he:Math.min(Math.max(+v.he||0,0),1e9),hd:typeof v.hd==='string'?v.hd:'',rd:finN(v.rd)?v.rd:0};
+  if(G.fill&&Net.now()-o.ts<=LIVE_MS)fillEnd();   // a real player: the bots make way before they are put in
   const prev=Net.others.get(uid);
   Net.others.set(uid,o);G.nm.set(uid,o.n);
   if(!prev&&o.hd&&G.hdAt&&!G.hdAt.has(uid))G.hdAt.set(uid,o.hd);   // back after a lost connection: the host has had these hits
@@ -4836,7 +4837,7 @@ function updateHud(){
   if(ph==='lobby'){const n=G.mode==='online'?liveIds().length:1,go=G.mode==='online'?startAt(rs):0;ck=go?fmtT((go-now())/1000):n+'/'+MAX_ROOM;pn=go?'Starting':'Lobby';
     if(go){const s=Math.ceil((go-now())/1000);if(s!==G.lastTick){G.lastTick=s;if(s<=5&&s>0)sfx('tock',null,.7)}}}
   else if(ph==='hide'){pn='Hide · round '+rs.rn+'/'+rs.set.rounds;ck=fmtT(left)}else if(ph==='hunt'){pn='Hunt · round '+rs.rn+'/'+rs.set.rounds;ck=fmtT(left)}else{pn=ph==='over'?'Match over':'Round over';ck=G.mode==='online'?fmtT(left):'–'}
-  if(G.mode==='practice'&&ph!=='lobby')pn=pn.replace(/ · round.*/,'')+' · practice';
+  if(G.mode==='practice'&&ph!=='lobby')pn=pn.replace(/ · round.*/,'')+(G.fill?' · bots':' · practice');
   setText('phaseName',pn);setText('clock',ck);setClass('clockBox','pill'+(ph==='hunt'&&left<30?' hurry':''));
   if(rs&&ph!=='lobby'){const ap=aliveProps(rs).length,ah=aliveHunters(rs).length;setText('propsN',ap+'/'+rs.pr.length);setText('huntN',ah+'/'+rs.hu.length);setText('propsLbl','Props')}
   else{setText('propsN',String(G.mode==='online'?liveIds().length:1));setText('huntN','–');setText('propsLbl','Players')}
@@ -4881,11 +4882,11 @@ function updateHud(){
   setHidden('lobby',!(G.mode==='online'&&rs&&ph==='lobby'));
   if(G.mode==='online'&&rs&&ph==='lobby'){const n=liveIds().length;let lm;
     if(rs.lr){   // a host with ready up: the count and the timer go in the ready row, which stays put while lobbyMsg shows "Copied"
-      lm=n<2?(Net.isPublic?'Starts by itself once 2 players are here. To play bots now, open the menu (Esc), leave and pick Hunt or Hide practice.':'Waiting for at least one more player. Send them the invite link.'):G.host&&!Net.isPublic?'Starts 5 s after half the room is ready, or when the timer runs out. Start match starts it now.':'Starts 5 s after half the room is ready, or when the timer runs out.';
+      lm=n<2?(Net.isPublic?'Starts by itself once 2 players are here. Until then you play bots.':'Waiting for at least one more player. Send them the invite link.'):G.host&&!Net.isPublic?'Starts 5 s after half the room is ready, or when the timer runs out. Start match starts it now.':'Starts 5 s after half the room is ready, or when the timer runs out.';
       const c=readyCount(rs),go=startAt(rs),s=Math.max(0,Math.ceil((go-now())/1000)),soon=go&&rs.rr&&go===rs.rr;
       setText('rdNote',LT('{n} of {m} ready',{n:c.r,m:c.n})+(go?' · '+(soon?LT('Starting in {n}…',{n:Math.min(s,5)}):LT('Starting in {t}',{t:fmtT(s)})):''));setClass('rdNote',soon||go&&s<=5?'go':'');
       const on=String(isReady(Net.uid,rs));if(hudCache.rdOn!==on){hudCache.rdOn=on;$('lobbyReady').setAttribute('aria-pressed',on)}}
-    else lm=rs.as?'Starting in '+Math.max(0,Math.ceil((rs.as-now())/1000))+'…':Net.isPublic?'Starts by itself once 2 players are here. To play bots now, open the menu (Esc), leave and pick Hunt or Hide practice.':n<2?'Waiting for at least one more player. Send them the invite link.':G.host?'Press Start match when everyone is in.':'Waiting for the host to start.';
+    else lm=rs.as?'Starting in '+Math.max(0,Math.ceil((rs.as-now())/1000))+'…':Net.isPublic?'Starts by itself once 2 players are here. Until then you play bots.':n<2?'Waiting for at least one more player. Send them the invite link.':G.host?'Press Start match when everyone is in.':'Waiting for the host to start.';
     setHidden('rdRow',!rs.lr);setText('lobbyMsg',LT(lm));
     const pk=[...Net.others.keys()].filter(k=>Net.live(k)).join()+G.hostUid+JSON.stringify(rs.set)+G.host+(rs.lr?liveIds().map(u=>isReady(u,rs)?1:0).join(''):'');if(hudCache.lobby!==pk){hudCache.lobby=pk;renderLobby()}}
   if(G.mode==='online'&&(ph==='end'||ph==='over')&&!$('end').hidden)setText('endMsg',ph==='over'?'Back to the lobby in '+Math.max(0,Math.ceil(left))+'…':(rs.rn<rs.set.rounds?'Next round in ':'Final scores in ')+Math.max(0,Math.ceil(left))+'…');
@@ -4973,24 +4974,25 @@ function showResults(rs){
 //  Modes: menu backdrop, practice, online
 // =====================================================================
 function setupAttract(){
-  G.mode='menu';G.rs=null;G.role='free';G.paused=false;G.host=false;clearEnts();clearFx();showMap(G.pracMap);outline.visible=false;
+  G.mode='menu';G.fill=null;G.rs=null;G.role='free';G.paused=false;G.host=false;clearEnts();clearFx();showMap(G.pracMap);outline.visible=false;
   $('menu').hidden=false;$('hud').hidden=true;$('touch').hidden=true;$('lobby').hidden=true;$('pause').hidden=true;$('end').hidden=true;
   Music.mood='calm';
 }
 function makeMe(id){me=makeEnt({id,isMe:true,name:myName||'You',color:myColor});if(WD)me.wear=WD.mine();return me}
 function startPractice(kind){
+  const M=G.fill?mapIdx:G.pracMap;   // bots in a public lobby play on the map that is already up
   initAudio();Music.start();saveProfile();
-  if(!MAP||mapIdx!==G.pracMap){   // its map isn't up yet: a moment's wait, with the menu still working
+  if(!MAP||mapIdx!==M){   // its map isn't up yet: a moment's wait, with the menu still working
     busy(true);setMsg('Getting the map ready…');mapReady(G.pracMap).then(()=>{busy(false);setMsg('');if(G.mode==='menu'){loadMap(G.pracMap);startPractice(kind)}});return}
-  if(Net.refs)Net.leave();
+  if(Net.refs&&!G.fill)Net.leave();
   clearEnts();clearFx();G.mode='practice';G.pmode=kind;G.host=true;G.paused=false;
-  loadMap(G.pracMap);makeMe('me');
-  const D=DIFF[G.diff],set={map:G.pracMap,rounds:1,hide:kind==='hunt'?20:30,hunt:180,ratio:0,ping:15,pen:0,hps:1};
+  loadMap(M);makeMe('me');
+  const D=DIFF[G.diff],set={map:M,rounds:1,hide:kind==='hunt'?20:30,hunt:180,ratio:0,ping:15,pen:0,hps:1};
   let hu,pr;
   if(kind==='hunt'){hu=['me'];pr=[];for(let i=0;i<D.props;i++){const id='b'+i;makeEnt({id,name:BOTNAMES[i],color:COLORS[(i+1)%COLORS.length],bot:{kind:'prop'}});pr.push(id)}}
   else{pr=['me'];hu=[];for(let i=0;i<D.hunters;i++){const id='h'+i;makeEnt({id,name:'Hunter '+BOTNAMES[i+4],color:COLORS[(i+3)%COLORS.length],bot:{kind:'hunter'}});hu.push(id)}}
   G.rid=-1;G.ph='';G.role='free';G.seenEl={};G.hfSeen={};G.hitSeen=new Map();G.hdAt=null;G.rs=null;G.lastPingPos=null;G.lastPingClock=-99;G.tOff=0;
-  setRS({id:1,mid:1,rn:1,ph:'hide',t0:now(),dur:set.hide*1000,map:G.pracMap,set,hu,pr,hf:{},el:{},k:{},sc:{},hn:{}});
+  setRS({id:1,mid:1,rn:1,ph:'hide',t0:now(),dur:set.hide*1000,map:M,set,hu,pr,hf:{},el:{},k:{},sc:{},hn:{}});
   enterGame();
 }
 function practiceReady(){
@@ -4999,13 +5001,34 @@ function practiceReady(){
   for(const e of ents.values()){if(e.bot&&e.bot.kind==='prop'&&e.bot.goal&&e.bot.state==='go'){const g=e.bot.goal;e.form=g.t;e.pos.set(g.x,g.y,g.z);e.yaw=g.yaw;setForm(e,g.t);e.bot.state='hide';e.bot.path=null;e.vel.set(0,0,0)}}
   setRS(Object.assign({},rs,{dur:Math.max(0,now()-rs.t0)}));hostTick();
 }
+// ---------- bots in a public lobby ----------
+// Alone in Quick match for FILL_WAIT s: a practice round against bots, on this computer only. Everyone else still sees
+// the waiting lobby this player hosts: its round state stays on their node, which is kept fresh, so Quick match still
+// sends people here, and nothing about the bots is written. The first real player ends it and the lobby carries on.
+const FILL_WAIT=2;let fillT=0;
+function fillTick(dt){
+  if(G.fill){if(performance.now()-Net.hbT>2000)Net.upd({});return}
+  if(!Net.isPublic||!Net.loaded||performance.now()-Net.heard>5000||!G.host||G.rsDirty||G.paused||!G.rs||G.rs.ph!=='lobby'||liveIds().length>1){fillT=0;return}
+  if((fillT+=dt)<FILL_WAIT)return;
+  G.fill={rs:G.rs};startPractice('hide');feed(LT('Nobody else is here yet · Playing bots until someone joins'));
+}
+function fillEnd(){
+  const rs=G.fill.rs,wasPaused=G.paused;G.fill=null;fillT=0;
+  clearEnts();clearFx();makeMe(Net.uid);
+  const sp=MAP.propSpawns[Math.floor(Math.random()*MAP.propSpawns.length)];me.pos.set(sp[0]+rand(-1,1),0,sp[1]+rand(-1,1));
+  Object.assign(G,{mode:'online',pmode:null,rs:null,rid:-1,ph:'',role:'free',seenEl:{},hfSeen:{},specId:null,paused:false,myRd:0});
+  G.hitSeen=new Map();G.hdAt=null;Net.rsStr='';Net.upd({d:DEFAULT_FORM,rd:0});
+  setRS(rs);
+  if(wasPaused){for(const k in hudCache)delete hudCache[k];hudDirty();showPause()}else enterGame();
+  renderLobby();feed(LT('A real player is here · The bots have left'));
+}
 async function goOnline(room,isPublic){
   initAudio();Music.start();saveProfile();
   const up=mapReady(0);await Net.init();await up;
   if(Net.refs)Net.leave();
   clearEnts();clearFx();loadMap(0);makeMe(Net.uid);
   const sp=MAP.propSpawns[Math.floor(Math.random()*MAP.propSpawns.length)];me.pos.set(sp[0]+rand(-1,1),0,sp[1]+rand(-1,1));
-  Object.assign(G,{mode:'online',pmode:null,rs:null,host:false,hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',rid:-1,ph:'',role:'free',seenEl:{},hfSeen:{},paused:false,joinedAt:performance.now(),rsDirty:false,myRd:0});
+  Object.assign(G,{mode:'online',pmode:null,fill:null,rs:null,host:false,hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',rid:-1,ph:'',role:'free',seenEl:{},hfSeen:{},paused:false,joinedAt:performance.now(),rsDirty:false,myRd:0});
   G.hitSeen=new Map();G.hdAt=null;
   try{await Net.join(room,isPublic)}catch(err){G.mode='menu';throw err}
   enterGame();renderLobby();
@@ -5027,7 +5050,7 @@ function showPause(){
   if(G.mode==='menu'||G.paused||!$('end').hidden)return;
   pausedAt=now();G.paused=true;pauseShownAt=performance.now();fresh();
   $('pause').hidden=false;$('copyInvite').hidden=!(G.mode==='online'&&!Net.isPublic);$('toLobby').hidden=!(G.mode==='online'&&G.host&&G.rs&&G.rs.ph!=='lobby');
-  $('pauseSub').textContent=G.mode==='practice'?(G.pmode==='hunt'?'Hunt practice':'Hide practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
+  $('pauseSub').textContent=G.mode==='practice'?(G.fill?'Bots until someone joins':G.pmode==='hunt'?'Hunt practice':'Hide practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
   $('inviteMsg').textContent='';$('sens2').value=sens;$('vol2').value=volume;$('volMu2').value=volMu;$('invY2').checked=invY;
   for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false;
 }
@@ -5106,6 +5129,7 @@ function updateTags(){
 function tick(dt,told){
   clock+=dt;
   const frozen=G.mode==='practice'&&G.paused;
+  if(told&&(G.fill||G.mode==='online'))fillTick(dt);
   if((G.mode==='online'||G.mode==='practice')&&!frozen){
     rebuildDyn();
     if(me&&me.alive)controlMe(dt);
@@ -5277,7 +5301,7 @@ $('room').value=store.get('room','');
 $('pracHunt').onclick=()=>startPractice('hunt');$('pracHide').onclick=()=>startPractice('hide');
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;$('room').addEventListener('keydown',ev=>{if(ev.key==='Enter')joinPrivate()});
 $('resume').onclick=resume;$('leave').onclick=toMenu;$('toMenu').onclick=toMenu;
-$('again').onclick=()=>{if(G.mode==='practice')startPractice(G.pmode)};
+$('again').onclick=()=>{if(G.mode==='practice')startPractice(G.fill?(G.pmode==='hide'?'hunt':'hide'):G.pmode)};   // bots in a public lobby: the other side next
 $('toLobby').onclick=()=>{if(G.host&&G.rs){setRS(lobbyRS(G.rs));resume()}};
 $('keysMenu').onclick=()=>KB.open();$('keysPause').onclick=()=>KB.open();
 KB.onChange(()=>{hudCache.hint=null;hudCache.tgt=null});
@@ -5331,7 +5355,7 @@ addEventListener('pageshow',e=>{if(e.persisted&&leftRoom)location.reload()});
 // counted; otherwise after LIVE_MS everyone else would count it as gone and the round would stall until a new host took over.
 // (it sends its position, not just a heartbeat: a hunter whose tab is hidden when the hunt starts is moved out of the
 // waiting room by placeMe, and the host would otherwise see it still there, out of bounds)
-setInterval(()=>{if(!document.hidden||G.mode!=='online'||!Net.refs)return;try{onlineTick();Net.pubPos()}catch(err){console.error(err)}},1000);
+setInterval(()=>{if(!Net.refs||!document.hidden&&!(G.fill&&G.paused))return;try{if(G.fill)fillTick(0);else if(G.mode==='online'){onlineTick();Net.pubPos()}}catch(err){console.error(err)}},1000);
 
 // ---------- the Wardrobe (see wardOn): wardrobe.js is fetched only when something needs it ----------
 // The page lends it this short list; it hands back the hooks used above (hunter, key, poof, taunt, hint, update) and the

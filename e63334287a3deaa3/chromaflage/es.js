@@ -9,6 +9,9 @@ if (window.BackRoomLang) BackRoomLang.add({
   "The hiders are painting themselves to match the room. You'll be let out when the count hits zero.": 'Los escondidos se están pintando para parecerse a la sala. Sales cuando la cuenta llegue a cero.',
   'Warming up': 'Calentando', 'Hiding': 'Escondido', 'Seeking': 'Buscando', 'Found': 'Atrapado', 'Watching': 'Mirando', 'Infected': 'Infectado',
   'Practice': 'Práctica', 'Starting': 'Empieza', 'Hide time': 'A esconderse', 'Seek time': 'A buscar', 'Round over': 'Fin de ronda',
+  'Hide time · bots': 'A esconderse · bots', 'Seek time · bots': 'A buscar · bots', 'Round over · bots': 'Fin de ronda · bots',
+  'Nobody else is here yet · Playing bots until someone joins': 'Aún no hay nadie más · Juegas con bots hasta que entre alguien',
+  'A real player is here · The bots have left': 'Ha llegado un jugador de verdad · Los bots se han ido',
   'Out of ink · refilling': 'Sin tinta · recargando', '{n} shots · refilling': '{n} tiros · recargando',
   'Hold Tag to keep firing · misses cost ink': 'Mantén Atrapar para disparar · fallar gasta tinta',
   'Hold to keep firing · misses cost ink': 'Mantén para disparar · fallar gasta tinta',
@@ -55,7 +58,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'to try the paint studio.': 'para probar el taller de pintura.', 'Public lobby': 'Sala pública', 'Room {r}': 'Sala {r}',
   'Anyone pressing Quick match can join': 'Cualquiera que pulse Partida rápida puede entrar', 'Invite link: {u}': 'Invitación: {u}',
   'You': 'Tú', '{n} (you)': '{n} (tú)', "(you're the host)": '(eres el anfitrión)', '(host picks)': '(elige el anfitrión)',
-  'Starting in {n}…': 'Empieza en {n}…', 'Starts by itself once 2 players are here. To play bots now, open the menu (Esc), leave and pick Hide or Seek practice.': 'Empieza sola cuando haya 2 jugadores. Para jugar ya con bots, abre el menú (Esc), sal y elige una práctica: esconderse o buscar.',
+  'Starting in {n}…': 'Empieza en {n}…', 'Starts by itself once 2 players are here. Until then you play bots.': 'Empieza sola cuando haya 2 jugadores. Hasta entonces juegas con bots.',
   'Waiting for at least one more player. Send them the invite link.': 'Falta al menos un jugador. Mándale la invitación.',
   'Press Start when everyone is in.': 'Pulsa Empezar cuando estén todos.', 'Waiting for the host to start.': 'Esperando a que empiece el anfitrión.',
   // ready up and the lobby timer
@@ -114,6 +117,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Paused': 'Pausa', 'Resume': 'Seguir', 'Copy invite link': 'Copiar invitación', 'Back to lobby': 'Volver a la sala', 'Leave': 'Salir',
   'Hide practice · {m} · the clock is stopped': 'Práctica: esconderse · {m} · el reloj está parado',
   'Seek practice · {m} · the clock is stopped': 'Práctica: buscar · {m} · el reloj está parado',
+  'Bots until someone joins · {m} · the clock is stopped': 'Bots hasta que entre alguien · {m} · el reloj está parado',
   'Public lobby · {m} · the round keeps going': 'Sala pública · {m} · la ronda sigue',
   'Room {r} · {m} · the round keeps going': 'Sala {r} · {m} · la ronda sigue',
   // results

@@ -107,7 +107,7 @@ players get the same map. Every room must keep a ceiling.
   map is being built, so that neither makes it lower the resolution.
 - Shader error checks are on only on localhost.
 
-**Alone in a public lobby (December 2026):** the waiting line also says how to play bots now (open the menu, leave, pick a practice button), because a new visitor who pressed Quick match with nobody online had no idea practice existed. It is text only: the lobby still starts by itself once 2 players are here.
+**Alone in a public lobby (December 2026):** Quick match with nobody else there starts a round against bots after 2 seconds (`FILL_WAIT`, `fillTick`), first as a hider; Play again switches sides. It is the practice round (`startPractice`) on this player's computer only, with `G.fill` holding the lobby's own round state. Meanwhile their node in the room still says `lobby` and only its heartbeat moves, so Quick match keeps sending people there and older copies of the game see an ordinary waiting lobby. **Nothing about the bots, and no result, may be written to the room.** The first real player (`onNode`) calls `fillEnd`: the bots go, the lobby comes back, and the shape, size and paint chosen meanwhile are sent. Left alone again, the bots return. They don't come while this player is paused, in the paint studio or not the host, or while the connection is down, and never in a private room.
 
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.

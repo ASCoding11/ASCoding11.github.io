@@ -1,4 +1,5 @@
 // Chromaflage
+import { onlineTest } from '../lib/online.mjs';
 const walk = async (t, ms) => { if (t.touch) { const [x, y] = await t.mid('#stick'); await t.drag(x, y, x, y - 45, ms); } else await t.key('w', ms); };
 const paint = async t => {   // a stroke across your own body in the paint studio, in teal
   if (t.touch) await t.press('#tPaint'); else await t.key('p'); await t.needs(() => __cf.G.studio, 500, 'the paint studio did not open'); await t.run(700); await t.press('#recent button');
@@ -12,6 +13,8 @@ const aim = async (t, id, off = 0) => {
   for (let i = 0; i < 4; i++) { await t.eval(([id, off, a]) => { const g = __cf, e = g.ents.get(id), m = g.me, c = g.camera.position; e.pos.set(m.pos.x + Math.sin(a) * 2.6, m.pos.y, m.pos.z + Math.cos(a) * 2.6); e.pose = 0; e.flat = 0; e.wall = 0; const dx = e.pos.x - c.x, dy = e.pos.y + g.heightOf(e) * 0.5 + off - c.y, dz = e.pos.z - c.z; g.camYaw = Math.atan2(-dx, -dz); g.camPitch = Math.atan2(dy, Math.hypot(dx, dz)); }, [id, off, side]); await t.run(50); }
 };
 const shoot = async (t, ms = 34) => { await t.page.mouse.down(); await t.run(ms); await t.page.mouse.up(); await t.run(120); };
+const FILL = 'alone in Quick match you play bots while the lobby stays open, and a real player brings the lobby back';
+const node = a => ({ ...(a.db.at('rooms') && Object.values(a.db.at('rooms')).map(r => r.players && r.players[a.uid]).find(Boolean)) }), bots = t => t.eval(() => [...__cf.ents.values()].filter(e => e.bot).length);
 const late = (t, s) => t.eval(s => { __cf.G.rs.t0 -= s * 1000; }, s);
 
 // you, as far from where the seeker starts as the map goes
@@ -99,6 +102,20 @@ export default {
       await arrive(); await t.run(1500); t.check(await staring(), 'it did not stop to look at the spot at all'); await t.run(6000); t.check(!await staring(), 'it still stared at an empty spot after 7.5 seconds');
       await arrive(); for (let i = 0; i < 9; i++) { await t.eval(() => { const b = __cf.ents.get('ai').bot; b.seenT = __cf.clock; b.sus = 1.2; }); await t.run(1000); } t.check(await staring(), 'it walked off while it could still glimpse you');
     },
+    [FILL]: { spec: { online: {
+      join: async (t, room, seat, both) => {
+        await t.press('#quick'); await both(15000, () => t.eval(() => __cf.G.mode !== 'menu' && !document.querySelector('#hud').hidden)); if (seat) return;
+        t.need(await both(8000, async () => await bots(t) > 0), 'alone in the lobby, no bots came'); t.same(await t.eval(() => [__cf.G.rs.ph, __cf.roleOf('me')]), ['hide', 'hider'], 'the round and your side'); t.check(/bots/i.test(await t.text('#phaseName')), 'the screen does not say that these are bots');
+        const n0 = node(t); t.same(JSON.parse(n0.rs).ph, 'lobby', 'what the others see of the room'); await t.eval(() => { __cf.setMyShape(1); __cf.setMySize(2); }); await both(5000); const n1 = node(t); t.check(n1.ts > n0.ts, 'the room looks empty while you play bots'); t.same({ ...n1, ts: 0 }, { ...n0, ts: 0 }, 'something of the bot round was written to the room');
+        // the round ends, and the other side comes next
+        await t.eval(() => { __cf.setRS({ ...__cf.G.rs, ph: 'seek', t0: Date.now() - 1e6, dur: 1 }); }); t.need(await both(4000, () => t.eval(() => !document.querySelector('#end').hidden)), 'the bot round has no end'); await t.press('#again'); t.need(await both(4000, () => t.eval(() => __cf.roleOf('me') === 'seeker' && __cf.G.rs.ph === 'hide')), 'Play again did not put you on the other side');
+      }, players: () => __cf.G.mode === 'online' ? __cf.ents.size : 1, then: async (a, b, both) => {
+        const see = t => t.eval(() => [__cf.G.mode, __cf.G.rs && __cf.G.rs.ph, [...__cf.ents.values()].filter(e => e.bot).length, __cf.me.id === __cf.Net.uid, document.querySelector('#lobby').hidden]);
+        await both(1500); for (const t of [a, b]) t.same(await see(t), ['online', 'lobby', 0, true, false], 'the lobby once two are in');
+        b.same(await b.eval(id => { const e = __cf.ents.get(id); return [e.shape, e.size]; }, a.uid), await a.eval(() => [__cf.me.shape, __cf.me.size]), 'the shape and size chosen during the bot round, in the other window'); a.same(await a.eval(() => __cf.me.shape), 1, 'the shape chosen during the bot round');
+        await a.press('#lobbyReady'); await b.press('#lobbyReady'); a.need(await both(9000, async () => await a.eval(() => __cf.G.rs.ph) === 'hide' && await b.eval(() => __cf.G.rs.ph) === 'hide'), 'both were ready but no round started'); a.same([await a.eval(() => __cf.roleOf(__cf.Net.uid)), await b.eval(() => __cf.roleOf(__cf.Net.uid))].sort(), ['hider', 'seeker'], 'the two roles');
+        await b.eval(() => __cf.toMenu()); a.need(await both(25000, async () => await bots(a) > 0), 'left alone again, no bots came'); a.same(JSON.parse(node(a).rs).ph, 'lobby', 'the room once alone again');
+      } } }, test: onlineTest },
   },
   online: {
     join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __cf.G.mode === 'online' && __cf.Net.refs && __cf.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },

@@ -4709,6 +4709,7 @@ function onNode(uid,v){
   const o={n:cleanName(typeof v.n==='string'?v.n:'')||'Player',c:/^#[0-9a-f]{6}$/i.test(v.c)?v.c:'#ff4f8b',j:numIn(+v.j,1,1e15,0)||ts,ts,rs:str(v.rs,RS_MAX),he:he>0?Math.round(Math.min(he,HE_MAX)):0,ta:str(v.ta,64),tg:str(v.tg,160),rd:finN(v.rd)?v.rd:0};
   Net.others.set(uid,o);G.nm.set(uid,o.n);
   if(o.rs&&o.he>G.maxHe)G.maxHe=o.he;
+  if(G.fill&&Net.now()-o.ts<=LIVE_MS)fillEnd();   // a real player: the bots make way before they are put in
   let e=ents.get(uid);
   if(!e){
     if(Net.now()-o.ts>LIVE_MS||!finN(+v.x)||!finN(+v.z)||!MAP)return;
@@ -4823,6 +4824,7 @@ function updateHud(){
   if(ph==='lobby'){pn=G.mode==='online'?'Lobby':'Practice';const n=G.mode==='online'?liveIds().length:1,go=G.mode==='online'?startAt(rs):0;ck=go?fmtT((go-now())/1000):n+'/'+MAX_ROOM;if(go)pn='Starting';
     if(go){const s=Math.ceil((go-now())/1000);if(s!==G.lastTick){G.lastTick=s;if(s<=5&&s>0)sfx('tick')}}}
   else if(ph==='hide'){pn='Hide time';ck=fmtT(left)}else if(ph==='seek'){pn='Seek time';ck=fmtT(left)}else{pn='Round over';ck=G.mode==='online'?fmtT(left):'–'}
+  if(G.fill&&ph!=='lobby')pn+=' · bots';
   setText('phaseName',pn);setText('clock',ck);
   const low=(ph==='hide'||ph==='seek')&&left<=10&&left>0;if(hudCache.low!==low){hudCache.low=low;$('phaseBox').classList.toggle('low',low)}
   const rt=ROLE_TXT[role]||ROLE_TXT.free;setText('roleName',role==='seeker'&&rs&&rs.sk.indexOf(myId())<0?'Infected':rt[0]);
@@ -4863,12 +4865,12 @@ function updateHud(){
   setHidden('lobby',!(G.mode==='online'&&rs&&ph==='lobby'&&!G.studio));
   if(G.mode==='online'&&rs&&ph==='lobby'){const n=liveIds().length;let lm;
     if(rs.lr){   // a host with ready up: the count and the timer go in the ready row, which stays put while lobbyMsg shows "Copied"
-      lm=n<2?(Net.isPublic?'Starts by itself once 2 players are here. To play bots now, open the menu (Esc), leave and pick Hide or Seek practice.':'Waiting for at least one more player. Send them the invite link.'):G.host&&!Net.isPublic?'Starts 5 s after half the room is ready, or when the timer runs out. Start round starts it now.':'Starts 5 s after half the room is ready, or when the timer runs out.';
+      lm=n<2?(Net.isPublic?'Starts by itself once 2 players are here. Until then you play bots.':'Waiting for at least one more player. Send them the invite link.'):G.host&&!Net.isPublic?'Starts 5 s after half the room is ready, or when the timer runs out. Start round starts it now.':'Starts 5 s after half the room is ready, or when the timer runs out.';
       const c=readyCount(rs),go=startAt(rs),s=Math.max(0,Math.ceil((go-now())/1000)),soon=go&&rs.rr&&go===rs.rr;
       setText('rdNote',T('{n} of {m} ready',{n:c.r,m:c.n})+(go?' · '+(soon?T('Starting in {n}…',{n:Math.min(s,5)}):T('Starting in {t}',{t:fmtT(s)})):''));
       const cl=soon||go&&s<=5?'go':'';if(hudCache.rdCl!==cl){hudCache.rdCl=cl;$('rdNote').className=cl}
       const on=String(isReady(Net.uid,rs));if(hudCache.rdOn!==on){hudCache.rdOn=on;$('lobbyReady').setAttribute('aria-pressed',on)}}
-    else lm=rs.as?'Starting in '+Math.max(0,Math.ceil((rs.as-now())/1000))+'…':Net.isPublic?'Starts by itself once 2 players are here. To play bots now, open the menu (Esc), leave and pick Hide or Seek practice.':n<2?'Waiting for at least one more player. Send them the invite link.':G.host?'Press Start when everyone is in.':'Waiting for the host to start.';
+    else lm=rs.as?'Starting in '+Math.max(0,Math.ceil((rs.as-now())/1000))+'…':Net.isPublic?'Starts by itself once 2 players are here. Until then you play bots.':n<2?'Waiting for at least one more player. Send them the invite link.':G.host?'Press Start when everyone is in.':'Waiting for the host to start.';
     setHidden('rdRow',!rs.lr);setText('lobbyMsg',T(lm));setText('rotNote',rotText(rs));
     const pk=[...Net.others.keys()].filter(k=>Net.live(k)).join()+G.hostUid+JSON.stringify(rs.set)+G.host+(rs.lr?liveIds().map(u=>isReady(u,rs)?1:0).join(''):'');if(hudCache.lobby!==pk){hudCache.lobby=pk;renderLobby()}}
   if(G.mode==='online'&&ph==='end'&&!$('end').hidden)setText('endMsg',(liveIds().length>=2?'Next round in ':'Back to the lobby in ')+Math.max(0,Math.ceil(left))+'…');
@@ -5006,7 +5008,7 @@ const BOTNAMES=['Pip','Mossy','Juniper','Biscuit','Nori','Tofu'];
 // The menu's backdrop: the manor with a few bodies hiding in it, one made each picture so that none of them holds up the menu
 let attractQ=[];
 function setupAttract(){
-  G.mode='menu';G.rs=null;G.role='free';G.studio=false;G.paused=false;clearEnts();clearFx();
+  G.mode='menu';G.fill=null;G.rs=null;G.role='free';G.studio=false;G.paused=false;clearEnts();clearFx();
   $('menu').hidden=false;$('hud').hidden=true;$('touch').hidden=true;$('lobby').hidden=true;$('studio').hidden=true;$('app').classList.remove('studio-open');$('pause').hidden=true;$('end').hidden=true;$('studioTip').hidden=true;
   const j=prepare(0);if(j&&!j.done)j.show=true;else{loadMap(0);startAttract()}
 }
@@ -5023,25 +5025,49 @@ function makeMe(id){
   me=makeEnt({id,isMe:true,name:myName||'You',color:myColor,shape:myShape,size:mySize,rough:myRough});restoreMyPaint();return me;
 }
 function startPractice(kind){
-  initAudio();saveProfile();if(Net.refs)Net.leave();
+  const M=G.fill?mapIdx:G.pracMap;   // bots in a public lobby play on the map that is already up
+  initAudio();saveProfile();if(Net.refs&&!G.fill)Net.leave();
   clearEnts();clearFx();G.mode='practice';G.pmode=kind;G.host=true;G.paused=false;G.studio=false;
-  loadMap(G.pracMap);makeMe('me');
-  const set={mode:'classic',map:G.pracMap,hide:kind==='hide'?75:8,seek:kind==='hide'?150:180,sk:1,tn:kind==='hide'?[0,0,45,30][G.diff]:[0,45,30,0][G.diff]};
+  loadMap(M);makeMe('me');
+  const set={mode:'classic',map:M,hide:kind==='hide'?75:8,seek:kind==='hide'?150:180,sk:1,tn:kind==='hide'?[0,0,45,30][G.diff]:[0,45,30,0][G.diff]};
   let sk,pl;
   if(kind==='hide'){makeEnt({id:'ai',name:'Seeker bot',color:'#ff4f8b',bot:{kind:'seeker'},shape:0,size:1});sk=['ai'];pl=['me','ai']}
   else{pl=['me'];for(let i=0;i<4;i++){const id='b'+i;makeEnt({id,name:BOTNAMES[i],color:ACCENTS[i+1],bot:{kind:'hider'},shape:i===2?1:0,size:[1,0,2,1][i]});pl.push(id)}sk=['me']}
   G.rid=-1;G.ph='';G.role='free';G.seenFd={};G.rs=null;
-  setRS({id:1,ph:'hide',t0:now(),dur:set.hide*1000,map:G.pracMap,set,sk,pl,fd:{},sc:{},tn:{}});
+  setRS({id:1,ph:'hide',t0:now(),dur:set.hide*1000,map:M,set,sk,pl,fd:{},sc:{},tn:{}});
   enterGame();
 }
 function practiceReady(){const rs=G.rs;if(G.mode!=='practice'||!rs||rs.ph!=='hide')return;if(G.studio)closeStudio();setRS(Object.assign({},rs,{dur:Math.max(0,now()-rs.t0)}));hostTick()}
+// ---------- bots in a public lobby ----------
+// Alone in Quick match for FILL_WAIT s: a practice round against bots, on this computer only. Everyone else still sees
+// the waiting lobby this player hosts: its round state stays on their node, which is kept fresh, so Quick match still
+// sends people here, and nothing about the bots is written. The first real player ends it and the lobby carries on,
+// with the paint, shape and size chosen meanwhile sent then. Not while they paint in the lobby or the connection is down.
+const FILL_WAIT=2;let fillT=0;
+function fillTick(dt){
+  if(G.fill){if(performance.now()-Net.hbT>2000)Net.upd({});return}
+  if(!Net.isPublic||!Net.loaded||!Net.sure()||!G.host||G.paused||G.studio||!G.rs||G.rs.ph!=='lobby'||liveIds().length>1){fillT=0;return}
+  if((fillT+=dt)<FILL_WAIT)return;
+  G.fill={rs:G.rs};startPractice('hide');feed(T('Nobody else is here yet · Playing bots until someone joins'));
+}
+function fillEnd(){
+  if(G.studio)closeStudio();
+  const rs=G.fill.rs,wasPaused=G.paused;G.fill=null;fillT=0;
+  clearEnts();clearFx();makeMe(Net.uid);
+  const sp=MAP.spawns[Math.floor(Math.random()*MAP.spawns.length)];me.pos.set(sp[0],0,sp[1]);
+  Object.assign(G,{mode:'online',pmode:null,rs:null,rid:-1,ph:'',role:'free',seenFd:{},paused:false,studio:false,myRd:0});
+  G.seenTg=new Map();Net.rsStr='';Net.upd({s:me.shape,sz:me.size,rf:Math.round(me.rough*100),rd:0});G.paintDirty=true;flushPaint(true);
+  setRS(rs);
+  if(wasPaused){for(const k in hudCache)delete hudCache[k];showPause()}else enterGame();
+  renderLobby();feed(T('A real player is here · The bots have left'));
+}
 async function goOnline(room,isPublic){
   initAudio();saveProfile();
   await Net.init();
   if(Net.refs)Net.leave();
   clearEnts();clearFx();loadMap(0);makeMe(Net.uid);
   const sp=MAP.spawns[Math.floor(Math.random()*MAP.spawns.length)];me.pos.set(sp[0],0,sp[1]);
-  Object.assign(G,{mode:'online',pmode:null,rs:null,host:false,hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',rid:-1,ph:'',role:'free',seenFd:{},paused:false,studio:false,joinedAt:performance.now(),myRd:0});
+  Object.assign(G,{mode:'online',pmode:null,fill:null,rs:null,host:false,hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',rid:-1,ph:'',role:'free',seenFd:{},paused:false,studio:false,joinedAt:performance.now(),myRd:0});
   G.seenTg=new Map();
   try{await Net.join(room,isPublic)}catch(err){G.mode='menu';throw err}
   enterGame();renderLobby();
@@ -5064,7 +5090,7 @@ function showPause(){
   if(G.mode==='menu'||G.paused||!$('end').hidden)return;
   pausedAt=now();G.paused=true;pauseShownAt=performance.now();
   $('pause').hidden=false;$('copyInvite').hidden=!(G.mode==='online'&&!Net.isPublic);$('toLobby').hidden=!(G.mode==='online'&&G.host&&G.rs&&G.rs.ph!=='lobby');
-  $('pauseSub').textContent=G.mode==='practice'?(G.pmode==='hide'?'Hide practice':'Seek practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
+  $('pauseSub').textContent=G.mode==='practice'?(G.fill?'Bots until someone joins':G.pmode==='hide'?'Hide practice':'Seek practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
   $('inviteMsg').textContent='';$('sens2').value=sens;$('vol2').value=volume;
   for(const k in keys)keys[k]=false;
 }
@@ -5107,6 +5133,7 @@ function roundTimers(dt){
 // the game's own clockwork, in steps of at most .05 s
 function tick(dt){
   clock+=dt;
+  if(G.fill||G.mode==='online')fillTick(dt);
   if((G.mode==='online'||G.mode==='practice')&&!(G.mode==='practice'&&G.paused)){
     if(me)controlMe(dt);
     if(G.mode==='practice'){botsTick(dt);G.hostT=(G.hostT||0)-dt;if(G.hostT<=0){G.hostT=.2;hostTick()}}
@@ -5373,7 +5400,7 @@ function practise(kind){
 $('pracHide').onclick=()=>practise('hide');$('pracSeek').onclick=()=>practise('seek');
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;$('room').addEventListener('keydown',ev=>{if(ev.key==='Enter')joinPrivate()});
 $('resume').onclick=resume;$('leave').onclick=toMenu;$('toMenu').onclick=toMenu;
-$('again').onclick=()=>{if(G.mode==='practice')startPractice(G.pmode)};
+$('again').onclick=()=>{if(G.mode==='practice')startPractice(G.fill?(G.pmode==='hide'?'seek':'hide'):G.pmode)};   // bots in a public lobby: the other side next
 $('toLobby').onclick=()=>{if(G.host&&G.rs){setRS(lobbyRS(G.rs));resume()}};
 $('sens').value=sens;$('sensOut').textContent=sens.toFixed(2);$('vol').value=volume;$('volOut').textContent=Math.round(volume*100);
 const setSens=v=>{sens=+v;store.set('sens',sens);$('sensOut').textContent=sens.toFixed(2);$('sens').value=sens;$('sens2').value=sens};
@@ -5396,7 +5423,7 @@ addEventListener('pageshow',e=>{if(e.persisted)Net.heard=-1e9});
 // A tab in the background gets no animation frames, so the main loop stops. Keep this player in the room with a slow
 // timer instead (browsers still run it about once a second) and, if it's the host, keep the round moving and the tag
 // claims checked; otherwise after LIVE_MS everyone else would count it as gone and the round would stall.
-setInterval(()=>{if(!document.hidden||G.mode!=='online'||!Net.refs)return;try{onlineTick();if(performance.now()-Net.hbT>2000)Net.upd({})}catch(err){console.error(err)}},1000);
+setInterval(()=>{if(!document.hidden||!Net.refs)return;try{if(G.fill)fillTick(0);else if(G.mode==='online'){onlineTick();if(performance.now()-Net.hbT>2000)Net.upd({})}}catch(err){console.error(err)}},1000);
 
 // An invite opens this page with #cf-<code>: fill in the room and point at the join button.
 const inv=/^#cf-([a-z0-9-]{1,17})$/.exec(location.hash);

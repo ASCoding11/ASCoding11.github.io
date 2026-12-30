@@ -204,8 +204,14 @@ shows no `spawn moved` or `spawn blocked` warning. Other eggs are drawn with `ne
 the same way as above, and when carried on, no more than half a metre below or a quarter metre above where they were
 heading), so nobody is drawn, or shot at, inside a wall or a floor.
 
-**Alone in a public match (December 2026):** the line under the clock (`#netline`) says nobody else is here yet and how to
-play bots instead (open the menu, leave, pick Practice vs bots). Text only: the match keeps running and others can still join.
+**Alone in a public match (December 2026):** after 2 seconds with nobody else in the room (`FILL_WAIT`, `fillTick`), bots join: three in
+the small arena, five in a full one, or enough to fill both teams in Capture the flag. They exist only in this browser, and
+the match, its clock and its room carry on as before. While `filling` is set, hits, deaths and flags are settled here, as in
+practice. **Nothing about the bots may be written to the room**: the score sent is the one from before they came, no crack or
+flag event goes out, and time against them doesn't count towards a rated match. The first real player calls `fillEnd`: the bots
+go and the real score comes back, a flag this player held from before the bots goes home, and if the results of a match against
+bots are up the next match starts at once. Left alone again, the bots return. No bots while the database hasn't answered for 5
+seconds (`Net.heard`): a stalled connection sees nobody either, but isn't alone. The line under the clock (`#netline`) says who you are playing.
 
 **Capture the flag** (the menu's mode switch, `gmode`; Quick match, Play in room and Practice all start the mode
 picked): two teams, Red and Blue, a flag each. Touch the other team's flag to pick it up and carry it to your own

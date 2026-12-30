@@ -22,6 +22,9 @@ const ROOM = {
   players: () => 1 + [...__ph.Net.others.keys()].filter(k => __ph.Net.live(k)).length,
 };
 
+const FILL = 'alone in Quick match you play bots while the lobby stays open, and a real player brings the lobby back';
+const node = a => ({ ...(a.db.at('rooms') && Object.values(a.db.at('rooms')).map(r => r.players && r.players[a.uid]).find(Boolean)) }), bots = t => t.eval(() => [...__ph.ents.values()].filter(e => e.bot).length);
+
 export default {
   ready: () => window.__ph && __ph.MAP,
   start: t => t.press('#pracHide'),
@@ -102,6 +105,20 @@ export default {
       const first = await next(); t.check(first === 15 || first === 14, `the first ping comes in ${first}, says the screen`); await ping(); near(await ping(), 15, 'from the first ping to the second'); await t.eval(() => { const g = __ph.G; g.rs.t0 -= 88000; g.pingTimes = g.pingTimes.map(x => x - 88000); }); await ping(); near(await ping(), 10, 'between two pings in the last minute');
       await t.run(4000); const a = await next(); await t.key('Escape'); await t.run(8000); await t.press('#resume'); await t.run(50); t.check(Math.abs(await next() - a) <= 1, `the next ping was ${a} s away before a pause and ${await next()} s after it`); near(await ping() + 4, 10, 'between two pings with a pause of eight seconds, without the pause');
     },
+    [FILL]: { spec: { online: {
+      join: async (t, room, seat, both) => {
+        await t.press('#quick'); await both(15000, () => t.eval(() => __ph.G.mode !== 'menu' && !document.querySelector('#hud').hidden)); if (seat) return;
+        t.need(await both(8000, async () => await bots(t) > 0), 'alone in the lobby, no bots came'); t.same(await t.eval(() => [__ph.G.rs.ph, __ph.G.role]), ['hide', 'prop'], 'the round and your side'); t.check(/bots/.test(await t.text('#phaseName')), 'the screen does not say that these are bots');
+        const n0 = node(t); t.same(JSON.parse(n0.rs).ph, 'lobby', 'what the others see of the room'); await both(5000); const n1 = node(t); t.check(n1.ts > n0.ts, 'the room looks empty while you play bots'); t.same({ ...n1, ts: 0 }, { ...n0, ts: 0 }, 'something of the bot round was written to the room');
+        await t.page.keyboard.press('Escape'); await both(300); t.check(await t.eval(() => __ph.G.paused), 'Escape did not pause the bot round'); const p0 = node(t).ts; await both(4500); t.check(node(t).ts > p0 + 1500, 'the room looks empty while the bot round is paused'); await t.press('#resume');
+        // the round ends, and the other side comes next
+        await t.eval(() => { __ph.setRS({ ...__ph.G.rs, ph: 'hunt', t0: Date.now() - 1e6, dur: 1 }); }); t.need(await both(4000, () => t.eval(() => !document.querySelector('#end').hidden)), 'the bot round has no end'); await t.press('#again'); t.need(await both(4000, () => t.eval(() => __ph.G.role === 'hunter' && __ph.G.rs.ph === 'hide')), 'Play again did not put you on the other side');
+      }, players: () => __ph.G.mode === 'online' ? __ph.ents.size : 1, then: async (a, b, both) => {
+        const see = t => t.eval(() => [__ph.G.mode, __ph.G.rs && __ph.G.rs.ph, [...__ph.ents.values()].filter(e => e.bot).length, __ph.me.id === __ph.Net.uid, document.querySelector('#lobby').hidden]);
+        await both(1500); for (const t of [a, b]) t.same(await see(t), ['online', 'lobby', 0, true, false], 'the lobby once two are in');
+        await a.press('#lobbyReady'); await b.press('#lobbyReady'); a.need(await both(9000, async () => await a.eval(() => __ph.G.rs.ph) === 'hide' && await b.eval(() => __ph.G.rs.ph) === 'hide'), 'both were ready but no match started'); a.same([await a.eval(() => __ph.G.role), await b.eval(() => __ph.G.role)].sort(), ['hunter', 'prop'], 'the two roles');
+        await b.eval(() => __ph.toMenu()); a.need(await both(25000, async () => await bots(a) > 0), 'left alone again, no bots came'); a.same(JSON.parse(node(a).rs).ph, 'lobby', 'the room once alone again');
+      } } }, test: onlineTest },
     [MATCH]: { spec: { online: { ...ROOM, then: async (a, b, both) => {
       const ph = p => async () => (await a.eval(() => __ph.G.rs.ph)) === p && (await b.eval(() => __ph.G.rs.ph)) === p, soon = () => a.eval(() => { __ph.setRS({ ...__ph.G.rs, dur: 100 }); }), title = t => t.text('#endTitle'), sum = {}, turns = [];
       await a.press('#setRounds [data-v="3"]'); a.need(await both(3000, () => b.eval(() => document.querySelector('#setRounds [data-v="3"]').getAttribute('aria-pressed') === 'true')), 'the second player does not see the rounds the host picked'); await a.press('#lobbyReady'); await b.press('#lobbyReady');
@@ -126,6 +143,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'a paused bot round leaves the lobby looking empty', find: 'if(!Net.refs||!document.hidden&&!(G.fill&&G.paused))return;', put: 'if(!document.hidden||!Net.refs)return;', test: FILL },
     { name: 'time goes by during a pause', find: 'const d=now()-pausedAt;G.rs.t0+=d;G.pingTimes', put: 'const d=0;G.rs.t0+=d;G.pingTimes', test: 'a pause costs no time' },
     { name: 'hits do no damage', find: 'hf[u]=Math.min(1,(hf[u]||0)+d*DMG/maxHpOf(u,rs));', put: '', test: 'shots find a prop by its health, and finding all of them wins' },
     { name: 'props run any way at all', find: 'const g=fleeSpot(e);', put: 'const g=planHide(e,e.pos,22);', test: 'a prop that is hit runs away from the hunter, not past' },
@@ -133,7 +151,7 @@ export default {
     { name: 'the rifle never runs dry', find: 'G.ammo--;', put: '', test: 'twenty-five shots, then a reload' },
     { name: 'the hunt never ends', find: "else if(t>=rs.t0+rs.dur)endRound(rs,'props');", put: '', test: 'props that last the time win' },
     { name: 'the hunters miss everything', find: 'function botShot(', put: 'function botShot(){}function botShotOld(', test: 'a hunter shoots a prop that runs about in front of it' },
-    { name: 'the bots are always the same', find: 'const D=DIFF[G.diff],set={map:G.pracMap', put: 'const D=DIFF[2],set={map:G.pracMap', test: PICKED },
+    { name: 'the bots are always the same', find: 'const D=DIFF[G.diff],set={map:M', put: 'const D=DIFF[2],set={map:M', test: PICKED },
     { name: 'the map picked is forgotten', find: "store.set('pmap',G.pracMap);", put: '', test: PICKED },
     { name: 'a disguise can be changed at once', find: 'setForm(me,T.t);G.tfCd=TF_CD;', put: 'setForm(me,T.t);', test: LOOK },
     { name: 'a disguise turns with the view', find: 'else if(!G.lock){const want', put: 'else{const want', test: LOOK },
