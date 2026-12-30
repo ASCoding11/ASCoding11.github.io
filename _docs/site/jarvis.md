@@ -29,7 +29,8 @@ a different recording, and 58 through a microphone across a real room. So don't 
 **Test me** (in the voice panel) has them say 20 short lines and sets how strict to be from their own voice. After that, the most similar
 of 60 other people got 0.8 in 100 whole sentences through instead of 8.7, and the owner still 99.9. Of single words, 0.6
 in 100 got through instead of 4.9, but the owner has to repeat nearly half of them.
-Someone else can try to get past too. Nothing of their voice is kept. All of it stays in the browser, like the voiceprint.
+Someone else can try to get past too (10 lines). From their scores it works out how often they'd really get past, gets stricter until it's
+under 1 in 100 whole sentences, and says so if it can't promise that. Nothing of their voice is kept. All of it stays in the browser, like the voiceprint.
 
 `where.js` can hold a link to a copy of Jarvis on claude.ai where visitors use their own Claude account (`sharedAt`). It's empty until
 that copy has been shared, and until then the page doesn't mention it. This website can't offer Claude's sign-in itself: Anthropic doesn't
