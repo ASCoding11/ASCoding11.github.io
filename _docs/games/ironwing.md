@@ -221,7 +221,10 @@ nothing else, and lands itself on a runway given as `landOn`) and `drone`; bombe
 (the Kestrel), `raider`, `bomber`, `torpedo`, `dive`, and for the later missions `jet` (our Whistler), `ejet` (the
 enemy's Wraith) and `heron` (our twin-engined bomber); a jet does everything half as fast again. A fighter given
 `hunt` (a tag) goes for those aircraft first, `tough` scales how much of the AI's fire an escorted aircraft feels
-(so an escort lasts minutes, not seconds), and `quit` (a direction) makes a fighter break off and leave. Ships are
+(so an escort lasts minutes, not seconds), and `quit` (a direction) makes a fighter break off and leave. Fighters keep
+out of the hills: ten times a second each looks ten seconds ahead (`clearHills`, `HILL` metres to spare) and climbs in
+time, and one who sees a slope too late scrapes over it at `SKIM` metres (`skim`) instead of going inside. A hill never
+kills them, and far from an island nothing about their flying changes. Bombers and torpedo planes do not use it. Ships are
 `carrier`, `destroyer`, `cruiser` and the fleet `tanker`, whose cargo burns on the water long after she is gone.
 Ships steer routes or zigzag, ride the same wave function the sea draws (`W.waveAt` and `iwWave` in `js/ocean.js`
 must stay identical), and fire light AA (tracers) and heavy flak (timed bursts). Ground targets (hangars, fuel
@@ -581,7 +584,8 @@ how hard the missions are: a scripted pilot who sees late, aims badly and obeys 
 times; what he wins on Regular stands with `IW.TUNING.diff`), `node e63334287a3deaa3/ironwing/tests/parked.js`
 (every mission on all three difficulties with nothing pressed, also from every checkpoint, from the air as after a
 failure, circling over the two without firing, and the daily sorties of nine days: none may win itself; run it after
-any change to raids, guns or wingmen) and `node e63334287a3deaa3/ironwing/tests/locker.mjs` (needs Playwright; it
+any change to raids, guns or wingmen), `node e63334287a3deaa3/ironwing/tests/bots.js` (fighters and hills: a slope, a
+wall and a wingman joining you on the runway) and `node e63334287a3deaa3/ironwing/tests/locker.mjs` (needs Playwright; it
 serves the repo itself, checks every look on both aircraft, and fails if those two disagree).
 
 **Test hooks:** `?test` exposes `window.__IW__` (`start(id, cp)`, `pauseLoop(on)`, `step(n)`, `render`,
