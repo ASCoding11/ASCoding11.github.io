@@ -58,7 +58,7 @@
   box.id = 'acct';
   bar.appendChild(box);
 
-  var user = null, ready = null, auth = null, menuOpen = false, msgTimer = 0, listeners = [];
+  var user = null, guest = null, signing = 0, ready = null, auth = null, menuOpen = false, msgTimer = 0, listeners = [];
 
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function firstName(u) { return ((u.displayName || u.email || 'Account').split(/[\s@]/)[0]) || 'Account'; }
@@ -117,7 +117,8 @@
         auth = app.auth();
         return new Promise(function (res) {
           auth.onAuthStateChanged(function (u) {
-            // Anonymous game sessions don't count as being signed in.
+            // Anonymous game sessions don't count as being signed in. The last one is kept while signing in, for bringHours().
+            if (u && u.isAnonymous) guest = u; else if (!signing) guest = null;
             var next = u && !u.isAnonymous ? u : null;
             var changed = (next && next.uid) !== (user && user.uid);
             user = next;
@@ -168,11 +169,55 @@
     }).catch(function () {});
   }
 
+  // The games play as a guest account (an anonymous sign-in) until someone signs in with Google, and their hours and bests on
+  // the Leaderboards stay with it. The guest is gone from this browser once the Google account is in, so right then its entry
+  // is marked as belonging to the Google one, as the guest (only the guest may write it). The next publish by stats.js (the
+  // next game opened, or the home or Back Room page) adds it to the Google entry, once. The same as link() in stats.js, which
+  // needs party.js and the database SDK; most pages have neither. On a page that does both, the second one finds it done.
+  var BOARD = 'https://rumblekarts-default-rtdb.firebaseio.com/rooms/lb-all/players/';
+  function bringHours(old, u) {
+    if (!old || !u || old.uid === u.uid || !links()) return Promise.resolve();
+    return old.getIdToken().then(function (token) {
+      var url = BOARD + old.uid + '.json?auth=' + encodeURIComponent(token);
+      return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+        if (!v || !v.g || (v.to && v.to !== u.uid)) return;        // nothing there, or another account has it already
+        // The note first, and only a note that was kept: an entry marked without one would never be added. (Marking it failed?
+        // Then stats.js finds it unmarked and drops the note. If that happens while the request is on its way, note it again.)
+        if (!noteLink(old.uid, u.uid) || v.to) return;
+        return fetch(url, { method: 'PATCH', keepalive: true, body: JSON.stringify({ to: u.uid, ts: { '.sv': 'timestamp' } }) })
+          .then(function (r) { if (r.ok) noteLink(old.uid, u.uid); });
+      });
+    }).catch(function () {});
+  }
+  // The record of stats.js, where the note of what to add goes. null when it can't be read, or an older one is still to be
+  // moved over: those are left alone, and the guest's entry stays as it is, on the board under its own name.
+  function links() {
+    var raw = store('lbs:v2'), o = null;
+    try { o = raw ? JSON.parse(raw) : store('lbs:v1') ? null : {}; } catch (e) {}
+    return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+  }
+  function noteLink(from, to) {
+    var o = links();
+    if (!o) return false;
+    if (o.lkd && o.lkd[from] === to) return true;         // added already
+    if (!o.lk || typeof o.lk !== 'object') o.lk = {};
+    o.lk[from] = to;
+    store('lbs:v2', JSON.stringify(o));
+    o = links();
+    return !!(o && o.lk && o.lk[from] === to);            // false: this device is out of storage
+  }
+
   function signIn() {
     var p = new firebase.auth.GoogleAuthProvider();
     p.setCustomParameters({ prompt: 'select_account' });
     var b = box.querySelector('[data-a="in"]'); if (b) b.disabled = true;
-    return auth.signInWithPopup(p).then(function (r) { return r.user; }, function (e) {
+    signing++;
+    return auth.signInWithPopup(p).then(function (r) {
+      var g = guest; signing--; guest = null;
+      // Whoever asked may leave the page next (to pay, say), so give the hours a moment first. Never more than that.
+      return Promise.race([bringHours(g, r.user), new Promise(function (go) { setTimeout(go, 1500); })]).then(function () { return r.user; });
+    }, function (e) {
+      signing--;
       var c = (e && e.code) || '';
       if (b) b.disabled = false;
       if (/popup-closed-by-user|cancelled-popup-request/.test(c)) return;

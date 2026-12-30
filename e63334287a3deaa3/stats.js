@@ -867,10 +867,9 @@
       .then(function (r) { app2.delete().catch(function () {}); return r; }, function (e) { app2.delete().catch(function () {}); throw e; });
   }
   var anyTarget = false;     // tests only (no Google account in a test browser): let an anonymous account be the target
-  function link(old, P, G) {
-    if (!old || !okUid(old.uid) || old.isAnonymous !== true || !P || !P.boot) return Promise.resolve('skip');
-    var X = old.uid, t0 = Date.now();
-    // party.js follows the sign-in a moment later (on the phone page in the home page's frame, through saved storage).
+  // party.js follows the sign-in a moment later (on the phone page in the home page's frame, through saved storage).
+  function whenGoogle(P, G, X) {
+    var t0 = Date.now();
     function ready() {
       return P.boot().then(function (b) {
         var cu = null; try { cu = b.app.auth().currentUser; } catch (e) { cu = null; }
@@ -879,7 +878,18 @@
         return new Promise(function (r) { setTimeout(r, 500); }).then(ready);
       });
     }
-    return ready().then(function (b) {
+    return ready();
+  }
+  // A guest account marked by account.js when someone signed in on a page without party.js: merge it now (hub pages).
+  function toMerge(G) { var lk = load().lk; return Object.keys(lk).some(function (k) { return lk[k] === G; }); }
+  function mergeLinks(P, G) {
+    if (!P || !P.boot || !okUid(G) || !toMerge(G)) return Promise.resolve('none');
+    return whenGoogle(P, G).then(getConn).then(function (c) { return run(c, true); });
+  }
+  function link(old, P, G) {
+    if (!old || !okUid(old.uid) || old.isAnonymous !== true || !P || !P.boot) return Promise.resolve('skip');
+    var X = old.uid;
+    return whenGoogle(P, G, X).then(function (b) {
       var gu = b.app.auth().currentUser.uid;
       return b.db.ref(PATH + '/' + X).once('value').then(function (s) {
         var xv = s.val();
@@ -1174,7 +1184,7 @@
 
   // ---------------- API ----------------
   if (LIB) {
-    window.BackRoomStatsLib = { link: link, apply: apply, PATH: PATH, seasons: SEASON };
+    window.BackRoomStatsLib = { link: link, mergeLinks: mergeLinks, apply: apply, PATH: PATH, seasons: SEASON };
   } else {
     var bump = function (k, v, how) {
       if (!okKey(k) || k === 's' || k === 'elo') return;
