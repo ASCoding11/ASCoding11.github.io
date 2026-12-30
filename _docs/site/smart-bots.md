@@ -25,7 +25,7 @@ Mark each line when it is merged.
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
    Rascals (done, #2034; see below), Curb Club (done; see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (done, #2304; see below).
 6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash (done; see below), Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
-   Hunt (done, #2313; see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig (studied, left alone: see below), Grand Burglary (fix tested, waiting on Nico's #980 and #1191: see below).
+   Hunt (done, #2313; see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig (studied, left alone: see below), Grand Burglary (done, #1191; see below).
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
@@ -275,16 +275,14 @@ looks ten seconds ahead and climbs in time, and one who sees a slope too late sc
 25%), and the four missions with no island fly exactly as they did. An earlier, bigger rewrite of the pilots was dropped: it made the fights harder and
 took more of your wingmen. The `homing` check in `tests/play.js` fails now and then on the old game too (28 of 100 matched starts on both).
 
-**Grand Burglary** (30 December 2026, tested, not in the game yet): Nico's open pull requests #980 and #1191 replace the
-whole game, so the new guards were studied on a copy of #1191 (3d6990c66), not on today's version. When guards lost the
-player they all walked to the same spot, then picked cover without checking what the others had picked: in 41% of
-moments two were looking in the same place (3 guards, 12 places). With a small fix in `search()` in `js/ai.js` one goes
-to where you were last seen and the others each take a place of their own: 0%, 54 different places searched instead of
-41, and all 36 still gave up. The first try missed one limit by one guard (35 of 36); the one tweak allowed passed.
-`smoke.js` passes and `fights-check.js` matches the original (its `cheap` timing check failed on both).
-`mission-fights.js` was run for `slow-tail` only, too few fights to say if it changes the difficulty, and the police
-weren't tested. The patch is in a [comment on #1191](https://github.com/ASCoding11/ASCoding11.github.io/pull/1191#issuecomment-8217239076) for Nico's side
-to take. If it isn't in the game once those pull requests are on `main`, apply it then and run the checks again.
+**Grand Burglary** (30 December 2026, in the game through Nico's #1191; the game itself is still an admin-only preview):
+when guards lost the player they all walked to the same spot, then picked cover without checking what the others had
+picked, so in 41% of moments two were looking in the same place (3 guards, 12 places). Our fix in `search()` in
+`js/ai.js` sent one to where you were last seen and the others each to a place of their own. Nico's side took it with one
+change (8b6d6e579): the nearest guard takes the last-seen spot, or another if he never gets there. Measured again on
+`main`: 0% sharing, the last-seen spot reached in 12 of 12, 62 different places searched instead of 41, all 36 guards
+still gave up, and `smoke.js` passes. In Nico's own runs hiding got slightly harder (found in 35 of 48 tries, was 32).
+The police don't use this code. The mission fights weren't run again on `main`.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and
