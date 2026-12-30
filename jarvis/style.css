@@ -1,52 +1,50 @@
-/* Bodoni for titles and for what Jarvis says; Jost for everything small, where numbers have to be easy to read. */
-@font-face { font-family: Bodoni; src: url(vendor/fonts/bodoni-moda-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
-@font-face { font-family: Jost; src: url(vendor/fonts/jost-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
-@font-face { font-family: Jost; src: url(vendor/fonts/jost-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
-:root { --edge: #0a2352; --ink: #b9d3ff; --chalk: #f8fbff; --live: #ff9a4a; --shut: #9db2d6; } /* a blueprint: deep blue paper, white lines, orange for what's live */
+/* One typeface, Mona Sans: light and wide for titles and for what Jarvis says, plain for everything small. */
+@font-face { font-family: Mona; src: url(vendor/fonts/mona-sans.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; }
+:root { --edge: #04102b; --deep: #030b1f; --ink: #a3c0ea; --chalk: #f2f8ff; --live: #ffb85c; --shut: #7f9bc8; --hair: #a3c0ea40; --ice: #8fd0ff; } /* a blueprint at night: deep blue, hairlines, and amber only for what's live */
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html, body { height: 100%; overflow: hidden; background: var(--edge); color: var(--chalk); font: 17px/1.45 Jost, sans-serif; font-variant-numeric: tabular-nums; }
-h1, h2, #phrase, #reply, #confirm-text { font-family: Bodoni, Didot, serif; font-weight: 500; font-variant-numeric: lining-nums; }
+html, body { height: 100%; overflow: hidden; background: var(--edge); color: var(--chalk); font: 400 15px/1.5 Mona, 'Helvetica Neue', sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, #phrase, #reply, #confirm-text { font-weight: 300; font-stretch: 125%; letter-spacing: -.012em; }
 #bench, #notes { position: fixed; inset: 0; width: 100%; height: 100%; }
 #bench { outline: none; cursor: grab; } #bench:active { cursor: grabbing; }
-#notes { pointer-events: none; font: 15px Jost, sans-serif; }
-#notes text { fill: var(--chalk); paint-order: stroke; stroke: var(--edge); stroke-width: 4px; stroke-linejoin: round; }
-#notes path { fill: none; stroke: var(--ink); stroke-width: 1.2; } #notes circle { fill: var(--ink); }
+#notes { pointer-events: none; font: 400 13px Mona, sans-serif; }
+#notes text { fill: var(--chalk); paint-order: stroke; stroke: var(--edge); stroke-width: 3px; stroke-linejoin: round; }
+#notes path { fill: none; stroke: var(--ink); stroke-width: .8; } #notes circle { fill: var(--chalk); }
 #notes .dim text { fill: var(--live); } #notes .dim path { stroke: var(--live); }
 
 header { position: fixed; left: 32px; top: 26px; pointer-events: none; }
-h1 { font-size: 32px; line-height: 1.2; } #total { color: var(--ink); margin-top: 2px; }
+h1 { font-size: 22px; line-height: 1.25; } #total { color: var(--ink); font-size: 13.5px; margin-top: 3px; }
 
-#parts { position: fixed; right: 20px; top: 24px; width: 250px; max-height: calc(100vh - 230px); overflow: auto; scrollbar-width: thin; border: 1px solid #b9d3ff66; }
+#parts { position: fixed; right: 28px; top: 28px; width: 224px; max-height: calc(100vh - 230px); overflow: auto; scrollbar-width: none; }
 #parts ul { list-style: none; padding: 0; }
-#parts button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; width: 100%; gap: 0 12px; padding: 5px 12px; cursor: pointer; font-size: 16px; border-left: 4px solid var(--swatch); background: #0a2352cc; }
-#parts li + li { border-top: 1px solid #b9d3ff33; } #parts small { color: var(--ink); font-size: 15px; }
-#parts button:hover, #parts button.on { background: #15397c; } #parts button.off { opacity: .45; }
+#parts button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 7px 1fr auto; align-items: center; width: 100%; gap: 0 11px; padding: 6px 0; cursor: pointer; font-size: 13.5px; }
+#parts button::before { content: ''; width: 7px; height: 7px; background: var(--swatch); }
+#parts li + li { border-top: 1px solid #a3c0ea24; } #parts small { color: var(--ink); font-size: 13px; }
+#parts button:hover, #parts button.on { color: var(--ice); } #parts button.off { opacity: .4; }
 
-#empty { position: fixed; left: 32px; top: 24vh; max-width: 460px; }
-#empty { text-shadow: 0 0 14px var(--edge), 0 1px 3px var(--edge); }
-#empty h2 { font-size: clamp(32px, 4.7vw, 58px); line-height: 1.08; margin-bottom: 22px; }
+#empty { position: fixed; left: 32px; top: 24vh; max-width: 460px; text-shadow: 0 0 16px var(--edge); }
+#empty h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 250; line-height: 1.12; letter-spacing: -.025em; margin-bottom: 26px; }
 #ideas { list-style: none; padding: 0; }
-#ideas button { all: unset; cursor: pointer; padding: 7px 0; font-size: 18px; color: var(--ink); border-bottom: 1px dashed #b9d3ff66; margin-bottom: 6px; }
-#ideas button:hover { color: var(--chalk); border-color: var(--chalk); }
+#ideas button { all: unset; cursor: pointer; padding: 8px 0; color: var(--ink); }
+#ideas button:hover { color: var(--chalk); }
 
-footer { position: fixed; left: 24px; right: 24px; bottom: 20px; display: flex; align-items: flex-end; gap: 16px; pointer-events: none; }
+footer { position: fixed; left: 24px; right: 28px; bottom: 20px; display: flex; align-items: flex-end; gap: 18px; pointer-events: none; }
 footer > * { pointer-events: auto; }
-#dial { width: 150px; height: 150px; margin: -8px -4px -12px -10px; flex: none; cursor: pointer; transform-origin: 0 100%; transition: transform .5s cubic-bezier(.2, .9, .3, 1.2), margin .5s; }
-@media (min-width: 1001px) and (min-height: 600px) { #dial.talking { transform: scale(1.4); margin-right: 56px; } }
+#dial { width: 132px; height: 132px; margin: -8px -4px -10px -8px; flex: none; cursor: pointer; transform-origin: 0 100%; transition: transform .6s cubic-bezier(.2, .8, .2, 1), margin .6s cubic-bezier(.2, .8, .2, 1); }
+@media (min-width: 1001px) and (min-height: 600px) { #dial.talking { transform: scale(1.45); margin-right: 54px; } }
 @media (prefers-reduced-motion: reduce) { #dial { transition: none; } }
-#talk { min-width: 0; flex: 1; max-width: 760px; padding-bottom: 6px; text-shadow: 0 1px 8px var(--edge), 0 0 2px var(--edge); }
-#reply { font-size: 25px; line-height: 1.25; } #heard { color: var(--ink); min-height: 1.45em; }
-#mine { font: 500 16px Jost, sans-serif; padding: 7px 14px; margin: 8px 0 12px; cursor: pointer; border: 1.5px solid var(--live); background: none; color: var(--chalk); } #mine:hover { background: var(--live); color: #21170c; }
-#type { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; } #state { white-space: nowrap; font-weight: 500; }
-#words { flex: 1; min-width: 60px; max-width: 420px; background: #0a2352b3; border: 0; border-bottom: 2px solid #b9d3ff73; color: var(--chalk); font: inherit; padding: 5px 9px; }
-#words::placeholder { color: #b4c6e8; } #words:focus { outline: none; border-color: var(--live); background: var(--edge); }
+#talk { min-width: 0; flex: 1; max-width: 640px; padding-bottom: 6px; text-shadow: 0 0 12px var(--edge), 0 0 3px var(--edge); }
+#reply { font-size: 20px; line-height: 1.35; margin-bottom: 3px; } #heard { color: var(--ink); min-height: 1.5em; font-size: 14px; }
+#mine { font: 500 14px Mona, sans-serif; padding: 8px 14px; margin: 8px 0 12px; cursor: pointer; border: 1px solid var(--live); background: none; color: var(--chalk); } #mine:hover { background: var(--live); color: var(--deep); }
+#type { display: flex; align-items: baseline; gap: 12px; margin-top: 5px; } #state { white-space: nowrap; font-size: 14px; }
+#words { flex: 1; min-width: 60px; max-width: 380px; background: none; border: 0; border-bottom: 1px solid var(--hair); color: var(--chalk); font: inherit; padding: 6px 0; }
+#words::placeholder { color: var(--shut); } #words:focus { outline: none; border-color: var(--ice); }
 
-#enroll, #confirm { position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%); width: min(680px, calc(100vw - 40px)); background: var(--edge); padding: 34px 38px; border: 2px solid var(--ink); }
-#enroll-title { color: var(--ink); } #phrase { font-size: clamp(27px, 3.7vw, 40px); line-height: 1.2; margin: 8px 0 18px; }
-#enroll-note { min-height: 1.5em; } progress { width: 100%; height: 6px; margin-top: 16px; accent-color: var(--live); }
-#enroll > button, #confirm button { font: 500 17px Jost, sans-serif; padding: 11px 20px; margin: 18px 10px 0 0; cursor: pointer; border: 2px solid var(--live); background: var(--live); color: #21170c; }
-#confirm { top: auto; bottom: 150px; transform: translateX(-50%); border-color: var(--live); padding: 24px 28px; } #confirm-text { font-size: 24px; overflow-wrap: anywhere; }
-#confirm #no { background: none; color: var(--chalk); }
-:focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
-@media (max-width: 760px) { #parts { display: none; } #dial { width: 96px; height: 96px; } #reply { font-size: 20px; } h1 { font-size: 27px; } header, #empty { left: 20px; } footer { left: 12px; right: 12px; } }
+#enroll, #confirm { position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%); width: min(640px, calc(100vw - 40px)); background: #04102bfa; padding: 32px 36px; border: 1px solid var(--hair); }
+#enroll-title { color: var(--ink); } #phrase { font-size: clamp(22px, 2.9vw, 32px); line-height: 1.28; margin: 10px 0 20px; }
+#enroll-note { min-height: 1.5em; color: var(--ink); } progress { appearance: none; width: 100%; height: 2px; margin-top: 18px; border: 0; background: var(--hair); } progress::-webkit-progress-bar { background: var(--hair); } progress::-webkit-progress-value { background: var(--ice); } progress::-moz-progress-bar { background: var(--ice); }
+#enroll > button, #confirm button { font: 500 14.5px Mona, sans-serif; padding: 11px 20px; margin: 20px 8px 0 0; cursor: pointer; border: 1px solid var(--chalk); background: var(--chalk); color: var(--deep); }
+#confirm { top: auto; bottom: 150px; transform: translateX(-50%); border-color: var(--live); padding: 24px 28px; } #confirm-text { font-size: 20px; overflow-wrap: anywhere; }
+#confirm #no { background: none; color: var(--chalk); border-color: var(--hair); }
+:focus-visible { outline: 1px solid var(--ice); outline-offset: 3px; }
+@media (max-width: 760px) { #parts { display: none; } #dial { width: 88px; height: 88px; } #reply { font-size: 17px; } h1 { font-size: 20px; } header, #empty { left: 20px; } footer { left: 12px; right: 12px; gap: 12px; } }

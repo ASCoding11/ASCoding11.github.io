@@ -3,6 +3,10 @@ import { $, COMMANDS, STATES, UNSURE, addPart, bench, command as look, list, loa
 import { alike, misheardWake, normalize, parse, wake } from './grammar.js';
 import { Scene, slug } from './scene.js';
 import { Actions, PROMPT, Trouble, ask, isDesign } from './claude.js';
+import { flow } from './flow.js';
+import { rough, wanted, write } from './prompt.js';
+import { Rooms } from './rooms.js';
+import { Sheet, asPaste } from './sheet.js';
 import { alone, designs, readyMade } from './alone.js';
 import { simple } from './simple.js';
 import { Store, here } from './store.js';
@@ -11,22 +15,22 @@ import { Mouth } from './talk.js';
 import { DOUBT_LASTS, KEEN, PHRASES, STOP, decide } from './voice/voicelock.js';
 
 const PATIENCE = 4000, STAY_AWAKE = 45000, MOST_TURNS = 6, inClaude = !!window.claude, claude = window.claude ?? alone;
-const scene = new Scene(), store = new Store(claude), ears = new Ears(claude), mouth = new Mouth(claude, () => ears.listening);
+const scene = new Scene(), store = new Store(claude), rooms = new Rooms(claude), ears = new Ears(claude), mouth = new Mouth(claude, () => ears.listening);
 const sampling = Promise.resolve(claude?.use('sample')).catch(() => null), saving = Promise.resolve(claude?.use('downloads')).catch(() => null);
 const models = !inClaude ? {} : fetch(new URL('./models.json', import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-let awakeUntil = 0, job = null, enrolling = false, doubt = null, maybe = null, jobs = [], history = [], sent = 0, partErrors = {};
+let awakeUntil = 0, job = null, enrolling = false, doubt = null, maybe = null, jobs = [], history = [], sent = 0, partErrors = {}, greeted = false, hello = '', guest = false; // guest: the last to speak may not be you, since anyone is allowed to
 const unbuilt = new Set(), sleep = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
 
 // ---------- on the screen ----------
 Object.assign(STATES, { off: 'Click the dial to talk', enrolling: 'Listening to you' });
-ui.built = (n, id, error) => { unbuilt.delete(n); if (error && scene.parts.some((p) => p.id === id)) partErrors[id] = error; };
+ui.built = (n, id, error) => { unbuilt.delete(n); if (!error) flow.land(id); else if (scene.parts.some((p) => p.id === id)) partErrors[id] = error; };
 function rest() {
   if (!enrolling) ui.progress = null;
   const mode = enrolling ? 'enrolling' : job ? 'working' : !ears.listening ? 'off' : performance.now() < awakeUntil ? 'awake' : 'asleep';
-  if (mode !== ui.mode) { ui.mode = mode; ui.busy = mode === 'working'; ui.hasMic = ears.available || mode !== 'off'; showState(); list(); }
+  if (mode !== ui.mode) { ui.mode = mode; ui.busy = mode === 'working' || flow.on; ui.hasMic = ears.available || mode !== 'off'; showState(); list(); }
 }
 const stayAwake = () => { awakeUntil = performance.now() + STAY_AWAKE; };
-function say(text) { forgetMaybe(); $('reply').textContent = text; mouth.say(text); }
+function say(text) { forgetMaybe(); $('reply').textContent = `${hello} ${text}`.trim(); hello = ''; mouth.say(text); }
 function showHeard(text, by) { $('heard').textContent = text; if (by) { const s = document.createElement('small'); s.textContent = by; $('heard').append(s); } }
 let keepSoon;
 function changed(fit) { load(scene, fit); keep(); }
@@ -37,7 +41,7 @@ addEventListener('pagehide', () => here.set('bench', scene.state()));
 // ---------- hearing ----------
 /** margin: how clearly it was you. Undefined when anyone may talk, null when the voice check couldn't tell. */
 async function heard(text, margin) {
-  const awake = performance.now() < awakeUntil || !!job, ignore = (why) => { if (!mouth.talking) { ui.shut = performance.now() + 1600; note(why, 1600); } };
+  const awake = performance.now() < awakeUntil || !!job || sheet.listening, ignore = (why) => { if (!mouth.talking) { ui.shut = performance.now() + 1600; note(why, 1600); } };
   if (margin === null) return ignore('Not sure whose voice, ignored');
   const before = doubt && performance.now() - doubt.at < DOUBT_LASTS * 1000 ? doubt.margin : null, who = margin === undefined ? 'you' : decide(margin, before);
   if (who === 'other') return ignore('Not your voice, ignored');
@@ -47,26 +51,33 @@ async function heard(text, margin) {
   if (!called) { const guess = misheardWake(text, scene); if (guess) [called, rest] = [true, guess]; }
   if (!awake && !called) return;
   if (who === 'unsure') {
+    sheet.wait(); // if you're in the middle of a prompt, it won't start writing before you've said that again
     if (mouth.talking && before === null) return; // most likely Jarvis's own voice
     stayAwake(); if (before === null) { doubt = { margin, at: performance.now() }; say('Say that again?'); } else { doubt = null; maybe = rest; $('reply').textContent = UNSURE; $('mine').hidden = false; }
     return;
   }
   doubt = null; if (margin >= KEEN) ears.remember();
-  stayAwake(); mouth.hush(); if (!rest) { forgetMaybe(); showHeard('Jarvis'); $('reply').textContent = ''; ui.level = 1; return; }
-  await command(rest);
+  stayAwake(); mouth.hush(); guest = margin === undefined; hello = greet(); if (hello) mouth.say(hello); if (!rest) { forgetMaybe(); showHeard('Jarvis'); $('reply').textContent = hello; hello = ''; ui.level = 1; return; }
+  await command(rest, 0, true);
 }
+/** Once a visit, the first time it knows your voice. */
+function greet() { if (greeted || guest) return ''; greeted = true; const name = here.get('name') || rooms.name; return name ? `Welcome, ${name}.` : 'Welcome back.'; }
 
 const forgetMaybe = () => { maybe = null; $('mine').hidden = true; };
 $('mine').onclick = () => { const text = maybe; if (text === null) return; ears.remember(2, true); if (text) command(text).then(rest); else { forgetMaybe(); $('reply').textContent = 'Yes?'; } }; // you said the last two tries were you
 
-/** One thing you said or typed. */
-async function command(text, depth = 0) {
+/** One thing you said or typed. spoken: you may have more to say. */
+async function command(text, depth = 0, spoken = false) {
+  if (!spoken && !depth) guest = false;
   if (ui.welcome) { welcome(false); here.set('met', true); look('spin', { on: false }); list(); }
   stayAwake(); forgetMaybe(); showHeard(text); $('reply').textContent = '';
-  const spoken = normalize(text).replace(/^(?:start |run |do |activate )/, ''), steps = depth ? null : Object.hasOwn(store.about.routines, spoken) && store.about.routines[spoken];
-  if (steps) { say(`${spoken[0].toUpperCase()}${spoken.slice(1)}.`); for (const s of steps) await command(s, 1); return; }
+  const routine = normalize(text).replace(/^(?:start |run |do |activate )/, ''), steps = depth ? null : Object.hasOwn(store.about.routines, routine) && store.about.routines[routine];
+  if (steps) { say(`${routine[0].toUpperCase()}${routine.slice(1)}.`); for (const s of steps) await command(s, 1); return; }
+  if (sheet.take(text, spoken)) return rooms.close(); if (!inClaude && wanted(text)) return borrow(text, asPaste(text));
+  const place = rooms.find(text), own = place && (await store.named(text)); if (place && !own) return visit(place); rooms.close(); if (own) return void (await act({ do: 'open_project', name: own })); // a project of yours comes before a place with the same name
+   const called = spokenName(text); if (called) { here.set('name', called); greeted = true; say(`Welcome, ${called}.`); return; }
   const actions = parse(text, scene);
-  if (!actions) jobs.push(text); else if (job && actions.some((a) => ['undo', 'redo', 'new', 'open_project', 'remove', 'recolor'].includes(a.do))) jobs.push(actions); // these would clash with what Claude is building: wait your turn
+  if (!actions && sheet.open) return sheet.change(text); if (!actions) jobs.push(text); else if (job && actions.some((a) => ['undo', 'redo', 'new', 'open_project', 'remove', 'recolor'].includes(a.do))) jobs.push(actions); // these would clash with what Claude is building: wait your turn
   else return perform(actions);
   work();
 }
@@ -74,7 +85,12 @@ async function perform(actions) {
   if (actions.some((a) => ['new', 'remove', 'recolor', 'open_project'].includes(a.do))) scene.checkpoint();
   for (const a of actions) try { await act(a); } catch (e) { say(e.message); }
 }
-function hush() { mouth.hush(); jobs = []; job?.abort(); look('spin', { on: false }); }
+const spokenName = (text) => normalize(text).match(/^(?:please )?(?:call me|my name is|my name's) ([\p{L}' -]{1,30})$/u)?.[1].replace(/(^|[ -])\p{L}/gu, (c) => c.toUpperCase());
+async function visit(place) {
+  if (place === 'leave') return rooms.close(); if (guest && rooms.mine) return say('I only open those for you. Turn the voice check back on, under “My voice”.');
+  sheet.close(); const says = await rooms.open(place); if (says) say(says);
+}
+function hush() { mouth.hush(); jobs = []; sheet.cancel(); job?.abort(); flow.end(false); look('spin', { on: false }); }
 
 // ---------- doing ----------
 async function act(a, fromClaude = false) {
@@ -98,6 +114,8 @@ async function act(a, fromClaude = false) {
     case 'mute': mute(a.on); break;
     case 'sleep': awakeUntil = 0; break;
     case 'stop': hush(); break;
+    case 'open': { const room = rooms.called(String(a.name ?? '')); if (!room) return `there is no place called ${a.name}`; await visit(room); break; }
+    case 'plan': break; // how many parts to expect: think() takes it
     default: return `there is no action called ${a.do}`;
   }
 }
@@ -114,54 +132,67 @@ function mute(on) { mouth.mute(on); $('mute').setAttribute('aria-pressed', on); 
 async function work() { // one request at a time
   while (!job && jobs.length) {
     const next = jobs.shift(), mine = (job = new AbortController()); rest();
-    try { await (Array.isArray(next) ? perform(next) : think(next, mine.signal)); if (mine.signal.aborted) say('Stopped.'); } catch (e) { if (!(e instanceof Trouble)) console.error(e); say(e instanceof Trouble ? e.message : 'Something went wrong with that. Try saying it another way.'); }
-    job = null; stayAwake(); rest();
+    try { await (typeof next === 'function' ? next(mine.signal) : Array.isArray(next) ? perform(next) : think(next, mine.signal)); if (mine.signal.aborted) say('Stopped.'); } catch (e) { if (!(e instanceof Trouble)) console.error(e); say(e instanceof Trouble ? e.message : 'Something went wrong with that. Try saying it another way.'); }
+    flow.end(false); job = null; stayAwake(); rest(); // it has ended already, unless something went wrong
   }
 }
+const sheet = new Sheet({ canAsk: inClaude, talking: () => ears.talking || !!ears.guess, say, run(task) { jobs.push(task); work(); }, needs: async () => { await store.ready(); return { sample: await sampling, names: await models, notes: store.about.memory.slice(-40) }; }, closed: list });
 function context(text) {
   const { memory, routines } = store.about, listed = (xs) => [...xs].join(', ') || 'none';
-  return `What you remember about the user:\n${memory.slice(-40).map((m) => `- ${m}`).join('\n') || '- nothing yet'}\nRoutines: ${listed(Object.keys(routines))}\nSaved projects: ${listed(store.names.values())}\nOn the bench now: ${JSON.stringify({ title: scene.title, parts: scene.parts })}\n\nThe user says: ${text}`;
+  return `What you remember about the user:\n${memory.slice(-40).map((m) => `- ${m}`).join('\n') || '- nothing yet'}\nRoutines: ${listed(Object.keys(routines))}\nSaved projects: ${listed(store.names.values())}\n${inClaude && rooms.all.length ? `Places you can open for them, with {"do":"open","name":"..."}: ${listed(rooms.all.map((r) => r.title))}\n` : ''}On the bench now: ${JSON.stringify({ title: scene.title, parts: scene.parts })}\n\nThe user says: ${text}`;
 }
 async function think(text, signal) {
   if (!inClaude) return manage(text, signal);
-  await store.ready(); scene.checkpoint(); partErrors = {}; let design = isDesign(text), repairs = 0, by; const said = [], turns = [{ role: 'user', content: context(text) }], sample = await sampling, names = await models;
+  await store.ready(); scene.checkpoint(); partErrors = {}; let design = isDesign(text), repairs = 0, by, fresh = true; const muddled = design && rough(text), said = [], sample = await sampling, names = await models, builder = here.get('builder', 'opus');
+  flow.begin(design ? 'design' : 'question', text, muddled ? [] : ['clear']); const clear = muddled ? await tidyUp(text, sample, names, signal) : null; if (signal.aborted) return;
+  const turns = [{ role: 'user', content: context(clear ? `${clear}\n(In their own words: “${text}”)` : text) }], who = () => { const n = design ? builder : 'sonnet'; return names[n] ? n[0].toUpperCase() + n.slice(1) : 'Claude'; };
   for (let turn = 0; turn < MOST_TURNS && !signal.aborted; turn++) {
-    const reply = [], results = []; let built = false, handOver = false; const slow = setTimeout(() => say('Give me a moment to work that out.'), PATIENCE);
+    const reply = [], results = []; let built = false, handOver = false; if (fresh) flow.to('think', `${who()} is thinking`); const slow = setTimeout(() => say('Give me a moment to work that out.'), PATIENCE);
     try {
-      for await (const a of ask(sample, { messages: [...history.slice(-12), ...turns], design, builder: here.get('builder', 'opus'), names, signal })) {
+      for await (const a of ask(sample, { messages: [...history.slice(-12), ...turns], design, builder, names, signal })) {
         if (signal.aborted) return; clearTimeout(slow);
         if (a.do === 'by') { by = a.who ? `${design ? 'Designed' : 'Answered'} by ${a.who[0].toUpperCase()}${a.who.slice(1)}` : names.opus ? 'Another Claude model answered' : ''; continue; }
-        if (a.do === 'design' && !design) { design = handOver = true; break; } // the quick model says this needs the strong one
+        if (a.do === 'design' && !design) { design = handOver = true; flow.begin('design', '', ['clear']); break; } // the quick model says this needs the strong one
+        if (fresh) { fresh = false; flow.to('draw', `${who()} is ${design ? 'designing it' : 'answering'}`); } if (a.do === 'plan') { flow.expect(Number(a.parts)); continue; }
         reply.push(JSON.stringify(a)); if (a.do === 'say' && typeof a.text === 'string') said.push(a.text); built ||= a.do === 'part';
         try { const got = await act(a, true); if (got) results.push(got); } catch (e) { results.push(`${a.do} failed: ${e.message}`); }
       }
     } finally { clearTimeout(slow); }
     if (handOver) continue;
     if (built) {
-      for (let i = 0; i < 600 && unbuilt.size && !signal.aborted; i++) await sleep(50); unbuilt.clear(); // 30 seconds at most
-      if (Object.keys(partErrors).length && repairs++ < 2) { results.push(`These parts could not be built. Send each one again, corrected, with no other text: ${JSON.stringify(partErrors)}`); partErrors = {}; }
+      for (let i = 0; i < 600 && unbuilt.size && !signal.aborted; i++) await sleep(50); unbuilt.clear(); flow.to('check', 'Checking that everything fits together'); // 30 seconds at most
+      if (Object.keys(partErrors).length && repairs++ < 2) { flow.to('check', 'Fixing a part that didn’t work'); results.push(`These parts could not be built. Send each one again, corrected, with no other text: ${JSON.stringify(partErrors)}`); partErrors = {}; }
     }
     if (!results.length) break;
     turns.push({ role: 'assistant', content: reply.join('\n') || '{}' }, { role: 'user', content: results.join('\n') });
   }
-  if (signal.aborted) return;
+  if (signal.aborted) return; flow.end();
   history = [...history, { role: 'user', content: text }, { role: 'assistant', content: JSON.stringify({ do: 'say', text: said.join(' ').slice(0, 500) || 'Done.' }) }].slice(-12); if (by) showHeard($('heard').firstChild?.textContent || text, by);
   const broken = scene.parts.filter((p) => partErrors[p.id]).map((p) => p.name); if (broken.length) say(`I couldn't make ${broken.slice(0, 3).join(' or ')} work. Try describing it differently.`);
 }
 
 // ---------- without Claude ----------
+/** Has a long or muddled request put clearly first. If that fails, your own words will do. */
+async function tidyUp(text, sample, names, signal) {
+  flow.to('clear', 'Making your words into a clear prompt');
+  try { const { text: clear } = await write(sample, { speech: text, use: 'bench', names, signal, onText: (t) => { flow.tidy(`${t} `); flow.part(1 - Math.exp((-1.6 * t.length) / text.length), '', true); } }); if (!signal.aborted) showHeard(clear); return clear; } catch (e) { console.warn(e); return null; }
+}
+
 /** A single shape, or a ready-made design. For anything else, help with asking Claude in another tab. */
 async function manage(text, signal) {
   await ready(); const one = simple(text, Math.max(0, ...[...bench.values()].map((i) => i.info.max[2])), scene.parts.map((p) => p.name));
   if (one) { scene.checkpoint(); say(one.says); if (!one.add) await act({ do: 'new', title: one.title }); await act({ do: 'part', ...one.part }); return; }
   const saved = await store.named(text); if (saved) return void await act({ do: 'open_project', name: saved });
   const d = await readyMade(text); if (!d) { say('That one needs Claude. Take my question over, and bring back its answer.'); borrow(text); return; }
-  scene.checkpoint(); say(d.says); await act({ do: 'new', title: d.title }); for (const p of d.parts) { if (signal.aborted) return; await act({ do: 'part', ...p }); await sleep(90); }
+  scene.checkpoint(); say(d.says); await act({ do: 'new', title: d.title }); flow.begin('ready', text); flow.expect(d.parts.length); flow.to('draw', 'I have a design for that'); for (const p of d.parts) { if (signal.aborted) return; await act({ do: 'part', ...p }); await sleep(90); }
+  for (let i = 0; i < 600 && unbuilt.size && !signal.aborted; i++) await sleep(50); flow.end();
 }
-function borrow(text) {
-  const note = (words) => { $('borrow-note').textContent = words; }; $('borrow-answer').value = ''; $('borrow').hidden = false; $('empty').hidden = true; $('borrow-ask').textContent = 'Copy my question';
-  note('I can’t design new things on this page by myself. Claude can, and a free account will do.');
-  $('borrow-ask').onclick = async () => { try { await navigator.clipboard.writeText(`${PROMPT}\n\n${context(text)}`); $('borrow-ask').textContent = 'Copied'; note('Now paste it into Claude, and copy its whole answer.'); } catch { note('This browser won’t let me copy. Allow the clipboard for this page, then try again.'); } };
+/** paste: what to take over to Claude, if you want a prompt and not a design. Null if you haven't said what it's for. */
+function borrow(text, paste) {
+  if (paste === null) return say('Tell me what the prompt is for, all in one go.'); if (paste) say('Claude can write that. Take what you said over to it.');
+  const note = (words) => { $('borrow-note').textContent = words; }; for (const e of [$('borrow-answer'), $('borrow-build'), document.querySelector('[for=borrow-answer]')]) e.hidden = !!paste; $('borrow-answer').value = ''; $('borrow').hidden = false; $('empty').hidden = true; $('borrow-ask').textContent = 'Copy my question';
+  note(paste ? 'I can’t write prompts on this page by myself. Claude can, and a free account will do.' : 'I can’t design new things on this page by myself. Claude can, and a free account will do.');
+  $('borrow-ask').onclick = async () => { try { await navigator.clipboard.writeText(paste || `${PROMPT}\n\n${context(text)}`); $('borrow-ask').textContent = 'Copied'; note(paste ? 'Now paste it into Claude. Its answer is your prompt.' : 'Now paste it into Claude, and copy its whole answer.'); } catch { note('This browser won’t let me copy. Allow the clipboard for this page, then try again.'); } };
   $('borrow-build').onclick = async () => {
     const got = new Actions().feed(`${$('borrow-answer').value}\n`); if (!got.length) return note('I can’t find a design in that. Paste Claude’s whole answer, from the first { to the last }.');
     closeBorrow(); partErrors = {}; unbuilt.clear(); scene.checkpoint(); for (const a of got) try { await act(a, true); } catch (e) { say(e.message); }
@@ -180,7 +211,7 @@ ears.on.words = (text, margin) => heard(text, margin).catch(console.error).then(
 ears.on.state = (state, reason) => { if (state === 'listening') stayAwake(); if (WHY[reason]) $('reply').textContent = WHY[reason]; rest(); };
 ui.bands = () => ears.bands();
 ears.on.level = (v, talking) => { ui.level = Math.max(ui.level, talking ? v : v * 0.25); };
-ears.found.then(() => { ui.mode = ''; rest(); });
+ears.found.then(() => { ui.mode = ''; rest(); }); rooms.says = say; rooms.ready.then(() => { $('show-rooms').hidden = !rooms.mine; });
 
 function toggle() { // called straight from a click or key press, which the browser needs for the microphone
   if (enrolling) return;
@@ -224,28 +255,28 @@ async function learnVoice(other = false) {
     enrolling = false;
     if (same) voicePanel('That sounded just like you, so I didn’t save it. The other person has to read all 12 lines, with nobody else talking.');
     else if (other) panel({ title: 'Got it', phrase: 'I’ll ignore them from now on.', note: lost, choices: [listen, ['Keep someone else out', () => learnVoice(true)]] });
-    else { here.set('anyone', null); panel({ title: 'Got it', phrase: 'I’ll only answer to you.', note: lost, choices: [listen] }); }
+    else { here.set('anyone', null); panel({ title: 'Got it', phrase: 'I’ll only answer to you.', note: lost || (here.get('name') || rooms.name ? '' : 'Say “call me” and your name, and I’ll greet you by it.'), choices: [listen] }); }
   } catch (e) { if (e?.name !== 'AbortError') { console.warn(e); await sleep(e?.name === 'NotAllowedError' ? 1500 : 0); voicePanel(microphoneTrouble(e)); } if (e?.name === 'NotAllowedError') { enrolling = false; rest(); return; } } // perhaps the reload is still to come
   here.set('resume', null); enrolling = false; rest();
 }
 
 // ---------- help ----------
-const HELP = { 'Move around': ['Blow it up', 'Put it back together', 'Zoom in', 'Zoom out', 'Spin it slowly', 'Show me the top', 'Show everything'], 'Look inside': ['X-ray', 'Make it solid', 'Cut it in half', 'Close the cut', 'Show me the measurements', 'Hide the measurements'], 'Your work': ['Undo', 'Start over', 'Save this', 'Export it as an STL', 'Stop'] };
+const HELP = { 'Move around': ['Blow it up', 'Put it back together', 'Zoom in', 'Zoom out', 'Spin it slowly', 'Show me the top', 'Show everything'], 'Look inside': ['X-ray', 'Make it solid', 'Cut it in half', 'Close the cut', 'Show me the measurements', 'Hide the measurements'], 'Prompts': ['Make me a prompt'], 'Your work': ['Undo', 'Start over', 'Save this', 'Export it as an STL', 'Stop'] };
 async function help() {
   const section = (name, items, make) => { const d = document.createElement('div'), h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = name; ul.append(...items.map((t) => { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = t; b.onclick = () => { $('help').hidden = true; command(make(t)); }; li.append(b); return li; })); d.append(h, ul); return d; };
   const build = inClaude ? ['Build me a drone with four motors', 'Make the base wider', 'Add six bolts around the edge'] : (await designs()).map((d) => d.title);
-  const draw = () => $('help-list').replaceChildren(section('Build', build, (t) => (inClaude ? t : `Build me a ${t.toLowerCase()}`)), ...Object.entries(HELP).map(([n, xs]) => section(n, xs, (t) => t)), section('Saved projects', [...store.names.values(), 'Sample gearbox'], (t) => (t === 'Sample gearbox' ? 'Open the sample project' : `Open the ${t} project`)));
-  draw(); $('help').hidden = false; $('help-close').focus(); await store.ready(); draw();
+  const draw = () => $('help-list').replaceChildren(section('Build', build, (t) => (inClaude ? t : `Build me a ${t.toLowerCase()}`)), ...Object.entries(HELP).map(([n, xs]) => section(n, xs, (t) => t)), ...(rooms.all.length ? [section('ASCoding', rooms.mine ? ['Open everything', ...rooms.all.slice(0, 5).map((r) => `Open ${r.title}`), 'Go back to the bench'] : rooms.all.map((r) => `Open ${r.title}`), (t) => t)] : []), section('Saved projects', [...store.names.values(), 'Sample gearbox'], (t) => (t === 'Sample gearbox' ? 'Open the sample project' : `Open the ${t} project`)));
+  draw(); rooms.close(); $('help').hidden = false; $('help-close').focus(); await store.ready(); draw();
 }
 
 // ---------- clicks and keys ----------
 $('type').onsubmit = (e) => { e.preventDefault(); const text = $('words').value.trim(); $('words').value = ''; if (text) { mouth.hush(); command(text.slice(0, 2000)).then(rest); } };
 $('empty').onclick = (e) => { if (e.target.dataset.say) command(e.target.dataset.say).then(rest); };
-$('talk-button').onclick = toggle; $('show-voice').onclick = () => voicePanel(); $('enroll-close').onclick = closePanel; $('show-help').onclick = help; $('help-close').onclick = () => { $('help').hidden = true; };
+$('talk-button').onclick = toggle; $('show-voice').onclick = () => voicePanel(); $('enroll-close').onclick = closePanel; $('show-help').onclick = help; $('show-rooms').onclick = () => { guest = false; visit('everything'); }; $('help-close').onclick = () => { $('help').hidden = true; };
 $('mute').onclick = () => mute(!mouth.muted); $('whole-screen').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { $('reply').textContent = 'Full screen isn’t available here.'; });
 addEventListener('keydown', (e) => {
   const busy = e.target.closest?.('input, textarea, button, [role=dialog]');
-  if (e.key === 'Escape') { if (!$('help').hidden) $('help').hidden = true; else if (!$('borrow').hidden) closeBorrow(); else if (!$('enroll').hidden) closePanel(); else hush(); } else if (e.key === '/' && !busy) { e.preventDefault(); $('words').focus(); } else if (e.key === ' ' && !busy && !e.repeat) { e.preventDefault(); toggle(); }
+  if (e.key === 'Escape') { if (!$('help').hidden) $('help').hidden = true; else if (!$('borrow').hidden) closeBorrow(); else if (!$('enroll').hidden) closePanel(); else if (rooms.now) rooms.close(); else if (sheet.open) sheet.close(); else hush(); } else if (e.key === '/' && !busy) { e.preventDefault(); $('words').focus(); } else if (e.key === ' ' && !busy && !e.repeat) { e.preventDefault(); toggle(); }
 });
 
 // ---------- start ----------

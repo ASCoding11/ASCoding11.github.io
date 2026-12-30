@@ -1,32 +1,65 @@
 /* What the browser version adds to the shared look in style.css. */
 body { color-scheme: dark; }
 .ideas { list-style: none; padding: 0; }
-.ideas button { all: unset; cursor: pointer; padding: 9px 0; font-size: 19px; color: var(--ink); border-bottom: 1px dashed #b9d3ff66; margin-bottom: 6px; }
-.ideas button:hover { color: var(--chalk); border-color: var(--chalk); }
-.ideas button:focus-visible, #tools :is(button, a):focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
+.ideas button { all: unset; cursor: pointer; padding: 8px 0; font-size: 16px; color: var(--ink); }
+.ideas button:hover { color: var(--chalk); }
+:is(.ideas, #tools) :is(button, a):focus-visible, #talk-button:focus-visible { outline: 1px solid var(--ice); outline-offset: 3px; }
 #talk-button { all: unset; pointer-events: auto; flex: none; cursor: pointer; line-height: 0; border-radius: 50%; }
-#talk-button:focus-visible { outline: 2px solid var(--live); }
-#heard small { color: var(--shut); font-size: 15px; margin-left: 10px; }
-#words { font-size: 17px; min-height: 40px; }
-#tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 18px; margin-left: auto; padding-bottom: 8px; }
-#tools button, #tools a { all: unset; cursor: pointer; padding: 9px 0; font-size: 16px; color: var(--ink); white-space: nowrap; }
+#heard small { color: var(--shut); font-size: 13px; margin-left: 10px; }
+#words { font-size: 16px; min-height: 38px; }
+#tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 20px; margin-left: auto; padding-bottom: 8px; }
+#tools button, #tools a { all: unset; cursor: pointer; padding: 9px 0; font-size: 14px; color: var(--ink); white-space: nowrap; }
 #tools :is(button, a):hover { color: var(--chalk); } #tools button[aria-pressed="true"] { color: var(--live); }
 
 #enroll, #help, #borrow { z-index: 2; max-height: calc(100vh - 40px); overflow: auto; }
-#help, #borrow { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(860px, calc(100vw - 32px)); background: var(--edge); border: 2px solid var(--ink); padding: 28px 34px; }
-#help h2, #borrow h2 { font-size: 32px; line-height: 1.2; margin-bottom: 16px; }
-#help-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 20px 34px; }
-#help h3 { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 2px; } #help ul { list-style: none; padding: 0; }
-#help li button { all: unset; cursor: pointer; padding: 5px 0; overflow-wrap: anywhere; } #help li button:hover, #help li button:focus-visible { color: var(--live); }
+#help, #borrow, #sheet { position: fixed; left: 50%; background: #04102bfa; border: 1px solid var(--hair); }
+#help, #borrow { top: 50%; transform: translate(-50%, -50%); width: min(860px, calc(100vw - 32px)); padding: 28px 34px; }
+#help h2, #borrow h2, #sheet h2 { font-size: 22px; line-height: 1.25; margin-bottom: 18px; }
+#help-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 22px 34px; }
+#help h3 { font-size: 14px; font-weight: 400; color: var(--ink); margin-bottom: 2px; } #help ul { list-style: none; padding: 0; }
+#help li button { all: unset; cursor: pointer; padding: 4px 0; overflow-wrap: anywhere; } #help li button:hover, #help li button:focus-visible { color: var(--ice); }
 #borrow { width: min(560px, calc(100vw - 32px)); } #borrow label { display: block; margin-top: 22px; }
-#borrow textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; font: 15px/1.4 ui-monospace, Menlo, monospace; color: var(--chalk); background: #0000; border: 1px solid #b9d3ff66; padding: 10px; resize: vertical; }
-#borrow textarea:focus-visible { outline: 2px solid var(--live); }
+#borrow textarea { display: block; width: 100%; margin-top: 6px; font: 16px/1.4 ui-monospace, Menlo, monospace; color: var(--chalk); background: #0000; border: 1px solid var(--hair); padding: 10px; resize: vertical; }
 #enroll-choices { display: contents; }
-.choices a { display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box; }
-.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-#enroll .choices button, .choices button, .choices a { font: 500 17px Jost, sans-serif; min-height: 44px; padding: 9px 17px; margin: 0; cursor: pointer; border: 2px solid var(--live); background: var(--live); color: #21170c; }
-#enroll .choices button.quiet, .choices button.quiet { background: none; color: var(--chalk); border-color: #b9d3ff66; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+#enroll .choices button, .choices button, .choices a { display: inline-flex; align-items: center; text-decoration: none; font: 500 14.5px Mona, sans-serif; min-height: 44px; padding: 9px 18px; margin: 0; cursor: pointer; border: 1px solid var(--chalk); background: var(--chalk); color: var(--deep); }
+#enroll .choices button.quiet, .choices button.quiet { background: none; color: var(--chalk); border-color: var(--hair); } .choices button.quiet:hover { border-color: var(--ink); }
 
-@media (max-width: 1000px) { footer { flex-wrap: wrap; } #tools { order: -1; width: 100%; margin: 0; padding: 0 0 0 8px; justify-content: flex-start; } #empty { top: 118px; } #empty h2 { font-size: 32px; margin-bottom: 8px; } }
-@media (max-width: 760px) { #enroll, #help { padding: 22px 20px; } #tools { gap: 0 16px; } #type { flex-wrap: wrap; gap: 0 10px; } #words { flex-basis: 220px; } }
+/* How far along a request is. It sits bottom right, across from the dial. */
+#flow { position: fixed; right: 28px; bottom: 84px; width: 224px; pointer-events: none; text-shadow: 0 0 12px var(--deep), 0 0 4px var(--deep); }
+#flow-share { font-size: 60px; font-weight: 200; font-stretch: 125%; letter-spacing: -.045em; line-height: 1; margin: 0 0 12px -3px; } #flow-share small { font-size: 14px; font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: var(--ink); }
+#flow-time { display: block; min-height: 1.5em; color: var(--ink); font-size: 13.5px; }
+#flow-steps { list-style: none; padding: 0; margin-top: 8px; font-size: 13.5px; }
+#flow-steps li { color: var(--shut); padding: 2px 0 2px 18px; position: relative; } #flow-steps li::before { content: ''; position: absolute; left: 2px; top: .82em; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+#flow-steps li + li::after { content: ''; position: absolute; left: 4px; bottom: calc(100% - .55em); height: 1.05em; width: 1px; background: currentColor; opacity: .5; }
+#flow-steps li.done { color: var(--ink); } #flow-steps li[aria-current] { color: var(--chalk); } #flow-steps li[aria-current]::before { background: var(--live); box-shadow: 0 0 8px 1px var(--live); }
+.flowing #parts { max-height: calc(100vh - 400px); } :is(.flowing, body:has(#sheet:not([hidden]))) #empty { display: none; }
+
+/* The prompt that comes out, and the places Jarvis can open. Both leave the dial in reach. */
+#sheet { z-index: 2; top: 28px; transform: translateX(-50%); width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 200px); overflow: auto; padding: 26px 30px; }
+#sheet h2 { margin-bottom: 12px; }
+#sheet textarea { display: block; width: 100%; font: 400 16px/1.6 Mona, sans-serif; color: var(--chalk); background: none; border: 0; border-block: 1px solid var(--hair); padding: 14px 0; resize: vertical; } #sheet textarea:focus-visible { outline: none; border-color: var(--ice); }
+#sheet-note { min-height: 1.5em; margin-top: 10px; color: var(--ink); font-size: 14px; } #sheet .choices { margin-top: 12px; }
+.picks { display: flex; flex-wrap: wrap; gap: 6px 30px; margin-top: 12px; font-size: 14px; } .picks fieldset { border: 0; padding: 0; margin: 0; display: flex; align-items: center; gap: 2px; } .picks legend { float: left; margin-right: 8px; color: var(--shut); }
+.picks button { font: 400 14px Mona, sans-serif; min-height: 44px; padding: 6px 10px; cursor: pointer; color: var(--ink); background: none; border: 0; box-shadow: none; } .picks button[aria-pressed="true"] { color: var(--chalk); box-shadow: inset 0 -1px var(--ice); }
+#sheet-answer { white-space: pre-wrap; overflow-wrap: anywhere; border-top: 1px solid var(--hair); margin-top: 16px; padding-top: 16px; }
+
+#room { position: fixed; z-index: 2; inset: 0; padding-bottom: 112px; display: grid; grid-template: auto minmax(0, 1fr) / 214px minmax(0, 1fr); background: var(--edge); }
+#room-list, #room-stage { border-bottom: 1px solid var(--hair); }
+#room-list { grid-row: 1 / 3; overflow: auto; scrollbar-width: none; padding: 22px 10px 18px 28px; border-right: 1px solid var(--hair); font-size: 14px; } #room-list h3 { font-size: 13px; font-weight: 400; color: var(--shut); margin: 18px 0 3px; } #room-list h3:first-child { margin-top: 0; } #room-list ul { list-style: none; padding: 0; }
+#room-list button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; padding: 5px 0; color: var(--ink); } #room-list button:hover { color: var(--chalk); } #room-list button[aria-current] { color: var(--chalk); font-weight: 500; }
+#room-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 10px 24px; font-size: 14px; } #room-head h2 { font-size: 19px; line-height: 1.25; margin-right: auto; }
+#room-head :is(a, button) { all: unset; cursor: pointer; padding: 9px 0; color: var(--ink); } #room-head :is(a, button):hover { color: var(--chalk); } #room :is(button, a):focus-visible { outline: 1px solid var(--ice); outline-offset: 2px; }
+#room-stage { min-height: 0; } #room-stage > div { max-width: 480px; padding: 10vh 24px 0; font-size: 17px; line-height: 1.6; } #room-stage > .live { max-width: none; height: 100%; padding: 0; }
+#room-stage .go { display: inline-block; margin-top: 24px; padding: 11px 20px; font-weight: 500; font-size: 15px; text-decoration: none; background: var(--chalk); color: var(--deep); }
+.in-room footer { bottom: 8px; z-index: 3; } .in-room #dial { width: 96px; height: 96px; margin: 0; } .in-room #dial.talking { transform: none; } .in-room #tools, .in-room #flow { display: none; } .in-room :is(#reply, #heard) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .in-room #reply { font-size: 17px; margin: 0; }
+
+@media (max-width: 1000px) { footer { flex-wrap: wrap; } #tools { order: -1; width: 100%; margin: 0; padding: 0 0 0 8px; justify-content: flex-start; } #empty { top: 118px; } #empty h2 { font-size: 28px; margin-bottom: 10px; } }
+@media (max-height: 760px) { #flow-steps { display: none; } .flowing #parts { max-height: calc(100vh - 330px); } }
+@media (max-width: 760px) {
+  #enroll, #help { padding: 22px 20px; } #tools { gap: 0 16px; } #type { flex-wrap: wrap; gap: 0 10px; } #words { flex-basis: 220px; }
+  #flow { right: auto; left: 20px; top: 92px; bottom: auto; } #flow-share { font-size: 46px; margin-bottom: 6px; } #flow-steps, .flowing #tools { display: none; } :is(.flowing, body:has(#sheet:not([hidden]))) #heard { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #sheet { padding: 20px 18px; top: 12px; max-height: calc(100vh - 220px); }
+  #room { padding-bottom: 136px; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } #room-list { grid-row: auto; display: flex; gap: 0 14px; padding: 4px 16px; border-right: 0; } #room-list h3 { display: none; } #room-list ul { display: flex; gap: 14px; } #room-list button { white-space: nowrap; padding: 11px 4px; } #room-head { padding: 6px 16px; gap: 0 16px; }
+}
 @media (max-height: 560px) { #empty { top: 90px; } .ideas button { padding: 4px 0; } }
