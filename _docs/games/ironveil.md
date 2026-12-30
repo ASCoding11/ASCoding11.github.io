@@ -1625,8 +1625,10 @@ itself mouse moves without end (145,000 in two pictures), and each picture takes
 **Saving:** `localStorage` `ironveil:save` = `{v: 2, settings: {quality, sens, invertY, vol, music, fov, blood,
 keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
 hintsSeen: {sprint: 1, reload: 9, ...}, seen: {nightdrop: 1, ...}, last, cp}` (`cp`, since 22 December 2026, is the
-last checkpoint reached: `{id, ids, pos, st, time, retries, vet}`, the mission, the targets done, where to come back
-in, the mission's own state and the debrief's numbers. One is kept, whichever mission it is from, and while it is
+last checkpoint reached: `{id, ids, pos, st, time, retries, tl}`, the mission, the targets done, where to come back
+in, the mission's own state and the debrief's numbers (`tl`: men down, rounds, hits). It is written at each checkpoint,
+on coming back in, and as you fall (since 30 December 2026: before, Quit or a closed page on the death screen forgot the
+death, so a mission could still end with the grade for no retries). One is kept, whichever mission it is from, and while it is
 for the mission on the title a **Continue** button there brings you back to it after a reload, a closed tab or Quit
 (`M.saved` and `M.resume` in `mission.js`; a damaged one is ignored). Finishing that mission or resetting the story
 clears it. It means a mission's `st` may hold only plain numbers, words and flags; `seen` lists the missions whose

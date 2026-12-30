@@ -436,6 +436,16 @@ async function soundRun(DUR) {
     const shown = await ev(() => !document.getElementById('b-cont').hidden); if (shown) { await click('b-cont'); await back(); }
     { const n = await ev(() => { const P = MO.player, M = MO.mission; return { st: M.state, d: +Math.hypot(P.pos.x, P.pos.z - 14).toFixed(2), done: M.done, t: Math.round(M.time), r: M.retries, cp: M.hasCp() }; });
       (shown && n.st === 'play' && n.d < 1 && n.done === 1 && n.t >= 100 && n.t < 130 && n.r === cp.retries && n.cp ? pass : fail)('opened again, Continue comes back in at the checkpoint: ' + JSON.stringify(n)); }
+    // a death counts whether Retry is pressed or not: Quit from the death screen and then Continue, or the page closed on it and opened again
+    { const fallen = async () => { await toPlay(); await ev(() => { const P = MO.player; P.god = false; MO.enemies.kills += 4; P.shots += 10; P.hits += 3; MO.mission.time += 50; P.damage(999, 0, 0); }); await page.waitForFunction(() => MO.mission.state === 'dead', null, { timeout: 30000 }); await wait(1700); };
+      const now = () => ev(() => { const M = MO.mission, t = M.tally(); return [M.retries, t.k, t.s, t.h, Math.floor(M.time)]; }), was = await now(), o = [];
+      const step = async (how) => { const a = await now(); await fallen(); const t = await ev(() => MO.mission.time); await how(); await back(); const b = await now(); o.push([b[0] - a[0], b[1] - a[1], b[2] - a[2], b[3] - a[3], b[4] >= Math.floor(t)].join()); };
+      await step(async () => { await click('b-dquit'); await wait(300); await click('b-cont'); });
+      await step(async () => { await reopen(); await click('b-cont'); });
+      await step(async () => { await click('b-retry'); });
+      await step(async () => { await click('b-retry'); await wait(150); await click('b-dquit'); await wait(300); await click('b-cont'); });
+      await click('b-quit'); await wait(300); await click('b-cont'); await back(); const end = await now();
+      (o.join('|') === Array(4).fill('1,0,10,3,true').join('|') && end[0] === was[0] + 4 ? pass : fail)('a death counts once, with its time and rounds: Quit then Continue, the page opened again, Retry, Retry then Quit: ' + o.join(' | ') + '; ' + (end[0] - was[0]) + ' of 4 retries after one more Quit and Continue'); }
     await ev(() => localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { fov: 80 }, missions: { nightdrop: { done: true, best: 3, time: 300 } }, hintsSeen: {}, seen: {}, last: 'nightdrop' }))); await reopen();
     { const n = await ev(() => [MO.settings.fov, (MO.save.missions.nightdrop || {}).best, document.getElementById('b-cont').hidden]); (n[0] === 80 && n[1] === 3 && n[2] ? pass : fail)('a save from before checkpoints were kept still loads, without Continue: ' + JSON.stringify(n)); }
     const moErrs = await ev(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
