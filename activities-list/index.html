@@ -238,7 +238,7 @@ const TRIMS = [
   ['Wordy phrases', /\b(?:(?:was |am |is )?responsible for |was able to |a total of |in charge of )/gi, ''],
   ['“in order to” → “to”', /\bin order to\b/gi, 'to'],
   ['Filler words', /\b(?:very|really|also|successfully|actively|currently|various|basically) /gi, ''],
-  ['Numbers as digits', new RegExp('(?<![-\\w])(' + NW + ')\\b(?![- ](?:one|' + NW + '|hundred|thousand|million|of)\\b)', 'gi'), m => NUM[m.toLowerCase()]],
+  ['Numbers as digits', new RegExp('(^|[^-\\w])(' + NW + ')\\b(?![- ](?:one|' + NW + '|hundred|thousand|million|of)\\b)', 'gi'), (m, a, w) => a + NUM[w.toLowerCase()]],
   ['“over 200” → “200+”', /\b(?:more than|over) (\$?\d+(?:[.,]\d+)*)(?![\d%k-]|[.,]\d)/gi, '$1+'],
   ['“percent” → “%”', /(\d) percent\b/gi, '$1%'],
   ['“as well as” → “&”', /\bas well as\b/gi, '&'],
