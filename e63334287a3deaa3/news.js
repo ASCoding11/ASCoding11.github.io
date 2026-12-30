@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258.3', title: 'Alone in a lobby? Now it tells you how to play bots', kind: 'fix',
+     tags: ['Shell Crackers', 'Props vs Hunters', 'Chromaflage'], items: [
+      'Shell Crackers, Props vs Hunters and Chromaflage: if nobody else is online yet, the waiting screen says how to jump into practice with bots.',
+      'Props vs Hunters: the lobby panel no longer covers the key hints at the bottom of the screen.']},
     {date: '2026-12-30', version: '2.258.2', title: 'Slide Squad: the Look tab shows what is yours and what is free', kind: 'fix',
      tags: ['Slide Squad'], items: [
       'The Look tab shows free paint, wheel colours and the looks you own for now.',

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Alone in a lobby? Now it tells you how to play bots": "¿Solo en una sala? Ahora te dice cómo jugar con bots",
+    "Shell Crackers, Props vs Hunters and Chromaflage: if nobody else is online yet, the waiting screen says how to jump into practice with bots.": "Shell Crackers, Props vs Hunters y Chromaflage: si todavía no hay nadie conectado, la pantalla de espera explica cómo entrar a la práctica con bots.",
+    "Props vs Hunters: the lobby panel no longer covers the key hints at the bottom of the screen.": "Props vs Hunters: el panel de la sala ya no tapa las teclas de ayuda de abajo.",
     "Slide Squad: the Look tab shows what is yours and what is free": "Slide Squad: la pestaña Estilo muestra lo tuyo y lo gratis",
     "Slide Squad": "Slide Squad",
     "The Look tab shows free paint, wheel colours and the looks you own for now.": "Por ahora, la pestaña Estilo muestra la pintura y los colores de llanta gratis, y los estilos que ya tienes.",
