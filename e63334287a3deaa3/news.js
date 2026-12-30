@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258.6', title: 'Slide Squad and Keyed Up: online races survive a bad signal', kind: 'fix',
+     tags: ['Slide Squad', 'Keyed Up'], items: [
+      'Slide Squad: lose the signal as a battle ends and you come back to the battle your friends are in, instead of pulling them out of it.',
+      'Slide Squad: the next battle starts on time even when the first driver is looking at another tab.',
+      'Slide Squad: a battle counts even if your rival leaves, or loses the signal, the moment it ends.',
+      'Keyed Up: a racer who drops out for a moment comes back to the same race, and whoever stayed keeps running it.',
+      'Slide Squad and Keyed Up: when two people go for a room\'s last seat at once, only one gets it.']},
     {date: '2026-12-30', version: '2.258.5', title: 'Sloped: your best stays when you leave a run', kind: 'fix',
      items: [
       'A new best is now kept if you quit to the title, restart or press R in the middle of a run, or close the page.',
