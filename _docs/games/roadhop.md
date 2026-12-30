@@ -71,6 +71,11 @@ straight into the next one.
 `roadhop:tester`): every character, and which world runs, bot rounds and 2 players start in. Nothing is saved or
 ranked while it is on; it goes when the game opens.
 
+A run that is left before its end (Menu, or the page closed) keeps its best too (`keepBest()`), and a best of today that
+never reached the ranking goes out again when the game opens or the next daily run starts (`resend()`, `sv.day.sent`).
+Every save first takes over a better best, and a better best of today, that another tab has saved (`catchUp()`), and
+`N.postDay` leaves a better row of the same player on the ranking alone, as long as that row can still be played back.
+
 **Saved in this browser**: `roadhop:save` (`v`, `coins`, `own`, `ch`, `best`, `runs`, `rows`, `worlds`, `wins`, `n`,
 `mis`, `done`, `day`, `streak`, `lastDay`, `set`, `lvl`, `mode`, `seen`), `roadhop:name`, `roadhop:posted`, keys
 under `keybinds:roadhop`.
