@@ -127,11 +127,14 @@
 
   // ---------------- The daily ranking ----------------
   N.day = function (ms) { var d = new Date(ms == null ? N.now() : ms); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
-  N.postDay = function (day, o) {
+  // check(rp) gives the rows of a run, as below: a better row that is still good stays, one that can't be played back any more doesn't
+  N.postDay = function (day, o, check) {
     return N.init().then(function () {
-      var old = null; try { old = localStorage.getItem('roadhop:posted'); } catch (e) {} if (old && old !== String(day) && /^\d{8}$/.test(old)) N.db.ref('rooms/' + PRE + 'd' + old + '/players/' + N.uid).remove().catch(function () {});
+      var old = null; try { old = localStorage.getItem('roadhop:posted'); } catch (e) {} if (/^\d{8}$/.test(old) && +old > day && +old <= N.day()) return; if (old && old !== String(day) && /^\d{8}$/.test(old)) N.db.ref('rooms/' + PRE + 'd' + old + '/players/' + N.uid).remove().catch(function () {});
       try { localStorage.setItem('roadhop:posted', String(day)); } catch (e) {}
-      return N.db.ref('rooms/' + PRE + 'd' + day + '/players/' + N.uid).set({ n: name(o.n) || 'Guest', c: COLORS[o.ch % 8], x: 0, z: 0, h: 0, ts: Math.round(N.now()), s: o.s, ch: o.ch, rp: o.rp });
+      var me = N.db.ref('rooms/' + PRE + 'd' + day + '/players/' + N.uid);
+      return me.once('value').then(function (s) { var v = s.val(); if (v && v.s > o.s && check(String(v.rp || '')) >= v.s) return;      // the same player did better in another tab or on another device
+        return me.set({ n: name(o.n) || 'Guest', c: COLORS[o.ch % 8], x: 0, z: 0, h: 0, ts: Math.round(N.now()), s: o.s, ch: o.ch, rp: o.rp }); });
     });
   };
   // The day's best, each checked by playing it back a little at a time (so the page never stalls). check(rp) gives its rows.
