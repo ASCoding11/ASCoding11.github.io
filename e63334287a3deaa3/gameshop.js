@@ -165,7 +165,7 @@
     try { if (document.exitPointerLock && document.pointerLockElement) document.exitPointerLock(); } catch (e) {}
     back = document.activeElement;
     box = document.createElement('div'); box.id = 'gameShop'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Shop');
-    box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0b1026;touch-action:auto';
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#08090B;touch-action:auto';
     frame = document.createElement('iframe'); frame.title = 'Shop'; frame.allow = 'payment';
     frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block;color-scheme:dark';
     frame.src = BASE + 'shop/?in=' + encodeURIComponent(game) + (D.name && game === GAME ? '&name=' + encodeURIComponent(D.name) : '') + (tab && /^[a-z]+$/.test(tab) ? '#' + tab : '');

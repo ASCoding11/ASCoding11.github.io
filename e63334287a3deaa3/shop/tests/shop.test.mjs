@@ -115,6 +115,34 @@ for (const [sz, vp] of SIZES) {
     await browser.close();
   });
 
+  test(sz + ': the games: found by name, and each opens its sheet, with every item and its chance, its kinds, and the Open buttons', async () => {
+    world(); CATALOG.PUBLIC = true; seed(ALICE, { balance: 2000 });
+    const { browser, page } = await open(vp, { uid: ALICE, paymentsOn: true });
+    await openShop(page, {});
+    const games = await page.evaluate(() => Object.keys(window.BackRoomCosmetics.GAMES).filter(g => window.BackRoomCosmetics.drops(g).length).length), shown = () => page.locator('#t-packs .game:visible').count();
+    assert.equal(await shown(), games, 'every game with drops has a picture');
+    await page.fill('#gfind', 'zzzz'); assert.equal(await shown(), 0); assert.equal(await page.isVisible('#t-packs .empty'), true);
+    await page.fill('#gfind', 'boostb'); assert.equal(await shown(), 1); assert.equal(await page.isVisible('#t-packs .empty'), false);
+    await page.click('#t-packs .game:visible'); await page.waitForSelector('#dropdlg');
+    const D = 'drop:boostball', said = () => page.evaluate(() => { const d = window.BackRoomCosmetics.drop(document.querySelector('#dropdlg [data-kind][aria-pressed="true"]').dataset.kind); return { id: d.id, want: d.items.length, tiles: document.querySelectorAll('#dropdlg .item').length, odds: [...document.querySelectorAll('#dropdlg .odds li')].map(e => parseFloat(e.textContent.match(/[\d.]+(?=%)/)[0])).reduce((a, b) => a + b, 0), each: [...document.querySelectorAll('#dropdlg .rh small')].map(e => e.textContent) }; });
+    let s = await said(); assert.equal(s.id, D); assert.equal(s.tiles, s.want); assert.ok(Math.abs(s.odds - 100) < 0.3, 'odds add up: ' + s.odds); assert.ok(s.each.length >= 4 && s.each.every(x => /^[\d.]+% each$/.test(x)), s.each.join());
+    await shot(page, sz + '-sheet');
+    const K = await page.locator('#dropdlg [data-kind]').nth(1).getAttribute('data-kind'); await page.click(`#dropdlg [data-kind="${K}"]`);
+    s = await said(); assert.equal(s.id, K); assert.equal(s.tiles, s.want);
+    // opened from the sheet: one tap asks and moves nothing, the second opens; the sheet is still there afterwards
+    await page.evaluate(() => { document.querySelector('#dropdlg .mid').scrollTop = 200; });
+    const B = `#dropdlg [data-pack="${K}"]`; await page.click(B); assert.match(await page.textContent(B), /Tap again/); assert.equal(bal(ALICE), 2000);
+    await page.click(B); await page.waitForSelector('#reveal .card', { timeout: 8000 }); assert.equal(bal(ALICE), 2000 - DROPS[K].base); assert.ok(DROPS[K].items.includes(owns(ALICE)[0]));
+    await page.keyboard.press('Escape'); assert.equal(await page.$('#reveal'), null); assert.equal(await page.isVisible('#dropdlg'), true, 'Escape closes only the reveal');
+    assert.equal(await page.locator('#dropdlg .item.got').count(), 1, 'the new item is ticked'); assert.equal(await page.evaluate(() => document.querySelector('#dropdlg .mid').scrollTop), 200, 'and the list stays where it was');
+    await page.click('#dropdlg [data-gift]'); await page.waitForSelector('#giftdlg'); await page.keyboard.press('Escape'); assert.equal(await page.$('#giftdlg'), null); assert.equal(await page.isVisible('#dropdlg'), true, 'Escape closes only the gift');
+    await page.keyboard.press('Escape'); assert.equal(await page.$('#dropdlg'), null); assert.equal(await page.inputValue('#gfind'), 'boostb', 'the search is still there'); assert.equal(await shown(), 1);
+    // the same sheet from a chest's own button
+    await page.click('.drop[data-drop="draw"] .see'); assert.equal(await page.locator('#dropdlg .item').count(), 100); await page.click('#dropdlg .x'); assert.equal(await page.$('#dropdlg'), null);
+    assert.deepEqual(await noOverlap(page), []);
+    await browser.close();
+  });
+
   test(sz + ': PAYMENTS on, signed out: "Buying needs a Google sign-in", nothing is bought', async () => {
     world(); CATALOG.PUBLIC = true;
     const { browser, page } = await open(vp, { uid: '', paymentsOn: true });
@@ -189,6 +217,10 @@ for (const [sz, vp] of SIZES) {
     assert.match(seen.h, /Boostball/); assert.deepEqual(seen.tabs, ['game', 'packs', 'emeralds', 'history']);
     assert.ok(seen.drops.length >= 4 && seen.drops.every(d => /^drop:boostball/.test(d)), 'only Boostball’s drops: ' + seen.drops);
     assert.deepEqual(await noOverlap(page), []); await shot(page, sz + '-in-boostball');
+    // Escape closes the sheet first, and only then the shop
+    await page.evaluate(() => { window.__told = []; window.parent.postMessage = m => window.__told.push(m.gs); Object.defineProperty(window, 'parent', { value: { postMessage: m => window.__told.push(m.gs) } }); });
+    await page.click('.drop .see'); await page.keyboard.press('Escape'); assert.equal(await page.$('#dropdlg'), null);
+    assert.deepEqual(await page.evaluate(() => window.__told), [], 'the shop stays open'); await page.keyboard.press('Escape'); assert.deepEqual(await page.evaluate(() => window.__told), ['close']);
     const D = seen.drops[1]; await twoTap(page, OPEN1(D)); await page.waitForSelector('#reveal .card', { timeout: 8000 });
     assert.equal(bal(ALICE), 2000 - DROPS[D].base); assert.ok(DROPS[D].items.includes(owns(ALICE)[0]), 'it came out of that drop'); await page.click('#reveal .done:not(.go):not([data-reroll])');
     await tab(page, 'emeralds'); assert.equal(await page.locator('button[data-emerald]').count(), 6, 'the same emerald packs');
@@ -199,7 +231,8 @@ for (const [sz, vp] of SIZES) {
   });
 }
 
-test('everything off: the shop and the Back Room page are the same as before this change', async () => {
+// (The closed page was pixel-identical too until the shop's new look of December 2026; its words still are the same.)
+test('everything off: the shop and the Back Room page say and do the same as before the server wallet', async () => {
   // "Before": the last commit before the server wallet was added (coin-economy's "Emerald packs: the owner's numbers",
   // 19 November 2026), which is in main's history. That branch is gone, so the commit is named here; a shallow checkout
   // fetches just that commit.
@@ -220,7 +253,6 @@ test('everything off: the shop and the Back Room page are the same as before thi
     await page.goto(url); await page.waitForTimeout(2500);
     const out = await page.evaluate(() => ({ text: document.body.innerText.replace(/\d+/g, '#'), chip: !!document.getElementById('brc-chip'), topbar: !!document.querySelector('.topbar .wallet'), wallet: localStorage.getItem('wallet:v1'), cos: localStorage.getItem('cosmetics:v1'), preview: sessionStorage.getItem('cosmetics:preview') }));
     out.api = reqs.filter(u => /ascoding11\.com\/api|\/store\.js/.test(u));
-    out.png = await page.screenshot();
     await browser.close();
     return out;
   };
@@ -228,7 +260,6 @@ test('everything off: the shop and the Back Room page are the same as before thi
     const a = await look(true, url, uid), b = await look(false, url, uid);
     assert.equal(b.text, a.text, url); assert.equal(b.chip, false); assert.equal(b.topbar, a.topbar); assert.equal(b.wallet, null); assert.equal(b.cos, null); assert.equal(b.preview, null);
     assert.deepEqual(b.api, []);
-    if (url === SHOP) assert.ok(a.png.equals(b.png), 'shop screenshot is pixel-identical: ' + url + ' ' + uid);
   }
 });
 
@@ -312,7 +343,7 @@ test('Spanish: what a buyer reads, from prices to the wallet, and back to Englis
   await openShop(page, {});
   await says('#t-packs', /Común 60%[\s\S]*Uno repetido te devuelve 1 esmeralda 11 mangos\./);
   await tab(page, 'emeralds');
-  await says('#t-emeralds', /39 esmeraldas para gastar en la tienda\.[\s\S]*Comprar por \$4\.99/);
+  await says('#t-emeralds', /39\s+esmeraldas[\s\S]*Bolsita de esmeraldas[\s\S]*Comprar por \$4\.99/);
   await tab(page, 'history');
   await says('#t-history', /Compraste Bolsita de esmeraldas \(39 esmeraldas\)/);
   const h = await page.innerText('#t-history');
