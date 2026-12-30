@@ -12,11 +12,13 @@ import { simple } from './simple.js';
 import { Store, here } from './store.js';
 import { Ears } from './listen.js';
 import { Mouth } from './talk.js';
+import { across, arrived, newKey, unwrap, wrap } from './door.js';
 import { carried, carry, shared, sharedAt, website } from './where.js';
 import { DOUBT_LASTS, PHRASES, STOP, SURE, TEST, TRY, decide, odds, passes } from './voice/voicelock.js';
 
 const PATIENCE = 4000, STAY_AWAKE = 45000, MOST_TURNS = 6, inClaude = !!window.claude, claude = window.claude ?? alone;
-const scene = new Scene(), store = new Store(shared ? alone : claude), rooms = new Rooms(claude), ears = new Ears(claude), mouth = new Mouth(claude, () => ears.listening);
+const scene = new Scene(), store = new Store(shared ? alone : claude), rooms = new Rooms(claude), ears = new Ears(claude), mouth = new Mouth();
+if (window.jarvis) Object.assign(window.jarvis, { mouth, ui }); // for tests
 const sampling = Promise.resolve(claude?.use('sample')).catch(() => null), saving = Promise.resolve(claude?.use('downloads')).catch(() => null);
 const models = !inClaude ? {} : fetch(new URL('./models.json', import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 let awakeUntil = 0, job = null, enrolling = false, doubt = null, maybe = null, jobs = [], history = [], sent = 0, partErrors = {}, greeted = false, hello = '', guest = false; // guest: the last to speak may not be you, since anyone is allowed to
@@ -31,7 +33,8 @@ function rest() {
   if (mode !== ui.mode) { ui.mode = mode; ui.busy = mode === 'working' || flow.on; ui.hasMic = ears.available || mode !== 'off'; showState(); list(); }
 }
 const stayAwake = () => { awakeUntil = performance.now() + STAY_AWAKE; };
-function say(text) { forgetMaybe(); $('reply').textContent = `${hello} ${text}`.trim(); hello = ''; mouth.say(text); }
+/** short: the same without names, for a page whose voice can only say recorded lines. */
+function say(text, short) { forgetMaybe(); $('reply').textContent = `${hello} ${text}`.trim(); hello = ''; mouth.say(text, short); }
 function showHeard(text, by) { $('heard').textContent = text; if (by) { const s = document.createElement('small'); s.textContent = by; $('heard').append(s); } }
 let keepSoon;
 function changed(fit) { load(scene, fit); keep(); }
@@ -57,15 +60,15 @@ async function heard(text, margin, { keen = false, word = false } = {}) {
     stayAwake(); if (before === null) { doubt = { margin, at: performance.now() }; say(word ? 'Say that again, in a whole sentence?' : 'Say that again?'); } else { doubt = null; maybe = rest; $('reply').textContent = UNSURE; $('mine').hidden = false; }
     return;
   }
-  doubt = null; if (keen) ears.remember();
-  stayAwake(); mouth.hush(); guest = margin === undefined; hello = greet(); if (hello) mouth.say(hello); if (!rest) { forgetMaybe(); showHeard('Jarvis'); $('reply').textContent = hello; hello = ''; ui.level = 1; return; }
+  doubt = null; if (keen) ears.remember(); if (door && margin !== undefined && !stops) { if (!/^(please )?(just )?(stay|let me stay) here\b/i.test(rest)) return goHome(rest); door = null; stayAwake(); return say('Right away.'); }
+  stayAwake(); mouth.hush(); guest = margin === undefined; hello = greet(); if (hello) mouth.say(hello, 'Welcome.'); if (!rest) { forgetMaybe(); showHeard('Jarvis'); $('reply').textContent = hello; hello = ''; ui.level = 1; return; }
   await command(rest, 0, true);
 }
 /** Once a visit, the first time it knows your voice. */
 function greet() { if (greeted || guest) return ''; greeted = true; const name = here.get('name') || rooms.name; return name ? `Welcome, ${name}.` : 'Welcome back.'; }
 
 const forgetMaybe = () => { maybe = null; $('mine').hidden = true; };
-$('mine').onclick = () => { const text = maybe; if (text === null) return; ears.remember(2, true); if (text) command(text).then(rest); else { forgetMaybe(); $('reply').textContent = 'Yes?'; } }; // you said the last two tries were you
+$('mine').onclick = () => { const text = maybe; if (text === null) return; ears.remember(2, true); if (door) return goHome(text); if (text) command(text).then(rest); else { forgetMaybe(); $('reply').textContent = 'Yes?'; } }; // you said the last two tries were you
 
 /** One thing you said or typed. spoken: you may have more to say. */
 async function command(text, depth = 0, spoken = false) {
@@ -73,10 +76,10 @@ async function command(text, depth = 0, spoken = false) {
   if (ui.welcome) { welcome(false); here.set('met', true); look('spin', { on: false }); list(); }
   stayAwake(); forgetMaybe(); showHeard(text); $('reply').textContent = ''; if (!depth) last = text;
   const routine = normalize(text).replace(/^(?:start |run |do |activate )/, ''), steps = depth ? null : Object.hasOwn(store.about.routines, routine) && store.about.routines[routine];
-  if (steps) { say(`${routine[0].toUpperCase()}${routine.slice(1)}.`); for (const s of steps) await command(s, 1); return; }
+  if (steps) { say(`${routine[0].toUpperCase()}${routine.slice(1)}.`, 'Right away.'); for (const s of steps) await command(s, 1); return; }
   if (sheet.take(text, spoken)) return rooms.close(); if (!inClaude && wanted(text)) return borrow(text, asPaste(text));
   const place = rooms.find(text), own = place && (await store.named(text)); if (place && !own) return visit(place); rooms.close(); if (own) return void (await act({ do: 'open_project', name: own })); // a project of yours comes before a place with the same name
-   const called = spokenName(text); if (called) { here.set('name', called); greeted = true; say(`Welcome, ${called}.`); return; }
+   const called = spokenName(text); if (called) { here.set('name', called); greeted = true; say(`Welcome, ${called}.`, 'Welcome.'); return; }
   const actions = parse(text, scene);
   if (!actions && sheet.open) return sheet.change(text); if (!actions) jobs.push(text); else if (job && actions.some((a) => ['undo', 'redo', 'new', 'open_project', 'remove', 'recolor'].includes(a.do))) jobs.push(actions); // these would clash with what Claude is building: wait your turn
   else return perform(actions);
@@ -89,7 +92,7 @@ async function perform(actions) {
 const spokenName = (text) => normalize(text).match(/^(?:please )?(?:call me|my name is|my name's) ([\p{L}' -]{1,30})$/u)?.[1].replace(/(^|[ -])\p{L}/gu, (c) => c.toUpperCase());
 async function visit(place) {
   if (place === 'leave') return rooms.close(); if (guest && rooms.mine) return say('I only open those for you. Turn the voice check back on, under “My voice”.');
-  sheet.close(); const says = await rooms.open(place); if (says) say(says);
+  sheet.close(); const says = await rooms.open(place); if (says) say(says, !rooms.mine ? 'Taking you there now.' : says.includes('button') ? 'Click the button to open it.' : 'Here it is.');
 }
 function hush() { mouth.hush(); jobs = []; sheet.cancel(); job?.abort(); flow.end(false); look('spin', { on: false }); }
 
@@ -105,9 +108,9 @@ async function act(a, fromClaude = false) {
     case 'undo': case 'redo': if (scene[a.do]()) changed(); else say(`There's nothing to ${a.do}.`); break;
     case 'save': {
       if (!scene.parts.length) throw new Error('There’s nothing on the bench to save.');
-      const name = String(a.name || scene.title || 'Untitled').slice(0, 80), title = name[0].toUpperCase() + name.slice(1); await store.save(title, scene.parts); scene.title = title; $('title').textContent = title; keep(); say(`Saved as ${title}.`); break;
+      const name = String(a.name || scene.title || 'Untitled').slice(0, 80), title = name[0].toUpperCase() + name.slice(1); await store.save(title, scene.parts); scene.title = title; $('title').textContent = title; keep(); say(`Saved as ${title}.`, 'Saved.'); break;
     }
-    case 'open_project': { const p = await store.load(String(a.name ?? '')); if (!p) return void say(`I can't find a project called ${a.name}.`); scene.show(p); changed(true); say(`Here's ${scene.title}.`); break; }
+    case 'open_project': { const p = await store.load(String(a.name ?? '')); if (!p) return void say(`I can't find a project called ${a.name}.`, 'I can’t find a project by that name.'); scene.show(p); changed(true); say(`Here's ${scene.title}.`, 'Here it is.'); break; }
     case 'export': await printOut(); break;
     case 'remember': await store.remember(a.text ?? ''); break;
     case 'routine': await store.routine(normalize(String(a.name ?? '')), (Array.isArray(a.steps) ? a.steps : []).slice(0, 12).map((s) => String(s).slice(0, 300))); break;
@@ -169,7 +172,7 @@ async function think(text, signal) {
   }
   if (signal.aborted) return; flow.end();
   history = [...history, { role: 'user', content: text }, { role: 'assistant', content: JSON.stringify({ do: 'say', text: said.join(' ').slice(0, 500) || 'Done.' }) }].slice(-12); if (by) showHeard($('heard').firstChild?.textContent || text, by);
-  const broken = scene.parts.filter((p) => partErrors[p.id]).map((p) => p.name); if (broken.length) say(`I couldn't make ${broken.slice(0, 3).join(' or ')} work. Try describing it differently.`);
+  const broken = scene.parts.filter((p) => partErrors[p.id]).map((p) => p.name); if (broken.length) say(`I couldn't make ${broken.slice(0, 3).join(' or ')} work. Try describing it differently.`, 'I couldn’t make part of that work. Try describing it differently.');
 }
 
 // ---------- other people, each with their own Claude account ----------
@@ -191,6 +194,47 @@ function welcomeOthers() {
   sampling.then((sample) => { if (!sample) { last = text; signIn('missing'); } });
 }
 
+// ---------- from the website to your own page ----------
+let door = inClaude ? null : here.get('own'); // on the website: where your own page is, if you've set that up in this browser
+if (door?.hello && here.get('name')) mouth.extra[`Welcome, ${here.get('name')}.`] = door.hello;
+/** On your own page: makes the setup that the website needs, and copies it. */
+async function setUpWebsite() {
+  const key = here.get('key') ?? newKey(), name = here.get('name') || rooms.name || '', show = (phrase, small, copied) => panel({ title: 'Know me on ascoding11.com', phrase, note: small, choices: [...(copied ? [['Open the website', website]] : [['Try again', setUpWebsite]]), ['Back', () => voicePanel()]] });
+  if (!here.set('key', key)) return show('This browser won’t let me keep that.', 'The website needs a key that this page remembers.');
+  try { await navigator.clipboard.writeText(wrap({ link: rooms.self, key, name, hello: name ? await mouth.recording(`Welcome, ${name}.`) : '', voice: ears.profile, others: ears.others, strict: ears.strict })); } catch { return show('This browser won’t let me copy.', 'Allow the clipboard for this page, then try again.'); }
+  show('Copied. Open the website, then press ⌘V.', 'You only do this once in each browser. After that, the website listens when you open it. When it hears you, it brings you here with what you said. The copy has your voiceprint in it, so don’t paste it anywhere else.', true);
+}
+/** On the website: takes the setup you paste, anywhere on the page. */
+addEventListener('paste', (e) => {
+  if (inClaude) return; const setup = unwrap(e.clipboardData?.getData('text/plain') ?? ''); if (setup === null) return; e.preventDefault();
+  if (!setup || !ears.adopt(setup)) return panel({ title: 'Your own page', phrase: 'I can’t use that.', note: 'On your own Jarvis page, open “My voice” and copy it again.' });
+  door = { link: setup.link, key: setup.key, hello: setup.hello }; here.set('anyone', null); if (setup.name) { here.set('name', setup.name); if (setup.hello) mouth.extra[`Welcome, ${setup.name}.`] = setup.hello; }
+  panel({ title: 'Your own page', phrase: 'I know you here now.', note: here.set('own', door) ? 'Talk to me here, and I’ll open your own page with what you said. To stay on this one, say “stay here”.' : LOST, choices: [LISTEN, ['Undo', () => { ears.forget(); forgetDoor(); }]] });
+});
+function forgetDoor() { door = null; here.set('own', null); voicePanel('I won’t open your own page any more.'); }
+async function goHome(text) {
+  const { link, key } = door, words = greet() || 'Welcome back.'; door = null; ears.stop(); showHeard(text || 'Jarvis'); $('reply').textContent = `${words} Opening your own page.`; mouth.hush(); mouth.say(words, 'Welcome.');
+  await Promise.race([mouth.done(), sleep(2500)]); location.assign(across({ link, key }, text));
+}
+/** Starts listening by itself if the browser allows that. If not, any click will do. */
+async function listenAtOnce() {
+  if (!(await ears.found) || !ears.checks) return; const allowed = await navigator.permissions?.query({ name: 'microphone' }).catch(() => null);
+  if (allowed?.state === 'granted') try { await ears.start(); $('reply').textContent = 'Talk to me, and I’ll open your own page.'; return; } catch (e) { console.warn(e); }
+  listenOnClick('Click anywhere, then talk to me. I’ll open your own page.');
+}
+function listenOnClick(words) {
+  if (words) $('reply').textContent = words;
+  const start = (e) => { if (ears.listening || e.target.closest?.('button, a, input, textarea, [role=dialog]')) return; removeEventListener('click', start); toggle(); }; addEventListener('click', start);
+}
+/** On your own page: you came from the website. The words are only carried out if it had this page's key. */
+async function arrive({ key, at, text }) {
+  if (at <= here.get('came', 0)) return; await rooms.ready; // you only reloaded the page
+  if (key !== here.get('key')) { if (text) { $('words').value = text; $('words').focus(); $('reply').textContent = 'Press Return, and I’ll do this.'; } return; }
+  here.set('came', at); guest = false; const words = greet(); await ears.found; if (ears.available) listenOnClick();
+  if (!text) { $('reply').textContent = `${words} Click anywhere and talk to me.`.trim(); mouth.say(words, 'Welcome.'); return; }
+  hello = words; showHeard(text); await command(text, 0, true); rest();
+}
+
 // ---------- without Claude ----------
 /** Has a long or muddled request put clearly first. If that fails, your own words will do. */
 async function tidyUp(text, sample, names, signal) {
@@ -201,14 +245,15 @@ async function tidyUp(text, sample, names, signal) {
 /** A single shape, or a ready-made design. For anything else, help with asking Claude in another tab. */
 async function manage(text, signal) {
   await ready(); const one = simple(text, Math.max(0, ...[...bench.values()].map((i) => i.info.max[2])), scene.parts.map((p) => p.name));
-  if (one) { scene.checkpoint(); say(one.says); if (!one.add) await act({ do: 'new', title: one.title }); await act({ do: 'part', ...one.part }); return; }
+  if (one) { scene.checkpoint(); say(one.says, one.add ? 'I’ve added it.' : 'Here it is.'); if (!one.add) await act({ do: 'new', title: one.title }); await act({ do: 'part', ...one.part }); return; }
   const saved = await store.named(text); if (saved) return void await act({ do: 'open_project', name: saved });
-  const d = await readyMade(text); if (!d) { say(sharedAt ? 'That one needs Claude. You can carry on with your own account.' : 'That one needs Claude. Take my question over, and bring back its answer.'); borrow(text); return; }
+  const d = await readyMade(text); if (!d) { if (door) return goHome(text); say(sharedAt ? 'That one needs Claude. You can carry on with your own account.' : 'That one needs Claude. Take my question over, and bring back its answer.'); borrow(text); return; }
   scene.checkpoint(); say(d.says); await act({ do: 'new', title: d.title }); flow.begin('ready', text); flow.expect(d.parts.length); flow.to('draw', 'I have a design for that'); for (const p of d.parts) { if (signal.aborted) return; await act({ do: 'part', ...p }); await sleep(90); }
   for (let i = 0; i < 600 && unbuilt.size && !signal.aborted; i++) await sleep(50); flow.end();
 }
 /** paste: what to take over to Claude, if you want a prompt and not a design. Null if you haven't said what it's for. */
 function borrow(text, paste) {
+  if (door) return goHome(text);
   if (paste === null) return say('Tell me what the prompt is for, all in one go.'); if (paste) say(sharedAt ? 'Claude can write that, with your own account.' : 'Claude can write that. Take what you said over to it.');
   const note = (words) => { $('borrow-note').textContent = words; }; for (const e of [$('borrow-answer'), $('borrow-build'), document.querySelector('[for=borrow-answer]')]) e.hidden = !!paste; $('borrow-answer').value = ''; $('borrow').hidden = false; $('empty').hidden = true; $('borrow-ask').hidden = $('borrow-new').hidden = false; $('borrow-ask').textContent = 'Copy my question';
   note(paste ? 'I can’t write prompts on this page by myself. Claude can, and a free account will do.' : 'I can’t design new things on this page by myself. Claude can, and a free account will do.');
@@ -222,7 +267,7 @@ function borrow(text, paste) {
   $('borrow-build').onclick = async () => {
     const got = new Actions().feed(`${$('borrow-answer').value}\n`); if (!got.length) return note('I can’t find a design in that. Paste Claude’s whole answer, from the first { to the last }.');
     closeBorrow(); partErrors = {}; unbuilt.clear(); scene.checkpoint(); for (const a of got) try { await act(a, true); } catch (e) { say(e.message); }
-    for (let i = 0; i < 600 && unbuilt.size; i++) await sleep(50); const broken = scene.parts.filter((p) => partErrors[p.id]).map((p) => p.name); if (broken.length) say(`I couldn’t make ${broken.slice(0, 3).join(' or ')} work. Ask Claude to send ${broken.length > 1 ? 'those parts' : 'that part'} again.`);
+    for (let i = 0; i < 600 && unbuilt.size; i++) await sleep(50); const broken = scene.parts.filter((p) => partErrors[p.id]).map((p) => p.name); if (broken.length) say(`I couldn’t make ${broken.slice(0, 3).join(' or ')} work. Ask Claude to send ${broken.length > 1 ? 'those parts' : 'that part'} again.`, 'I couldn’t make part of that work. Ask Claude to send it again.');
   };
 }
 function closeBorrow() { $('borrow').hidden = true; list(); }
@@ -231,7 +276,7 @@ $('borrow-close').onclick = closeBorrow;
 // ---------- listening on and off ----------
 const WHY = {
   not_granted: `The microphone is blocked for this page. Allow it in ${inClaude ? 'the page’s Permissions menu or in Chrome’s settings' : 'your browser, from the icon beside the page’s address'}. A school laptop may not let you. You can type instead.`, unavailable: `Talking isn’t available ${inClaude ? 'on this account or ' : ''}in this browser. You can type instead.`,
-  rate_limited: 'The microphone is busy. Close other tabs that are listening, then try again.', upstream_error: 'I lost the microphone. Click the dial to try again.', hidden: 'I stopped listening when you left this page. Click the dial to carry on.', time_limit: 'I’ve been listening for an hour. Click the dial to carry on.',
+  rate_limited: 'The microphone is busy. Close other tabs that are listening, then try again.', upstream_error: 'I lost the microphone. Click the dial to try again.', hidden: 'I stopped listening when you left this page. Click the dial to carry on.', click: 'Click the dial, then talk to me.', time_limit: 'I’ve been listening for an hour. Click the dial to carry on.',
 };
 ears.on.words = (text, margin, more) => heard(text, margin, more).catch(console.error).then(rest);
 ears.on.state = (state, reason) => { if (state === 'listening') stayAwake(); if (WHY[reason]) $('reply').textContent = WHY[reason]; rest(); };
@@ -249,10 +294,10 @@ function toggle() { // called straight from a click or key press, which the brow
 const microphoneTrouble = (e) => (e?.name === 'NotAllowedError' ? WHY.not_granted : e?.name === 'NotFoundError' ? 'I can’t find a microphone on this computer.' : 'The voice check didn’t start, so I’m not listening. Reload the page to try again, or let anyone talk under “My voice”.');
 
 // ---------- learning your voice ----------
-/** choices: [words, what it does], the main one first. */
+/** choices: [words, what it does or where it goes], the main one first. */
 function panel({ title, phrase, note: small = '', choices = [], bar = null }) {
   $('enroll').hidden = false; $('empty').hidden = true; $('enroll-title').textContent = title; $('phrase').textContent = phrase; $('enroll-note').textContent = small; $('enroll-bar').hidden = bar === null; $('enroll-bar').value = bar ?? 0;
-  $('enroll-choices').replaceChildren(...choices.map(([words, job], i) => { const b = document.createElement('button'); b.textContent = words; b.className = i ? 'quiet' : ''; b.onclick = job; return b; }));
+  $('enroll-choices').replaceChildren(...choices.map(([words, job], i) => { const link = typeof job === 'string', b = document.createElement(link ? 'a' : 'button'); b.textContent = words; b.className = i ? 'quiet' : ''; if (link) Object.assign(b, { href: job, target: '_blank', rel: 'noopener' }); else b.onclick = job; return b; }));
 }
 function closePanel() { ears.giveUp?.(); $('enroll').hidden = true; list(); }
 function voicePanel(small) {
@@ -262,7 +307,7 @@ function voicePanel(small) {
   panel({
     title: 'Your voice', phrase: ears.checks ? 'I only answer to you.' : 'Right now, anyone can talk to me.',
     note: small || (n ? `I also know ${them}, so I can tell you apart.` : ears.checks && !ears.tested ? 'I haven’t tested myself on you yet. The test makes it much harder for someone who sounds like you to get past.' : 'If I ignore you, or someone else gets past me, choose it below.'),
-    choices: [...(ears.checks ? [[ears.tested ? 'Test me again' : 'Test me', () => testVoice()]] : [['Only answer to me', () => { setAnyone(false); voicePanel(); }]]), ['Teach me again', () => learnVoice()], ...(ears.checks ? [['Someone gets past', getsPast], ['You ignore me', ignoresMe], ['Let anyone talk', () => { setAnyone(true); voicePanel(); }]] : []), ...(n ? [[`Forget ${them}`, () => { ears.forgetOthers(); voicePanel(); }]] : []), ['Forget my voice', () => { ears.forget(); voicePanel('Your voiceprint is deleted. To set it up again, read the 12 lines.'); }]],
+    choices: [...(ears.checks ? [[ears.tested ? 'Test me again' : 'Test me', () => testVoice()]] : [['Only answer to me', () => { setAnyone(false); voicePanel(); }]]), ['Teach me again', () => learnVoice()], ...(rooms.self ? [HOME] : []), ...(door ? [['Stop opening my own page', forgetDoor]] : []), ...(ears.checks ? [['Someone gets past', getsPast], ['You ignore me', ignoresMe], ['Let anyone talk', () => { setAnyone(true); voicePanel(); }]] : []), ...(n ? [[`Forget ${them}`, () => { ears.forgetOthers(); voicePanel(); }]] : []), ['Forget my voice', () => { ears.forget(); voicePanel('Your voiceprint is deleted. To set it up again, read the 12 lines.'); }]],
   });
 }
 const stricter = (by) => { ears.strict = Math.round((ears.strict + by) * 2) / 2; voicePanel(by > 0 ? 'I’m stricter now. Have them try again.' : 'I’m less strict now. Try again.'); };
@@ -282,7 +327,7 @@ async function reading(lines, title, read, done) {
   } catch (e) { if (e?.name !== 'AbortError') { console.warn(e); await sleep(e?.name === 'NotAllowedError' ? 1500 : 0); voicePanel(microphoneTrouble(e)); } if (e?.name === 'NotAllowedError') { enrolling = false; rest(); return; } } // perhaps the reload is still to come
   here.set('resume', null); enrolling = false; rest();
 }
-const LISTEN = ['Start listening', () => { closePanel(); toggle(); }], LOST = 'This browser won’t let me keep that, so I’ll have to learn it again next time.';
+const HOME = ['Know me on ascoding11.com', () => setUpWebsite()], LISTEN = ['Start listening', () => { closePanel(); toggle(); }], LOST = 'This browser won’t let me keep that, so I’ll have to learn it again next time.';
 /** other: it's someone to keep out who reads the lines. */
 const learnVoice = (other = false) => reading(PHRASES, other ? 'Have them read this aloud' : 'Read this aloud', (show) => ears.enroll(show, other), ({ kept, same }) => {
   const lost = kept ? '' : LOST;
@@ -299,7 +344,7 @@ const testVoice = (other = false) => reading(other ? TRY : TEST, other ? 'Have t
     panel({ title: 'Someone else tried', phrase: now ? `They still get past ${times(now)} in ${n}.` : first ? 'They got past, so I’m stricter now.' : !sure ? `They didn’t get past, in ${n} tries.` : `They never got past, in ${n} tries.`, note: (now ? 'You two sound very alike to me. I can learn their voice as well, which helps, but it won’t be perfect.' : `${first ? `They passed ${times(first)} in ${n}. ` : ''}${how}${!sure ? ' I can learn their voice as well, which helps.' : was > SURE ? ' I got a little stricter to be sure of that, so I may ask you to repeat yourself more.' : ' I haven’t kept anything of their voice.'}`) + lost, choices: [...(now || !sure ? [['Learn their voice', () => learnVoice(true)]] : [LISTEN]), ['Try someone else', () => testVoice(true)], ['Back', () => voicePanel()]] }); return;
   }
   const knew = count(after), ignored = after.filter((m) => decide(m - ears.strict) === 'other').length, good = knew >= n / 2 && ignored <= n / 10, words = after.filter((m, i) => m < ears.strict && TEST[i].length < 10).length, through = sentences(after);
-  panel({ title: 'How well I know you', phrase: `I knew you ${knew} times out of ${n}.`, note: (good ? `${`From here, about ${Math.min(99, Math.floor(through * 100))} in 100 whole sentences would get through` + (knew < n ? ', some at the second try. ' : '. ')}${words * 2 >= n - knew && words ? 'Single words are harder, so say a few more when you can. ' : ''}I’ve set how strict I am from this, so someone who sounds like you has a much harder time.` : 'That isn’t good enough. Read the 12 lines again, where you’ll use me and at your normal distance, then test me again.') + lost, choices: good ? [LISTEN, ['Have someone else try', () => testVoice(true)], ['Test me again', () => testVoice()]] : [['Teach me again', () => learnVoice()], ['Test me again', () => testVoice()]] });
+  panel({ title: 'How well I know you', phrase: `I knew you ${knew} times out of ${n}.`, note: (good ? `${`From here, about ${Math.min(99, Math.floor(through * 100))} in 100 whole sentences would get through` + (knew < n ? ', some at the second try. ' : '. ')}${words * 2 >= n - knew && words ? 'Single words are harder, so say a few more when you can. ' : ''}I’ve set how strict I am from this, so someone who sounds like you has a much harder time.` : 'That isn’t good enough. Read the 12 lines again, where you’ll use me and at your normal distance, then test me again.') + lost, choices: good ? [LISTEN, ...(rooms.self ? [HOME] : []), ['Have someone else try', () => testVoice(true)], ['Test me again', () => testVoice()]] : [['Teach me again', () => learnVoice()], ['Test me again', () => testVoice()]] });
 });
 
 // ---------- help ----------
@@ -326,7 +371,7 @@ function welcome(on) { ui.welcome = on; $('tries').hidden = !on; $('ideas').hidd
 async function start(before) {
   const last = before?.parts ? before : here.get('bench'); mute(mouth.muted); welcome(!here.get('met') && !last?.parts?.length);
   scene.show(last?.parts ? last : ui.welcome ? await (await fetch(new URL('./sample.json', import.meta.url))).json() : { title: '', parts: [] }); load(scene, true); if (ui.welcome) look('spin', { on: true, speed: 0.3 });
-  setInterval(rest, 1000); rest(); if (shared) welcomeOthers();
+  setInterval(rest, 1000); rest(); if (shared) welcomeOthers(); else if (inClaude) { const came = arrived(location.hash); if (came) arrive(came).catch(console.error); } else if (door) listenAtOnce();
   // Claude reloads the page after you allow the microphone
   if (Date.now() - here.get('resume', 0) < 120000) { here.set('resume', null); await ears.found; voicePanel('Press “Start reading” to carry on.'); }
   else if (ears.outdated && !here.get('anyone') && (await ears.found)) voicePanel('I’m now much better at telling people apart, but I have to hear you once more. Read them where you’ll use me, at your normal distance.');

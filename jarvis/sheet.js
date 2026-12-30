@@ -20,7 +20,7 @@ export class Sheet {
   wait() { if (this.#gathered) this.#wait(true); }
   /** Takes a sentence if it's for the prompt. True if it did. spoken: it may not be finished. */
   take(text, spoken) {
-    const t = normalize(text); if (this.#gathered) { if (/^(?:cancel|stop|never ?mind|forget it)$/.test(t)) { this.cancel(); this.jarvis.say('Dropped it.'); } else { this.#gathered.speech = `${this.#gathered.speech} ${text}`.trim(); flow.hear(this.#gathered.speech); this.#wait(spoken); } return true; }
+    const t = normalize(text); if (this.#gathered) { if (/^(?:cancel|stop|never ?mind|forget it)$/.test(t)) { this.cancel(); this.jarvis.say('I’ve dropped it.'); } else { this.#gathered.speech = `${this.#gathered.speech} ${text}`.trim(); flow.hear(this.#gathered.speech); this.#wait(spoken); } return true; }
     if (this.#state.text && LAST.test(t)) { this.#show(); return true; }
     const ask = this.jarvis.canAsk && wanted(text); if (ask) { this.close(); this.#gathered = ask; flow.begin('prompt', ask.speech); if (!ask.speech) this.jarvis.say('Go on. What should it ask for?'); this.#wait(spoken || !ask.speech); return true; }
     if (!this.open) return false; if (COPY.test(t)) this.#copy(true); else if (SHUT.test(t)) this.close(); else if (UNDO.test(t)) this.#undo(); else if (RUN.test(t)) this.#ask(); else return false; return true;
@@ -36,7 +36,7 @@ export class Sheet {
     const s = this.#state, { sample, names, notes } = await this.jarvis.needs(); if (signal?.aborted) return; const old = s.text, from = change ? `${old} ${change}` : s.speech, long = Math.max(160, (s.len === 'full' ? 2.6 : 1.2) * from.length); $('sheet').hidden = true; if (!flow.on) flow.begin('prompt', change || s.speech); flow.to('think', change ? 'Sonnet is changing your prompt' : 'Sonnet is reading what you said');
     try {
       const { text, cut } = await write(sample, { speech: s.speech, prompt: old, change, use: s.use, len: s.len, notes, names, signal, onText: (t) => { if (signal?.aborted) return; flow.to('draw'); flow.tidy(`${t} `); const n = t.trim().split(/\s+/).length; flow.part(1 - Math.exp((-1.6 * t.length) / long), `Sonnet is writing your prompt: ${n} word${n === 1 ? '' : 's'}`, true); } });
-      if (signal?.aborted) return flow.end(false); Object.assign(s, { before: old || null, text }); this.#keep(); flow.end(); await new Promise((ok) => { setTimeout(ok, 900); }); this.#show(cut ? 'It was cut off at the end. Try Short, or say it in two parts.' : 'Say or type what to change, or “close it”.'); this.jarvis.say(change ? 'Changed.' : 'Your prompt is ready.');
+      if (signal?.aborted) return flow.end(false); Object.assign(s, { before: old || null, text }); this.#keep(); flow.end(); await new Promise((ok) => { setTimeout(ok, 900); }); this.#show(cut ? 'It was cut off at the end. Try Short, or say it in two parts.' : 'Say or type what to change, or “close it”.'); this.jarvis.say(change ? 'I’ve changed it.' : 'Your prompt is ready.');
     } catch (e) { flow.end(false); if (old) this.#show(); if (!signal?.aborted) throw e; }
   }
   async #ask() {

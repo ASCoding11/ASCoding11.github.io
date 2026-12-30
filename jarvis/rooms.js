@@ -10,9 +10,9 @@ const mend = (t) => t.replace(/\b(?:a\.? ?s\.?|as|ask|ace|ass|es|asc|ascii|az|s)
 const bare = (t) => t.replace(/^(?:(?:the|my|our|a|new|newly made) )+/, '').replace(/ (?:page|app|artifact|tab|section|website|site)$/, '');
 
 export class Rooms {
-  name = ''; mine = false; all = []; now = null; #embed = null; #showing = null;
+  name = ''; self = ''; mine = false; all = []; now = null; #embed = null; #showing = null;
   constructor(claude) {
-    this.ready = fetch(new URL('./rooms.json', import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => { this.name = d.name || ''; this.mine = !!d.mine; this.all = d.rooms || []; });
+    this.ready = fetch(new URL('./rooms.json', import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => { this.name = d.name || ''; this.self = d.self || ''; /* where this very page is */ this.mine = !!d.mine; this.all = d.rooms || []; });
     this.claude = claude; $('room-close').onclick = () => this.close();
   }
   /** The room a sentence asks for, 'everything', 'leave', or null. */

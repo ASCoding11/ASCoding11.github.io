@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Jarvis has a proper voice now",
+  "tags": [
+    "Jarvis"
+  ],
+  "items": [
+    "Jarvis now speaks as a British man, on every computer. Before, it used whatever voice your browser happened to have."
+  ],
+  "es": {
+    "Jarvis has a proper voice now": "Jarvis ya tiene su propia voz",
+    "Jarvis": "Jarvis",
+    "Jarvis now speaks as a British man, on every computer. Before, it used whatever voice your browser happened to have.": "Jarvis ahora habla con voz de hombre británico en todos los ordenadores. Antes usaba la voz que tuviera tu navegador."
+  }
+}
