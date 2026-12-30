@@ -59,9 +59,12 @@ why) before changing it.
   every blow winds up, lands with the hit, carries on past the mark and comes back to a guard. On the ground they are
   captured moves taken from MotionKit by `tools/moves/bake.js` (`right`, `left`, `haymaker`, `lunge`, and the landings
   `absorb` and `absorbRun`); in the air they are poses run by `Poses.strike`, hips and back first and the arm after them.
+  A blow done as a pose can name the one it goes on to (`S.show.out`), so nobody stands frozen at the end of it, and how far the arms
+  carry past the mark (`S.show.arm`, .8 if not given). The clap uses both: the fists meet, then his own blast throws the hands apart.
   In `MOVES` (`js/chars.js`) `hit` is when the game deals the blow, `go` where the wind-up ends, `step` that the clip has
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
-  not drop it. When the hand that strikes is the one that has just struck (the `right` after the `haymaker`),
+  not drop it, and that includes the ones made in code (`proc`: the jump, the landing, getting up). Dropping a landing whole when a punch
+  cut it short threw his hips up 18 cm in one frame (`tests/moves.js`, "a blow straight out of a landing"). When the hand that strikes is the one that has just struck (the `right` after the `haymaker`),
   `AP.move` gives it `tin` .12 to .14 s instead of its own `in`, or the arm is yanked back faster than it punches
   (`tests/chain.js`, strip `combo4`); the blow still lands at the same time. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.

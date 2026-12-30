@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en" data-look="project"> <!-- inside a project: the look the apps share (stage/, see README) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0808">
+<title>Grade planner | ASCoding</title>
+<meta name="description" content="Work out your grade, what you need on the final, and what a missing assignment is costing you, across every class. Free, no account, saved in your own browser.">
+<link rel="canonical" href="https://ascoding11.github.io/grade-planner/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="Grade planner | ASCoding">
+<meta property="og:description" content="Work out your grade, what you need on the final, and what a missing assignment is costing you, across every class. Free, no account, saved in your own browser.">
+<meta property="og:url" content="https://ascoding11.github.io/grade-planner/">
+<meta property="og:image" content="https://ascoding11.github.io/grade-planner/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ascoding11.github.io/grade-planner/preview.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Grade planner",
+ "url": "https://ascoding11.github.io/grade-planner/",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any (web browser)",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "description": "Work out your grade, what you need on the final, and what a missing assignment is costing you, across every class. Free, no account, saved in your own browser.",
+ "author": {"@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/"}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
+<script src="/stage/theme.js?v=20261230b"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<link rel="stylesheet" href="/stage/site.css?v=20261230b">
+<link rel="stylesheet" href="/stage/pages.css?v=20261230b">
+<style>
+:root{--warn:#9A5B00; --warn-bg:#FFF4DE; --track:#E3E8E1; --good-bg:#E4F4EA}
+/* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
+@media screen{:root:not([data-theme="light"]){--warn:#F2B35B; --warn-bg:#2E2618; --track:#353940; --good-bg:#14271C}}
+button{font:inherit;color:inherit}
+button.btn{cursor:pointer;color:var(--ink)}
+button.btn.primary{color:var(--accent-ink)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+@media (pointer:coarse){.btn.sm{min-height:44px}}
+.btn.ghost{background:none}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--panel-2)}.btn.danger:hover{color:var(--down)}}
+.btn:disabled{opacity:.5;cursor:default}
+.hide{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--ink-2)}
+.small{font-size:14px;color:var(--ink-2)}
+/* once there is work in it the page is a tool, not an introduction: the header shrinks */
+body.in-use header .kicker,body.in-use header .intro{display:none}
+body.in-use header{padding-top:20px;padding-bottom:20px}
+body.in-use header h1{font-size:clamp(30px,3.4vw,42px);margin:0}
+body.in-use .lead>.actions{margin-top:0}
+@media (min-width:900px){body.in-use .lead>.actions{justify-content:flex-end}}
+#app{display:flex;flex-direction:column}
+.sec{padding-top:44px}
+.sec>h2{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.sec>h2 .sub{font-size:15px;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--ink-2)}
+.sec>h2 .end{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sec>h2 .btn{font-stretch:100%;letter-spacing:0}
+.card{background:var(--panel);border-radius:var(--r-big);padding:clamp(18px,2.6vw,30px);min-width:0}
+.card h3{font-weight:680;font-size:20px;line-height:1.2;margin:0 0 6px}
+.card p{margin:0 0 12px;color:var(--ink-2)}
+.card p:last-child{margin-bottom:0}
+.stackd{display:flex;flex-direction:column;gap:18px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--warn-bg);border-radius:var(--r-card);padding:14px 18px;margin-bottom:16px;font-size:15px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
+input[type=text],input[type=date],select,textarea{font:inherit;font-size:15px;font-weight:400;background:var(--panel-2);border:1px solid transparent;border-radius:var(--r-field);padding:9px 13px;color:var(--ink);min-height:44px;min-width:0;width:100%}
+textarea{resize:vertical;line-height:1.55}
+/* iPhones zoom the page in when a box's text is under 16px */
+@media (pointer:coarse){input[type=text],input[type=date],select,textarea{font-size:16px}}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px;cursor:pointer}
+.msg{font-size:14px;padding:12px 16px;border-radius:var(--r-field);background:var(--panel-2);margin:12px 0 0}
+.msg.warn{background:var(--warn-bg);color:var(--ink)}
+.msg:empty{display:none}
+.chip{display:inline-block;font-size:12.5px;font-weight:550;background:var(--panel-2);border:1px solid transparent;border-radius:999px;padding:2px 11px;color:var(--ink-2);white-space:nowrap}
+.chip.good{color:var(--up);border-color:var(--up)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.chip.bad{color:var(--down);border-color:var(--down)}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--ink-2);font-size:20px;line-height:1;flex:0 0 auto}
+@media (hover:hover) and (pointer:fine){.x:hover{background:var(--panel-2);color:var(--ink)}}
+@media (pointer:coarse){.x{width:44px;height:44px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel);border-radius:var(--r-card);padding:18px 20px;min-width:0}
+.stat .k{font-size:13px;font-weight:550;color:var(--ink-2)}
+.stat .v{font-stretch:125%;font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.stat .v small{font-size:.6em;color:var(--ink-2)}
+.stat .s{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.stat.bad .v{color:var(--down)} .stat.warn .v{color:var(--warn)} .stat.good .v{color:var(--up)}
+details.box{border-radius:var(--r-field);background:var(--panel-2);margin-top:12px}
+details.box>summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:14px;min-height:44px}
+details.box>div{padding:0 14px 14px}
+.toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;max-width:calc(100vw - 32px);margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-size:15px}
+.toast button{background:none;border:1px solid currentColor;border-radius:999px;padding:6px 12px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap;min-height:36px}
+@media (max-width:899px){body.in-use .lead>.actions{margin-top:14px}} /* phone header gap */
+/* ---- the quick answer */
+.quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media (max-width:820px){.quick{grid-template-columns:minmax(0,1fr);gap:18px}}
+.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+@media (max-width:420px){.q3{grid-template-columns:repeat(2,minmax(0,1fr))}.q3 label:last-child{grid-column:1/-1}}
+.big{font-stretch:125%;font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.035em;margin:0 0 6px}
+.big.bad{color:var(--down)} .big.good{color:var(--up)} .big.warn{color:var(--warn)}
+.card p.lede{color:var(--ink);font-size:16px}
+.ifs{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.ifs th{font-size:13px;font-weight:600;color:var(--ink-2);text-align:left;padding:4px 0}
+.ifs td{padding:7px 0;border-top:1px solid var(--line)}
+.ifs th:last-child,.ifs td:last-child{text-align:right}
+.ifs tr.hit td{font-weight:680}
+/* ---- a class */
+.cls{background:var(--panel);border-radius:var(--r-big);min-width:0}
+.cls>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:clamp(16px,2.4vw,24px) clamp(18px,2.6vw,30px);border-radius:inherit}
+.cls>summary::-webkit-details-marker{display:none}
+.cls>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cls .nm{font-weight:680;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.cls .nm::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);margin:0 0 4px 12px;transition:transform .15s}
+.cls[open] .nm::after{transform:rotate(-135deg);margin-bottom:-1px}
+.cls .now{font-stretch:125%;font-weight:700;font-size:clamp(22px,3vw,30px);letter-spacing:-.03em;text-align:right;grid-row:span 2;white-space:nowrap}
+.cls .now small{display:block;font-size:13px;font-weight:550;font-stretch:100%;letter-spacing:0;color:var(--ink-2)}
+.cls .ans{font-size:15px;color:var(--ink-2)}
+.cls .ans .chip{margin-right:6px}
+.in{padding:0 clamp(14px,2.6vw,30px) clamp(18px,2.6vw,28px)}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:end;margin-bottom:6px}
+.top .g{display:flex;gap:8px}
+.top .g input{width:84px;flex:none}
+@media (max-width:700px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.top>:first-child{grid-column:1/-1}}
+.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.plan div{background:var(--panel-2);border-radius:var(--r-field);padding:10px 12px;font-size:13px;color:var(--ink-2);min-width:0}
+.plan b{display:block;font-size:17px;color:var(--ink);font-weight:680;white-space:nowrap}
+@media (max-width:560px){.plan{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.plancap{font-size:14px;color:var(--ink-2);margin:18px 0 0}
+.cat{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.chead{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.chead .cn{flex:1 1 170px;font-weight:650;background:none;padding-left:0;font-size:17px}
+.chead .cn:hover,.chead .cn:focus{background:var(--panel-2);padding-left:13px}
+.unit{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.unit input{width:62px;text-align:center;padding:8px 6px}
+.chead .avg{font-weight:680;min-width:64px;text-align:right}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 84px 10px 84px 124px 36px;gap:8px;align-items:center;margin-top:8px}
+.it .sl{color:var(--ink-2);text-align:center}
+.it .n{grid-column:1/-1;font-size:14px;color:var(--ink-2);margin:-2px 0 4px 13px}
+.it .n:empty{display:none}
+.it.missing .n{color:var(--warn)}
+.it input.num{text-align:center;padding-left:6px;padding-right:6px}
+@media (pointer:coarse){.it{grid-template-columns:minmax(0,1fr) 84px 10px 84px 124px 44px}}
+@media (max-width:700px){
+  .it{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) minmax(0,1.7fr) 44px;gap:6px 6px;margin-top:14px}
+  .it .iname{grid-column:1/-1}
+}
+.iadd{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.foot .danger{margin-left:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.scale{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:12px 0}
+.scale label{display:flex;align-items:center;gap:8px;font-weight:680}
+.scale span{width:26px}
+.steps{padding-left:20px;margin:14px 0;color:var(--ink-2)} .steps li{margin:6px 0} .steps b{color:var(--ink)}
+.bm{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:650;text-decoration:none;border-radius:999px;padding:11px 20px;min-height:44px;cursor:grab}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="../">ASCoding</a>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering</a></nav>
+  </div>
+<main>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Grades, worked backwards</p>
+      <h1>Grade planner</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">See the grade you have now, what you need on the work that's left to finish with the grade you want, and what a missing assignment is really costing you.</p>
+      <div class="actions"><button class="btn primary" type="button" data-act="add">Add a class</button><a class="btn" href="#canvas">Bring in from Canvas</a><button class="btn ghost" type="button" data-act="sample" id="bSample">Try it with an example</button></div>
+    </div>
+  </header>
+
+  <noscript><p class="msg warn">Grade planner needs JavaScript turned on.</p></noscript>
+
+  <div id="app">
+    <section class="sec hide" id="secClasses" aria-labelledby="hC">
+      <div class="banner hide" id="exBar"><span><b>This is an example.</b> Change anything you like: nothing here is saved.</span><button class="btn sm" type="button" data-act="mine">Use my own classes</button></div>
+      <h2 id="hC">Your classes <span class="sub" id="cSub"></span></h2>
+      <div class="stats" id="stats"></div>
+      <div class="stackd" id="classes"></div>
+    </section>
+
+    <section class="sec" id="secQuick" aria-labelledby="hQ">
+      <h2 id="hQ">What do I need on the final?</h2>
+      <div class="card quick">
+        <div>
+          <div class="q3">
+            <label class="f">Grade now, %<input type="text" inputmode="decimal" id="qNow" placeholder="87.5" autocomplete="off"></label>
+            <label class="f">Final is worth, %<input type="text" inputmode="decimal" id="qW" placeholder="20" autocomplete="off"></label>
+            <label class="f">Grade you want<select id="qGoal"></select></label>
+          </div>
+          <p class="small" style="margin-top:14px">The final's weight is on your syllabus. If the final sits inside a bigger category, like Tests, add the class instead: the sum is different.</p>
+          <button class="btn sm hide" type="button" id="qSave">Save it as a class</button>
+        </div>
+        <div id="qOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="canvas" aria-labelledby="hI">
+      <h2 id="hI">Bring in from Canvas</h2>
+      <div class="card two">
+        <div>
+          <p>A bookmark button copies your classes, category weights and scores out of Canvas while you're logged in, so you don't have to type them. They go straight to this page in your browser and nowhere else.</p>
+          <a class="bm" id="bm" href="#" title="Drag me to your bookmarks bar">Send my grades</a>
+          <details class="box" id="bmMore"><summary>Can't drag it? (iPad, phone)</summary><div>
+            <p>Bookmark any page, then edit that bookmark and replace its address with this code. Open Canvas in your browser, not the app, log in, and open the bookmark.</p>
+            <button class="btn sm" type="button" id="bmCopy">Copy bookmark code</button></div></details>
+        </div>
+        <div>
+          <ol class="steps" style="margin-top:0">
+            <li><b>Drag the Send my grades button</b> onto your bookmarks bar. (No bar? Press Ctrl+Shift+B, or ⌘+Shift+B on a Mac.)</li>
+            <li><b>Open Canvas</b> and log in, on any page.</li>
+            <li><b>Click the bookmark.</b> Your classes open here. Click it again any time to bring in new scores: your goals and guesses stay.</li>
+          </ol>
+          <p class="small">Canvas only shows what your teachers put in it. If a class is graded somewhere else, add it by hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="hS">
+      <h2 id="hS">Your school's scale, and your data</h2>
+      <div class="two">
+        <div class="card">
+          <h3>Grading scale</h3>
+          <p>The lowest percent that earns each letter.</p>
+          <div class="acts"><button class="btn sm" type="button" data-scale="plain">A, B, C, D, F</button><button class="btn sm" type="button" data-scale="pm">With + and −</button></div>
+          <div class="scale" id="scale"></div>
+          <label class="check"><input type="checkbox" id="round"> My teachers round up (89.5 counts as 90)</label>
+          <label class="unit">Late work usually earns <input type="text" inputmode="decimal" id="late"> % of full marks</label>
+        </div>
+        <div class="card">
+          <h3>Your data</h3>
+          <p>Everything is saved in this browser on this device only. There's no account, and we never see your grades. Clearing your browser's data erases them, so keep a backup.</p>
+          <div class="acts"><button class="btn sm" type="button" data-act="backup">Download a backup</button><button class="btn sm" type="button" data-act="restore">Restore a backup</button><button class="btn sm danger" type="button" data-act="erase">Erase everything</button></div>
+          <input type="file" id="file" accept=".json,application/json" class="hide" aria-label="Backup file">
+          <p class="small" style="margin-top:14px">Teachers can curve, drop or excuse work without saying so here. Treat this as a close estimate, and your school's gradebook as the real one.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+  <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+</div>
+<!-- The Canvas bookmark: it runs on the student's own Canvas page, reads their classes and scores with their login, and opens this page with
+     them after the #, which a browser never sends to a server. -->
+<script type="text/plain" id="bmSrc">
+(async function(){
+var O='__ORIGIN__';
+if(!window.ENV||!ENV.current_user_id){alert('Grade planner: open Canvas and log in first, then click this bookmark on any Canvas page.');return;}
+var w=window.open('','gradeplanner');
+try{w.document.write('<title>Grade planner</title><body style="font:16px system-ui;padding:32px;background:#0A0808;color:#F5F0EC"><b>Grade planner</b><p>Reading your Canvas grades…</p></body>');}catch(e){}
+function J(t){return JSON.parse(t.replace(/^while\(1\);/,''));}
+async function all(u){var out=[];var n=0;while(u&&n<20){n++;var r=await fetch(u,{credentials:'same-origin',headers:{Accept:'application/json'}});if(!r.ok)throw new Error('Canvas said '+r.status);out=out.concat(J(await r.text()));var m=/<([^>]+)>;\s*rel="next"/.exec(r.headers.get('Link')||'');u=m?m[1]:null;}return out;}
+try{
+var cs=await all('/api/v1/courses?enrollment_state=active&include[]=total_scores&include[]=current_grading_period_scores&per_page=100'),out=[],bad=[];
+cs=cs.filter(function(c){return c&&c.id&&!c.access_restricted_by_date;});
+await Promise.all(cs.map(async function(c){
+var e=(c.enrollments||[]).filter(function(x){return x.type==='student'||x.type==='StudentEnrollment';})[0];if(!e)return;
+var p=e.has_grading_periods&&e.current_grading_period_id,u='/api/v1/courses/'+c.id+'/assignment_groups?include[]=assignments&include[]=submission&per_page=100',gs;
+try{gs=await all(u+(p?'&grading_period_id='+p:''));}catch(x){p=0;try{gs=await all(u);}catch(y){bad.push(c.name);return;}}
+out.push({id:c.id,n:c.name,w:c.apply_assignment_group_weights?1:0,s:p?e.current_period_computed_current_score:e.computed_current_score,p:p?e.current_grading_period_title||'':'',g:gs.map(function(g){return{id:g.id,n:g.name,w:g.group_weight,d:(g.rules&&g.rules.drop_lowest)||0,a:(g.assignments||[]).filter(function(a){return a&&a.grading_type!=='not_graded'&&!a.omit_from_final_grade&&!(a.submission&&a.submission.excused);}).map(function(a){var s=a.submission||{},h=typeof s.score==='number';return[a.id,String(a.name||'').slice(0,90),h?s.score:null,a.points_possible||0,s.missing&&!s.score?2:h?1:0];})};})});
+}));
+var p=JSON.stringify({v:1,host:location.host,bad:bad,courses:out}),h;
+if(window.CompressionStream){var b=new Uint8Array(await new Response(new Blob([p]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),bin='';for(var i=0;i<b.length;i++){bin+=String.fromCharCode(b[i]);}h='z'+btoa(bin);}else{h='j'+btoa(unescape(encodeURIComponent(p)));}
+h=h.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+var url=O+'#canvas='+h;
+if(w&&!w.closed){w.location.href=url;}else{location.href=url;}
+}catch(e){try{w.close();}catch(_){}alert('Grade planner could not read your Canvas grades ('+e.message+'). You can still add your classes by hand.');}
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const str = (v, n) => typeof v === 'string' ? v.slice(0, n || 300) : typeof v === 'number' && isFinite(v) ? String(v) : '';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const KEY = 'grade-planner:v1';
+const SCALES = { plain: [['A', 90], ['B', 80], ['C', 70], ['D', 60], ['F', 0]],
+  pm: [['A+', 97], ['A', 93], ['A-', 90], ['B+', 87], ['B', 83], ['B-', 80], ['C+', 77], ['C', 73], ['C-', 70], ['D+', 67], ['D', 63], ['D-', 60], ['F', 0]] };
+// A number a student typed: "87", "87.5%", "87,5". Nothing usable gives null.
+const num = v => { const m = /^\s*(\d{0,6}(?:[.,]\d{0,4})?)\s*%?\s*$/.exec(String(v == null ? '' : v)), n = m ? parseFloat(m[1].replace(',', '.')) : NaN; return isFinite(n) ? n : null; };
+/* ---------------------------------------------------------------- maths: start (tested in _tests/grade-planner.test.js)
+   An item is done (scored), todo (still to come), guess (the student's own guess at a score) or missing (counts as 0 until handed in). */
+// Points earned and possible in one category once its `drop` lowest scores are gone: the set that leaves the best percent, as Canvas does it.
+function sumCat(list, drop){
+  const real = list.filter(i => i.m > 0), extra = list.reduce((t, i) => i.m > 0 ? t : t + i.g, 0), n = real.length - Math.min(drop || 0, Math.max(0, real.length - 1));
+  const add = l => ({ g: l.reduce((t, i) => t + i.g, 0), m: l.reduce((t, i) => t + i.m, 0) });
+  let keep = real, r = add(real);
+  if (n < real.length) for (let k = 0; k < 60; k++) {
+    const q = r.g / r.m, next = real.slice().sort((a, b) => (b.g - q * b.m) - (a.g - q * a.m)).slice(0, n), s = add(next);
+    if (keep.length === n && s.g / s.m <= q + 1e-12) break;
+    keep = next; r = s;
+  }
+  return { g: r.g + extra, m: r.m };
+}
+const weighted = c => c.mode === 'weights' && c.cats.some(k => k.weight > 0);
+/* The class percent. x null: the grade now, from scored and missing work. x a fraction: the grade at the end if everything still to come earns
+   that share of its points; guesses count as guessed, and a weighted category with nothing in it yet earns x too.
+   `alt` swaps in other points for one item, {id: points}, or leaves it out, {id: null}. */
+function total(c, x, alt){
+  const end = x !== null, w = weighted(c), pts = i => {
+    if (alt && i.id in alt) return alt[i.id];
+    if (i.st === 'done') return i.got;
+    if (i.st === 'missing') return i.got || 0;
+    return !end ? null : i.st === 'guess' ? i.got : x * i.max;
+  };
+  let g = 0, m = 0, sum = 0, of = 0;
+  for (const k of c.cats) {
+    const list = c.items.filter(i => i.cat === k.id).map(i => ({ g: pts(i), m: i.max })).filter(i => i.g !== null), r = sumCat(list, k.drop);
+    if (!w) { g += r.g; m += r.m; continue; }
+    if (!(k.weight > 0)) continue;
+    if (r.m > 0) { sum += k.weight * r.g / r.m; of += k.weight; }
+    else if (end) { sum += k.weight * x; of += k.weight; }   // nothing scored in it yet
+  }
+  if (!w) return m > 0 ? 100 * g / m : null;
+  return of > 0 ? 100 * sum / Math.min(100, of) : null;     // weights over 100 are extra credit, under 100 are scaled up
+}
+// What is still to come: items with no score or guess, and weighted categories with nothing in them.
+function left(c){
+  const w = weighted(c), counts = k => !w || k.weight > 0;
+  const items = c.items.filter(i => i.st === 'todo' && i.max > 0 && c.cats.some(k => k.id === i.cat && counts(k)));
+  return { items, empty: w ? c.cats.filter(k => k.weight > 0 && !c.items.some(i => i.cat === k.id && i.max > 0)) : [] };
+}
+/* The share of the points still to come that reaches `target` percent, rounded up to a tenth of a percent.
+   {kind: 'none' (no scores or work yet) | 'final' (nothing left) | 'safe' (there even with zeros) | 'need', need, best, now} */
+function plan(c, target){
+  const l = left(c), now = total(c, null), n = l.items.length + l.empty.length, f = x => total(c, x);
+  if (!n) { const e = f(0); return e === null ? { kind: 'none', now } : { kind: 'final', now, end: e, hit: e >= target - 1e-9 }; }
+  const best = f(1), low = f(0), out = { now, best, low, n, only: n === 1 ? l.items[0] || l.empty[0] : null };
+  if (low >= target - 1e-9) return Object.assign(out, { kind: 'safe' });
+  let a = 0, b = 5;
+  if (f(b) < target) return Object.assign(out, { kind: 'need', need: Infinity });
+  for (let k = 0; k < 60; k++) { const mid = (a + b) / 2; if (f(mid) >= target - 1e-9) b = mid; else a = mid; }
+  return Object.assign(out, { kind: 'need', need: Math.ceil(b * 1000 - 1e-6) / 10 });
+}
+// What the final has to be, from the grade now and how much the final is worth.
+const finalNeed = (now, w, target) => Math.ceil(((target - now * (1 - w / 100)) / (w / 100)) * 10 - 1e-6) / 10;
+// Cut, never rounded up: 89.96 must not read 90.0 next to a B.
+const p1 = v => (Math.floor(v * 10 + 1e-6) / 10).toFixed(1).replace(/\.0$/, '') + '%';
+const letterOf = (v, scale, round) => { const s = scale.find(r => v + (round ? .5 : 0) >= r[1] - 1e-9); return s ? s[0] : scale[scale.length - 1][0]; };
+const gpaOf = l => { const b = { A: 4, B: 3, C: 2, D: 1, F: 0 }[l[0]]; return b === undefined ? null : b === 0 ? 0 : Math.min(4, b + (l[1] === '+' ? .3 : l[1] === '-' ? -.3 : 0)); };
+// One line of a pasted list: "Unit 3 quiz 18/20", "Essay 85%", "Lab report missing /30", "Final exam /100".
+function readLine(t){
+  t = t.replace(/[\u2212\u2013\u2014]/g, '-').replace(/\t+/g, ' ').trim(); if (!t) return null;
+  let st = null, got = null, max = 100, name = t, m;
+  if (/\bmissing\b|\bnot (?:turned|handed) in\b/i.test(name)) { st = 'missing'; name = name.replace(/\(?\b(?:missing|not (?:turned|handed) in)\b\)?/i, ' - ').replace(/[\s-]+$/, ''); }
+  if ((m = /(\d+(?:\.\d+)?)\s*(?:\/|out of)\s*(\d+(?:\.\d+)?)(?:\s*(?:pts?|points))?(?:\s*\(?\d+(?:\.\d+)?\s*%\)?)?\s*$/i.exec(name))) { got = +m[1]; max = +m[2]; }
+  else if ((m = /(\d+(?:\.\d+)?)\s*%\s*$/.exec(name))) got = +m[1];
+  else if ((m = /[-_]*\s*\/\s*(\d+(?:\.\d+)?)(?:\s*(?:pts?|points))?\s*$/i.exec(name))) max = +m[1];
+  if (m) name = name.slice(0, m.index);
+  name = name.replace(/[\s:,\-|]+$/, '').replace(/\s+/g, ' ').trim();
+  return { name: name.slice(0, 120) || 'Item', got: st === 'missing' ? got || null : got, max, st: st || (got === null ? 'todo' : 'done') };
+}
+/* maths: end */
+
+/* ---------------------------------------------------------------- what is saved */
+const id = v => str(v, 40).replace(/[^\w-]/g, ''), clampN = (v, a, b) => { const n = typeof v === 'number' ? v : num(v); return n === null || !isFinite(n) ? null : Math.min(b, Math.max(a, n)); };
+const stOf = i => i.st === 'missing' ? 'missing' : i.got === null ? 'todo' : i.st === 'guess' ? 'guess' : 'done';
+function cleanClass(o){
+  if (!o || typeof o !== 'object') return null;
+  const c = { id: id(o.id) || uid(), at: clampN(o.at, 0, 9e15) || 1, name: str(o.name, 120), mode: o.mode === 'points' ? 'points' : 'weights',
+    goal: typeof o.goal === 'number' && isFinite(o.goal) ? clampN(o.goal, 0, 200) : str(o.goal, 4) || 'A', cats: [], items: [] };
+  for (const k of Array.isArray(o.cats) ? o.cats.slice(0, 40) : []) if (k && typeof k === 'object')
+    c.cats.push({ id: id(k.id) || uid(), name: str(k.name, 80), weight: clampN(k.weight, 0, 999), drop: Math.round(clampN(k.drop, 0, 50) || 0) });
+  if (!c.cats.length) c.cats.push({ id: uid(), name: 'Everything', weight: null, drop: 0 });
+  for (const i of Array.isArray(o.items) ? o.items.slice(0, 1500) : []) if (i && typeof i === 'object') {
+    const max = clampN(i.max, 0, 999999), n = { id: id(i.id) || uid(), name: str(i.name, 120), cat: id(i.cat), got: clampN(i.got, 0, 999999), max: max === null ? 100 : max, st: str(i.st, 10) };
+    if (!c.cats.some(k => k.id === n.cat)) n.cat = c.cats[0].id;
+    n.st = stOf(n); c.items.push(n);
+  }
+  if (o.cid) { c.cid = str(o.cid, 120); const s = clampN(o.canvas, 0, 9999); if (s !== null) c.canvas = s; if (o.period) c.period = str(o.period, 80); }
+  return c;
+}
+function cleanScale(a){
+  const s = (Array.isArray(a) ? a.slice(0, 20) : []).filter(r => Array.isArray(r) && str(r[0], 4)).map(r => [str(r[0], 4), clampN(r[1], 0, 200) || 0]).sort((x, y) => y[1] - x[1]);
+  return s.length > 1 ? s : SCALES.plain.map(r => r.slice());
+}
+function clean(o){
+  const gone = {}; for (const k in o.gone && typeof o.gone === 'object' ? o.gone : {}) if (id(k) === k && o.gone[k] > 0) gone[k] = +o.gone[k];
+  const late = clampN(o.late, 0, 100), seen = new Set();
+  return { v: 1, classes: o.classes.slice(0, 60).map(cleanClass).filter(c => c && !seen.has(c.id) && seen.add(c.id)), gone, setAt: clampN(o.setAt, 0, 9e15) || 0, scale: cleanScale(o.scale), round: o.round === true, late: late === null ? 70 : late };
+}
+const fresh = () => clean({ classes: [] });
+/* ---------------------------------------------------------------- saving: this browser only.
+   Two tabs can be open at once: each classes entry carries `at`, when it last changed, and `gone` remembers what was deleted, so a save
+   keeps the newer copy of each one instead of writing over the other tab's work. */
+const parse = raw => { try { const o = JSON.parse(raw); return o && typeof o === 'object' && o.v === 1 && Array.isArray(o.classes) ? clean(o) : null; } catch (e) { return null; } };
+function merge(a, b){   // b wins a tie
+  const gone = Object.assign({}, a.gone, b.gone), m = new Map();
+  for (const o of [a, b]) for (const c of o.classes) { const h = m.get(c.id); if (!h || c.at >= h.at) m.set(c.id, c); }
+  for (const id in a.gone) if (b.gone[id] > 0) gone[id] = Math.max(a.gone[id], b.gone[id]);
+  const order = [...b.classes, ...a.classes].map(c => c.id), base = b.setAt >= a.setAt ? b : a;
+  return Object.assign({}, base, { gone, classes: [...new Set(order)].map(id => m.get(id)).filter(c => !(gone[c.id] >= c.at)) });
+}
+let S = null, last = null, saveOk = true;
+const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+function load(){
+  last = read(); S = last ? parse(last) : null;
+  if (last && !S) {   // unreadable: keep a copy before anything is written over it
+    try { localStorage.setItem(KEY + ':unread', last); } catch (e) {}
+    const raw = last; setTimeout(() => toast('Your saved work couldn’t be read. A copy is kept.', 'Download it', () => download('grade-planner-unread.txt', raw, 'text/plain')), 300);
+  }
+  S = S || fresh();
+}
+function save(){
+  if (S.example) return false;   // the example is never saved, so it can't replace real work
+  const now = read(), theirs = now && now !== last ? parse(now) : null;
+  if (theirs) S = merge(theirs, S);
+  const raw = JSON.stringify(S);
+  try { localStorage.setItem(KEY, raw); last = raw; saveOk = true; }
+  catch (e) { if (saveOk) toast('This browser isn’t letting the page save. Download a backup before you close it.', 'Download', backup); saveOk = false; }
+  return !!theirs;
+}
+const backup = () => download('grade-planner-backup-' + new Date().toLocaleDateString('en-CA') + '.json', JSON.stringify(S), 'application/json');
+function download(name, text, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+let toastT = 0;
+function toast(msg, act, fn){
+  document.querySelectorAll('.toast').forEach(t => t.remove()); clearTimeout(toastT);
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+  const s = document.createElement('span'); s.textContent = msg; t.append(s);
+  if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act; b.onclick = () => { t.remove(); fn(); }; t.append(b); }
+  document.body.append(t); toastT = setTimeout(() => t.remove(), act ? 9000 : 4000);
+}
+function restore(file){
+  const r = new FileReader();
+  r.onload = () => {
+    const o = parse(String(r.result));
+    if (!o) { toast('That file isn’t a Grade planner backup.'); return; }
+    if (S.example) load();
+    const was = JSON.stringify(S), stamp = Date.now();
+    o.classes.forEach(c => { c.at = stamp; }); o.setAt = stamp; o.gone = {};
+    S = merge(S, o); save(); draw();
+    toast('Backup restored.', 'Undo', () => { const p = parse(was); p.classes.forEach(c => { c.at = Date.now(); }); S.classes.forEach(c => { if (!p.classes.some(q => q.id === c.id)) p.gone[c.id] = Date.now(); }); p.setAt = Date.now(); S = p; save(); draw(); });
+  };
+  r.readAsText(file);
+}
+window.addEventListener('storage', e => {
+  if (S.example) return;
+  if (e.key !== KEY && e.key !== null) return;
+  const now = read(), theirs = now && now !== last ? parse(now) : null;
+  if (theirs) { S = merge(theirs, S); last = now; draw(); } else if (!now) { last = null; S = fresh(); draw(); }
+});
+
+/* ---------------------------------------------------------------- answers in words */
+const goalPct = g => { if (typeof g === 'number') return g; const r = S.scale.find(s => s[0] === g) || S.scale.find(s => s[0][0] === g[0]) || S.scale[0]; return r[1] - (S.round && r[1] > 0 ? .5 : 0); };
+const goalName = g => typeof g === 'number' ? p1(g) : (S.scale.find(s => s[0] === g) || S.scale.find(s => s[0][0] === g[0]) || S.scale[0])[0];
+const an = l => (/^[AF]/.test(l) || /^(8|11(?!\d)|18(?!\d))/.test(l) ? 'an ' : 'a ') + l;
+const L = v => letterOf(v, S.scale, S.round);
+const trim = n => String(Math.round(n * 100) / 100);
+function answer(c){
+  const t = goalPct(c.goal), g = goalName(c.goal), r = plan(c, t);
+  if (r.kind === 'none') return { r, chip: '', cls: '', text: 'Add a score or two and your grade shows up here.' };
+  if (r.kind === 'final') return { r, chip: 'Nothing left', cls: r.hit ? 'good' : 'bad', text: `Everything listed is scored: you finish with ${p1(r.end)}, ${an(L(r.end))}.` };
+  if (r.kind === 'safe') return { r, chip: 'Safe', cls: 'good', text: `You finish with ${an(g)} even with zeros on what's left.` };
+  const out = r.best < t - 1e-9, one = r.only && r.only.max > 0 ? r.only : null, what = r.only ? r.only.name || 'the one thing left' : null;
+  if (out) {   // handing in what's missing may bring it back
+    const m = c.items.filter(i => i.st === 'missing' && i.max > 0), up = f => total(c, 1, Object.fromEntries(m.map(i => [i.id, Math.max(i.got || 0, f * i.max)])));
+    if (m.length && up(1) >= t - 1e-9) return { r, chip: 'Missing work decides it', cls: 'bad', text: `As it stands the most you can finish with is ${p1(r.best)}. Hand in what's missing ${up(S.late / 100) >= t - 1e-9 ? `and ${an(g)} is possible again, even at ${trim(S.late)}% for being late` : `for full marks and ${an(g)} is possible again`}.` };
+  }
+  if (out) return { r, chip: 'Out of reach', cls: 'bad', text: `Full marks on everything left gets you ${p1(r.best)}, ${an(L(r.best))}. ${g[0] === 'A' && g.length < 3 ? 'An ' + g : 'Your goal of ' + g} would take extra credit.` };
+  const score = one ? `${trim(one.max < 20 ? Math.ceil(r.need * one.max / 10 - 1e-6) / 10 : Math.ceil(r.need * one.max / 100 - 1e-6))} out of ${trim(one.max)} on ${what}` : what ? `${p1(r.need)} on ${what}` : `an average of ${p1(r.need)} on what's left`;
+  const hard = r.now !== null && r.need > r.now + .05;
+  return { r, chip: `Need ${p1(r.need)}`, cls: r.need > 95 ? 'bad' : hard ? 'warn' : 'good', text: `${score[0] === 'a' ? 'A' + score.slice(1) : 'Get ' + score} finishes you with ${an(g)}${hard || r.now === null ? '' : ', less than you’re averaging now'}.` };
+}
+// What the missing work in a class is worth: the grade now, and with every missing item in at the late rate and at full marks.
+function missing(c){
+  const l = c.items.filter(i => i.st === 'missing' && i.max > 0); if (!l.length) return null;
+  const at = f => total(c, null, Object.fromEntries(l.map(i => [i.id, Math.max(i.got || 0, f * i.max)])));
+  return { n: l.length, now: total(c, null), late: at(S.late / 100), full: at(1) };
+}
+function itemNote(c, i){
+  const k = c.cats.find(q => q.id === i.cat), one = f => total(c, null, { [i.id]: f * i.max });
+  if (weighted(c) && !(k.weight > 0)) return '';
+  if (i.st === 'missing' && i.max > 0) {
+    const now = total(c, null), without = total(c, null, { [i.id]: null }), late = one(Math.max(S.late / 100, (i.got || 0) / i.max)), cost = without === null ? 0 : without - now;
+    return `${cost > .05 ? `This zero is costing you ${p1(cost)}. ` : ''}Hand it in late for ${trim(S.late)}% and you'd have ${p1(late)}; full marks would make it ${p1(one(1))}.`;
+  }
+  if (i.st === 'todo' && i.max > 0 && total(c, null) !== null) { const a = one(0), b = one(1); return b - a >= .1 ? `Your grade could land anywhere from ${p1(a)} to ${p1(b)} once this is in.` : ''; }
+  if (i.st === 'guess') return 'A guess: it counts towards where you finish, not your grade now.';
+  return i.st === 'done' && i.max > 0 && i.got > i.max * 1.5 ? 'That’s more than full marks. Is the “out of” right?' : i.st === 'done' && i.max === 0 ? 'Out of 0, so it counts as extra credit.' : '';
+}
+function notes(c){
+  const n = [], w = c.cats.filter(k => k.weight > 0), sum = w.reduce((t, k) => t + k.weight, 0), no = c.cats.filter(k => !(k.weight > 0) && c.items.some(i => i.cat === k.id));
+  if (c.mode === 'weights') {
+    if (!w.length) n.push('Fill in what each category is worth. It’s on your syllabus. Until then this adds up points, which may not match your teacher’s number.');
+    else {
+      if (no.length) n.push(`${no.map(k => k.name || 'A category').join(' and ')} ${no.length > 1 ? 'have' : 'has'} no weight, so ${no.length > 1 ? 'they aren’t' : 'it isn’t'} counted yet.`);
+      if (sum < 99.5) n.push(`Your weights add up to ${trim(sum)}%, not 100%. Is a category missing, like a final exam?`);
+      if (sum > 100.5) n.push(`Your weights add up to ${trim(sum)}%. Unless the extra is extra credit, one of them is off.`);
+    }
+  }
+  if (c.canvas !== undefined) {
+    const mine = total(c, null, Object.fromEntries(c.items.filter(i => i.st === 'missing' && i.got === null).map(i => [i.id, null])));
+    if (mine !== null && Math.abs(mine - c.canvas) > .5) n.push(`Canvas had this class at ${p1(c.canvas)} when you brought it in, and these scores make ${p1(mine)}. If you haven’t changed anything, your teacher uses a rule that isn’t copied over.`);
+  }
+  return n;
+}
+/* ---------------------------------------------------------------- drawing: draw() builds the page, paint() only refreshes the answers while you type */
+const open = new Set(), pasting = new Set();
+const opts = (list, on) => list.map(o => `<option value="${esc(o[0])}"${o[0] === on ? ' selected' : ''}>${esc(o[1])}</option>`).join('');
+const goalOpts = g => { const n = typeof g === 'number' ? '' : goalName(g); return opts([...S.scale.slice(0, -1).map(s => [s[0], `${s[0]} (${trim(s[1])}%)`]), ['', 'Other %']], n); };
+const val = n => n === null || n === undefined ? '' : trim(n);
+function itemHTML(c, i){
+  const nm = esc(i.name || 'this item');
+  return `<div class="it ${i.st}" data-i="${i.id}"><input type="text" class="iname" id="n-${i.id}" data-k="name" value="${esc(i.name)}" maxlength="120" placeholder="Name, like Unit 3 quiz" aria-label="Name" autocomplete="off">
+<input type="text" class="num" id="g-${i.id}" data-k="got" inputmode="decimal" value="${val(i.got)}" placeholder="–" aria-label="Score on ${nm}" autocomplete="off"><span class="sl" aria-hidden="true">/</span>
+<input type="text" class="num" id="m-${i.id}" data-k="max" inputmode="decimal" value="${val(i.max)}" aria-label="Out of, for ${nm}" autocomplete="off">
+<select id="s-${i.id}" data-k="st" aria-label="Status of ${nm}">${opts([['todo', 'Not yet'], ['done', 'Graded'], ['missing', 'Missing'], ['guess', 'My guess']], i.st)}</select>
+<button class="x" type="button" data-do="del-item" aria-label="Delete ${nm}">×</button><p class="n" data-note></p></div>`;
+}
+function catHTML(c, k){
+  const w = c.mode === 'weights';
+  return `<div class="cat" data-c="${k.id}"><div class="chead"><input type="text" class="cn" id="cn-${k.id}" data-k="cname" value="${esc(k.name)}" maxlength="80" placeholder="Category" aria-label="Category name" autocomplete="off">
+${w ? `<label class="unit">Worth <input type="text" inputmode="decimal" id="cw-${k.id}" data-k="weight" value="${val(k.weight)}" placeholder="?" autocomplete="off"> %</label>` : ''}
+<label class="unit">Drop lowest <input type="text" inputmode="numeric" id="cd-${k.id}" data-k="drop" value="${k.drop || ''}" placeholder="0" autocomplete="off"></label>
+<span class="avg" data-avg></span>${c.cats.length > 1 ? `<button class="x" type="button" data-do="del-cat" aria-label="Delete the category ${esc(k.name)}">×</button>` : ''}</div>
+${c.items.filter(i => i.cat === k.id).map(i => itemHTML(c, i)).join('')}
+<div class="iadd"><button class="btn sm" type="button" data-do="add-item" id="ai-${k.id}">Add a score</button><button class="btn sm ghost" type="button" data-do="paste" id="ap-${k.id}">Paste a list</button></div>
+${pasting.has(k.id) ? `<div style="margin-top:10px"><label class="f">One per line, like “Unit 3 quiz 18/20”, “Essay 85%”, “Lab 2 missing /30” or “Final /100”<textarea id="pt-${k.id}" rows="5"></textarea></label><div class="iadd"><button class="btn sm primary" type="button" data-do="paste-go">Add them</button><button class="btn sm ghost" type="button" data-do="paste">Cancel</button></div></div>` : ''}</div>`;
+}
+const classHTML = c => `<details class="cls" data-id="${c.id}"${open.has(c.id) ? ' open' : ''}><summary><span class="nm" data-nm></span><span class="now" data-now></span><span class="ans" data-ans></span></summary>
+<div class="in"><div class="top"><label class="f">Class<input type="text" id="c-${c.id}" data-k="class" value="${esc(c.name)}" maxlength="120" placeholder="Like AP Biology" autocomplete="off"></label>
+<div class="g"><label class="f" style="flex:1">Grade you want<select id="cg-${c.id}" data-k="goal">${goalOpts(c.goal)}</select></label>${typeof c.goal === 'number' ? `<label class="f">%<input type="text" inputmode="decimal" id="cp-${c.id}" data-k="goalp" value="${val(c.goal)}"></label>` : ''}</div>
+<label class="f">Graded by<select id="cm-${c.id}" data-k="mode">${opts([['weights', 'Weighted'], ['points', 'Total points']], c.mode)}</select></label></div>
+<div data-msgs></div><div data-plan></div>${c.cats.map(k => catHTML(c, k)).join('')}
+<div class="foot"><button class="btn sm" type="button" data-do="add-cat" id="ac-${c.id}">Add a category</button><button class="btn sm ghost danger" type="button" data-do="del-class">Delete class</button></div></div></details>`;
+// Hardest first. Worked out when the page opens or a class comes in, not while you type, so nothing jumps.
+const rank = c => { const a = answer(c).r; return a.kind === 'need' ? a.need - (a.now || 0) : a.kind === 'final' ? (a.hit ? -500 : -400) : a.kind === 'safe' ? -300 : -200; };
+function sort(){ const m = new Map(S.classes.map(c => [c.id, rank(c)])); S.classes.sort((a, b) => m.get(b.id) - m.get(a.id)); }
+function draw(focus){
+  const a = document.activeElement, keep = focus || (a && a.id && $('#app').contains(a) ? a.id : ''), sel = !focus && a && a.selectionStart;
+  const has = S.classes.length > 0; document.body.classList.toggle('in-use', has);
+  $('#secClasses').classList.toggle('hide', !has); $('#exBar').classList.toggle('hide', !S.example); $('#bSample').classList.toggle('hide', has);
+  $('#classes').innerHTML = S.classes.map(classHTML).join('');
+  const q = $('#qGoal').value; $('#qGoal').innerHTML = opts(S.scale.slice(0, -1).map(s => [s[0], `${s[0]} (${trim(s[1])}%)`]), q);
+  $('#scale').innerHTML = S.scale.map((s, n) => `<label><span>${esc(s[0])}</span><input type="text" inputmode="decimal" id="sc-${n}" data-sc="${n}" value="${val(s[1])}" aria-label="Lowest percent for ${esc(s[0])}"${n === S.scale.length - 1 ? ' disabled' : ''}></label>`).join('');
+  $('#round').checked = S.round; $('#late').value = val(S.late);
+  const el = keep && document.getElementById(keep); if (el) { el.focus(); if (sel != null) try { el.setSelectionRange(sel, sel); } catch (e) {} }
+  paint();
+}
+function paint(){
+  let pts = 0, n = 0, gp = 0, gn = 0, miss = 0, lost = 0, hard = null;
+  for (const c of S.classes) {
+    const box = document.querySelector(`.cls[data-id="${c.id}"]`); if (!box) continue;
+    const a = answer(c), now = a.r.now, put = (s, h) => { const e = box.querySelector(s); if (e.innerHTML !== h) e.innerHTML = h; };
+    put('[data-nm]', esc(c.name || 'Unnamed class')); put('[data-now]', now === null ? '–' : `${p1(now)}<small>${esc(L(now))} right now</small>`);
+    put('[data-ans]', `${a.chip ? `<span class="chip ${a.cls}">${esc(a.chip)}</span>` : ''}${esc(a.text)}`);
+    const m = missing(c), ms = notes(c);
+    if (m) { miss += m.n; const up = m.full - m.now; lost += up; ms.unshift(`${plural(m.n, 'missing assignment')}. Handed in late for ${trim(S.late)}%, your grade goes from ${p1(m.now)} to ${p1(m.late)}. With full marks: ${p1(m.full)}.`); }
+    put('[data-msgs]', ms.map(t => `<p class="msg warn">${esc(t)}</p>`).join(''));
+    put('[data-plan]', a.r.n ? `<p class="plancap">If you average this on what's left${c.period ? ` in ${esc(c.period)}` : ''}, you finish with:</p><div class="plan">${[100, 90, 80, 70, 60].map(x => { const e = total(c, x / 100); return `<div>${x}% → <b>${p1(e)} ${esc(L(e))}</b></div>`; }).join('')}</div>` : '');
+    for (const k of c.cats) {
+      const e = box.querySelector(`[data-c="${k.id}"] [data-avg]`), r = sumCat(c.items.filter(i => i.cat === k.id && (i.st === 'done' || i.st === 'missing')).map(i => ({ g: i.got || 0, m: i.max })), k.drop);
+      if (e) e.textContent = r.m > 0 ? p1(100 * r.g / r.m) : '–';
+    }
+    for (const i of c.items) { const e = box.querySelector(`[data-i="${i.id}"]`); if (e) { e.className = 'it ' + i.st; e.querySelector('[data-note]').textContent = itemNote(c, i); const s = e.querySelector('select'); if (s.value !== i.st) s.value = i.st; } }
+    if (now !== null) { const g = gpaOf(L(now)); if (g !== null) { pts += g; n++; } }
+    if (a.r.kind !== 'none') { const g = gpaOf(a.r.kind === 'final' ? L(a.r.end) : L(goalPct(c.goal))); if (g !== null) { gp += g; gn++; } }
+    if (a.r.kind === 'need' && (!hard || rank(c) > rank(hard))) hard = c;
+  }
+  const h = hard && answer(hard), st = (k, v, s, cls) => `<div class="stat ${cls || ''}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  $('#stats').innerHTML = st('GPA now', n ? (pts / n).toFixed(2) : '–', n ? `unweighted, ${n === 1 ? 'from 1 class' : `from ${n} classes`}` : 'add a score to see it')
+    + st('If you hit every goal', gn ? (gp / gn).toFixed(2) : '–', 'unweighted GPA')
+    + (hard ? st('Needs the most from you', h.chip === 'Missing work decides it' ? 'Missing work' : h.r.need === Infinity || h.r.best < goalPct(hard.goal) ? 'Out of reach' : p1(h.r.need), `${esc(hard.name || 'Unnamed class')}, for ${esc(an(goalName(hard.goal)))}`, h.cls) : st('Needs the most from you', '–', 'nothing left to earn'))
+    + st('Missing work', miss, miss ? `worth up to ${p1(lost)} ${S.classes.length > 1 ? 'across your classes' : 'of your grade'}` : 'nothing marked missing', miss ? 'warn' : '');
+  $('#cSub').textContent = 'Only counts what’s listed here';
+  quick();
+}
+function quick(){
+  const now = num($('#qNow').value), w = num($('#qW').value), g = $('#qGoal').value, box = $('#qOut'), ok = now !== null && w > 0 && w <= 100;
+  $('#qSave').classList.toggle('hide', !ok);
+  if (!ok) { box.innerHTML = `<p class="muted">${w > 100 || w === 0 ? 'The final has to be worth between 1% and 100% of your grade.' : 'Fill in your grade and how much the final counts, and the answer shows up here.'}</p>`; return; }
+  const t = goalPct(g), need = finalNeed(now, w, t), end = x => now * (1 - w / 100) + x * w / 100, rows = [100, 90, 80, 70, 60, 50].concat(need > 0 && need < 100 ? [need] : []).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => b - a);
+  box.innerHTML = (need <= 0 ? `<p class="big good">You're safe</p><p class="lede">You finish with ${esc(an(g))} even with a zero on the final.</p>`
+    : need > 100 ? `<p class="big bad">${p1(need)}</p><p class="lede">That's more than full marks, so ${esc(an(g))} needs extra credit. A perfect final gets you ${p1(end(100))}, ${esc(an(L(end(100))))}.</p>`
+    : `<p class="big ${need > 95 ? 'bad' : need > now ? 'warn' : 'good'}">${p1(need)}</p><p class="lede">on the final finishes you with ${esc(an(g))}.</p>`)
+    + `<table class="ifs"><thead><tr><th>If you get</th><th>You finish with</th></tr></thead><tbody>${rows.map(x => `<tr${x === need ? ' class="hit"' : ''}><td>${p1(x)}</td><td>${p1(end(x))} ${esc(L(end(x)))}</td></tr>`).join('')}</tbody></table>`;
+}
+/* ---------------------------------------------------------------- changing things */
+const cls = i => S.classes.find(c => c.id === i);
+const touch = c => { c.at = Date.now(); };
+const done = focus => { if (save()) draw(focus); else if (focus !== undefined) draw(focus); else paint(); };
+const newItem = (cat, o) => Object.assign({ id: uid(), name: '', cat, got: null, max: 100, st: 'todo' }, o);
+function newClass(o){
+  const k = (name, weight) => ({ id: uid(), name, weight: weight === undefined ? null : weight, drop: 0 });
+  return cleanClass(Object.assign({ id: uid(), at: Date.now(), name: '', mode: 'weights', goal: S.scale[0][0] === 'A+' ? 'A' : S.scale[0][0], cats: [k('Tests'), k('Homework'), k('Final exam')], items: [] }, o));
+}
+function undoable(c, i){   // puts class c back as it was before the change
+  const was = JSON.stringify(c);
+  return () => { const o = cleanClass(JSON.parse(was)); o.at = Date.now(); delete S.gone[o.id]; const n = S.classes.findIndex(q => q.id === o.id); if (n >= 0) S.classes[n] = o; else S.classes.splice(i, 0, o); done(''); };
+}
+const start = () => { if (S.example) load(); };   // out of the example, back to your own
+$('#classes').addEventListener('toggle', e => { const d = e.target; if (d.classList.contains('cls')) d.open ? open.add(d.dataset.id) : open.delete(d.dataset.id); }, true);
+$('#classes').addEventListener('input', e => {
+  const t = e.target, k = t.dataset.k; if (!k || t.tagName === 'SELECT') return;
+  const c = cls(t.closest('.cls').dataset.id), ib = t.closest('[data-i]'), cb = t.closest('[data-c]'), i = ib && c.items.find(q => q.id === ib.dataset.i), cat = cb && c.cats.find(q => q.id === cb.dataset.c), n = num(t.value);
+  if (k === 'class') c.name = t.value; else if (k === 'cname') cat.name = t.value; else if (k === 'weight') cat.weight = n; else if (k === 'drop') cat.drop = Math.min(50, Math.floor(n || 0));
+  else if (k === 'goalp') { if (n !== null) c.goal = Math.min(200, n); } else if (k === 'name') i.name = t.value; else if (k === 'max') { if (n !== null) i.max = n; }
+  else if (k === 'got') {
+    const m = /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/.exec(t.value);   // "18/20" typed into the score box
+    if (m) { i.got = +m[1]; i.max = +m[2]; ib.querySelector('[data-k="max"]').value = m[2]; } else i.got = n;
+    i.st = stOf(i);
+  }
+  touch(c); done();
+});
+$('#classes').addEventListener('change', e => {
+  const t = e.target, k = t.dataset.k, box = t.closest('.cls'); if (!k) return; const c = cls(box.dataset.id), ib = t.closest('[data-i]'), i = ib && c.items.find(q => q.id === ib.dataset.i);
+  if (k === 'got' || k === 'max') { t.value = val(i[k]); return; }
+  if (t.tagName !== 'SELECT') return;
+  if (k === 'mode') c.mode = t.value;
+  if (k === 'goal') c.goal = t.value || Math.round(goalPct(c.goal) * 10) / 10;
+  if (k === 'st') {
+    const v = t.value; if (v === 'todo') i.got = null;
+    if ((v === 'done' || v === 'guess') && i.got === null) { t.value = i.st; $('#g-' + i.id).focus(); toast(v === 'guess' ? 'Type the score you expect, then pick “My guess”.' : 'Type the score and it’s marked as graded.'); return; }
+    i.st = v;
+  }
+  touch(c); done(t.id);
+});
+$('#classes').addEventListener('keydown', e => {   // Enter in a score adds the next one
+  const ib = e.target.closest('[data-i]'); if (e.key !== 'Enter' || !ib || e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON') return;
+  e.preventDefault(); const c = cls(ib.closest('.cls').dataset.id), at = c.items.findIndex(q => q.id === ib.dataset.i), n = newItem(c.items[at].cat, { max: c.items[at].max }); c.items.splice(at + 1, 0, n); touch(c); done('n-' + n.id);
+});
+$('#classes').addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const c = cls(b.closest('.cls').dataset.id), cb = b.closest('[data-c]'), cat = cb && cb.dataset.c, ib = b.closest('[data-i]'), at = S.classes.indexOf(c), undo = undoable(c, at);
+  switch (b.dataset.do) {
+    case 'add-item': { const n = newItem(cat); c.items.push(n); touch(c); done('n-' + n.id); break; }
+    case 'paste': pasting.has(cat) ? pasting.delete(cat) : pasting.add(cat); draw(pasting.has(cat) ? 'pt-' + cat : 'ap-' + cat); break;
+    case 'paste-go': {
+      const l = $('#pt-' + cat).value.split('\n').map(readLine).filter(Boolean); if (!l.length) { $('#pt-' + cat).focus(); toast('Paste or type at least one line first.'); return; }
+      l.slice(0, 300).forEach(o => c.items.push(newItem(cat, o))); pasting.delete(cat); touch(c); done('ap-' + cat); toast(`Added ${plural(l.length, 'item')}.`, 'Undo', undo); break;
+    }
+    case 'del-item': { const i = c.items.find(q => q.id === ib.dataset.i); c.items = c.items.filter(q => q !== i); touch(c); done('ai-' + i.cat); if (i.name || i.got !== null) toast(`Deleted ${i.name || 'that score'}.`, 'Undo', undo); break; }
+    case 'add-cat': { const k = { id: uid(), name: '', weight: null, drop: 0 }; c.cats.push(k); touch(c); done('cn-' + k.id); break; }
+    case 'del-cat': { const k = c.cats.find(q => q.id === cat), n = c.items.filter(i => i.cat === cat).length; c.cats = c.cats.filter(q => q !== k); c.items = c.items.filter(i => i.cat !== cat); touch(c); done('ac-' + c.id); toast(`Deleted ${k.name || 'the category'}${n ? ` and ${plural(n, 'score')}` : ''}.`, 'Undo', undo); break; }
+    case 'del-class': S.classes = S.classes.filter(q => q !== c); S.gone[c.id] = Date.now(); done(''); toast(`Deleted ${c.name || 'the class'}.`, 'Undo', undo); break;
+  }
+});
+function addClass(o){ start(); const c = newClass(o); open.add(c.id); S.classes.unshift(c); done('c-' + c.id); $('#secClasses').scrollIntoView({ block: 'start' }); return c; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act],[data-scale]'); if (!b) return;
+  if (b.dataset.scale) { S.scale = SCALES[b.dataset.scale].map(r => r.slice()); S.setAt = Date.now(); done(''); return; }
+  switch (b.dataset.act) {
+    case 'add': addClass(); break;
+    case 'sample': sample(); break;
+    case 'mine': load(); open.clear(); sort(); draw(''); break;
+    case 'backup': if (S.example) { toast('This is the example, so there’s nothing of yours to back up.'); return; } backup(); break;
+    case 'restore': $('#file').click(); break;
+    case 'erase': {
+      start(); if (!S.classes.length) { draw(''); toast('There’s nothing saved here.'); return; }
+      const was = JSON.stringify(S); S.classes.forEach(c => { S.gone[c.id] = Date.now(); }); S.classes = []; done('');
+      toast('Everything is erased.', 'Undo', () => { const p = parse(was), t = Date.now(); p.classes.forEach(c => { c.at = t; }); p.setAt = t; S = p; done(''); });
+    }
+  }
+});
+$('#file').addEventListener('change', e => { if (e.target.files[0]) restore(e.target.files[0]); e.target.value = ''; });
+$('#scale').addEventListener('change', e => { const n = num(e.target.value), r = S.scale[e.target.dataset.sc]; if (n === null || n > 200) { e.target.value = val(r[1]); return; } r[1] = n; S.scale.sort((a, b) => b[1] - a[1]); S.setAt = Date.now(); done(e.target.id); });
+$('#round').addEventListener('change', e => { S.round = e.target.checked; S.setAt = Date.now(); done(); });
+$('#late').addEventListener('input', e => { const n = num(e.target.value); if (n !== null && n <= 100) { S.late = n; S.setAt = Date.now(); done(); } });
+['#qNow', '#qW', '#qGoal'].forEach(q => $(q).addEventListener('input', quick));
+$('#qSave').addEventListener('click', () => {
+  const now = num($('#qNow').value), w = num($('#qW').value), a = uid(), b = uid();
+  addClass({ goal: $('#qGoal').value, cats: [{ id: a, name: 'Everything so far', weight: 100 - w }, { id: b, name: 'Final exam', weight: w }], items: [newItem(a, { name: 'Grade so far', got: now, st: 'done' }), newItem(b, { name: 'Final exam' })] });
+});
+/* ---------------------------------------------------------------- from Canvas */
+async function decode(h){
+  let b = h.slice(1).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+  const bin = atob(b), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return JSON.parse(h[0] === 'z' ? await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(u8));
+}
+// A class already here keeps its goal and guesses, and anything added by hand; its scores and weights are replaced.
+function fromCanvas(o, x){
+  const cid = o.host + ':' + x.id, old = S.classes.find(c => c.cid === cid), cats = [], items = [];
+  for (const g of Array.isArray(x.g) ? x.g : []) {
+    const k = { id: 'cg' + g.id, name: g.n, weight: x.w ? g.w : null, drop: g.d }; let some = false;
+    for (const a of Array.isArray(g.a) ? g.a : []) {
+      if (!(a[3] > 0) && !(a[2] > 0)) continue; some = true;
+      const n = { id: 'ca' + a[0], name: a[1], cat: k.id, got: a[2], max: a[3], st: a[4] === 2 ? 'missing' : a[2] === null ? 'todo' : 'done' }, was = old && old.items.find(i => i.id === n.id);
+      if (was && was.st === 'guess' && n.st === 'todo') { n.got = was.got; n.st = 'guess'; }
+      items.push(n);
+    }
+    if (some || (x.w && g.w > 0)) cats.push(k);
+  }
+  if (!items.length && !old) return null;
+  const mine = v => !/^c[ag]\d/.test(v.id);
+  if (old) { cats.push(...old.cats.filter(k => mine(k) && old.items.some(i => i.cat === k.id && mine(i)))); items.push(...old.items.filter(i => mine(i) && cats.some(k => k.id === i.cat))); }
+  return cleanClass({ id: old ? old.id : uid(), at: Date.now(), name: old ? old.name : x.n, mode: x.w ? 'weights' : 'points', goal: old ? old.goal : newClass().goal, cats, items, cid, canvas: x.s, period: x.p });
+}
+async function takeCanvas(h){
+  let o; try { o = await decode(h); if (o.v !== 1 || !Array.isArray(o.courses)) throw 0; } catch (e) { toast('Those Canvas grades didn’t come through. Click the bookmark again.'); return; }
+  start(); o.host = str(o.host, 80);
+  const was = JSON.stringify(S), got = o.courses.slice(0, 40).map(x => x && fromCanvas(o, x)).filter(Boolean);
+  for (const c of got) { const n = S.classes.findIndex(q => q.id === c.id); if (n >= 0) S.classes[n] = c; else S.classes.push(c); }
+  sort(); done('');
+  const bad = Array.isArray(o.bad) ? o.bad.length : 0;
+  if (!got.length) toast('Canvas has no scores for your classes yet. Add one by hand for now.');
+  else toast(`Brought in ${got.length === 1 ? '1 class' : got.length + ' classes'} from Canvas${bad ? `. ${bad} couldn’t be read` : ''}.`, 'Undo', () => { const p = parse(was), t = Date.now(); p.classes.forEach(c => { c.at = t; }); S.classes.forEach(c => { if (!p.classes.some(q => q.id === c.id)) p.gone[c.id] = t; }); S = p; done(''); });
+}
+const origin = /^https?:/.test(location.protocol) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://ascoding11.github.io/grade-planner/';
+const bmHref = 'javascript:' + encodeURIComponent($('#bmSrc').textContent.trim().split('\n').map(l => l.trim()).join('').replace('__ORIGIN__', origin));
+$('#bm').setAttribute('href', bmHref);
+$('#bm').addEventListener('click', e => { e.preventDefault(); toast('Drag this button to your bookmarks bar, then click it while you’re on Canvas.'); });
+$('#bmCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(bmHref); toast('Copied. Paste it as the bookmark’s address.'); } catch (e) { prompt('Copy this code:', bmHref); } });
+if (matchMedia('(hover:none) and (pointer:coarse)').matches) $('#bmMore').open = true;
+/* ---------------------------------------------------------------- the example */
+function sample(){
+  const mk = (name, goal, cats) => { const ks = [], is = []; cats.forEach(([n, w, list, drop]) => { const k = uid(); ks.push({ id: k, name: n, weight: w, drop: drop || 0 }); list.forEach(t => is.push(newItem(k, readLine(t)))); }); return newClass({ name, goal, cats: ks, items: is }); };
+  S = Object.assign(fresh(), { scale: S.scale, round: S.round, late: S.late, example: true });
+  S.classes = [mk('AP Biology', 'A', [['Tests', 45, ['Cells test 90/100', 'Energy test 93/100', 'Genetics test /100']], ['Labs', 25, ['Enzyme lab 27/30', 'Diffusion lab missing /30', 'Fruit fly lab 28/30']], ['Homework', 15, ['Reading 1 10/10', 'Reading 2 9/10', 'Reading 3 6/10', 'Reading 4 10/10'], 1], ['Final exam', 15, ['Final exam /100']]]),
+    mk('English 11', 'B', [['Essays', 60, ['Gatsby essay 88/100', 'Rhetoric essay 92/100', 'Research paper /200']], ['Reading quizzes', 40, ['Quiz 1 17/20', 'Quiz 2 19/20', 'Quiz 3 18/20']]]),
+    mk('Algebra 2', 'B', [['Tests', 70, ['Quadratics 71/100', 'Polynomials 78/100', 'Logs /100']], ['Homework', 30, ['Problem sets 180/200']]])];
+  sort(); open.clear(); open.add(S.classes[0].id); draw(''); scrollTo(0, 0);
+}
+load(); sort(); draw();
+const inn = h => { history.replaceState(null, '', location.pathname + location.search); takeCanvas(h); };
+const hash = () => { if (/^#canvas=/.test(location.hash)) inn(location.hash.slice(8)); else if (location.hash === '#sample') { history.replaceState(null, '', location.pathname); sample(); } };
+addEventListener('hashchange', hash); hash();
+})();
+</script>
+<script src="/offline.js" data-note="Offline · Grade planner still works on this device" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
+<script src="/analytics/tracker.js" data-site="grade-planner" defer></script>
+<script src="/account/account.js" defer></script>
+</body>
+</html>

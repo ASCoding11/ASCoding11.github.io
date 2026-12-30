@@ -78,10 +78,8 @@
       rag.o[j].addScaledVector(imp, -k / 60);
     });
   };
-  // drawn along by something that has hold of it: every joint goes at v (k: how completely)
-  Rg.drag = function (actor, v, k) { var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); J.forEach(function (j) { _a.copy(rag.p[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, k); }); };
   // held up in the air by blows: the middle of him goes at v and comes round on to its back (d: which way the blows drive him), and the head, arms and legs
-  // hang from it by their own weight. Every joint at one speed is what drag does, and he hung there as stiff as a statue in the pose he was hit in
+  // hang from it by their own weight. With every joint at one speed he hung there as stiff as a statue in the pose he was hit in
   var TRUNK = ['pelvis', 'chest', 'shL', 'shR', 'hiL', 'hiR'];
   Rg.carry = function (actor, v, d, k) {
     var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); var P = rag.p, l = P.pelvis.distanceTo(P.chest), h = Math.hypot(d.x, d.z) || 1;
@@ -200,8 +198,6 @@
       for (var j = 0; j < J.length; j++) { var k = J[j]; if (r.frozen) r.r[k].copy(r.p[k]); else r.r[k].lerpVectors(r.pp[k], r.p[k], a); }
     }
   };
-  // true once a body lies still and has been posed there: nothing about it changes until it is pushed again
-  Rg.atRest = function (actor) { return !!(actor.rag && actor.rag.frozen && actor.rag.posed); };
   // blend a living character back into animation (call when it should get up): the actor lines its get-up clip up
   // with the way the body lies (face up or face down) and blends from the ragdoll's pose into it
   Rg.release = function (actor) {

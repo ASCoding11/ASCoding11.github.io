@@ -245,6 +245,10 @@ What each part of the site is, in the order it was written.
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
 - `handwriting/` [notes](_docs/site/handwriting.md): Handwriting Typewriter, photograph your handwriting and type in it
+- `test-me/` [notes](_docs/site/test-me.md): Test me, quizzes from terms and definitions in pasted notes, with missed cards brought back
+- `rubric-check/` [notes](_docs/site/rubric-check.md): Rubric check, a rubric and a draft side by side, checked point by point by the student
+- `activities-list/` [notes](_docs/site/activities-list.md): Activities list, college activities and honors written to the Common App's limits
+- `grade-planner/` [notes](_docs/site/grade-planner.md): Grade planner, what you need on the final and what missing work costs
 - `firsthand/` [notes](_docs/site/firsthand.md): two college applications, explained (preview, admin page only)
 - `e63334287a3deaa3/m/` [notes](_docs/site/phone-page.md): the phone version of the Back Room
 - `e63334287a3deaa3/keepsave.js` [notes](_docs/site/keepsave.md): a game left open in an old tab never saves over a newer one, and a game says so when it can't save
