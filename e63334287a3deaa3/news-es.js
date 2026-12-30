@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: finishing yesterday's dive leaves today's alone": "Deepword: terminar la inmersión de ayer no toca la de hoy",
+    "Deepword": "Deepword",
+    "Finish yesterday's dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished.": "Si terminas la inmersión de ayer en una pestaña vieja después de medianoche, la que empezaste hoy se conserva, y también sus respuestas cuando ya está terminada.",
     "Rimshot: your best Shootout is kept when you leave early": "Rimshot: tu mejor Shootout se guarda aunque salgas antes",
     "Rimshot": "Rimshot",
     "Pass your best Shootout score and it is saved with that basket, even if you go to the menu, restart or close the page before the minute is up.": "Si superas tu mejor puntuación en el Shootout, se guarda con esa canasta, aunque vayas al menú, reinicies o cierres la página antes de que acabe el minuto.",

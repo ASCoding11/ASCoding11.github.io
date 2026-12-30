@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.9', title: 'Deepword: finishing yesterday\'s dive leaves today\'s alone', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Finish yesterday\'s dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished.']},
     {date: '2026-12-30', version: '2.254.8', title: 'Rimshot: your best Shootout is kept when you leave early', kind: 'fix',
      tags: ['Rimshot'], items: [
       'Pass your best Shootout score and it is saved with that basket, even if you go to the menu, restart or close the page before the minute is up.']},
