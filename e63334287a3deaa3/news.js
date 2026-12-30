@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-29', version: '2.252.1', title: 'Handwriting reads your photos better', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The photo reader has a new brain, about three times bigger, that trained overnight on the same handwriting.',
+      'It gets more words right in photos it has never seen, and fewer wrong letters get saved as your handwriting.',
+      'Reading a photo takes a little longer than before.']},
     {date: '2026-12-29', version: '2.252', title: 'Crosswind: a realistic flight simulator', kind: 'game',
      games: ['Crosswind'], img: 'm/thumbs/crosswind.jpg', tags: ['Crosswind', 'Flight simulator'], items: [
       'Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.',

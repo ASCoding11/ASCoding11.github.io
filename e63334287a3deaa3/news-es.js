@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Handwriting reads your photos better": "Handwriting lee mejor tus fotos",
+    "Website": "Sitio web",
+    "Open Handwriting": "Abrir Handwriting",
+    "The photo reader has a new brain, about three times bigger, that trained overnight on the same handwriting.": "El lector de fotos tiene un cerebro nuevo, unas tres veces más grande, que entrenó toda la noche con la misma escritura.",
+    "It gets more words right in photos it has never seen, and fewer wrong letters get saved as your handwriting.": "Acierta más palabras en fotos que nunca ha visto y guarda menos letras equivocadas como tu escritura.",
+    "Reading a photo takes a little longer than before.": "Leer una foto tarda un poco más que antes.",
     "Crosswind: a realistic flight simulator": "Crosswind: un simulador de vuelo realista",
     "Crosswind": "Crosswind",
     "Flight simulator": "Simulador de vuelo",
