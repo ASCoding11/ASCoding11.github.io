@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.6', title: 'Jarvis always sounds like Jarvis', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis sometimes spoke in a completely different voice. Now it\'s always Lewis, and anything he can\'t say is shown on the screen.']},
     {date: '2026-12-30', version: '2.254.5', title: 'Jarvis has a deeper voice', kind: 'fix',
      tags: ['Jarvis'], items: [
       'Jarvis is now spoken by Lewis, a different British man with a much deeper voice.']},

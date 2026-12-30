@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Jarvis always sounds like Jarvis": "Jarvis siempre suena como Jarvis",
+    "Jarvis": "Jarvis",
+    "Jarvis sometimes spoke in a completely different voice. Now it's always Lewis, and anything he can't say is shown on the screen.": "A veces Jarvis hablaba con una voz completamente distinta. Ahora siempre es Lewis, y lo que no puede decir aparece en la pantalla.",
     "Jarvis has a deeper voice": "Jarvis tiene una voz más grave",
     "Jarvis": "Jarvis",
     "Jarvis is now spoken by Lewis, a different British man with a much deeper voice.": "La voz de Jarvis ahora es la de Lewis, otro hombre británico con una voz mucho más grave.",
