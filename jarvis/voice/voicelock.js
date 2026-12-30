@@ -98,7 +98,8 @@ export class VoiceLock {
     const scores = clips.map(({ prints, samples }) => { this.kept = this.#newest([...before, ...news.filter((k) => k.prints !== prints)]); this.#blend(); return this.margin(prints, samples); });
     this.kept = this.#newest([...before, ...news]); this.#blend();
     const of = (word) => scores.filter((_, i) => isWord(clips[i].samples) === word), words = of(true), sentences = of(false);
-    this.bars = { word: between(under(words, 1), 0, MOST), sentence: between(under(sentences, 1.5), 0, MOST), room: { word: between(under(words, 0.5), 0, ROOM), sentence: between(under(sentences, 0.5), 0, ROOM) } };
+    // single words say less about whose voice it is, so they need your own average
+    this.bars = { word: between(under(words, 0), 0, MOST), sentence: between(under(sentences, 1.5), 0, MOST), room: { word: between(under(words, -0.5), 0, ROOM), sentence: between(under(sentences, 0.5), 0, ROOM) } };
     return scores.map((s, i) => s - this.#extra(clips[i].samples));
   }
   /** Someone else said some of them. If any passed for you, the bars go up as far as your own test allows. Returns their margins before and after. */
