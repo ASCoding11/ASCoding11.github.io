@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tool": "Herramienta",
+    "New tool: Group board": "Nueva herramienta: Group board",
+    "Send your group one link and see who's doing what, by when.": "Envía un enlace a tu grupo y mira quién hace qué y para cuándo.",
+    "Late tasks and tasks nobody has taken stand out, so nothing gets missed.": "Las tareas atrasadas y las que nadie ha tomado se destacan, para que no se pase nada.",
+    "It's on the Productivity page, free, with no account.": "Está en la página Productivity, gratis y sin cuenta.",
     "Slide Squad and Keyed Up: online races survive a bad signal": "Slide Squad y Keyed Up: las carreras en línea aguantan una mala señal",
     "Slide Squad": "Slide Squad",
     "Keyed Up": "Keyed Up",
