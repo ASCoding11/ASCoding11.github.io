@@ -56,7 +56,16 @@ test('somebody already playing is left alone, unless a script of the page failed
   const p = page(OLD); await p.loaded(); p.fire('keydown'); await p.loads(['/g/game.js']); assert.equal(p.reloads, 0);
   p.fire('error', { filename: 'https://elsewhere.com/x.js' }); assert.equal(p.reloads, 0);
   p.fire('error', { filename: SITE + '/g/game.js' }); assert.equal(p.reloads, 1);
-  const q = page(OLD); await q.loaded(); await q.later(); await q.loads(['/g/game.js']); assert.equal(q.reloads, 0, 'nor after the first 10 seconds');
+  const q = page(OLD); await q.loaded(); await q.later(); await q.loads(['/g/game.js']); assert.equal(q.reloads, 0, 'nor after the first 30 seconds');
+});
+test('a join pressed by the party, or a gamepad, counts as playing', async () => {
+  for (const how of ['click', 'gamepadconnected']) { const p = page(OLD); await p.loaded(); p.fire(how); await p.loads(['/g/game.js']); assert.equal(p.reloads, 0, how); }
+});
+test('a slow connection: a game that failed to start still opens again after 30 seconds, but not under somebody who is playing', async () => {
+  const bad = { filename: SITE + '/g/game.js' };
+  let p = page(OLD); p.fire('error', bad); await p.loaded(); await p.later(); await p.loads(['/g/game.js']); assert.equal(p.reloads, 1);
+  p = page(OLD); p.fire('error', bad); await p.loaded(); p.fire('keydown'); await p.later(); await p.loads(['/g/game.js']); assert.equal(p.reloads, 0, 'playing');
+  p = page(OLD); await p.loaded(); await p.later(); p.fire('error', bad); await p.loads(['/g/game.js']); assert.equal(p.reloads, 0, 'a fault long after the start');
 });
 test('never round and round: twice a minute at most', async () => {
   const session = {}; let n = 0;

@@ -44,8 +44,13 @@ makes sure a new page never runs with an old script (before, a game could fail t
 - Without it (the first visit after this went in, and private windows or in-app browsers that have no workers), `freshen()` in
   `offline.js` looks at which of those files the browser took from its own store. It compares each one with the server's (ETag
   first, then the text), which also puts the new one in the store, and if one was old it opens the page again. A first visit
-  asks for nothing extra. It never opens a page again for somebody who has already pressed something, unless a script of
-  the page failed, nor later than 10 seconds after loading, nor more than twice a minute.
+  asks for nothing extra. It never opens a page again for somebody who has already pressed something (a gamepad, and
+  the party pressing Join for them, count), unless a script of the page failed. Later than 30 seconds after loading it does so only if
+  a script failed while starting and nobody has pressed anything (a slow connection). Never more than twice a minute.
+
+Known gaps in `freshen()`: a promise that fails (`import()`) doesn't count as a failed script, on purpose, because browsers also
+reject promises for harmless things. And WWII: Frontline's change of map comes back to its room by itself, once: if that very
+load finds an old script, the player has to press Join again (the code is still in the address).
 
 So don't put version numbers (`?v=12`) on a game's files; the few there are do no harm. `node .claude/scripts/offline_tag.mjs` puts the
 line on every game that lacks it (or only the ones named after it), and `_tests/old-scripts.test.js` fails when a game is
