@@ -8,6 +8,11 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     "Tool": "Herramienta",
+    "New tool: Activities list": "Nueva herramienta: Activities list",
+    "Write your college activities to the Common App's limits and see exactly what would get cut off.": "Escribe tus actividades para la universidad con los límites de Common App y mira justo qué se cortaría.",
+    "Trim wordy lines with one click, then copy each box across.": "Acorta las frases largas con un clic y copia cada casilla.",
+    "It's on the Productivity page, free, with no account.": "Está en la página Productivity, gratis y sin cuenta.",
+    "Tool": "Herramienta",
     "New tool: Grade planner": "Nueva herramienta: Grade planner",
     "Find out what you need on the final to get the grade you want.": "Descubre qué nota necesitas en el examen final para conseguir la que quieres.",
     "See what each missing assignment is costing you, and what handing it in late would bring back.": "Mira cuánto te cuesta cada tarea sin entregar y cuánto recuperarías al entregarla tarde.",

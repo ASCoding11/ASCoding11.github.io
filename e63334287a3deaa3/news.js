@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.256', title: 'New tool: Activities list', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Write your college activities to the Common App\'s limits and see exactly what would get cut off.',
+      'Trim wordy lines with one click, then copy each box across.',
+      'It\'s on the Productivity page, free, with no account.']},
     {date: '2026-12-30', version: '2.255', title: 'New tool: Grade planner', kind: 'feature',
      tags: ['Tool'], items: [
       'Find out what you need on the final to get the grade you want.',
