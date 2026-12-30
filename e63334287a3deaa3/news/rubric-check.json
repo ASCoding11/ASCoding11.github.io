@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "New tool: Rubric check",
+  "tags": [
+    "Tool"
+  ],
+  "items": [
+    "Paste a rubric and your draft, then tap the sentences that meet each point.",
+    "Paste a new version and your marks move with it.",
+    "It's on the Productivity page, free, with no account and no AI."
+  ],
+  "es": {
+    "Tool": "Herramienta",
+    "New tool: Rubric check": "Nueva herramienta: Rubric check",
+    "Paste a rubric and your draft, then tap the sentences that meet each point.": "Pega una rúbrica y tu borrador, y toca las frases que cumplen cada punto.",
+    "Paste a new version and your marks move with it.": "Pega una versión nueva y tus marcas se mueven con ella.",
+    "It's on the Productivity page, free, with no account and no AI.": "Está en la página Productivity, gratis, sin cuenta y sin IA."
+  }
+}
