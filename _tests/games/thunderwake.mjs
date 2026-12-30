@@ -12,6 +12,12 @@ const keep = (t, o) => t.eval(o => { localStorage['thunderwake:save'] = JSON.str
 const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {}, cpc: ch, cp, ...more }); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [TW.Menu.id, TW.Menu.cp]), [ch, cp], 'the chapter and the save point it goes on from'); };
 const back = async t => { await t.needs(() => !TW.Menu.failing && TW.G.running && !document.querySelector('#load.on'), 9000, 'no way back to the save point'); await faded(t); };
 const kept = t => t.eval(() => { const s = JSON.parse(localStorage['thunderwake:save']); return [s.cpc, s.cp]; });
+// reaching a save point (what a chapter calls when he gets to one), what is in the save, and a chapter picked on the Chapters page
+const point = (t, i) => t.eval(i => TW.Menu.checkpoint(i), i);
+const places = t => t.eval(() => { const s = JSON.parse(localStorage['thunderwake:save']); return [s.cpc, s.cp, s.at]; });
+const chapter = async (t, c) => { await tap(t, 'Chapters'); await t.press(`.chs button:nth-child(${c})`); };
+const goes = async (t, id, cp, say) => { await opens(t, say); t.same(await t.eval(() => [TW.Menu.id, TW.Menu.cp]), [id, cp], say); };
+const title = async t => { await t.load(true); await t.needs(() => TW.Menu.at === 'title', 9000, 'no title page'); };
 const paused = async t => { await (t.touch ? t.press('#touch [data-act=pause]') : t.key('Escape')); await t.run(200); };
 // what the same blow takes off him now, from full health; and a choice in the settings, from the pause
 const blow = t => t.eval(() => { const P = TW.G.player; P.safe = 0; P.hp = P.hpMax; P.hurt(20, { kind: 'strike', dir: new THREE.Vector3(1, 0, 0), at: P.cpos.clone() }); const lost = P.hpMax - P.hp; P.hp = P.hpMax; return Math.round(lost * 10) / 10; });
@@ -25,6 +31,7 @@ const night = async (t, hour, n) => { await opens(t, 'the long night'); await t.
 const LENT = 'a rune lent after the third hour of the long night counts at once, and is gone when the night is', NIGHTS = 'a worse night leaves the best one alone, and one more felled in the same hour beats it', SLIP = 'a blow dodged at the last moment does no harm, slows time and feeds the hammer', SNEAK = 'whoever Thrym’s people see is walked back, behind their backs nobody is, and a hound with ox keeps quiet';
 const REST = 'his health comes back once he has been left alone for a while, and not before', SLAM = 'the slam hits everyone near him, behind him too, and from higher up it reaches further', BELT = 'hitting fills the belt, only a full one works, and it heals him and makes him twice as strong for a while';
 const HURT = 'Hard hurts more than Easy, and after a fall the same blow a little less', FOUND = 'a carved stone and a chest pay once, and stay found', CHAPTERS = 'chapters open one after the other, and keep their best time', THROW = 'the hammer comes back when called, through whoever is in its way, and each lightning costs a spark', TIME = 'the time of a chapter counts what was played before opening the game again';
+const PLACE = 'another chapter, replayed or begun again, leaves the story’s place and every chapter’s own where they were', OLD = 'a save from before every chapter had its own place goes on as it did', ANEW = 'from the start loses nothing until the first save point, and the furthest one stays on offer', FINISH = 'a chapter finished takes its own place away and no other', UNKNOWN = 'a chapter whose time is not all known gives no time, and takes no best one away';
 
 export default {
   limit: 300,
@@ -45,13 +52,13 @@ export default {
   more: async t => { if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x + 30, y - 30, 600); } else await t.key('s', 600); },
   restart: async t => { await paused(t); await tap(t, 'Restart from the last save point'); await opens(t, 'the save point'); },
   fresh: () => TW.G.time < 2.5 && TW.Menu.cp === 0 && TW.G.cine,
-  toSave: async t => { await paused(t); await tap(t, 'Settings'); await t.fits('the settings'); await tap(t, 'Hard'); await tap(t, 'Back'); await t.press('.pane .go'); },
+  toSave: async t => { await point(t, 1); await paused(t); await tap(t, 'Settings'); await t.fits('the settings'); await tap(t, 'Hard'); await tap(t, 'Back'); await t.press('.pane .go'); },
   saves: ['thunderwake:save', 'thunderwake:settings'], saved: () => [TW.save.ch, TW.save.cpc, TW.save.cp, TW.settings.difficulty],
 
   rules: {
     'the throw at the end of the world ends chapter 1 and opens chapter 2': async t => {
-      await from(t, 1, 4); await skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw'); await t.page.mouse.click(683, 384, { button: 'right' }); await skip(t, () => TW.Menu.at === 'end', 60000, 'the hammer is gone and the chapter does not end'); await t.fits('the end of a chapter');
-      t.same(await t.eval(() => { const s = JSON.parse(localStorage['thunderwake:save']); return [s.ch, s.cpc, s.cp, s.done[1].t > 0, s.done[2]]; }), [2, 2, 0, true, undefined], 'the furthest chapter, the next one, its save point and the time'); await t.load(true); t.check(/Low tide/.test(await t.text('.list .go')), 'Continue does not lead to chapter 2');
+      await from(t, 1, 4, { ct: 100, at: { 1: 4 }, tm: { 1: 100 } }); await skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw'); await t.page.mouse.click(683, 384, { button: 'right' }); await skip(t, () => TW.Menu.at === 'end', 60000, 'the hammer is gone and the chapter does not end'); await t.fits('the end of a chapter');
+      t.same(await t.eval(() => { const s = JSON.parse(localStorage['thunderwake:save']); return [s.ch, s.cpc, s.cp, s.done[1].t > 100, s.done[2], s.at]; }), [2, 2, 0, true, undefined, {}], 'the furthest chapter, the next one, its save point and the time'); await t.load(true); t.check(/Low tide/.test(await t.text('.list .go')), 'Continue does not lead to chapter 2');
     },
     'down is back to the save point': async t => {
       await from(t, 1, 2); await t.run(500); const at = await t.eval(() => [Math.round(TW.G.player.pos.x), Math.round(TW.G.player.pos.z)]); await t.key('s', 1500); await t.eval(() => { TW.G.player.safe = 0; TW.G.player.hurt(9999, { kind: 'strike', dir: new THREE.Vector3(1, 0, 0), at: TW.G.player.cpos.clone() }); });
@@ -82,7 +89,7 @@ export default {
       await t.page.mouse.click(...await t.mid('.chs button:nth-child(3)')); await t.run(500); t.same(await t.eval(() => [TW.Menu.at, TW.save.cpc]), ['chapters', 2], 'the page, and the chapter in hand, after a click on a shut one'); await t.press('.chs button:nth-child(1)'); await opens(t, 'chapter 1'); t.same(await t.eval(() => [TW.Menu.id, TW.Menu.cp]), [1, 0], 'the chapter and the save point');
       // (the end itself is another test's; here it comes early)
       const ends = async () => { await t.eval(() => { TW.Menu.done([]); }); await t.run(200); return t.eval(() => [document.querySelector('.end .row b').textContent, JSON.parse(localStorage['thunderwake:save'])]); }; let [time, save] = await ends(); const best = save.done[1].t; t.check(best < 60, `a faster time was not kept: ${best} s`); t.same(time, `0:${String(Math.round(best)).padStart(2, '0')}`, 'the time at the end');
-      await tap(t, 'Play it again'); await opens(t, 'chapter 1'); await t.run(6000); [time, save] = await ends(); t.same([save.done[1].t, save.ch], [best, 2], 'the best time, and the furthest chapter, after a slower one'); t.check(time !== `0:${String(Math.round(best)).padStart(2, '0')}`, 'the time at the end is not the one of this try'); await tap(t, 'Next chapter'); await opens(t, 'chapter 2'); t.same(await t.eval(() => [TW.Menu.id, TW.Menu.cp]), [2, 0], 'the chapter and the save point after “Next chapter”');
+      await tap(t, 'Play it again'); await opens(t, 'chapter 1'); await t.run(6000); [time, save] = await ends(); t.same([save.done[1].t, save.ch], [best, 2], 'the best time, and the furthest chapter, after a slower one'); t.check(time !== `0:${String(Math.round(best)).padStart(2, '0')}`, 'the time at the end is not the one of this try'); await tap(t, 'Next chapter'); await t.fits('where to go on from'); await tap(t, 'From the start'); await goes(t, 2, 0, 'the chapter and the save point after “Next chapter” and “From the start”');
     },
     [THROW]: async t => {
       await tap(t, 'Practice yard'); await opens(t, 'the practice yard'); await t.needs(() => TW.Foes.alive('w') > 0, 15000, 'nobody came to practise on'); await t.page.mouse.move(683, 384); await t.run(100); const st = () => t.eval(() => TW.G.player.hammer.st), hp = () => t.eval(() => __f.hp), aim = () => t.page.mouse.click(683, 384, { button: 'right' });
@@ -93,8 +100,36 @@ export default {
       await t.eval(() => { TW.G.player.hammer.n = 1; }); await t.run(300); was = await hp(); await t.key('f'); await t.needs(h => __f.hp < h, 1500, 'the lightning does not reach the one he looks at', was); await t.run(1000); was = await hp(); t.check(await t.eval(() => TW.G.player.hammer.n < 1), 'the lightning cost nothing'); await t.key('f'); await t.run(1500); t.same(await hp(), was, 'his health after lightning without a spark left');
     },
     [TIME]: async t => {
-      await from(t, 1, 4); await skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw'); await t.run(20000); const before = await t.eval(() => TW.G.time); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw after opening the game again');
-      await t.page.mouse.click(683, 384, { button: 'right' }); await skip(t, () => TW.Menu.at === 'end', 60000, 'the chapter does not end'); const [after, kept] = await t.eval(() => [TW.G.time, JSON.parse(localStorage['thunderwake:save']).done[1].t]); t.check(kept > before + after - 1, `${Math.round(before)} s played, then ${Math.round(after)} s after opening the game again, and the time kept is ${Math.round(kept)} s`);
+      const throws = () => skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw');
+      await from(t, 1, 4, { ct: 500, at: { 1: 4 }, tm: { 1: 500 } }); await throws(); await t.run(20000); const before = await t.eval(() => TW.G.time);
+      await paused(t); await tap(t, 'Restart from the last save point'); await opens(t, 'the save point'); const had = await t.eval(() => TW.Menu.time); t.check(had > 500 + before - 1, `500 s and ${Math.round(before)} s played, and after “Restart” the clock stands at ${Math.round(had)} s`);
+      await throws(); await t.run(8000); const more = await t.eval(() => TW.G.time); await point(t, 4); await title(t); await t.press('.list .go'); await opens(t, 'Continue'); await throws();
+      await t.page.mouse.click(683, 384, { button: 'right' }); await skip(t, () => TW.Menu.at === 'end', 60000, 'the chapter does not end'); const [after, kept] = await t.eval(() => [TW.G.time, JSON.parse(localStorage['thunderwake:save']).done[1].t]); t.check(kept > 500 + before + more + after - 2, `500, ${Math.round(before)} and ${Math.round(more)} s played, then ${Math.round(after)} s after opening the game again, and the time kept is ${Math.round(kept)} s`);
+    },
+    [PLACE]: async t => {
+      await keep(t, { v: 1, ch: 3, done: { 1: { t: 100 }, 2: { t: 100 } }, cpc: 3, cp: 2 }); await title(t);
+      await chapter(t, 1); await goes(t, 1, 0, 'an old chapter from the Chapters page'); await point(t, 1); t.same(await places(t), [3, 2, { 1: 1, 3: 2 }], 'the story’s place and every chapter’s, after a save point in an old chapter');
+      await title(t); await t.press('.list .go'); await goes(t, 3, 2, 'Continue after an old chapter'); await title(t); await chapter(t, 1); await t.fits('where to go on from'); await tap(t, 'Carry on'); await goes(t, 1, 1, 'carrying on in the old chapter'); await point(t, 2); t.same(await places(t), [3, 2, { 1: 2, 3: 2 }], 'the same after a further one');
+      await title(t); await tap(t, 'Start again'); await goes(t, 1, 0, 'Start again'); await title(t); t.same(await places(t), [3, 2, { 1: 2, 3: 2 }], 'the places after Start again, left before a save point'); await tap(t, 'Start again'); await opens(t, 'Start again'); await point(t, 1); t.same(await places(t), [1, 1, { 1: 2, 3: 2 }], 'the places after Start again and its first save point');
+      await title(t); await t.press('.list .go'); await goes(t, 1, 1, 'Continue in the story begun again'); await title(t); await chapter(t, 3); await tap(t, 'Carry on'); await goes(t, 3, 2, 'chapter 3 from the Chapters page then');
+    },
+    [OLD]: async t => {
+      await keep(t, { v: 1, ch: 3, done: { 1: { t: 100 }, 2: { t: 100 } }, cpc: 1, cp: 2 }); await title(t); await t.press('.list .go'); await goes(t, 3, 0, 'Continue, with an old chapter in hand in an old save');
+      await title(t); await chapter(t, 1); await tap(t, 'Carry on'); await goes(t, 1, 2, 'the old chapter’s save point from an old save');
+    },
+    [ANEW]: async t => {
+      await keep(t, { v: 1, ch: 2, done: {}, cpc: 1, cp: 3, ct: 300, at: { 1: 3 }, tm: { 1: 300 } }); await title(t);
+      await chapter(t, 1); await tap(t, 'From the start'); await goes(t, 1, 0, 'from the start'); await t.run(3000); await paused(t); await tap(t, 'Restart from the last save point'); await opens(t, 'the start'); t.check(await t.eval(() => TW.Menu.time === 0), 'the clock does not start again with the chapter, before any save point'); t.same(await places(t), [1, 3, { 1: 3 }], 'the places before a save point is reached');
+      await point(t, 1); t.same(await places(t), [1, 1, { 1: 1 }], 'the places at the first save point of the run from the start');
+      await keep(t, { v: 1, ch: 1, done: {}, cpc: 1, cp: 1, ct: 50, at: { 1: 3 }, tm: { 1: 300 } }); await title(t); await chapter(t, 1); await tap(t, 'From your furthest save point'); await goes(t, 1, 3, 'from the furthest save point'); t.check(await t.eval(() => TW.Menu.time === 300), 'the clock does not stand where it did at that save point');
+    },
+    [FINISH]: async t => {
+      await keep(t, { v: 1, ch: 3, done: { 1: { t: 100 } }, cpc: 3, cp: 2, ct: 90, at: { 2: 4, 3: 2 }, tm: { 2: 80, 3: 90 } }); await title(t); await chapter(t, 2); await tap(t, 'Carry on'); await goes(t, 2, 4, 'chapter 2, part of the way');
+      // (the end itself is another test's; here it comes early)
+      await t.eval(() => { TW.Menu.done([]); }); await t.run(200); t.same(await places(t), [3, 2, { 3: 2 }], 'the places after chapter 2 is finished'); await title(t); await chapter(t, 2); await goes(t, 2, 0, 'a finished chapter from the Chapters page');
+    },
+    [UNKNOWN]: async t => {
+      await from(t, 1, 4, { done: { 1: { t: 100 } } }); await t.eval(() => { TW.Menu.done([]); }); await t.run(200); t.same(await t.eval(() => [[...document.querySelectorAll('.end .row')].map(r => r.textContent).filter(s => s.startsWith('Time')).length, JSON.parse(localStorage['thunderwake:save']).done[1]]), [0, { t: 100 }], 'the lines for the time at the end, and the best one kept');
     },
     [LENT]: async t => {
       // (all are cut but two that can be lent, and one of those is easy to see)
@@ -145,12 +180,21 @@ export default {
     },
   },
 
-  known: [{ test: TIME, has: 'and the time kept is', bug: 'the time of a chapter, on its end page and as the best time, leaves out what was played before the game was opened again' }],
-
   breaks: [
+    { name: 'the clock starts again at a save point', file: 'js/menu.js', find: 'N.whole = !cp || t > 0; N.time = t;', put: 'N.whole = !cp || t > 0; N.time = 0;', test: TIME },
+    { name: 'a restart drops the time', file: 'js/menu.js', find: 'N.time = N.cp ? N.time + G.time : 0;', put: '', test: TIME },
+    { name: 'any chapter takes the story’s place', file: 'js/menu.js', find: 'if (N.story) { s.cpc = id; s.cp = cp; s.ct = t; }', put: 'if (true) { s.cpc = id; s.cp = cp; s.ct = t; }', test: PLACE },
+    { name: 'the story cannot be begun again', file: 'js/menu.js', find: "N.story = how === 'story' || ", put: 'N.story = ', test: PLACE },
+    { name: 'Continue goes to the furthest chapter', file: 'js/menu.js', find: 'var c0 = N.CH[s.cpc] ? s.cpc : Math.min(5, s.ch);', put: 'var c0 = Math.min(5, s.ch);', test: PLACE },
+    { name: 'an old save goes on somewhere else', file: 'js/core.js', find: 'TW.save.cpc = c0; TW.save.cp = 0;', put: '', test: OLD },
+    { name: 'an old save forgets its save point', file: 'js/core.js', find: 'TW.save.at[TW.save.cpc] = TW.save.cp;', put: ';', test: OLD },
+    { name: 'from the start keeps the old place', file: 'js/menu.js', find: "if (N.how === 'anew' || !(s.at[id] > cp))", put: 'if (!(s.at[id] > cp))', test: ANEW },
+    { name: 'the furthest place is not offered', file: 'js/menu.js', find: 'if (far > at) b.appendChild(', put: 'if (false) b.appendChild(', test: ANEW },
+    { name: 'a finished chapter keeps its place', file: 'js/menu.js', find: 'delete s.at[id]; delete s.tm[id];', put: '', test: FINISH },
+    { name: 'an unknown time is a time', file: 'js/menu.js', find: 'if (N.whole) d.t = ', put: 'd.t = ', test: UNKNOWN },
     { name: 'no button for it in a scene', file: 'js/touch.js', find: "set('jump', true, 0, SKIP); return; }", put: 'return; }', size: 'phone' },
-    { name: 'a finished chapter opens nothing', file: 'js/menu.js', find: 'TW.save.ch = Math.max(TW.save.ch, Math.min(5, id + 1));', put: '', test: 'the throw at the end of the world ends chapter 1 and opens chapter 2' },
-    { name: 'down starts the chapter over', file: 'js/menu.js', find: 'again = true; N.play(N.id, N.cp || 0); again = false;', put: 'again = true; N.play(N.id, 0); again = false;', test: 'down is back to the save point' },
+    { name: 'a finished chapter opens nothing', file: 'js/menu.js', find: 's.ch = Math.max(s.ch, Math.min(5, id + 1));', put: '', test: 'the throw at the end of the world ends chapter 1 and opens chapter 2' },
+    { name: 'down starts the chapter over', file: 'js/menu.js', find: 'N.play(N.id, N.cp || 0, N.how, true);', put: 'N.play(N.id, 0, N.how, true);', test: 'down is back to the save point' },
     { name: 'a rune costs nothing', file: 'js/runes.js', find: 'TW.save.silver -= r[3];', put: '', test: 'silver buys a rune once, and only one you can pay for' },
     { name: 'nobody is counted', file: 'js/levels/hold.js', find: "f.tag === 'h') felled++;", put: "f.tag === 'h') felled += 0;", test: 'the long night: what you fell is counted, and the best night is kept' },
     { name: 'Hard is no harder', file: 'js/core.js', find: 'hard: { hurt: 1.5,', put: 'hard: { hurt: 1,', test: HURT },
