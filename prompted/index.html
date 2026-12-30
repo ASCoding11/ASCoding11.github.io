@@ -266,7 +266,7 @@ dialog[open] .toast{bottom:84px}
 @media (pointer:coarse){#edPrompt,#edFrom{font-size:16px}}
 /* On paper: the schools, prompts and deadlines, without the buttons. With an essay open, that essay alone and in full. */
 @media print{
-  #secData,.acts,.how,.x,.fold,.toast,.lib-top,footer{display:none !important}
+  #secData,#mainBanner,.acts,.how,.x,.fold,.toast,.lib-top,footer{display:none !important}
   .erow,.stat{break-inside:avoid}
   .erow .p{display:block; -webkit-line-clamp:none; overflow:visible}
   .stat .s{white-space:normal; overflow:visible}
@@ -310,6 +310,7 @@ dialog[open] .toast{bottom:84px}
     <section class="pr-sec hide" id="secOverview" aria-labelledby="hOverview">
       <h2 id="hOverview" tabindex="-1">Overview <span class="sub" id="todayLine"></span></h2>
       <div class="banner hide" id="exBanner"><span>You're looking at an <b>example</b>. Try things out, then clear it and add your own schools.</span><button class="btn sm" type="button" data-act="clear-example">Clear the example</button></div>
+      <div class="banner hide" id="mainBanner"><span id="mainSay"></span><span class="acts"><button class="btn sm primary" type="button" id="mainGo" data-act="main-essay" data-id="main"></button><button class="btn sm ghost" type="button" id="mainNo" data-act="main-no" data-id="main">No thanks</button></span></div>
       <div class="stats" id="stats"></div>
       <div class="grid2">
         <div class="card"><h3>Up next</h3><p>Unfinished essays, soonest deadline first.</p><ul class="ul" id="upNext"></ul></div>
@@ -425,22 +426,22 @@ dialog[open] .toast{bottom:84px}
 <dialog id="dlgEd" aria-labelledby="edTitle">
   <div class="dlg">
     <div class="dlg-h">
-      <div style="min-width:0"><p class="kick" id="edKick"></p><h3 id="edTitle">Essay</h3></div>
+      <div style="min-width:0;flex:1"><p class="kick" id="edKick"></p><h3 id="edTitle">Essay</h3><div class="count" id="edCount" aria-live="polite"></div></div>
       <button class="x" type="button" data-close aria-label="Close">×</button>
     </div>
     <div class="dlg-b">
       <label class="f">Prompt<textarea id="edPrompt" rows="2" placeholder="Paste or type the prompt exactly as the school words it"></textarea></label>
       <p class="msg hide" id="edSum" style="margin-top:-6px"></p>
+      <details class="box" id="edSetBox"><summary>Limit and kind <span class="muted" id="edSetN"></span></summary><div>
       <div class="row">
         <label class="f" style="flex:0 1 110px">Limit<input type="number" id="edLimit" min="0" step="1" inputmode="numeric" placeholder="None"></label>
         <label class="f" style="flex:0 1 140px">Counted in<select id="edUnit"><option value="words">Words</option><option value="chars">Characters</option></select></label>
         <label class="f">Kind of essay<select id="edType"></select></label>
         <label class="f" style="flex:0 1 130px">Required?<select id="edReq"><option value="1">Required</option><option value="0">Optional</option></select></label>
-        <label class="f">Status<select id="edStatus"></select></label>
-      </div>
+      </div></div></details>
       <label class="f">Your draft<textarea id="edText" placeholder="Start writing. Everything saves as you type."></textarea></label>
-      <div class="count" id="edCount" aria-live="polite"></div>
       <div class="tools">
+        <select id="edStatus" aria-label="Status"></select>
         <button class="btn sm" type="button" id="edCopy">Copy draft</button>
         <button class="btn sm" type="button" id="edSnap" title="Ctrl/⌘ + S">Save a version</button>
         <select id="edFrom" aria-label="Start from another draft"></select>
@@ -620,15 +621,21 @@ const INSTRUCT = /\b(applicants?|the following|all (required )?(prompts|question
 /* "Please respond to each question in 50 words or fewer": instructions whose limit covers the questions after them */
 const EACH = /\b(respond to|answer|complete) (each|all|both|the following|these)\b/i;
 /* "Choose one of the following prompts (300 words max)": not a prompt; its limit covers every option after it */
-const CHOOSE = /^(?:please\s+)?(?:choose|select|pick|answer|respond to|write about|write on|complete)\s+(?:any\s+|only\s+)?(?:one|two|three|four|\d)\b[^.?!]*\b(?:prompts?|questions?|options?|topics?|following|below)\b/i;
+const CHOOSE = /^(?:\(?(?:optional|required)\)?\s*[:.\-–—]?\s*)?(?:please\s+)?(?:choose|select|pick|answer|respond to|write about|write on|complete)\s+(?:any\s+|only\s+)?(?:one|two|three|four|\d)\b[^.?!]*\b(?:prompts?|questions?|options?|topics?|following|below)\b/i;
 const isChoose = s => !/\?/.test(s) && wordsIn(s) <= 25 && CHOOSE.test(s) && !/\b(?:tell|describe|explain|share|discuss|reflect)\b/i.test(s);
+const chooseN = s => { const m = /\b(one|two|three|four|\d)\b/i.exec(s); return m ? {one: 1, two: 2, three: 3, four: 4}[m[1].toLowerCase()] || +m[1] || 1 : 1; };
 const isOr = s => /^[\s\-–—*(]*or[\s\-–—*).:]*$/i.test(s);
 /* Does this line ask for something? A page copied whole also brings its menu, headings and footer. */
 const ASK = /(?:^|[.!:;,)–—]\s*|\bplease\s+|\bto\s+)(?:briefly\s+|optional:?\s+)?(?:tell|describe|explain|reflect|share|write|discuss|list|name|elaborate|consider|imagine|identify|choose|pick|select|give|finish|respond|recall|recount|think|create|summari[sz]e|introduce|teach|design|invent|propose|complete)\b|\b(?:tell|let) us\b/i;
 const asks = s => /\?/.test(s) || (wordsIn(s) >= 4 && ASK.test(s));
 function parsePrompts(raw){
   const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ')
-    .split('\n').filter(l => !/^\s*\d+\s*\/\s*\d+\s*$/.test(l)).map(l => l.replace(/\s*\*+\s*$/, '')).join('\n'); // a form's "0/250" counter and its * for required
+    .split('\n').filter(l => !/^\s*\d+\s*\/\s*\d+\s*$/.test(l)).map((l, i, all) => {
+      // a form's * for required ends that question ("Why us?*", "Write about a book.* Limit: 100 words"), so what's under it is the next one
+      const star = x => { const m = /^(.*\S)\s*\*+\s*(.*)$/.exec(x || ''); return m && asks(m[1]) && (!m[2] || isLabel(m[2])) ? m : null; };
+      if (star(l)) return l.replace(/\s*\*+\s*/g, ' ').trim() + '\n';
+      return l.replace(/\s*\*+\s*$/, '') + (star(all[i + 1]) && EACH.test(l) && !/\?/.test(l) ? '\n' : '');
+    }).join('\n'); // and the "0/250" counter goes
   let each = false; // the last label said "each" or "short answers", so the lines under it are separate prompts
   const noteEach = l => { each = isChoose(l) || /\beach\b|short[- ]answers?/i.test(l); };
   const alone = l => isLabel(l) || isChoose(l) || isOr(l);
@@ -668,13 +675,13 @@ function parsePrompts(raw){
     if (each && lines.length > 1 && lines.every(l => /[.?!]$/.test(l) && asks(l))) return lines;
     return [lines.join(' ')];
   }
-  const out = []; let pend = {};
+  const out = []; let pend = {}, sets = 0;
   for (const b0 of blocks) {
     const b = b0.replace(LEAD, '').trim();
     if (!b || isOr(b)) continue;
     const lim = parseLimit(b);
     const opt = /\boptional\b/i.test(b), req = /\brequired\b/i.test(b);
-    if (isChoose(b)) { pend = {lim: lim || pend.lim || null, sticky: true, options: true, optional: opt ? true : pend.optional}; continue; }
+    if (isChoose(b)) { pend = {set: {id: ++sets, n: chooseN(b)}, lim: lim || pend.lim || null, sticky: true, options: true, optional: opt ? true : pend.optional}; continue; }
     if (isLabel(b)) {
       const prev = out[out.length - 1];
       // "(250 words)" right after a prompt with no limit belongs to that prompt
@@ -685,15 +692,21 @@ function parsePrompts(raw){
     }
     if (!/\?/.test(b) && EACH.test(b)) { pend = {lim: lim || null, sticky: true}; continue; }
     if (!lim && !/\?/.test(b) && INSTRUCT.test(b)) continue; // instructions, not a prompt
+    // a prompt with a different limit, or without the options' numbering, comes after the "choose one" set, not in it
+    if (pend.set) {
+      const sig = [lim ? lim.n + lim.unit : pend.lim ? pend.lim.n + pend.lim.unit : '', LEAD.test(b0)].join();
+      if (pend.set.sig == null) pend.set.sig = sig; else if (pend.set.sig !== sig) pend = {};
+    }
+    const set = pend.set || null;
     const own = !!lim || (!!pend.lim && !pend.options && !pend.sticky) || asks(b);
       const L = lim || (own ? pend.lim : null) || null;
     const optional = pend.optional != null ? pend.optional : opt;
-    if (!out.some(o => o.prompt === b)) out.push({prompt: b, limit: L ? L.n : '', unit: L ? L.unit : 'words', required: !optional, on: own});
-    if (!pend.sticky || (pend.options && lim)) pend = {};
+    if (!out.some(o => o.prompt === b)) out.push({prompt: b, limit: L ? L.n : '', unit: L ? L.unit : 'words', required: !optional, on: own, set, inSet: !!set});
+    if (!pend.sticky) pend = {};
   }
   // anything that asks nothing and has no limit is most likely the page's own text: still listed, but unticked
   const some = out.some(o => o.on);
-  out.forEach(o => { o.type = guessType(o.prompt, o.limit, o.unit); if (!some) o.on = true; });
+  out.forEach(o => { o.type = guessType(o.prompt, o.limit, o.unit); if (!some) o.on = true; if (o.set && out.filter(x => x.set === o.set).length <= o.set.n) { o.set = null; o.inSet = false; } });
   return out;
 }
 
@@ -763,8 +776,34 @@ function keepPlace(d, has){
 }
 
 function countedOf(sid){ return essaysOf(sid).filter(e => COUNTED.has(e.id)); }
+/* The 650-word Common App essay goes to every Common App school, so it isn't in any school's own prompts. Offered once, never added
+   by itself. It's due with the first Common App school, so an earlier school added later is pointed out. */
+const NOMAIN = 'prompted:nomain';
+function mainState(){
+  const first = S.schools.filter(s => !s.done && !s.main && s.lib && /common app/i.test(s.app || '') && s.deadline && daysLeft(s.deadline) >= 0).sort((a, b) => a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : 0)[0];
+  if (!first) return null;
+  const has = S.schools.find(s => s.main);
+  if (!has) { try { if (localStorage.getItem(NOMAIN)) return null; } catch (e) {} return {first, add: true}; }
+  return !has.done && has.deadline > first.deadline ? {first, has} : null;
+}
+function renderMain(){
+  const m = mainState(); $('#mainBanner').classList.toggle('hide', !m); if (!m) return;
+  const due = `${esc(m.first.name)}, ${esc(fmtDate(m.first.deadline))}`;
+  $('#mainSay').innerHTML = m.add ? `Your Common App schools also need the <b>main personal essay</b> (650 words). Track it here too? It's due with your first one: ${due}.`
+    : `Your <b>main personal essay</b> is marked for ${esc(fmtDate(m.has.deadline))}, but a school needs it sooner: ${due}.`;
+  $('#mainGo').textContent = m.add ? 'Add it' : 'Move it earlier'; $('#mainNo').classList.toggle('hide', !m.add);
+}
+function mainEssay(){
+  const m = mainState(); if (!m) return;
+  if (m.has) { m.has.deadline = m.first.deadline; save(); render(); toast('Moved. It\'s due with your first school now.'); return; }
+  const s = {id: uid(), c: nextColor(), name: 'Common App', plan: 'Other', deadline: m.first.deadline, url: '', notes: 'One essay for every Common App school. Paste the exact prompt you choose from the application.', done: false, created: Date.now(), main: true};
+  S.schools.push(s);
+  S.essays.push(newEssay(s.id, {prompt: 'Main personal essay: pick one of the Common App prompts and tell a story that shows who you are.', limit: 650, type: 'other'}));
+  save(); render(); toast('Added your main personal essay.');
+}
 function renderOverview(){
   if (!S.schools.length) return;
+  renderMain();
   $('#todayLine').textContent = new Date().toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'});
   const live = S.schools.filter(s => !s.done);
   const counted = S.essays.filter(e => COUNTED.has(e.id));
@@ -776,13 +815,14 @@ function renderOverview(){
   const next = sortedSchools().find(s => !s.done && s.deadline && daysLeft(s.deadline) >= 0);
   const nd = next ? daysLeft(next.deadline) : null;
   $('#stats').innerHTML = `
-    <div class="stat"><div class="k">Schools</div><div class="v">${S.schools.length}</div><div class="s">${S.schools.length - live.length} submitted</div></div>
+    <div class="stat"><div class="k">Schools</div><div class="v">${S.schools.filter(s => !s.main).length}</div><div class="s">${S.schools.filter(s => s.done && !s.main).length} submitted</div></div>
     <div class="stat"><div class="k">Essays final</div><div class="v">${finals}<small> / ${counted.length}</small></div><div class="s">${extra ? `plus ${extra} optional or unchosen` : 'all required'}</div></div>
     <div class="stat"><div class="k">Words to go</div><div class="v">${fmtN(togo)}</div><div class="s">${fmtN(written)} written so far</div></div>
     <div class="stat ${dueClass(nd)}"><div class="k">Next deadline</div><div class="v">${next ? (nd === 0 ? 'Today' : nd + (nd === 1 ? ' day' : ' days')) : '—'}</div><div class="s">${next ? esc(next.name) + ' · ' + esc(fmtDate(next.deadline)) : 'Add deadlines to your schools'}</div></div>`;
 
   // up next
-  const up = liveCounted.filter(e => e.status !== 'final').sort((a, b) => {
+  const sets = new Set();   // a "choose 4 of 8" set nobody has started is one line, not four picked for them
+  const up = liveCounted.filter(e => { if (e.status === 'final') return false; if (!e.group || e.status !== 'todo' || wordsIn(e.text)) return true; const k = e.schoolId + '|' + e.group; return !sets.has(k) && sets.add(k); }).sort((a, b) => {
     const da = schoolOf(a.schoolId).deadline || '9999', db = schoolOf(b.schoolId).deadline || '9999';
     return (da < db ? -1 : da > db ? 1 : 0) || (SRANK[b.status] - SRANK[a.status]) || (a.order || 0) - (b.order || 0);
   }).slice(0, 7);
@@ -821,7 +861,8 @@ function renderOverview(){
 
 function renderSchools(){
   const list = sortedSchools();
-  $('#schoolsSub').textContent = list.length ? `${list.length} school${list.length === 1 ? '' : 's'}, sorted by deadline. Click any prompt to write.` : 'Add each college, then its supplement prompts.';
+  const n = list.filter(s => !s.main).length;
+  $('#schoolsSub').textContent = list.length ? `${n} school${n === 1 ? '' : 's'}, sorted by deadline. Click any prompt to write.` : 'Add each college, then its supplement prompts.';
   $('#schools').innerHTML = list.map(s => {
     const es = essaysOf(s.id).sort(essayOrder);
     const need = countedOf(s.id), f = need.filter(e => e.status === 'final').length;
@@ -985,11 +1026,11 @@ function renderFound(){
       <label class="f" style="flex:0 1 96px">Limit<input type="number" min="0" inputmode="numeric" data-k="limit" value="${esc(f.limit)}" placeholder="None"></label>
       <label class="f" style="flex:0 1 130px">Counted in<select data-k="unit"><option value="words">Words</option><option value="chars">Characters</option></select></label>
       <label class="f">Kind<select data-k="type">${typeOpts}</select></label>
-      <label class="f" style="flex:0 1 124px">Required?<select data-k="required"><option value="1">Required</option><option value="0">Optional</option></select></label>
+      <label class="f" style="flex:0 1 124px">Required?<select data-k="required"><option value="1">Required</option><option value="0">Optional</option>${f.set ? `<option value="s">Choose ${f.set.n} of these</option>` : ''}</select></label>
     </div></li>`).join('');
   $$('#dpFound li').forEach(li => {
     const f = found[+li.dataset.i];
-    $('[data-k=unit]', li).value = f.unit; $('[data-k=type]', li).value = f.type; $('[data-k=required]', li).value = f.required ? '1' : '0';
+    $('[data-k=unit]', li).value = f.unit; $('[data-k=type]', li).value = f.type; $('[data-k=required]', li).value = f.inSet ? 's' : f.required ? '1' : '0';
   });
 }
 $('#dpFound').addEventListener('input', ev => {
@@ -999,7 +1040,7 @@ $('#dpFound').addEventListener('input', ev => {
   else if (k === 'limit') f.limit = ev.target.value === '' ? '' : Math.max(0, Math.round(+ev.target.value));
   else if (k === 'unit') f.unit = ev.target.value;
   else if (k === 'type') f.type = ev.target.value;
-  else if (k === 'required') f.required = ev.target.value === '1';
+  else if (k === 'required') { f.inSet = ev.target.value === 's'; if (!f.inSet) f.required = ev.target.value === '1'; }
 });
 $('#dpBack').addEventListener('click', () => pasteStep(1));
 $('#dpGo').addEventListener('click', () => {
@@ -1013,7 +1054,9 @@ $('#dpGo').addEventListener('click', () => {
   const add = found.filter(f => f.on && f.prompt.trim());
   if (!schoolOf(pasteSchool)) { $('#dlgPaste').close(); toast('That school was deleted in another tab.'); return; }
   const base = essaysOf(pasteSchool).length;
-  add.forEach((f, i) => S.essays.push(newEssay(pasteSchool, {prompt: f.prompt.trim(), limit: f.limit === '' ? 0 : +f.limit, unit: f.unit, type: f.type, required: f.required, order: base + i})));
+  const tag = uid();   // one paste's sets never join another's
+  const inSet = f => { const n = f.inSet ? add.filter(x => x.inSet && x.set === f.set).length : 0; return n > (f.set ? f.set.n : 0) ? {group: `p${tag}-${f.set.id}`, pick: f.set.n, pickLabel: `Choose ${f.set.n} of ${n}`, groupOpt: !f.required} : {}; };
+  add.forEach((f, i) => S.essays.push(newEssay(pasteSchool, {...inSet(f), prompt: f.prompt.trim(), limit: f.limit === '' ? 0 : +f.limit, unit: f.unit, type: f.type, required: f.required, order: base + i})));
   save(); $('#dlgPaste').close(); render();
   toast(`Added ${add.length} prompt${add.length === 1 ? '' : 's'} to ${schoolOf(pasteSchool).name}.`);
 });
@@ -1029,12 +1072,13 @@ $('#edStatus').innerHTML = STATUSES.map(s => `<option value="${s[0]}">${esc(s[1]
 function openEditor(id){
   cur = S.essays.find(e => e.id === id); if (!cur) return;
   const s = schoolOf(cur.schoolId), n = daysLeft(s.deadline);
-  $('#edKick').textContent = `${s.name} · ${s.plan}${s.deadline ? ' · ' + (s.done ? 'Submitted' : dueText(n)) : ''}`;
-  $('#edTitle').textContent = TYPE[cur.type].label;
+  $('#edKick').textContent = `${s.name}${s.main ? '' : ' · ' + s.plan}${s.deadline ? ' · ' + (s.done ? 'Submitted' : dueText(n)) : ''}`;
+  $('#edTitle').textContent = edName();
   $('#edPrompt').value = cur.prompt; $('#edLimit').value = cur.limit || ''; $('#edUnit').value = cur.unit;
   $('#edType').value = cur.type; $('#edReq').value = cur.required ? '1' : '0'; $('#edStatus').value = cur.status;
   $('#edText').value = cur.text; $('#edNotes').value = cur.notes || '';
   showSummaryNote(s);
+  $('#edSetBox').open = !cur.limit; setLine();   // a prompt that knows its limit leaves the room to the draft
   $('#edNotesBox').open = !!cur.notes; $('#edVersBox').open = false; $('#edSaved').textContent = '';
   fillFrom(); renderVersions(); updateCount();
   $('#dlgEd').showModal();
@@ -1042,7 +1086,13 @@ function openEditor(id){
   if (!cur.prompt) $('#edPrompt').focus(); else if (!touchScreen) { const t = $('#edText'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); t.scrollTop = 0; }
   sizePrompt();
 }
-function sizePrompt(){ const p = $('#edPrompt'); p.style.height = 'auto'; p.style.height = Math.min(220, p.scrollHeight + 2) + 'px'; }
+const edName = () => { const s = schoolOf(cur.schoolId); return s && s.main ? 'Personal essay' : TYPE[cur.type].label; };
+/* the limit and kind boxes are folded away, so their line says what they hold */
+function setLine(){
+  const L = cur.limit ? `${fmtN(cur.limit)} ${cur.unit === 'chars' ? 'characters' : 'words'}` : 'no limit';
+  $('#edSetN').textContent = `${L} · ${edName()} · ${cur.group ? cur.pickLabel || 'Choose one' : cur.required ? 'Required' : 'Optional'}`;
+}
+function sizePrompt(){ const p = $('#edPrompt'); p.style.height = 'auto'; p.style.height = Math.min(touchScreen ? 132 : 220, p.scrollHeight + 2) + 'px'; }
 function updateCount(){
   if (!cur) return;
   const n = measure(cur), L = cur.limit, unit = unitLabel(cur, L || n);
@@ -1101,10 +1151,10 @@ function showSummaryNote(s){
   el.classList.remove('hide');
 }
 $('#edNotes').addEventListener('input', () => { cur.notes = $('#edNotes').value; touch(); });
-$('#edLimit').addEventListener('input', () => { const v = $('#edLimit').value; cur.limit = v === '' ? 0 : Math.max(0, Math.round(+v)); updateCount(); touch(); });
-$('#edUnit').addEventListener('change', () => { cur.unit = $('#edUnit').value; updateCount(); touch(); });
-$('#edType').addEventListener('change', () => { cur.type = $('#edType').value; $('#edTitle').textContent = TYPE[cur.type].label; fillFrom(); touch(); });
-$('#edReq').addEventListener('change', () => { cur.required = $('#edReq').value === '1'; touch(); });
+$('#edLimit').addEventListener('input', () => { const v = $('#edLimit').value; cur.limit = v === '' ? 0 : Math.max(0, Math.round(+v)); setLine(); updateCount(); touch(); });
+$('#edUnit').addEventListener('change', () => { cur.unit = $('#edUnit').value; setLine(); updateCount(); touch(); });
+$('#edType').addEventListener('change', () => { cur.type = $('#edType').value; $('#edTitle').textContent = edName(); setLine(); fillFrom(); touch(); });
+$('#edReq').addEventListener('change', () => { cur.required = $('#edReq').value === '1'; setLine(); touch(); });
 $('#edStatus').addEventListener('change', () => {
   cur.status = $('#edStatus').value;
   if (cur.status === 'final' && snapshot('Marked final')) renderVersions();
@@ -1181,6 +1231,8 @@ document.addEventListener('click', ev => {
   switch (b.dataset.act) {
     case 'add-school': openSchool(); break;
     case 'library': openLibrary(); break;
+    case 'main-essay': mainEssay(); break;
+    case 'main-no': try { localStorage.setItem(NOMAIN, '1'); } catch (e) {} render(); break;
     case 'edit-school': openSchool(id); break;
     case 'mark-done': { const s = schoolOf(id); const was = s.shut; s.done = true; delete s.shut; save(); render(); toast(`${s.name} marked submitted.`, 'Undo', () => { const x = schoolOf(id); if (x) { x.done = false; x.shut = was; save(); render(); } }); break; }
     case 'fold': { const s = schoolOf(id); if (!s) break; s.shut = b.getAttribute('aria-expanded') === 'true'; save(); render(); const el = $(`[data-act=fold][data-id="${CSS.escape(id)}"]`); if (el) el.focus({preventScroll: true}); break; }

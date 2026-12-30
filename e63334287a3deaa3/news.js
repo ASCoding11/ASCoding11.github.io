@@ -117,6 +117,39 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.14', title: 'Handwriting shows your page sooner', kind: 'fix',
+     tags: ['Handwriting'], items: [
+      'On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.',
+      'Saving a picture of a longer piece now tells you which page you saved, and how to get the rest.']},
+    {date: '2026-12-30', version: '2.254.13', title: 'Canvas Wrapped tells you what to try next', kind: 'fix',
+     tags: ['Canvas Wrapped'], items: [
+      'A new slide turns your numbers into up to three things to do, like which class to start a day sooner or which missing work to ask about.',
+      'It compares your scores on early and last-minute work, when there are enough of both to be fair.']},
+    {date: '2026-12-30', version: '2.254.12', title: 'Prompted puts your draft first', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'On a phone, opening an essay now shows your draft straight away, and the word count stays in view while you write.',
+      'Track your main 650-word Common App essay next to your supplements, due with your first school.',
+      'Paste "respond to one of the following" and Prompted knows you only have to write one.',
+      'Prompts copied from a form with * marks no longer run together.']},
+    {date: '2026-12-30', version: '2.254.11', title: 'Nearword: your Unlimited word waits for you', kind: 'fix',
+     tags: ['Nearword'], items: [
+      'Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one.']},
+    {date: '2026-12-30', version: '2.254.10', title: 'Docket: smarter plans for tests and pasted lists', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Studying for a test is now planned before the test day, not the evening after it.',
+      'Add "Chem test Friday" and Docket files it under Chemistry by itself.',
+      'Fix the title of anything you typed or pasted, right from its details.',
+      'On phones, today\'s work is no longer listed twice and messages stay off the Done buttons.']},
+    {date: '2026-12-30', version: '2.254.9', title: 'Deepword: finishing yesterday\'s dive leaves today\'s alone', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Finish yesterday\'s dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished.']},
+    {date: '2026-12-30', version: '2.254.8', title: 'Rimshot: your best Shootout is kept when you leave early', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Pass your best Shootout score and it is saved with that basket, even if you go to the menu, restart or close the page before the minute is up.']},
+    {date: '2026-12-30', version: '2.254.7', title: 'Spire: your first finish of the sky obby pays in full', kind: 'fix',
+     tags: ['Spire'], items: [
+      'Reach the summit of the obby for the first time and you get the full prize: 100 coins and 300 XP. It was paying 10 and 40.',
+      'The 20-coin prize for finishing a world comes once, the first time you clear it.']},
     {date: '2026-12-30', version: '2.254.6', title: 'Jarvis always sounds like Jarvis', kind: 'fix',
      tags: ['Jarvis'], items: [
       'Jarvis sometimes spoke in a completely different voice. Now it\'s always Lewis, and anything he can\'t say is shown on the screen.']},

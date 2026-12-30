@@ -41,7 +41,9 @@ down), mortars and shells too: whatever hurts the player passes its cause as the
 `BY` in `js/mission.js` has the words. On Regular, the second fall at one checkpoint or the third in a mission also
 shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes back in at the checkpoint. Men who fell
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
-whose post stays empty when you come back (`downs`) still counts.
+whose post stays empty when you come back (`downs`) still counts. A fall goes into the kept checkpoint at once (`keepFall()`:
+one retry more, the time and the rounds), so Quit and then Continue counts it just as Try again does. If another tab has
+reached a later checkpoint or finished meanwhile (`mine` is the one this tab wrote), that one stays.
 
 **From which side (26 December 2026; same test).** A bullet's line used to give only the distance, so you came back in
 without knowing where to look. It now ends with "in front of you", "behind you", "on your left" or "on your right", as
@@ -1627,10 +1629,7 @@ itself mouse moves without end (145,000 in two pictures), and each picture takes
 keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
 hintsSeen: {sprint: 1, reload: 9, ...}, seen: {nightdrop: 1, ...}, last, cp}` (`cp`, since 22 December 2026, is the
 last checkpoint reached: `{id, ids, pos, st, time, retries, tl}`, the mission, the targets done, where to come back
-in, the mission's own state and the debrief's numbers (`tl`: men down, rounds, hits). It is written at each checkpoint,
-on coming back in, and as you fall (since 30 December 2026: before, Quit or a closed page on the death screen forgot the
-death, so a mission could still end with the grade for no retries). A fall writes it only while the one in the save is
-still this tab's own, so dying in a tab left behind never undoes what another tab has done since. One is kept, whichever mission it is from, and while it is
+in, the mission's own state and the debrief's numbers. One is kept, whichever mission it is from, and while it is
 for the mission on the title a **Continue** button there brings you back to it after a reload, a closed tab or Quit
 (`M.saved` and `M.resume` in `mission.js`; a damaged one is ignored). Finishing that mission or resetting the story
 clears it. It means a mission's `st` may hold only plain numbers, words and flags; `seen` lists the missions whose

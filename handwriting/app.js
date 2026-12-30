@@ -186,8 +186,8 @@ $('plain').onclick = () => { const on = pagesEl.classList.toggle('plain'); $('pl
 function banner() {
   const n = ALL.filter(c => hand[c]?.length).length, m = L.miss.filter(c => ALL.includes(c)), b = $('banner');
   const some = l => l.slice(0, 14).join(' ') + (l.length > 14 ? ' and more' : ''), gap = L.none.length ? `Left blank, because there is no handwriting for: ${some(L.none)}` : '';
-  const say = n ? m.length ? `Not in your handwriting yet: ${some(m)}` : '' : 'This is sample handwriting. Add a photo of yours and the page changes to match.';
-  b.hidden = !say && !gap; $('add1').hidden = !say; $('add1').textContent = n ? 'Add them' : 'Add my handwriting';
+  const say = n ? m.length ? `Not in your handwriting yet: ${some(m)}` : '' : 'This is sample handwriting. Add a photo to use your own.';
+  b.hidden = !say && !gap; $('add1').hidden = !say; $('add1').textContent = n ? 'Add them' : 'Add mine';
   $('bannertext').textContent = [say, gap].filter(Boolean).join(say && !say.endsWith('.') ? '. ' : ' ');
 }
 $('inks').innerHTML = Object.entries(INKS).map(([n, c]) => `<button data-ink="${n}" aria-label="${n} ink" title="${n}" style="background:${c}"></button>`).join('');
@@ -199,11 +199,11 @@ $('inks').onclick = e => { const b = e.target.closest('[data-ink]'); if (b) { do
 const keepDoc = () => LS.set('doc', doc), keepHand = () => { if (!LS.set('hand', hand)) toast('This browser is not keeping your letters. Save a copy of them below.'); };
 
 // ---------- save to a file ----------
-function save(filename, data) {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); toast('Saved');
+function save(filename, data, said = 'Saved') {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); toast(said);
 }
 const name = () => (doc.text.trim().split('\n')[0].replace(/[^\w ]/g, '').trim().slice(0, 40) || 'handwriting');
-$('s-png').onclick = () => { const c = Vision.mk(L.W * 2.5, L.H * 2.5), x = c.getContext('2d'), pg = L.lines[lineOf(text.selectionEnd)].page; x.scale(2.5, 2.5); sheet(x, pg); c.toBlob(b => save(name() + (L.pages > 1 ? ' page ' + (pg + 1) : '') + '.png', b)); };
+$('s-png').onclick = () => { const c = Vision.mk(L.W * 2.5, L.H * 2.5), x = c.getContext('2d'), pg = L.lines[lineOf(text.selectionEnd)].page; x.scale(2.5, 2.5); sheet(x, pg); c.toBlob(b => save(name() + (L.pages > 1 ? ' page ' + (pg + 1) : '') + '.png', b, L.pages > 1 ? `Saved page ${pg + 1} of ${L.pages}. Save as PDF keeps them all.` : 'Saved')); };
 function pdf() {
   const n = v => +v.toFixed(3), objs = [], add = s => objs.push(s), stream = (dict, s) => add(`<<${dict}/Length ${s.length}>>\nstream\n${s}\nendstream`);
   const { W, H, M, pitch, per } = L, col = h => [1, 3, 5].map(i => n(parseInt(h.slice(i, i + 2), 16) / 255)).join(' '), P = doc.paper;

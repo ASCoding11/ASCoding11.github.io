@@ -105,7 +105,18 @@ G.rules[ON] = async t => {
   await mode(t, 2); await guess(t, await word(t, 90)); await guess(t, await word(t, 300)); const look = () => t.eval(() => [__nw.st.mode, __nw.st.file, [...document.querySelectorAll('#list .nm')].map(e => e.textContent)]), mine = await look(); await mode(t, 1); await guess(t, await secret(t)); await shut(t); await t.press('.end .row button:nth-child(3)'); await t.needs(() => __nw.P, 3000, 'Play unlimited loaded no word'); await t.run(100);
   t.same(await look(), mine, 'the unlimited word and its guesses after Play unlimited');
 };
-G.known = [{ test: ON, has: 'its guesses after Play unlimited', bug: 'begin an unlimited word, then find the word of the day and press Play unlimited: the word you had begun and its guesses are gone' }];
+const LOST = 'a word that does not load keeps the guesses of the unlimited word', SEEN = 'an unlimited word that has become the word of the day you found is not opened again';
+G.rules[LOST] = async t => {
+  const look = () => t.eval(() => [__nw.st.mode, __nw.st.file, [...document.querySelectorAll('#list .nm')].map(e => e.textContent)]); await mode(t, 2); await guess(t, await word(t, 90)); await guess(t, await word(t, 300)); const mine = await look(); await mode(t, 1); await guess(t, await secret(t)); await shut(t); await t.load(true);
+  await t.eval(() => { const real = window.fetch; window.__down = true; window.fetch = (u, o) => window.__down && /\/d\/\d+\.bin/.test(String(u && u.url || u)) ? Promise.reject(new TypeError('no connection')) : real(u, o); });
+  await t.press('.end .row button:nth-child(3)'); await t.needs(() => document.querySelector('#list .hint button'), 3000, 'no Try again when the word does not load'); t.check(!await t.seen('.end'), 'the end card of the word of the day is still there while the unlimited word loads: a second press starts another word');
+  await t.eval(() => { window.__down = false; }); await t.press('#list .hint button'); await t.needs(() => __nw.P, 3000, 'Try again loaded no word'); await t.run(100); t.same(await look(), mine, 'the unlimited word and its guesses after Try again');
+};
+G.rules[SEEN] = async t => {
+  const day = await t.eval(() => __nw.st.file), w = await word(t, 80), own = () => t.eval(() => [__nw.st.mode, __nw.st.file]); await t.eval(([f, w]) => { localStorage['nearword:free'] = JSON.stringify({ day: '', file: f, g: [[w, 0]], done: false, win: false, t0: 1, t1: 0 }); }, [day, w]);
+  await mode(t, 2); t.same(await own(), ['free', day], 'the unlimited word you had begun, before the word of the day is found'); await mode(t, 1); await guess(t, await secret(t)); await shut(t); await t.press('.end .row button:nth-child(3)'); await t.needs(() => __nw.P, 3000, 'Play unlimited loaded no word'); await t.run(100);
+  const [m, f] = await own(); t.same(m, 'free', 'the mode after Play unlimited'); t.check(f !== day, 'Play unlimited opens the word you have just found');
+};
 G.breaks.push(
   { name: 'the furthest is on top', find: 'return a.info.rank - b.info.rank;', put: 'return b.info.rank - a.info.rank;', test: 'the nearest word is on top, with its rank and its colour' },
   { name: 'every word is green', find: "r <= 300 ? 'near'", put: "r <= 30000 ? 'near'", test: 'the nearest word is on top, with its rank and its colour' },
@@ -121,5 +132,10 @@ G.breaks.push(
   { name: 'hints are guesses after opening the game again', file: '../sem-data/sem.js', find: 'x.hint ? 1 : 0', put: '0', test: SHARE },
   { name: 'the end is not kept', file: '../sem-data/sem.js', find: 'S.close(); finish(false); save(); render();', put: 'S.close(); finish(false); render();', test: SHARE },
   { name: 'hidden words are in the list', file: '../sem-data/sem.js', find: 'if (P.words.hidden[wn]) continue; shown++;', put: 'shown++;', test: CLOSEST },
+  { name: 'Play unlimited throws your word away', file: '../sem-data/sem.js', find: "start('free', null, st.mode === 'free')", put: "start('free', null, true)", test: ON },
+  { name: 'Try again starts the word over', file: '../sem-data/sem.js', find: 'start(mode, asked, fresh)', put: 'start(mode, file)', test: LOST },
+  { name: 'the end card stays while the next word loads', file: '../sem-data/sem.js', find: 'endBox.hidden = true; ', put: '', test: LOST },
+  { name: 'the word just found is opened again', file: '../sem-data/sem.js', find: 'saved.file !== found && ', put: '', test: SEEN },
+  { name: 'Next word gives the old one', file: '../sem-data/sem.js', find: "start('free', null, st.mode === 'free')", put: "start('free', st.file)", test: UNLIMITED },
   { name: 'your words are not lit', file: '../sem-data/sem.js', find: "(used(wn) ? ' had' : '')", put: "''", test: CLOSEST });
 export default G;

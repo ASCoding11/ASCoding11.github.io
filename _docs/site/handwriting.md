@@ -117,3 +117,7 @@ its widest cell, and a long last cell wraps under itself. A table too wide for t
 tab. Bullets from Word and other apps are swapped for ones we can draw in `LIKE` (`marks.js`). A `.txt` or `.md` file dropped on the
 page is typed in at the caret (`addFile`, 300 KB at most) and never opens the photo view; a Word or PDF file gets a message saying to
 paste its words instead.
+
+**Phones:** the paper has to be on the first screen, so the tools are one row: Save as PDF, and a closed "Paper, ink and options". Image,
+Font file and Plain text (`#more`) show only while that is open. Computers always show everything. Image saves the page the caret is on,
+and its message says which one when there are several.

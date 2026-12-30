@@ -145,6 +145,11 @@ there were other rounds.
 - **The round card on a computer** (900 px wide or more and over 520 high): the words are on the left and the Yes and No pictures are about twice the size on the
   right, so people can read it from the sofa. It is all in `squish.css` (`#intro .sheet`), and `card()` in `game.js` draws the pictures at 640 px there. It has to fit without
   scrolling in a 1366×650 window with a rival, a dare and a solo job's three goals showing; stacked in one column it doesn't. Screens from 1600×880 show it 1.3 times larger. Phones keep the narrow card.
+- **The other pages on a computer** (the same 900 by 520 rule, all in `squish.css`): the start is one wide row, the lobby has the code and QR on the left and
+  the settings on the right, and the scores after a round list people in two columns. All three sit low along the bottom so the people waiting stand above them:
+  `size()` in `game.js` reads the sheet's height and gives them the rest, so big screens get larger sizes there and never `zoom`. Picking the rounds shows all 20
+  in two rows. The ending has the podium with the prizes under it (`#endA`) beside who came where, and the album three to a row underneath. On a phone `#endA` is
+  `display:contents` and the prizes come after the scores, as before. In the round names (`cardName`) only "Photographer" may break, and only on a card too narrow for it.
 - **Wedding Crush** (`wedding`): five photos of five seconds. Two families, Top Hats and Flower Hats, split as evenly as the seats allow, and one
   small frame that jumps somewhere new for each photo. The family with the bigger share of its people in the photo wins it: 100 for everybody in it, even
   those who missed the picture, and 50 more for each of them who is in it (`WED`, `turnout`, `won`). It counts shares, not heads, so three against two is
