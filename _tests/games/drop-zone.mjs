@@ -609,6 +609,30 @@ export default {
       t.check(r.head > 1.24 && r.head < 1.41, `the head is at ${r.head.toFixed(2)} m at its lowest`);
       t.check(r.moved < 0.01, `you moved ${(r.moved * 100).toFixed(0)} cm`);
     },
+    'a thing taken well down a ramp comes up to the reaching hand and is gone, for you and another player': async t => {
+      await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; p.inv = [null, null, null, null]; D.give('pi'); D.selectSlot(p, 0); D.keys.clear(); D.teleport(40, 80); p.yaw = 0; p.mats = 500; });
+      await t.run(400);
+      t.need(await t.eval(() => { const D = __dz; if (!D.tryBuild(D.playerBuildSpec('ramp'), D.player)) return false; window.__build = D.ramps[D.ramps.length - 1]; return true; }), 'the ramp could not be built');
+      await t.eval(onRamp, ['__build', 'down']);
+      await t.eval(() => { const D = __dz, p = D.player, x = p.pos.x - Math.sin(p.yaw) * 1.3, z = p.pos.z - Math.cos(p.yaw) * 1.3; D.teleport(x, z, D.rampH(__build, x, z)); p.vel.set(0, 0, 0); });
+      await t.run(900);
+      for (const other of [0, 1]) {
+        await t.eval(other => { const D = __dz, p = D.player, V = p.pos.constructor, s = Math.sin(p.yaw), c = Math.cos(p.yaw), x = p.pos.x - s, z = p.pos.z - c, e = other ? __b : p;
+          if (other) { p.rch = null; __b.st = 'ground'; __b.present = __b.hittable = true; __b.pos.copy(p.pos); __b.yaw = p.yaw; __b.aim = 0; __b.inv = [{ ...p.inv[0] }, null, null, null]; __b.sel = 0; }
+          const it = { id: 'low' + other, t: 'ar', r: 0, n: 3, x, y: D.rampH(__build, x, z), z }; D.addItem(it);
+          const all = () => { const M = D.itemIM.ar, m = e.model.matrixWorld.clone(), out = []; for (let i = 0; i < M.count; i++) { M.getMatrixAt(i, m); out.push(new V(0, 0, -.2).applyMatrix4(m)); } return out; };
+          window.__rs = { hand: 9, from: 9, left: -1, drop: p.pos.y - it.y };
+          if (other) D.handleEvent(__b.id || D.bots.keys().next().value, { k: 'u', m: D.curMatch, id: it.id }); else D.interact(p);
+          const t0 = performance.now(); window.__rsi = setInterval(() => { const t = (performance.now() - t0) / 1000; e.model.updateMatrixWorld(true); const h = new V(.169, -.013, -.325).applyMatrix4(e.model.userData.bones[4].matrixWorld), L = all().filter(q => q.distanceTo(p.pos) < 3);
+            if (t < .06) for (const q of L) __rs.from = Math.min(__rs.from, Math.hypot(q.x - it.x, q.z - it.z)); if (t > .19 && t < .32) for (const q of L) __rs.hand = Math.min(__rs.hand, q.distanceTo(h)); if (t > .5) __rs.left = L.length; }, 16); }, other);
+        await t.run(700);
+        const r = await t.eval(() => { clearInterval(__rsi); return __rs; }), who = other ? 'another player' : 'you';
+        t.need(r.drop > .7, `the thing is only ${r.drop.toFixed(2)} m down`);
+        t.check(r.from < .5, `${who}: it starts ${r.from.toFixed(2)} m from where it lay`);
+        t.check(r.hand < .15, `${who}: it gets no nearer the hand than ${r.hand.toFixed(2)} m`);
+        t.check(r.left === 0, `${who}: ${r.left} still drawn afterwards`);
+      }
+    },
     'swapping while aiming a rifle, the view puts the old one down before the new one comes up': async t => {
       await field(t); await t.eval(() => { const D = __dz, p = D.player; clearInterval(__pin); __b.local = false; __b.inv = [null, null, null, null]; p.inv = [null, null, null, null]; D.give('ar', 0); D.give('hr'); D.give('pi', 0); D.give('bd');
         const V = p.pos.constructor, I = p.model.matrix.clone();
@@ -765,6 +789,23 @@ export default {
         const other = await past(1, w); t.need(other !== null, w + ': no gun on the other player'); t.check(other < .03, `${w}: another player's gun is ${(other * 100).toFixed(0)} cm past the wall`);
         await t.eval(() => __dz.keys.add('KeyS')); await t.run(900); await t.eval(() => __dz.keys.clear()); await t.run(700);
         const tip = await t.eval(() => __dz.player.model.userData.gun.rotation.x); t.check(Math.abs(tip) < .12, `${w}: stepped back, the gun is still tipped ${tip.toFixed(2)}`);
+      }
+    },
+    'picking something up right beside a wall, the gun goes down across the body, never through the wall, and comes up again': async t => {
+      await field(t);
+      await t.eval(() => { clearInterval(__pin); __b.local = false; __b.ai = null; __b.vel.set(0, 0, 0); const D = __dz, p = D.player; p.mats = 999; p.pitch = 0; p.yaw = 0; D.mode = 'build'; D.buildType = 'wall'; D.tryBuild(D.playerBuildSpec('wall'), p); D.mode = 'combat'; });
+      for (const w of ['ar', 'sr', 'sg', 'pi']) {
+        await t.eval(w => { const D = __dz, p = D.player; p.inv = [null, null, null, null]; D.give(w, 2); D.selectSlot(p, 0); }, w); await t.run(700);
+        await t.eval(() => __dz.keys.add('KeyW')); await t.run(1500); await t.eval(() => __dz.keys.clear()); await t.run(500);
+        await t.eval(w => { const D = __dz, p = D.player, u = p.model.userData, f = [-Math.sin(p.yaw), 0, -Math.cos(p.yaw)], face = D.raycast([p.pos.x, p.pos.y + 1, p.pos.z], f, 9, p, false).t, tip = () => { const q = D.gunTip(p, w); return [q.y - p.pos.y, (q.x - p.pos.x) * f[0] + (q.z - p.pos.z) * f[2] - face]; };
+          const R = window.__rs = { was: tip()[0], low: 9, past: -9, end: 0 }; D.addItem({ id: 'by' + w, t: 'mk', r: 0, n: 1, x: p.pos.x - .5, y: p.pos.y, z: p.pos.z }); p.rch = null; D.interact(p);
+          window.__rsi = setInterval(() => { const q = tip(); R.past = Math.max(R.past, q[1]); if (u.rq > .9) R.low = Math.min(R.low, q[0]); R.end = q[0]; }, 16); }, w);
+        await t.run(1300);
+        const r = await t.eval(() => { clearInterval(__rsi); return __rs; });
+        t.check(r.low < r.was - .5, `${w}: reaching, the muzzle is ${r.low.toFixed(2)} m up (${r.was.toFixed(2)} before): it stays upright`);
+        t.check(r.past < .03, `${w}: the muzzle goes ${(r.past * 100).toFixed(0)} cm past the wall`);
+        t.check(Math.abs(r.end - r.was) < .05, `${w}: afterwards the muzzle is ${r.end.toFixed(2)} m up, not back at ${r.was.toFixed(2)}`);
+        await t.eval(() => __dz.keys.add('KeyS')); await t.run(900); await t.eval(() => __dz.keys.clear()); await t.run(300);
       }
     },
     'a shot fired with the gun tipped up flashes out of the raised muzzle, with no streak into the wall right there': async t => {
@@ -1231,12 +1272,13 @@ export default {
       await t.key('2'); await t.run(600);
       const at = () => t.eval(() => { const p = __dz.player, m = p.model, u = m.userData, V = p.pos.constructor; m.updateMatrixWorld(true);
         const h = new V(-.03, -.01, -.33).applyMatrix4(u.bones[5].matrixWorld).sub(p.pos);
-        return { x: h.x, y: h.y, z: h.z, turn: u.bones[1].rotation.y, roll: u.bones[1].rotation.z, hips: m.position.y - p.pos.y, head: u.bones[7].getWorldPosition(new V()).sub(p.pos).setY(0).length() }; });
+        return { x: h.x, y: h.y, z: h.z, turn: u.bones[1].rotation.y, roll: u.bones[1].rotation.z, hy: new V(0, .1, 0).applyMatrix4(u.bones[7].matrixWorld).y - p.pos.y, hips: m.position.y - p.pos.y, head: u.bones[7].getWorldPosition(new V()).sub(p.pos).setY(0).length() }; });
       await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; });
       const seen = []; for (let i = 0; i < 28; i++) { await t.run(200); seen.push(await at()); }
       const span = f => Math.max(...seen.map(f)) - Math.min(...seen.map(f));
       t.check(Math.max(...seen.slice(0, 6).map(a => a.x)) > .28 && span(a => a.x) > .55 && span(a => a.y) > .35, `the right hand only moves ${span(a => a.x).toFixed(2)} across and ${span(a => a.y).toFixed(2)} up: the Medkit looks still`);
       t.check(span(a => a.turn) > .35 && span(a => a.roll) > .12 && span(a => a.hips) > .03, `the chest turns ${span(a => a.turn).toFixed(2)}, leans ${span(a => a.roll).toFixed(2)} and the hips give by ${span(a => a.hips).toFixed(2)}: the body stands like a post`);
+      const lid = seen.filter(a => a.x > .28 && a.z < -.2), gap = Math.min(...lid.map(a => a.hy - a.y)); t.check(gap > .28, `the fist on the lid is only ${gap.toFixed(2)} m below the middle of the head: in front of the face`);
       t.check(seen.every(a => a.head < .2), `the head got ${Math.max(...seen.map(a => a.head)).toFixed(2)} off the spot a shot counts it`);
       // put away half way round the arm: the lean, the twist and the hips come back over several pictures
       await t.eval(() => { const p = __dz.player; p.useT = 6; p.useSlot = p.sel; }); await t.run(2200);
@@ -1455,6 +1497,10 @@ export default {
     { name: 'a reach keeps both feet where they were', find: 'PL_STEP=.34,', put: 'PL_STEP=0,', test: 'reaching for a thing on the floor, one foot steps out toward it and the other stays back, and the head goes no lower' },
     { name: 'the camera leaves the sights at once', find: 'lw=self&&vmG&&player.alive', put: 'lw=0&&self&&vmG&&player.alive', test: 'swapping a rifle away while aiming, the camera stays at your eye until the rifle is down out of the view' },
     { name: 'a reach down a slope is the flat one', find: 'u.rdn=rq*clamp(', put: 'u.rdn=0*clamp(', test: 'picking a thing up down a ramp, the figure steps down to it and the hand follows, and you stay where you are' },
+    { name: 'a thing taken is gone from the ground at once', find: 'if(e.rch&&e.rch.it)drawTaken(e,e.rch)', put: 'if(0)drawTaken(e,e.rch)', test: 'a thing taken well down a ramp comes up to the reaching hand and is gone, for you and another player' },
+    { name: 'the gun stays upright while reaching beside a wall', find: 'k=sm01((u.tk||0)/.3),s=u.tr*k', put: 'k=1,s=0', test: 'picking something up right beside a wall, the gun goes down across the body, never through the wall, and comes up again' },
+    { name: 'the lowered gun goes through the wall', find: 'return up*Math.sin(A)*s', put: 'return 0', test: 'picking something up right beside a wall, the gun goes down across the body, never through the wall, and comes up again' },
+    { name: 'the Medkit is opened in front of the face', find: '(u.hm?1.24:1.36)', put: '(1.36)', test: 'a Medkit is worked with: the lid drawn open, the hand going round the arm and to the side, the chest and hips following, and the head still counts' },
     { name: 'the rifle view jumps to the new gun', find: 'vk=!vw||vu.swE?null:vsp>0&&vsp<SW_IN?vu.gq:vw.id,vd=swDown(vsp),', put: 'vk=!vw?null:vw.id,vd=0*vsp,', test: 'swapping while aiming a rifle, the view puts the old one down before the new one comes up' },
     { name: 'the step comes down beside the other foot', find: 'PL_APART=.25,', put: 'PL_APART=-9,', test: 'stopping from a sidestep, the feet do not close up on each other' },
     { name: 'the eyes ahead of a thing off to the side', find: '_rchy,.65*ra*rq', put: '_rchy,0', test: 'taking a thing off to one side, the head turns down and round to it, about its own middle' },

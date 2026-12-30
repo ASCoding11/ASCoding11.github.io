@@ -220,13 +220,18 @@ For a thing on the floor (not a chest) the right foot also steps out toward it a
 slope or a ramp, where the thing is below your feet (`u.rdn`, 0 to 1 by how far below), the foot steps down the slope too,
 the knees give (`kneeDip`, `REACH_SINK`; the head comes down with them by about 14 cm at most, still inside what a shot
 counts as your head) and the shoulder and arm draw further (`REACH_MORE`). Up a slope nothing steps. Looks only: you
-don't move, so a far item, or one well down the slope, is still out of the hand's reach.
+don't move, so for a far item, or one well down the slope, the hand stops short and the thing makes up the rest: `reach` keeps
+what was taken (`e.rch.it`) and `drawTaken` draws it coming up to the hand (`TAKE_UP`), then going with the hand to the chest
+and shrinking away (`TAKE_IN` to `TAKE_END`). It is a picture only: the item has already left the ground and is in your slots.
+A gun that goes straight into the hands isn't drawn twice. Beside a wall the gun is already tipped up, so it can't just drop out
+of the way: `gunLower` swings the muzzle down across the body by the left, as far as it was tipped up, and draws it in by the
+barrel's height over the grip so it stays out of the wall; it comes up again after.
 
 **Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
 behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
 stays where a shot counts it) while the right hand works from it to the wound. The Medkit does more (`medWork`, `medHand`):
 first the right hand lifts the lid, which swings up and away on a hinge along the case's far side (the held Medkit is
-two meshes, `MED_GEO`, `medIM`; `u.lid`), and at the end pushes it shut, with the left hand under the case meanwhile;
+two meshes, `MED_GEO`, `medIM`; `u.lid`; the Medkit is held lower and further out than a bandage, so the fist on the lid is below the chin and not in front of the face), and at the end pushes it shut, with the left hand under the case meanwhile;
 then by turns winds a dressing round the left arm and pats a
 pad on the right side, twice each, while the chest breathes and leans to the place, the head turns to it and the hips give.
 The times are the heal's own (6 s) and nothing about the heal itself differs. A Fizz or Jug is drunk with the head back.
