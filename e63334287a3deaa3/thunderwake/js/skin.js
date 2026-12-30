@@ -45,12 +45,12 @@
   }
 
   // ------------------------------------------------------------------ the shader
-  var VERT = [
+  var VERT = [ TW.Mouth.VERT,
     'attribute vec4 _mat; varying vec4 vMat; uniform vec4 uBall; uniform float uShut; varying vec3 vRest, vRn, vAx, vLook, vBall; varying float vLidOn;',
     ''].join('\n');
   var MOVE = [
     '#include <begin_vertex>',
-    ' vMat = _mat; vRest = position; vRn = normal; vLidOn = 0.0;',
+    ' vMat = _mat; vRest = position; vRn = normal; vLidOn = 0.0; vMo = vec4(aMo2.z * 4.0, aMo2.w, aMo1.w, aMo2.y); transformed += twMouth();',
     ' { vec3 c = vec3(position.x > 0.0 ? uBall.x : -uBall.x, uBall.yz), d = position - c; vBall = d / uBall.w;',
     // a lid is skin that lies on the ball: to shut, what is above the gap turns down round it, most in the middle and less up the brow
     '  float near = (1.0 - smoothstep(1.35, 2.0, length(vBall))) * step(_mat.z, 0.5) * step(0.0, d.z);',
@@ -62,8 +62,8 @@
     ' vAx = mat3(modelViewMatrix) * vec3(1.0, 0.0, 0.0); vLook = mat3(modelViewMatrix) * vec3(0.0, 0.0, 1.0);',
     '#endif'].join('\n');
   var FRAG = [
-    'uniform vec3 uRim; uniform vec4 uBall; uniform vec3 uTone; varying vec4 vMat; varying vec3 vRest, vRn, vAx;',
-    'float rpSkin = 0.0, rpHair = 0.0, rpEye = 0.0, rpCav = 0.0, twMetal = 0.0, twRough = 0.95; vec3 twTilt = vec3(0.0);',
+    'uniform vec3 uRim; uniform vec4 uBall, uMouth; uniform vec3 uTone; varying vec4 vMat, vMo; varying vec3 vRest, vRn, vAx;',
+    'float rpSkin = 0.0, rpHair = 0.0, rpEye = 0.0, rpCav = 0.0, twMetal = 0.0, twRough = 0.95, twWet = 1.0; vec3 twTilt = vec3(0.0);',
     // one of the small pictures laid on from three sides, by where the point is on the body at rest: the cloth, not the picture on it, sets how big a
     // thread is. Gives the tilt (in the body's own directions), adds how deep and how rough
     'vec3 twWrap(vec3 p, float what, float up, inout vec2 dr) { vec3 w = pow(abs(normalize(vRn)), vec3(TW_BLEND)); w /= w.x + w.y + w.z; vec3 t = vec3(0.0); vec4 q;',
@@ -92,11 +92,13 @@
     '  if (rpSkin > 0.3) rpFace(vec3(abs(vRest.x), vBall.yz * 0.02), tone, rpSkin);',
     '  twRough = mix(0.95, 0.35, g * bare); twRough = mix(twRough, 0.9, rpCloth) + 0.10 * rpFine; twRough = mix(twRough, 0.72, rpHair); twRough = mix(twRough, 0.36 + 0.2 * rpFine, twMetal);',
     '  twRough = mix(twRough, 0.62 - 0.17 * rpOily + 0.13 * rpFine, rpSkin); twRough = clamp(mix(twRough, 0.08, rpEye), 0.08, 1.0);',
-    '  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.86, 0.83, 0.81), rpSkin); }'].join('\n');
+    '  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.86, 0.83, 0.81), rpSkin);',
+    TW.Mouth.FRAG, ' }'].join('\n');
   var TILT = [
     'vec3 twX = normalize(vAx), twZ = normalize(vLook), twY = cross(twZ, twX); rpSoft = normal;',
     'if (rpEye < 0.5) {', '#include <normal_fragment_maps>', ' normal = normalize(mix(normal, rpSoft, 0.55 * rpCloth * (1.0 - step(vMat.y, 0.035)))); }',      // (the lumps painted on the wool made way for folds and threads)
     'if (dot(twTilt, twTilt) > 0.0) { vec3 t = twX * twTilt.x + twY * twTilt.y + twZ * twTilt.z; normal = normalize(normal + t - normal * dot(t, normal)); }',
+    'if (vMo.x > 0.5) normal = normalize(mix(normal, normalize(vViewPosition) + twY * 0.35, 0.6));',      // (what light there is in a mouth comes in at the front)
     'if (rpEye > 0.5) normal = normalize(normal + (normal - twZ * dot(normal, twZ)) * rpCornea);',
     // hair is combed back over the head, and hangs in the beard
     'if (rpHair > 0.02) { vec3 s = mix(twY, normalize(twZ + twY * 0.25), smoothstep(uBall.y + 0.02, uBall.y + 0.06, vRest.y)); rpStrand = normalize(s - normal * dot(s, normal) + 0.001); }'].join('\n');
@@ -109,18 +111,18 @@
     '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n');
 
   S.dress = function (m, o, seed) {
-    var low = !!(TW.R.q && TW.R.q.small), /* (a phone mostly lays each picture on from one side only) */ u = { uBall: { value: o.ball }, uTone: { value: o.tone }, uIris: { value: o.iris }, uShut: { value: 0 }, uFace: { value: new T.Vector4(.2, 0, 0, 0) }, uGaze: { value: new T.Vector4(0, 0, 0, 1) }, uGloss: { value: 1 } }, life = face ? face.life(u, seed) : null;
+    var low = !!(TW.R.q && TW.R.q.small), /* (a phone mostly lays each picture on from one side only) */ u = { uBall: { value: o.ball }, uTone: { value: o.tone }, uIris: { value: o.iris }, uShut: { value: 0 }, uFace: { value: new T.Vector4(.2, 0, 0, 0) }, uGaze: { value: new T.Vector4(0, 0, 0, 1) }, uGloss: { value: 1 } }, life = face ? face.life(u, seed) : null; Object.assign(u, TW.Mouth.uniforms());
     m.metalness = 0; m.roughness = 1; m.side = T.DoubleSide; if (face) u.uPore = { value: face.pores() };
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, u); sh.uniforms.uRim = TW.R.rimU; TW.R.light(sh); if (!face) return;
-      sh.vertexShader = VERT + sh.vertexShader.replace('#include <begin_vertex>', MOVE);
+      sh.vertexShader = VERT + sh.vertexShader.replace('#include <begin_vertex>', MOVE).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n objectNormal = twJawN(objectNormal);');
       sh.fragmentShader = (low ? '#define TW_BLEND 14.0\n#define TW_LEAST 0.12\n#define TW_FOLDS 9.0\n' : '#define TW_BLEND 5.0\n#define TW_LEAST 0.03\n#define TW_FOLDS 16.0\n') + face.fpars + FRAG + sh.fragmentShader
         .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + face.direct)
         .replace('#include <map_fragment>', MADE)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = twRough;')
         .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = 0.9 * twMetal;')
         .replace('#include <normal_fragment_maps>', TILT)
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y)); if (rpHair > 0.3) { material.specularColor *= 0.35; material.specularColorBlended *= 0.35; material.specularF90 = 0.12; }')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= twWet; material.specularColorBlended *= twWet; material.specularF90 = twWet * mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y)); if (rpHair > 0.3) { material.specularColor *= 0.35; material.specularColorBlended *= 0.35; material.specularF90 = 0.12; }')
         .replace('#include <lights_fragment_end>', END + '\n' + face.wet);
     };
     m.customProgramCacheKey = function () { return 'tw-person' + (low ? '-low' : '') + (face ? '' : '-plain'); };

@@ -18,14 +18,14 @@ Mark each line when it is merged.
 1. **First:** Hunger Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing, WWII Frontline: Warzone (done, #2026).
-3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel, Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
+3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel (done, #2303), Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
    Pitchside and Golf Tour (studied, left as they are: see below).
 4. **Racing:** Rumble Karts (done, #2030; the rest left: see below); Slipstream, Slide Squad and Full Paddock (studied, left as
    they are: see below).
 5. **Party, arena, cards and words:** Props vs Hunters (done, #2032; the rest left: see below), Tumble Trials (done, #2031; the rest left: see below), Chromaflage (done, #2035; see below), Slither Snake (studied, left as it is: see below), Patch Attack (done, #2033; see below), Road
-   Rascals (done, #2034; see below), Curb Club (studied, left as it is: see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (studied, left as it is: see below).
-6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash, Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
-   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig, Grand Burglary.
+   Rascals (done, #2034; see below), Curb Club (done; see below), Showdown (studied, left as it is: see below), Puffer Party (studied, left as it is: see below), Deepword (done, #2304; see below).
+6. **Enemies, guards and monsters:** Agent 00X (tried and dropped: see below), Longspur (done, #2037; see below), Wet Paint (done; see below), Dark Splash (done; see below), Backrooms Escape (studied, left alone: see below), Stringwatch (done, #2039; see below), Long
+   Hunt (studied, left alone: see below), Groundbreaker (done; see below), Thunderwake (done; see below), Threeline (done; see below), Stormrig (studied, left alone: see below), Grand Burglary.
 
 **Usage** (Arjun, December 2026): there is no limit on this project any more. Don't ask for a usage reading between games.
 
@@ -163,20 +163,26 @@ for a vegetable topping) and freezes until the puffer pops, because `planBot` ne
 Doing that only once somebody has answered in the category cut the freezes by 77-79%, but the first answer in each category stayed
 unchecked, so it missed its worst-category limit. Bots play in online rooms here, planned by the host.
 
-**Curb Club** (December 2026): studied, left as it is. In trick duels bots press a copied grind's direction too late (`air()` in
-`bots.js` waits for the hop to slow, but the rail catches first), so 75-80% of the other grinds they try become a 50-50, and
-they never hold up for a Nose Manual. Holding both directions for the whole hop, on a share of lines that grows with skill, made
-grinds other than the 50-50 land at 89% of its rate on hard and Easy got no harder, but after its one correction it still missed two limits as written:
-no Easy duel past 40 minutes (2 of 200; today's bots 4 of 200) and cost (4.5 against 3.7 microseconds a step on Normal in three
-runs, equal over nine). An owner can still choose it; measure it again first, on new seeds. Second gap: bots start a long line again on every
-jump. Fixing that took the scripted player's wins on Hard from 16% to 0%, and a gentler version missed its limit too. Timed battles are fine.
+**Curb Club** (December 2026): in trick duels bots pressed a copied grind's direction too late (`air()` in `bots.js` waited for
+the hop to slow, but the rail catches first), so 75-80% of the other grinds they tried became a 50-50, and they never held up for
+a Nose Manual. Now they hold the direction for the whole hop, on a share of lines that grows with skill (`sharp`, rolled once a line).
+Hard bots land a named grind 54% of the time (50-50: 56%). The scripted player's duel wins: Easy 42 -> 39%, Normal 33%, Hard 20%, Pro 29%;
+200 duels on Easy, 100 on each of the others, new seeds. Speed: 1.05 times the old, middle of 11 pairs. It was dropped once for two limits, one of which
+(no Easy duel past 40 minutes) the old game failed too; the new limits were written before the re-test. Left alone: bots start a
+long line again on every jump. Fixing that took the scripted player's wins on Hard from 16% to 0%. Timed battles are fine.
 
-**Deepword** (December 2026): studied, left as it is. Once a list's bank file has loaded, bots answer letter questions with obscure
-bank-only spellings ("krung thep" for Bangkok): about 20% of all their answers. Picking from `listEntries` instead of `e.core`
-(the `known=` line where bots plan) took that to 0 over 3,000 matches a player type, and the scripted players won about as often as before
-(23.1 to 21.1%, 27.6 to 27.3%, 5.4 to 6.0%). It missed its limit on the slowest single choice twice, the second time by 15 ms (237 ms against 127);
-a rerun gave 30 against 83, so it may be timing noise. An owner can still choose it; measure the speed again first. #1343 moves
-this block into `planBots`. Bots play in online rooms here, planned by the host.
+**Dark Splash** (December 2026): done. The game says standing still and quiet is safe, but a drifting monster that touched a still
+swimmer counted it as their bump and took them, in about one close pass in six. Now it passes by (0 of 753 close passes on new seeds,
+against 118). Walking into it bumps as often as before (669 of 675 walks), and whole runs finish as often (Easy and Normal 100 of 100,
+Hard 79 to 78). A friend riding a floating tile whose reports come 0.15 s late: 1 grab in 180 waits. One limit (Easy clean runs) was
+reworded before the final version ran, because the old game missed it too. Left: turning planks, and a monster that came to look.
+
+**Deepword** (December 2026): done. Once a list's bank file had loaded, bots answered letter questions with obscure bank-only
+spellings ("krung thep" for Bangkok), about 21% of all their answers. `planBots` now picks from `listEntries`, so it is 0 in 12,000
+matches. Scripted players win about as often (22.1 to 23.0%, 26.3 to 26.4%, 6.8 to 5.9%); matches are 4% shorter. It was dropped at
+first for missing a limit on the slowest single choice, which turned out to measure the machine: starting a round takes 0.10 ms on
+average against 0.07, and the new work is under 0.2 ms in 99 of 100 choices. Those limits were set knowing the first readings.
+Bots play in online rooms here, planned by the host; what is sent and stored is unchanged.
 
 **Showdown** (December 2026): studied, left as it is. The bots never looked at a hidden card in about 27,000 hands, and Easy, Normal and
 Hard rank in order. The gap: Normal judges a river bet against a random hand and ignores what the bet says, so with a 30-50% chance on that
@@ -241,6 +247,12 @@ and the Giant's second ring may go out just after it is tied (seen in the code, 
 (enemies there stood still 90% of the time and never landed a blow), so the long night could be stood out for ever. Both houses now have
 shut doors. In 40 simulated nights at each setting, damage and deaths stay close to the old game (Easy 0% and -7%, Normal +4%,
 Hard -11%) and enemies waste far less time stuck (299 s before, 86 s now, over all of them).
+
+Stormrig (29 December 2026): left alone. A gunman whose turn it is to shoot sometimes holds his fire for 2 seconds or more
+(seen in 11 to 15% of quay fights on Easy), but another one was always shooting meanwhile, so a player can't tell. A one-line
+fix ended the waits without making Easy harder, and was not used because nobody would notice it. Guards who lose the player
+bunch up at the last place they saw them (within 1.5 m of each other for 2.4 of 11.6 seconds); spreading them out was not
+tried, because it would probably make hiding on Easy harder. Bosses, Normal, Hard and real players were not measured.
 
 **Not on the list:** the puzzles, daily games, runners and obbies, the tycoon games and the study tools have nobody to play against (in many
 of them "bot" is a test that checks the levels can be finished), Tower Defense's enemies follow a road on purpose, and

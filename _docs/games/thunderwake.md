@@ -23,12 +23,12 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   `js/levels/ch1.js` to `ch5.js`, `yard.js` (the practice yard) and `hold.js` (the long night, an endless mode in
   the same yard). `runes.js` is silver, the runes it buys, and the carved stones and chests off the path; `eagle.js`
   the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's braid; `strands.js` everybody's hair
-  and beards. `tools/`
+  and beards; `mouth.js` and `speech.js` their mouths. `tools/`
   makes every model, map, sound and voice; `tests/` plays the game by itself. The engine began as Stormrig's; the
   copy is its own, so a fix in one doesn't reach the other.
 - **What people are made of close up** (December 2026; `js/skin.js`): the look asked for on 28 December for every realistic person. The light in skin,
   pores, threads and drawn eyes are the shared ones in `../peoplekit/people.js` (`RealPeople.face`), which `index.html` loads before the game;
-  without that file people keep a plain look. The people themselves are still this game's own, so their mouths don't move. The mesh's gloss
+  without that file people keep a plain look. The people themselves are still this game's own. The mesh's gloss
   (`_mat.y`, written by `tools/people/dress.py`) says what a piece is: fleece .02, wool .05, hair .22, leather .3, metal .75. Keep those numbers when making
   somebody new, or their beard turns to wool. Hair painted on a scalp is found and marked when the file loads (`scalp`). Threads, folds and strands are laid
   on by where a point is on the body at rest, not by the picture's own map, whose scale differs from piece to piece. Each person has a material of their own
@@ -39,6 +39,16 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   says how each person's hair lies; **somebody new needs a line there**, or keeps the solid shape. `flat` is for hair under an open hood (Modi as the
   maid), or it comes through the cloth. From further off fewer, wider strands are drawn (`share`, the same sum in the script and the shader), and the second
   and third models keep the solid shape. Phones grow four in ten. The braid's wisps (`braid.js`) follow the rope as it swings.
+- **Mouths move when people talk** (December 2026; `js/mouth.js`, `js/speech.js`): the models have lips that are cut apart with nothing behind them.
+  When a kind of person is loaded, `Mouth.build` finds that cut (a ring of edges with a triangle on one side only), gives the skin round it more points and
+  builds gums, teeth and a tongue behind it, on the nearest model only (some 4,000 triangles, 60 ms a person). How each point moves is worked out once and kept in three small
+  attributes (`aMo0` to `aMo2`); the shaders of `skin.js` and `strands.js` add it up from `actor.eyes.u.uMouth` (jaw, wide, upper lip, lower lip), `uTongue` and
+  `uBrow`, so a moustache goes with its lip and a beard with the jaw. Somebody new needs nothing, if their lips are cut apart; `?test` prints
+  `no mouth found` when they are not. `Speech.frame` finds who says the line that plays now (`E.cast`, the hero, or for the shared voices `folk` and `giant`
+  the nearest), turns its English words into sounds by spelling (a word it gets wrong goes in `WORDS`), lays those along the recording by how loud and
+  how hissing each hundredth of a second is, and moves the mouth. New or changed lines and voices need no work. With no sound the words are spread over
+  the time the line is shown. Whoever speaks keeps the nearest model for 8 s, further off than others, or their hair would change between two lines.
+  `tests/mouths.js` plays a chapter and lists whose mouth moved at each line.
 - **Houses nobody goes into are shut** (December 2026; `K.shut` in `js/scene.js`, `tests/shut.js`): the two on the yard, two in chapter 1 and
   three in chapter 2. Foes walk by 1 m squares (`W.buildNav`) and a doorway is narrower than that, so whoever stood inside, or tight against
   the outside of a wall, could never be reached: the long night has no clock, so it could be stood out for ever, and in the fights he could
