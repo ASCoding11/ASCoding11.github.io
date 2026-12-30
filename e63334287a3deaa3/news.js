@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258.2', title: 'Slide Squad: the Look tab shows what is yours and what is free', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'The Look tab shows free paint, wheel colours and the looks you own for now.',
+      'Every look you bought stays on your car. Cars and parts are as they were.']},
     {date: '2026-12-30', version: '2.258.1', title: 'Signing in anywhere keeps your play time', kind: 'fix',
      tags: ['Leaderboards'], items: [
       'Play as a guest, then sign in with Google from any page: your hours and records on the Leaderboards now come with you.',
