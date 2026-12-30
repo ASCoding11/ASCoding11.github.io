@@ -8,6 +8,11 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     "Tool": "Herramienta",
+    "New tool: Rubric check": "Nueva herramienta: Rubric check",
+    "Paste a rubric and your draft, then tap the sentences that meet each point.": "Pega una rúbrica y tu borrador, y toca las frases que cumplen cada punto.",
+    "Paste a new version and your marks move with it.": "Pega una versión nueva y tus marcas se mueven con ella.",
+    "It's on the Productivity page, free, with no account and no AI.": "Está en la página Productivity, gratis, sin cuenta y sin IA.",
+    "Tool": "Herramienta",
     "New tool: Activities list": "Nueva herramienta: Activities list",
     "Write your college activities to the Common App's limits and see exactly what would get cut off.": "Escribe tus actividades para la universidad con los límites de Common App y mira justo qué se cortaría.",
     "Trim wordy lines with one click, then copy each box across.": "Acorta las frases largas con un clic y copia cada casilla.",
