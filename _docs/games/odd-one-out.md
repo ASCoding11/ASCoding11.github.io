@@ -367,5 +367,7 @@ on the right (Menu, Scores, Skip wait); at 180 px it covered Skip wait. If a but
 Lock/Turn and Skip wait have dark text (white on teal or orange was 2.5:1), and the menu's map, bot and rule buttons are
 38 px high on a touch screen.
 
+**Alone in a public lobby (December 2026):** the waiting line also says how to play bots now (open the menu, leave, pick a practice button), because a new visitor who pressed Quick match with nobody online had no idea practice existed. It is text only: the lobby still starts by itself once 2 players are here. While the lobby panel is up, the key hints (`#hint`) sit beside it instead of under it.
+
 **Two controls lists (December 2026):** Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and one for keys
 (`dl.keys.kbOnly`), and the first line of How to play has both versions too. When a control changes, change both.
