@@ -5,7 +5,8 @@
 // and goes round over it (`AP.pivot`), and the run starts again at the stride that foot is in.
 //
 //   node tests/feet.js [heroes]     every hero: 24 turns each, from 24 points of the stride. PORT=8005 compares another copy
-const { chromium } = require('playwright'), PORT = process.env.PORT || 8000;
+// Chance is seeded anew for each turn and whatever he was doing is cleared first, so a turn is the same turn every time; SD=21 tries another seed.
+const { chromium } = require('playwright'), PORT = process.env.PORT || 8000, SD = +(process.env.SD || 7);
 let bad = 0, n = 0;
 const ok = (good, w) => { n++; if (!good) bad++; console.log((good ? '  ok   ' : '  BAD  ') + w); };
 
@@ -14,10 +15,11 @@ const ok = (good, w) => { n++; if (!good) bad++; console.log((good ? '  ok   ' :
   const one = async hero => {
     const p = await b.newPage({ viewport: { width: 480, height: 300 } }), errs = [];
     p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await p.addInitScript(sd => { let s = sd; window.AudioContext = window.webkitAudioContext = undefined; window.__seed = v => { s = v; }; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }, SD);
     await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
     await p.goto(`http://127.0.0.1:${PORT}/e63334287a3deaa3/threeline/?test&ch=brawl&st=brick&q=low&hero=${hero}`);
     await p.waitForFunction('window.TL&&TL.G.running&&TL.G.player', null, { timeout: 90000 });
-    const R = await p.evaluate(() => {
+    const R = await p.evaluate(SD => {
       const G = TL.G, P = G.player, B = P.b, a = P.actor, dt = 1 / 60, V = THREE.Vector3, R = []; TL.R.draw = () => {}; P.god = true;
       const tick = f => { TL.In.fake = f || {}; TL.In.update(dt); TL.Cam.yaw = 0; TL.Main.tick(dt); };
       for (let i = 0; i < 40; i++) tick();
@@ -29,7 +31,7 @@ const ok = (good, w) => { n++; if (!good) bad++; console.log((good ? '  ok   ' :
       let X = null, Z = 0; for (let r = 0; r < 60 && X === null; r++) for (let q = 0; q < 24 && X === null; q++) { const x = P.pos.x + r * Math.cos(q * .2618), z = P.pos.z - 10 + r * Math.sin(q * .2618); if (free(x, z)) { X = x; Z = z; } }
       if (X === null) throw new Error('no clear stretch of roof');
       for (let steps = 30; steps <= 76; steps += 2) {
-        P.place(X, Y, Z, 0); B.v.set(0, 0, 0); for (let i = 0; i < 70; i++) tick();
+        window.__seed(SD + steps); P.reset(); a.stopFull(.01); P.place(X, Y, Z, 0); B.v.set(0, 0, 0); for (let i = 0; i < 70; i++) tick();
         const rest = w().map(q => q.y); for (let i = 0; i < steps; i++) tick({ stick: [0, 1] });
         const dir = Math.sign(B.v.z), r = { steps, brake: 0, drag: 0, air: 0, jump: 0, back: 0, from: Math.abs(B.v.z) }; let was = w();
         for (let i = 1; i <= 40; i++) {
@@ -46,7 +48,7 @@ const ok = (good, w) => { n++; if (!good) bad++; console.log((good ? '  ok   ' :
         for (let i = 0; i < 40; i++) tick(); R.push(r);
       }
       return R;
-    });
+    }, SD);
     const top = k => R.reduce((m, r) => r[k] > m[k] ? r : m), mean = k => R.reduce((s, r) => s + r[k], 0) / R.length, f = v => v.toFixed(0), at = k => `${f(top(k)[k])} (after ${top(k).steps} frames)`;
     ok(R.every(r => r.from > 4), `${hero}: every turn starts from a run (slowest ${Math.min(...R.map(r => r.from)).toFixed(1)} m/s)`);
     ok(R.every(r => r.back > 0) && top('back').back <= 26, `${hero}: running the other way at 3 m/s after at most ${at('back')} frames, limit 26`);

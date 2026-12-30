@@ -249,7 +249,8 @@ Daily prompts as practice (no streak, no database). 30 seconds of air per prompt
 in progress, so a reload resumes it), `last` (the finished dive, for reopening today's results; both carry `pts` and
 `rs`, each prompt's points and rarity, older saves without `rs` show tiers worked out from the points; both carry
 `picks`, the prompts that dive asked, so a bank update during the day can't change them; older saves without `picks`
-fall back to `picksFor`), `mute`, `room`, `rulesFrom` (below); the name is in `deepword-name` (party.js restores it
+fall back to `picksFor`; a dive finished after midnight in an old tab leaves the newer day's `today` and `last` alone),
+`mute`, `room`, `rulesFrom` (below); the name is in `deepword-name` (party.js restores it
 there). The best depth shown is the deepest Daily dated on or after `RULES_FROM` once there is one, else the stored
 `best`, which still only ever goes up. `RULES_FROM` is the device's first day on the six-value scoring, saved in
 `rulesFrom` the first time the new page runs: that day, or the next one when that day's Daily was already started or
