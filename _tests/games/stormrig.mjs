@@ -213,14 +213,18 @@ export default {
       t.check(on.length > 5 && late.length > 1, 'he never slid'); t.check(amount / times > 6, `the slide throws ${(amount / times).toFixed(1)} of sparks a step`);
       const low = Math.min(...on.map(v => v[1])), rose = late[late.length - 1][1] - low; t.check(rose > 0.07, `near the end of the slide his hips are ${rose.toFixed(2)} m over where they were in it`);
     },
-    'coming up out of a landing slide his arms follow on: neither turns more than 13 degrees in a drawn frame': async t => {
+    'coming up out of a landing slide his arms follow on: neither turns more than 13 degrees in a drawn frame, and the armour stays on them': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(506, 7.5, 712, 4.712); SR.Cam.snap(4.712, 0); P.mode = 'fly'; P.dir.copy(SR.Cam.fwd); P.spd = 40; P.vel.set(-40, 0, 0); SR.In.fake = { up: 1, sprint: 1 };
         // the upper arms on their shoulders, drawn frame by drawn frame, from the touch of the slide to half a second after it
-        const a = P.actor, was = []; let after = 0; window.__m = { most: 0, slid: 0 }; window.__off = SR.on('drawn', () => { const on = P.S.skidT > 0; if (on) { after = 30; window.__m.slid++; } else after--; ['l', 'r'].forEach((e, i) => { const q = a.bones['upperarm_' + e].quaternion; if (after > 0 && was[i]) window.__m.most = Math.max(window.__m.most, was[i].angleTo(q) * 180 / Math.PI); was[i] = q.clone(); }); }); });
+        const a = P.actor, was = []; let after = 0; window.__m = { most: 0, slid: 0, off: 0, plates: 0 };
+        // where the wrist is in each plate of the forearms, standing: it has to be there in the slide too
+        const wrist = (e, v) => a.root.worldToLocal(a.bones['hand_' + e].getWorldPosition(v)), on = []; a.root.updateMatrixWorld(true); P.suit.rig.plates.forEach(p => { const e = (/^lowerarm_([lr])$/.exec(p.def.joint) || [])[1]; if (e && !p.def.joint2) on.push({ p, e, at: wrist(e, new THREE.Vector3()).applyMatrix4(p.m.clone().invert()) }); }); window.__m.plates = on.length;
+        window.__on = () => { a.root.updateMatrixWorld(true); const v = new THREE.Vector3(); on.forEach(o => { window.__m.off = Math.max(window.__m.off, o.at.clone().applyMatrix4(o.p.m).distanceTo(wrist(o.e, v))); }); }; window.__off = SR.on('drawn', () => { const slid = P.S.skidT > 0; if (slid) { after = 30; window.__m.slid++; } else after--; if (after > 0) window.__on(); ['l', 'r'].forEach((e, i) => { const q = a.bones['upperarm_' + e].quaternion; if (after > 0 && was[i]) window.__m.most = Math.max(window.__m.most, was[i].angleTo(q) * 180 / Math.PI); was[i] = q.clone(); }); }); });
       await t.run(500); await t.eval(() => { SR.In.fake = { up: 1, crouch: 1 }; }); for (let i = 0; i < 140; i++) await t.run(1000 / 60);   // (the dive, the slide and the run out of it)
       const m = await t.eval(() => { window.__off(); SR.In.fake = null; return window.__m; });
       t.check(m.slid > 5, 'he never slid'); t.check(m.most < 13, 'coming out of the slide an arm turns ' + m.most.toFixed(1) + ' degrees in a frame');
+      t.check(m.plates > 1 && m.off < .03, `in the slide a plate of a forearm is ${(m.off * 100).toFixed(1)} cm off its arm (${m.plates} plates looked at)`);
     },
     'a shot that catches the suit in the air from in front rolls it over, far enough to see from behind': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
@@ -1082,7 +1086,8 @@ export default {
     { name: 'a turn is one rigid roll', file: 'js/bird.js', find: 'ld = swing(\'tn\', T1n, d), tf = swing(\'tf\', T1n, d);', put: 'ld = 0, tf = 0;', test: 'a turn in fast flight is led by the chest: it curves into the turn, the legs only trail a touch, and he straightens after' },
     { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'a shot hardly moves the arm', file: 'js/bird.js', find: 'cc) + rec * .25)', put: 'cc) + rec * .03)', test: 'every shot of the suit throws its hand up and back, far enough to see from behind, one hand and then the other' },
-    { name: 'a slide lets go of the arms in a flick', file: 'js/bird.js', find: 'actor.update(dt); slideArms(dt);', put: 'actor.update(dt);', test: 'coming up out of a landing slide his arms follow on: neither turns more than 13 degrees in a drawn frame' },
+    { name: 'a slide lets go of the arms in a flick', file: 'js/bird.js', find: 'slideArms(dt); plates(dt);', put: 'plates(dt);', test: 'coming up out of a landing slide his arms follow on: neither turns more than 13 degrees in a drawn frame, and the armour stays on them' },
+    { name: 'the armour lets go of the arms in a slide', file: 'js/bird.js', find: 'slideArms(dt); plates(dt);', put: 'plates(dt); slideArms(dt);', test: 'coming up out of a landing slide his arms follow on: neither turns more than 13 degrees in a drawn frame, and the armour stays on them' },
     { name: 'a slide throws next to no sparks', file: 'js/bird.js', find: 'spread: 1, size: 1.8', put: 'spread: 1, size: .6', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
     { name: 'a slide is held to its last moment', file: 'js/bird.js', find: 'M.sat(S.skidT / .3) : 0', put: 'M.sat(S.skidT / .1) : 0', test: 'a fast landing slides in a fan of sparks, and he comes up out of the slide before it ends' },
     { name: 'a blow in the air does not show from behind', file: 'js/bird.js', find: 'if (!gr && dmg >= 8) {', put: 'if (false) {', test: 'a shot that catches the suit in the air from in front rolls it over, far enough to see from behind' },
