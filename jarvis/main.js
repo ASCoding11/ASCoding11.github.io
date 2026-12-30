@@ -13,7 +13,7 @@ import { Store, here } from './store.js';
 import { Ears } from './listen.js';
 import { Mouth } from './talk.js';
 import { carried, carry, shared, sharedAt, website } from './where.js';
-import { DOUBT_LASTS, PHRASES, STOP, TEST, TRY, decide, passes } from './voice/voicelock.js';
+import { DOUBT_LASTS, PHRASES, STOP, SURE, TEST, TRY, decide, odds, passes } from './voice/voicelock.js';
 
 const PATIENCE = 4000, STAY_AWAKE = 45000, MOST_TURNS = 6, inClaude = !!window.claude, claude = window.claude ?? alone;
 const scene = new Scene(), store = new Store(shared ? alone : claude), rooms = new Rooms(claude), ears = new Ears(claude), mouth = new Mouth(claude, () => ears.listening);
@@ -292,13 +292,14 @@ const learnVoice = (other = false) => reading(PHRASES, other ? 'Have them read t
 });
 /** Tests the voice check on you, which also sets how strict it is. other: on someone else, to see whether they get past. */
 const testVoice = (other = false) => reading(other ? TRY : TEST, other ? 'Have them say this' : 'Say this', (show) => ears.test(show, other), ({ before, after, kept }) => {
-  const n = after.length, count = (margins) => margins.filter((m) => m - ears.strict >= 0).length, times = (k) => (k ? `${k} time${k === 1 ? '' : 's'}` : 'never'), lost = kept ? '' : ` ${LOST}`;
+  const n = after.length, count = (margins) => margins.filter((m) => m - ears.strict >= 0).length, times = (k) => (k ? `${k} time${k === 1 ? '' : 's'}` : 'never'), lost = kept ? '' : ` ${LOST}`, sentences = (margins) => odds(margins.filter((_, i) => (other ? TRY : TEST)[i].length >= 10).map((m) => m - ears.strict));
   if (other) {
-    const [first, now] = [before, after].map((ms) => passes(ms.map((m) => m - ears.strict)));
-    panel({ title: 'Someone else tried', phrase: now ? `They still get past ${times(now)} in ${n}.` : first ? 'They got past, so I’m stricter now.' : `They never got past, in ${n} tries.`, note: (now ? 'You two sound very alike to me. I can learn their voice as well, which helps, but it won’t be perfect.' : first ? `They passed ${times(first)} in ${n}. With the new setting, all ${n} would have failed. I may ask you to repeat yourself a little more.` : 'I haven’t kept anything of their voice.') + lost, choices: [...(now ? [['Learn their voice', () => learnVoice(true)]] : [LISTEN]), ['Try someone else', () => testVoice(true)], ['Back', () => voicePanel()]] }); return;
+    const [first, now] = [before, after].map((ms) => passes(ms.map((m) => m - ears.strict))), [was, chance] = [before, after].map(sentences), sure = chance <= SURE;
+    const how = sure ? 'From how far off they sounded, I’d keep out at least 99 of 100 whole sentences they say.' : chance < 0.02 ? 'But they sound a lot like you, so I can’t promise to keep out 99 of 100 sentences they say.' : `But they sound a lot like you: about ${Math.round(chance * 100)} in 100 of their sentences would get past.`;
+    panel({ title: 'Someone else tried', phrase: now ? `They still get past ${times(now)} in ${n}.` : first ? 'They got past, so I’m stricter now.' : !sure ? `They didn’t get past, in ${n} tries.` : `They never got past, in ${n} tries.`, note: (now ? 'You two sound very alike to me. I can learn their voice as well, which helps, but it won’t be perfect.' : `${first ? `They passed ${times(first)} in ${n}. ` : ''}${how}${!sure ? ' I can learn their voice as well, which helps.' : was > SURE ? ' I got a little stricter to be sure of that, so I may ask you to repeat yourself more.' : ' I haven’t kept anything of their voice.'}`) + lost, choices: [...(now || !sure ? [['Learn their voice', () => learnVoice(true)]] : [LISTEN]), ['Try someone else', () => testVoice(true)], ['Back', () => voicePanel()]] }); return;
   }
-  const knew = count(after), ignored = after.filter((m) => decide(m - ears.strict) === 'other').length, good = knew >= n / 2 && ignored <= n / 10, words = after.filter((m, i) => m < ears.strict && TEST[i].length < 10).length;
-  panel({ title: 'How well I know you', phrase: `I knew you ${knew} times out of ${n}.`, note: (good ? `${knew < n ? `The rest of the time, I’d ${ignored ? 'mostly ' : ''}ask you to say it again.${words * 2 >= n - knew ? ' Those were mostly single words, so say a few more when you can.' : ''} ` : ''}I’ve set how strict I am from this, so someone who sounds like you has a much harder time.` : 'That isn’t good enough. Read the 12 lines again, where you’ll use me and at your normal distance, then test me again.') + lost, choices: good ? [LISTEN, ['Have someone else try', () => testVoice(true)], ['Test me again', () => testVoice()]] : [['Teach me again', () => learnVoice()], ['Test me again', () => testVoice()]] });
+  const knew = count(after), ignored = after.filter((m) => decide(m - ears.strict) === 'other').length, good = knew >= n / 2 && ignored <= n / 10, words = after.filter((m, i) => m < ears.strict && TEST[i].length < 10).length, through = sentences(after);
+  panel({ title: 'How well I know you', phrase: `I knew you ${knew} times out of ${n}.`, note: (good ? `${`From here, about ${Math.min(99, Math.floor(through * 100))} in 100 whole sentences would get through` + (knew < n ? ', some at the second try. ' : '. ')}${words * 2 >= n - knew && words ? 'Single words are harder, so say a few more when you can. ' : ''}I’ve set how strict I am from this, so someone who sounds like you has a much harder time.` : 'That isn’t good enough. Read the 12 lines again, where you’ll use me and at your normal distance, then test me again.') + lost, choices: good ? [LISTEN, ['Have someone else try', () => testVoice(true)], ['Test me again', () => testVoice()]] : [['Teach me again', () => learnVoice()], ['Test me again', () => testVoice()]] });
 });
 
 // ---------- help ----------

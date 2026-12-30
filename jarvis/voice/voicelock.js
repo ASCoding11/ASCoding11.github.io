@@ -36,6 +36,14 @@ const plain = (v) => Array.from(v, (x) => +x.toFixed(6)), bell = () => Math.sqrt
 export const decide = (margin, before = null) => (margin >= 0 || (before !== null && margin >= DOUBT && before + margin >= TWICE) ? 'you' : margin >= DOUBT ? 'unsure' : 'other');
 /** How many of these tries, one after another, were taken for you. */
 export const passes = (margins) => margins.filter((m, i) => decide(m, i && decide(margins[i - 1]) === 'unsure' ? margins[i - 1] : null) === 'you').length;
+/** One person's margins for one kind of line -> how often they'd get through, with up to two tries. A few lines say more than counting
+ *  them does: this goes by how far off they were, and by how much people's scores usually vary (on the high side). */
+export function odds(margins, usual = 2.2, weight = 6) {
+  const n = margins.length, m = margins.reduce((a, b) => a + b, 0) / n, s = Math.sqrt(((weight * usual ** 2 + margins.reduce((t, v) => t + (v - m) ** 2, 0)) / (weight + n - 1)) * (1 + 1 / n));
+  const at = Array.from({ length: 101 }, (_, i) => (i - 50) / 10), p = at.map((z) => Math.exp(-z * z / 2)), all = p.reduce((a, b) => a + b), share = (ok) => at.reduce((t, z, i) => t + (ok(m + z * s) ? p[i] : 0), 0) / all;
+  return at.reduce((t, z, i) => { const x = m + z * s, first = decide(x); return t + (first === 'you' ? p[i] : first === 'unsure' ? p[i] * share((y) => decide(y, x) === 'you') : 0); }, 0) / all;
+}
+export const SURE = 0.003; // it only promises 99 in 100 when the odds look this good, since a few lines can't settle it exactly
 const between = (x, a, b) => Math.min(Math.max(x, a), b), isWord = (samples) => samples < RATE;
 /** Of your own scores: the average, less x times how much they usually differ. */
 const under = (scores, x) => { if (scores.length < 3) return 0; const m = scores.reduce((a, b) => a + b) / scores.length; return m - x * Math.max(1, Math.sqrt(scores.reduce((s, v) => s + (v - m) ** 2, 0) / (scores.length - 1))); };
@@ -102,11 +110,13 @@ export class VoiceLock {
     this.bars = { word: between(under(words, 0), 0, MOST), sentence: between(under(sentences, 1.5), 0, MOST), room: { word: between(under(words, -0.5), 0, ROOM), sentence: between(under(sentences, 0.5), 0, ROOM) } };
     return scores.map((s, i) => s - this.#extra(clips[i].samples));
   }
-  /** Someone else said some of them. If any passed for you, the bars go up as far as your own test allows. Returns their margins before and after. */
+  /** Someone else said some of them. The bars go up until those would all fail, and at least 99 of 100 whole sentences would (SURE),
+   *  as far as your own test allows. Returns their margins before and after. */
   rival(clips) {
     const now = () => clips.map((c) => this.margin(c.prints, c.samples)), before = now(); this.bars ??= { word: 0, sentence: 0, room: { word: 1, sentence: 1 } };
     for (const kind of ['word', 'sentence']) {
-      const [first = -99, second = -99] = before.filter((_, i) => isWord(clips[i].samples) === (kind === 'word')).sort((a, b) => b - a), need = Math.max(first + 0.5, (first + second - TWICE) / 2 + 0.5);
+      const theirs = before.filter((_, i) => isWord(clips[i].samples) === (kind === 'word')), [first = -99, second = -99] = [...theirs].sort((a, b) => b - a); let need = Math.max(first + 0.5, (first + second - TWICE) / 2 + 0.5, 0);
+      if (kind === 'sentence' && theirs.length > 2) while (need < ROOM && odds(theirs.map((m) => m - need)) > SURE) need += 0.1;
       if (need > 0 && first > -99) this.bars[kind] = Math.max(this.bars[kind], Math.min(this.bars[kind] + need, this.bars.room[kind]));
     }
     return { before, after: now() };
