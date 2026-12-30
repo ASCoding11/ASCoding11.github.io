@@ -41,8 +41,9 @@ not a web font. The loop runs the rules in fixed steps of 1/120 s and draws betw
 speed on 60, 120 and 144 Hz screens. The game pauses when the tab is hidden or the window loses focus.
 
 **Saved in the browser only**: `patchwork-best`, `patchwork-mute` (in try/catch), keys under
-`keybinds:patchwork-tower`. Stats hook: `max('score', score)` and `max('floor', floor reached)` when a floor is
-cleared and at game over (the Leaderboards show best score). Controls: arrows or WASD hop (hold to keep hopping),
+`keybinds:patchwork-tower`. The best is written when a floor is cleared, at game over, and when the page is closed or
+put away in the middle of a game (`keepBest`), never over a better one from another tab. Stats hook, at the same
+moments: `max('score', score)` and `max('floor', floor reached)` (the Leaderboards show best score). Controls: arrows or WASD hop (hold to keep hopping),
 Space, Z or X fix (hold to keep fixing), P, Enter or Esc pause, M sound, all rebindable under KEYS. On touch screens
 (`body.touch`): a d-pad (slide a thumb between arrows) and a round FIX button under the screen, or either side of it
 when the phone is sideways. How to play sits beside the screen when there is room, otherwise behind the ? button. A

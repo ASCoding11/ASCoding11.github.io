@@ -370,7 +370,8 @@ rec: { easy, normal, hard, expert: [wins, losses] }, best, help, lastMode, pm, s
 }`, where `to` is 0 (timed) or 11, 15 or 21, `one`, `make`, `foul` and `tips` are switches and `tl` counts how often
 each tip has been followed (all added in December 2026; an older save loads with `to` 0, 1s and 2s and Make it take
 it off, Fouls on, and Tips off if it already has three games against bots), `pm` is the Practice switch (0 Free, 1
-Shootout) and `sbest` the best Shootout score, both added in December 2026; older saves without them load as 0;
+Shootout) and `sbest` the best Shootout score (saved with the basket that passes it, so leaving early keeps it), both
+added in December 2026; older saves without them load as 0;
 `c1`/`c2` of 9 means your own baller, 10 to 15 a hero), `rimshot:custom` (your own baller from Create player:
 `{ v: 1, made, n, sk, hr, hc, bd, kit, num, st: { spd, jmp, sht, hnd, def, phy } }`, the look fields being indexes
 into `MKL` in the page; added in December 2026), `rimshot:tour` (the Street Tour:
