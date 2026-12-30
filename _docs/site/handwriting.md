@@ -3,7 +3,7 @@
 `handwriting/` · [All notes](../../README.md)
 
 Handwriting Typewriter: photograph your handwriting, then type in it (plain JavaScript, no backend, no ads). It has its own
-orange and ballpoint blue look (it doesn't load `site.css`, `pages.css` or `theme.js`) and follows the device's light or dark setting.
+look, a sheet of paper on a pale blue-grey desk with ballpoint blue for everything you press (it doesn't load `site.css`, `pages.css` or `theme.js`) and follows the device's light or dark setting.
 
 - `vision.js`: photo to letters. `read` finds the sheet of paper (`paper`: its four sides, else the patch of paper colour), flattens it as if
   seen from straight above, works out paper and ink (`ink`), erases printed lines (`ruled`, `erase`), lifts faint pencil (`even`) and finds the
