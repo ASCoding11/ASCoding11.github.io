@@ -86,7 +86,7 @@ card. Most new things have not been looked at at night, in rain, or on Low. Nobo
 - The game holds art from before the rule "everything from scratch in code": 77 people models with their clothes and motion,
   about 79 surface pictures, 366 pictures for rooms, 79 recorded sounds, 92 files of synthetic voices (sources in `credits/`).
   Some park outlines and road lines were read off the State's public air photos. It should be settled before this goes to `main`.
-- Merging pull request 980 into `main`: not approved, not done.
+- Merging pull request 980 into `main`: an owner said yes on 30 December ([slickwater-stopped.md](slickwater-stopped.md)).
 
 ## Things to know
 

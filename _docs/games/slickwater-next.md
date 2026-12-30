@@ -105,7 +105,7 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 
 ## Rules to keep
 
-- Pull request 980 does not go into `main` without an owner's yes. The question of the older outside art (77 people models,
+- Pull request 980 has an owner's yes for `main` since 30 December. The question of the older outside art (77 people models,
   surface pictures, sounds, synthetic voices; see the handoff) is still open for an owner.
 - The game stays in the admin-only preview, with noindex. Payments stay off. Firebase rules and config are not touched.
 - Saved games lose nothing: keep the save format. Everything new is built in code, no outside models or pictures.

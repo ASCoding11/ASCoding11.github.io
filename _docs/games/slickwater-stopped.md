@@ -6,9 +6,9 @@ Work stopped on 28 December. On 30 December an owner asked for the four things u
 1. This file. 2. `slickwater-next.md` (state, traps, what is open). 3. `slickwater.md` (the game and its rules).
 
 ## Where it stands
-- Branch `claude/ecstatic-allen-1pgd6h`, pull request #1191 (draft), which goes into `claude/peaceful-cori-5rai6h`, pull request #980, which goes into `main`.
-- **Nothing of the rebuild is in `main`.** The admin preview still shows the old game.
-- `main` was merged into the branch on 30 December, twice (last `79a2c80ca`).
+- The rebuild goes into `main` on 30 December with an owner's yes, by pull requests #1191 and #980. Start new work from `main`, on a new branch.
+- It stays an admin-only preview: noindex, no Back Room card, not in the sitemap. The preview shows the rebuild; the old game is *The first version* in its menu.
+- `main` was merged into the branch on 30 December, three times (last `a4b952ed9`), and the site's tests ran again after each.
 - Size on 30 December: `main` about 548 MB, the site with this branch in it about 869 MB (the rooms were packed again that day, 45 MB less with nothing lost: `tools/rooms/packs.py`), and this game 323 MB of it (rooms 88, voices 50, people 37, sound 35, city 34). GitHub Pages' limit is about 1 GB.
 
 - The save code was reviewed on 30 December, before `main`. Two ways of losing progress were found and mended: opening the first version wiped the new game's part of the save, and Quit to title threw away the checkpoint of the job you were in (`tests/keeps-check.js`).
@@ -39,6 +39,6 @@ view-check, crowd-stays, street-check (14 things), walk-check and spots-play on 
 4. The first hour is shorter: the empty middle of the long rides is left out (`K.hop` in `js/story/kit.js`). Mission 1 took the test player 782 s, now 456. Mission 2 up to the barber's chair took about 860 s, now about 530. All plot talk is still heard, and each shortened step was lost once and tried again.
 
 ## Waiting on an owner
-- Merge #1191 into #980's branch, then #980 into `main`? It replaces the old game in the admin preview. It adds one field to the save (`story.cur.cp`), and still uses surface pictures, sounds and voices made by others.
+- The game still uses art made by others from before the rule "everything from scratch in code": people, surface pictures, sounds (sources and licences in `credits/`). It stays until an owner asks for it to be replaced.
 - May the voices from an outside voice model stay?
 - Answer and close issue #1514?
