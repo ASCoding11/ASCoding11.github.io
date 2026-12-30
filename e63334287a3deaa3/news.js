@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258', title: 'New tool: Test me', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Paste your notes and get quizzed on the terms in them.',
+      'What you miss comes back in the same round, then again on later days.',
+      'It\'s on the Productivity page, free, with no account and no AI.']},
     {date: '2026-12-30', version: '2.257', title: 'New tool: Rubric check', kind: 'feature',
      tags: ['Tool'], items: [
       'Paste a rubric and your draft, then tap the sentences that meet each point.',

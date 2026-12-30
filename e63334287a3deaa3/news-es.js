@@ -8,6 +8,11 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     "Tool": "Herramienta",
+    "New tool: Test me": "Nueva herramienta: Test me",
+    "Paste your notes and get quizzed on the terms in them.": "Pega tus apuntes y pon a prueba lo que sabes de sus términos.",
+    "What you miss comes back in the same round, then again on later days.": "Lo que fallas vuelve en la misma ronda y otra vez en los días siguientes.",
+    "It's on the Productivity page, free, with no account and no AI.": "Está en la página Productivity, gratis, sin cuenta y sin IA.",
+    "Tool": "Herramienta",
     "New tool: Rubric check": "Nueva herramienta: Rubric check",
     "Paste a rubric and your draft, then tap the sentences that meet each point.": "Pega una rúbrica y tu borrador, y toca las frases que cumplen cada punto.",
     "Paste a new version and your marks move with it.": "Pega una versión nueva y tus marcas se mueven con ella.",

@@ -21,4 +21,4 @@ Sans: it turns on slashed zeros. On touch screens the menu links, fold-out headi
 
 Handwriting Typewriter and Canvas Wrapped have looks of their own and load none of this.
 
-Also on this look: `grade-planner/`, `activities-list/`, `rubric-check/`. (Built from the same start, December 2026: each page is still one self-contained file.)
+Also on this look: `grade-planner/`, `activities-list/`, `rubric-check/`, `test-me/`. (Built from the same start, December 2026: each page is still one self-contained file.)
