@@ -4,13 +4,16 @@
 
 `offline.js`, `sw.js`, `offline.html`: offline mode (version 2). `offline.js` (a deferred `<script>` on the home,
 `projects/`, `productivity/`, `engineering/` and `explore/` pages, the Back Room page, the phone page, and since 25 Dec 2026
-Docket, Prompted, Canvas Wrapped, Harvest Steps and Daedalus) registers `sw.js` once the page has finished loading, one
+Docket, Prompted, Canvas Wrapped, Harvest Steps, Daedalus and Jarvis) registers `sw.js` once the page has finished loading, one
 service worker for the whole site and the installed app. Every page, game and file of the site that a browser opens
 is kept in its Cache Storage (`site-v2`), so it opens again on that device with no internet; ahead of time it only
 saves the app shell (`CORE` in `sw.js`: home page, `404.html` (which opens a game's own address), `offline.html`, manifest, icons, `site.css`, `theme.js`,
-`install.js`). The site's own files are fetched network-first, exactly as without the worker, and the saved copy is
+`install.js`). The site's own files are fetched network-first, and the saved copy is
 used only when the network fails, so online players always get the newest version and nothing needs bumping when a
-game changes. Answers go to the page as soon as they start arriving; the copy is saved in the background
+game changes. Scripts, styles and JSON are asked for with `cache: 'no-cache'` (`CHECK` in `sw.js`), because
+ascoding11.com tells browsers to keep them for 4 hours: without the check a returning player could get a new page with
+an old script, and the game might not start. An unchanged file only costs a short 304 answer (about 0.1 to 0.3 seconds
+a visit on a connection with an 80 ms round trip). Pages, pictures and sounds follow the browser's normal cache. Answers go to the page as soon as they start arriving; the copy is saved in the background
 (`event.waitUntil`) and skipped when its ETag / Last-Modified / size matches the saved one, so big games don't load
 slower or get rewritten every visit. Versioned libraries (cdnjs, jsDelivr, Firebase's SDK on gstatic) and Google
 Fonts files are served from the cache first. Never touched, always straight to the network: the game relay (Colyseus

@@ -117,6 +117,286 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.258', title: 'New tool: Test me', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Paste your notes and get quizzed on the terms in them.',
+      'What you miss comes back in the same round, then again on later days.',
+      'It\'s on the Productivity page, free, with no account and no AI.']},
+    {date: '2026-12-30', version: '2.257', title: 'New tool: Rubric check', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Paste a rubric and your draft, then tap the sentences that meet each point.',
+      'Paste a new version and your marks move with it.',
+      'It\'s on the Productivity page, free, with no account and no AI.']},
+    {date: '2026-12-30', version: '2.256', title: 'New tool: Activities list', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Write your college activities to the Common App\'s limits and see exactly what would get cut off.',
+      'Trim wordy lines with one click, then copy each box across.',
+      'It\'s on the Productivity page, free, with no account.']},
+    {date: '2026-12-30', version: '2.255', title: 'New tool: Grade planner', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Find out what you need on the final to get the grade you want.',
+      'See what each missing assignment is costing you, and what handing it in late would bring back.',
+      'Type your classes in or bring them over from Canvas. It\'s on the Productivity page, free, with no account.']},
+    {date: '2026-12-30', version: '2.254.16', title: 'Battle Royale: hands that look right', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Pick something up down a ramp and it comes up to your hand, then in to your chest, instead of vanishing.',
+      'Pick something up beside a wall and your gun swings down out of the way, then comes back up.',
+      'Open a Medkit and your fist stays below your chin, not in front of your face.']},
+    {date: '2026-12-30', version: '2.254.15', title: 'Bot team-mates come for you', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor']},
+    {date: '2026-12-30', version: '2.254.14', title: 'Handwriting shows your page sooner', kind: 'fix',
+     tags: ['Handwriting'], items: [
+      'On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.',
+      'Saving a picture of a longer piece now tells you which page you saved, and how to get the rest.']},
+    {date: '2026-12-30', version: '2.254.13', title: 'Canvas Wrapped tells you what to try next', kind: 'fix',
+     tags: ['Canvas Wrapped'], items: [
+      'A new slide turns your numbers into up to three things to do, like which class to start a day sooner or which missing work to ask about.',
+      'It compares your scores on early and last-minute work, when there are enough of both to be fair.']},
+    {date: '2026-12-30', version: '2.254.12', title: 'Prompted puts your draft first', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'On a phone, opening an essay now shows your draft straight away, and the word count stays in view while you write.',
+      'Track your main 650-word Common App essay next to your supplements, due with your first school.',
+      'Paste "respond to one of the following" and Prompted knows you only have to write one.',
+      'Prompts copied from a form with * marks no longer run together.']},
+    {date: '2026-12-30', version: '2.254.11', title: 'Nearword: your Unlimited word waits for you', kind: 'fix',
+     tags: ['Nearword'], items: [
+      'Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one.']},
+    {date: '2026-12-30', version: '2.254.10', title: 'Docket: smarter plans for tests and pasted lists', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Studying for a test is now planned before the test day, not the evening after it.',
+      'Add "Chem test Friday" and Docket files it under Chemistry by itself.',
+      'Fix the title of anything you typed or pasted, right from its details.',
+      'On phones, today\'s work is no longer listed twice and messages stay off the Done buttons.']},
+    {date: '2026-12-30', version: '2.254.9', title: 'Deepword: finishing yesterday\'s dive leaves today\'s alone', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Finish yesterday\'s dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished.']},
+    {date: '2026-12-30', version: '2.254.8', title: 'Rimshot: your best Shootout is kept when you leave early', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Pass your best Shootout score and it is saved with that basket, even if you go to the menu, restart or close the page before the minute is up.']},
+    {date: '2026-12-30', version: '2.254.7', title: 'Spire: your first finish of the sky obby pays in full', kind: 'fix',
+     tags: ['Spire'], items: [
+      'Reach the summit of the obby for the first time and you get the full prize: 100 coins and 300 XP. It was paying 10 and 40.',
+      'The 20-coin prize for finishing a world comes once, the first time you clear it.']},
+    {date: '2026-12-30', version: '2.254.6', title: 'Jarvis always sounds like Jarvis', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis sometimes spoke in a completely different voice. Now it\'s always Lewis, and anything he can\'t say is shown on the screen.']},
+    {date: '2026-12-30', version: '2.254.5', title: 'Jarvis has a deeper voice', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis is now spoken by Lewis, a different British man with a much deeper voice.']},
+    {date: '2026-12-30', version: '2.254.4', title: 'Jarvis has a proper voice now', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis now speaks as a British man, on every computer. Before, it used whatever voice your browser happened to have.']},
+    {date: '2026-12-30', version: '2.254.3', title: 'Jarvis: find out if a friend could fool it', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'After someone else reads 10 lines, Jarvis says whether it would keep out at least 99 of 100 sentences they say, and gets stricter if it has to.']},
+    {date: '2026-12-30', version: '2.254.2', title: 'Jarvis: harder to fool with a single word', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'After "Test me", Jarvis is stricter about single words like "undo". If it isn\'t sure it\'s you, it asks for a whole sentence.']},
+    {date: '2026-12-30', version: '2.254.1', title: 'Jarvis: test how well it knows your voice', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Choose "Test me" and say 20 short things, and Jarvis sets itself to your voice, so someone who sounds like you has a harder time getting past.',
+      'Then dare a friend to try. Jarvis counts how often it would take them for you, and keeps nothing of their voice.']},
+    {date: '2026-12-30', version: '2.254', title: 'Jarvis: a sleeker look, and watch your design take shape', kind: 'feature',
+     cover: 'A sleeker Jarvis', tags: ['Jarvis'], items: [
+      'Jarvis has a new look, with finer lettering and more realistic metal.',
+      'While a design is being made, your words float around it in 3D and a ring shows how far along it is.',
+      'Say "make me a prompt for..." and Jarvis gets your words ready to paste into Claude, which writes it.',
+      'Say "open the games" to jump to another part of the site.']},
+    {date: '2026-12-30', version: '2.253.4', title: 'New look for the engineering projects', kind: 'fix',
+     items: [
+      'Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre.']},
+    {date: '2026-12-30', version: '2.253.3', title: 'A sleeker look for the study apps', kind: 'fix',
+     items: [
+      'Docket, Prompted, Boxed and Hype Cycle Exchange have a new dark look, with bigger headings and calmer panels.',
+      'Handwriting Typewriter is now a clean desk with your page in the middle, and it has a proper dark mode.']},
+    {date: '2026-12-30', version: '2.253.2', title: 'Boostball: the 3-2-1 countdown no longer hides behind the tip on phones', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'On a phone, the first kickoff\'s countdown and the controls tip now each have their own space.',
+      'In Spanish, the drift button\'s word fits inside its circle.']},
+    {date: '2026-12-30', version: '2.253.1', title: 'Long Hunt: animals run round the water', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'Frightened deer, zebras and other land animals now run round lakes and pools instead of galloping along the bottom.',
+      'Heat should be a little easier, because its animals stay where you can hit them. Some other hunts near water may be a little harder.']},
+    {date: '2026-12-30', version: '2.253', title: 'Jarvis: a 3D workbench you talk to', kind: 'feature',
+     tags: ['Engineering', 'Voice'], link: {text: 'Open Jarvis', href: '/jarvis/'}, items: [
+      'Say “build me a robot arm”, then “blow it up” to see every part.',
+      'Teach it your voice, and it ignores most other people.',
+      'Save what you make for 3D printing.']},
+    {date: '2026-12-29', version: '2.252.1', title: 'Handwriting reads your photos better', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The photo reader has a new brain, about three times bigger, that trained overnight on the same handwriting.',
+      'It gets more words right in photos it has never seen, and fewer wrong letters get saved as your handwriting.',
+      'Reading a photo takes a little longer than before.']},
+    {date: '2026-12-29', version: '2.252', title: 'Crosswind: a realistic flight simulator', kind: 'game',
+     games: ['Crosswind'], img: 'm/thumbs/crosswind.jpg', tags: ['Crosswind', 'Flight simulator'], items: [
+      'Fly a trainer, a bush plane or a twin-jet airliner, each with a working cockpit.',
+      'Learn from scratch in eight lessons, from your first takeoff to an instrument approach.',
+      'Take on six scored challenges, including an engine-out glide and a night landing in low cloud.',
+      'Choose the airfield, the time of day, the clouds and the wind in Free flight.']},
+    {date: '2026-12-29', version: '2.251.10', title: 'Dark Splash: standing still really is safe', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Stand still and quiet for a second and the monster now drifts right past you, even if it brushes against you.']},
+    {date: '2026-12-29', version: '2.251.9', title: 'Deepword: bots answer like people', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'In Blowfish Brawl, bots no longer give obscure spellings like "krung thep". They say Bangkok.']},
+    {date: '2026-12-29', version: '2.251.8', title: 'Sumo Duel: bots catch on to the sidestep', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'Sidestep the opening charge again and again and Normal, Hard and Expert bots now stop falling for it. Stop, and they soon go back to charging.',
+      'Easy plays exactly as before.']},
+    {date: '2026-12-29', version: '2.251.7', title: 'Rampline: race Arjun\'s track Shortcut in Community', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Shortcut is up under Community: ride the walls, climb the spiral and take the top spot on its own top 10.',
+      'Built a track? Share now has a Put it in Community button, so everyone can race it.']},
+    {date: '2026-12-28', version: '2.251.6', title: 'Battle Royale: cleaner Medkit, aiming and pickup moves', kind: 'fix',
+     items: [
+      'The Medkit\'s lid now visibly swings open while you heal and shuts at the end, with your arms kept outside the box.',
+      'Swap away from a rifle while aiming and the view now waits for the rifle to drop out of sight before pulling back.',
+      'Pick something up down a slope or ramp and your character bends, steps down and reaches closer to it.']},
+    {date: '2026-12-28', version: '2.251.5', title: 'Battle Royale: better Medkit, swap and pickup moves', kind: 'fix',
+     items: [
+      'Your character now works with the Medkit while healing, instead of holding it still.',
+      'Swap weapons while aiming a rifle and it now lowers out of view instead of vanishing.',
+      'Pick something off the floor while standing on level ground and your character steps toward it.']},
+    {date: '2026-12-28', version: '2.251.4', title: 'Battle Royale: better pickups and rifle swaps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Pick something up off the floor and your character\'s hand now goes down toward it.',
+      'Switching to or from the rifle while aiming now shows the swap: one gun goes down before the next comes up.']},
+    {date: '2026-12-28', version: '2.251.3', title: 'Battle Royale: cleaner weapon swaps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Changing weapons now reads properly: the old one is lowered, your hands come free for a moment and the new one is brought up.',
+      'Long guns no longer swing up over your shoulder when you put them away.']},
+    {date: '2026-12-28', version: '2.251.2', title: 'Turbo Trail: your ghost keeps the right pace', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'The ghost of your best run now reaches the portal when you did. It used to get there up to a second early. A ghost you already have is put right the next time you beat that level\'s best time.']},
+    {date: '2026-12-28', version: '2.251.1', title: 'Battle Royale: tidier ramp knock-outs and drinking', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A player knocked out at the foot or the top of a ramp now comes to rest on one side of the bend, not sunk into it or hanging over the edge.',
+      'When you or a bot drinks a Shield Fizz or Shield Jug, the bottle now reaches the lips, masks and costume heads included.']},
+    {date: '2026-12-28', version: '2.251', title: 'Real fabric and softer skin in the realistic 3D games', kind: 'feature',
+     items: [
+      'Shirts, uniforms and swimsuits now show their weave and folds up close, and no longer shine like plastic.',
+      'Light soaks into skin and glows through ears, and faces shine only where real faces do.',
+      'It\'s on in Pitchside, Fastbreak, Blitzline, Golf Tour, Dark Splash, WWII: Frontline and Warzone.']},
+    {date: '2026-12-28', version: '2.250.14', title: 'Battle Royale: you can see a knocked-out player fall', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A knocked-out player\'s things are drawn small until the body has gone, so they no longer hide the fall.']},
+    {date: '2026-12-28', version: '2.250.13', title: 'Battle Royale: shots and swings look right up close', kind: 'fix',
+     items: [
+      'Firing with your gun tipped up at a wall now flashes out of the muzzle.',
+      'A crowbar swing now stops at the face of a wall instead of sinking into it.']},
+    {date: '2026-12-28', version: '2.250.12', title: 'Handwriting has practised on more real writing', kind: 'fix',
+     tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
+      'The photo reader has now also practised on 575 more handwritten pages and about 3,000 single words.',
+      'It reads new photos slightly better, and fewer wrong letters get saved as your handwriting.']},
+    {date: '2026-12-28', version: '2.250.11', title: 'Battle Royale: guns stay out of walls', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Stand right up against a wall and your gun is pulled back and tipped up, not stuck through it.',
+      'With reduced motion on, a knocked-out body now lies on the ground and lets go of what it held.']},
+    {date: '2026-12-28', version: '2.250.10', title: 'Battle Royale: better pickaxe swing, better falls on hills', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Both arms now go round the body in a pickaxe swing instead of passing through the chest.',
+      'A knocked-out player on a hill or a ramp now lies along the slope instead of half inside it.']},
+    {date: '2026-12-28', version: '2.250.9', title: 'Battle Royale: your character puts its arms into building', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Placing a piece now takes both arms and the chest: a wall is heaved up, a floor pressed down and a ramp scooped up.',
+      'Your hands flick out when you go into build mode or swap to another piece.']},
+    {date: '2026-12-28', version: '2.250.8', title: 'Battle Royale: leans into a run, debris stays on slopes', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Characters lean into a start and rock back to a stop.',
+      'Pieces broken off walls and crates now land on the ground under them, even on slopes.']},
+    {date: '2026-12-28', version: '2.250.7', title: 'Flip Rider: sound comes back after erasing your progress', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'If you muted the game and then erased your progress, it stayed silent although Mute was off. Now you hear it again right away.']},
+    {date: '2026-12-28', version: '2.250.6', title: 'Battle Royale: better view aiming up, clearer crate breaks', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Aiming upward with a gun held over the shoulder now shows more of your character.',
+      'Breaking a crate now throws bigger boards and a puff of sawdust you can see from further away.']},
+    {date: '2026-12-28', version: '2.250.5', title: 'Flip Rider: lit ramps pay in full', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'A clean flip off a FLIP ZONE ramp now always gives its triple boost to your multiplier. Before, a small bounce on landing cost you most of it.']},
+    {date: '2026-12-28', version: '2.250.4', title: 'Forkful: your hint stays on the board', kind: 'fix',
+     tags: ['Forkful'], items: [
+      'The squares a hint marks now stay marked after a wrong move, until you play the right one. Before, they went away and you couldn\'t get them back.']},
+    {date: '2026-12-28', version: '2.250.3', title: 'Battle Royale: clearer view and better breaking', kind: 'fix',
+     items: [
+      'Battle Royale: looking up no longer fills the screen with your own body, a low wall behind you no longer hides you, big red arrows show which side a hit came from, and broken things fly apart as boards, stone, metal or straw.']},
+    {date: '2026-12-28', version: '2.250.2', title: 'Battle Royale: aiming and breaking things look better', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Aim up or down and the whole upper body tips with it, so the gun points where you look.',
+      'Rocks, trees, crates, walls and builds shake when your pickaxe hits them.',
+      'A broken build comes apart into boards that fall and land on the ground.']},
+    {date: '2026-12-28', version: '2.250.1', title: 'Battle Royale: moves you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Building now shows from behind: elbows out, and a hand flies up for each piece',
+      'Drop from high up or touch down off the glider and your fighter lands in a deep squat',
+      'Skydivers kick and paddle in the wind instead of hanging stiff']},
+    {date: '2026-12-28', version: '2.250', title: 'Battle Royale: fighters that look alive', kind: 'feature',
+     cover: 'Livelier fighters', tags: ['Battle Royale'], items: [
+      'Jump and your fighter throws an arm out for balance',
+      'A hit now rocks the whole upper body, so you can see it land',
+      'Stand still and fighters breathe, shift their weight and look around',
+      'A picked-up fighter now gets back on their feet much sooner on screen']},
+    {date: '2026-12-28', version: '2.249.31', title: 'Battle Royale: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and you no longer walk off by yourself']},
+    {date: '2026-12-28', version: '2.249.30', title: 'Boostball: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and your car no longer drives off by itself']},
+    {date: '2026-12-28', version: '2.249.29', title: 'Stackfall: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and the falling piece no longer slides away by itself']},
+    {date: '2026-12-28', version: '2.249.28', title: 'Melon Merge: a Mac shortcut no longer leaves a key held down', kind: 'fix',
+     tags: ['Controls'], items: [
+      'Press a shortcut such as Cmd and a letter while you play on a Mac and the fruit hanging over the tub no longer slides away by itself']},
+    {date: '2026-12-28', version: '2.249.27', title: 'Battle Royale: see every shot, heal and pickup', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Every gun now kicks the figure that fires it: you, bots and other players',
+      'Heals are held up where you can see them, and the Pump Shotgun swings out to the side while you load it',
+      'Your fighter reaches and looks toward the loot, and puts the old item away before the new one comes up',
+      'Pick a teammate up and watch them lift their head and push up as you work on them',
+      'Feet stay apart on turns, stops and sidestep jumps, and no longer sink into ramps and stairs']},
+    {date: '2026-12-28', version: '2.249.26', title: 'Battle Royale: a clearer match start', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Only one countdown shows while you board the Drifter.',
+      'Your last replay no longer sits on top of your hotbar in the next match. It is still in My replays.']},
+    {date: '2026-12-28', version: '2.249.25', title: 'Storm timer stays on screen', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'The storm timer under the map no longer runs off the screen if the game\'s font fails to load']},
+    {date: '2026-12-28', version: '2.249.24', title: 'Play again starts playing', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Play again drops you straight into the next match instead of opening on the pause screen']},
+    {date: '2026-12-28', version: '2.249.23', title: 'Tidier legs on hills', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'On ramps, stairs and hillsides, shoes no longer sink into a downhill slope, and legs stay joined at the belt']},
+    {date: '2026-12-28', version: '2.249.22', title: 'Feet stay put', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Turning on the spot, characters now keep their feet where they are, twist at the hips and then step round, and they plant a foot when they stop instead of sliding']},
+    {date: '2026-12-28', version: '2.249.21', title: 'Feet land on ramps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Running up, down or across ramps, stairs and hills, characters now set their feet on the slope instead of running as if the ground were flat']},
+    {date: '2026-12-28', version: '2.249.20', title: 'Headshots on runners land', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'A side shot at a running player\'s face now counts, as on someone standing still, unless they are swinging the crowbar']},
+    {date: '2026-12-28', version: '2.249.19', title: 'Battle Royale: livelier jumps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Jumps now move: knees gather at the top and legs reach down for the landing, where they used to hang straight.']},
+    {date: '2026-12-28', version: '2.249.18', title: 'Battle Royale: see your hits land', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Someone you shoot now twists round, flings an arm back and buckles at the knees, so you can see the hit from where you stand.']},
+    {date: '2026-12-28', version: '2.249.17', title: 'Battle Royale: cleaner sidesteps', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Stepping sideways, your feet now step past each other instead of going through each other.',
+      'No more gaps under the belt while running: the tops of the legs stay joined to the hips.']},
+    {date: '2026-12-28', version: '2.249.16', title: 'Battle Royale: you can see people build', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Building now has its own movement: the gun goes away and a hand swings up for each wall, floor or ramp.']},
+    {date: '2026-12-28', version: '2.249.15', title: 'Games always start with their newest version', kind: 'fix',
+     items: [
+      'Coming back to a game soon after an update could mix the new page with an old file and stop it from starting. Now your browser checks for the newest files every time you open a game']},
+    {date: '2026-12-28', version: '2.249.14', title: 'Replays page explains an empty list', kind: 'fix',
+     items: [
+      'If your browser blocks saved data, the Replays page now tells you why nothing shows up, instead of staying blank']},
     {date: '2026-12-28', version: '2.249.13', title: 'Melon Merge: chains in Spanish', kind: 'fix',
      tags: ['Spanish', 'Melon Merge'], items: [
       'Melon Merge\'s "Chain ×3" pop-up now shows in Spanish when you play in Spanish.']},

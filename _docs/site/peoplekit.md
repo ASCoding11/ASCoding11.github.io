@@ -61,11 +61,26 @@ drew every feature, with its own light baked in. So shape and light are parted, 
 A game's own material that ignores all this still gets the shape and the skin. At the neck the head's skin goes just
 inside the body's (`join()`), or the two show through each other in patches, and the body's bit of neck takes the slant of the
 head's skin beside it, or a jagged edge shows under the chin.
+**Skin and cloth are physically based** (28 December 2026: "subtle subsurface scattering", "micro-surface roughness maps so skin and
+clothing don't look like shiny plastic", "normal maps for fabric weave and skin pores"). All of it is in the shader and made in code:
+- *The close-up pictures* (`RP.face.pores()`): one array texture, 256 dots square, five layers: 0 skin, 1 jersey knit, 2 twill, 3 rib, 4 soft
+  folds. Each holds a tilt (r, g), how deep (b) and how rough (alpha), 0.5 in the middle. One array, so it costs a shader one texture
+  (Hunger Trials is short of them). `rpMicro(uv, layer)` reads one, `rpWeave(uv, layer, size, folds)` threads over folds. About 40 repeats
+  over a body's picture makes stitches of 2 to 3 mm. `rpN.xy` is stored round 0.5, so to flatten it mix towards 0.5, don't multiply.
+- *Cloth* sets `rpCloth` (0 to 1): rough, hardly any gloss, and a soft light in its fibres from the side. Cloth hangs over the chest, so
+  the body's own bumps and shading are taken out there (`chest`), or a shirt looks painted on.
+- *Light in skin* (`direct`): red is lit by the smooth shape and goes furthest past the shade, blue sees every pore; thin parts (`rpThin`:
+  ears, sides of the nose) let light from behind through, red.
+- *Shine* (`rpFace()`): forehead, nose, chin and lips are smoother (`rpOily`), cheeks and jaw rougher, uneven from pore to pore (`rpFine`).
+- *A slow device* has a material that doesn't see tilts, so the weave and folds are drawn there as light and shade, two reads for each dot of cloth.
 **A game with its own material** takes the pieces it needs from `RP.face`: `vpars`, `vmain`, `vend` (vertex; needs `aMat`, and
-`moves(geometry)` for the attributes), `fpars` (`rpEyeball()`, `rpMouth()`, `rpPores()`), `direct` and `wet` (light, for a standard
+`moves(geometry)` for the attributes), `fpars` (`rpEyeball()`, `rpMouth()`, `rpMicro()`, `rpWeave()`, `rpFace()`), `direct` and `wet` (light, for a standard
 material), `uniforms(head)` and `life(uniforms, seed)`. Frontline uses all of them, Dark Splash the moves, eyes and neck (it
-writes colours straight to the screen, so the eye is converted), Hunger Trials the eyes. The heads now have the inside of a
+writes colours straight to the screen, so the eye is converted; its suits are knitted and matt), Hunger Trials the eyes, pores and weave. The heads now have the inside of a
 mouth in them: a material that leaves out `rpMouth` shows it as skin.
+Thunderwake (`thunderwake/js/skin.js`) uses only `fpars`, `direct`, `wet`, `pores` and `life`, on people whose files have no `_MOVE` data: it lays the pictures
+on by place on the body, and shuts the lids by turning them round the eyeball. Its mouths are its own too (`thunderwake/js/mouth.js`): a mouth built behind the lips when a person
+is loaded, moved by the recorded voice (`speech.js`).
 
 **Parts on a game's own bones** (Hunger Trials, `hemlock/js/real.js`): a game with its own skeleton, hit shapes and gear
 cut from its body's triangles doesn't use `human()`. It loads the files with `RealPeople.load()`, retargets the vertices

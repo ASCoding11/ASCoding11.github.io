@@ -180,10 +180,14 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       float pl = floor(uv.x * 12.0), fx = fract(uv.x * 12.0), id = hash(vec2(pl, 5.0));
       float g = fbm(vec2(uv.x, uv.y + id), vec2(96.0, 3.0), 4), n = fbm(uv, vec2(5.0, 9.0), 4);
       float gap = smoothstep(0.0, 0.06, min(fx, 1.0 - fx));
-      float wear = smoothstep(0.66, 0.74, fbm(vec2(uv.x, uv.y + id * 3.0), vec2(60.0, 8.0), 4) + 0.2 * (1.0 - gap)), grime = smoothstep(0.35, 0.85, n) * 0.4;
-      vec3 wood = mix(vec3(0.075, 0.05, 0.032), vec3(0.17, 0.125, 0.08), g);
-      s.tint = 1.0 - wear; s.alb = mix(vec3(0.62) * (0.86 + 0.14 * id) * (0.92 + 0.12 * g) * (1.0 - grime), wood, wear) * (0.4 + 0.6 * gap);
-      s.h = gap * (0.62 + 0.15 * g) - wear * 0.06; s.r = mix(0.72 + 0.12 * n, 0.88, wear); s.ao = 0.5 + 0.5 * gap;` },
+      // years of weather: whole patches of the paint gone chalky, soot lying in others, dirty water run down the boards
+      float chalk = smoothstep(0.48, 0.72, fbm(uv + vec2(0.31, 0.07), vec2(3.0, 2.0), 4)), soot = smoothstep(0.42, 0.74, fbm(uv + vec2(0.63, 0.41), vec2(4.0, 3.0), 4));
+      float run = smoothstep(0.5, 0.78, fbm(uv, vec2(36.0, 2.0), 3) + 0.12 * (n - 0.5)), grime = smoothstep(0.35, 0.85, n) * 0.35;
+      float wear = smoothstep(0.62, 0.82, fbm(vec2(uv.x, uv.y + id * 3.0), vec2(48.0, 14.0), 4) + 0.16 * (1.0 - gap)) * smoothstep(0.4, 0.62, fbm(uv + vec2(0.17, 0.59), vec2(5.0, 4.0), 3));
+      vec3 wood = mix(vec3(0.030, 0.024, 0.018), vec3(0.082, 0.066, 0.050), g);
+      vec3 paint = vec3(0.64) * (0.74 + 0.34 * id) * (0.86 + 0.24 * g) * (1.0 - grime) * (1.0 - 0.55 * soot) * mix(vec3(1.0), vec3(0.62, 0.60, 0.58), run);
+      s.tint = (1.0 - wear) * (1.0 - 0.055 * chalk); s.alb = mix(paint, wood, wear) * (0.4 + 0.6 * gap);
+      s.h = gap * (0.62 + 0.15 * g) - wear * 0.06; s.r = mix(0.72 + 0.12 * n + 0.08 * chalk, 0.9, wear); s.ao = 0.5 + 0.5 * gap;` },
     /* sooty black paint (a steam engine): grime and streaks, no chips */
     soot: { tile: 2, bump: 0.5, src: `
       float n = fbm(uv, vec2(5.0, 8.0), 5), f = fbm(uv + 0.37, vec2(64.0), 3), st = smoothstep(0.4, 0.95, fbm(uv, vec2(36.0, 2.0), 4));
@@ -196,10 +200,12 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       float wv = 0.5 + 0.25 * (sin(uv.x * 6.2832 * 110.0) * sin(uv.y * 6.2832 * 55.0 + sin(uv.x * 6.2832 * 110.0)) + sin((uv.x + uv.y) * 6.2832 * 55.0) * 0.6);
       float n = fbm(uv, vec2(9.0), 5), f = fbm(uv, vec2(60.0), 3);
       s.tint = 1.0; s.alb = vec3(0.7) * (0.72 + 0.3 * wv) * (0.72 + 0.5 * n) * (0.9 + 0.2 * f); s.r = 0.94; s.h = wv * 0.6 + n * 0.3; s.ao = 0.8 + 0.2 * wv;` },
-    burlap: { tile: 0.8, bump: 2.0, src: `
-      float a = sin(uv.x * 6.2832 * 64.0), b = sin(uv.y * 6.2832 * 64.0), wv = 0.5 + 0.25 * (a * b + a + b) * 0.6, n = fbm(uv, vec2(7.0), 5);
-      s.alb = vec3(0.27, 0.22, 0.135) * (0.6 + 0.5 * wv) * (0.6 + 0.7 * n); s.alb = mix(s.alb, vec3(0.07, 0.055, 0.035), smoothstep(0.55, 0.8, fbm(uv + 0.7, vec2(5.0), 4)) * 0.6);
-      s.r = 0.95; s.h = wv * 0.7 + n * 0.2; s.ao = 0.7 + 0.3 * wv;` },
+    burlap: { tile: 0.8, bump: 1.3, src: `
+      // jute: 128 threads across 0.8 m, some thicker than others, and the soft dents of what is packed behind it
+      float a = sin(uv.x * 6.2832 * 128.0), b = sin(uv.y * 6.2832 * 128.0), wv = 0.5 + 0.25 * (a * b + a + b) * 0.6, n = fbm(uv, vec2(7.0), 5);
+      float slub = fbm(uv + 0.3, vec2(6.0, 90.0), 3) * 0.5 + fbm(uv + 0.6, vec2(90.0, 6.0), 3) * 0.5, dent = fbm(uv + 0.15, vec2(4.0, 6.0), 3);
+      s.alb = vec3(0.27, 0.22, 0.135) * (0.74 + 0.26 * wv) * (0.55 + 0.7 * n) * (0.8 + 0.4 * slub); s.alb = mix(s.alb, vec3(0.07, 0.055, 0.035), smoothstep(0.55, 0.8, fbm(uv + 0.7, vec2(5.0), 4)) * 0.6);
+      s.r = 0.95; s.h = wv * 0.3 + slub * 0.25 + dent * 1.1 + n * 0.2; s.ao = 0.8 + 0.2 * wv;` },
     bark: { tile: 1, bump: 3.0, src: `
       float g = ridge(uv, vec2(14.0, 2.0), 5), n = fbm(uv, vec2(30.0), 4);
       s.alb = mix(vec3(0.03, 0.025, 0.02), vec3(0.11, 0.09, 0.07), g * g) * (0.7 + 0.6 * n); s.alb = mix(s.alb, vec3(0.05, 0.08, 0.035), smoothstep(0.6, 0.8, fbm(uv, vec2(4.0), 4)) * 0.5);
@@ -375,6 +381,15 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       s.alb = mix(vec3(0.09, 0.085, 0.075) * (0.6 + 0.6 * n), mix(stone, brick, step(0.55, v.z)) * (0.75 + 0.35 * v2.z), e * (0.6 + 0.4 * e2));
       s.h = e * (0.45 + 0.35 * v.z) + e2 * 0.15 + n * 0.1; s.r = 0.93; s.ao = 0.4 + 0.6 * e;` }
   };
+  /* the top stones of a wall: one cut stone each, so no joints in it. Weathered limestone in the wall's own colours, with pits, lichen and a little moss */
+  FAM.coping = { tile: 2, bump: 1.7, src: `
+      float n = fbm(uv, vec2(5.0), 5), m = fbm(uv + 0.3, vec2(22.0), 4), f = fbm(uv, vec2(110.0), 3);
+      vec3 v = voro(uv, vec2(46.0)); float pit = smoothstep(0.24 * v.z, 0.05, v.x + 0.25 * (f - 0.5)) * step(0.68, v.z);
+      vec3 l = voro(uv + 0.03 * vec2(m - 0.5, f - 0.5), vec2(12.0)); float li = smoothstep(0.36, 0.27, l.x + 0.5 * (m - 0.5) + 0.2 * (f - 0.5)) * step(0.55, l.z);
+      vec3 c = mix(vec3(0.27, 0.24, 0.195), vec3(0.155, 0.15, 0.138), smoothstep(0.32, 0.68, n)) * (0.55 + 0.6 * m + 0.4 * (f - 0.5));
+      c = mix(c, step(0.8, l.z) > 0.5 ? vec3(0.29, 0.285, 0.235) : vec3(0.095, 0.096, 0.085), li * (0.3 + 0.35 * f));
+      float moss = smoothstep(0.6, 0.72, fbm(uv + 0.6, vec2(7.0), 5) + 0.2 * (f - 0.5)); c = mix(c, vec3(0.085, 0.098, 0.05) * (0.7 + 0.6 * f), moss * 0.6);
+      s.alb = c * 0.82 * (1.0 - 0.28 * pit); s.h = 0.5 + 0.34 * (m - 0.5) + 0.2 * (n - 0.5) + 0.14 * f - 0.3 * pit + 0.05 * moss; s.r = 0.86 + 0.1 * f; s.ao = 1.0 - 0.4 * pit;` };
   FAM.rubble_stone = { tile: 2, bump: 3.0, src: FAM.rubble.src.replace('step(0.55, v.z)', '0.0') };      // the same with no brick in it, for stone walls
   const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   const fragFor = (src) => LIB + `
@@ -623,7 +638,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     cobble: { f: 'cobble', wet: 1 }, mud: { f: 'mud', wet: 1 }, grass: { f: 'grass', wet: 0.12, r: 1.3, env: 0.4, grime: 0.4, dust: 0.12 },
     /* wall: what the material is to a building, for the wear (see the weathering layer): 1 plaster, 2 stone, 3 wood, 4
        concrete, 5 a roof */
-    stone: { f: 'stone', wet: 0.8, wall: 2 }, plaster: { f: 'plaster', wet: 0.7, wall: 1 }, plaster_in: { f: 'plaster_in', wet: 0, grime: 0.35, dust: 0.3, snow: 0 }, concrete: { f: 'concrete', wet: 0.9, wall: 4 }, concrete_in: { f: 'concrete', wet: 0.15, wall: 4 },
+    stone: { f: 'stone', wet: 0.8, wall: 2 }, coping: { f: 'coping', wet: 0.8 }, plaster: { f: 'plaster', wet: 0.7, wall: 1 }, plaster_in: { f: 'plaster_in', wet: 0, grime: 0.35, dust: 0.3, snow: 0 }, concrete: { f: 'concrete', wet: 0.9, wall: 4 }, concrete_in: { f: 'concrete', wet: 0.15, wall: 4 },
     planks: { f: 'planks', wet: 0.8, wall: 3 }, planks_dark: { f: 'planks', wet: 0.8, c: 0xe2cbb3, wall: 3 }, slate: { f: 'slate', wet: 1, wall: 5 },
     /* painted wood (shutters, doors): one material for every colour, the paint's colour in the vertex colour (vtint: see
        patchStd; MO.props passes it as a colour of the paint's own brightness), faded and peeling to grey wood */
@@ -635,7 +650,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     /* the enemy tank's armour: dark yellow under its sprayed bands, and matte, so its big flat plates don't mirror a bright dawn
        sky and read as pale cream (December 2026) */
     paint_armour: { f: 'armour', c: 0x7d7048, wet: 1, r: 1.2, env: 0.5 },
-    wagon_red: { f: 'boards', c: 0x7a3d2c, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
+    wagon_red: { f: 'boards', c: 0x633a2d, wet: 0.8 }, loco_black: { f: 'soot', c: 0x2a2c2c, wet: 0.7 }, tank_grey: { f: 'soot', c: 0x45483f, wet: 0.7 }, charred: { f: 'soot', c: 0x1c1b1a, wet: 0.3, r: 1.5 }, coal: { f: 'coal', wet: 0.7, dust: 0.12 },      // the rail yard's goods wagons, engine and coal
     paint_red: { f: 'paint', c: 0x6a2a20, wet: 1 }, paint_tan: { f: 'paint', c: 0x8a7a55, wet: 1 }, paint_blue: { f: 'paint', c: 0x3c4a58, wet: 1 },
     steel: { f: 'steel', c: 0x55585c, wet: 0.6 }, steel_dark: { f: 'steel', c: 0x1c1d1f, wet: 0.5 }, steel_blue: { f: 'steel', c: 0x14171c, wet: 0.5, r: 0.8 },
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 }, paper: { f: 'leather', c: 0xcfc3a2, wet: 0.2, r: 1.5, flat: 0.22 },

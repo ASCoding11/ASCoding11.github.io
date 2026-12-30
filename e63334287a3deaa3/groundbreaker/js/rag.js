@@ -72,8 +72,6 @@
       rag.o[j].addScaledVector(imp, -k / 60);
     });
   };
-  // drawn along by something that has hold of it: every joint goes at v (k: how completely)
-  Rg.drag = function (actor, v, k) { var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); J.forEach(function (j) { _a.copy(rag.p[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, k); }); };
   var _nb = [];
   function collide(p, o, rad) {
     var g = W.ground(p.x, p.z, p.y + 0.3, 0.6), sea = GB.Water ? GB.Water.height(p.x, p.z) - 0.12 : -1e9;
@@ -179,8 +177,6 @@
       for (var j = 0; j < J.length; j++) { var k = J[j]; if (r.frozen) r.r[k].copy(r.p[k]); else r.r[k].lerpVectors(r.pp[k], r.p[k], a); }
     }
   };
-  // true once a body lies still and has been posed there: nothing about it changes until it is pushed again
-  Rg.atRest = function (actor) { return !!(actor.rag && actor.rag.frozen && actor.rag.posed); };
   // blend a living character back into animation (call when it should get up): the actor lines its get-up clip up
   // with the way the body lies (face up or face down) and blends from the ragdoll's pose into it
   Rg.release = function (actor) {
@@ -201,5 +197,4 @@
       if (r.t > 12 && !r.alive) r.frozen = true;
     }
   };
-  Rg.settled = function (actor) { return actor.rag && (actor.rag.still > 0.5 || actor.rag.t > 3.5) && actor.rag.t > 0.8; };
 })();

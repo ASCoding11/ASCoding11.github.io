@@ -171,6 +171,20 @@
     if (up > 0) { d.p[0] += (s.p[0] - d.p[0]) * up; d.p[1] += (s.p[1] - d.p[1]) * up; d.p[2] += (s.p[2] - d.p[2]) * up; }
     return d;
   };
+  // no joint of d but the hips turns by more than most (radians) from where it was a frame ago: was is an empty {} kept from frame to
+  // frame. free: nothing is held back, the pose is only remembered
+  A.cap = function (d, was, most, free) {
+    var q = d.q, a = was.q, j, k, pi = A.idx.pelvis;
+    if (!a) { was.q = new Float32Array(q); return d; }
+    for (j = 0, k = 0; !free && j < NB; j++, k += 4) {
+      if (j === pi) continue;
+      var dot = q[k] * a[k] + q[k + 1] * a[k + 1] + q[k + 2] * a[k + 2] + q[k + 3] * a[k + 3], h = Math.acos(Math.min(1, Math.abs(dot)));
+      if (h * 2 <= most) continue;
+      var u = most / (h * 2), sh = Math.sin(h), f = Math.sin((1 - u) * h) / sh, g = Math.sin(u * h) / sh; if (dot < 0) g = -g;
+      q[k] = a[k] * f + q[k] * g; q[k + 1] = a[k + 1] * f + q[k + 1] * g; q[k + 2] = a[k + 2] * f + q[k + 2] * g; q[k + 3] = a[k + 3] * f + q[k + 3] * g;
+    }
+    a.set(q); return d;
+  };
   // out = from a to b by k, which may go past 1 (a body carries on after a blow): over the joints of mask when given
   A.past = function (out, a, b, k, mask) {
     var o = out.q, p = a.q, r = b.q, i, j;

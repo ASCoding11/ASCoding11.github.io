@@ -21,6 +21,11 @@ const CHESTS = 'a chest keeps what you put in when the world is opened again, an
 const three = more => { const w = world({}).flags, l = JSON.parse(w['quarry:worlds'])[0]; return { flags: { ...w, 'quarry:worlds': JSON.stringify([{ ...l, last: 3 }, { ...l, id: 't2', name: 'Other', last: 2 }, { ...l, id: 't3', name: 'Third', last: 1 }]), 'quarry:w:t2': w['quarry:w:t1'], 'quarry:w:t3': w['quarry:w:t1'], ...more } }; };
 const listed = t => t.eval(() => [...document.querySelectorAll('#worldList .wn b')].map(e => e.textContent)), kept3 = t => t.eval(() => [1, 2, 3].map(i => localStorage.getItem('quarry:w:t' + i)));
 
+const FARMLAND = 238, SEEDS = 240, WHEAT = 128, HOE = 150, SWORD = 147, DUST = 160, LEVER = 168, IRON_DOOR = 214;
+const FARM = 'seeds on hoed grass grow into wheat, and dug out too soon they are only seeds again', WIRES = 'a lever at the end of a wire opens an iron door, a hand does not, and it stays open when the world is opened again',
+  NETHER = 'a whole frame of obsidian, lit, takes you to the Nether and back out of the same portal', ZOMBIE = 'a zombie comes in the dark and hits until you are dead, and a sword kills it first';
+const say = async (t, s) => { await t.key('/'); await t.run(100); await t.page.keyboard.type(s); await t.key('Enter'); await t.run(300); }, mobs = async t => parseInt(await line(t, 'Mobs:')), column = (x, z, id, ...h) => h.map(h => [x, PLAT + h, z, id]), chance = (t, c) => t.eval(c => { Math.random = () => c; }, c);
+
 export default {
   flags: { 'quarry:name': '"Wren"', 'quarry:mod_aj': '"off"' }, limit: 200, plain: true,
   ready: () => !!document.querySelector('#worldList').children.length,
@@ -102,6 +107,33 @@ export default {
       await t.press('#eopts .eopt:nth-child(1)'); await t.run(300); await t.key('e'); await t.run(300); t.same(await level(), had - 1, 'levels after the first of the three'); await pause(t); await t.run(200); const s = await saved(t), pick = s.inv.find(a => a && a[0] === IRON_PICK); t.check(/^[a-z]+\d/.test(pick[3] || ''), 'the pickaxe is saved as ' + JSON.stringify(pick)); t.same(s.inv.filter(a => a && a[0] === LAPIS).map(a => a[1]), [4], 'lapis left of five');
       await again(t); t.same(await level(), had - 1, 'levels when the world is opened again'); t.same((await kept(t)).bag.length, 2, 'things in the bag'); t.same((await saved(t)).inv.find(a => a && a[0] === IRON_PICK), pick, 'the pickaxe then');
     } },
+    [FARM]: { spec: world({ e: floor([[0, PLAT, -2, GRASS]]), inv: [[HOE, 1, 59], [SEEDS, 2, 0]], p: [0.5, PLAT + 1, -0.4, 0, -1] }), test: async t => {
+      const see = () => line(t, 'Looking at:'), dig = async () => { await t.page.mouse.down(); await t.run(60); await t.page.mouse.up(); await t.run(1500); }, bag = async () => { const b = (await kept(t)).bag; await t.press('#resume'); await t.run(300); return [SEEDS, WHEAT].map(id => b.filter(a => a[0] === id).reduce((n, a) => n + a[1], 0)); };
+      await begin(t); t.check(/^Grass/i.test(await see()), 'you look at: ' + await see()); await t.key('2'); await use(t); t.same(await bag(), [2, 0], 'seeds and wheat after trying to sow on grass'); await t.key('1'); await use(t); t.check(/^Farmland/i.test(await see()), 'after the hoe you look at: ' + await see());
+      await t.key('2'); await use(t); t.check(/wheat/i.test(await see()), 'after sowing you look at: ' + await see()); t.same(await bag(), [1, 0], 'seeds and wheat after sowing one'); await dig(); t.same(await bag(), [2, 0], 'seeds and wheat after digging it out at once'); await use(t); t.same(await bag(), [1, 0], 'seeds and wheat after sowing again');
+      await t.eval(() => { window.__chance = Math.random; Math.random = () => 0.02; }); await t.run(9000); await t.eval(() => { Math.random = window.__chance; });      // (chance is kind: what can grow grows a step every second)
+      await dig(); const [seeds, wheat] = await bag(); t.same(wheat, 1, 'wheat after nine seconds in which it could grow'); t.check(seeds > 1, 'ripe wheat gives no seeds: ' + seeds);
+    } },
+    // (the wire runs from the lever along the floor to the door; a wall behind it, so that you stay on the floor)
+    [WIRES]: { spec: world({ e: floor([...[-4, -5].flatMap(z => [-1, 0, 1].map(x => [x, PLAT, z, STONE])), ...[-3, -2, -1, 0, 1, 2].flatMap(z => [3, 4].map(x => [x, PLAT, z, STONE])), ...column(0, -5, STONE, 1, 2), ...[[8, 1], [9, 2]].map(([v, h]) => [0, PLAT + h, -2, IRON_DOOR + v]), [1, PLAT + 1, -2, DUST], [2, PLAT + 1, -2, DUST], [3, PLAT + 1, -2, LEVER]]), p: [0.5, PLAT + 1, 0.5, 0, -0.56] }), test: async t => {
+      const see = () => line(t, 'Looking at:'), go = x => say(t, `tp ${x} ${PLAT + 1} 0.5`), through = async () => { await go(0.5); await t.key('w', 1500); return (await at(t))[2] < -2.3; }, pull = async () => { await go(3.5); t.check(/^Lever/i.test(await see()), 'you look at: ' + await see()); await use(t); };
+      await begin(t); t.check(/iron door/i.test(await see()), 'you look at: ' + await see()); await use(t); t.same(await through(), false, 'whether you get through the iron door after using it by hand'); await pull(); t.same(await through(), true, 'whether you get through with the lever on'); await kept(t); await again(t); t.same(await through(), true, 'whether you get through when the world is opened again'); await pull(); t.same(await through(), false, 'whether you get through with the lever off again');
+    } },
+    // (the second frame has a gap: it is a stone where obsidian should be. In the Nether chance is held still, so that nothing comes near)
+    [NETHER]: { spec: world({ e: floor([0, 6].flatMap(o => [...[-1, 0, 1, 2, 3].flatMap(x => [-3, -2, -1, 0, 1, 2].map(z => [o + x, PLAT, z, STONE])), ...[0, 1].flatMap(x => column(o + x, -2, OBSIDIAN, 0, 4)), ...[-1, 2].flatMap(x => column(o + x, -2, OBSIDIAN, 1, 2, 3))]).concat([[8, PLAT + 3, -2, STONE]])), inv: [[FLINT_STEEL, 1, 60]], p: [0.5, PLAT + 1, 0.5, 0, -0.6] }), test: async t => {
+      const nether = async () => !!(await line(t, 'Nether:')), walk = async (k, far) => { const z = (await at(t))[2]; await t.page.keyboard.down('Shift'); await t.page.keyboard.down(k); const ok = await t.until(([z, far]) => Math.abs(+document.querySelector('#debug').textContent.split('\n').find(l => l.startsWith('XYZ')).split(' / ')[2] - z) > far, 6000, [z, far]); await t.page.keyboard.up(k); await t.page.keyboard.up('Shift'); await t.run(300); return ok; };
+      const across = async (to, words) => { await t.needs(to ? () => /\nNether:/.test(document.querySelector('#debug').textContent) : () => /\nBiome:/.test(document.querySelector('#debug').textContent), 12000, words); await t.needs(playing, 60000, 'the other side never opened'); await t.run(500); };
+      await begin(t); await say(t, `tp 6.5 ${PLAT + 1} 0.5`); await use(t); await t.run(300); const has = async x => { const s = (await kept(t), await saved(t)); await t.press('#resume'); await t.run(300); return s.e.split(';').filter(b => b.endsWith(',82') && Math.abs(+b.split(',')[0] - x) < 3).length; }; t.same(await has(6), 0, 'cells of portal in the frame with a gap');
+      await say(t, `tp 0.5 ${PLAT + 1} 0.5`); await use(t); t.same(await has(0), 6, 'cells of portal in the whole frame'); await walk('w', 1.7); await across(true, 'ten seconds in the portal and you are not in the Nether'); await chance(t, 0.99); t.check(await walk('s', 0.9), 'there is no room to step out of the portal in the Nether'); await walk('w', 0.6); await across(false, 'the portal in the Nether does not take you back');
+      const p = await at(t); t.check(p[0] > -0.1 && p[0] < 2.1 && p[1] === PLAT + 1 && p[2] > -2.2 && p[2] < -0.8, 'you come out at ' + p + ', and the portal you went in by is at 1, 61, -1.5');
+    } },
+    // (chance is held still: so that a zombie comes, to a place on this narrow floor, and after that nothing to anywhere near)
+    [ZOMBIE]: { spec: world({ e: [...Array(23).keys()].flatMap(x => [...Array(21).keys()].map(z => [x - 2, z - 2])).filter(([x, z]) => Math.abs(x * 15 - z * 17) < 70).flatMap(([x, z]) => [PLAT, ...(x === -2 || z === -2 ? [PLAT + 1, PLAT + 2] : [])].map(y => [x, y, z, STONE].join())).join(';'), inv: [[SWORD, 1, 250]], p: [0.5, PLAT + 1, 0.5, Math.atan2(-17, -15), -0.05] }), test: async t => {
+      const near = () => /Looking at: zombie/.test(document.querySelector('#debug').textContent), come = async () => { const n = await mobs(t); await chance(t, 0.12); await say(t, 'time set midnight'); await t.needs(n => parseInt(document.querySelector('#debug').textContent.split('Mobs: ')[1]) > n, 4000, 'no zombie comes in the dark', n); await chance(t, 0.99); await t.needs(near, 20000, 'the zombie does not come to you'); };
+      await begin(t); await come(); await t.run(1500); const hp = (await kept(t)).hp; await t.press('#resume'); t.check(hp < 20 && hp > 5, `a second and a half beside the zombie, you have ${hp} of 20 half hearts`); const xp = (await saved(t)).xp || 0; let hits = 0; while (hits < 12 && await t.until(near, 3000)) { await t.page.mouse.down(); await t.run(34); await t.page.mouse.up(); await t.run(700); hits++; }
+      t.check(hits > 1 && hits < 8, `it took ${hits} blows with an iron sword`); await t.run(3000); await kept(t); const s = await saved(t); await t.press('#resume'); t.check(s.xp > xp, 'the zombie left no experience'); t.check(s.inv[0][2] < 250 && s.inv[0][2] >= 250 - hits, `the sword was good for 250 and is good for ${s.inv[0][2]} after ${hits} blows`);
+      await say(t, 'time set day'); await kept(t); await again(t); await come(); await t.needs(shown, 40000, 'the second zombie does not kill you', 'dead'); t.check(/zombie/i.test(await t.text('#deadMsg')), 'the screen says: ' + await t.text('#deadMsg'));
+    } },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(playing, 40000, 'could not get into the world'); },
@@ -135,6 +167,18 @@ export default {
     { name: 'enchantments are not written down', find: 'const packSt=s=>s?(s.e?', put: 'const packSt=s=>s?(false?', test: ENCHANT },
     { name: 'the levels are not written down', find: 'won:session.won?1:0,xp:pl.xp,', put: 'won:session.won?1:0,', test: ENCHANT },
     { name: 'every enchantment can be had', find: 'lvl>=o.cost&&lap>=o.lapis);', put: 'lap>=o.lapis);', test: ENCHANT },
+    { name: 'nothing grows', find: 'edit(x,y,z,id+1);\n    }else if(id===OAK_SAP', put: ';\n    }else if(id===OAK_SAP', test: FARM },
+    { name: 'seeds grow anywhere', find: '&&!isFarm(below))return false;', put: '&&false)return false;', test: FARM },
+    { name: 'wheat gives wheat before it is ripe', find: 'if(id===WHEAT0+7){dropBlockItem(WHEAT,', put: 'if(true){dropBlockItem(WHEAT,', test: FARM },
+    { name: 'a hand opens an iron door', find: 'if(id>=IDOOR)return true;', put: '', test: WIRES },
+    { name: 'the wire carries nothing', find: 'if(DP.get(k)<v-1){DP.set(k,v-1);', put: 'if(false){DP.set(k,v-1);', test: WIRES },
+    { name: 'the door stays open', find: 'const nv=(v&~2)|(powered?2:0);', put: 'const nv=v|2;', test: WIRES },
+    { name: 'a frame with a gap lights too', find: 'if(G(x0-dx,by+j,z0-dz)!==OBSIDIAN||G(x0+dx*w,by+j,z0+dz*w)!==OBSIDIAN)return null;', put: ';', test: NETHER },
+    { name: 'a portal takes you nowhere', find: "{travel('nether');return}", put: '{return}', test: NETHER },
+    { name: 'a portal works only once', find: 'portalT=Math.max(0,portalT-dt*2);portalCool=false}', put: 'portalT=Math.max(0,portalT-dt*2)}', test: NETHER },
+    { name: 'zombies do not hurt', find: "if(best.uid==='me')hurtBy(T.dmg,dx/l,dz/l,m.type);", put: "if(best.uid==='me');", test: ZOMBIE },
+    { name: 'a sword is no better than a hand', find: "t.type!=='bow'?t.dmg:1;", put: "t.type!=='bow'?1:1;", test: ZOMBIE },
+    { name: 'zombies leave no experience', find: 'function dropXP(x,y,z,n){', put: 'function dropXP(x,y,z,n){return;', test: ZOMBIE },
     { name: 'food does not fill you', find: 'pl.food=Math.min(20,pl.food+food[0]);', put: '', test: 'bread fills the hunger bar, and well fed you heal' },
   ],
 };

@@ -3,14 +3,14 @@
 `handwriting/` · [All notes](../../README.md)
 
 Handwriting Typewriter: photograph your handwriting, then type in it (plain JavaScript, no backend, no ads). It has its own
-orange and ballpoint blue look (it doesn't load `site.css`, `pages.css` or `theme.js`) and follows the device's light or dark setting.
+look, a sheet of paper on a pale blue-grey desk with ballpoint blue for everything you press (it doesn't load `site.css`, `pages.css` or `theme.js`) and follows the device's light or dark setting.
 
 - `vision.js`: photo to letters. `read` finds the sheet of paper (`paper`: its four sides, else the patch of paper colour), flattens it as if
   seen from straight above, works out paper and ink (`ink`), erases printed lines (`ruled`, `erase`), lifts faint pencil (`even`) and finds the
   marks (`pieces`). `align` matches the marks to text we know, `guess` reads them when we don't, and `glyph` traces each letter. A letter shape
   is `{w, c}`: 1000 units to an em, x-height about 450, y down, baseline at 0, `c` a list of outlines as flat `x, y` numbers.
 - `reader.js` and `reader-data.js`: the letter reader (see below), loaded when the photo tab is first opened.
-- `words.js` and `words-data.js` (1.5 MB): the word reader (see below), loaded only when we don't know what the photo says.
+- `words.js` and `words-data.js` (3.5 MB, 2.4 MB sent): the word reader (see below), loaded only when we don't know what the photo says.
 - `sample.js`: the sample hand, traced from the Kalam typeface (SIL Open Font License). It is what new visitors type in, and stands in for missing
   letters. It plays no part in reading photos.
 - `marks.js`: characters nobody has written yet, worked out from the letters there are. `Marks.make` adds accents to a letter, raises,
@@ -57,6 +57,8 @@ into letters first, so writing that touches or leans together beat it. This one 
   in `reader.js` (`kernel`).
 - `Words.text` picks the likeliest text, weighing what the network saw against how English is spelt: the letter table in `reader-data.js`, a list
   of 24,000 words, commonest first, and 40,000 pairs of words that often go together. `Words.tune` says how much each counts, set on real photos.
+- `Words.tune.soft` softens how sure the network says it is, only for deciding which letters to save (`q` in `place`): the bigger network is right less often
+  than it claims. Softening the text choice too made the words worse.
 - `guess` then matches each letter of that text to its marks (`walk`, near where the network saw it), so the letters can be boxed, checked and
   saved. A row where nothing looks surely like a letter is dropped: it is usually a printed line or the edge of a table.
 - If nearly everything comes out as single letters it is a letter sheet, and `guess` in `app.js` reads it again one mark at a time.
@@ -65,17 +67,27 @@ into letters first, so writing that touches or leans together beat it. This one 
   v2 and openly licensed handwriting typefaces, with text from the sources listed above for the letter table. Since 27 December 2026 also from
   real photos: the training pages of the GNHK handwriting dataset (GoodNotes, CC BY 4.0, keep the credit in `words-data.js`). 456 pages teach it,
   cut into rows by this page's own code, and 55 more (whole blocks of page numbers) are kept back to set `Words.tune` and `doubt`.
-- Tested on the 163 GNHK test pages that were never used for either (`GT=…/gx rd.js`, `bag.js`, `cal2.js`), against the version before real photos:
-  letters wrong in a row 26.3% to 15.8%, words found on the page 52.2% to 61.5%, words written that are right 51.8% to 63.0%. The first 27 test
-  photos (easier ones): 63.1% to 72.7% found; the letter reader alone found about 30% of those. GNHK doesn't say who wrote which page, so some
-  writers may be in both halves. Photos whose words we know (the alphabet, practice sentences) don't use the word reader.
-- Until somebody checks the words, a letter is saved only when both readers are quite sure (`doubt` in `app.js`, limit 1): 56% of letters, 3.7% of
-  them wrong, on those 163 pages (before: 44%, 5.5% wrong). Another 1 in 100 is a mark that isn't on any word. `cal2.js` checks each letter against
-  the word it sits on; the older `cal.js` compares whole pages in order, so words out of order count as wrong.
+- Since 28 December 2026 also from six more sets, all CC BY 4.0 (keep the credits): CREMMA-Wikipedia, CREMMA-AN Testaments de Poilus, Moonshines,
+  Peraire Ground Truth, Memorials for Jane Lathrop Stanford and ClozeForm Handwriting: 575 pages and about 3,000 single words,
+  mostly French with the accents taken off. `newok.py` drops rows whose ink the cutting lost. The old French pages leave the mix halfway: errors fell fastest after that.
+- Looked at and turned down, so nobody tries them again: IAM and IMGUR5K (licence), Copiste d'un jour (its volunteers were promised no commercial
+  use), SSL-HWD-Words (taken from the web without asking), the Kaggle handwritten names (children's names from school forms), share-alike sets.
+- Since 30 December 2026 the network is about three times bigger (2.3 million numbers, `NET=24,48,96,144:384:9`), trained from zero for six hours on
+  the same pages. The smaller one had stopped learning; this one had room. The page takes about a quarter longer to read a photo.
+- Tested on the 163 GNHK test pages that were never used for either (`GT=…/gx rd.js`, `bag.js`, `cal2.js`), before real photos, with GNHK, with
+  the six sets too, and with the bigger network: letters wrong in a row 26.3%, 15.8%, 15.2%, 13.5%; words found on the page 52.2%, 61.5%, 62.2%, 64.8%;
+  words written that are right 51.8%, 63.0%, 64.3%, 65.8%. The six sets are mostly older or French writing, unlike a photo of today's English notes. GNHK
+  doesn't say who wrote which page, so some writers may be in both halves. Photos whose words we know (the alphabet, practice sentences) don't use the word reader.
+- Until somebody checks the words, a letter is saved only when both readers are quite sure (`doubt` in `app.js`, limit 1): 56% of letters, 3.0% of
+  them wrong, on those 163 pages (before real photos: 44%, 5.5% wrong). Another 1 in 100 is a mark that isn't
+  on any word. `cal2.js` checks each letter against the word it sits on; the older `cal.js` compares whole pages in order, so words out of order count as wrong.
 - To train it again, everything is in the project files, `handwriting/training/words/` (`corpus.py` text, `lines.py` practice rows, `mkl.py` makes
   them, `wtrain.py` trains on made-up rows, `realrows.js` cuts labelled rows out of real photos, `wt5.py` goes on with both kinds mixed, `mix.py`
-  blends the result with the network before it (90/10, which reads neat writing better), `wexport.py` writes `words-data.js`). Two and a half hours
-  on 4 cores, then 70 minutes for the real photos. It stopped getting better on the pages kept back, so more real writing would help more than more time.
+  blends the result with the network before it, `alto.py`, `clozepage.py` and `realrows2.js` prepare the six sets, `wt6.py` adds them, `avg.py`
+  blends with weights you give, `wexport.py` writes `words-data.js`). The network in the page now is `w7.pt`: `go8.sh` runs `wt7.py`, which does all
+  of it in one go in six hours on 4 cores and carries on from `w7.pt.ck` if it is stopped (set the same `NET` for `wexport.py`). On a processor without
+  AMX, half precision is about four times slower, so `wt6.py` checks. Real pages stopped improving in its last hour; present-day English writing is what
+  would help next (school_notebooks_EN on Hugging Face is MIT).
 
 Separate and half-joined letters work; fully joined cursive is still hard, and the page says so. Its `preview.jpg` has WebP copies `preview-1280.webp` and
 `preview-1920.webp`: make them again if the picture is retaken.
@@ -105,3 +117,7 @@ its widest cell, and a long last cell wraps under itself. A table too wide for t
 tab. Bullets from Word and other apps are swapped for ones we can draw in `LIKE` (`marks.js`). A `.txt` or `.md` file dropped on the
 page is typed in at the caret (`addFile`, 300 KB at most) and never opens the photo view; a Word or PDF file gets a message saying to
 paste its words instead.
+
+**Phones:** the paper has to be on the first screen, so the tools are one row: Save as PDF, and a closed "Paper, ink and options". Image,
+Font file and Plain text (`#more`) show only while that is open. Computers always show everything. Image saves the page the caret is on,
+and its message says which one when there are several.

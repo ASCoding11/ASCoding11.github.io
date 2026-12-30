@@ -23,17 +23,17 @@
     lagB: { back: [-6, 0, 0], head: [6, 0, 0], arm: arm([.55, -.66, .50], [.40, -.50, .77], [.20, .30, .93], [-.05, -.55, .83], 6), l: leg([.12, -.84, .53], [.03, -.94, .02], [.08, -.55, .83]), r: leg([-.14, -.74, .66], [-.03, -.93, -.10], [-.08, -.55, .83]) },
     lagL: { back: [2, 0, -9], head: [0, 0, 5], armL: arm([.30, -.94, .06], [.22, -.90, .36], [.2, -.5, .84], [.1, -.92, -.36], 2), armR: arm([-.86, -.46, .02], [-.72, -.58, .38], [-.62, -.30, .72], [-.35, -.90, -.24], 8), l: leg([-.20, -.96, .16], [-.22, -.92, -.30], [-.10, -.55, .83]), r: leg([-.36, -.90, .22], [-.30, -.88, -.36], [-.2, -.60, .77]) },
     lagR: { back: [2, 0, 9], head: [0, 0, -5], armL: arm([.86, -.46, .02], [.72, -.58, .38], [.62, -.30, .72], [.35, -.90, -.24], 8), armR: arm([-.30, -.94, .06], [-.22, -.90, .36], [-.2, -.5, .84], [-.1, -.92, -.36], 2), l: leg([.36, -.90, .22], [.30, -.88, -.36], [.2, -.60, .77]), r: leg([.20, -.96, .16], [.22, -.92, -.30], [.10, -.55, .83]) },
-    // straight up: arms in, palms down, toes down
-    // straight up: hung from the chest and pushed from the palms. The chest is open, the eyes are where it goes, the arms press down and back, one knee is up, and the soles face down, where the boots have to push
-    rise: { back: [-11, 5, 0], head: [-24, -4, 0], arm: arm([.60, -.74, -.30], [.38, -.92, -.08], [.46, -.50, .73], [.06, -.95, -.30], -5), l: leg([.08, -.985, -.13], [.03, -.965, -.26], [.05, -.70, .71]), r: leg([-.12, -.76, .64], [-.04, -.92, -.39], [-.06, -.52, .85]) },
+    // straight up: one long line, hung from the chest and pushed from the palms. The arms are straight, down and behind the hips, the legs
+    // together and straight, the soles down where the boots have to push, the eyes where it goes
+    rise: { back: [-12, 3, 0], head: [-30, -3, 0], arm: arm([.36, -.82, -.46], [.28, -.84, -.47], [.24, -.86, -.45], [.05, -.45, -.89], -4), l: leg([.045, -.999, -.02], [.02, -.999, -.04], [.03, -.68, .73]), r: leg([-.045, -.999, .00], [-.02, -.999, -.04], [-.04, -.64, .77]) },
     // the tenth of a second before it: everything drawn in, ready to be pushed out
     gather: { back: [24, 0, 0], head: [-34, 0, 0], p: [0, -.16, -.03], arm: arm([.56, -.68, -.47], [.42, -.62, .66], [.40, -.40, .82], [.05, -.95, .30], 7), l: leg([.19, -.52, .83], [.05, -.90, -.43], [.10, -.70, .70]), r: leg([-.20, -.42, .88], [-.05, -.86, -.51], [-.10, -.70, .70]) },
     // about to go: knees and hips folded, arms back, eyes already up there
     load: { back: [40, 0, 0], head: [-46, 0, 0], p: [0, -.30, -.03], arm: arm([.46, -.52, -.72], [.34, -.62, -.70], [.26, -.60, -.75], [.10, -.75, .65], 4), l: leg([.22, -.46, .86], [.06, -.86, -.50], [.12, -.58, .80]), r: leg([-.22, -.52, .82], [-.06, -.84, -.54], [-.12, -.58, .80]) },
     // the push off the ground: one long line from the chest to the toes, arms driven down behind the hips; the knee comes up only after
     leap: { back: [-14, 0, 0], head: [-26, 0, 0], arm: arm([.40, -.88, -.26], [.30, -.93, -.20], [.26, -.94, -.22], [.10, -.45, -.88], -6), l: leg([.07, -.99, -.10], [.03, -.985, -.17], [.04, -.96, .28]), r: leg([-.07, -.99, .08], [-.03, -.975, -.22], [-.05, -.93, .36]) },
-    // coming down: arms out for the balance, knees up, looking for the ground; and the boots reaching for it
-    sink: { back: [15, 0, 0], head: [13, 0, 0], arm: arm([.86, -.44, .24], [.80, -.20, .57], [.70, -.10, .70], [.05, -.97, .10], 10), l: leg([.24, -.74, .63], [.08, -.94, -.33], [.12, -.34, .93]), r: leg([-.22, -.91, .36], [-.07, -.85, -.52], [-.10, -.46, .88]) },
+    // coming down: arms wide and lifted by the air going past, legs apart under him, looking for the ground; and the boots reaching for it
+    sink: { back: [13, 0, 0], head: [16, 0, 0], armL: arm([.62, -.44, .65], [.46, .10, .88], [.42, .02, .91], [.05, -.99, .08], 7), armR: arm([-.80, -.40, -.45], [-.80, .12, -.59], [-.76, .14, -.63], [-.04, -.99, .10], 8), l: leg([.28, -.90, .33], [.14, -.95, -.27], [.12, -.55, .83]), r: leg([-.26, -.96, .04], [-.12, -.90, -.42], [-.10, -.66, .74]) },
     reach: { back: [9, 0, 0], head: [17, 0, 0], arm: arm([.88, -.36, -.30], [.84, -.14, .10], [.80, .10, .30], [.10, -.96, .10], 14), l: leg([.19, -.90, .40], [.05, -.985, .06], [.12, -.44, .89]), r: leg([-.19, -.96, .22], [-.05, -.98, -.10], [-.12, -.48, .87]) },
     // a blow in the chest folds the body round it; one in the back bends it like a bow; one in the side throws the shoulders over
     hitF: { back: [44, 8, 5], head: [26, 6, 0], arm: arm([.44, -.38, .82], [.20, -.18, .96], [.10, -.42, .90], [0, -.90, -.4], 16), l: leg([.17, -.55, .82], [.05, -.84, .10], [.08, -.50, .86]), r: leg([-.15, -.74, .66], [-.04, -.93, -.06], [-.08, -.60, .79]) },
@@ -52,8 +52,10 @@
     cruise: { back: [-14, 0, 0], head: [-60, 0, 0], arm: arm([.46, -.80, -.38], [.24, -.95, -.18], [.30, -.86, -.42], [.18, -.36, -.90], 0), l: leg([.05, -.995, -.03], [.01, -.985, -.17], [.02, -.975, -.20]), r: leg([-.06, -.99, .10], [-.01, -.97, -.24], [-.02, -.975, -.20]) },
     // flat out: everything tucked in, chin up, fists by the hips
     boost: { back: [-10, 0, 0], head: [-62, 0, 0], arm: arm([.30, -.92, -.25], [.02, -.985, -.16], [0, -.985, -.16], [-.95, 0, -.3], -3), l: leg([.035, -.999, -.02], [0, -.99, -.12], [.01, -.99, -.12]), r: leg([-.035, -.999, 0], [0, -.99, -.14], [-.01, -.99, -.12]) },
-    // stopping: feet swung ahead, palms thrown out at whatever is coming
-    brake: { back: [14, 0, 0], head: [-14, 0, 0], arm: arm([.62, -.34, .71], [.36, .02, .93], [.18, .80, .57], [-.05, -.45, .89], 12), l: leg([.16, -.66, .73], [.04, -.99, .10], [.06, -.35, .93]), r: leg([-.18, -.50, .85], [-.05, -.99, -.05], [-.06, -.35, .93]) },
+    // out of fast flight: the arms swing wide into the wind on their way round to the front, or they hang from a body that is half upright
+    flare: { back: [4, 0, 0], head: [-24, 0, 0], arm: arm([.90, .34, .26], [.80, .44, .40], [.70, .55, .45], [0, -.35, .94], 6), l: leg([.10, -.92, .38], [.04, -.90, -.43], [.08, -.40, .92]), r: leg([-.13, -.97, .20], [-.05, -.82, -.57], [-.06, -.58, .81]) },
+    // stopping: one leg driven out ahead, the other knee drawn up, the chest curled over it and both palms thrust at whatever is coming
+    brake: { back: [24, 0, 0], head: [-16, 0, 0], arm: arm([.48, -.60, .64], [.20, -.34, .92], [.08, .72, .69], [0, -.55, .83], 12), l: leg([.14, -.50, .85], [.05, -.78, .62], [.08, -.02, 1]), r: leg([-.20, -.56, .80], [-.07, -.80, -.60], [-.07, -.66, .75]) },
     // the landing everyone does in front of a mirror: a fist, a knee and a boot on the ground, the other arm flung up behind. The
     // hips are low; the fist and boots are put on the real ground by the player's code. It is seen from behind, so it is wide: the
     // front boot out to the left, the knee and the fist out to the right. Narrow, it read as a man standing with one arm out

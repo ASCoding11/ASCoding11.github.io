@@ -2432,7 +2432,7 @@ function submitDive(timeout,picked){
   const typed=e&&how&&how!=='exact'?check.typed.slice(0,30):''; // "(read as X, from "Y")" for anything but the exact spelling
   const done=(k,n)=>{
     D.ks.push(k);D.ns.push(n);
-    if(D.daily)store.set('today',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
+    if(D.daily&&!newer('today'))store.set('today',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
     reveal(e,raw,pts,ri,k,n,typed);
   };
   // other divers' answers are only counted to show "N other divers said this"; they never change the points
@@ -2591,6 +2591,9 @@ function shareText(){
   const head=D.daily?'Deepword '+D.day.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'):D.past?'Deepword '+D.past.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3')+' '+TR('(replay)'):TR('Deepword practice');
   return head+'\n'+D.pts.map((p,i)=>SQ(p,D.rs[i])).join('')+'\n'+TR('{m} down',{m:fmtM(depth)})+' · '+TR('{z} zone',{z:TR(zoneOf(depth).n)})+(D.pts.some(p=>p>0)?' · '+TR('deepest find: {t}',{t:TR(tierOf(best).n)}):'')+'\n'+location.origin+location.pathname;
 }
+// Another tab may be a day ahead: a dive started before midnight never writes over the newer day's `today` or `last`.
+// (A day that is still to come was saved while the clock was wrong, and doesn't count.)
+function newer(k){const s=store.get(k,null);return !!s&&s.day>D.day&&s.day<=dayKey()}
 function finishDive(){
   D.state='done';D.on=false;
   const depth=depthOf(D.total),z=zoneOf(depth);
@@ -2598,7 +2601,8 @@ function finishDive(){
   if(D.daily){
     const days=store.get('days',{})||{},was=shownBest(days,stored); // the best the menu showed before this dive
     if(!days[D.day]){days[D.day]=depth;store.set('days',days);store.set('dives',(+store.get('dives',0)||0)+1)}
-    store.del('today');store.set('last',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
+    if(!newer('today'))store.del('today');
+    if(!newer('last'))store.set('last',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
     if(depth>stored)store.set('best',depth);
     newBest=depth>was;
     if(window.BackRoomStats){try{BackRoomStats.max('depth',Math.round(depth));BackRoomStats.add('dives',1)}catch(e){}}
@@ -3126,7 +3130,7 @@ function planBots(n){
   B.bots={};const rn=n.rn,dur=n.dur,p=makePrompt(n.pr),ents=entriesOf(p);
   for(const u of n.pl){if(!isBot(u)||n.out.indexOf(u)>=0)continue;
     const fail=Math.random()<.1+rn*.02;
-    let a='';const known=ents.filter(e=>e.core);if(!fail&&known.length){const bag=[];for(const e of known)for(let i=0;i<e.w*e.w;i++)bag.push(e);a=pick(bag).al[0]} // bots stick to the hand-written answers
+    let a='';const known=p.L==='@words'?ents.filter(e=>e.core):filtered(listEntries(p.L),p.f?safeRe(p.f):null);if(!fail&&known.length){const bag=[];for(const e of known)for(let i=0;i<e.w*e.w;i++)bag.push(e);a=pick(bag).al[0]} // bots stick to the hand-written answers
     B.bots[u]={a,t:n.t0+rand(1500,Math.min(dur*.85,dur-800)),done:false};
   }
 }

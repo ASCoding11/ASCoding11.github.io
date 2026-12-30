@@ -17,8 +17,8 @@
     class: { n: 'Class Photo', go: 'Get your face in the frame. Hold still to smile.', tip: 'The star counts double.' },
     hide: { n: 'Not Me!', go: 'Hide your face behind anybody or anything.', tip: 'Hop into the cutouts to knock them over.' },
     orders: { n: 'Do As I Say', go: 'Do what the photographer shouts. Quickly.', tip: 'They change their mind. Be seen doing it for extra points.' },
-    selfie: { n: 'Selfie Stick', go: 'Grab the phone. The photo follows whoever has it.', tip: 'Hop into them to steal it.' },
-    cake: { n: 'Grandma\'s Cake', go: 'Carry slices to a basket. Freeze when she wakes!', tip: 'No countdown. Listen to the snoring.' },
+    selfie: { n: 'Selfie Stick', go: 'Grab the phone. The photo follows whoever has it.', tip: 'Hop into them to steal it. Late is best.' },
+    cake: { n: 'Grandma\'s Cake', go: 'Carry slices to a basket. Freeze when she wakes!', tip: 'Plate empty? Hop into someone and nick theirs.' },
     stools: { n: 'Take a Seat', go: 'Be sitting down when it flashes.', tip: 'Hop at people to steal a stool. Seated? Hop to dodge.' },
     pile: { n: 'Pile Up', go: 'Hop onto somebody\'s head. Then higher.', tip: 'Carrying people scores a bit too.' },
     pie: { n: 'Pie Fight', go: 'Grab a pie. Throw it. Keep your own face clean.', tip: 'Every creamy face in the photo pays whoever threw it.' },
@@ -77,11 +77,17 @@
   }
   function tally() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function make(o) {
-    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3, o.had, o.only), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, S: null, pics: [], aw: null, ev: [] };
+    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3, o.had, o.only), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, even: !!o.even, S: null, pics: [], aw: null, ev: [] };
     M.plan.forEach(function (p) { if (p.kind === 'camera') p.shots = SQ.CAM.shots[M.seats.length]; });
     M.sums = M.seats.map(function () { return 0; }); M.st = M.seats.map(tally); return M;
   }
-  function skills(M) { return M.seats.map(function (q, i) { return q.bot ? Math.max(0, Math.min(1, M.skill + (i % 3 - 1) * 0.12)) : null; }); }
+  // The bots are not all alike. In the order they sit down the first is sharp and the rest go from poor to fair, so there is one to beat.
+  // A friend who left has a uid and plays at the plain skill, so the others stay as they were. Solo jobs ('even') keep the narrow spread their targets were measured with.
+  var SPREAD = [0.2, -0.05, -0.2, 0.05, -0.15, 0.1, -0.25];
+  function skills(M) {
+    var k = 0; return M.seats.map(function (q, i) { if (!q.bot) return null; return Math.max(0, Math.min(1, M.skill + (M.even ? (i % 3 - 1) * 0.12 : q.uid ? 0 : SPREAD[k++] || 0))); });
+  }
+  function rival(M) { for (var i = 0; i < M.seats.length && !M.even; i++) if (M.seats[i].bot && !M.seats[i].uid) return i; return -1; }
   // ---- Secret dares ----
   // From the second round on, everybody who isn't a bot has a small private dare for extra points. Nobody sends one: it comes from the show's number, the round
   // and the seat, so every screen works out the same one. Which dares a kind can have, and in how many photos, was measured: rare by accident, easy on purpose.
@@ -138,7 +144,7 @@
     var n = M.seats.length, v = {}, k; for (k in AW) v[k] = M.seats.map(function () { return 0; });
     M.pics.forEach(function (p) { p.rows.forEach(function (r, i) { if (i >= n) return; if (p.kind === 'ducks') { v.ducks[i] += r.by > 0 ? r.by * 0.5 : 0; return; } if (p.kind === 'fans') { v.fans[i] += r.pts >= SQ.FANS.got ? 1 : 0; return; } if (p.kind === 'wedding') { v.wedding[i] += r.pts > 100 ? 1 : 0; return; } if (p.kind === 'camera' && i === p.hold) { v.camera[i] += SQ.missed(p); return; }       // they aren't in it, so it says nothing about how shy they are
       if (p.kind === 'who') { v.who[i] += r.by === i ? r.pts / 100 : 0; return; }
-      if (p.kind === 'pano') { v.pano[i] += p.s % SQ.PANO.n === SQ.PANO.n - 1 ? r.by / SQ.PANO.n : 0; return; } if (p.kind === 'seesaw') { v.seesaw[i] += r.pts / 100; return; } if (p.kind === 'sneeze') { v.sneeze[i] += p.hold > 0 && p.hold >> 3 * i & 1 && p.rows.some(function (o, j) { return (p.hold >> 3 * j & 3) === 2; }) ? r.pts / 100 : 0; return; } if (SQ.BITS[p.kind]) { var q = p.hold > 0 ? p.hold >> 3 * i & 7 : 0; if (p.kind === 'cake') v.cake[i] += r.pts ? q >> 1 : 0; else if (p.kind !== 'pile') v[p.kind === 'stools' ? 'seat' : p.kind][i] += r.star ? (p.kind === 'ball' ? 2 : 1) : 0; else { v.tower[i] += r.star ? 1 : 0; v.carry[i] += r.by > 0 ? r.by * 0.8 : 0; } return; } if (p.kind !== 'hide') { v.photo[i] += r.see * r.smile; if (r.see < 0.1) v.shy[i]++; } if (r.star && p.kind === 'class') v.star[i]++; if (p.kind !== 'mirror' && r.by >= 0 && r.by < n && r.see < 0.5) v.wall[r.by]++; }); });
+      if (p.kind === 'pano') { v.pano[i] += p.s % SQ.PANO.n === SQ.PANO.n - 1 ? r.by / SQ.PANO.n : 0; return; } if (p.kind === 'seesaw') { v.seesaw[i] += r.pts / 167; return; } if (p.kind === 'sneeze') { v.sneeze[i] += p.hold > 0 && p.hold >> 3 * i & 1 && p.rows.some(function (o, j) { return (p.hold >> 3 * j & 3) === 2; }) ? r.pts / 100 : 0; return; } if (SQ.BITS[p.kind]) { var q = p.hold > 0 ? p.hold >> 3 * i & 7 : 0; if (p.kind === 'cake') v.cake[i] += r.pts ? q >> 1 : 0; else if (p.kind !== 'pile') v[p.kind === 'stools' ? 'seat' : p.kind][i] += r.star ? (p.kind === 'ball' ? 2 : 1) : 0; else { v.tower[i] += r.star ? 1 : 0; v.carry[i] += r.by > 0 ? r.by * 0.8 : 0; } return; } if (p.kind !== 'hide') { v.photo[i] += r.see * r.smile; if (r.see < 0.1) v.shy[i]++; } if (r.star && p.kind === 'class') v.star[i]++; if (p.kind !== 'mirror' && r.by >= 0 && r.by < n && r.see < 0.5) v.wall[r.by]++; }); });
     M.st.forEach(function (s, i) { v.mat[i] = s.flats * 1.6 + s.falls; v.menace[i] = s.got; v.flyer[i] = s.off * 1.5; v.hopper[i] = s.hops * 0.35; v.calm[i] = Math.max(0, 6 - s.hops - s.falls); });
     var all = []; for (k in v) { var top = Math.max.apply(null, v[k]), mean = v[k].reduce(function (a, b) { return a + b; }, 0) / n; if (top < (k === 'photo' ? 0.5 : 2)) continue; v[k].forEach(function (x, i) { if (x === top) all.push({ k: k, i: i, v: (top - mean) / (mean + 1) + (k === 'photo' ? 0.4 : 0) }); }); }
     all.sort(function (a, b) { return b.v - a.v; }); var who = {}, what = {}, out = []; all.forEach(function (q) { if (!who[q.i] && !what[q.k]) { who[q.i] = what[q.k] = 1; out.push([q.k, q.i]); } }); return out;
@@ -208,6 +214,6 @@
   ];
   function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
 
-  G.SQShow = { DARES: DARES, dare: dare, dared: dared, dareText: dareText, ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, step: step, keep: keep, add: add, ranks: ranks, photos: photos, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
+  G.SQShow = { DARES: DARES, dare: dare, dared: dared, dareText: dareText, ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, skills: skills, rival: rival, step: step, keep: keep, add: add, ranks: ranks, photos: photos, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
   if (typeof module === 'object' && module.exports) module.exports = G.SQShow;
 })(typeof window === 'object' ? window : globalThis);

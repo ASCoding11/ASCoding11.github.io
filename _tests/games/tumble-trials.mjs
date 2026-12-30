@@ -1,4 +1,5 @@
 // Tumble Trials
+import { onlineTest } from '../lib/online.mjs';
 const lv = (t, id) => t.eval(id => __ko.LEVELS.findIndex(l => l.id === id), id);
 // a show with these rounds ([round, how many go on], ...), and a short wait before GO
 const show = async (t, ...rounds) => {
@@ -14,6 +15,13 @@ const stats = t => t.eval(() => JSON.parse(localStorage['tumble-stats'] || '{}')
 const podium = async (t, words) => { await t.needs(() => !document.querySelector('#podium').hidden, 9000, words); await t.run(50); return t.eval(() => __ko.G.rs.win.map(i => __ko.G.rs.ro[i])); };
 const CROWN = 'in Crown Dash the first to touch the crown wins, and when the time is up whoever got furthest', HEX = 'a honeycomb tile falls away a second after you step on it, and below the last floor the crown goes to the other one', LAST = 'a survival sends on everyone still up when the time runs out, or ends once few enough are left', LOOK = 'your look, your name and the practice round you picked are kept, and your bean wears them';
 const LEDGE = 'computer players spread out along the ledge on Springboard Skyway';
+const COLOUR = 'in Colour Call the floor drops away except the colour that was called, and comes back', BEAMS = 'on Whirlwind Dish the low beam has to be jumped, and the high one passes over whoever stands', PLAN = 'every round of a show knocks somebody out, and the next show has other rounds', HOST = 'the show goes on to its end when the host leaves in the middle of a race';
+const ROOM = {
+  join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __ko.G.mode === 'online' && __ko.Net.refs && __ko.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
+  players: () => 1 + [...__ko.Net.others.keys()].filter(k => __ko.Net.live(k)).length,
+};
+// a practice round, just begun
+const practice = async (t, id) => { await t.page.selectOption('#pracMap', String(await lv(t, id))); await t.press('#practice'); await t.needs(id => __ko.G.mode === 'practice' && __ko.L.def.id === id && __ko.roundT() > 0.1, 8000, 'the practice round did not start', id); };
 
 export default {
   ready: () => window.__ko && __ko.L,
@@ -85,10 +93,53 @@ export default {
       await t.needs(() => { for (const id of ['b1', 'b2']) { const e = __ko.ents.get(id); if (!(id in __at) && e.b.pos.z < -23.5) __at[id] = e.b.pos.x; } return Object.keys(__at).length === 2; }, 5000, 'the two bots never reached the edge');
       const [a, b] = await t.eval(() => [__at.b1, __at.b2]); t.check(a < -1.7 && b > 1.7, `at the edge they stand at ${a.toFixed(1)} and ${b.toFixed(1)}, not to either side`);
     },
+    [COLOUR]: async t => {
+      await practice(t, 'colour'); const at = s => t.needs(s => __ko.roundT() >= s, 9000, 'the round stands still', s), rounds = await t.eval(() => __ko.L.rounds.slice(0, 2).map(r => ({ call: r.call, drop: r.drop })));
+      // on the tile nearest to the middle that has the colour of call k, or that has another one
+      const stand = (k, right) => t.eval(([k, right]) => { const r = __ko.L.rounds[k], q = __ko.L.tiles.filter(q => (r.map[q.i] === r.col) === right).sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z))[0]; __ko.me.b.pos.set(q.x, 0.05, q.z); __ko.me.b.vel.set(0, 0, 0); }, [k, right]);
+      const floor = () => t.eval(() => [__ko.L.tiles.filter(q => q.col.active).length, !__ko.me.hidden && __ko.me.b.onGround && __ko.me.b.pos.y > -0.1]), all = await t.eval(() => __ko.L.tiles.length), some = await t.eval(() => __ko.L.rounds[0].map.filter(c => c === __ko.L.rounds[0].col).length); t.check(some < all / 2, `${some} of ${all} tiles have the colour of the first call`);
+      await stand(0, true); await at(rounds[0].call + 0.1); t.check(await t.eval(() => document.querySelector('#banner').classList.contains('call')) && await t.seen('#banner b'), 'nothing says which colour was called'); await at(rounds[0].call + 1); t.same(await floor(), [all, true], 'tiles, and whether you stand, a second after the call'); await at(rounds[0].drop + 0.8); t.same(await floor(), [some, true], 'tiles, and whether you stand on the right colour, when the others are gone'); await at(rounds[0].drop + 2.4); t.same(await floor(), [all, true], 'tiles, and whether you stand, when the floor is back');
+      await stand(1, false); await at(rounds[1].drop - 0.1); t.same(await floor(), [all, true], 'tiles, and whether you stand on another colour, just before the second drop'); await t.needs(() => __ko.me.hidden, 2500, 'on another colour than the one that was called nothing happened to you');
+    },
+    [BEAMS]: async t => {
+      // a round of its own for each: you stand 6 m from the middle, put there half a second before this beam comes by and with the other one far off; how far it moves you
+      const pass = async (low, jump) => {
+        await t.eval(() => { __ko.startPractice(__ko.L.idx); }); await t.needs(() => __ko.roundT() > 2.4, 8000, 'the round stands still');
+        const wait = await t.eval(low => {
+          const L = __ko.L, now = __ko.roundT(), me = L.beams.find(b => b.low === low), other = L.beams.find(b => b.low !== low), off = (s, a) => { const d = (((other.fn(s) - a) % Math.PI) + Math.PI) % Math.PI; return Math.min(d, Math.PI - d); };
+          for (let w = 0.8; w < 9; w += 0.05) { const a = me.fn(now + w); let free = true; for (let s = now + w - 0.5; s < now + w + 0.6; s += 0.05) if (off(s, a) < 0.35) free = false; if (free) { window.__spot = [Math.cos(a) * 6, 0.05, -Math.sin(a) * 6]; return w; } } return 0;
+        }, low); t.need(wait, 'the two beams are never apart'); await t.run((wait - 0.5) * 1000); await t.eval(() => { __ko.placeAt(__ko.me, __spot, 0); __ko.me.b.hitCd = 0; });
+        await t.run(140); if (jump) await t.page.keyboard.press(' '); await t.run(860); return t.eval(() => Math.hypot(__ko.me.b.pos.x - __spot[0], __ko.me.b.pos.z - __spot[2]));
+      };
+      await practice(t, 'dish'); const m = {}; for (const [k, low, jump] of [['lowStand', true, false], ['lowJump', true, true], ['highStand', false, false], ['highJump', false, true]]) m[k] = await pass(low, jump); t.log.push(JSON.stringify(m));
+      t.check(m.lowStand > 1, `the low beam moved you only ${m.lowStand.toFixed(2)} m`); t.check(m.lowJump < 0.5, `the low beam moved you ${m.lowJump.toFixed(2)} m, though you jumped`); t.check(m.highStand < 0.5, `the high beam moved you ${m.highStand.toFixed(2)} m, though you stood still`); t.check(m.highJump > 1, `the high beam moved you only ${m.highJump.toFixed(2)} m when you jumped into it`);
+    },
+    [PLAN]: async t => {
+      for (const [len, before] of [[0, 2], [1, 3], [2, 4]]) {
+        const shows = await t.eval(len => Array.from({ length: 40 }, () => { const rs = __ko.newShow({ set: { mx: 16, len, bots: 1, col: 1 } }); return { n: rs.ro.length, plan: rs.plan.map(p => ({ ...p, is: __ko.LEVELS[p.lv].kind })) }; }), len), bad = new Set(), words = ['Short', 'Normal', 'Long'][len];
+        shows.forEach(({ n, plan }, i) => {
+          const kinds = plan.map(p => p.kind).join(' '), q = [n, ...plan.map(p => p.q)], last = i ? shows[i - 1].plan.map(p => p.lv) : [];
+          if (plan.length !== before + 1) bad.add(`${plan.length} rounds`); if (q.some((v, k) => k && v >= q[k - 1])) bad.add('nobody goes in a round: ' + q.join(' ')); if (q.at(-1) !== 1 || q.at(-2) < 2) bad.add('who reaches the final, and who wins it: ' + q.slice(-2).join(' ')); if (plan.some(p => p.kind !== p.is) || kinds.indexOf('final') !== kinds.length - 5) bad.add('the kinds of round: ' + kinds); if (!/race/.test(kinds) || !/survival/.test(kinds)) bad.add('only one kind of round: ' + kinds);
+          if (new Set(plan.map(p => p.lv)).size !== plan.length) bad.add('the same round twice in one show'); if (plan.some(p => last.includes(p.lv) && (p.kind !== 'survival' || len < 2))) bad.add('a round of the show before');   // (there are too few survivals for two Long shows in a row)
+        });
+        t.same([...bad], [], `what is wrong with 40 ${words} shows`); t.check(new Set(shows.map(s => s.plan.map(p => p.kind[0] + p.q).join())).size > 10, `40 ${words} shows are all alike`);
+      }
+      await t.press('#solo'); await t.needs(() => !document.querySelector('#intro').hidden, 3000, 'nothing says what comes first'); const rs = await t.eval(() => ({ rounds: __ko.G.rs.plan.length, n: __ko.G.rs.pl.length, plan: __ko.G.rs.plan.map(p => p.kind), q: __ko.G.rs.qn }));
+      t.same([await t.eval(() => [...document.querySelectorAll('#introPlan span')].map(e => e.textContent.toLowerCase())), (await t.text('#introNo')).match(/\d+/g).map(Number), (await t.text('#introQ')).match(/\d+/g).map(Number)], [rs.plan, [1, rs.rounds], [rs.q, rs.n]], 'the rounds on the card, which one this is, and how many of how many go on');
+    },
+    [HOST]: { spec: { online: { ...ROOM, then: async (a, b, both) => {
+      const rs = t => t.eval(() => ({ ph: __ko.G.rs.ph, rn: __ko.G.rs.rn, id: __ko.G.rs.id, rounds: __ko.G.rs.plan.length })); a.need(await both(5000, () => a.eval(() => __ko.G.host)), 'the first player is not the host'); await a.press('#setLen [data-v="0"]'); await a.press('#startShow'); a.need(await both(4000, async () => (await rs(a)).ph === 'round' && (await rs(b)).ph === 'round'), 'the show did not start in both windows'); a.same((await rs(b)).rounds, 3, 'rounds in the second window after the host picked Short');
+      // a race and a final, with a short wait before GO
+      await a.eval(plan => { const n = __ko.newShow(__ko.G.rs); for (const p of plan) p.kind = __ko.LEVELS[p.lv].kind; __ko.setRS(Object.assign(n, { plan, lv: plan[0].lv, qn: plan[0].q, go: __ko.now() + 1500 })); }, [{ lv: await lv(a, 'whirl'), q: 6 }, { lv: await lv(a, 'spin'), q: 1 }]); const show = await rs(a);
+      a.need(await both(8000, () => b.eval(id => __ko.G.rs.id === id && __ko.roundT() > 4, show.id)), 'the race did not start in the second window'); const bots = () => b.eval(() => Object.fromEntries([...__ko.ents.values()].filter(e => e.bot).map(e => [e.id, e.b.pos.z]))), before = await bots(); a.same(Object.keys(before).length, 14, 'computer players in the second window');
+      // the host leaves (from here on only the second window's time goes on)
+      await a.key('Escape'); await a.press('#leave'); await b.run(4000); const after = await bots(), ran = Object.keys(before).map(k => before[k] - after[k]).sort((x, y) => x - y); b.log.push(ran.map(v => v.toFixed(1)).join(' ')); a.log.push(...b.log); a.same(await rs(b), show, 'the show in the second window four seconds after the host left'); a.check(ran.length === 14 && ran[7] > 4, `four seconds after the host left half of the ${ran.length} computer players got no further than ${ran[7].toFixed(1)} m`);
+      await atLine(b); await run(b, 700); a.need(await b.until(() => __ko.G.rs.q.some(i => __ko.G.rs.ro[i] === __ko.Net.uid), 2000), 'after the host left crossing the line does nothing'); await b.eval(() => { const z = __ko.World.zones.find(z => z.type === 'fin'); [...__ko.ents.values()].filter(e => e.bot && !e.fin).slice(0, 5).forEach((e, i) => { e.b.pos.set((z.min[0] + z.max[0]) / 2 + i - 2, z.min[1] + 1, (z.min[2] + z.max[2]) / 2); }); });
+      a.need(await b.until(() => __ko.G.rs.rn === 1 && __ko.G.rs.ph === 'round' && __ko.roundT() > 0.1, 25000), 'the final never came'); a.same(await b.eval(() => [__ko.ents.size, !!__ko.me]), [6, true], 'who is in the final, and whether you are'); await drop(b, 'bots'); a.need(await b.until(() => !document.querySelector('#podium').hidden, 9000), 'no podium after the final'); a.same([await b.eval(() => __ko.G.rs.win.map(i => __ko.G.rs.ro[i])), (await stats(b)).w], [[b.uid], 1], 'who won, and the crowns saved');
+    } } }, test: onlineTest },
   },
   online: {
-    join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __ko.G.mode === 'online' && __ko.Net.refs && __ko.Net.loaded, 8000, 'could not get into the room: ' + await t.text('#netMsg')); },
-    players: () => 1 + [...__ko.Net.others.keys()].filter(k => __ko.Net.live(k)).length,
+    ...ROOM,
     // both ready: the show starts, the same round for both, and what one does the other sees
     then: async (a, b, both) => {
       await a.press('#readyBtn'); await b.press('#readyBtn'); a.need(await both(8000, async () => await a.eval(() => __ko.G.rs.ph === 'round') && await b.eval(() => __ko.G.rs.ph === 'round')), 'both were ready but the show did not start in both windows');
@@ -98,6 +149,18 @@ export default {
     },
   },
   breaks: [
+    { name: 'the colour that was called drops away', find: 't<rd.back&&rd.map[tl.i]!==rd.col', put: 't<rd.back&&rd.map[tl.i]===rd.col', test: COLOUR },
+    { name: 'no time to get to the colour', find: 'win=Math.max(1.5,3.1-k*.2)', put: 'win=.3', test: COLOUR },
+    { name: 'the floor does not come back', find: 'back:drop+2.2', put: 'back:1e9', test: COLOUR },
+    { name: 'a jump is too low for the beam', find: 'JUMPV=9.4', put: 'JUMPV=4', test: BEAMS },
+    { name: 'the high beam hangs too low', find: 'const HIGH_BEAM_Y=2.2;', put: 'const HIGH_BEAM_Y=1.5;', test: BEAMS },
+    { name: 'the low beam is over your head', find: 'dyn:low([0,.33,0])', put: 'dyn:low([0,2.9,0])', test: BEAMS },
+    { name: 'every show is short', find: 'const pre=len===0?2:len===1?(n>=10?3:2):(n>=10?4:3);', put: 'const pre=2;', test: PLAN },
+    { name: 'a round knocks nobody out', find: 'F+(left-1),cur-1);', put: 'F+(left-1),cur-1);if(i===1)q=cur;', test: PLAN },
+    { name: 'the next show has the same rounds', find: 'const old=avoid?a.filter(i=>avoid.includes(i)):[];', put: 'const old=[];', test: PLAN },
+    { name: 'nobody takes the computer players over', find: "if(prev&&(prev.ph==='round'||prev.ph==='results')){", put: 'if(false){', test: HOST },
+    { name: 'a new host goes back to the lobby', find: "host now');setRS(Object.assign({},prev));", put: "host now');setRS(lobbyRS(null,defaultSet()));", test: HOST },
+    { name: 'the length the host picks is not used', find: 'set[k]=v;setRS(Object.assign({},G.rs,{set}));', put: 'set[k]=v;', test: HOST },
     { name: 'the finish line is not noticed', find: 'e.finRep=true;', put: 'e.finRep=true;continue;', test: 'over the line in time goes through, and counts' },
     { name: 'a race never runs out of time', find: "||alive.length===0||rt>=L.def.time){end=true;for(const i of alive)x.push(i)}", put: '||alive.length===0){end=true;for(const i of alive)x.push(i)}', test: 'too late in a race is out, and the show goes on without you' },
     { name: 'checkpoints are forgotten', find: 'z.idx>e.cp){e.cp=z.idx;', put: 'z.idx>e.cp){', test: 'the slime sends you back to the last checkpoint in a race' },

@@ -150,6 +150,11 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`LIMB`: how far, how stiff) that are pushed by turning, speeding up, braking, a shot's kick and a blow. So the legs trail in a turn and swing on past the
   middle, the back gives when a shoulder fires, and somebody who only hovers still moves a little. It costs .04 ms a frame. Anything that should
   move the body pushes those springs (`FX`); it does not get another animation.
+* **At the lens he leans in** (`games.lens` in build.js): a step closer and bent from the hips over the lamp table, elbows bent, breathing, a little further in as
+  the rings come together. The lean is put on the body only while the job is on.
+* **Hanging still is not holding still** (`hang` in bird.js). In a hover with nothing else to do the suit breathes, looks about, and every few seconds the
+  wind shoves it (harder where the level has a storm): a side gust swings the body and the arm and legs answer, a gust from in front is braced against,
+  a down-draught drops it and it pushes back up. Only the drawn body moves; where the player is, aim and shots do not. Skipping a scene keeps it.
 - **Standing is alive** (`AP._atRest` in chars.js, for the flying suit only: `actor.atRest`, set in bird.js). After about a second of real stillness the weight goes slowly from one boot to the other (about 5 cm each way, an 11-second round), the loaded hip up and the shoulders tipped the other way, the chest breathes, and the head takes a slow look about, on top of the library idle and its habits. The leg solver holds the boots where they are. It goes out within a quarter of a second for walking, aiming, a move, a crouch or the air, its clock is the game's (so the pause screen is still), and with the device's reduced-motion setting only the breathing is left. The heavy suit keeps its own springs.
 - **A man who has fired a gun does not stay crouched** (the draw step in foes.js; lampmen, the foreman's flare gun, anyone else handed a gun). If he
   stays where he is, he takes the kick and then comes up over about three quarters of a second into an upright stance with the gun low, feet about a
@@ -161,6 +166,26 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 - **Going straight up has a windup that costs nothing** (`climb()` in bird.js): a tenth of a second drawn in, then the push. The climb itself starts with the press;
   never make it wait for the pose. Not again within half a second, so tapping is quiet. In every pose of the hover, the climb and the sink the toes stay
   well short of straight down: the boot jets leave through the soles, so hanging toes make them blow backwards and he no longer looks carried by them.
+* **Up, hang and down are three shapes** (`rise`, `hover`, `sink` in poses.js): climbing, one long line with straight arms down and behind the hips
+  and the legs together and straight (the soft idle bend in the knees goes out with `riseK`); hanging, at rest; sinking, the arms held out wide with
+  the hands near chest height, one a little ahead and one a little behind, and the legs apart. Both hands in one plane, or over the head, read from
+  exactly side-on as a single raised arm. Let go of the climb and the knees ride up and the arms float out for a moment (a push on the springs in `climb()`).
+* **Braking is a stop, not a lounge** (`brake` in poses.js, `brakeK` in bird.js): coming off fast flight one boot is driven out ahead, the other knee drawn up, the chest curled
+  over them and both hands pushed forward below the chin. The whole body leans back only about 20 degrees; at 55 he lay as if in a chair and from behind put both hands up.
+* **The side dash's roll is wound up and comes to rest** (`rolled` in bird.js). At one even speed it went from nothing to 17 degrees a frame and back
+  again, and the hips popped.
+* **Out of fast flight the arms open before they come forward** (`flare` in poses.js; `openK`, `brA` in bird.js). The brake pose started at full
+  speed, and for a tenth of a second the arms hung from a half upright body. Both weights are now eased in twice, and while the flight ends
+  the arms swing out wide, high enough to read as open from behind. From a pure side view they still point partly down on the way round.
+* **The arms of the flying suit have a top speed** (`easeArms` in bird.js): the four arm bones of the air poses gather pace and never turn
+  faster than 8.5 degrees a frame at the shoulder, so a sink or a hover dip does not snap them back as the flight takes over. The body and the flight are not slowed.
+* **In the air each arm bone also has a top speed of its own** against his heading (`slideArms`, `AIR_V`, `OUT_V`): going into fast flight the body tips, the upper arm
+  swings on it and the elbow opens all at once and the same way, and added up the forearm went round 13 to 17 degrees a picture with no joint too fast. Now 11.5 at
+  most. **Coming out of flight** the arms go out while the body is still coming up (`leaving()`, `op`): over 48 degrees out from his sides when he is half
+  upright. There only what the arm swings is held, not its turn about its own length, which nobody sees and which made it late. When he brakes hard the brake's own pose comes first
+  (`openK * (1 - brA)`): laid over it, the wide arms took his hands up over his head.
+* **A fast turn is led from the top** (`tn`, `tf` in `actor.flex`, bird.js). The chest rolls into it ahead of the hips and curves toward it; a
+  slower, looser spring keeps the legs close behind the line and swings them once past straight afterwards. Before, the whole body rolled as one block.
 * **A blow comes from somewhere** (`react` in bird.js): eight points of damage and more bend the body away from it, by one of four poses, for about .4 s.
   Thrown at more than 15 m/s it goes head over heels once (twice above 38 m/s) until the jets catch it. In the claw it struggles (`P.grip`), and a dead suit drags its feet.
   On the ground a blow shoves it a step or two and it keeps facing its way (`S.shoveT`); the Kettle rocks on its feet (`shaken` in kettle.js).
@@ -241,6 +266,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Who stays on his feet shows where the blow came from** (`a.struck`, chars.js; `MP.hurt` in foes.js). `a.flinch(x, z, k)` takes the way he is **pushed**, not
   the way it came from: chest and hips swing with it on two springs, the head a moment later. On top of that a captured jolt, laid over whatever he is doing
   (`A.over`), so his guard stays up; a heavy one on a big man sends him back on his heels, or stumbling on if it came from behind. None of it moves him or changes how long he is out of it.
+  A lighter one in the back (a bolt) folds him forward from the waist on planted feet (the `hitBack` move, the upper half of the stumble): with the springs alone his chest moved
+  11 degrees, against 32 from the front, now 28. From the sides it is the springs and the jolt, 10 to 16 degrees.
 * **Everybody walks his own way** (`WAY` and `STANDS`, chars.js): stokers roll, foremen stroll, deckhands take turns, Vane is sure of herself. The lampmen stand
   plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
 * **Getting up is posed, not captured** (`_getUpPose`, `_getUpArms`, `GU` in chars.js): the captures squatted with the knees
@@ -249,10 +276,25 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (LOD 2) it is the same pose (about 0.1 ms more for each far man while he is getting up). A stepping foot leaves the ground,
   goes, and is set down, so it does not skate. On a hill he gets up off the slope he is on. The arms are reached from where they lay (a hand moves 6 m
   a second at most, an elbow swings round at most 9 radians a second), and `_soles` keeps him on top of the ground.
+  A man with a stick in his hand plants that hand like the other: the hand lies along the slope (`palmDown` takes it), which
+  lays the stick on the ground. A gun is still held up off it. Before, the wrist was held
+  14 cm up and the stick ran up to 41 cm into the ground. Each finger is measured against the ground under itself, not under
+  the wrist, or a hill lifts the whole hand.
 * **A fallen body rests on its own skin, not on bare joints** (`girth` and `thick` in rag.js): each body's mesh is
   measured once for how far it reaches behind and in front of each joint, and the ragdoll holds that side that far off the
   ground. With the fixed radii a stout man lay 18 cm in it and then began his get-up there.
+* **A thrown body is drawn wherever it is** (`cullAt` in rag.js). The ragdoll keeps the actor's root on the ground under
+  the hips, and each skinned mesh is culled by a sphere on that root. Over the sea the ground is the bed, 17 to 25 m down,
+  so the crew of a sinking gunboat were never seen, in the air or floating: only their guns. The spheres now ride on
+  the hips and go back to the root when he gets up. The root stays where it was.
 * **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
+* **A man's shot is seen** (`a.recoil` = 2.8 on the Wreckers, foes.js; `_kick` in chars.js). Their guns moved a few centimetres, and the gun
+  dropped to the hip the moment a burst ended, so from across a square nothing happened but a flash. Now the muzzle jumps about 15 degrees and the
+  gun stays at the shoulder for 0.45 s after the last shot. Aim, timing and decisions are as they were; the flash and the bullet still start at the muzzle.
+* **He lands from the last punch's hop in his knees** (`actor.dip`, bird.js). The third punch carries him 60 cm up; he came down onto straight legs
+  and stood there. Now the hips go about 11 cm past standing and come back up within a third of a second. Drawing only.
+* **The big shot's camera stops short of the suit** (`aim` in cam.js). It still draws in while the charge builds, but from 4.1 m at 53°, so the whole
+  suit stays in the picture, boots and all, at under half its height. It was 3.0 m at 47°, and the suit's back covered most of the view.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
   in every direction, so its folds are painted (four sizes of foam, two more close up), not lit: with strong normals it turned into carved rock.
@@ -289,6 +331,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The hero suits' own light** (`uHero` in rig.js) falls softly from behind and above and leaves out sharp edges. As a plain rim it drew dashed white lines round every plate.
 * **Somebody at work** (`SR.Dig(m)`, dig.js): the man at the coal heap has a real shovel, both hands on it (`a.handAt`), his lance on his back meanwhile. He stops when he hears something, leaves
   the shovel standing in the coal and takes it up again afterwards. Another job for another man wants a file like it: one cycle, a few poses, the tool's path, and the hands follow the tool.
+* **The stoker's lance is held at the hip** (`userData.hip` in props.js, the `hip` way of holding a gun in chars.js): grip hugged to the hip, elbow behind, muzzle level at
+  about a metre. It is a steam pipe on a hose and he had it at his cheek like a rifle. Another heavy thing gets the same with `u.hip = true`. The steam comes from the muzzle,
+  so it starts 40 cm lower; its reach, cone and burn (`lance` in foes.js) are as before.
 * **What the rock hides is not drawn.** The mine is cut into pieces (rock 17 m across, things 9 m), and `tools/world/see.js` looks out from every spot of a
   1.25 m grid and writes down which pieces can be seen from there (`see` in mine.json). `Mt.see` (mat.js) shows the pieces on the camera's list and on the
   shadow lamp's, and only what the lamp can see throws a shadow. **After `mine.py` and `pack.mjs`, run `see.js` again**; without its list everything is drawn.
@@ -356,8 +401,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   without control are the same as before. Looking away from the wall with the flight key still held turns the push into a start at 44 m/s that way. `onWall` moves the drawn body so that the boots stand
   on the stone, and lets go of that little by little (`S.wo`): dropped at once, somebody who dies there jumps by 37 cm. `S.wl` has to be gone as soon as the flight is, or a hero who brakes just before
   a wall hangs in the air with the boots out. A push from something that moves (`P.bump`) does none of this.
+* **A blow off the ground rolls him** (`react`). From in front, which is where most shots come from, it was all pitch and one arm and hardly showed from behind: from 8 damage up the suit now also
+  rolls over to one side and, hovering, drops on its jets and catches itself. Only the drawing.
+* **Every shot throws its arm** (`arm` in bird.js, `S.kick`): the hand goes back, up past the shoulder and out, the elbow lifts and the chest turns with it, then settles before that hand's next
+  turn. Most of a recoil straight back along the aim is away from the camera and could not be seen: from behind he fired with both arms held still. Drawing only; the shot still leaves the fist as
+  it is raised and flies at what you aim at.
 * **Speed goes on after a landing** (`touchdown`, `grind`, `hold`; pose `skid`): down softly at more than 12.5 m/s it is a slide with one boot out in front, slower and with a direction held the run simply goes on,
-  and with nothing held `hold` stops it short of any edge (a real step down: a slope of up to 35 degrees is not one). 20 m/s is the most anybody keeps, 9 after a hard landing.
+  and with nothing held `hold` stops it short of any edge (a real step down: a slope of up to 35 degrees is not one). 20 m/s is the most anybody keeps, 9 after a hard landing. The slide is seen from behind, so it throws a fan of
+  sparks off the boot and dust behind it (`grind`), and the crouch lets go over its last 0.3 s: held to the end he stood up in a tenth of a second.
 * **In level flight the eyes are on the horizon**: `cruise` and `boost` bend neck and head back about 60 degrees. With 40 the helmet looked down at the water.
 * **A long straight flight is never still** (`breeze` in bird.js, only in mode `fly`): smooth noise rocks, pitches and lifts the drawn body all the time, and every two to four seconds a gust kicks it through
   the same springs a blow uses. Half as much while aiming, a third with Screen shake off, none while pushing. The head takes 70% of it back out, so the eyes stay level, and turns into a turn before the body
@@ -384,6 +435,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **It lies with the ground.** On a slope the landing tilts with the hill, so fist, knee and both feet meet it
   together; by a wall it moves a little off the stone instead of putting a leg into it. The player does not move.
   The broken stone it leaves lies along the slope too, or half of it is in the hill and half in the air.
+* **The slide lets go of the arms gently** (`slideArms` in bird.js): through the slide and 0.35 s after it the drawn arms turn no more
+  than 11 degrees a frame. Blended with a running arm the slide's arm can be over half a turn away, and the blend then flips to the
+  other way round (40 degrees a frame before). A blow or aiming takes the arms at once.
+* **The slide lies with the ground too.** While the landing slide has the legs it tilts with the hill and takes
+  the height of the drawn rock at once instead of easing to it (boots were up to 50 cm inside a slope). The sparks come off the ground under the boot. The player does not move.
+* **His legs do not jump in a slide.** Into it the slide's pose comes on over about a tenth of a second (`show('skid', ...)`), out of it the lean comes off
+  over an eighth (`lieK`), and what the springs of the air's pose still hold is let go with that pose (`swK`); left in, all four leg bones sprang back in one
+  picture. No thigh and no calf turns more than 29 degrees in a picture (up to 39 before).
 * **The take-off pushes.** Off the ground the suit is drawn as one long line, legs straight and toes down, arms
   driven down behind the hips, and only then gathers a knee. From a run it takes a moment longer to lie flat.
   It leaves the ground on the same frame as before.
@@ -455,6 +514,14 @@ starts `took`, and `HP.draw` turns it into `a.brace` (in over 0.09 s, out from 0
 Drawing only: the slide, how long the door is off its guard and what it stops are as before. The legs are also worked while `brace` is on
 for a man past the near distance on Low, or the knees would not give there.
 
+**A bolt is seen from the glove** (`muzzles` in `js/bird.js`, drawing only). The step that fires knows the hand only as it was drawn
+last, a metre behind it in fast flight, so the flash and its lamp are put down after the picture has posed the hand, and the line of the
+bolt hangs from a point that travels with the body (`muz`, read by `js/combat.js`). Where the bolt really goes and what it hits are as before.
+
+**A thrown bolt is thrown with the whole body** (it was the left arm alone, over two feet held together). While Kit aims, `actor.coil` turns the chest back (about 29 degrees, the eyes staying on the mark), the hips go back and the throwing side's foot steps 30 cm behind (`actor.coilStep`, only when standing); as he lets go the chest comes through the same way and the weight goes onto the front foot, which does not move. Both are set in `foot.js` and applied in `chars.js`. A crouched throw goes down onto the knee the same way. The landing spot of the bolt and its noise are as before.
+
+**A gunman waiting between bursts is not a statue** (`fidget`, foes.js). While he stands easy his weight goes from one leg to the other (3.5 to 8 cm at the hips, feet planted), a man with no lamp looks a little to one side (under 12 degrees, the gun stays on you), and a carbine man sometimes changes the magazine, only when there is time to finish it. Each man has his own times, on his own numbers, so the fight's dice are untouched. It is all gone by the time he has aimed: positions, aim, timing and damage are what they were.
+
 ## Rules the game plays by
 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last
@@ -490,6 +557,9 @@ for a man past the near distance on Low, or the knees would not give there.
     dive, the third ram, a slam, sprats, the Big Light or the winch hook take it off him, and the door knocks down whoever it flies into. From the side and
     from behind, and while he strikes, he is open. Against someone in the air he stands in front of the nearest man with a gun.
   * **Gunboats** wear plate: bolts only count on the gun on the bow, until it is shot out (`ring`, `unship` in machine.js). A dive or a punch tears it out.
+    A man stands at that gun (`Gunner` in machine.js), round with it, his hands on the back corners of the mount's cheeks: they turn with the gun and do not tip, and the
+    breech drops out of his reach when it points up. Only to be seen: no shot finds him, nothing counts him, he is not in `G.foes`. He goes over the side with his gun, or
+    with her, once. `a.reachTo` keeps his hands there from further off than other people's.
   * **Shoals of lanterns** (`SR.Foes.shoal`, `K.shoal`): eight to twelve with one mind. They ring you at forty metres, draw together and glow for a second,
     all spit at once, and sweep past. One by one they are too many; sprats, a heavy blast while they glow, the Big Light or caught lightning (it leaps from
     lamp to lamp, `leap` in bird.js) take the lot. Under four left, they are ordinary lanterns again.
@@ -672,3 +742,5 @@ One world for chapters 3 to 5, Patrol and the end of chapter 2. The land is on t
 | **The Storm Engine** | reef round (150,-1150), radius 230, flat at y -6 | three masts (62 m) on rock bases at radius 125; the middle 70 m clear for the Breakwater |
 
 Skerries and small stacks between, so there is always something to fly past.
+
+**The knee cap stays on the knee.** Its shell stands further off the joint than the leg under it, so on a folded knee (a slide, a landing, the crouch before take-off, braking) it hung in the air; it is now drawn in as the knee bends (`fold` in suit.js). The heavy suit's caps do the same, by up to 6 cm: folded they stood 9 to 12 cm off the leg against 4.5 standing, now 5.4 at most. Drawing only.

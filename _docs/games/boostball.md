@@ -59,6 +59,10 @@ green/purple, red/teal, yellow/violet or pink/cyan (each pair checked under simu
 everyone sees the host's pick. Settings and garage are saved only in the browser under `boostball-` keys (`teams`,
 `marker`, `gfx`, `name`, `body`, `accent`, …; `kit` only with the garage switch on, see Kit below).
 
+**The controls tip and the countdown (December 2026):** while the tip of the first seconds is up, `#hud` has the class
+`tip` (`setHint`), and on touch screens `#banner` (3, 2, 1, GO!) moves clear of it: above the tip on a phone held
+upright, under it on one held sideways. Without the tip the banner sits where it always did.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses. While paused against bots `nowMs()` stands still, so the scoreboard does too.
 
@@ -743,3 +747,6 @@ touch, three rows at most (two on a very short screen), because on the right it 
 boost dial; computers keep it top right. On a sideways phone (`max-height:420px`) the boost dial sits in the top right
 corner and shrinks with the height (`calc(100% - 242px)`), so the Boost button never covers the number. Upright, the
 "Waiting for players" line wraps below the hint, and in the results table the MVP tag may drop to a second line.
+
+**Keys that never stick.** A Mac doesn't send the `keyup` of a letter or arrow pressed while Cmd is down, so letting go of Cmd lets go of
+every held key too (`letGoKeys` in `index.html`), the same as leaving the window does.

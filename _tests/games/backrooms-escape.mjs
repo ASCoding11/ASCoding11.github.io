@@ -13,6 +13,7 @@ const leave = async t => { await t.key('p', 50); await t.press('#quit'); };
 // it stays far off and in its first seconds, when it leaves you alone
 const away = t => t.eval(() => { const { EN, P, G } = __bre; G.t = 1; Object.assign(EN, { x: P.x < 44 ? 86 : 2, z: P.z < 44 ? 86 : 2, state: 'wander', path: [], pi: 0, sees: false }); });
 const TIRED = 'running wears you out, and only a rest lets you run again', GENTLE = 'Gentler scare keeps its face out of yours, and the settings are still there the next time', WALLS = 'a wall stops you, and a doorway or an open side lets you through', DARK = 'in the dark the flashlight keeps you calm, but it sees you from further away';
+const HEARD = 'it hears you pick up a tape wherever it is, and every tape makes it faster', LOW = 'crouching you are slower, but it has to come nearer to see you', MAPS = 'on every map you can walk to all the tapes and out, and it starts far from you', LAST = 'the results have your time, your tapes and the metres you walked, and the clock stands still in the pause';
 
 export default {
   ready: () => window.__bre && __bre.ROOMS,
@@ -98,6 +99,37 @@ export default {
       await t.press('#play'); await t.run(200); let m = 0; for (let seed = 1; seed < 30 && !m; seed++) { await t.eval(s => __bre.newRun(s), seed); m = await dark(3, 5); } t.need(m > 8 && m < 21, 'no dark place with a straight way to it'); await t.run(50); const black = await fall(); await t.key('f', 50); const lit = await fall(); t.check(lit > 0 && black > lit * 2, `two seconds in the dark cost ${black.toFixed(2)} of your sanity, with the flashlight on ${lit.toFixed(2)}`);
       await dark(3, 5); await t.eval(() => { __bre.G.t = 20; }); await t.run(300); t.same(await state(), 'wander', `what it does when it looks your way in the dark from ${m} m`); await t.key('f', 50); await t.run(200); t.same(await state(), 'chase', 'what it does when you switch the flashlight on');
     },
+    [HEARD]: async t => {
+      // you at this tape and it 30 to 60 m away behind walls. Where it goes when you pick it up, and how many metres it does in a second
+      const go = async i => { await t.eval(i => { const { P, G, tapes } = __bre, p = tapes[i].position; G.t = 20; G.tapes = i; P.x = p.x + (p.x < 44 ? 3 : -3); P.z = p.z; tapes.forEach((q, k) => { q.userData.taken = k < i; }); }, i); t.need(await place(t, 30, 60, false), 'no cell far off and out of sight'); await t.run(50); const before = await t.eval(() => __bre.EN.state); await tape(t, i); const to = await t.eval(() => [__bre.EN.state, Math.hypot(__bre.EN.tx - __bre.P.x, __bre.EN.tz - __bre.P.z) < 1]); let m = 0, at = null; for (let n = 0; n < 21; n++) { const p = await t.eval(() => [__bre.EN.x, __bre.EN.z]); if (at) m += Math.hypot(p[0] - at[0], p[1] - at[1]); at = p; await t.run(50); } return { before, to, m, after: await t.eval(() => __bre.EN.state) }; };
+      await t.press('#play'); await t.run(200); await t.eval(() => __bre.newRun(1007)); await t.run(50); const one = await go(0), five = await go(4); for (const [r, what] of [[one, 'the first tape'], [five, 'the fifth']]) t.same([r.before, r.to, r.after], ['wander', ['investigate', true], 'investigate'], `what it does before you pick up ${what}, whether it comes to where you are after that, and a second later`);
+      t.check(one.m > 1.5 && five.m > one.m * 1.15, `a second after the first tape it had come ${one.m.toFixed(2)} m, after the fifth ${five.m.toFixed(2)} m`);
+    },
+    [LOW]: async t => {
+      // it at the end of a straight, lit way this many cells long, looking at you
+      const face = n => t.eval(n => { const { N, C, P, EN, G, PAN, los } = __bre, L = PAN(), at = i => [(i % N + 0.5) * C, (Math.floor(i / N) + 0.5) * C]; for (let i = N + 1; i < N * (N - 1); i++) { const x = i % N; if (!x || x === N - 1 || [0, 1, -1, N, -N].some(a => L[i + a])) continue; for (const d of [1, -1, N, -N]) { const j = i + d * n; if (j < 0 || j >= N * N || Math.abs(d) === 1 && Math.floor(j / N) !== Math.floor(i / N)) continue; const [px, pz] = at(i), [ex, ez] = at(j); if (!los(ex, ez, px, pz)) continue; G.t = 20; Object.assign(P, { x: px, z: pz, speed: 0, light: false }); Object.assign(EN, { x: ex, z: ez, rx: ex, rz: ez, yaw: Math.atan2(-(px - ex), -(pz - ez)), state: 'wander', tx: ex, tz: ez, path: [], pi: 0, repath: 5, seeT: 0, sees: false, stare: 0 }); return n * C; } } return 0; }, n), does = async n => { t.need(await face(n), `no straight lit way of ${n} cells`); await t.run(100); return t.eval(() => __bre.EN.state); };
+      const pace = async () => { await away(t); await t.page.keyboard.down('w'); await t.run(600); const v = await t.eval(() => __bre.P.speed); await t.page.keyboard.up('w'); await t.run(300); return v; };
+      await t.press('#play'); await t.run(200); await t.eval(() => __bre.newRun(1007)); await t.run(50); const up = await does(4), walk = await pace(); await t.key('c', 50); const low = await does(4), creep = await pace(), near = await does(3); await t.key('c', 50); const again = await does(4);
+      t.same([up, low, near, again], ['chase', 'wander', 'chase', 'chase'], 'what it does when it looks at you in the light: standing 16 m away, crouching there, crouching 12 m away, and standing up again at 16 m'); t.check(creep > 0.5 && creep < walk * 0.75, `crouching you go ${creep.toFixed(1)}, walking ${walk.toFixed(1)}`);
+    },
+    [MAPS]: async t => {
+      await t.press('#play'); await t.run(200);
+      // you on foot from the start to every tape in turn and then out, W held, cell after cell by the shortest way (it leaves you alone in the first seconds, so the clock is held there). What went wrong, and how far off it started
+      const walk = seed => t.eval(seed => { const { newRun, N, C, P, EN, G, K, Ew, Sw, step, tapes, setState } = __bre; newRun(seed); setState('play'); const E = Ew(), S = Sw(), cell = o => Math.floor(o.z / C) * N + Math.floor(o.x / C), open = (i, d) => { const x = i % N; return d === 1 ? x < N - 1 && E[i] !== 1 : d === -1 ? x > 0 && E[i - 1] !== 1 : d === N ? i + N < N * N && S[i] !== 1 : i >= N && S[i - N] !== 1; };
+        const path = (a, b) => { const from = { [a]: a }, q = [a]; for (const c of q) { if (c === b) break; for (const d of [1, -1, N, -N]) if (open(c, d) && from[c + d] === undefined) { from[c + d] = c; q.push(c + d); } } if (from[b] === undefined) return null; const l = [b]; while (l[0] !== a) l.unshift(from[l[0]]); return l; };
+        const far = path(cell(P), cell(EN)), go = (x, z) => { for (let n = 0; n < 400; n++) { if (Math.hypot(x - P.x, z - P.z) < 0.4 || G.state !== 'play') return true; P.yaw = Math.atan2(-(x - P.x), -(z - P.z)); G.t = 1; step(1 / 60); } return false; }, to = (o, what) => { const l = path(cell(P), cell(o)); if (!l) return 'no way to ' + what; for (const c of l) if (!go((c % N + 0.5) * C, (Math.floor(c / N) + 0.5) * C)) return 'stuck on the way to ' + what; go(o.x, o.z); return ''; };
+        K.KeyW = true; let bad = ''; for (let i = 0; i < tapes.length && !bad; i++) bad = to(tapes[i].position, 'tape ' + (i + 1)) || (tapes[i].userData.taken ? '' : `tape ${i + 1} can’t be picked up`); if (!bad) bad = to(__bre.EXIT, 'the exit') || (G.state === 'won' ? '' : 'at the exit with all the tapes and not out'); K.KeyW = false; return { bad, off: far ? far.length - 1 : 0 }; }, seed);
+      for (const seed of [11, 22, 33, 44, 55]) { const r = await walk(seed); t.same(r.bad, '', `map ${seed}, on foot to all the tapes and out`); t.check(r.off >= 10, `on map ${seed} it starts ${r.off} cells away from you`); }
+    },
+    [LAST]: async t => {
+      const card = async () => ({ time: await t.text('#sTime'), tapes: await t.text('#sTapes'), metres: parseInt(await t.text('#sDist')), words: await t.text('#overL') }), secs = s => { const [m, n] = s.split(':'); return m * 60 + +n; }, clock = async () => secs(await t.text('#clock'));
+      const lose = async () => { await t.eval(() => { __bre.G.t += 60; }); await t.run(100); await t.eval(() => { const { EN, P } = __bre; EN.x = P.x + 0.5; EN.z = P.z; }); await t.needs(over, 5000, 'it stood next to you and there are no results'); };
+      // back and forth, and how far that was
+      const steps = async n => { let m = 0; for (let i = 0; i < n; i++) { const at = () => t.eval(() => [__bre.P.x, __bre.P.z]), a = await at(); await t.key(i % 2 ? 's' : 'w', 900); await t.run(400); const b = await at(); m += Math.hypot(a[0] - b[0], a[1] - b[1]); } return m; };
+      await t.press('#play'); await t.run(200); await t.eval(() => __bre.newRun(1007)); await t.run(50); await away(t); const c = await clock(), m = await steps(6); const d = await clock(); t.check(d - c >= 7 && d - c <= 9, `the clock went from ${c} to ${d} s in eight seconds`); await t.key('p', 50); await t.run(5000); t.same(await clock(), d, 'the clock after five seconds of pause'); await t.press('#resume'); await tape(t, 0); await tape(t, 1); await away(t); await t.run(1000); await lose(); const a = await card(), all = await t.eval(() => __bre.tapes.length);
+      t.check(m > 10 && Math.abs(a.metres - m) <= 1, `you walked ${m.toFixed(1)} m and the results say ${a.metres}`); t.same([a.tapes, Math.abs(secs(a.time) - await clock()) <= 1], ['2/' + all, true], 'the tapes on the results, and whether their time is the one on the clock');
+      await t.press('#again'); await t.run(300); await away(t); for (let i = 0; i < all; i++) await tape(t, i); await away(t); await t.run(1000); await lose(); const b = await card(); t.same([b.tapes, b.metres, secs(b.time) < 70], [all + '/' + all, 0, true], 'the next run, caught with all the tapes and without a step: tapes, metres, and whether the time is of this run'); t.check(b.words && b.words !== a.words, `caught with two tapes and with all of them, the words are the same: ${b.words}`);
+    },
   },
   breaks: [
     { name: 'you can run for ever', find: 'P.sta + (run ? -dt / 6 :', put: 'P.sta + (run ? 0 :', test: TIRED },
@@ -129,5 +161,17 @@ export default {
     { name: 'it always knows where you are', find: "EN.tx = EN.state === 'hunt' ? P.x : EN.lastX; EN.tz = EN.state === 'hunt' ? P.z : EN.lastZ;", put: 'EN.tx = P.x; EN.tz = P.z;', test: 'when it has lost sight of you it goes where it saw you last, and gives up' },
     { name: 'the pause button does nothing', find: "if (e.code === 'KeyP') pauseGame();", put: '' },
     { name: 'the best is not kept', find: 'function saveBest() { try {', put: 'function saveBest() { return; try {' },
+    { name: 'picking up a tape makes no noise', find: "if (EN.state !== 'chase' && G.t > G.diff.grace * 0.5) { EN.state = 'investigate'; EN.tx = P.x; EN.tz = P.z; EN.repath = 0; }", put: '', test: HEARD },
+    { name: 'the tapes don’t make it faster', find: 'G.diff.k * (1 + 0.05 * G.tapes + (G.unlocked ? 0.06 : 0))', put: 'G.diff.k', test: HEARD },
+    { name: 'crouching hides nothing', find: 'if (P.crouch) range *= 0.7;', put: '', test: LOW },
+    { name: 'crouched it never sees you', find: 'if (P.crouch) range *= 0.7;', put: 'if (P.crouch) return false;', test: LOW },
+    { name: 'you creep as fast as you walk', find: 'const maxSp = crouch ? 1.6 :', put: 'const maxSp = crouch ? 3.0 :', test: LOW },
+    { name: 'the doorways are too narrow for you', find: 'pushOut(P, 0.33);', put: 'pushOut(P, 1.2);', test: MAPS },
+    { name: 'the way out is out of reach', find: 'if (dExit < 1.25) {', put: 'if (dExit < 0.3) {', test: MAPS },
+    { name: 'it starts next to you', find: 'if (dist[i] >= 12 && s > eb)', put: 'if (dist[i] === 3 && s > eb)', test: MAPS },
+    { name: 'the metres are not counted', find: 'G.walked += moved;', put: '', test: LAST },
+    { name: 'the clock runs on in the pause', find: "G.state = 'pause'; show('pause');", put: "G.state = 'pause'; show('pause'); setInterval(() => { if (G.state === 'pause') $('clock').textContent = fmt(G.t += 1); }, 1000);", test: LAST },
+    { name: 'the results always have all the tapes', find: "$('sTapes').textContent = G.tapes +", put: "$('sTapes').textContent = TAPES +", test: LAST },
+    { name: 'the next run begins with the tapes of the last', find: 'G.t = 0; G.tapes = 0;', put: 'G.t = 0;', test: LAST },
   ],
 };

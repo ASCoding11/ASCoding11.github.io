@@ -1,0 +1,25 @@
+/* Crosswind touch controls (js/touch.js). Paper at 70%, 95% when pressed; every edge adds the notch. Map and pause are the HUD's. */
+#touch{z-index:6;touch-action:none;font:700 14px/1.15 var(--f-text);color:var(--ink)}
+#touch>*,#touch .tc-col>*{position:absolute;pointer-events:auto;touch-action:none;box-sizing:border-box}
+.tc-btn,.tc-thr,.tc-rudder,.tc-stick{background:rgba(243,246,247,.7);border:1px solid var(--ink);border-radius:var(--r)}
+.tc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:52px;height:48px;margin:0;padding:0;font:inherit;color:inherit;overflow:hidden}
+.tc-btn.on,.tc-thr.on,.tc-rudder.on,.tc-zone.on .tc-stick{background:rgba(243,246,247,.95)}
+.tc-btn.set{background:var(--ink);color:#fff}
+.tc-mk:empty{display:none}
+.tc-zone{left:calc(var(--sl) - 2px);bottom:calc(var(--sb) - 6px);width:180px;height:180px;border-radius:50%}
+.tc-stick{position:absolute;left:22px;bottom:22px;width:136px;height:136px;border-radius:50%}
+.tc-knob{position:absolute;left:39px;top:39px;width:56px;height:56px;border-radius:50%;background:var(--ink);opacity:.75;pointer-events:none}
+.tc-rudder{left:50%;bottom:calc(16px + var(--sb));width:220px;height:48px;margin-left:-110px;text-align:center}
+.tc-rtx{position:absolute;left:0;right:0;top:16px;pointer-events:none}
+.tc-rknob{position:absolute;left:50%;top:5px;width:36px;height:36px;margin-left:-19px;border-radius:var(--r);background:var(--ink);opacity:.75;pointer-events:none}
+.tc-thr{right:calc(12px + var(--sr));top:calc(64px + var(--st));width:56px;height:200px;overflow:hidden}
+.tc-fill{position:absolute;left:0;right:0;bottom:0;background:rgba(20,40,75,.18);pointer-events:none}
+.tc-grip{position:absolute;left:4px;right:4px;height:34px;border-radius:var(--r);background:var(--ink);opacity:.8;pointer-events:none}
+.tc-pct{position:absolute;left:0;right:0;top:6px;text-align:center;pointer-events:none}
+#touch .tc-col{right:calc(80px + var(--sr));top:calc(64px + var(--st));width:52px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#touch .tc-col>*{position:static}
+.tc-trim{bottom:calc(16px + var(--sb));width:48px}
+.tc-tdown{right:calc(136px + var(--sr))}
+.tc-tup{right:calc(192px + var(--sr))}
+.tc-brake{right:calc(8px + var(--sr));bottom:calc(16px + var(--sb));width:64px;height:64px}
+@media (max-width:739px){.tc-rudder{width:160px;margin-left:-80px}}

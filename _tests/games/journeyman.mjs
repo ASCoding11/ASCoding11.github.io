@@ -1,10 +1,12 @@
 // Journeyman: whose career is this?
 import { guessGame, name, mode, tabs, KIT } from './_football.mjs';
+import { fourInARow, seen, EVE } from './_daily.mjs';
 const shown = t => t.eval(() => [document.querySelectorAll('.stop:not(.hid)').length, document.querySelector('#left').textContent]), who = t => t.eval(() => __game.ans().name), wrong = async t => (await who(t) === 'Wayne Rooney' ? 'Thierry Henry' : 'Wayne Rooney'), skip = async (t, n) => { for (let i = 0; i < n; i++) await t.press('#skip'); };
 // an Unlimited career with these clubs (`pick` is asked in the page), begun but without a guess: gives back who it is
 const career = async (t, pick) => { const p = await t.eval(f => { const p = __game.POOL.find((0, eval)(f)); if (p) localStorage['journeyman:unlcur'] = JSON.stringify({ id: p.id, g: [], done: false, win: false }); return p && { name: p.name, nat: FBK.nation(p.nat), pos: FBK.POS[p.pos], clubs: p.spells.map(s => [FBK.club(s.c)[0], String(s.from), String(s.to ?? ''), !!s.loan]) }; }, String(pick)); t.need(p, 'no such career in the list'); await mode(t, 'unl'); t.same(await t.eval(() => [__game.ans().name, __game.S.g.length]), [p.name, 0], 'the career in Unlimited'); return p; };
 const HINTS = 'when the clubs run out, a miss gives away his country, and the next one his position', GAPS = 'a club still to come is only a gap, and the ones you see have their years and say when it was a loan', HALF = 'a half-guessed Unlimited career waits for you, and the daily one is not touched by it',
   STREAK = 'Unlimited counts a streak of its own, which a loss ends', SHARE = 'the text to share has a square for every guess and does not give the name away';
+const NAMES = 'a nickname or a surname alone is enough, and a name nobody has costs no guess', DAYS = 'every day has another career, and nobody comes twice before everyone has been', SENT = 'only a daily win counts for the leaderboards, with the guesses that were left', BARS = 'the stats have a bar for every number of guesses and one for losing, and offer Share once today is done';
 export default guessGame('journeyman', {
   max: 6, answer: () => __game.ans().name, end: ['Correct', 'Out of guesses'],
   hint: async (t, n) => t.same(await shown(t), [1 + n, `${6 - n} guesses left`], `clubs shown and guesses left after ${n} wrong names`),
@@ -38,6 +40,34 @@ export default guessGame('journeyman', {
       await name(t, await wrong(t)); await skip(t, 1); await name(t, await who(t)); const s = await right(3, '🟥⬛🟩⬜⬜⬜', 'after a win'); await t.load(true); t.same(await share(), s, 'the text to share, the game opened again');
       await t.eval(() => { __fb.setToday('20261221'); __game.load(); }); await skip(t, 6); t.need(await t.eval(() => __game.S.done), 'six misses and it is not over'); t.check(await right('X', '⬛⬛⬛⬛⬛⬛', 'after a loss') !== s, 'the next day has the same text');
     },
+    [NAMES]: async t => {
+      const now = () => t.eval(() => [__game.S.g.length, __game.S.done, __game.S.win]);
+      // somebody with a nickname that has nothing of his name in it
+      const a = await career(t, p => p.aliases.some(n => /^[A-Z][a-z]{3,}$/.test(n) && !p.name.toLowerCase().includes(n.slice(0, 3).toLowerCase()))), nick = await t.eval(() => { const p = __game.ans(); return p.aliases.find(n => /^[A-Z][a-z]{3,}$/.test(n) && !p.name.toLowerCase().includes(n.slice(0, 3).toLowerCase())).toLowerCase(); });
+      await name(t, 'qwxz vkqj'); t.same([await now(), await shown(t)], [[0, false, false], [1, '6 guesses left']], 'guesses, and what is shown, after a name nobody has'); t.check(await t.text('#pick .pmsg'), 'nothing says that nobody has this name');
+      await t.page.fill('#pick input', ''); await name(t, nick); t.same(await now(), [1, true, true], `guesses, over and won, after “${nick}” for ${a.name}`); await mode(t, 'daily');
+      // somebody whose surname is somebody else's first name, whom the box offers first
+      const b = await career(t, p => { const w = p.key.split(' '), l = w.pop(); return w.length && FBK.PL.filter(q => q.key.split(' ').pop() === l).length === 1 && FBK.PL.some(q => q.key.startsWith(l + ' ')) && !p.aliases.some(n => FBK.norm(n) === l); }), last = await t.eval(() => __game.ans().key.split(' ').pop());
+      await t.page.fill('#pick input', last); await t.run(50); t.check(await t.eval(() => document.querySelector('#pick .sugg li').firstChild.textContent !== __game.ans().name), `the box offers ${b.name} first, so this shows nothing`); await t.page.fill('#pick input', ''); await name(t, last); t.same(await now(), [1, true, true], `guesses, over and won, after “${last}” for ${b.name}`);
+    },
+    [DAYS]: async t => {
+      const [n, got, least] = await t.eval(() => { const n = __game.POOL.length, got = []; let least = 99; for (let d = 0; d < n + 20; d++) { __fb.setToday(FBK.addDays('20261220', d)); __game.setMode('daily'); got.push(__game.ans().name); least = Math.min(least, document.querySelectorAll('.stop').length); } return [n, got, least]; });
+      t.same(new Set(got.slice(0, n)).size, n, `different players in ${n} days`); t.same(got.slice(n), got.slice(0, 20), 'the players after that'); t.check(least >= 4, `a career has only ${least} stops`);
+      await t.load(true); t.same(await who(t), got[0], 'the player of the day after opening the game again');
+    },
+    [SENT]: { spec: fourInARow('journeyman'), test: async t => {
+      await t.eval(() => { window.__sent = []; const S = BackRoomStats; for (const k of ['add', 'max', 'min']) { const f = S[k]; S[k] = (...a) => { window.__sent.push(a.join(' ')); return f.apply(S, a); }; } }); const sent = () => t.eval(() => window.__sent.splice(0).sort());
+      await name(t, await wrong(t)); await skip(t, 1); const left = parseInt(await t.text('#left')); t.same(await sent(), [], 'sent before it is over'); await name(t, await who(t)); t.same(await sent(), ['spare ' + left, 'streak 5', 'wins 1'], `sent after a win with ${left} guesses left`); await t.run(2000); await t.press('#fbSt .x');
+      await mode(t, 'unl'); await name(t, await who(t)); t.need(await t.eval(() => __game.S.win), 'the right name did not win'); await mode(t, 'daily'); t.same(await sent(), [], 'sent after a win in Unlimited, and a look at the daily one');
+      await t.eval(() => { __fb.setToday('20261221'); __game.load(); }); await skip(t, 6); t.need(await t.eval(() => __game.S.done && !__game.S.win), 'six misses and it is not lost'); t.same(await sent(), [], 'sent after a loss');
+    } },
+    [BARS]: { spec: { flags: { ...seen('journeyman'), 'daily:journeyman': JSON.stringify({ v: 1, days: { [EVE]: { done: true, win: true, score: 2, tries: 2, time: null, dist: '2' } }, played: 6, wins: 5, streak: 4, maxStreak: 4, last: EVE, dist: { 2: 3, 3: 2, X: 1 } }) } }, test: async t => {
+      // the bars from top to bottom, with a * at the one of today, and whether there is a Share button
+      const look = async () => { await t.press('#fbStats'); const o = [await t.eval(() => [...document.querySelectorAll('#fbD i')].map(e => e.textContent + (e.classList.contains('me') ? '*' : ''))), await t.seen('#fbShare2')]; return o; }, shut = () => t.press('#fbSt .x');
+      t.same(await look(), [['0', '3', '2', '0', '0', '0', '1'], false], 'the bars and Share before today is done'); await shut(); await skip(t, 2); await name(t, await who(t)); await t.run(2000); await shut();
+      t.same(await look(), [['0', '3', '3*', '0', '0', '0', '1'], true], 'the bars and Share after a win at the third guess'); await t.eval(() => { window.__fbLastShare = null; }); await t.press('#fbShare2'); const s = await t.eval(() => window.__fbLastShare); t.check(!!s && s.includes('3/6') && s.includes('⬛⬛🟩'), 'Share in the stats gives: ' + s); await shut();
+      await t.eval(() => { __fb.setToday('20261221'); __game.load(); }); t.same(await look(), [['0', '3', '3', '0', '0', '0', '1'], false], 'the bars and Share the next day'); await shut(); await skip(t, 6); await t.run(2000); await shut(); t.same(await look(), [['0', '3', '3', '0', '0', '0', '2*'], true], 'the bars and Share after a loss');
+    } },
   },
   breaks: [
     { name: 'a miss shows no club', find: 'Math.min(p.spells.length,1+misses())', put: '1', test: 'a wrong name helps, the right one wins' },
@@ -53,6 +83,16 @@ export default guessGame('journeyman', {
     { name: 'the Unlimited streak is not kept', file: KIT, find: 'else u.streak = 0; store.set(k, u);', put: 'else u.streak = 0;', test: STREAK },
     { name: 'asking for a club looks like a wrong name', find: "x===-1?'⬛':'🟥'", put: "'🟥'", test: SHARE },
     { name: 'a loss is shared as a win', find: "(st.win?st.g.length:'X')", put: 'st.g.length', test: SHARE },
+    { name: 'capital letters have to be typed', file: KIT, find: "s = String(s == null ? '' : s).toLowerCase()", put: "s = String(s == null ? '' : s)", test: NAMES },
+    { name: 'a surname alone takes the first name in the box', file: KIT, find: 'if (w.length > 1 && surnameCount[w[w.length - 1]] === 1) addExact(w[w.length - 1], p.id);', put: '', test: NAMES },
+    { name: 'a name nobody has is taken for somebody', file: KIT, find: 'else if (q.length >= 3 && t.indexOf(q) >= 0) best = Math.max(best, 30);', put: 'else best = Math.max(best, 1);', test: NAMES },
+    { name: 'the same seven players come every week', file: KIT, find: 'permCache[ck][((d % n) + n) % n]', put: 'permCache[ck][d % 7]', test: DAYS },
+    { name: 'the career of the day comes at random', find: 'POOL[K.dailyIndex(POOL.length,SLUG)].id', put: 'POOL[Math.floor(Math.random()*POOL.length)].id', test: DAYS },
+    { name: 'careers of one club are in it', find: 'p.spells.length>=4&&p.clubs.length>=3&&', put: '', test: DAYS },
+    { name: 'the guesses that were used are sent', find: "B.max('spare',MAX-n+1)", put: "B.max('spare',n)", test: SENT },
+    { name: 'a loss is sent as a win', file: KIT, find: "if (res.win) S.add('wins', 1);", put: "S.add('wins', 1);", test: SENT },
+    { name: 'a loss looks like a win at the last guess', find: "dist:S.win?n:'X'", put: 'dist:n', test: BARS },
+    { name: 'the stats offer Share before it is over', file: KIT, find: "$('fbShare2').hidden = !done || !cfg.shareText;", put: "$('fbShare2').hidden = false;", test: BARS },
     { name: 'a streak that ended is not written down', file: KIT, find: 'o.was = { n: o.streak, last: o.last };', put: '', test: 'a win that comes after the next one joins the two up' },
     { name: 'only the days that are kept count', file: KIT, find: 'if (d === was.last) all', put: 'if (false) all', test: 'a win that comes after the next one joins the two up' },
   ],

@@ -133,6 +133,15 @@ and Expert: pushed out 35–39%, forced out in a grip 16–21%, thrown 15–24%,
 play differently from scripts, so this wants checking against real games; the numbers to turn are in `BOTS`, `BOT2`
 and `FORM`.
 
+**They remember a sidestepped start** (December 2026): Normal, Hard and Expert used to charge at the start just as often
+however many times you stepped aside, so a player who always sidestepped at 0.2 s took 84% of matches from Expert
+(44% without it). Now each start you sidestep makes the next charge less likely (`m.ducks`, up to 3, in `botInput()`), and
+it fades by three quarters a bout once you stop. `resetBout` must not clear `ducks` or `duk`. A player who never sidesteps
+at the start meets exactly the same bot as before, and so does everyone on Easy. Known miss: on Hard
+charging is back to 87% of normal within three bouts of you stopping, where the goal was 90%. Scripted players, 2,000 matches each: the
+same trick now wins 77% on Hard (was 90) and 52% on Expert. A player who only mashes Shove and also sidesteps every
+start drops from 26 to 20% on Normal. Online matches have no bots.
+
 **Drawing**: the wrestlers are drawn by `drawWrestler` (December 2026: both feet always planted under the body,
 outlined arms from `arm(h)` drawn before the head and hands after it, a belt clipped to the body, and a head that
 only goes behind the body when the wrestler really faces away, `headFront`; `portrait` shrinks the same drawing to

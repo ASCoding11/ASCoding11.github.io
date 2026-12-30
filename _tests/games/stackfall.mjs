@@ -7,6 +7,8 @@ const stand = t => t.eval(() => { const g = __sf.game(); return { score: g.score
 // a standing I dropped down the empty right-hand column, from row 2
 const wellDrop = async (t, rows) => { await t.eval(r => { const g = __sf.game(); g.setRows(r); g.place(1, 1, 7, 2); }, rows); await t.key(' ', 50); await t.run(500); };
 
+// a Mac shortcut, such as Cmd and a letter: the letter's own keyup never comes
+const cmd = (t, code, key) => t.eval(([code, key]) => { const say = (type, code, key, metaKey) => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent(type, { code, key, metaKey, bubbles: true, cancelable: true })); say('keydown', 'MetaLeft', 'Meta', true); say('keydown', code, key, true); say('keyup', 'MetaLeft', 'Meta', false); }, [code, key]);
 export default {
   ready: () => window.__sf && !document.querySelector('#menu').hidden,
   start: t => t.press('#playC'),
@@ -77,8 +79,37 @@ export default {
       const kept = () => t.eval(() => localStorage.getItem('stackfall:best:classic')); await go(t); await t.eval(() => { __sf.game().score = 120; localStorage.setItem('stackfall:best:classic', '500'); }); await t.run(200);
       await t.key('p'); await t.press('#modesP'); t.same([await kept(), await t.text('#bestC')], ['500', '500'], 'the saved best and the menu after leaving at 120 points, with 500 saved in another tab');
     },
+    'a Mac shortcut does not leave the piece sliding by itself': async t => {
+      await go(t); await t.run(300); await cmd(t, 'ArrowLeft', 'ArrowLeft'); const x = () => t.eval(() => __sf.game().x), a = await x(); await t.run(500); t.same(await x(), a, 'the column of the piece half a second after Cmd and the left arrow');
+    },
+    'the pieces come in the order shown, and every seven are all seven kinds': async t => {
+      // the first box of NEXT, as a number made of its picture: drawn alike for one kind, and only for that kind
+      const box = async () => { await t.eval(() => { __clk.draw = true; return __clk.run(34); }); return t.eval(() => { const L = __sf.layout(), n = L.next; __clk.draw = false; let h = 7; for (const v of new Uint32Array(document.querySelector('canvas').getContext('2d').getImageData(n.x + 4, n.y + L.cell * 0.9, n.w - 8, n.slot).data.buffer)) h = Math.imul(h ^ v, 16777619); return h; }); };
+      await go(t); const came = [], ahead = [], shown = [], kinds = l => [...l].sort((a, b) => a - b); for (let i = 0; i < 15; i++) { await t.eval(() => __sf.game().setRows([])); await t.run(600); came.push(await t.eval(() => __sf.game().t)); ahead.push(await t.eval(() => __sf.game().queue.slice(0, 5))); shown.push(await box()); await t.key(' ', 50); }
+      t.same(ahead.slice(0, 10), came.slice(0, 10).map((_, i) => came.slice(i + 1, i + 6)), 'the five that were to come, piece by piece'); t.same([kinds(came.slice(0, 7)), kinds(came.slice(7, 14))], [[1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7]], 'the first seven pieces and the next seven, sorted');
+      const pics = shown.slice(0, 14), next = came.slice(1, 15); t.same([new Set(pics).size, new Set(pics.map((p, i) => p + ' ' + next[i])).size], [7, 7], 'pictures in the first box of NEXT, and pairs of a picture and the piece that came after it');
+    },
+    'an arrow held down carries a piece to the wall, and on the floor it can still be moved, but not for ever': async t => {
+      const at = () => t.eval(() => __sf.game().x), pieces = () => t.eval(() => __sf.game().pieces), put = (x, y) => t.eval(([x, y]) => { const g = __sf.game(); g.setRows([]); g.place(3, 0, x, y); }, [x, y]); await go(t);
+      await put(4, 4); await t.key('ArrowLeft', 50); t.same(await at(), 3, 'the column after one short press to the left'); await t.key('ArrowLeft', 900); t.same(await at(), 0, 'the column after holding it down'); await t.key('ArrowRight', 300); const x = await at(); t.check(x > 1 && x < 7, 'holding the right arrow a moment leads to column ' + x); await t.run(300); t.same(await at(), x, 'the column after letting go');
+      // on the floor a piece is fixed after half a second, and a move starts that again, a limited number of times
+      const n = await pieces(); await put(4, 20); await t.run(300); t.same(await pieces(), n, 'pieces so far, a moment after it touched the floor'); await t.run(400); t.same(await pieces(), n + 1, 'pieces so far, after leaving it there'); await put(4, 20); const nudge = i => t.key(i % 2 ? 'ArrowRight' : 'ArrowLeft', 50).then(() => t.run(230));
+      for (let i = 0; i < 8; i++) await nudge(i); t.same(await pieces(), n + 1, 'pieces so far, after eight moves on the floor'); let more = 0; while (more < 40 && await pieces() === n + 1) await nudge(more++); t.check(more < 20, `a piece on the floor can be pushed about for ever (${8 + more} moves)`);
+    },
+    'a piece that clears nothing ends the combo, one row ends the back-to-back bonus, and the end card counts it all': async t => {
+      const four = Array(4).fill('XXXXXXXXX.'), got = []; let was = 0; await go(t); for (const rows of [four, ['XXXXXXXXX.'], four, [], four]) { await wellDrop(t, rows); const s = (await stand(t)).score; got.push(s - was - 32); was = s; }
+      t.same(got, [800, 100 + 50, 800 + 100, 0, 1200], 'four rows, one row, four rows, none, four rows, each without the 32 for the drop'); await topOut(t); t.same([await t.text('#oA'), await t.text('#oLevel'), (await t.text('#overSub')).match(/\d+/g).map(Number)], ['13', '2', [3, 0, 2]], 'on the end card: rows, level, and four at once, T-spins and the longest combo');
+    },
+    'in Sand the level goes up with the grains, and then they give more and the pieces fall faster': async t => {
+      const fall = async () => { await t.eval(() => { const g = __sf.game(); g.clearAll(); Object.assign(g, { hasPiece: true, t: 2, r: 0, col: 2, x: 40, y: 10, fall: 0 }); }); await t.run(1000); return t.eval(() => __sf.game().y - 10); };
+      const link = async () => { const was = await t.eval(() => __sf.game().score); await t.eval(() => { const g = __sf.game(); g.clearAll(); for (let y = g.GH - 10; y < g.GH; y++) for (let x = 0; x < 80; x++) g.set(x, y, 1); Object.assign(g, { hasPiece: true, t: 2, r: 0, col: 1, x: 80, y: 40 }); }); await t.key(' ', 50); await t.run(900); return t.eval(was => [__sf.game().score - was, __sf.game().level], was); };
+      await go(t, true); const slow = await fall(); t.check(slow > 5, `a piece falls ${slow} grains in a second at level 1`); t.same(await link(), [768, 1], 'points for a link, and the level after it'); await t.eval(() => { __sf.game().grains = 11900; }); t.same(await link(), [768, 5], 'points for the link that brings the grains over 12,000, and the level after it');
+      t.same(await link(), [1536, 5], 'points for the same link at level 5, and the level after it'); const fast = await fall(); t.check(fast > slow * 1.4, `a piece falls ${slow} grains in a second at level 1 and ${fast} at level 5`);
+      await t.eval(() => { const g = __sf.game(); for (let y = 5; y < g.GH; y++) for (let x = 0; x < g.GW; x++) g.set(x, y, 1 + (Math.floor(x / 25) + Math.floor(y / 25)) % 4); g.hasPiece = false; }); await t.needs(() => !document.querySelector('#over').hidden, 5000, 'the sand is up to the top, but the game goes on'); t.same([await t.text('#oLevel'), (await t.text('#oA')).replace(/\D/g, ''), (await t.text('#oScore')).replace(/\D/g, '')], ['5', String(11900 + 2 * 768), String(2 * 768 + 1536)], 'on the end card: level, grains and score');
+    },
   },
   breaks: [
+    { name: 'a Mac shortcut leaves a key down', find: "if(e.key==='Meta'||/^(Meta|OS)/.test(e.code))", put: 'if(0)', test: 'a Mac shortcut does not leave the piece sliding by itself' },
     { name: 'a better best from another tab is lost', find: 'bestNow=Math.max(bestNow,readNum(bestKey));', put: '', test: 'a better best saved in another tab is not lost when you leave a game' },
     { name: 'Restart loses the best', find: 'if(!game)return;keepBest();', put: 'if(!game)return;', test: 'a best score is kept when you leave a game before it ends' },
     { name: 'Back to modes loses the best', find: 'function toModes(){\n  keepBest();', put: 'function toModes(){', test: 'a best score is kept when you leave a game before it ends' },
@@ -104,6 +135,16 @@ export default {
     { name: 'a chain never ends', find: "g.chain=0;g.mask=0;ev('chainEnd')", put: "ev('chainEnd')", test: 'sand that falls in after a clear and links up counts double, with a bonus for the second colour' },
     { name: 'Sand always has four colours', find: 'Sand({onEvent,B,colours:sandCols})', put: 'Sand({onEvent,B,colours:4})', test: 'Sand with five colours is remembered, and has a best of its own' },
     { name: 'the number of colours is forgotten', find: "store.set('stackfall:sandColours',sandCols);", put: '', test: 'Sand with five colours is remembered, and has a best of its own' },
+    { name: 'NEXT shows the one after the next', find: 'const t=g.queue[i];drawMini(t,', put: 'const t=g.queue[i+1]||1;drawMini(t,', test: 'the pieces come in the order shown, and every seven are all seven kinds' },
+    { name: 'the pieces are drawn by lot', find: 'for(let i=0;i<7;i++)out.push(b[i])', put: 'for(let i=0;i<7;i++)out.push(1+Math.floor(rnd()*7))', test: 'the pieces come in the order shown, and every seven are all seven kinds' },
+    { name: 'an arrow held down moves a piece once', find: 'if(input.das<DAS)return;', put: 'return;', test: 'an arrow held down carries a piece to the wall, and on the floor it can still be moved, but not for ever' },
+    { name: 'a piece on the floor can be pushed about for ever', find: 'MAX_RESETS=15', put: 'MAX_RESETS=1e9', test: 'an arrow held down carries a piece to the wall, and on the floor it can still be moved, but not for ever' },
+    { name: 'moving a piece on the floor gives no more time', find: 'MAX_RESETS=15', put: 'MAX_RESETS=0', test: 'an arrow held down carries a piece to the wall, and on the floor it can still be moved, but not for ever' },
+    { name: 'a combo never ends', find: 'g.combo++}else g.combo=-1;', put: 'g.combo++}', test: 'a piece that clears nothing ends the combo, one row ends the back-to-back bonus, and the end card counts it all' },
+    { name: 'back to back never ends', find: 'g.b2b=hard;', put: 'g.b2b=g.b2b||hard;', test: 'a piece that clears nothing ends the combo, one row ends the back-to-back bonus, and the end card counts it all' },
+    { name: 'Sand stays at level 1', find: 'GRAINS_PER_LEVEL=3000', put: 'GRAINS_PER_LEVEL=3e9', test: 'in Sand the level goes up with the grains, and then they give more and the pieces fall faster' },
+    { name: 'sand gives the same at every level', find: '*(1+0.25*(g.level-1)))', put: ')', test: 'in Sand the level goes up with the grains, and then they give more and the pieces fall faster' },
+    { name: 'sand never falls faster', find: 'function sandSpeed(L){', put: 'function sandSpeed(L){L=1;', test: 'in Sand the level goes up with the grains, and then they give more and the pieces fall faster' },
     { name: 'five colours write the best of four', find: "bestKey=BEST_KEY['sand'+sandCols]", put: 'bestKey=BEST_KEY.sand4', test: 'Sand with five colours is remembered, and has a best of its own' },
   ],
 };

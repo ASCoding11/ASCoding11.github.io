@@ -41,7 +41,9 @@ down), mortars and shells too: whatever hurts the player passes its cause as the
 `BY` in `js/mission.js` has the words. On Regular, the second fall at one checkpoint or the third in a mission also
 shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes back in at the checkpoint. Men who fell
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
-whose post stays empty when you come back (`downs`) still counts.
+whose post stays empty when you come back (`downs`) still counts. A fall goes into the kept checkpoint at once (`keepFall()`:
+one retry more, the time and the rounds), so Quit and then Continue counts it just as Try again does. If another tab has
+reached a later checkpoint or finished meanwhile (`mine` is the one this tab wrote), that one stays.
 
 **From which side (26 December 2026; same test).** A bullet's line used to give only the distance, so you came back in
 without knowing where to look. It now ends with "in front of you", "behind you", "on your left" or "on your right", as
@@ -152,7 +154,9 @@ Regular with it and without.
 to fill a ring while the gun stayed up. `js/work.js`, campaign only (index.html leaves it out for Warzone), now
 lowers the gun (`W.stowK`) and shows both gloved hands on the job, posed from how far along the hold is, so letting
 go or walking off stops them there and the gun comes back. A target says which job with `work`: `charge` (none
-given), `papers` (the Château's maps), `flare` (the Battery's flare box) or `cut` (the bridge's two wires). A new kind
+given), `papers` (the Château's maps), `flare` (the Battery's flare box) or `cut` (the bridge's firing
+wires: three thin ones that leave the left fist, arch over and end at the charge, `ARCH` in `js/work.js`, so you can see
+what you are cutting and the charge itself. Straight rods there read as one painted pole across the view). A new kind
 is a new builder in `work.js`; the kinds a map needs are built on deploy, and one that fails to build goes to
 `MO.errors` and leaves the gun up. The hold still takes 2.4 s (`HOLD` in `js/mission.js`). You can't fire while the
 hands are busy; a reload or a throw already under way finishes first. The paper is the `paper` line in `js/tex.js`
@@ -467,6 +471,13 @@ wagons' running gear leaves out the wheel flange on Low, where it is hidden behi
 heaviest map: about 577k triangles on Low (196k of them the copy the shadow pass draws) and about 1.0M on High (248k
 of them that copy), most of it the 64 parked wagons and the six of the fuel train.
 
+**Seeing in the yard** (28 December 2026). The night light of `fire` in `js/sky.js` (only this mission uses it) went
+from 1.35 to 3.4, because the dark side of a wagon was one black shape and the lanes between two rows could not be
+read; the sky stays black. It is a look only: guards do not read light. The one rule about dark places is a mission's
+own `shade`, and only the château has one. The goods wagons' boards (`boards` and `wagon_red` in `js/tex.js`) are a
+duller red with soot, chalky patches and dirty water marks; they had bright pale dashes all over that looked like snow.
+Each of the three charges has a hand lamp on the ground beside it; only the first had one before.
+
 **Mission 4, The Clocktower** (`js/maps/clocktower.js`; December 2026): the evening after the rail yard, at dusk, a
 market town inland. Marcel, the driver who got you out of the yard, has the plans of the coast batteries in his coat
 and has to walk across the town square, and you keep him alive from the clock tower with the scoped M1903
@@ -721,6 +732,9 @@ sandbags), the drive down an avenue of limes to the lodge at the main gate, and 
 to the east the terrace, and the stable yard behind its wall, with the stables along its north side (a hayloft over
 them), the coach house on its east side (its arch leads to the back gate), and on its south side the signals office
 (a switchboard, a clerk, the radio against the back wall, the aerial on the roof).
+The study's bookcases (`bookcase` and `shelf` in `js/maps/chateau.js`) hold single books, each with its own width, height, depth
+and colour, some in matching sets with gilt bands and some leaning. They were blocks half a metre wide before, which read as
+brickwork. The books take their sizes from the case's own random stream, so nothing else in the house moves.
 
 **How it plays:** through the breach, across the lawn past its patrols (quietly if you can: if they see you before
 you are inside, the alarm goes and men come from the huts and from the west, though the men in the house and at
@@ -841,7 +855,7 @@ see (a car is its running gear, body, bonnet, windscreen and seats or roof, abou
 body or roof and a round over the bonnet or through a burnt-out car's empty windows goes on through; a lorry is its
 front, bonnet, cab, bed and canvas; a crate, a tent and a knocked-out tank likewise; until December 2026 each was
 one padded box); bevelled boxes, lathes, extrusions, tubes, leaf cards; on Low quality a mission's world is built
-with a lighter bevelled box, 44 triangles in place of 108, because a sandbag wall is hundreds of them: the shape is
+with a lighter bevelled box, 44 triangles in place of 108, and a sandbag (`MO.sandbag`) with 42 in place of 108, because a wall of them is hundreds: the shape is
 the same, only the roundness of the edge is less, and the weapon keeps the round one (the figures took it too until
 December 2026's kit: on Low they now take the light one); and in the copy of the world that only the shadow pass
 draws, each bevelled box stands in as a plain 12-triangle box when its bevel is up to 6 cm (a bigger one, as the
@@ -1279,6 +1293,16 @@ every target, checkpoint, gate and way out that cannot be walked to by the path 
 in every mission, and is worth running after any change to a map, because a test that teleports to its targets will
 not notice an objective walled off or a checkpoint inside something added later).
 
+**Top stones.** The stones on top of a `PR.wall` made of `stone` use a surface of their own, `coping` (`js/tex.js`): one plain cut stone each, with pits, lichen and a little moss. With the wall's own `stone` its joints ran across every top stone, and from close up they looked like cracked planks.
+
+**Coal.** Rail Yard's heaps, open wagons and engine tender all use one helper, `coal` in `js/props.js`: a rough skin of small coal over the shape of the load, with broken lumps set into it and, round a heap, a few rolled out on the ground. It has its own random stream, so nothing else in the yard moves when it changes, and Low draws about a third of the lumps. The heaps' board wall and what you bump into are unchanged. Before this (28 December 2026) each load was five to seven smooth boulders as big as a person.
+
+**Sandbags.** Each bag is its own filled shape (`MO.sandbag` in `geo.js`): fat in the middle, flat underneath, its two
+ends pinched into thin sewn seams that only just meet the next bag, so a row reads as separate bags. With a longer overlap or
+fatter ends it turns into one long sausage. Each bag varies by a number made from its place, never by the shared random stream,
+so nothing else in a mission moves; the boxes you bump into are as before. The sackcloth (`burlap` in `tex.js`) has 128 threads
+across 0.8 m; far fewer looks knitted. Warzone uses the same bags.
+
 **Speed (24 December 2026):** "insane lag". The script takes about 6 ms of a frame in the cloud workspace; the rest is
 the graphics card's, and half of that is the ground's and walls' shading. The picture is the same as before (compared
 shot by shot on six maps: at most 0.33 of 255 apart, but for a flickering fire) and a frame takes about a third less to draw in the software renderer (High,
@@ -1579,7 +1603,8 @@ retries (`--menus` for those alone): the game's own release of the mouse, report
 player's (Esc) must; a double-click on Deploy or Retry starts the mission once; Retry and then Quit ends at the
 title; and four retries leave the same number of textures and geometries on the graphics card as two; Restart
 mission asks before it throws a run away (Quit too, before the first checkpoint); a checkpoint survives the page
-being opened again and an older save still loads; and only your own death says "Killed in action" (anything else is
+being opened again and an older save still loads; a death counts once however you leave the death screen, your own
+charge included; and only your own death says "Killed in action" (anything else is
 "Mission failed"). `--sight` (part of the full run) checks what can be seen on Low: a man 30 m off in The Battery
 against what is behind him, and how much of the picture the blood on the lens covers. `--sound` (not part of the
 full run; about three minutes) checks the mix: the scripted player plays a minute of mission 1 while the game's
@@ -1603,7 +1628,7 @@ itself mouse moves without end (145,000 in two pictures), and each picture takes
 **Saving:** `localStorage` `ironveil:save` = `{v: 2, settings: {quality, sens, invertY, vol, music, fov, blood,
 keys, autoReload, diff, shake, flash}, missions: {nightdrop: {done, best, time}, radiomast: {...}, bridge: {...}},
 hintsSeen: {sprint: 1, reload: 9, ...}, seen: {nightdrop: 1, ...}, last, cp}` (`cp`, since 22 December 2026, is the
-last checkpoint reached: `{id, ids, pos, st, time, retries, vet}`, the mission, the targets done, where to come back
+last checkpoint reached: `{id, ids, pos, st, time, retries, tl}`, the mission, the targets done, where to come back
 in, the mission's own state and the debrief's numbers. One is kept, whichever mission it is from, and while it is
 for the mission on the title a **Continue** button there brings you back to it after a reload, a closed tab or Quit
 (`M.saved` and `M.resume` in `mission.js`; a damaged one is ignored). Finishing that mission or resetting the story
@@ -1762,7 +1787,7 @@ divided by `MO.uiK`.
 **Words on a phone:** `.h-msg`, `.h-prompt` and `.h-wave` break over lines there and have places of their own,
 upright, sideways and on the smallest phones; `phone.js words` reads every message, thing to do, hint and red line
 out of the source and checks each in both languages at 390 x 844, 844 x 390, 568 x 320 and 667 x 375, so a new one is
-checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The grenade warning (`#h-nade b`) is two short
+checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). On a computer the grenade warning's words sit under the crosshair, and above it while a "hold E" prompt is up (`#h-prompt.on ~ #h-nade b`), because both want the same place and a grenade often lands while you are planting; `labels.js` checks that. The prompt and the notices have a soft dark band behind them on a computer (`::before`, takes no room), or they are lost over lit snow. The grenade warning (`#h-nade b`) is two short
 lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
 the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 

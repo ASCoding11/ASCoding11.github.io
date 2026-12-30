@@ -1,4 +1,5 @@
 // Curb Club
+import { onlineTest } from '../lib/online.mjs';
 const on = () => { const G = __cc.G; return !!G.s && !G.paused && !G.hold && !G.over && ['pause', 'end', 'levels', 'pick'].every(i => document.getElementById(i).hidden); };
 const card = async t => { await t.needs(() => !document.querySelector('#ready').hidden, 5000, 'no card with the controls'); await t.run(400); if (t.touch) await t.press('#rdT'); else await t.key(' ', 50); };
 const skater = async (t, btn = '#gPlay') => { await t.eval(() => { __cc.PROG.l = 1; }); await t.press(btn); await t.press('#duo [data-i="0"]'); };      // somebody who has had the lesson
@@ -9,6 +10,11 @@ const end = async t => { await t.eval(() => { __cc.G.left = .05; }); await t.nee
 const battle = async (t, mode) => { await skater(t, '#gBattle'); await t.press(`#oM [data-v=${mode}]`); await t.press('#oN [data-v="1"]'); await t.press('#lvGo'); await card(t); await t.needs(() => __cc.G.count <= 0, 6000, 'the countdown never ended'); await t.run(200); };
 // everybody ready, in one room, without computer skaters
 const PLAY = () => __cc.G.mode === 'battle' && __cc.G.count <= 0;
+const LESSON = 'a new player is taught to steer, jump, flip, grab and grind, once, and is then let go to the spots', GRIND = 'grind next to a rail and you ride it for more points the longer you stay on, nowhere else', BEST = 'the best combo is kept for the spot, and a battle changes neither that nor the best score and the goals', DUEL = 'online, a trick duel: what one lands the other has to copy, and who does not gets the letter in both windows';
+const ROOM = {
+  join: async (t, room) => { await skater(t, '#gOnline'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#onGo'); await t.needs(() => !document.querySelector('#onLobby').hidden, 12000, 'could not get into the room'); },
+  players: () => (__cc.NET.refs ? 1 + [...__cc.G.others.keys()].filter(k => __cc.NET.live(k)).length : 0),
+};
 
 export default {
   ready: () => window.__cc && !document.querySelector('#title').hidden,
@@ -75,10 +81,37 @@ export default {
       await set({ g: { school: [0, 1, 2] }, b: { school: 'x' }, c: { school: 900 }, l: 1 }); await t.load(true); t.same(await is(), [[0, 1, 2], {}, { school: 900 }, 1], 'a word for a best score');
       await set({ g: { school: [0, 1, 2] }, b: { school: 4321 }, c: { school: 900 }, l: 1 }); await t.load(true); t.same(await is(), [[0, 1, 2], { school: 4321 }, { school: 900 }, 1], 'a good save');
     },
+    [LESSON]: async t => {
+      const done = () => t.eval(() => [...document.querySelectorAll('#tip u')].map(u => +(u.className === 'd')).join('')), next = async (want, what) => t.need(await t.until(n => document.querySelectorAll('#tip u.d').length === n, 5000, want), `${what} is not ticked off after doing it: ` + await done());
+      await t.press('#gPlay'); await t.press('#duo [data-i="0"]'); await t.needs(() => __cc.G.mode === 'lesson', 3000, 'a new player does not get the lesson first'); await t.key(' ', 60); await t.run(2500); t.same(await done(), '00000', 'ticked off after a jump, when it asks you to steer'); await t.key('ArrowRight', 900); await next(1, 'steering');
+      await t.key(' ', 60); await next(2, 'the jump'); await t.key('j', 60); await next(3, 'the flip'); await t.key('k', 350); await next(4, 'the grab'); await t.page.keyboard.down('l'); t.need(await t.until(() => !document.querySelector('#learnt').hidden, 9000), 'the lesson does not end with the grind'); await t.page.keyboard.up('l');
+      await t.press('#lnGo'); t.same([await t.seen('#levels'), await t.seen('#learnt')], [true, false], 'the spots, and the end of the lesson, after going on'); await t.load(true); await t.press('#gPlay'); await t.press('#duo [data-i="0"]'); await t.run(500); t.same([await t.seen('#levels'), await t.eval(() => __cc.G.mode)], [true, 'menu'], 'the spots, and what is on, when the game is opened again');
+    },
+    [GRIND]: async t => {
+      // rolling along beside the longest level rail of the spot, or in the open at its start
+      await run(t, '#lvFree'); const beside = () => t.eval(() => { const r = __cc.G.B.w.rails.filter(r => r.kind === 'metal' && r.box[4] === r.box[5]).sort((a, b) => b.len - a.len)[0], p = r.pts[0], q = r.pts[r.pts.length - 1], x = (q[0] - p[0]) / r.len, z = (q[2] - p[2]) / r.len; __cc.G.s.place(p[0] + x + z * 0.9, 0, p[2] + z - x * 0.9, Math.atan2(x, z)); __cc.G.s.v = [6 * x, 0, 6 * z]; }), open = () => t.eval(() => { const s = __cc.G.B.spawn; __cc.G.s.place(s.x, s.y, s.z, s.h); }), is = () => t.eval(() => { const s = __cc.G.s; return [s.st, s.combo ? Math.round(s.combo.base) : 0]; });
+      await open(); await t.key('l', 500); t.same(await is(), ['ground', 0], 'where you are, and the combo, after the grind key with no rail near'); await beside(); await t.page.keyboard.down('l'); await t.needs(() => __cc.G.s.st === 'grind', 1500, 'the grind key beside a rail does not put you on it'); await t.page.keyboard.up('l');
+      const from = await t.eval(() => __cc.G.s.p.slice()), a = await is(); await t.run(300); const b = await is(); await t.run(300); const c = await is(), far = await t.eval(p => Math.hypot(__cc.G.s.p[0] - p[0], __cc.G.s.p[2] - p[2]), from); t.same([a[0], b[0], c[0]], ['grind', 'grind', 'grind'], 'still on the rail in the first 0.6 seconds'); t.check(a[1] > 0 && b[1] > a[1] + 20 && c[1] > b[1] + 20, `the points on the rail, every 0.3 seconds: ${a[1]}, ${b[1]}, ${c[1]}`); t.check(far > 3, `it took you ${far.toFixed(1)} m along the rail in 0.6 seconds`);
+      await t.key(' ', 60); await t.needs(() => __cc.G.s.st === 'ground' && !__cc.G.s.combo, 5000, 'the jump off the rail never came down'); const n = await t.eval(() => __cc.G.s.score); t.check(n >= c[1], `a grind with ${c[1]} points scored ${n} after landing`);
+    },
+    [BEST]: { spec: { flags: { 'skate:prog': JSON.stringify({ g: { school: [4] }, b: { school: 700 }, c: {}, l: 1 }) } }, test: async t => {
+      // a flip with so many points more in the combo; then what is kept of the spot: best combo, best score, goals
+      const big = async n => { const was = await t.eval(() => __cc.G.s.score); await t.key('j', 60); await t.needs(() => __cc.G.s.st === 'air' && __cc.G.s.combo, 2000, 'no flip'); await t.eval(n => { __cc.G.s.combo.base += n; }, n); await t.needs(() => !__cc.G.s.combo && __cc.G.s.st === 'ground', 4000, 'the flip never came down'); return await t.eval(() => __cc.G.s.score) - was; }, kept = () => t.eval(() => { const P = JSON.parse(localStorage['skate:prog']); return [P.c.school || 0, P.b.school, P.g.school]; });
+      await run(t, '#lvFree'); const one = await big(3000); t.check(one >= 3000, 'a landed combo of 3,000 scored ' + one); await big(1000); t.same(await kept(), [one, 700, [4]], 'best combo, best score and goals after a combo and a smaller one in free skate'); await t.key('Escape'); await t.press('#pQuit');
+      await battle(t, 'score'); t.check(await big(50000) >= 50000, 'the combo in the battle did not score'); await end(t); t.same(await kept(), [one, 700, [4]], 'the same after a far bigger one in a battle'); await t.load(true); const list = async () => { await t.press('#gPlay'); await t.press('#duo [data-i="0"]'); return +/Best combo: ([\d,]+)/.exec(await t.text('#lvBest'))[1].replace(/,/g, ''); }; t.same(await list(), one, 'the best combo in the list of spots, the game opened again');
+      await t.press('#lvGo'); await card(t); await t.run(300); const two = await big(20000); t.same((await kept())[0], two, 'the best combo after a bigger one in a run'); await t.load(true); t.same(await list(), two, 'that one in the list, the game opened again');
+    } },
+    [DUEL]: { spec: { online: { ...ROOM, then: async (a, b, both) => {
+      await a.press('#hM [data-v="slam"]'); await a.press('#hF [data-v="0"]'); await a.press('#onStart'); a.need(await both(12000, async () => await a.eval(PLAY) && await b.eval(PLAY)), 'the host started and there is no duel in both windows'); const other = t => (t === a ? b : a);
+      const turn = (t, ph) => t.eval(([ph, id]) => { const d = __cc.G.duel && __cc.G.duel.d; return !!d && d.ph === ph && d.w === id; }, [ph, who.uid]), wait = async (ph, ms, words) => a.need(await both(ms, async () => await turn(a, ph) && await turn(b, ph)), words), land = async t => { await t.eval(() => { const p = __cc.G.B.spawn; __cc.G.s.place(p.x, p.y, p.z, p.h); }); await both(300); await t.page.keyboard.down('j'); await both(100); await t.page.keyboard.up('j'); }, letters = () => Promise.all([a, b].map(t => t.eval(ids => ids.map(i => __cc.G.duel.d.L[i]), [a.uid, b.uid])));
+      a.need(await both(3000, async () => await a.eval(() => !!__cc.G.duel) && await b.eval(() => !!__cc.G.duel)), 'no turn in one of the windows'); let who = await a.eval(u => __cc.G.duel.d.w === u, a.uid) ? a : b; await wait('set', 3000, 'the two windows do not agree whose turn it is');
+      // the first one's trick is copied: no letters. Then it is the other one's turn, and nobody copies it
+      await land(who); await wait('copy', 6000, 'the first player landed a flip and the other window has nothing to copy'); a.same(await b.eval(() => __cc.G.duel.d.tr), await a.eval(() => __cc.G.duel.d.tr), 'the trick to copy in the two windows'); await land(other(who)); await wait('show', 6000, 'the other player landed the same flip and the round goes on'); a.same(await letters(), [[0, 0], [0, 0]], 'letters in the two windows after a copy');
+      who = other(who); await wait('set', 6000, 'it is not the other player’s turn next'); await land(who); await wait('copy', 6000, 'the second player landed a flip and the first has nothing to copy'); await a.eval(() => { __cc.G.duel.d.end = __cc.NET.now() + 1500; }); await wait('show', 6000, 'the time to copy is up and the round goes on'); const want = who === a ? [0, 1] : [1, 0]; a.same(await letters(), [want, want], 'letters in the two windows after nobody copied it'); await both(400); a.same([await other(who).text('#lb .me span:last-child'), await who.text('#lb .me span:last-child')], ['S', '–'], 'their own letters on the two screens');
+    } } }, test: onlineTest },
   },
   online: {
-    join: async (t, room) => { await skater(t, '#gOnline'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#onGo'); await t.needs(() => !document.querySelector('#onLobby').hidden, 12000, 'could not get into the room'); },
-    players: () => (__cc.NET.refs ? 1 + [...__cc.G.others.keys()].filter(k => __cc.NET.live(k)).length : 0),
+    ...ROOM,
     then: async (a, b, both) => {
       await a.press('#hF [data-v="0"]'); await a.press('#onStart'); a.need(await both(12000, async () => await a.eval(PLAY) && await b.eval(PLAY)), 'the host started and there is no battle in both windows'); await both(1500); const p = await a.eval(() => __cc.G.s.p), q = await b.eval(() => { const o = [...__cc.G.others.values()][0]; return [o.ps.p, o.n]; });
       const d = q[0] ? Math.hypot(p[0] - q[0][0], p[2] - q[0][2]) : 99; a.check(d < 4, `the other window sees you ${d.toFixed(1)} m from where you are`); await a.eval(() => { __cc.G.s.score = 5000; }); a.need(await both(3000, () => b.eval(() => /tester01\s*5,000/.test(document.querySelector('#lb').textContent))), 'your score never reached the other window'); for (const t of [a, b]) await t.eval(() => { __cc.G.left = .05; });
@@ -86,6 +119,17 @@ export default {
     },
   },
   breaks: [
+    { name: 'the lesson never lets you go', file: 'main.js', find: 'if (++l.i < STEPS[l.part].length) enter(); else learnt();', put: 'if (++l.i < STEPS[l.part].length) enter(); else { l.i = 0; enter(); }', test: LESSON },
+    { name: 'the lesson every time', file: 'main.js', find: 'PROG.l = 1; saveProg();', put: 'PROG.l = 1;', test: LESSON },
+    { name: 'the lesson takes any key', file: 'main.js', find: 'if (q && !G.lesson.wait && q.ev && q.ev(e)) stepDone();', put: 'if (q && !G.lesson.wait) stepDone();', test: LESSON },
+    { name: 'the grind key puts you on nothing', file: 'core.js', find: 'if (b.grind < late) this.seek = 1.1;', put: 'if (b.grind < late) this.seek = 0;', test: GRIND },
+    { name: 'a long grind is worth no more', file: 'core.js', find: 'this.addPts(this.ge, DT * 190 * (1 + this.rv / 14) * (this.ge.k === \'sig\' ? 2.5 : 1));', put: '', test: GRIND },
+    { name: 'the best combo is not kept', file: 'main.js', find: '{ PROG.c[G.L.id] = e.total; saveProg(); }', put: '{ }', test: BEST },
+    { name: 'any combo is the best', file: 'main.js', find: "e.total > (PROG.c[G.L.id] || 0) && G.mode !== 'battle'", put: "G.mode !== 'battle'", test: BEST },
+    { name: 'a battle counts as the best combo', file: 'main.js', find: "e.total > (PROG.c[G.L.id] || 0) && G.mode !== 'battle'", put: 'e.total > (PROG.c[G.L.id] || 0)', test: BEST },
+    { name: 'a battle ticks off goals', file: 'main.js', find: "if (G.mode !== 'run' && G.mode !== 'free') return; const done", put: 'const done', test: BEST },
+    { name: 'a guest’s tricks never reach the host', file: 'main.js', find: 'NET.a = JSON.stringify([m.id, d.r,', put: 'NET.b = JSON.stringify([m.id, d.r,', test: DUEL },
+    { name: 'the duel stays in the host’s window', file: 'main.js', find: 'if (s && G.duel) o.d = JSON.stringify([G.match.id, G.duel.d]);', put: '', test: DUEL },
     { name: 'the duel clock runs behind the pause', file: 'main.js', find: 'q.d.end += Math.max(', put: 'q.d.end += 0 * Math.max(', test: 'a pause stops the clock of a trick duel' },
     { name: 'a duel turn never runs out', file: 'main.js', find: ' - (live ? dt * 1000 : 0)); q.at = t;', put: '); q.at = t;', test: 'a pause stops the clock of a trick duel' },
     { name: 'landed tricks score nothing', file: 'core.js', find: 'this.score += total;', put: 'this.score += total * 0;', test: 'a flip scores when it lands, and a fall gives nothing' },

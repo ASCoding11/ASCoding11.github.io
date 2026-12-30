@@ -9,6 +9,7 @@ Serve the repo first: `python3 -m http.server 8000` from its root.
 * `bot.js` a test player that walks, fights, rows, sneaks, drives, catches, and skips scenes (`Bot.skip = 0` watches them).
 * `through.js` plays a chapter with it: `MAX=600 node tests/play.js "q=low&ch=1" /tmp/a 640 360 tests/through.js`
   (add `&cp=2` to begin at a save point; several at once is the quick way to play a whole chapter).
+* `mouths.js` the same with every scene watched, and whose mouth moved at each line: no line should say `NOBODY` or `STUCK`.
 * `spanish.js` the same in Spanish, and lists any words on the screen that have none.
 * `hammer.js` the hammer in numbers, in the practice yard. Every line should begin with `ok`.
 * `shut.js` the two houses on the yard: nobody can get in, and an enemy has a way to everywhere the player can stand. `ok` or `BAD`.

@@ -68,10 +68,10 @@ input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink
 .hero p{margin:20px 0 26px;font-size:19px;max-width:36ch}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .fan{position:relative;height:clamp(320px,44vw,520px)}
-.fan>div{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:9/14;margin:-34% 0 0 -22%;border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;font-weight:600;line-height:1.25}
-.fan .b b{font-size:clamp(23px,3.5vw,44px)!important}.fan b{font:400 clamp(30px,4.3vw,54px)/.95 var(--big);display:block}
-.fan .a{background:var(--grn);transform:translate(-60%,5%) rotate(-10deg)}
-.fan .b{padding-left:17%;background:var(--pink);color:var(--ink);transform:translate(61%,8%) rotate(9deg)}
+.fan>div{position:absolute;left:50%;top:50%;width:39%;aspect-ratio:9/14;margin:-30% 0 0 -19.5%;border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;font-weight:600;line-height:1.25}
+.fan .b b{font-size:clamp(23px,3.5vw,44px)!important}.fan b{font:400 clamp(28px,3.7vw,48px)/.95 var(--big);display:block}
+.fan .a{background:var(--grn);transform:translate(-76%,5%) rotate(-9deg)}
+.fan .b{padding-left:14%;background:var(--pink);color:var(--ink);transform:translate(77%,8%) rotate(8deg)}
 .fan .c{background:var(--red);transform:translateY(-3%) rotate(-1deg)}
 .fan svg{width:100%;display:block}
 .steps{background:var(--pap)}
@@ -141,9 +141,10 @@ pre{overflow:auto;max-height:340px;background:#08291f;padding:16px;border-radius
 .dw div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;font:400 22px/1 var(--big)}
 .dw b{width:100%;background:currentColor;opacity:.3;border-radius:12px 12px 0 0;min-height:4px;transform-origin:bottom}.dw .top b{opacity:1}
 /* the course awards and the phases of the year */
+.plan a{color:var(--yel);font-weight:800;display:inline-block;padding:10px 0;text-underline-offset:4px}
 .aw,.ph{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .aw li{display:grid;gap:3px;padding:14px 18px;border-radius:18px;background:var(--ink);color:var(--pap)}
-.aw small{font:800 13px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
+.aw small{font:800 15px/1.2 Figtree,system-ui,sans-serif;color:var(--yel)}
 .aw b{font:400 clamp(22px,2.3vw,30px)/1.08 var(--big);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .aw span,.ph span{font-size:15px;line-height:1.3}
 .ph li{display:grid;grid-template-columns:minmax(3.4em,auto) minmax(0,1fr);gap:3px 14px;align-items:baseline}
@@ -168,7 +169,7 @@ label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:760px){
 .hero .in,.steps ol,.privacy .in{grid-template-columns:minmax(0,1fr)}
-.hero{min-height:0}.fan{height:340px}.fan{height:270px!important}.fan>div{width:40%;max-width:170px;margin:-120px 0 0 -20%;padding:12px;font-size:14px;border-radius:16px}
+.hero{min-height:0}.fan{height:340px}.fan{height:270px!important}.fan>div{width:39%;max-width:170px;margin:-120px 0 0 -19.5%;padding:12px;font-size:14px;border-radius:16px}
 .fan b{font-size:clamp(25px,7.6vw,36px)}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:15px}.facts b{font-size:28px}.s svg.w{max-height:27vh}
 .s>div{grid-template-columns:minmax(0,1fr)}.s svg{max-height:40vh}#card{height:auto;max-height:50vh}
 /* the story on an upright phone: tighter, so a slide fits between the top row and the buttons */
@@ -191,7 +192,7 @@ label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;font-size:13px}.facts div{line-height:1.2}.facts b{font-size:22px}
 label.ck{margin:4px 0}#card{height:auto;max-height:calc(100dvh - 124px)}
 .s .n.g{font-size:38px}.s svg.sm{max-height:calc(100dvh - 124px)}.dw{height:calc(100dvh - 150px)}.dw div{font-size:15px;gap:3px}
-.aw,.ph{gap:6px}.aw li{padding:6px 12px;gap:0;border-radius:12px}.aw small{font-size:11px}.aw b{font-size:17px;-webkit-line-clamp:1}.aw span,.ph span{font-size:12px}.ph li{gap:0 10px}.ph i{font-size:16px}.ph b{font-size:19px}
+.aw.tips b{-webkit-line-clamp:2;line-height:1.15}.aw,.ph{gap:6px}.aw li{padding:6px 12px;gap:0;border-radius:12px}.aw small{font-size:11px}.aw b{font-size:17px;-webkit-line-clamp:1}.aw span,.ph span{font-size:12px}.ph li{gap:0 10px}.ph i{font-size:16px}.ph b{font-size:19px}
 .cks{margin:2px 0;gap:0 12px;font-size:15px}#sharemsg:not(:empty){margin-top:4px;font-size:13px}.s .row{gap:8px}.s .row button{min-height:44px;padding:8px 14px;font-size:15px}
 }
 /* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse */
@@ -463,6 +464,21 @@ function more(o,d,subs,due,gr){
     const used=new Set,years=new Set(ms.map(m=>Math.floor(m.k/12))).size>1;   // more than one year in view: the month says which
     o.phases=ms.map(m=>{const P=PHASES.find(x=>x[1](m)&&!used.has(x[0]))||PHASES.at(-1);used.add(P[0]);return{mon:MON[m.k%12]+(years?' ’'+String(Math.floor(m.k/12)).slice(-2):''),name:P[0],line:plural(m.n,'thing')+', '+P[2](m)}});
   }
+  // what to try next: up to three things to do, the most useful first, each only when the numbers behind it are big enough to mean something
+  const T=o.tips=[],tip=(t,l)=>T.push([t,l]);
+  if(o.missing)tip(o.missing>1?'Ask about '+o.missing+' missing things':'Ask about the missing one','Canvas marks '+(o.missing>1?'them':'it')+' as missing with nothing handed in. Some teachers still give part credit.');
+  const lates=new Map;subs.forEach(s=>{if(s.late)lates.set(s.c,(lates.get(s.c)||0)+1)});
+  const lc=[...lates].sort((a,b)=>b[1]-a[1])[0],tight=rows.filter(x=>x.l!=null&&x.l<12*H).sort((a,b)=>a.l-b.l)[0];
+  if(lc&&lc[1]>=3)tip('Aim a day early in '+d.courses[lc[0]].n,lc[1]+' of your '+o.late+' late things were for it.');
+  else if(tight)tip('Start a night sooner in '+tight.n,tight.l>=0?'You typically handed it in with '+span(tight.l)+' to spare, your tightest course.':'You typically handed it in '+span(-tight.l)+' after the deadline.');
+  // scores: on time either way, so a late penalty can't make the difference
+  const mark=f=>{const a=gr.filter(s=>s.t&&s.d&&!s.late&&f(s.d-s.t));return a.length>=8?a.reduce((x,s)=>x+Math.min(1,s.s/s.p),0)/a.length*100:null};
+  const rush=mark(x=>x>=0&&x<=H),calm=mark(x=>x>=D);
+  if(rush!=null&&calm!=null&&Math.round(calm)-Math.round(rush)>=3)tip('Finish a day ahead when you can','Work you finished a day early averaged '+Math.round(calm)+'%. Final-hour work averaged '+Math.round(rush)+'%.');
+  if(o.dow[o.dowTop]/N>=.22&&N>=20)tip('Get ahead before '+DAYS[o.dowTop],Math.round(o.dow[o.dowTop]/N*100)+'% of everything went in that day. Moving one thing a week would help.');
+  if(o.bed&&eve.filter(x=>x.m>=300).length/N>=.2)tip('Move one night a week earlier',Math.round(eve.filter(x=>x.m>=300).length/N*100)+'% of your work went in after 11 PM.');
+  if(!T.length&&o.med>=D)tip('Keep doing what you’re doing','You typically finish '+span(o.med)+' ahead. Nothing here needs fixing.');
+  T.length=Math.min(T.length,3);
   // the genre: the hour, the kind of work and the habit, said the way a music app would
   const g1=o.peak<5?'Midnight':o.peak<10?'Sunrise':o.peak<16?'Daylight':o.peak<20?'Golden Hour':'After-Dark';
   const g2={'File uploads':'Upload','Quizzes':'Quiz','Typed answers':'Essay','Discussions':'Discussion','Outside tools':'Portal','Links':'Link','Recordings':'Voice Memo'}[o.kinds[0]?.[0]]||'Homework';
@@ -511,6 +527,7 @@ function slides(o){
   if(o.phases.length>1)add('--blue','#fff',`<div><h2>${/^\d+$/.test(o.p)?'Your year had phases':'It came in phases'}</h2><p>Same student, different months.</p></div><ol class="ph">${o.phases.map(m=>`<li><i>${m.mon}</i><b>${m.name}</b><span>${m.line}</span></li>`).join('')}</ol>`);
   if(o.words.length>2&&o.words[0].v>2)add('--pink','--ink',`<div><h2>Your top word</h2><b class="n t pop" style="margin-top:10px;margin-bottom:.24em;overflow-wrap:anywhere">${esc(o.words[0].n)}</b><p>It was in the title of ${o.words[0].v} things you turned in.</p></div><div style="color:var(--blue)">${bars(o.words).replaceAll('<span>','<span style="color:var(--ink)">')}</div>`);
   if(o.best.length)add('--yel','--ink',`<div><h2>Your greatest hits</h2><p>${o.full?`You got full marks ${plural(o.full,'time')}. `:''}Across ${plural(o.graded,'graded assignment')} you earned ${o.avg.toFixed(0)}% of the points${o.pts>0?', '+o.pts.toLocaleString()+' in all':''}.${o.comments?` You also got ${plural(o.comments,'comment')} back.`:''}</p></div><ol class="list">${o.best.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}<small>${esc(r.c)}</small></span><em>${Math.round(r.v)}%</em></li>`).join('')}</ol>`);
+  if(o.tips.length)add('--grn','#fff',`<div><h2>What to try next</h2><p>From your own numbers, not general advice.</p><p class="plan"><a href="../docket/">Plan your week in Docket</a></p></div><ol class="aw tips">${o.tips.map(([t,l])=>`<li><b>${esc(t)}</b><span>${esc(l)}</span></li>`).join('')}</ol>`);
   add('--red','#fff',`<div><h2 style="font-size:clamp(24px,3vw,36px)">If your year were a genre</h2><b class="n g pop" style="color:var(--yel);margin-top:10px">${o.genre[0]}</b><p><b>${o.genre[1]}</b></p><p>Mixed from ${/^(8|11) /.test(hour(o.peak))?'an':'a'} ${hour(o.peak)} peak and ${esc(o.kind)}.</p></div>${DISC}`);
   add('--pink','--ink',`<div><h2 style="font-size:clamp(24px,3vw,36px)">You are</h2><b class="n t pop" style="margin-top:10px">${o.who[0]}</b><p><b>${o.who[1]}</b></p><p>${o.who[2]}</p></div><svg viewBox="0 0 320 320" aria-hidden="true"><g class="spin">${burst('#ffc52e')}</g>${ICON[o.type]}</svg>`);
   add('--blue','#fff',`<div><h2>That's a wrap</h2><div class="cks" role="group" aria-label="What the picture shows"><span>Show my</span>${o.name?'<label class="ck" for="ckname"><input type="checkbox" id="ckname" checked>name</label>':''}<label class="ck" for="ckcourses"><input type="checkbox" id="ckcourses" checked>courses</label>${o.avg!=null?'<label class="ck" for="grade"><input type="checkbox" id="grade">average</label>':''}</div><div class="row"><button id="share" style="background:var(--yel);color:var(--ink)" hidden>Share</button><button id="save" style="background:var(--yel);color:var(--ink)">Save the picture</button><button id="link" class="alt">Copy the link</button><button id="again" class="alt">Start over</button></div><p id="sharemsg" class="msg" role="status"></p></div><img id="card" alt="">`);
