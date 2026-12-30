@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Jarvis: harder to fool with a single word": "Jarvis: más difícil de engañar con una sola palabra",
+    "Jarvis": "Jarvis",
+    "After \"Test me\", Jarvis is stricter about single words like \"undo\". If it isn't sure it's you, it asks for a whole sentence.": "Después de «Test me», Jarvis es más estricto con palabras sueltas como «undo». Si no está seguro de que eres tú, te pide una frase completa.",
     "Jarvis: test how well it knows your voice": "Jarvis: comprueba lo bien que reconoce tu voz",
     "Jarvis": "Jarvis",
     "Choose \"Test me\" and say 20 short things, and Jarvis sets itself to your voice, so someone who sounds like you has a harder time getting past.": "Elige «Test me» y di 20 frases cortas, y Jarvis se ajusta a tu voz, así que a alguien que suena como tú le cuesta más pasar.",

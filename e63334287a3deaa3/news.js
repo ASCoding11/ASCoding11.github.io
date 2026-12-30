@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.254.2', title: 'Jarvis: harder to fool with a single word', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'After "Test me", Jarvis is stricter about single words like "undo". If it isn\'t sure it\'s you, it asks for a whole sentence.']},
     {date: '2026-12-30', version: '2.254.1', title: 'Jarvis: test how well it knows your voice', kind: 'fix',
      tags: ['Jarvis'], items: [
       'Choose "Test me" and say 20 short things, and Jarvis sets itself to your voice, so someone who sounds like you has a harder time getting past.',
