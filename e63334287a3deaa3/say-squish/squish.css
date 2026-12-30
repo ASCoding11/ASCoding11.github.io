@@ -70,10 +70,10 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-l
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ex figure{margin:0;background:#fffdf7;padding:6px 6px 4px;border:3px solid var(--ink);border-radius:10px}.ex figure:first-child{transform:rotate(-2deg)}.ex figure+figure{transform:rotate(1.6deg)}.ex canvas{display:block;width:100%;height:auto;border-radius:4px}figcaption{font:400 20px/1 var(--d);text-align:center;padding:6px 0 3px}.yes{color:#24733f}.no{color:var(--goD)}.no::before{content:'✕ '}.yes::before{content:'✓ '}
 /* the rounds of a show, on every card: the one that's next is lit, the ones that are over are ticked */
 .row5{list-style:none;margin:0;padding:0;display:flex;gap:6px}.row5 li{flex:1 1 0;min-width:0;position:relative;border:3px solid var(--ink);border-radius:10px;background:#fffdf7;padding:3px;opacity:.75}.row5 canvas,:is(#kinds,#pickL) canvas{display:block;width:100%;height:auto;border-radius:5px}.row5 .now{background:var(--star);opacity:1;transform:scale(1.1);z-index:1;margin:0 3px}.row5 .was{opacity:.45}.row5 .was::after{content:'✓';position:absolute;right:-5px;top:-8px;width:22px;height:22px;border-radius:50%;background:#3f9d63;color:#fff;border:2px solid var(--ink);font:400 13px/18px var(--d);text-align:center}
-:is(#kinds,#pickL){display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}:is(#kinds,#pickL) button{position:relative;border:3px solid var(--ink);border-radius:14px;background:#fffdf7;padding:5px 5px 7px;font:400 15px/1.05 var(--d);display:grid;gap:6px;align-content:start;text-align:center}:is(#kinds,#pickL) button:active{transform:translateY(3px)}:is(#kinds,#pickL) .new::after{content:'New';position:absolute;right:-6px;top:-9px;transform:rotate(7deg);background:var(--star);border:2.5px solid var(--ink);border-radius:9px;font:400 13px/1 var(--d);padding:3px 7px 4px}
+:is(#kinds,#pickL){display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}:is(#kinds,#pickL) button{position:relative;border:3px solid var(--ink);border-radius:14px;background:#fffdf7;padding:5px 5px 7px;font:400 15px/1.05 var(--d);display:grid;gap:6px;align-content:start;text-align:center;min-width:0;overflow-wrap:anywhere}:is(#kinds,#pickL) i{display:inline-block;font-style:normal}:is(#kinds,#pickL) button:active{transform:translateY(3px)}:is(#kinds,#pickL) .new::after{content:'New';position:absolute;right:-6px;top:-9px;transform:rotate(7deg);background:var(--star);border:2.5px solid var(--ink);border-radius:9px;font:400 13px/1 var(--d);padding:3px 7px 4px}
 #optK small{display:block;font:400 14px/1.2 var(--b,inherit);margin-top:3px}.pickb{border:3px solid var(--ink);border-radius:14px;background:var(--paper2);min-width:92px;min-height:50px;font:400 17px/1 var(--d);padding:0 14px}#pick{display:flex;flex-direction:column;gap:10px;min-height:0}#pick[hidden]{display:none}#pick h3,#pick p{margin:0}#lobby.picking :is(.inv,#set,#start,#lobMsg){display:none}#lobby.picking .sheet{width:min(100%,690px)}
 #pickL{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));max-height:min(56vh,460px);overflow-y:auto;padding:12px 10px 8px 4px;margin:0 -6px 0 0}
-#pickL button{font-size:14px}#pickL button[data-n]{background:var(--star)}#pickL button[data-n]::before{content:attr(data-n);position:absolute;left:-5px;top:-9px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:400 17px/28px var(--d);z-index:1}#pickL .new[data-n]::after{display:none}#pickL.full button:not([data-n]){opacity:.45}
+#pickL button{font-size:14px;padding:5px 3px 7px}#pickL button[data-n]{background:var(--star)}#pickL button[data-n]::before{content:attr(data-n);position:absolute;left:-5px;top:-9px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:400 17px/28px var(--d);z-index:1}#pickL .new[data-n]::after{display:none}#pickL.full button:not([data-n]){opacity:.45}
 .tip{font-size:19px;color:var(--ink2);line-height:1.15}.aims{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:20px;line-height:1.1}.aims li{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center}.aims i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);background:var(--paper2)}.aims .on i{background:#3f9d63}
 #mkL,#endL{list-style:none;margin:0;padding:0;display:grid;gap:5px}#mkL li,#endL li{display:grid;grid-template-columns:26px 44px 1fr auto;align-items:center;gap:8px;background:#fffdf7;border:3px solid var(--ink);border-radius:14px;padding:0 12px 0 8px;min-height:44px;font-size:21px;line-height:1}#mkL .me,#endL .me{background:var(--star)}#mkL canvas,#endL canvas{width:44px;height:38px;align-self:end}#mkL b,#endL b{font:400 19px/1 var(--d);font-variant-numeric:tabular-nums}#mkL span,#endL span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mkL li{animation:tick2 .3s backwards}@keyframes tick2{from{transform:translateX(-30px);opacity:0}}
@@ -85,22 +85,47 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-l
 .heart svg{width:28px;height:28px;flex:none;fill:#fff;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}.heart[aria-pressed=true] svg{fill:var(--go)}.heart canvas,#album .heart canvas{width:30px;height:26px;border-radius:0;margin-left:-13px}.heart svg+canvas,#album .heart svg+canvas{margin-left:-2px}.heart.hit svg{animation:hit .4s cubic-bezier(.2,1.5,.4,1)}
 #album figure.night{outline:5px solid var(--star);outline-offset:0}#album figure.night::before{content:attr(data-r);position:absolute;left:-6px;top:-17px;background:var(--star);border:3px solid var(--ink);border-radius:8px;padding:5px 11px 6px;font:400 17px/1 var(--d);transform:rotate(-3deg)}
 #night{display:block;width:100%;min-height:44px;margin:-4px 0 8px;padding:6px 4px;background:none;border:0;color:var(--ink);font:400 20px/1.15 var(--h);text-align:center}#night.on{background:var(--star);border:3px solid var(--ink);border-radius:14px;cursor:pointer}
+/* the ending on a phone is one column: the prizes come after who came where, although they sit with the picture in the page */
+#endA{display:contents}#prizes{order:1}#again,#end .two,#end h3,#night,#album{order:2}
 @media (min-width:700px) and (min-height:560px){#album{grid-template-columns:1fr 1fr}}
-/* "On your own" and the ending on a computer: across the window instead of one long phone column. On the ending the picture and
-   who came where stand side by side, and the prizes and the album run across the whole sheet underneath */
+/* "On your own" and the ending on a computer: across the window instead of one long phone column. On the ending the picture
+   with the prizes under it and who came where stand side by side, and the album runs across the whole sheet underneath */
 @media (min-width:900px) and (min-height:521px){
   #solo .sheet,#end .sheet{width:min(100%,1120px);padding:20px 24px}
   #kinds{grid-template-columns:repeat(7,1fr)}
   #jobs{grid-template-columns:repeat(3,1fr)}
   #end .sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;gap:0 24px;align-items:start}
   #endT,#end h3,#night,#album{grid-column:1/-1}
-  #podium{grid-column:1;grid-row:2/8}#prizes{grid-column:1/-1;grid-template-columns:repeat(4,1fr);margin-top:16px}
+  #endA{grid-column:1;grid-row:2/8;display:flex;flex-direction:column;gap:12px}#prizes div:last-child:nth-child(odd){grid-column:1/-1}
   #endAims,#endL,#endDares,#again,#end .two{grid-column:2}
   #endAims{grid-row:2}#endL{grid-row:3}#endDares{grid-row:4}#again{grid-row:5}#end .two{grid-row:6}
   #endT{margin-bottom:12px}#endL,#endDares{margin-bottom:12px}#end .two{margin-top:10px}#end h3{margin-top:20px}#night{margin:8px 0 14px}
-  #album{grid-template-columns:repeat(4,1fr)}
+  #album{display:flex;flex-wrap:wrap;justify-content:center}#album figure{width:calc((100% - 36px)/3)}
+  :is(#kinds,#pickL) canvas{aspect-ratio:4/3;object-fit:cover}
 }
 @media (min-width:1600px) and (min-height:880px){#solo .sheet,#end .sheet{zoom:1.2}}
+/* the start, the lobby and the scores on a computer: wide and low along the bottom, so the people waiting above them have the window.
+   size() in game.js gives them whatever the sheet leaves, and reads its height, so big screens get bigger sizes here and never zoom */
+@media (min-width:900px) and (min-height:521px){
+  .page.low .sheet,#marks .sheet{padding:18px 22px}#marks{align-items:end}
+  #menu .sheet{width:min(100%,1060px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.6fr) minmax(0,1fr);gap:12px 22px;align-items:center}
+  #menu .two{grid-template-columns:1fr;gap:8px}#goFriends{min-height:104px;font-size:32px}#codeRow{grid-column:2/-1}#menu .msg{grid-column:1/-1}
+  #lobby .sheet{width:min(100%,960px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;align-content:center}
+  #lobby .inv{grid-row:1/4;grid-template-columns:232px minmax(0,1fr);gap:18px}#lobby .inv canvas{width:232px;height:232px}#set,#start,#lobMsg{grid-column:2}
+  #lobby .sheet:has(.big){width:min(100%,1120px);grid-template-columns:auto minmax(0,1fr)}#lobby .inv.big{grid-template-columns:auto 190px}#lobby .inv.big canvas{width:min(46vh,30vw,440px);height:auto}
+  #lobby.picking .sheet{display:flex;width:min(100%,1240px)}#pickL{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  #marks .sheet{width:min(100%,860px)}#mkL{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr);gap:6px 14px;grid-template-rows:repeat(2,auto)}
+  #mkL:has(>:nth-child(5)){grid-template-rows:repeat(3,auto)}#mkL:has(>:nth-child(7)){grid-template-rows:repeat(4,auto)}
+}
+@media (min-width:900px) and (min-height:521px) and (max-height:780px){h1 em{display:inline}}
+@media (min-width:1600px) and (min-height:880px){
+  h1{font-size:104px;-webkit-text-stroke-width:13px}#mkN{font-size:28px}#lobMsg,#pickP{font-size:22px}.page.low .sheet,#marks .sheet{padding:24px 28px}
+  #menu .sheet{width:1300px}#menu .who{grid-template-columns:56px 124px 56px 1fr;gap:12px}#menu .who canvas{width:124px;height:124px}#menu .arrow{width:56px;height:72px}.nm span{font-size:21px}#name,#code{min-height:62px;font-size:27px}
+  #goFriends{min-height:126px;font-size:40px}#menu .alt,#lobby .alt{min-height:62px;font-size:21px}
+  #lobby .sheet{width:1180px}#lobby .inv{grid-template-columns:280px minmax(0,1fr)}#lobby .inv canvas{width:280px;height:280px}.inv small,.opt{font-size:24px}.seg button,.pickb{min-height:56px;min-width:58px;font-size:21px}#start{min-height:76px;font-size:32px}
+  #lobby .sheet:has(.big){width:1360px}#lobby.picking .sheet{width:1560px}#pickL{grid-template-columns:repeat(auto-fill,minmax(134px,1fr));max-height:56vh}#pickL button{font-size:18px}
+  #marks .sheet{width:1080px}#mkL li{min-height:56px;font-size:26px;grid-template-columns:32px 56px 1fr auto}#mkL canvas{width:56px;height:48px}#mkL b{font-size:24px}
+}
 /* the round card on a computer: the words on the left and big Yes and No pictures on the right, so it can be read across a room and still fits a low window */
 @media (min-width:900px) and (min-height:521px){
   #intro .sheet{width:min(100%,980px);padding:22px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-rows:auto 1fr repeat(7,auto) 1fr auto;gap:0 22px}
