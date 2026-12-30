@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "A sleeker look for the study apps": "Un aspecto más elegante para las apps de estudio",
+    "Docket, Prompted, Boxed and Hype Cycle Exchange have a new dark look, with bigger headings and calmer panels.": "Docket, Prompted, Boxed y Hype Cycle Exchange estrenan un aspecto oscuro, con títulos más grandes y paneles más tranquilos.",
+    "Handwriting Typewriter is now a clean desk with your page in the middle, and it has a proper dark mode.": "Handwriting Typewriter ahora es un escritorio limpio con tu página en el centro, y tiene un modo oscuro de verdad.",
     "Boostball: the 3-2-1 countdown no longer hides behind the tip on phones": "Boostball: la cuenta atrás 3-2-1 ya no queda detrás del consejo en el móvil",
     "Boostball": "Boostball",
     "On a phone, the first kickoff's countdown and the controls tip now each have their own space.": "En el móvil, la cuenta atrás del primer saque y el consejo de controles tienen ahora cada uno su sitio.",

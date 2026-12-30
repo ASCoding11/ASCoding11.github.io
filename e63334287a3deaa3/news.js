@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.253.3', title: 'A sleeker look for the study apps', kind: 'fix',
+     items: [
+      'Docket, Prompted, Boxed and Hype Cycle Exchange have a new dark look, with bigger headings and calmer panels.',
+      'Handwriting Typewriter is now a clean desk with your page in the middle, and it has a proper dark mode.']},
     {date: '2026-12-30', version: '2.253.2', title: 'Boostball: the 3-2-1 countdown no longer hides behind the tip on phones', kind: 'fix',
      tags: ['Boostball'], items: [
       'On a phone, the first kickoff\'s countdown and the controls tip now each have their own space.',
