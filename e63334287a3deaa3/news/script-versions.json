@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Games start right after an update",
+  "items": [
+    "Over 100 games no longer get stuck on loading because your browser kept an old piece of them.",
+    "Games you open straight from their link are now saved for playing without internet too. Big ones may need a second visit."
+  ],
+  "es": {
+    "Games start right after an update": "Los juegos arrancan justo después de una actualización",
+    "Over 100 games no longer get stuck on loading because your browser kept an old piece of them.": "Más de 100 juegos ya no se atascan al cargar porque tu navegador guardaba una parte antigua.",
+    "Games you open straight from their link are now saved for playing without internet too. Big ones may need a second visit.": "Los juegos que abres directamente desde su enlace ahora también se guardan para jugar sin internet. Los más grandes pueden necesitar una segunda visita."
+  }
+}
