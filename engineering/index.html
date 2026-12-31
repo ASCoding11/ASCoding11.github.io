@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Engineering Projects by ASCoding</title>
-<meta name="description" content="Engineering projects by ASCoding: a flying car, a radar satellite, a floor mat that turns footsteps into electricity, a rover and a game controller.">
-<link rel="canonical" href="https://ascoding11.github.io/engineering/">
+<meta name="description" content="Engineering projects by ASCoding: a flying car, a radar satellite, a floor mat that turns footsteps into electricity, a rover, a game controller and a 3D workbench you talk to.">
+<link rel="canonical" href="https://ascoding11.com/engineering/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
 <meta property="og:title" content="Engineering Projects by ASCoding">
-<meta property="og:description" content="Engineering projects by ASCoding: a flying car, a radar satellite, a floor mat that turns footsteps into electricity, a rover and a game controller.">
-<meta property="og:url" content="https://ascoding11.github.io/engineering/">
+<meta property="og:description" content="Engineering projects by ASCoding: a flying car, a radar satellite, a floor mat that turns footsteps into electricity, a rover, a game controller and a 3D workbench you talk to.">
+<meta property="og:url" content="https://ascoding11.com/engineering/">
 <meta property="og:image" content="https://ascoding11.github.io/joukowsky-dynamics/preview.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1200">
@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<link rel="stylesheet" href="../site.css?v=20261229r">
-<link rel="stylesheet" href="../pages.css?v=20261229r"> <!-- the home page's look, black like it (see README) -->
+<link rel="stylesheet" href="../site.css?v=20261231a">
+<link rel="stylesheet" href="../pages.css?v=20261231a"> <!-- the home page's look, black like it (see README) -->
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened pages and games for no-internet play (see README) -->
 <meta name="theme-color" content="#0A0808">
@@ -44,7 +44,7 @@
       <h1>Engineering Projects</h1>
     </div>
     <div class="lead">
-      <p class="intro">Vehicles and machines I design end to end: the concept, the CAD for every part, and the physics that says whether it works. Most open as an interactive workbench in the browser; the newest is a build plan you can follow.</p>
+      <p class="intro">Vehicles and machines I design end to end: the concept, the CAD for every part, and the physics that says whether it works. Most open as an interactive workbench in the browser; one is a build plan you can follow, and the newest is a workbench of its own.</p>
     </div>
   </header>
 
@@ -53,8 +53,34 @@
   <section aria-label="All engineering projects">
     <div class="stack">
     <article class="project">
+      <a class="shot" href="../jarvis/" aria-label="Open Jarvis">
+        <img fetchpriority="high" src="../jarvis/preview.jpg" srcset="../jarvis/preview-1280.webp 1280w, ../jarvis/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="An orange robot arm taken apart in mid-air above a blue blueprint grid, every part labelled, from the base and its bolts up to the gripper’s fingers. A parts list with weights runs down the right, and a glowing dial sits at the bottom left." width="1920" height="1200">
+      </a>
+      <div class="body">
+        <h2>Jarvis</h2>
+        <p>A 3D engineering workbench you talk to. Say “build me a robot arm” and its parts appear on a blueprint. Say “blow it up” and it comes apart, or “zoom in on the gripper” and the camera goes there. It can learn your voice, so most other people in the room can’t set it off.</p>
+        <ul class="tags" aria-label="Built with">
+          <li>Three.js</li><li>Solid modelling</li><li>Voice recognition</li><li>Neural networks in the browser</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="../jarvis/">Open the workbench</a>
+        </div>
+        <p class="note">Talking needs Chrome on a computer; typing works anywhere. In Chrome, Google turns what you say into words.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Hands free:</b> explode, zoom, spin, X-ray, cut in half, measure, recolour and undo, all by voice, or by typing</li>
+            <li>Ready-made machines to take apart, single parts made to size (“a brass gear with 40 teeth”), and anything else by way of Claude: Jarvis writes the question, you paste back the answer</li>
+            <li>Knows your voice after 12 short lines. In tests on recordings of about 250 people, it refused at least 99 in 100 commands from most other voices. Someone who sounds a lot like you can still get through now and then, and when it isn’t sure, it asks you to say it again</li>
+            <li>The voice check runs inside your browser, and your voiceprint never leaves it</li>
+            <li>Real solids, not pictures: every model can be saved as an STL file for 3D printing</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="project">
       <a class="shot whole" href="../daedalus/" aria-label="Open Project Daedalus">
-        <img fetchpriority="high" src="../daedalus/preview.jpg" srcset="../daedalus/preview-1280.webp 1280w, ../daedalus/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Blueprint drawing of a compact game controller seen from the front: one stick on the left, four round buttons in a diamond on the right, Select, Start and Home in the middle, and two shoulder buttons each side of a USB-C socket on the top edge." width="1920" height="1200">
+        <img loading="lazy" src="../daedalus/preview.jpg" srcset="../daedalus/preview-1280.webp 1280w, ../daedalus/preview-1920.webp 1920w" sizes="(max-width:900px) max(calc(100vw - 32px), 384px), 1200px" alt="Blueprint drawing of a compact game controller seen from the front: one stick on the left, four round buttons in a diamond on the right, Select, Start and Home in the middle, and two shoulder buttons each side of a USB-C socket on the top edge." width="1920" height="1200">
       </a>
       <div class="body">
         <h2>Project Daedalus</h2>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script>
@@ -246,6 +247,7 @@ body.touch #feed div:nth-child(n+4){display:none}
   #tCam{right:max(121px,env(safe-area-inset-right));bottom:max(112px,env(safe-area-inset-bottom))}
   body.touch #feed{max-width:calc(100vw - 136px)}   /* up to the dial */
 }
+html[lang=es] #tDrift{font-size:10px;letter-spacing:0}   /* DERRAPE is longer than its button at 11px */
 @media (max-width:350px){#tDrift{right:108px}}   /* clear of the stick on the narrowest */
 body.free #scorebar .sc{display:none}
 @media (max-width:640px){#scorebar .sc{font-size:26px;min-width:48px}#clock{font-size:22px;min-width:82px;padding-top:4px}#tnames{top:calc(max(10px,env(safe-area-inset-top)) + 36px)}}
@@ -303,6 +305,12 @@ body.touch .sb-b button{padding:8px 14px}
   .split.solo2{gap:8px}.solo2 .btn{font-size:13.5px;padding:12px 9px}
   body.touch #hint{top:calc(max(10px,env(safe-area-inset-top)) + 168px)} /* under the boost gauge, not beside it: there is no room */
 }
+@media (max-width:640px) and (min-height:421px){   /* a phone upright: while the controls tip is up, 3-2-1-GO! goes above it, between the score and the tip, not behind it */
+  body.touch #hud.tip #banner{top:calc(max(10px,env(safe-area-inset-top)) + 66px)}
+  body.touch #hud.tip #banner b{font-size:54px;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 40px rgba(120,180,255,.5)}
+  body.touch #hud.tip #banner span{margin-top:4px;font-size:14px}
+}
+@media (max-height:480px){body.touch #hud.tip #banner{top:calc(max(10px,env(safe-area-inset-top)) + 136px)}body.touch #hud.tip #banner b{font-size:54px}}   /* a phone sideways: under the tip */
 @media (max-width:500px){
   body.solo.touch #feed{top:max(190px,calc(env(safe-area-inset-top) + 190px))}
   body.touch #waitNote{top:calc(max(10px,env(safe-area-inset-top)) + 280px);width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;white-space:normal;text-align:center}
@@ -4206,7 +4214,7 @@ function addFeed(text,cls){
 }
 function fmtClock(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 let hintT=0;
-function setHint(html,secs){const h=$('hint');h.innerHTML=html;h.style.opacity=1;hintT=secs||6}
+function setHint(html,secs){const h=$('hint');h.innerHTML=html;h.style.opacity=1;hintT=secs||6;$('hud').classList.add('tip')}
 const hudCache={};
 function setT(id,v){if(hudCache[id]!==v){hudCache[id]=v;$(id).textContent=v}}
 const _hp=new V3();
@@ -4236,7 +4244,7 @@ function updateHud(dt,now){
   $('camTag').classList.toggle('on',ballCam);setT('camTag',(ballCam?'BALL CAM · ':'CAR CAM · ')+KB.short('ballcam').toUpperCase());
   if(bannerT>0){bannerT-=dt;if(bannerT<=0)$('banner').style.opacity=0}
   if(flashT>0){flashT-=dt;if(flashT<=0){$('flash').style.transition='opacity .6s';$('flash').style.opacity=0}}
-  if(hintT>0){hintT-=dt;if(hintT<=0)$('hint').style.opacity=0}
+  if(hintT>0){hintT-=dt;if(hintT<=0){$('hint').style.opacity=0;$('hud').classList.remove('tip')}}
   const bd=boardKey||pad.board;$('board').hidden=!bd;if(hudCache.bd!==bd){hudCache.bd=bd;$('hud').classList.toggle('bd',!!bd)}if(bd&&(hudCache.boardT=(hudCache.boardT||0)-dt)<0){hudCache.boardT=.5;renderTeams($('boardTeams'),false)}
   // name tags: the nearest car's first; each keeps clear of the ball and of the tags before it, by moving up a line or, far
   // away, by not being there

@@ -55,7 +55,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'to try the paint studio.': 'para probar el taller de pintura.', 'Public lobby': 'Sala pública', 'Room {r}': 'Sala {r}',
   'Anyone pressing Quick match can join': 'Cualquiera que pulse Partida rápida puede entrar', 'Invite link: {u}': 'Invitación: {u}',
   'You': 'Tú', '{n} (you)': '{n} (tú)', "(you're the host)": '(eres el anfitrión)', '(host picks)': '(elige el anfitrión)',
-  'Starting in {n}…': 'Empieza en {n}…', 'Starts by itself once 2 players are here.': 'Empieza sola cuando haya 2 jugadores.',
+  'Starting in {n}…': 'Empieza en {n}…', 'Starts by itself once 2 players are here. To play bots now, open the menu (Esc), leave and pick Hide or Seek practice.': 'Empieza sola cuando haya 2 jugadores. Para jugar ya con bots, abre el menú (Esc), sal y elige una práctica: esconderse o buscar.',
   'Waiting for at least one more player. Send them the invite link.': 'Falta al menos un jugador. Mándale la invitación.',
   'Press Start when everyone is in.': 'Pulsa Empezar cuando estén todos.', 'Waiting for the host to start.': 'Esperando a que empiece el anfitrión.',
   // ready up and the lobby timer

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Stat Duel</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -73,7 +74,7 @@ function makeRun(rng,len){
   }
   return steps;
 }
-let mode='daily',S=null,busy=false,settle=null;   // settle: what the last call still has to do, while its answer is on the screen
+let mode='daily',S=null,busy=false,settle=null;   // settle: goes on from the answer to the last call, while that is on the screen
 const dayKeyS=()=>SLUG+':day:'+K.day();
 function load(){
   busy=false;
@@ -106,14 +107,13 @@ function call(hl){
   const ok=b===a||(hl==='h'?b>a:b<a);
   S.res.push(ok);
   render(ok);
+  // the call counts at once, so opening the page again can't take it back; only the next pair, or the end, waits
+  if(!ok){S.done=true}
+  else if(mode==='daily'){S.at++;if(S.at>=RUN){S.at=RUN-1;S.done=true}}
+  else{const last=S.steps[S.at];S.steps.push(makeNext(last.b));S.at++}
+  save();if(S.done)end();
   const wait=setTimeout(()=>{settle();render()},ok?1000:1300);
-  settle=()=>{
-    clearTimeout(wait);settle=null;busy=false;
-    if(!ok){S.done=true}
-    else if(mode==='daily'){S.at++;if(S.at>=RUN){S.at=RUN-1;S.done=true}}
-    else{const last=S.steps[S.at];S.steps.push(makeNext(last.b));S.at++}
-    save();if(S.done)end();
-  };
+  settle=()=>{clearTimeout(wait);settle=null;busy=false;if(S.done&&mode==='daily')setTimeout(K.openStats,1400)};
 }
 function makeNext(fromId){
   const a=K.PL[fromId],used=new Set(S.steps.slice(-30).map(x=>x.a)),ss=Object.keys(STATS).filter(s=>has(a,s)),s=ss[Math.floor(Math.random()*ss.length)];
@@ -123,9 +123,17 @@ function makeNext(fromId){
 const score=st=>st.res.filter(Boolean).length;
 function end(){
   const n=score(S);
-  if(mode==='daily'){K.finish({win:n>=PASS,score:n,tries:S.res.length,dist:n,best:B=>{if(n>0)B.max('run',n)}});setTimeout(K.openStats,1400)}
-  else{const u=K.store.get(SLUG+':unl',null)||{played:0,wins:0,streak:0,best:0};u.played++;u.best=Math.max(u.best,n);u.streak=n;K.store.set(SLUG+':unl',u);if(window.BackRoomStats&&n>0)try{BackRoomStats.max('streakbest',n)}catch(e){}}
+  if(mode==='daily'){K.finish({win:n>=PASS,score:n,tries:S.res.length,dist:n,best:B=>{if(n>0)B.max('run',n)}})}
+  else keepStreak(true);
 }
+function keepStreak(over){
+  const n=score(S),u=K.store.get(SLUG+':unl',null)||{played:0,wins:0,streak:0,best:0};
+  if(over){u.played++;u.streak=n}
+  if(over||n>u.best){u.best=Math.max(u.best,n);K.store.set(SLUG+':unl',u)}
+  if(window.BackRoomStats&&n>0)try{BackRoomStats.max('streakbest',n)}catch(e){}
+}
+// a streak left before a miss ends it keeps its best too: Daily run, or the page closed or put away
+function leave(){if(mode==='unl'&&!S.done&&score(S))keepStreak()}
 const sq=st=>st.res.map(r=>r?'✅':'❌').join('');
 function shareText(){
   if(!K.todayDone())return '';const st=K.store.get(dayKeyS(),null)||S;
@@ -138,9 +146,11 @@ function showResult(){
   if(mode==='daily'){$('shareB').onclick=()=>K.share(shareText(),$('shareMsg'));$('statsB').onclick=K.openStats;$('unlB').onclick=()=>setMode('unl')}
   else{$('nextB').onclick=load;$('dailyB').onclick=()=>setMode('daily')}
 }
-function setMode(m){if(settle)settle();   // the call belongs to the run it was made in
+function setMode(m){if(settle)settle();leave();
   mode=m;Array.prototype.forEach.call($('modes').children,b=>b.classList.toggle('on',b.getAttribute('data-m')===m));load();scrollTo(0,0)}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b&&b.getAttribute('data-m')!==mode)setMode(b.getAttribute('data-m'))});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()});
+addEventListener('pagehide',leave);
 load();
 if(navigator.webdriver)window.__game={POOL,STATS,makeRun,get S(){return S},call,setMode,load,shareText};
 })();

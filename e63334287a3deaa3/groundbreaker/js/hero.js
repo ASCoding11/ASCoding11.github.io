@@ -86,7 +86,7 @@
     var TB = AN.pose(), stand = function (T1) { AN.sample(AN.clips.lunge, .02, TB); AN.mix(T1, TB, 1, LEGS); };   // the captured stance under a pose made for the air
     var hitL = actor.layer('hit', { rate: 16, way: {}, pose: function (T1) {
       var a = S.show; if (!a) return; var w = PO[a.a], h = PO[a.b], x = a.t - a.tw; if (x < 0) { AN.copy(T1, w); if (a.legs) stand(T1); return; }
-      GB.Poses.strike(T1, w, h, x / a.ts, x - a.ts, a.past);
+      GB.Poses.strike(T1, w, h, x / a.ts, x - a.ts, a.past, a.arm); if (a.out && x > a.ts) AN.mix(T1, PO[a.out], M.smooth((x - a.ts) / .36));   // `out`: where the blow goes on to, so that nothing holds still
       if (a.legs) stand(T1); if (a.t > a.end - .06 && !a.legs) AN.mix(T1, PO.airGuard, .85 * M.smooth((a.t - a.end + .06) / .22)); } });
     function blow(a, b, tw, ts, hold) { actor.cut(hitL, tw > 5 ? .26 /* held up for a chase: there is time to raise it */ : Math.max(.07, Math.min(.16, tw + (ts || .07)))); S.show = { a: a, b: b, t: 0, tw: tw, ts: ts || .07, end: tw + (ts || .07) + (hold == null ? .2 : hold), past: /hay|end|up/i.test(b) ? .22 : .14, on: true }; hitL.to = 1; hitL.rate = tw > 5 ? 5.5 : tw > .1 ? 12 : 22; }
     // a blow with his feet on the ground. It waits, wound up, while he crosses to whoever it is for
@@ -206,7 +206,7 @@
         if (S.hay >= 0) { S.hay = Math.min(H.hayT * 1.3, S.hay + dt); if (S.hay > H.hayT * .9) { if (Math.random() < dt * 30) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .3, s1: 1.3, col: [1, .95, .9], a: .4, life: .3 }); Cam.shake(dt * .5); } }
       }
       if (hit('aim') && P.can.grab) { var c = B.nearCar(P.cpos, 6.5), e = C.pick(P, 4.5, 1.2, function (f) { return f.stagT > 0 || f.light; }); if (e) grabFoe(e); else if (c) grabCar(c); else { GB.emit('noGrab'); } }
-      if ((hit('clap') || S.clapB > 0) && P.can.clap && P.clapT <= 0) { S.clapB = 0; P.clapT = H.clapCool; S.atk = { kind: 'clap', t: 0, hit: .24, dur: .5 }; blow('clapOpen', 'clapShut', .20, .05, .28); S.show.legs = P.grounded(); A().play('whoosh', { vol: .8, rate: .7 }); if (P.mode === 'fly') setMode('air'); }
+      if ((hit('clap') || S.clapB > 0) && P.can.clap && P.clapT <= 0) { S.clapB = 0; P.clapT = H.clapCool; S.atk = { kind: 'clap', t: 0, hit: .24, dur: .5 }; blow('clapOpen', 'clapShut', .20, .05, .28); S.show.out = 'clapOut'; S.show.arm = .1; /* the hands meet: no further */ S.show.legs = P.grounded(); A().play('whoosh', { vol: .8, rate: .7 }); if (P.mode === 'fly') setMode('air'); }
     }
     var KEY = ['airWindR', 'airHitR', 'airWindL', 'airHitL'];
     function punch() {

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the page loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/rimshot/es.js"></script>
@@ -3967,6 +3968,7 @@ function shootoutMade(e) {
   if (!cur.live) { pop(TX('TOO LATE'), C.rimX - 1.4, C.rimY + 1.2, '#ff8f7a', 0.7, 1.2); return 0; }
   var pts = (e.three ? 3 : 2) * (cur.money ? 2 : 1);
   so.pts += pts; so.made++; if (e.three) so.threes++;
+  if (so.pts > save.sbest) { save.sbest = so.pts; so.nb = true; store(); }   // kept at once, so leaving before the end keeps it too
   if (cur.money) { so.mbm++; sfx('money'); fx('conf', C.rimX - 0.4, C.rimY + 0.3, 30); }
   return pts;
 }
@@ -3990,9 +3992,8 @@ function shootoutTick(dt) {
   }
 }
 function shootoutOver() {
-  var so = G.so, P = G.S.P[0], nb = so.pts > save.sbest && so.pts > 0;
+  var so = G.so, P = G.S.P[0], nb = !!so.nb;
   so.done = true;
-  if (nb) { save.sbest = so.pts; store(); }
   G.mode = 'over'; bodyMode(false, false); touchOff();
   $('over').classList.add('so');
   var t = $('winT'); t.textContent = nb ? TX('New best!') : TX('Shootout'); t.style.color = nb ? 'var(--gold)' : 'var(--good)';

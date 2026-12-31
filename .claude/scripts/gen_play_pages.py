@@ -19,6 +19,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PLAY = os.path.join(ROOT, 'play')
 BR = os.path.join(ROOT, 'e63334287a3deaa3')
 GH = 'https://ascoding11.github.io'
+COM = 'https://ascoding11.com'  # the main address, for the canonical link and og:url (_docs/site/search-engines.md)
 CATS = ['Shooter', 'Racing', 'Obby', 'Party', 'Puzzle', 'Sports', 'Fighting', 'Arcade', 'Horror']   # the Back Room's game types
 
 e = lambda s: html.escape(s, quote=True)
@@ -43,8 +44,8 @@ HEAD = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script>
-<link rel="stylesheet" href="/site.css?v=20261229r">
-<link rel="stylesheet" href="/pages.css?v=20261229r">
+<link rel="stylesheet" href="/site.css?v=20261231a">
+<link rel="stylesheet" href="/pages.css?v=20261231a">
 <meta name="theme-color" content="#0A0808">
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -106,7 +107,7 @@ FIND_CSS = '''.pg-find{margin:8px 0 0}
 .pg-tab{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--panel-2);color:var(--ink-2);font:600 14.5px/1 var(--body,inherit);white-space:nowrap;cursor:pointer}
 @media (hover:hover) and (pointer:fine){.pg-tab:hover{color:var(--ink)}}
 .pg-tab[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
-.pg-tab small{margin-left:7px;font-size:12px;opacity:.7}
+.pg-tab small{margin-left:7px;font-size:12px;opacity:.85}
 .pg-msg{margin:18px 0 0;color:var(--ink-2);font-size:16px}
 .pg-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
 .pg-more p{margin:0;color:var(--ink-2);font-size:15px}
@@ -190,7 +191,7 @@ def main():
     # The hub
     desc = (f'{len(games)} free browser games by ASCoding: shooters, racing, obbies, sports, puzzles and more. Play solo or '
             'online with friends, on a phone or computer.')
-    out = HEAD.format(title='Free Browser Games by ASCoding', desc=e(desc), url=GH + '/play/',
+    out = HEAD.format(title='Free Browser Games by ASCoding', desc=e(desc), url=COM + '/play/',
                       img=f'{GH}/play/img/{games[0]["slug"]}.jpg', cur=' aria-current="page"')
     out = out.replace('</style>', FIND_CSS + '</style>', 1)
     out += '''  <main>
@@ -231,7 +232,7 @@ def main():
         title = f'{g["name"]}: {g["search"]}' if g.get('search') else f'{g["name"]}: play free online | ASCoding Games'
         assert len(title) <= 60, f'title over 60 characters: {title}'
         d = f'{g["name"]} is a free {g["cat"].lower()} game you can play in your browser. {g["tag"]}'
-        out = HEAD.format(title=e(title), desc=e(d), url=f'{GH}/play/{g["slug"]}/', img=f'{GH}/play/img/{g["slug"]}.jpg', cur='')
+        out = HEAD.format(title=e(title), desc=e(d), url=f'{COM}/play/{g["slug"]}/', img=f'{GH}/play/img/{g["slug"]}.jpg', cur='')
         out += f'''  <main>
   <header class="page-head">
     <div class="title">

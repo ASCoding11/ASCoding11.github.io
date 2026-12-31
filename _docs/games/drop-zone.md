@@ -220,13 +220,18 @@ For a thing on the floor (not a chest) the right foot also steps out toward it a
 slope or a ramp, where the thing is below your feet (`u.rdn`, 0 to 1 by how far below), the foot steps down the slope too,
 the knees give (`kneeDip`, `REACH_SINK`; the head comes down with them by about 14 cm at most, still inside what a shot
 counts as your head) and the shoulder and arm draw further (`REACH_MORE`). Up a slope nothing steps. Looks only: you
-don't move, so a far item, or one well down the slope, is still out of the hand's reach.
+don't move, so for a far item, or one well down the slope, the hand stops short and the thing makes up the rest: `reach` keeps
+what was taken (`e.rch.it`) and `drawTaken` draws it coming up to the hand (`TAKE_UP`), then going with the hand to the chest
+and shrinking away (`TAKE_IN` to `TAKE_END`). It is a picture only: the item has already left the ground and is in your slots.
+A gun that goes straight into the hands isn't drawn twice. Beside a wall the gun is already tipped up, so it can't just drop out
+of the way: `gunLower` swings the muzzle down across the body by the left, as far as it was tipped up, and draws it in by the
+barrel's height over the grip so it stays out of the wall; it comes up again after.
 
 **Healing** (drawing only, `healAt`): the chest turns right so the thing being used shows past the body from the camera
 behind. A bandage or medkit is held at chest height with the eyes down on it (the head bone turns about its middle, so it
 stays where a shot counts it) while the right hand works from it to the wound. The Medkit does more (`medWork`, `medHand`):
 first the right hand lifts the lid, which swings up and away on a hinge along the case's far side (the held Medkit is
-two meshes, `MED_GEO`, `medIM`; `u.lid`), and at the end pushes it shut, with the left hand under the case meanwhile;
+two meshes, `MED_GEO`, `medIM`; `u.lid`; the Medkit is held lower and further out than a bandage, so the fist on the lid is below the chin and not in front of the face), and at the end pushes it shut, with the left hand under the case meanwhile;
 then by turns winds a dressing round the left arm and pats a
 pad on the right side, twice each, while the chest breathes and leans to the place, the head turns to it and the hips give.
 The times are the heal's own (6 s) and nothing about the heal itself differs. A Fizz or Jug is drunk with the head back.
@@ -672,6 +677,24 @@ the way it points (`plantFeet`, `u.pl`). The head, chest and gun follow the view
 (`PL_MOST`). Planting starts while still braking and fades into the run in `PL_OUT` seconds, so nothing waits for it. It only
 moves legs: hit boxes, the head, speeds and what is sent are as before. Off with reduced motion, past 70 m, down, crawling,
 kneeling and in the air. `u.tn` is each leg's own twist, which `fitFeet` uses on a slope.
+
+**Bot team-mates and a knocked-down team-mate (December 2026):** in Duos and Trios a bot goes to the nearest team-mate who is
+down, however far off and on whatever floor or height (`sqBotGoal`), and picks them up. A fight it can see and the storm still
+come first. Before, it only noticed one within 45 m and less than 2 m higher or lower, and otherwise went looting while you bled out.
+Measured with the other teams standing still (30 knock-downs, 30 to 120 m and from upstairs): picked up 11 before, 25 now; the rest
+are mostly 90 m and more, where the 29 s of bleeding runs out (measured before the rules below were added). Bot behaviour only:
+nothing new is sent. Online the host runs the bots, so the host's page is the one that has to be up to date.
+- **It keeps track of them:** it sets its route again once they have moved 0.6 m along the ground (it stops 1.2 m from the spot and
+  picks up within 1.9 m) or 1 m in height (knocked down mid-jump or off a ledge).
+- **No way up** (a tower, a roof): after 1.5 s standing under them (`sqUnder`) it goes back to other things for 8 s, then tries
+  again; sooner if they move more than 1.5 m or come down. A bot that cannot get as close as 2.4 m (the edge of a wide roof) is
+  handled by the stuck rule below instead.
+- **The storm:** it takes anyone at least 3 m inside the circle, and in the last 35 s before the storm moves, at least 2 m inside
+  the next one. On its way it may go 1 m nearer both lines than that (`aid` in `botThink`; otherwise a bot keeps 6 m and 4 m in),
+  so a way round a wall does not turn it back.
+- **Two down (Trios):** the nearer one counts each metre of height as two more (`sqDownMate` with `anyY`), and on the way it picks
+  up whichever team-mate is in reach.
+- **Stuck on the way:** `botElse` sends it off to one side for 3 s before it heads for them again.
 
 **Down, picking up and healing (December 2026):** knocked down in Duos or Trios, the knees give, then the body comes down on its hands
 (`u.dk`, .55 s), and getting up is the same backward; the camera goes down and up with it (`camLow`). They crawl on hands and

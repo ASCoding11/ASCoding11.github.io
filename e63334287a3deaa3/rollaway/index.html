@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="es.js"></script>
@@ -1202,7 +1203,7 @@ const topD = () => Math.max(save.bestD, save.od.bestD);
 const ballOpen = b => topD() >= b.at;
 const todayKey = () => { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
 const dailySeed = k => RA.hashStr('overdrop-daily-' + k); // a new name for the new track, so today's course differs from Rollaway's
-const dailyBest = () => save.daily && save.daily.day === todayKey() ? save.daily : { day: todayKey(), best: 0, bestD: 0, g: 2 };
+const dailyBest = (day = todayKey()) => save.daily && save.daily.day === day ? save.daily : { day, best: 0, bestD: 0, g: 2 };
 
 let touchUI = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 const set = Object.assign({ q: 'auto', sens: 1, fx: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), vm: 0.8, vmu: 0.55, vs: 0.85, mute: false, touch: 'drag', tilt: false, mouse: false }, store.get('set', {}));
@@ -1979,12 +1980,13 @@ function steerInput() {
 const clampN = (x, a, b) => x < a ? a : x > b ? b : x;
 
 function newRun(daily, seed) {
-  G.daily = !!daily; G.seed = seed != null ? seed : daily ? dailySeed(todayKey()) : (Math.random() * 4294967296) >>> 0;
+  G.day = todayKey(); // read once: a Daily drop's course and its best belong to the day it began on
+  G.daily = !!daily; G.seed = seed != null ? seed : daily ? dailySeed(G.day) : (Math.random() * 4294967296) >>> 0;
   G.tr = new RA.Track(G.seed); G.tr.ensure(700);
   G.st = RA.newState(G.tr, G.startS); G.prev = RA.copy(G.st); G.score = 0; G.mult = 1; G.multT = 0; G.combo = 0; G.comboT = 0; G.nextMile = 500; G.gemsRun = 0; G.nearRun = 0;
   G.steps = 0; G.snap = null;
   G.over = false; G.deadT = 0; G.passedBest = false; G.unlocked = []; G.fallV = null; G.t0 = performance.now();
-  const b = G.daily ? dailyBest().bestD : save.od.bestD; G.best = b;
+  const b = G.daily ? dailyBest(G.day).bestD : save.od.bestD; G.best = b; G.top = topD(); // the bests as the run began
   O = { x: 0, y: 0, z: 0 }; clearChunks(); updateChunks(G.st.s, true, jobs ? 1 : 0); cam.reset = true; trHist.length = 0; towerCells.clear(); towerKey = ''; SHOCK.t = 9; ball.quaternion.identity(); acc = 0; G.lastGem = -1;
 }
 function startRun(daily, seed) {
@@ -1996,21 +1998,36 @@ function startRun(daily, seed) {
   save.runs++; saveNow();
   if (!save.how) { save.how = 1; saveNow(); }
 }
-function restart() { if (G.mode !== 'run') return; startRun(G.daily, G.daily ? undefined : G.fixedSeed); }
-function toMenu() { G.mode = 'menu'; AU.stopMusic(); $('hud').hidden = true; startDemo(); showOverlay('menu'); renderMenu(); }
+function restart() { if (G.mode !== 'run') return; leaveRun(); startRun(G.daily, G.daily ? undefined : G.fixedSeed); }
+function toMenu() { leaveRun(); G.mode = 'menu'; AU.stopMusic(); $('hud').hidden = true; startDemo(); showOverlay('menu'); renderMenu(); }
 function startDemo() { G.demo = true; newRun(false, (Math.random() * 1e9) >>> 0); G.bot = new RA.Bot(G.tr, { depth: 10, beam: 14 }); }
+// The run's distance and score go into the bests; true when one of them went up. A Daily drop counts for the day it
+// began on, and one begun before midnight never writes over the new day's best. (A later day in the save with no midnight passed is from a clock that was ahead: it goes.)
+function keepBests(d, sc) {
+  let up = false;
+  if (G.daily) { const db = dailyBest(G.day); if ((d > db.bestD || sc > db.best) && !(save.daily && save.daily.day > G.day && todayKey() > G.day)) { db.bestD = Math.max(db.bestD, d); db.best = Math.max(db.best, sc); save.daily = db; up = true; } }
+  else { if (d > save.od.bestD) { save.od.bestD = d; up = true; } if (sc > save.od.best) { save.od.best = sc; up = true; } }
+  if (G.daily && d > save.od.bestD) { save.od.bestD = d; up = true; } // a long daily run still opens balls
+  return up;
+}
+// Leaving a run before it ends (Restart, R, Quit, closing or hiding the page) keeps its bests and nothing else: the
+// shards and the run count for the Leaderboards are only for a run that ended. It may be called again and again.
+function leaveRun() {
+  if (G.mode !== 'run' || G.demo || G.over || !G.st) return;
+  const d = Math.max(0, Math.floor(G.st.s - G.startS)), sc = Math.floor(G.score);
+  if (!keepBests(d, sc)) return; // nothing better: the save is left alone
+  saveNow(); statsHook('max', 'od-distance', d); statsHook('max', 'od-score', sc);
+}
 // end of a run: score, bests, unlocks, the board
 function endRun() {
   if (G.over) return; G.over = true; G.deadT = 0; if (!G.demo) updateHud();
   const d = Math.max(0, Math.floor(G.st.s - G.startS)), sc = Math.floor(G.score); G.runD = d; G.runScore = sc;
   if (G.demo) return;
   AU.play(G.st.cause === 'fall' ? 'fall' : 'crash');
-  const before = topD(); let newBest = false;
-  if (G.daily) { const db = dailyBest(); if (d > db.bestD) { db.bestD = d; newBest = true; } if (sc > db.best) db.best = sc; save.daily = db; }
-  else { if (d > save.od.bestD) { save.od.bestD = d; newBest = true; } if (sc > save.od.best) save.od.best = sc; }
-  if (G.daily && d > save.od.bestD) save.od.bestD = d; // a long daily run still opens balls
+  const newBest = d > G.best; // than when the run began: hiding the page on the way may have saved it already
+  keepBests(d, sc);
   save.gems += G.gemsRun; saveNow();
-  const opened = BALLS.filter(b => b.at > before && b.at <= topD());
+  const opened = BALLS.filter(b => b.at > G.top && b.at <= topD());
   // the Leaderboards: new-track bests under their own names (the old 'distance' and 'score' stay as the classic board)
   statsHook('max', 'od-distance', d); statsHook('max', 'od-score', sc); statsHook('add', 'runs', 1);
   G.newBest = newBest; G.opened = opened;
@@ -2020,7 +2037,7 @@ const CAUSE = { fall: 'Fell off the skyway', post: 'Hit a pylon', drum: 'Flatten
 function showOver() {
   $('oTitle').textContent = TX(G.daily ? 'Daily drop over' : 'Run over'); $('oCause').textContent = TX(CAUSE[G.st.cause] || 'Run over');
   $('oDist').innerHTML = NUM(G.runD) + '<small> m</small>'; $('oScore').textContent = NUM(G.runScore); $('oGems').textContent = NUM(G.gemsRun);
-  $('oBest').textContent = fmtM(G.daily ? dailyBest().bestD : save.od.bestD); $('oNew').hidden = !G.newBest;
+  $('oBest').textContent = fmtM(G.daily ? dailyBest(G.day).bestD : save.od.bestD); $('oNew').hidden = !G.newBest;
   const u = $('oUnlock'); u.hidden = !G.opened.length; if (G.opened.length) { u.textContent = TX('New ball: {n}', { n: G.opened.map(b => b.name).join(', ') }); AU.play('unlock'); }
   $('oKey').textContent = PAD.on ? '' : touchUI ? TX('Tap Again to go straight back in') : TX('Space, Enter or R: again · Esc: title');
   showOverlay('over'); $('again').focus({ preventScroll: true });
@@ -2360,7 +2377,8 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => keys.delete(e.code));
 Controls.letGo(() => { keys.clear(); IN.drag = null; IN.halves.clear(); halvesUi(); });
 addEventListener('blur', () => { if (G.mode === 'run' && !G.over) showPause(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'run' && !G.over) showPause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'run' && !G.over) { showPause(); leaveRun(); } }); // a phone may drop a hidden page without another word
+addEventListener('pagehide', leaveRun);
 // mouse and touch on the view
 canvas.addEventListener('pointerdown', e => {
   AU.init();

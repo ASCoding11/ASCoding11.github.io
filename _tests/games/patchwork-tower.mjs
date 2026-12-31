@@ -17,7 +17,7 @@ const kicks = async t => {
 };
 const walk = async (t, c) => { for (let i = 0; i < 5; i++) { const at = await G(t, () => __pt.g.p.c); if (at === c) return; await tap(t, at < c ? 'right' : 'left'); } };
 const HARDER = 'every floor is harder than the last, and no window is ever walled in', ARROW = 'a red arrow shows where a brick will fall, and one step aside is enough', BATS = 'from the second floor bats cross a row: an arrow first, and only that row is in danger', KEYS = 'a press during a fix is not lost, and a held arrow goes on to the edge';
-const COCOA = 'cocoa comes by itself, goes away if nobody takes it, and wears off', TIME = 'when the minute is over the floor goes on and still pays for finishing it', TOP = 'the gargoyle rests shorter on higher floors, and from floor 12 on nothing gets faster', LOOK = 'a look from the wardrobe is still on after opening the game again', LEAVE = 'a new best is kept when you leave in the pause';
+const COCOA = 'cocoa comes by itself, goes away if nobody takes it, and wears off', TIME = 'when the minute is over the floor goes on and still pays for finishing it', TOP = 'the gargoyle rests shorter on higher floors, and from floor 12 on nothing gets faster', LOOK = 'a look from the wardrobe is still on after opening the game again', LEAVE = 'a new best is kept when you leave before the game ends', TAB = 'a better score from another tab is not written over';
 // a brick just over Rivet; the lives after it
 const brick = async t => { await G(t, () => { const g = __pt.g; g.bricks.push({ x: g.p.x, y: g.p.y - 30, oy: g.p.y - 30, v: 76 }); }); await t.run(500); return (await has(t))[1]; };
 // how fast everything is on this floor, come to from the one before: the gargoyle's walk, its rest after a kick, a brick and a bat
@@ -88,15 +88,24 @@ export default {
       const open = async () => { await t.press('#bWr'); await t.press('#ptWrTabs button:nth-child(2)'); return t.text('#ptWrName'); }, none = await open(); await t.press('#ptWrGrid .it:nth-child(3)'); const hat = await t.text('#ptWrName'); t.check(hat && hat !== none, `the hat chosen is called “${hat}”, no hat “${none}”`); await t.press('#ptWrDone');
       await t.load(true); t.same(await open(), hat, 'the hat after opening the game again'); t.same(await t.eval(() => document.querySelector('#ptWrGrid .it[aria-pressed=true] span').textContent), hat, 'the hat marked in the list'); await t.press('#ptWrDone'); await begin(t);
     } },
-    [LEAVE]: async t => { await begin(t); await quiet(t, [[3, 2, 1], [0, 0, 1]]); await tap(t, 'fix'); const [n] = await has(t); t.need(n > 0, 'a fix scored nothing'); await t.key('p'); t.need(await G(t, () => __pt.paused), 'it did not pause'); await t.load(true); const b = await G(t, () => __pt.best); t.check(b === n, `left in the pause with ${n} points, and the best is ${b}`); },
+    [LEAVE]: async t => {
+      const kept = () => t.eval(() => localStorage['patchwork-best']), fix = async n => { await begin(t); await quiet(t, [[3, 2, 2], [3, 1, 2], [0, 0, 1]]); await tap(t, 'fix'); if (n > 1) await tap(t, 'fix'); t.need((await has(t))[0] === n * 100, `points after ${n} on the windows`); };
+      await fix(1); await t.key('p'); t.need(await G(t, () => __pt.paused), 'it did not pause'); await t.load(true); t.same(await G(t, () => __pt.best), 100, 'the best after leaving in the pause with 100 points');
+      await fix(2); await t.eval(() => __clk.away(true)); t.same(await kept(), '200', 'the best kept while the page is put away'); await t.eval(() => __clk.away(false)); await t.key('p'); await t.run(200); t.same([await G(t, () => [__pt.g.state, __pt.paused]), await has(t)], [['play', false], [200, 3]], 'the game, its pause, points and lives after coming back');
+      await die(t); t.same(await kept(), '200', 'the best after that game ended'); await t.load(true); await fix(1); await t.load(true); t.same(await G(t, () => __pt.best), 200, 'the best after leaving with less');
+    },
+    [TAB]: async t => { await begin(t); await quiet(t, [[3, 2, 1], [0, 0, 1]]); await tap(t, 'fix'); await t.eval(() => { localStorage['patchwork-best'] = '9000'; }); await t.load(true); t.same(await G(t, () => __pt.best), 9000, 'the best, with 9000 saved in another tab and 100 here'); },
   },
-  known: [{ test: LEAVE, has: 'left in the pause with', bug: 'pass your best in the middle of a floor, then go back to the Back Room in the pause or close the page: the new best is not kept' }],
   breaks: [
     { name: 'dark windows take one fix', find: 'now=p.fixAll?0:was-1', put: 'now=0', test: 'a cracked window takes one fix, a dark one two, and planters and shutters block the way' },
     { name: 'the pad does nothing', find: 'pad.addEventListener(\'pointerdown\',e=>{e.preventDefault();if(padId!==null)return;', put: "pad.addEventListener('pointerdown',e=>{return;", test: 'a cracked window takes one fix, a dark one two, and planters and shutters block the way', size: 'phone' },
     { name: 'the time left pays nothing', find: 'g.bonus=Math.floor(g.timeLeft)*10+500;', put: 'g.bonus=500;', test: 'the last window ends the floor, pays for the time left and opens the next' },
     { name: 'bricks are harmless', find: 'if(Math.abs(b.x-p.x)<9&&Math.abs(b.y-(p.y-11))<12)hurt(g);', put: '', test: 'a brick costs one of three lives, and the last one ends the game' },
     { name: 'the best is not kept', find: "store.set('patchwork-best',String(best))", put: '0', test: 'a brick costs one of three lives, and the last one ends the game' },
+    { name: 'closing the page loses the best', find: "addEventListener('pagehide',keepBest);", put: '', test: LEAVE },
+    { name: 'putting the page away loses the best', find: 'setPaused(true);keepBest()}', put: 'setPaused(true)}', test: LEAVE },
+    { name: 'leaving with less takes the best away', find: 'if(G.score>best){', put: 'if(true){', test: LEAVE },
+    { name: 'the best of another tab is written over', find: "best=Math.max(best,+store.get('patchwork-best',0)||0);", put: '', test: TAB },
     { name: 'cocoa does nothing', find: 'p.inv=6;p.gold=4;', put: '', test: 'cocoa keeps you safe and mends a dark window in one go' },
     { name: 'every floor is as broken as the first', find: 'Math.min(ROWS*COLS,7+L*2)', put: '9', test: HARDER },
     { name: 'a window can be walled in', find: '}while(!reachable(g)&&++tries<200);\n  if(!reachable(g))', put: '}while(false);\n  if(false)', test: HARDER },

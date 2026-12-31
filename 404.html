@@ -48,6 +48,11 @@
     game: 'play', arcade: 'play', study: 'productivity', 'study-tools': 'productivity', tools: 'productivity', homework: 'productivity',
     planner: 'docket', calendar: 'docket', canvas: 'canvas-wrapped', wrapped: 'canvas-wrapped', canvaswrapped: 'canvas-wrapped',
     'handwriting-typewriter': 'handwriting', handwritten: 'handwriting', 'my-handwriting': 'handwriting', myhandwriting: 'handwriting',
+    'grades': 'grade-planner', 'grade': 'grade-planner', 'gradeplanner': 'grade-planner', 'grade-calculator': 'grade-planner', 'gpa': 'grade-planner',
+    'activities': 'activities-list', 'activitieslist': 'activities-list', 'activity-list': 'activities-list', 'extracurriculars': 'activities-list', 'honors': 'activities-list',
+    'rubric': 'rubric-check', 'rubriccheck': 'rubric-check', 'rubrics': 'rubric-check', 'rubric-checker': 'rubric-check',
+    'testme': 'test-me', 'quizme': 'test-me', 'flashcards': 'test-me', 'flash-cards': 'test-me',
+    'groupboard': 'group-board', 'groupproject': 'group-board', 'group-project': 'group-board', 'projectboard': 'group-board',
     college: 'prompted', essays: 'prompted', essay: 'prompted', prompts: 'prompted', market: 'marketplace',
     places: 'explore', help: 'contact', support: 'contact', feedback: 'contact'
   };
@@ -74,8 +79,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<link rel="stylesheet" href="/site.css?v=20261229r">
-<link rel="stylesheet" href="/pages.css?v=20261229r"> <!-- the home page's look, black like it (see README) -->
+<link rel="stylesheet" href="/site.css?v=20261231a">
+<link rel="stylesheet" href="/pages.css?v=20261231a"> <!-- the home page's look, black like it (see README) -->
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -122,10 +127,10 @@
 (function () {
   if (window.goingToGame) return;
   var NAMES = {
-    docket: 'Docket', prompted: 'Prompted', 'canvas-wrapped': 'Canvas Wrapped', handwriting: 'Handwriting', explore: 'Explore',
+    docket: 'Docket', prompted: 'Prompted', 'canvas-wrapped': 'Canvas Wrapped', handwriting: 'Handwriting', 'grade-planner': 'Grade planner', 'activities-list': 'Activities list', 'rubric-check': 'Rubric check', 'test-me': 'Test me', 'group-board': 'Group board', explore: 'Explore',
     marketplace: 'Marketplace', productivity: 'Study tools', projects: 'Web Development Projects', play: 'Games', engineering: 'Engineering',
     about: 'About', contact: 'Contact', outreach: 'Outreach', boxed: 'Boxed', 'hype-cycle-exchange': 'Hype Cycle Exchange',
-    'harvest-steps': 'Harvest Steps', daedalus: 'Daedalus'
+    'harvest-steps': 'Harvest Steps', daedalus: 'Daedalus', jarvis: 'Jarvis'
   };
   var PLACES = { princeton: 'Princeton', chicago: 'Chicago', 'national-mall': 'National Mall', 'statue-of-liberty': 'Statue of Liberty',
     'eiffel-tower': 'Eiffel Tower', giza: 'Giza', 'taj-mahal': 'Taj Mahal', colosseum: 'Colosseum' };

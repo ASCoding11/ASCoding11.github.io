@@ -17,8 +17,8 @@
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room, before the page is drawn (see README) -->
 <script>/* es.js (the Back Room's Spanish words) only when Spanish is on: at once if it already is, else on the first switch to Spanish */(function(){var L=window.BackRoomLang,u='/e63334287a3deaa3/es.js';if(!L)return;if(L.get()==='es'){window.__brEs=1;document.write('<script src="'+u+'"><\/script>')}document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es'&&!window.__brEs){window.__brEs=1;var s=document.createElement('script');s.src=u;document.head.appendChild(s)}})})();</script>
 <script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
-<link rel="stylesheet" href="/site.css?v=20261229r">
-<link rel="stylesheet" href="/pages.css?v=20261229r"> <!-- the home page's look: black and white, maroon and orange (games.css brings it into the home page's copy too) -->
+<link rel="stylesheet" href="/site.css?v=20261231a">
+<link rel="stylesheet" href="/pages.css?v=20261231a"> <!-- the home page's look: black and white, maroon and orange (games.css brings it into the home page's copy too) -->
 <style>
 /* Room held for what scripts add above the games (the suggestion box, the buttons, Your school and What's new), at the
    size each one ends up, so nothing on screen jumps as they arrive. A holder goes the moment the real one is in
@@ -99,7 +99,7 @@ header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px
   <div class="hold hold-news" aria-hidden="true"></div>
   <section aria-label="Games" class="br-games">
     <!-- Card styles live in games.css, linked here (not in <head>) so the home page's reveal(), which copies this section, gets them too. -->
-    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261229r">
+    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261231a">
     <!-- The game types as tabs, most played type first (see README: play-time order): one section shows at a time.
          layout.js switches them with tabs.js (the bar shared with the phone and Daily Puzzles pages): it slides the
          bubble to the picked one, fills in each tab's count, remembers the pick between visits (localStorage br:tab)

@@ -26,7 +26,7 @@ for (const [game, on] of [['spire', 'relay'], ['puffer-party', 'Firebase']]) {
     const kb = (b.line.bytes.up - m) / 1024; ok(kb < 30, `sent ${kb.toFixed(0)} KB in the first 4 seconds back`);
   });
 }
-test('relay: an entry too big for one message arrives in pieces, and nobody is cut off', { game: 'spire', players: 2 }, async ({ ps: [a, b], ok, nodes }) => {
+test('relay: an entry too big for one message arrives in pieces, and nobody is cut off', { game: 'spire', players: 2, relay: true }, async ({ ps: [a, b], ok, nodes }) => {
   await b.eval(() => { const N = __tw.Net, o = N.base(); for (let i = 0; i < 6; i++) o['big' + i] = 'x'.repeat(1500); window.__drops = 0; const r = Object.values(NetRelay._conns)[0].room; r.onDrop(() => window.__drops++); return N.refs.me.set(o).then(() => 1, e => String(e)); });
   await sleep(3000); const v = (await nodes())[b.uid]; ok(v && v.n === 'Ben' && v.big0 && v.big5 && v.big5.length === 1500, 'it did not all arrive'); ok(!await b.eval(() => window.__drops), 'the relay hung up'); ok((await view(a)).who[b.uid] === 'Ben', 'Ann lost Ben');
   const one = await b.eval(() => __tw.Net.refs.me.update({ huge: 'x'.repeat(9000) }).then(() => 'sent', e => e.message)); await sleep(2000);
@@ -54,7 +54,7 @@ for (const game of ['spire', 'puffer-party', 'glidepuck']) test(`${game}: an old
 // A wrong code opens an empty room, so whoever typed it is told that nobody else is there. The other games say so in their lobbies.
 const ALONE = /Nobody else is here yet/, alone = async p => (await says(p)).some(s => ALONE.test(s));
 for (const game of ['spire', 'tumble-trials', 'turbo-trail', 'escapade', 'updraft', 'drop-zone', 'coil', 'slipstream', 'backrooms-1v1', 'shell-crackers', 'blockstorm', 'bunkfall', 'sky-duel', 'hush-pools', 'putterby'])
-  test(`${game}: alone behind a code you typed, you are told to check it`, { game, players: 0 }, async ({ lab, code, ok }) => {
+  test(`${game}: alone behind a code you typed, you are told to check it`, { game, players: 0, relay: game === 'bunkfall' }, async ({ lab, code, ok }) => {
     const come = async (name, c) => { const p = await newPlayer(lab, game, { name }); await openGame(p, game); ok(await join(p, typeof c === 'string' ? c : await p.eval(c)), `${name} could not join: ${(await says(p)).join(' / ')}`); return p; };
     const a = await come('Ann', game !== 'bunkfall' ? '' : () => { document.getElementById('bNewCode').click(); return document.getElementById('iRoom').value; }); /* Bed Battles fills its box in itself */ ok(!await until(() => alone(a), 6000, 200), 'said to somebody who typed no code'); await a.leave();
     const b = await come('Ben', code); ok(await until(() => alone(b), 8000, 200), 'Ben is alone and is not told');
@@ -91,7 +91,7 @@ test('2048: saving play time does not leave a database connection open', { playe
   await p.eval(() => __lbs.setLend(8000)); const read = () => p.eval(async () => { const c = await BackRoomStats.conn(); return !!(await c.db.ref('rooms/lb-all/players').once('value')).val(); });
   ok(await read(), 'the leaderboards could not be read'); await sleep(6000); ok(open.size === 1, 'closed while it was lent out'); ok(await until(() => !open.size, 12000), 'still open after the leaderboards were read'); ok(await read(), 'the leaderboards could not be read again');
 });
-test('spire: saving play time during a match does not leave a database connection open, and the match goes on', { game: 'spire', players: 0 }, async ({ lab, code, ok }) => {
+test('spire: saving play time during a match does not leave a database connection open, and the match goes on', { game: 'spire', players: 0, relay: true }, async ({ lab, code, ok }) => {
   const p = await newPlayer(lab, 'spire', { name: 'Ann' }), open = fbLines(p), b = await newPlayer(lab, 'spire', { name: 'Ben' }); for (const q of [p, b]) { await openGame(q, 'spire'); ok(await join(q, code), 'could not join'); } p.uid = await p.eval(() => __tw.Net.uid); b.uid = await b.eval(() => __tw.Net.uid);
   ok(await saveTime(p, 'spire', 65), 'the time was not saved'); const one = await saved(lab, 'spire'); ok(one, 'the time is not in the database'); ok(await until(() => !open.size, 35000), 'the connection is still open 35 seconds after the save');
   ok(await saveTime(p, 'spire', 70), 'the second save did not go through'); ok(await saved(lab, 'spire') !== one, 'the second save is not in the database'); ok((await view(p)).who[b.uid] === 'Ben' && (await view(b)).who[p.uid] === 'Ann', 'they no longer see each other');

@@ -1,0 +1,49 @@
+# upright signs, read from the top down: kinds|areas|words|font|style|ground/ink/second. At most 48.
+bakery coffee chinese|ct|金龍餅家|S|b|red/yellow
+chinese roastmeat|ct|大牌檔燒臘飯店|S|b|yellow/red
+chinese|ct|喜喜酒樓|T|n|black/red
+chinese|ct|鴻運茶餐廳|S|b|white/red
+cbakery bakery|ct|美香餅屋|S|b|pink/red
+herbs|ct|百草參茸藥行|T|b|white/green
+hair|ct|新潮髮廊|S|n|black/pink
+jewelry|ct can|金玉珠寶|T|b|red/gold
+clinic|ct|陳氏牙科|S|b|white/blue
+massage spa|ct|足底按摩|S|b|navy/yellow
+phone electronics|ct can|手機維修|S|b|blue/white
+produce supermarket|ct|新鮮蔬果|S|p|green/white
+fish seafood|ct|生猛海鮮|S|b|blue/white
+school office travel|ct|僑光旅行社|S|b|yellow/blue
+office|ct|會計報稅|S|b|white/red
+books bookshop|ct|東方書店|T|p|cream/maroon
+optician|ct|明視眼鏡|S|b|white/navy
+karaoke|ct|卡拉OK|S|n|navy/pink
+bank|ct|華埠銀行|T|b|darkgreen/gold
+furniture lighting|ct bow|光明燈飾|S|b|yellow/black
+korean|kt|숯불갈비|K|b|red/white
+korean|kt|순두부|K|b|white/red
+karaoke|kt|노래방|K|n|navy/pink
+spa|kt|찜질방|K|b|purple/white
+bakery|kt|빵집|K|b|yellow/brown
+bar pub|kt|호프집|K|n|black/yellow
+hair|kt|미용실|K|b|black/white
+cosmetics|kt|화장품|K|b|pink/white
+korean chicken|kt|치킨|K|b|orange/white
+books|kt|서점|K|b|green/white
+clinic|kt|한의원|K|b|white/green
+korean ramen|kt|포장마차|K|n|black/orange
+hotel|*|HOTEL|b|n|black/red
+hotel|*|HOTEL|z|n|maroon/yellow
+pizza|*|PIZZA|a|n|black/red
+bar|*|BAR|b|n|black/pink
+bar pub|*|COCKTAILS|b|n|navy/blue
+diner|*|DINER|b|n|black/blue
+garage|*|PARKING|a|b|yellow/black
+garage|*|PARK|c|b|blue/white
+pharmacy|*|DRUGS|o|n|navy/blue
+liquor|*|LIQUORS|b|n|black/red
+souvenir|*|GIFTS|a|b|yellow/red
+jewelry pawn|*|DIAMONDS|z|b|blue/white
+theatre comedy cinema|*|COMEDY|b|n|black/yellow
+deli bodega|*|DELI|a|b|green/yellow
+steak italian|*|STEAKS|b|n|black/red
+nails|*|NAILS|m|b|pink/magenta

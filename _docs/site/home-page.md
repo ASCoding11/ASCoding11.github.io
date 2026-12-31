@@ -66,13 +66,13 @@ look in the console.
 to the chosen one; a `role="tablist"` with the arrow, Home and End keys): the chosen tab is not written to the
 address, because any short `#word` after this page's address is read as a game invite code. *Web applications* lists
 Hype Cycle Exchange, Boxed, Docket and Prompted beside a browser-window preview, which follows the row under the
-pointer or with keyboard focus and otherwise steps through them every 5 seconds. *Engineering* is a grid of four
-project pictures (Joukowsky Dynamics, Tideline, Harvest Steps, Project Daedalus) and Applied Robotics as a drawn
+pointer or with keyboard focus and otherwise steps through them every 5 seconds. *Engineering* is a grid of five
+project pictures (Joukowsky Dynamics, Tideline, Jarvis, Harvest Steps, Project Daedalus) and Applied Robotics as a drawn
 tile with no photo. Each picture is a screenshot of its project's page, menus and all, so `--w --h --cx --cy` on its
 tile say which part to show, and the picture is sized so that part always covers the tile and the menus never
 appear.
 
-**The pictures and loading:** the eight pictures in these two panels are each project's `preview.jpg` (Hype Cycle
+**The pictures and loading:** the nine pictures in these two panels are each project's `preview.jpg` (Hype Cycle
 Exchange: `preview.png`; all 1920 × 1200), each with two WebP copies in the same folder, `preview-1280.webp` (1280 × 800)
 and `preview-1920.webp`, both at quality 85 (the full-size copy is about half the original's size, the smaller one
 about a quarter). They sit in a `<picture>`, so the browser picks the smaller copy wherever it is sharp enough for

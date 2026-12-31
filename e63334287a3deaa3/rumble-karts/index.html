@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script>
@@ -179,6 +180,13 @@ body.touch #bKeys{display:none}
 .res-next{margin-top:14px;font-weight:700;color:var(--muted)}
 .res-next b{font-family:var(--f-display);font-weight:400;color:var(--ink);font-size:20px}
 
+/* ---------- pause / match menu (Esc or the chip): over everything, a sticker like the results card ---------- */
+#pause{position:absolute;inset:0;z-index:3;display:flex;overflow:auto;background:rgba(27,23,51,.45);padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal))}
+.pause-card{width:min(320px,100%);margin:auto;display:flex;flex-direction:column;gap:12px;text-align:center;padding:18px 20px 20px;transform:rotate(-1deg)}
+.pause-card h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:40px;line-height:1;color:var(--sun);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.pause-card p{margin:0;font-weight:600;font-size:15px;line-height:1.35;color:var(--muted)}
+@media (max-height:500px){.pause-card{gap:8px;padding:12px 20px 14px}.pause-card h2{font-size:32px}}
+
 /* ---------- ads (menu and results screen only, never during a match) ---------- */
 .adbox{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 2px}
 .adbox .ad-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -252,6 +260,7 @@ body.touch #hint,body.touch #itemTip{bottom:calc(210px + var(--sab))}
   #hudBtns .chip{font-size:13px;padding:4px 10px}
   #alone{top:calc(150px + var(--sat));font-size:13px}
 }
+@media (max-width:360px){body.touch #hudBtns{gap:5px} body.touch #hudBtns .chip{padding:4px 7px}}   /* the narrowest phones: the online chips stay in one row */
 @media (max-width:640px) and (min-height:621px){body.touch #hint,body.touch #itemTip{bottom:calc(243px + var(--sab))}}   /* above your kart, not over it */
 /* One notice at a time: the weapon tip and the hint share a place, and both wait for the big message, as do the arrow to the zone and the next weapon. */
 body.touch #itemTip:not([hidden]) ~ #hint{display:none}
@@ -259,7 +268,7 @@ body.touch #hud:has(#banner:not([hidden])) :is(#obj,#hint,#itemTip){visibility:h
 /* Round over on a touch screen: the card covers the stick and Fire, scrolls if it has to, and Leave and Sound move below it. */
 body.touch #results{z-index:1;padding-bottom:calc(56px + var(--sab))}
 body.touch .res-card{max-height:100%;overflow-y:auto}
-body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom:calc(14px + var(--sab));left:calc(12px + var(--sal));right:auto}
+body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom:calc(14px + var(--sab));left:calc(12px + var(--sal));right:auto;max-width:none}
 /* Phones held sideways are short: a shorter standings list so it clears the stick, the timer a little to the left so who-hit-who
    fits between it and the map, Leave and Sound under a smaller map, and the round's results in two columns. */
 @media (max-height:500px){
@@ -270,7 +279,7 @@ body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom
   body.touch #mini{width:104px;height:104px}
   body.touch #joy{bottom:calc(30px + var(--sab))}
   body.touch #fire{bottom:calc(40px + var(--sab))}
-  body.touch #hudBtns{left:auto;right:calc(12px + var(--sar));top:calc(134px + var(--sat));justify-content:flex-end}
+  body.touch #hudBtns{left:auto;right:calc(12px + var(--sar));top:calc(134px + var(--sat));justify-content:flex-end;row-gap:6px;max-width:170px}   /* rows, in the room the big message leaves */
   body.touch #hudBtns .chip{font-size:13px;padding:4px 10px}
   body.touch #side{flex-direction:row-reverse;align-items:flex-start}   /* who-hit-who beside the map: under it, it ran beneath Leave and Fire */
   body.touch #feed .kf:nth-child(n+4){display:none}
@@ -278,7 +287,7 @@ body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom
   body.touch .kf svg{width:14px;height:14px}
   body.touch #obj{left:50%;top:calc(76px + var(--sat));transform:translateX(-50%);align-items:center}
   body.touch #dock{left:50%;right:auto;transform:translateX(-50%)}
-  body.touch #banner{top:40%;max-width:calc(100vw - 370px)}   /* between the stick and Leave */
+  body.touch #banner{top:40%;max-width:calc(100vw - 370px - 2 * max(var(--sal), var(--sar)))}   /* between the stick and Leave */
   body.touch #results{padding:10px 16px calc(50px + var(--sab))}
   body.touch .res-card{width:min(600px,100%);padding:10px 16px;transform:none}
   body.touch .res-card h2{font-size:26px;margin-bottom:8px}
@@ -331,7 +340,7 @@ body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom
     <div id="hint" hidden>Drive through a ? box to grab a weapon</div>
     <div id="banner" data-noi18n hidden><div id="bTitle"></div><div id="bSub"></div></div>
     <div id="hudBtns">
-      <button id="bLeave" class="chip" type="button">Leave</button>
+      <button id="bPause" class="chip" type="button">Pause</button><button id="bLeave" class="chip" type="button">Leave</button>
       <button id="bInvite" class="chip" type="button" hidden>Copy invite link</button>
       <button id="bMute" class="chip" type="button">Sound on</button>
       <button id="bKeys" class="chip" type="button">Controls</button>
@@ -345,6 +354,16 @@ body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom
       <ol id="rList"></ol>
       <div class="res-next">Next round in <b id="rNext">9</b></div>
       <div class="adbox" id="adResults" hidden><span class="ad-lbl">Advertisement</span><ins class="adsbygoogle"></ins></div>
+    </div>
+  </div>
+
+  <div id="pause" hidden>
+    <div class="sticker pause-card" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+      <div class="res-kick" id="pKick">Against the bots</div>
+      <h2 id="pTitle">Paused</h2>
+      <p id="pNote">The clock, the karts and every shot are stopped.</p>
+      <button id="bResume" class="btn" type="button">Resume</button>
+      <button id="bQuit" class="btn alt" type="button">Leave match</button>
     </div>
   </div>
 
@@ -367,7 +386,7 @@ body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom
         <div class="btns"><button id="bOnline" class="btn" type="button">Play online</button><button id="bBots" class="btn alt" type="button">Practice vs bots</button></div>
         <p id="netMsg" class="msg"></p>
         <div class="items" id="itemLegend"></div>
-        <div class="keys" id="keysRow"><kbd data-kb="forward" data-kb-short>W</kbd><kbd data-kb="left" data-kb-short>A</kbd><kbd data-kb="back" data-kb-short>S</kbd><kbd data-kb="right" data-kb-short>D</kbd> or arrows to drive &nbsp;·&nbsp; <kbd data-kb="fire" data-kb-short>Space</kbd> use item &nbsp;·&nbsp; <kbd data-kb="mute" data-kb-short>M</kbd> mute &nbsp;·&nbsp; <kbd>Esc</kbd> leave &nbsp;·&nbsp; <button id="bKeysMenu" class="chip" type="button" style="font-size:13px;padding:2px 10px">Change keys</button></div>
+        <div class="keys" id="keysRow"><kbd data-kb="forward" data-kb-short>W</kbd><kbd data-kb="left" data-kb-short>A</kbd><kbd data-kb="back" data-kb-short>S</kbd><kbd data-kb="right" data-kb-short>D</kbd> or arrows to drive &nbsp;·&nbsp; <kbd data-kb="fire" data-kb-short>Space</kbd> use item &nbsp;·&nbsp; <kbd data-kb="mute" data-kb-short>M</kbd> mute &nbsp;·&nbsp; <kbd>Esc</kbd> pause &nbsp;·&nbsp; <button id="bKeysMenu" class="chip" type="button" style="font-size:13px;padding:2px 10px">Change keys</button></div>
         <div class="touch-keys">Left stick drives · Fire uses your item</div>
         <div data-lang-toggle style="margin-top:10px"></div>
       </div>
@@ -2889,17 +2908,18 @@ function handleEvent(e) {
       break;
     }
     case 'kill': {
+      const live = S.phase === 'play';   // after the time is up a hit counts for nothing: not the score, not this round's K/D
       if (!(GARAGE && GARAGE.wreck(e))) explodeFX(e.x, e.z, 1.35);
       if (GARAGE) GARAGE.onKill(e);
       addFeed(e);
       if (S.me && e.v === S.me.id && window.BackRoomStats) BackRoomStats.add('deaths', 1);
-      if (S.me && e.v === S.me.id && S.round) S.me.rdK === S.round.id ? S.me.rdN++ : (S.me.rdK = S.round.id, S.me.rdN = 1);   // this round's deaths, for the results' K/D
+      if (live && S.me && e.v === S.me.id && S.round) S.me.rdK === S.round.id ? S.me.rdN++ : (S.me.rdK = S.round.id, S.me.rdN = 1);   // this round's deaths, for the results' K/D
       const killer = karts.get(e.o);
       if (killer && killer.local && e.o !== e.v) creditKill(killer, e);
       if (S.me && e.o === S.me.id && e.o !== e.v && window.BackRoomStats) { BackRoomStats.add('wrecks', 1); BackRoomStats.add('kdkills', 1); }
-      if (S.me && e.o === S.me.id && e.o !== e.v && S.round && window.BackRoomStats) { S.me.rwK === S.round.id ? S.me.rwN++ : (S.me.rwK = S.round.id, S.me.rwN = 1); BackRoomStats.max('rwrecks', S.me.rwN); }
+      if (live && S.me && e.o === S.me.id && e.o !== e.v && S.round && window.BackRoomStats) { S.me.rwK === S.round.id ? S.me.rwN++ : (S.me.rwK = S.round.id, S.me.rwN = 1); BackRoomStats.max('rwrecks', S.me.rwN); }
       if (S.me && e.v === S.me.id) showBanner('Wrecked!', e.on ? (e.w === 'lava' ? 'knocked into the lava by ' : e.w === 'cream' ? 'creamed by ' : e.w === 'whip' ? 'whipped by ' : 'by ') + e.on : (e.w === 'lava' ? 'you drove into the lava' : ''), 0, true);
-      else if (S.me && e.o === S.me.id && S.gm !== 'gun') { showBanner('Wrecked ' + e.vn, S.gm === 'zone' ? '' : '+1', 1300); Snd.play('ko'); }
+      else if (S.me && e.o === S.me.id && S.gm !== 'gun') { showBanner('Wrecked ' + e.vn, S.gm === 'zone' || !live ? '' : '+1', 1300); Snd.play('ko'); }
       break;
     }
   }
@@ -2942,9 +2962,9 @@ const GG_CD = { rocket: 1, blaster: 1.4, boomerang: 1.9, freeze: .9, cream: 1.6,
 const GG_TAGS = { shrink: ['shrink', 'squash'] };
 function ggCounts(weapon, tag, lavaBy) { if (tag === 'lava') tag = lavaBy; return tag === weapon || (GG_TAGS[weapon] || []).includes(tag); }
 function creditKill(k, e) {
+  if (S.phase !== 'play') return;                      // the time is up: the results and the win are out already
   if (S.gm === 'zone') return;                         // Zone: only zone time scores
   if (S.gm !== 'gun') { k.score++; return; }
-  if (S.phase !== 'play') return;
   const w = GG_LADDER[k.gg]; if (!w) return;
   if (!ggCounts(w, e.w, e.lw)) { if (k.isMe) showNote("Doesn't count", `Wreck someone with your ${ITEMS[w].full || ITEMS[w].name} to level up`); return; }
   k.gg++; k.score = k.gg; k.item = null; k.blast = 0; k.ggCd = 0;
@@ -3163,6 +3183,7 @@ function showAd(id) {
 
 function clearWorld() {
   for (const k of [...karts.values()]) k.dispose();
+  setPause(false);
   clearWeapons(); clearModes(); S.gm = 'classic';
   resetBoxes();
   S.me = null; S.round = null; S.lastRoundId = -1; S.phase = 'play';
@@ -3206,6 +3227,7 @@ function enterHud() {
   $('#menu').hidden = true; $('#hud').hidden = false;
   $('#touch').hidden = !isTouch;
   $('#bInvite').hidden = S.mode !== 'online';
+  $('#bPause').textContent = S.mode === 'online' ? 'Menu' : 'Pause';
   S.hintDone = false; S.hintT = 0; lastItem = undefined; roll.t = 0; roll.n = S.me ? S.me.pickN : 0; $('#itemTip').hidden = true;
   $('#slot').classList.remove('rolling', 'landed', 't1', 't2', 't3');
   canvas.focus({ preventScroll: true });
@@ -3248,7 +3270,7 @@ const KB = Keybinds.create({
     { id: 'right', label: 'Steer right', group: 'Drive', keys: ['KeyD', 'ArrowRight'] },
     { id: 'fire', label: 'Use item', group: 'Drive', keys: ['Space', 'KeyJ', 'Enter'] },
     { id: 'mute', label: 'Sound on / off', group: 'Game', keys: ['KeyM'] },
-    { id: 'leave', label: 'Leave the match', group: 'Game', keys: ['Escape'], fixed: true },
+    { id: 'leave', label: 'Pause or leave', group: 'Game', keys: ['Escape'], fixed: true },
   ],
   classes: { button: 'btn alt', primary: 'btn' },
 });
@@ -3258,18 +3280,22 @@ const isField = t => t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA');
 addEventListener('keydown', e => {
   if (isField(e.target)) return;
   const k = e.code;
+  if (menuUp) {   // the pause card: the game takes no keys, so Tab, Enter and Space work its buttons
+    if (k === 'Escape') { e.preventDefault(); if (!e.repeat) setPause(false); } else if (KB.is('mute', k) && !e.repeat) toggleMute();
+    return;
+  }
   if (S.mode !== 'attract' && (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(k) || KB.actionsFor(k).length)) e.preventDefault();
   keys.add(k);
   if (KB.is('fire', k) && !e.repeat && S.mode !== 'attract') { fireQueued = true; e.preventDefault(); }
   if (KB.is('mute', k)) toggleMute();
   if (k === 'KeyH' && !e.repeat && GARAGE && garageOn() && !KB.actionsFor(k).length) GARAGE.honk();   // the Garage's horn (H, unless H is bound to something)
-  if (k === 'Escape' && S.mode !== 'attract') leaveToMenu();
+  if (k === 'Escape' && S.mode !== 'attract' && !e.repeat) { e.preventDefault(); setPause(true); }
 });
 $('#bKeys').addEventListener('click', () => KB.open());
 $('#bKeysMenu').addEventListener('click', () => KB.open());
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
-document.addEventListener('visibilitychange', () => { if (document.hidden) Net.left = Net.left || Date.now(); else if (Net.left) { Net.away += Date.now() - Net.left; Net.left = 0; } });
+document.addEventListener('visibilitychange', holdClock);
 
 let isTouch = matchMedia('(pointer: coarse)').matches;
 if (isTouch) document.body.classList.add('touch');
@@ -3298,9 +3324,43 @@ function humanInput() {
   if (KB.held('right', keys)) st += 1;
   if (touch.active) { th = touch.th; st = touch.st; }
   const fire = fireQueued; fireQueued = false;
+  if (menuUp) return IDLE;   // online the round goes on under the card, with your hands off the wheel
   return { throttle: th, steer: st, fire };
 }
 const IDLE = { throttle: 0, steer: 0, fire: false };
+
+// =====================================================================
+//  Pause
+// =====================================================================
+// Against the bots the round stops: frame() runs no steps, the practice clock stands still (holdClock) and the sound is held.
+// In an online room other people are playing: the same card opens over the running round and only your own controls go quiet.
+let menuUp = false;
+const halted = () => menuUp && S.mode === 'offline';
+// The practice clock stands still while the page is out of sight or the round is paused, and leaves that time out afterwards.
+function holdClock() {
+  if (document.hidden || halted()) Net.left = Net.left || Date.now();
+  else if (Net.left) { Net.away += Date.now() - Net.left; Net.left = 0; }
+}
+// nothing stays held down across the card
+function handsOff() { keys.clear(); fireQueued = false; touch.active = false; touch.id = null; touch.th = touch.st = 0; $('#knob').style.transform = ''; }
+function setPause(on) {
+  on = on && S.mode !== 'attract';
+  if (on === menuUp) return;
+  menuUp = on; handsOff(); calmLeave(); $('#pause').hidden = !on;
+  $('#hud').inert = $('#touch').inert = on;   // Tab stays on the card: the covered chips can't be reached
+  holdClock();
+  if (Snd.ctx) Promise.resolve(halted() ? Snd.ctx.suspend() : Snd.ctx.resume()).catch(() => {});
+  if (on) {
+    const live = S.mode === 'online';
+    $('#pKick').textContent = live ? 'Online room' : 'Against the bots';
+    $('#pTitle').textContent = live ? 'Menu' : 'Paused';
+    $('#pNote').textContent = live ? 'The round goes on for the room, and your kart can still be hit.' : 'The clock, the karts and every shot are stopped.';
+    $('#bResume').focus({ preventScroll: true });
+  } else if (S.mode !== 'attract') canvas.focus({ preventScroll: true });
+}
+$('#bPause').addEventListener('click', () => setPause(true));
+$('#bResume').addEventListener('click', () => setPause(false));
+$('#bQuit').addEventListener('click', () => leaveToMenu());
 
 // =====================================================================
 //  HUD
@@ -3523,6 +3583,7 @@ let lastT = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);   // asked for first, so an error in one frame can't stop the game for good
   const raw = now - lastT; lastT = now;
+  if (halted()) { renderer.render(scene, camera); return; }   // paused: the same picture, and nothing moves
   tuneQuality(raw);
   // Run the game in steps of at most 1/30 s, catching up after a slow frame (up to 0.15 s),
   // so a struggling computer still plays at full speed and stays in sync online.
@@ -3603,10 +3664,11 @@ $('#itemLegend').innerHTML = Object.keys(ITEMS).filter(k => !ITEMS[k].tier).map(
 $('#bBots').addEventListener('click', () => { Snd.init(); setMsg(''); startOffline(); });
 $('#bOnline').addEventListener('click', startOnline);
 let leaveAsk = 0;   // a thumb can brush Leave in the middle of a match, so on a touch screen it takes a second tap within 3 seconds
+function calmLeave() { if (!leaveAsk) return; clearTimeout(leaveAsk); leaveAsk = 0; const b = $('#bLeave'); b.textContent = 'Leave'; b.classList.remove('ask'); }
 $('#bLeave').addEventListener('click', () => {
-  const b = $('#bLeave'), calm = () => { clearTimeout(leaveAsk); leaveAsk = 0; b.textContent = 'Leave'; b.classList.remove('ask'); };
-  if (leaveAsk || !document.body.classList.contains('touch') || !$('#results').hidden) { calm(); return leaveToMenu(); }
-  b.textContent = 'Tap again'; b.classList.add('ask'); leaveAsk = setTimeout(calm, 3000);
+  const b = $('#bLeave');
+  if (leaveAsk || !document.body.classList.contains('touch') || !$('#results').hidden) { calmLeave(); return leaveToMenu(); }
+  b.textContent = 'Tap again'; b.classList.add('ask'); leaveAsk = setTimeout(calmLeave, 3000);
 });
 $('#bInvite').addEventListener('click', () => {
   const url = location.origin + '/#' + Net.room, btn = $('#bInvite');
@@ -3619,7 +3681,7 @@ $('#bMute').addEventListener('click', toggleMute);
 addEventListener('pagehide', () => Net.disconnect());
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k of karts.values()) drawLabel(k.label); });
 
-if (navigator.webdriver) window.__rumble = { get GARAGE() { return GARAGE; }, get garageOn() { return garageOn(); }, renderer, cosOf, cosStr, setCos, handleEvent, scene, camera, whips, rollItem, whipTarget, drops, zone, zoneInfo, GG_LADDER, MODES, creditKill, tornadoes, GB_R, ITEMS, poppers, buffaloes, karts, S, mines, projectiles, simulate, Kart, Net, Q, booms, gbombs, setMap, MAPS, OB_BOX, OB_CIR, PADS, BOX_POS, SPAWNS, ZONES, pointBlocked, zoneAt, lavaNear, world };   // for tests, in automated browsers only, as in the other games
+if (navigator.webdriver) window.__rumble = { get GARAGE() { return GARAGE; }, get garageOn() { return garageOn(); }, renderer, cosOf, cosStr, setCos, handleEvent, scene, camera, whips, rollItem, whipTarget, drops, zone, zoneInfo, GG_LADDER, MODES, creditKill, tornadoes, GB_R, ITEMS, poppers, buffaloes, karts, S, mines, projectiles, simulate, Kart, Net, Q, booms, gbombs, setMap, MAPS, OB_BOX, OB_CIR, PADS, BOX_POS, SPAWNS, ZONES, pointBlocked, zoneAt, lavaNear, world, Snd };   // for tests, in automated browsers only, as in the other games
 startAttract();
 requestAnimationFrame(frame);
 })();

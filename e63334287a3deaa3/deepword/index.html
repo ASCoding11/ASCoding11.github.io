@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/deepword/es.js"></script>
@@ -2432,7 +2433,7 @@ function submitDive(timeout,picked){
   const typed=e&&how&&how!=='exact'?check.typed.slice(0,30):''; // "(read as X, from "Y")" for anything but the exact spelling
   const done=(k,n)=>{
     D.ks.push(k);D.ns.push(n);
-    if(D.daily)store.set('today',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
+    if(D.daily&&!newer('today'))store.set('today',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
     reveal(e,raw,pts,ri,k,n,typed);
   };
   // other divers' answers are only counted to show "N other divers said this"; they never change the points
@@ -2591,6 +2592,9 @@ function shareText(){
   const head=D.daily?'Deepword '+D.day.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'):D.past?'Deepword '+D.past.replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3')+' '+TR('(replay)'):TR('Deepword practice');
   return head+'\n'+D.pts.map((p,i)=>SQ(p,D.rs[i])).join('')+'\n'+TR('{m} down',{m:fmtM(depth)})+' · '+TR('{z} zone',{z:TR(zoneOf(depth).n)})+(D.pts.some(p=>p>0)?' · '+TR('deepest find: {t}',{t:TR(tierOf(best).n)}):'')+'\n'+location.origin+location.pathname;
 }
+// Another tab may be a day ahead: a dive started before midnight never writes over the newer day's `today` or `last`.
+// (A day that is still to come was saved while the clock was wrong, and doesn't count.)
+function newer(k){const s=store.get(k,null);return !!s&&s.day>D.day&&s.day<=dayKey()}
 function finishDive(){
   D.state='done';D.on=false;
   const depth=depthOf(D.total),z=zoneOf(depth);
@@ -2598,7 +2602,8 @@ function finishDive(){
   if(D.daily){
     const days=store.get('days',{})||{},was=shownBest(days,stored); // the best the menu showed before this dive
     if(!days[D.day]){days[D.day]=depth;store.set('days',days);store.set('dives',(+store.get('dives',0)||0)+1)}
-    store.del('today');store.set('last',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
+    if(!newer('today'))store.del('today');
+    if(!newer('last'))store.set('last',{day:D.day,picks:D.picks,ans:D.ans,pts:D.pts,rs:D.rs,ks:D.ks,ns:D.ns});
     if(depth>stored)store.set('best',depth);
     newBest=depth>was;
     if(window.BackRoomStats){try{BackRoomStats.max('depth',Math.round(depth));BackRoomStats.add('dives',1)}catch(e){}}

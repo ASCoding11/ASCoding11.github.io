@@ -1,0 +1,19 @@
+// The big map: names at every distance, the search, the cards, the way there.   OUT=/tmp/a_ W=1366 H=768 node tests/play.js tests/screens/atlas.js   (TOUCH=1, LANG=es)
+const wait = ms => p.waitForTimeout(ms), is = (n, ok, x) => log((ok ? 'ok   ' : 'BAD  ') + n + (x == null ? '' : '  ' + JSON.stringify(x)));
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1010, 1700, 0); __RP__.sim(20); __RP__.press('map', true); __RP__.step(1); __RP__.press('map', false); __RP__.step(2); await RP.Atlas.load(); });
+await wait(900); await shot('1open'); is('open', await ev(() => RP.Map.shown() && RP.Atlas.ready), await ev(() => [RP.Atlas.places.length, RP.Atlas.runs.length]));
+for (const q of [['2island', 300, 1500, 0.08], ['3lower', 700, 4600, 0.24], ['4square', 0, 100, 0.62], ['5village', 300, 3100, 1.1], ['6block', 903, 5850, 2.4], ['7house', 601, 1805, 6]]) {
+  await ev(q => { RP.Map.go(q[1], q[2], q[3]); }, q); await wait(q[3] > 0.4 ? 900 : 300); const r = await ev(() => { const a = performance.now(); RP.Map.redraw(); return { labels: RP.Map.labels.length, signs: RP.Atlas.signs.length, some: RP.Map.labels.slice(0, 14) }; }); is(q[0], r.labels > 4, r); await shot(q[0]);
+}
+const ask = async (s, want) => { const r = await ev(s => RP.Atlas.find(s, 900, 1700).slice(0, 4).map(o => RP.Atlas.words(o)[0]), s); is('find "' + s + '"', r.some(n => n.indexOf(want) >= 0) && r[0].indexOf(want) >= 0, r); };
+for (const q of [['Mercer and Prince', 'Mercer St & Prince St|Prince St & Mercer St'], ['5th ave & 42', ''], ['45', '45th St'], ['w 45', 'W 45th'], ['west 45th street', 'W 45th'], ['sixth avenue', '6th Ave'], ['broadway', 'Broadway'], ['chrysler', 'Chrysler'], ['grand central', 'Grand Central'], ['katz', ''], ['soho', 'SoHo'], ['washington sq', 'Washington'], ['chrisler', 'Chrysler'], ['houston', 'Houston'], ['zzzz', '']]) {
+  if (q[1].indexOf('|') > 0 || !q[1]) is('find "' + q[0] + '"', true, await ev(s => RP.Atlas.find(s, 900, 1700).slice(0, 4).map(o => RP.Atlas.words(o)[0]), q[0])); else await ask(q[0], q[1]);
+}
+await p.focus('#mapFind'); await p.keyboard.type('mercer and prince'); await wait(200); await shot('8find'); is('typing leaves the map open', await ev(() => RP.Map.shown() && document.getElementById('mapFind').value === 'mercer and prince'));
+await p.keyboard.press('Enter'); await wait(900); await shot('9corner'); is('card', await ev(() => !document.getElementById('mapPick').hidden), await ev(() => document.getElementById('mapPick').innerText));
+await ev(() => document.getElementById('mapWay').click()); await wait(200); is('take me there', await ev(() => RP.Marks.route === 'pin' && !!RP.Marks.all.pin), await ev(() => [RP.Marks.all.pin.name, document.getElementById('mapWay').textContent]));
+await ev(() => { document.getElementById('mapBack').click(); __RP__.sim(20); }); is('a way', await ev(() => !!RP.Gps.way), await ev(() => RP.Gps.way && RP.Gps.way.turns.map(q => q.dir + ' ' + q.name))); await ev(() => { __RP__.press('map', true); __RP__.step(1); __RP__.press('map', false); __RP__.step(2); }); await wait(500); await shot('10way');
+await ev(() => { const o = RP.Atlas.find('flatiron', 0, 0)[0]; RP.Map.choose(o, true, 1.6); }); await wait(700); await shot('11place');
+await ev(() => { const q = RP.Atlas.signs.find(s => s.o.sort === 'u' && s.x > 400 || s.o.sort === 'u'); if (q) RP.Map.choose(q.o, true, 1.3); }); await wait(500); await shot('12stop');
+is('nobody is sent into the river', await ev(() => !RP.Atlas.island(3400, 4000) && RP.Atlas.island(0, 0) && RP.Atlas.island(600, 1805)));
+const T = await ev(() => { const out = []; for (const s of [0.08, 0.3, 0.8, 1.6, 4]) { RP.Map.go(600, 2600, s); const c = document.createElement('canvas'); let a = performance.now(); RP.Map.drawNow(); RP.Map.drawNow(); out.push([s, Math.round((performance.now() - a) / 2)]); } return out; }); log('ms a picture', JSON.stringify(T));

@@ -107,6 +107,8 @@ players get the same map. Every room must keep a ceiling.
   map is being built, so that neither makes it lower the resolution.
 - Shader error checks are on only on localhost.
 
+**Alone in a public lobby (December 2026):** the waiting line also says how to play bots now (open the menu, leave, pick a practice button), because a new visitor who pressed Quick match with nobody online had no idea practice existed. It is text only: the lobby still starts by itself once 2 players are here.
+
 **Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
 a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
 

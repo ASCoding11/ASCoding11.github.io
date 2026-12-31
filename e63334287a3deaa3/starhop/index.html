@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0B1030">
@@ -279,7 +280,8 @@ const save = (() => {
   } catch (e) {}
   return d;
 })();
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+let kept = { shards: save.shards, perfects: save.perfects };   // as this tab last wrote or read them (keepRun)
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); kept = { shards: save.shards, perfects: save.perfects }; } catch (e) {} }
 function freshDaily() { const t = todayStr(); if (save.daily.date !== t) save.daily = { date: t, best: 0, bestNode: 0, tries: 0 }; }
 
 // ---------- zones ----------
@@ -987,7 +989,19 @@ click('#btnKeys', () => { sfx.click(); KB.open(); });
 click('#btnPauseKeys', () => { sfx.click(); KB.open(); });
 click('#btnResume', resume);
 click('#btnQuit', quitRun);
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+// a run left by closing the page, or putting it away, keeps its best and what it picked up too. Only that is written, into the
+// save as it is now: another tab may have done more since
+function keepRun() {
+  if (!run || !(G.state === 'play' || G.state === 'paused')) return;
+  try {
+    const o = JSON.parse(localStorage.getItem(SAVE_KEY)), was = JSON.stringify(o), b = G.mode !== 'daily' ? o : o.daily.date === save.daily.date ? o.daily : null;
+    if (b) { b.best = Math.max(b.best || 0, run.score); b.bestNode = Math.max(b.bestNode || 0, W.cur); }
+    for (const k of ['shards', 'perfects']) { o[k] = (o[k] || 0) + save[k] - kept[k]; kept[k] = save[k]; }
+    if (JSON.stringify(o) !== was) localStorage.setItem(SAVE_KEY, JSON.stringify(o));
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); keepRun(); } });
+addEventListener('pagehide', keepRun);
 
 // ---------- main loop ----------
 let last = performance.now();

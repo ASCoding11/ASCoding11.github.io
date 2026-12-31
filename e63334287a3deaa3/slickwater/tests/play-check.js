@@ -1,0 +1,14 @@
+// Pools and running tracks (node tests/play.js tests/play-check.js): each is built, no model throws a shadow it hasn't got, gates are open, a pool is waded
+await ev(async () => { await __RP__.start('new'); if (RP.Run && RP.Run.cur) RP.Run.quit(); RP.Yards.fast = true; });
+let r = await ev(() => { const bad = []; let k = 0; for (const n in RP.Pool.id) { const m = RP.Pool.models[RP.Pool.id[n]]; k++; if (m.cast >= 0 && !m.lv[m.cast]) bad.push(n); } return { bad, k }; }); log(JSON.stringify(r)); ok('every shadow has its level', r.bad.length === 0 && r.k > 100);
+// (two models of one name: the one made last wins, and the other's owner sees a stranger in its place)
+r = await ev(() => [RP.Pool.models.length, Object.keys(RP.Pool.id).length]); log(r.join(' ')); ok('no two models share a name', r[0] === r[1]);
+// (a material that isn't one makes its part vanish without a word)
+r = await ev(() => { const bad = []; let k = 0; const old = RP.Pool.Geo.prototype.v, seen = new Set(); let now = ''; RP.Pool.Geo.prototype.v = function (...a) { if (a[11] && RP.Pool.MID[a[11]] == null) seen.add(now + ':' + a[11]); return old.apply(this, a); }; const model = RP.Pool.model; RP.Pool.model = n => { k++; }; RP.Yard.jobs.forEach((f, i) => { now = 'job ' + i; f(); }); RP.Pool.model = model; RP.Pool.Geo.prototype.v = old; return { k, bad: [...seen] }; }); log('models', r.k, JSON.stringify(r.bad)); ok('every material exists', r.k > 60 && !r.bad.length);
+for (const [n, x, z] of [['pool', 2385, -2425], ['track', 2829, 3078], ['projects pool', -654, -5200]]) {
+  await ev(async a => { await __RP__.go(a[0], a[1], 0); }, [x, z]);
+  r = await ev(async () => { for (let i = 0; i < 400 && (RP.Yards.busy || RP.Play.busy); i++) { __RP__.sim(1); await new Promise(q => setTimeout(q, 15)); } const p = RP.G.player.pos, o = RP.Play.items.filter(o => o.done && Math.hypot(o.x - p.x, o.z - p.z) < 200); return { busy: RP.Play.busy, n: o.length, H: o.map(o => o.L.H.length + ' of ' + o.L.B.length), err: RP.sys.errors.slice() }; });
+  log(n, JSON.stringify(r)); ok(n + ' is built without an error', r.n > 0 && !r.busy && !r.err.length);
+  if (n === 'track') continue;
+  r = await ev(() => { const p = RP.G.player.pos, o = RP.Play.items.filter(o => o.pool && o.swim && o.done).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0], b = o.L.at(0, 26), q = new THREE.Vector3(b.x, 0.3, b.z); let hz = 0; for (let i = 0; i < o.rim.length; i += 2) hz = Math.max(hz, Math.abs(o.rim[i] * Math.sin(o.yaw) + o.rim[i + 1] * Math.cos(o.yaw))); const a = o.L.at(0, hz + 6); q.set(a.x, 0.3, a.z); for (let i = 0; i < 80; i++) RP.W.move(q, (o.x - a.x) / 80, (o.z - a.z) / 80, 0.35, 1.8, 0.45); return Math.hypot(q.x - o.x, q.z - o.z); }); log(n, 'through the gate, stops', r.toFixed(2), 'm from the middle'); ok(n + ': its gate is open', r < 1);
+}

@@ -1,0 +1,31 @@
+// People in rooms (Q=low node tests/play.js tests/inside-check.js; ROOM=garage,diner,deli,jewel; PART=ways,walk,fight): ways between all the places of a
+// room and in from the street, guards who open doors, a fight indoors from behind the furniture
+const ROOM = (process.env.ROOM || 'garage,diner,deli,jewel').split(','), PART = (process.env.PART || 'ways,walk,fight').split(',');
+const BEHIND = { jewel: ['pike', 'clerk', 'till', 'window', 'loot', 'case.h'] };   // (behind the counter, which has no way in on foot)
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.settings.targeting = 'free';
+  window.Z = { run(n, fn) { RP._noDraw = true; const L = RP.sys.list.filter(s => !s.off && !/^(player|people|fights|collide|rooms|inside)$/.test(s.name)); L.forEach(s => { s.off = true; }); let i = 0; for (; i < n; i++) { __RP__.step(1); if (fn && fn(i) === false) break; } RP._noDraw = false; L.forEach(s => { s.off = false; }); return i; },
+    clear() { const G = RP.G; G.guards.slice().forEach(g => { g.alive = false; if (g.cover) g.cover.taken = null; if (g.actor.dispose) g.actor.dispose(); }); G.ents = G.ents.filter(e => e.team === 'player'); G.guards.length = 0; RP.Combat.noises.length = 0; RP.Alert.reset(true); G.player.hp = 100; },
+    len(p) { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i].x - p[i - 1].x, p[i].z - p[i - 1].z); return +L.toFixed(1); },
+    async into(id) { const r = RP.Rooms.all[id], a = r.at(0, 0, 2.5); Z.clear(); await __RP__.go(a.x, a.z, r.yaw); for (let i = 0; i < 90 && r.st !== 'in'; i++) { __RP__.sim(10); await new Promise(s => setTimeout(s, 30)); } __RP__.sim(30); Z.shut(r); return r; },
+    shut(r) { r.partL.forEach(p => { if (p.kind === 'door') { p.want = 0; p.t = 0; p.turn(0); } }); } }; });
+for (const id of ROOM) {
+  await ev(id => Z.into(id), id);
+  if (PART.includes('ways')) {
+    const r = await ev(id => { const r = RP.Rooms.all[id], W = RP.W, t = performance.now(); r.nav = r.navG = null; const g = RP.Inside.grid(r), ms = performance.now() - t, names = Object.keys(r.points), o = { room: id, ms: +ms.toFixed(1), cells: g.ok.length, cover: g.pts.length, low: g.pts.filter(p => p.low).length, doors: g.doors.map(d => d.p.name + (d.out ? '>' : '') + (d.p.locked ? ' locked' : '')).join(), none: [], pts: names.length }, P = r.points, from = P.in || P[names[0]]; const t1 = performance.now(); let n = 0;
+      names.forEach(k => { const q = P[k]; if (q.y > 1.2) return; n++; const w = W.path(from.x, from.z, q.x, q.z, 9000, 0.15); if (!w) o.none.push(k); }); const s = r.at(0, 0, -8), w = W.path(s.x, s.z, P[names[0]].x, P[names[0]].z, 9000, 0.15); o.each = +((performance.now() - t1) / (n + 1)).toFixed(2); o.street = w ? Z.len(w) : null; return o; }, id);
+    log(JSON.stringify(r)); ok(id + ': a way to every place', r.none.filter(k => !(BEHIND[r.room] || []).includes(k)).length === 0 && r.street != null); ok(id + ': something to hide behind', r.cover >= 8);
+  }
+  if (PART.includes('walk')) {
+    const r = await ev(id => { const r = RP.Rooms.all[id], g = RP.Inside.grid(r), o = { room: id, doors: [] }; RP.G.player.takeDamage = () => {}; g.doors.forEach(d => { if (d.p.locked) return; Z.clear(); Z.shut(r); const A = [d.x + d.nx * 1.3, d.z + d.nz * 1.3], B = [d.x - d.nx * 1.3, d.z - d.nz * 1.3]; if (!RP.W.navOk(A[0], A[1]) || !RP.W.navOk(B[0], B[1])) { o.doors.push([d.p.name, 'no room']); return; }
+      const m = RP.AI.spawnGuard('sentry', { x: A[0], z: A[1], yaw: 0 }, { passive: true }); m.post.x = B[0]; m.post.z = B[1]; let near = 9, away = 1; const f = Z.run(60 * 9, () => { near = Math.hypot(m.pos.x - B[0], m.pos.z - B[1]); if (d.p.t > 0.9) { const b = d.p.boxes[0][0], n = (b.x - d.x) * d.nx + (b.z - d.z) * d.nz; away = n < 0 ? 1 : 0; } return near > 1.05; }); near = near > 1.05 ? near : 0; o.doors.push([d.p.name, near < 0.4 ? +(f / 60).toFixed(1) : 'stuck ' + near.toFixed(1), d.p.want ? 'open' : 'shut', away ? 'away' : 'at him']); }); return o; }, id);
+    log(JSON.stringify(r)); ok(id + ': a guard opens every door and walks through', r.doors.every(d => d[1] === 'no room' || typeof d[1] === 'number' && (d[3] === 'away' || /street|safe/.test(d[0]))));
+  }
+  if (PART.includes('fight')) {
+    const r = await ev(id => { const G = RP.G, p = G.player, r = RP.Rooms.all[id], W = RP.W, L = RP.Inside.grid(r).pts.filter(q => q.room === id), o = { room: id }; Z.clear(); Z.shut(r); const a = r.at(0, 0, 1.6); p.pos.set(a.x, 0.15, a.z); RP.Cam.yaw = p.yaw = r.yaw; p.takeDamage = () => {}; Z.run(5);
+      // three of them, at the places farthest from the door that can be walked to
+      const ps = Object.values(r.points).filter(q => q.y < 1 && r.has(q.x, q.z, 0.65) && Math.hypot(q.x - a.x, q.z - a.z) > 4 && W.path(a.x, a.z, q.x, q.z, 9000, 0.15)).sort((x, y) => Math.hypot(x.x - a.x, x.z - a.z) - Math.hypot(y.x - a.x, y.z - a.z)), men = [0.2, 0.55, 0.9].map(f => ps[Math.min(ps.length - 1, Math.floor(ps.length * f))]).map(q => RP.AI.spawnGuard('sentry', { x: q.x, z: q.z, yaw: 0 })); const f = RP.Combat.fire, shots = {}; RP.Combat.fire = function (s) { if (s.team === 'guard') shots[s.uid] = (shots[s.uid] || 0) + 1; return f.apply(this, arguments); };
+      men.forEach(g => { g.brave = true; RP.AI.alertGuard(g, p.pos, false); }); let cov = 0, open = 0, stuck = 0, low = 0, out = 0; const pl = {}; Z.run(60 * 25, i => { if (i < 120) return; men.forEach(g => { if (g.state !== 'combat') { out++; return; } if (g.atCover) { cov++; if (g.cover && g.cover.low) low++; if (g.cover) pl[g.cover.door ? 'door' : g.cover.low ? 'low' : 'high'] = 1; } else open++; if (g.stuckT > 1 && !g.atCover) stuck++; }); }); RP.Combat.fire = f;
+      const n = cov + open || 1; o.men = men.map(g => Math.hypot(g.pos.x - a.x, g.pos.z - a.z).toFixed(1)); o.cover = +(cov / n).toFixed(2); o.stuck = +(stuck / n).toFixed(2); o.notIn = +(out / (n + out)).toFixed(2); o.shots = Object.values(shots); o.behind = Object.keys(pl).join(); o.open = r.partL.filter(q => q.kind === 'door' && q.want).map(q => q.name).join(); return o; }, id);
+    log(JSON.stringify(r)); ok(id + ': they fight from cover', r.cover > 0.5 && r.stuck < 0.1); ok(id + ': and they do fire', r.shots.length >= 2); await ev(() => { const c = RP.G.player; RP.R.draw(0); }); await shot(id);
+  }
+}

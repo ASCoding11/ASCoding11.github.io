@@ -117,6 +117,147 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-30', version: '2.259.1', title: 'Backrooms 1v1–4v4: online wins count once', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Opening the page again on the end screen of a match you won no longer counts the win twice.']},
+    {date: '2026-12-30', version: '2.259', title: 'New tool: Group board', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Send your group one link and see who\'s doing what, by when.',
+      'Late tasks and tasks nobody has taken stand out, so nothing gets missed.',
+      'It\'s on the Productivity page, free, with no account.']},
+    {date: '2026-12-30', version: '2.258.6', title: 'Slide Squad and Keyed Up: online races survive a bad signal', kind: 'fix',
+     tags: ['Slide Squad', 'Keyed Up'], items: [
+      'Slide Squad: lose the signal as a battle ends and you come back to the battle your friends are in, instead of pulling them out of it.',
+      'Slide Squad: the next battle starts on time even when the first driver is looking at another tab.',
+      'Slide Squad: a battle counts even if your rival leaves, or loses the signal, the moment it ends.',
+      'Keyed Up: a racer who drops out for a moment comes back to the same race, and whoever stayed keeps running it.',
+      'Slide Squad and Keyed Up: when two people go for a room\'s last seat at once, only one gets it.']},
+    {date: '2026-12-30', version: '2.258.5', title: 'Sloped: your best stays when you leave a run', kind: 'fix',
+     items: [
+      'A new best is now kept if you quit to the title, restart or press R in the middle of a run, or close the page.',
+      'A Daily drop that runs past midnight now counts for the day you started it.']},
+    {date: '2026-12-30', version: '2.258.4', title: 'Games start right after an update', kind: 'fix',
+     items: [
+      'Over 100 games no longer get stuck on loading because your browser kept an old piece of them.',
+      'Games you open straight from their link are now saved for playing without internet too. Big ones may need a second visit.']},
+    {date: '2026-12-30', version: '2.258.3', title: 'Alone in a lobby? Now it tells you how to play bots', kind: 'fix',
+     tags: ['Shell Crackers', 'Props vs Hunters', 'Chromaflage'], items: [
+      'Shell Crackers, Props vs Hunters and Chromaflage: if nobody else is online yet, the waiting screen says how to jump into practice with bots.',
+      'Props vs Hunters: the lobby panel no longer covers the key hints at the bottom of the screen.']},
+    {date: '2026-12-30', version: '2.258.2', title: 'Slide Squad: the Look tab shows what is yours and what is free', kind: 'fix',
+     tags: ['Slide Squad'], items: [
+      'The Look tab shows free paint, wheel colours and the looks you own for now.',
+      'Every look you bought stays on your car. Cars and parts are as they were.']},
+    {date: '2026-12-30', version: '2.258.1', title: 'Signing in anywhere keeps your play time', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'Play as a guest, then sign in with Google from any page: your hours and records on the Leaderboards now come with you.',
+      'Before, that only worked if you signed in on the home page or in the Back Room.']},
+    {date: '2026-12-30', version: '2.258', title: 'New tool: Test me', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Paste your notes and get quizzed on the terms in them.',
+      'What you miss comes back in the same round, then again on later days.',
+      'It\'s on the Productivity page, free, with no account and no AI.']},
+    {date: '2026-12-30', version: '2.257', title: 'New tool: Rubric check', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Paste a rubric and your draft, then tap the sentences that meet each point.',
+      'Paste a new version and your marks move with it.',
+      'It\'s on the Productivity page, free, with no account and no AI.']},
+    {date: '2026-12-30', version: '2.256', title: 'New tool: Activities list', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Write your college activities to the Common App\'s limits and see exactly what would get cut off.',
+      'Trim wordy lines with one click, then copy each box across.',
+      'It\'s on the Productivity page, free, with no account.']},
+    {date: '2026-12-30', version: '2.255', title: 'New tool: Grade planner', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Find out what you need on the final to get the grade you want.',
+      'See what each missing assignment is costing you, and what handing it in late would bring back.',
+      'Type your classes in or bring them over from Canvas. It\'s on the Productivity page, free, with no account.']},
+    {date: '2026-12-30', version: '2.254.16', title: 'Battle Royale: hands that look right', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Pick something up down a ramp and it comes up to your hand, then in to your chest, instead of vanishing.',
+      'Pick something up beside a wall and your gun swings down out of the way, then comes back up.',
+      'Open a Medkit and your fist stays below your chin, not in front of your face.']},
+    {date: '2026-12-30', version: '2.254.15', title: 'Bot team-mates come for you', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Knocked down in Duos or Trios, a bot team-mate now comes to pick you up from far off, up or down a hill, or on another floor']},
+    {date: '2026-12-30', version: '2.254.14', title: 'Handwriting shows your page sooner', kind: 'fix',
+     tags: ['Handwriting'], items: [
+      'On a phone, the paper is on screen as soon as you open it, with paper, ink and saving options folded into one row.',
+      'Saving a picture of a longer piece now tells you which page you saved, and how to get the rest.']},
+    {date: '2026-12-30', version: '2.254.13', title: 'Canvas Wrapped tells you what to try next', kind: 'fix',
+     tags: ['Canvas Wrapped'], items: [
+      'A new slide turns your numbers into up to three things to do, like which class to start a day sooner or which missing work to ask about.',
+      'It compares your scores on early and last-minute work, when there are enough of both to be fair.']},
+    {date: '2026-12-30', version: '2.254.12', title: 'Prompted puts your draft first', kind: 'fix',
+     tags: ['Prompted'], items: [
+      'On a phone, opening an essay now shows your draft straight away, and the word count stays in view while you write.',
+      'Track your main 650-word Common App essay next to your supplements, due with your first school.',
+      'Paste "respond to one of the following" and Prompted knows you only have to write one.',
+      'Prompts copied from a form with * marks no longer run together.']},
+    {date: '2026-12-30', version: '2.254.11', title: 'Nearword: your Unlimited word waits for you', kind: 'fix',
+     tags: ['Nearword'], items: [
+      'Play unlimited, after the word of the day, now goes on with the Unlimited word you had begun, with all your guesses. Before, it started a new one.']},
+    {date: '2026-12-30', version: '2.254.10', title: 'Docket: smarter plans for tests and pasted lists', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Studying for a test is now planned before the test day, not the evening after it.',
+      'Add "Chem test Friday" and Docket files it under Chemistry by itself.',
+      'Fix the title of anything you typed or pasted, right from its details.',
+      'On phones, today\'s work is no longer listed twice and messages stay off the Done buttons.']},
+    {date: '2026-12-30', version: '2.254.9', title: 'Deepword: finishing yesterday\'s dive leaves today\'s alone', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Finish yesterday\'s dive in an old tab after midnight, and the dive you have started today stays, and so do its answers once it is finished.']},
+    {date: '2026-12-30', version: '2.254.8', title: 'Rimshot: your best Shootout is kept when you leave early', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Pass your best Shootout score and it is saved with that basket, even if you go to the menu, restart or close the page before the minute is up.']},
+    {date: '2026-12-30', version: '2.254.7', title: 'Spire: your first finish of the sky obby pays in full', kind: 'fix',
+     tags: ['Spire'], items: [
+      'Reach the summit of the obby for the first time and you get the full prize: 100 coins and 300 XP. It was paying 10 and 40.',
+      'The 20-coin prize for finishing a world comes once, the first time you clear it.']},
+    {date: '2026-12-30', version: '2.254.6', title: 'Jarvis always sounds like Jarvis', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis sometimes spoke in a completely different voice. Now it\'s always Lewis, and anything he can\'t say is shown on the screen.']},
+    {date: '2026-12-30', version: '2.254.5', title: 'Jarvis has a deeper voice', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis is now spoken by Lewis, a different British man with a much deeper voice.']},
+    {date: '2026-12-30', version: '2.254.4', title: 'Jarvis has a proper voice now', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Jarvis now speaks as a British man, on every computer. Before, it used whatever voice your browser happened to have.']},
+    {date: '2026-12-30', version: '2.254.3', title: 'Jarvis: find out if a friend could fool it', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'After someone else reads 10 lines, Jarvis says whether it would keep out at least 99 of 100 sentences they say, and gets stricter if it has to.']},
+    {date: '2026-12-30', version: '2.254.2', title: 'Jarvis: harder to fool with a single word', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'After "Test me", Jarvis is stricter about single words like "undo". If it isn\'t sure it\'s you, it asks for a whole sentence.']},
+    {date: '2026-12-30', version: '2.254.1', title: 'Jarvis: test how well it knows your voice', kind: 'fix',
+     tags: ['Jarvis'], items: [
+      'Choose "Test me" and say 20 short things, and Jarvis sets itself to your voice, so someone who sounds like you has a harder time getting past.',
+      'Then dare a friend to try. Jarvis counts how often it would take them for you, and keeps nothing of their voice.']},
+    {date: '2026-12-30', version: '2.254', title: 'Jarvis: a sleeker look, and watch your design take shape', kind: 'feature',
+     cover: 'A sleeker Jarvis', tags: ['Jarvis'], items: [
+      'Jarvis has a new look, with finer lettering and more realistic metal.',
+      'While a design is being made, your words float around it in 3D and a ring shows how far along it is.',
+      'Say "make me a prompt for..." and Jarvis gets your words ready to paste into Claude, which writes it.',
+      'Say "open the games" to jump to another part of the site.']},
+    {date: '2026-12-30', version: '2.253.4', title: 'New look for the engineering projects', kind: 'fix',
+     items: [
+      'Joukowsky Dynamics, Tideline and Applied Robotics have been redesigned, with the 3D models and circuit drawings front and centre.']},
+    {date: '2026-12-30', version: '2.253.3', title: 'A sleeker look for the study apps', kind: 'fix',
+     items: [
+      'Docket, Prompted, Boxed and Hype Cycle Exchange have a new dark look, with bigger headings and calmer panels.',
+      'Handwriting Typewriter is now a clean desk with your page in the middle, and it has a proper dark mode.']},
+    {date: '2026-12-30', version: '2.253.2', title: 'Boostball: the 3-2-1 countdown no longer hides behind the tip on phones', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'On a phone, the first kickoff\'s countdown and the controls tip now each have their own space.',
+      'In Spanish, the drift button\'s word fits inside its circle.']},
+    {date: '2026-12-30', version: '2.253.1', title: 'Long Hunt: animals run round the water', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'Frightened deer, zebras and other land animals now run round lakes and pools instead of galloping along the bottom.',
+      'Heat should be a little easier, because its animals stay where you can hit them. Some other hunts near water may be a little harder.']},
+    {date: '2026-12-30', version: '2.253', title: 'Jarvis: a 3D workbench you talk to', kind: 'feature',
+     tags: ['Engineering', 'Voice'], link: {text: 'Open Jarvis', href: '/jarvis/'}, items: [
+      'Say “build me a robot arm”, then “blow it up” to see every part.',
+      'Teach it your voice, and it ignores most other people.',
+      'Save what you make for 3D printing.']},
     {date: '2026-12-29', version: '2.252.1', title: 'Handwriting reads your photos better', kind: 'fix',
      tags: ['Website'], link: {text: 'Open Handwriting', href: '/handwriting/'}, items: [
       'The photo reader has a new brain, about three times bigger, that trained overnight on the same handwriting.',

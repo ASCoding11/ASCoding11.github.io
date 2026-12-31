@@ -1,0 +1,7 @@
+// own curbs that still stand in new road
+const fs=require('fs'),zlib=require('zlib'),R='/home/user/ASCoding11.github.io/e63334287a3deaa3/slickwater/',dir=R+'assets/city/t/';
+global.self=global; global.importScripts=()=>{}; global.onmessage=null; (0,eval)(fs.readFileSync(R+'js/city/worker.js','utf8').replace("'use strict';",''));
+for(const f of fs.readdirSync(dir)){ const [tx,tz]=f.replace('.bin','').split('_').map(Number); const b=zlib.gunzipSync(fs.readFileSync(dir+f)); const t=unpack(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)); const m={tx,tz,cuts:[],gone:[],url:''},ox=tx*256+128,oz=tz*256+128;
+  relay(t,m); strip(t,tx*256,tz*256); if(!t.stripped) continue; marks(t); painted(t,m); const K=kinds(t); overrun(t,K);
+  for(let i=0;i<t.n_cX;i++) if(t.cK[i]===0){ const q=[t.cX[i*4],t.cX[i*4+1],t.cX[i*4+2],t.cX[i*4+3]],x=(q[0]+q[2])/2,z=(q[1]+q[3])/2,L=Math.hypot(q[2]-q[0],q[3]-q[1])/64; if(L<.3||!inNew(t,x,z)) continue; const lo=loose(t,K,...q)&&!edging(t,i); if(lo) continue;
+    const D=Q*2,nx=(q[3]-q[1])/L/64,nz=-(q[2]-q[0])/L/64,k=o=>{const a=Math.floor((x+nx*o)*D+256),c=Math.floor((z+nz*o)*D+256); return a>=0&&c>=0&&a<512&&c<512?K[c*512+a]:-1;}; console.log(f.padEnd(12),L.toFixed(1).padStart(5),'('+(q[0]/64+ox).toFixed(1)+','+(q[1]/64+oz).toFixed(1)+') ('+(q[2]/64+ox).toFixed(1)+','+(q[3]/64+oz).toFixed(1)+')','beside:',[-48,-24,24,48].map(k).join(' '),edging(t,i)?'edge':''); } }

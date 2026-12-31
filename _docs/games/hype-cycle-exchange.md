@@ -17,7 +17,7 @@ screens it has a 44 px tap area). It is dark unless Light is picked: Auto and Da
 grey version for projectors (`:root[data-theme="light"]`). The choice is the site-wide localStorage `theme`; the
 game's own saved data, keys and rooms are unchanged.
 
-**Card picture:** `preview.png` (1920 × 1200) shows a class game mid-trade in this dark look; it is the picture on
+**Card picture:** `preview.png` (1920 × 1200) shows a Daily Challenge market after a round, in this dark look; it is the picture on
 the game's card, in the home page's preview window and on its phone tile
 (`e63334287a3deaa3/m/thumbs/hype-cycle-exchange.jpg`, the same picture at 560 × 350), and the share picture of the
 home page, Web Development Projects, the showcase and the game and its guide, so retake it if the look changes (and
