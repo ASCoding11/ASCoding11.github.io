@@ -40,7 +40,7 @@ address itself, which answers with a 404 status before it forwards, so search en
 every game's page (changed December 2026). The script reads `GO` and `OLD` from `404.html` for the word (an old slug
 such as `driftfall` becomes `drop-zone`) and stops if a slug isn't there. They load
 `pages.css`, are indexed, and every address is in `sitemap.xml` and `_routes.json` (so `functions/_middleware.js`
-points their canonical links at ascoding11.com and adds the AdSense site code). The Back Room itself is still
+adds the AdSense site code; the script writes ascoding11.com as their main address itself). The Back Room itself is still
 noindex. Only original games belong here (no secret or preview games, nothing made from another game's characters or
 art). The games go by the names they have in the Back Room (13 were still under their old ones until 23 Dec 2026),
 while their addresses (`slug`) keep the name they were first published under; when you rename a game, change its

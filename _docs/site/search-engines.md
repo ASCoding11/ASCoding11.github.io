@@ -12,11 +12,17 @@ Black Tie, Hemlock, Road Rascals, Wet Paint, the tycoons), archived games withou
 `offline.html`, `404.html` and the old redirect pages at the site root. When a preview opens to everyone, give it
 the same tag, canonical link and sitemap entry.
 
-**The public pages** name ascoding11.github.io in their files, and `functions/_middleware.js` turns that into
-ascoding11.com as they leave ascoding11.com, but only for the addresses listed in `_routes.json`. So **a new public page
-goes in `_routes.json` as well as `sitemap.xml`** (Contact, Terms and the Explore pages were missed until 25 Dec 2026, so
-Google was told their main address was the github.io copy). `node --test _tests/main-address.test.js` names any that are
-missing, and checks the list stays under Cloudflare's 100.
+**The public pages** name ascoding11.com as their main address in the files themselves (`<link rel="canonical">` and
+`og:url`; Arjun's yes, 30 Dec 2026), so the copy at ascoding11.github.io points there too. Until then they named
+github.io, and `functions/_middleware.js` turned that into ascoding11.com only as they left ascoding11.com, so the two
+copies each claimed to be the main one. Write a new public page's two lines with ascoding11.com, the way the Back Room's
+pages do. `sitemap.xml` and `robots.txt` still name github.io in the files and the middleware still rewrites those two on
+ascoding11.com; the github.io list is kept so Google comes back to the old addresses and sees where they point. Pictures
+(`og:image`) and the site data's `url` lines still name github.io, where they open just as well.
+
+**A new public page** goes in `sitemap.xml`, and in `_routes.json` if it is under `play/`, because the middleware also
+adds the AdSense site code there. `node --test _tests/main-address.test.js` checks both the addresses and the `play/`
+pages, and that the list stays under Cloudflare's 100.
 
 **Descriptions:** Google cuts a page's description at about 155 characters and its title at about 60, so the public pages'
 fit in that, with "free" and what the page does first. The home page's title and description (seven copies in `index.html`,
