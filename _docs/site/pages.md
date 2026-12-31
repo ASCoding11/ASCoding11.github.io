@@ -2,30 +2,32 @@
 
 `pages.css` · [All notes](../../README.md)
 
-the look of the public pages beyond the home page. Loaded straight after `site.css` (before the page's own
-`<style>`) by Web Development Projects ("Web Apps" in the top bar since 25 Dec 2026, to keep the bar short on phones), Productivity, Engineering Projects, Marketplace, About, Outreach, Contact,
-Terms, the page-not-found page (`/pages.css`), Docket, Prompted, Project Daedalus and the Docket, Prompted, Boxed
-and Hype Cycle Exchange guides. It matches the home page: the same top bar with the logo (see `logo/`), Inter Tight
-headings in sentence case, mono labels with an orange dot, rounded cards, white main buttons and orange accents.
+the colours and theme of the public pages beyond the home page. `site.css` holds the whole base look (type, floating
+top bar, page header, project cards, buttons, reading pages); `pages.css` adds the theme's colours, the touch rules and
+printing. It is loaded straight after `site.css` (before the page's own `<style>`) by the home page, Web Development
+Projects, Productivity, Engineering Projects, Marketplace, About, Outreach, Contact, Terms, the page-not-found page,
+Docket, Prompted, Project Daedalus, the guides and the Back Room's `games.css`.
+
+**Look (December 2026 redesign, "Stage"):** one typeface, Mona Sans (headings `font-stretch:125%`, weight 650 to 760,
+letter-spacing about -.035em; no mono type except in code). Surfaces are told apart by fill, not borders: cards 28 px
+round, smaller ones 18, inputs 14, buttons fully round (the main one an ink pill, others a `--panel-2` pill). No lines
+under headers, no shadows on the dark look, no fade-ups on scroll. Dark colours: ground `#0A0808`, panel `#151112`,
+panel-2 `#1F1A1B`, ink `#F5F0EC`, accent `#FF8A1F`, oxblood `#7A0F16`. Light: white, `#F6F3F1`, ink `#120D0D`, accent
+`#A84A00`. Small text on `--panel-2` uses `--ink-2`. The `font:` shorthand resets the width, so write
+`font:expanded 700 ...` for a wide heading.
+
+**Page header:** `<header class="page-head">` with `<div class="title">` (crumbs, kicker, `h1`) and `<div class="lead">`
+(intro, buttons). Title left and lead right from 900 px wide, stacked below. **Top bar:** a floating, blurred pill on one
+row; on a phone the links swipe sideways with faded edges and `theme.js` scrolls the current page into view. The label
+"Engineering Projects" is "Engineering" in the bar.
 
 **The notch (December 2026):** `site.css` gives `body` side padding of 16 px or the phone's own side margins
 (`safe-area-inset-left/right`), whichever is more, so no page's words are under it sideways. My replays has the same.
 
-**Two shades:** the pages the top bar opens and the footer pages (About, Outreach, Contact, Terms, page not found)
-use the home page's own colours exactly (`--ground` #08090B, flat, no glow, and #08090B as the browser bar colour);
-if the home page's colours (`:root:has(.hero)` in `index.html`) change, change them here too. Pages inside a project
-(Docket, Prompted, Project Daedalus and the four guides) have `data-look="project"` on their `<html>` tag and get
-the same look on charcoal grey (`--ground` #1B1D21) with a faint maroon and orange glow at the top, a little
-different from the home page. A new page inside a project gets that attribute; a new top-level page doesn't. Like
-the home page, these pages are dark unless Light is picked in the theme switch: Auto and Dark both give the dark
-version (`:root:not([data-theme="light"])`, whatever the device is set to), and Light gives the home page's light
-colours, or a light grey inside a project (`:root[data-theme="light"]`). It only changes colours, type, corners and
-spacing; each page's layout still comes from `site.css` and its own styles. It points `--display` at Inter Tight, so
-a page's own headings that use `var(--display)` follow (write new ones in sentence case, without
-`text-transform:uppercase`). These pages load Inter Tight, IBM Plex Sans and IBM Plex Mono from Google Fonts, not
-Big Shoulders. A new public page that uses `site.css` should load `pages.css` and that font line too. Boxed and Hype
-Cycle Exchange have the same grey look written into their own styles (see their entries); the Back Room and every
-game keep their own looks.
+**Grounds:** all pages share one dark ground. Pages inside a project (`data-look="project"` on `<html>`) get a faint
+oxblood and orange glow at the top. Like the home page, they are dark unless Light is picked in the theme switch
+(`:root:not([data-theme="light"])`). Boxed, Hype Cycle Exchange, the offline page, privacy and analytics don't load
+these files and copy the colours into their own styles, so change them there too.
 
 **Heading levels (December 2026):** headings never skip a level, because screen readers list them as an outline. On
 Web Development Projects, Productivity, Engineering and Explore the title is `h1`, each card's name `h2` and the
@@ -33,19 +35,17 @@ steps inside a card `h3`; Prompted's three steps are `h3` under their `h2` too. 
 `.body h2` like `.body h3` and `.step h3` like `.step h4`, since the Back Room's cards and the Marketplace still
 use the older tags. A new card or step takes the level its page already uses, never one picked for its size.
 
-**No jump when the web fonts arrive (December 2026):** `site.css` starts with stand-in fonts ("Plex Sans Fallback",
-"Inter Tight Fallback"): the device's own Arial, resized to take the same room as the web fonts, so text keeps its lines
-when the real ones load. They cover only letters and punctuation (`unicode-range`), so arrows and symbols still come from
-the device's own font. Keep each one right after its web font in `--body` and `--head`. Text widths in `site.css`,
-`pages.css`, the home page, Outreach and the Marketplace are in `em`, not `ch`: `ch` is the width of a "0" in whichever
-font is showing, so a box set in `ch` changed width when the font loaded. In IBM Plex Sans 1ch is 0.6em, and in Inter
-Tight 600 it is 0.63em. Pages with other fonts (Canvas Wrapped, Firsthand, Handwriting) keep their own widths.
+**No jump when the web fonts arrive:** `site.css` starts with a stand-in font, "Mona Sans Fallback": the device's own
+Arial resized (measured from the real font, one face per weight range and one for the wide headings) to take the same
+room, so text keeps its lines when Mona Sans loads. It covers only letters and punctuation (`unicode-range`). Keep it
+right after Mona Sans in `--body` and `--head`. Text widths are in `em`, not `ch`, because `ch` changes with the font.
 
-**Jump list (December 2026):** Web Development Projects and Productivity each have a row of links under the intro
-(`<nav class="jump">`, using the `.related` cards), one for every project on the page, because each page is over three
-screens tall and only the first project showed. Each `<article class="project">` has an `id` the link points to. When you
-add, rename or remove a project there, change its link too. On a screen 640 px wide or less it shows names only, two
-across.
+**Project cards** (Web Development Projects, Productivity, Engineering): a large picture beside the name, a short text,
+tags and the buttons; the features and notes are folded into `<details class="more">` ("What's inside"). The `.jump`
+row under the header is a slim row of pills, one per project: when you add, rename or remove a project, change its
+pill too. **Long reading pages** (`.guide`) are a centred 720 px column; with four or more `h2`s `theme.js` adds a
+floating contents list (`.toc`) in the left margin on screens 1220 px and wider (`data-no-toc` turns it off, as on
+Daedalus, which has its own list).
 
 **Small links on touch screens (December 2026):** `pages.css` gives the logo, the trail above the title (`.crumbs a`),
 a game page's type link (`.kicker a`) and the Marketplace's "Rules and fees" fold-out room to tap that can't be seen,
@@ -79,3 +79,5 @@ themes, and leaves out the top bar, buttons and pop-up messages. It is print onl
 (about 630 x 700), so the picture has to be about 1,200 px wide to fill it. That is why `sizes` says 1200px even though
 the card looks half that wide. A Retina screen therefore takes the 1920 px file: Princeton's is
 `explore/princeton/preview-1920.webp` (238 KB), and `preview.jpg` (526 KB) is only the fallback and the link picture.
+
+**Numbers:** don't use `font-variant-numeric:tabular-nums` with Mona Sans: its tabular figures have a slashed zero.

@@ -46,3 +46,7 @@ art). The games go by the names they have in the Back Room (13 were still under 
 while their addresses (`slug`) keep the name they were first published under; when you rename a game, change its
 `name` and text in the JSON too. When a game is added there, add it to `games.json`, rerun the script and add the
 new address to `sitemap.xml` and `_routes.json`.
+
+**Look (December 2026 redesign):** the generator's own CSS follows `pages.md`: borderless rounded cards, a pill search
+box and type tabs, a full-width rounded picture on a game's page and its text in filled panels (two columns on a wide
+screen). The hub's "About the games" text sits below the grid. Change the look in the generator and rerun it.

@@ -2,8 +2,8 @@
  * The public pages' theme: dark unless Light is picked, over site.css's base look. Loaded straight after site.css and
  * before the page's own <style>:
  *
- *   <link rel="stylesheet" href="../site.css?v=20261229r">
- *   <link rel="stylesheet" href="../pages.css?v=20261229r">
+ *   <link rel="stylesheet" href="../site.css?v=20261231a">
+ *   <link rel="stylesheet" href="../pages.css?v=20261231a">
  *
  * Pages inside a project say so on their <html> tag, data-look="project", and get an oxblood glow at the top of the
  * same ground. See _docs/site/pages.md.

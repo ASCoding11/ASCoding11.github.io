@@ -5,7 +5,7 @@
 Project Daedalus, a build plan for a compact one-stick Bluetooth LE game controller made in a batch of about 30
 (public, in the sitemap, with a card on the Engineering page and in the home page's Engineering card). It is a
 reading page with a few live parts, not a workbench: `index.html` uses the `.guide` styles from `site.css` (with the
-grey look of `pages.css`) plus a `<style>` block of its own (`dd-` classes: inline SVG drawings that take their
+project look of `pages.css`) plus a `<style>` block of its own (`dd-` classes: inline SVG drawings that take their
 colours from the site's variables, wide tables in `.dd-scroll` wrappers so they scroll sideways on a phone, the code
 box, the 3D viewer and the tester). `preview.jpg` is the card picture. On the Engineering page its card link has
 the extra class `whole` (`site.css`), so beside the text the drawing shows uncropped instead of cut at the controller's

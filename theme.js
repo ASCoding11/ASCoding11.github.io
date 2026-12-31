@@ -86,16 +86,14 @@
       '.theme-sw .tsw-b[aria-expanded="true"]{color:var(--ink);border-color:var(--ink-2)}' +
       '@media (hover:hover) and (pointer:fine){.theme-sw .tsw-b:hover{color:var(--ink);border-color:var(--ink-2)}.theme-sw .tsw-m button:hover{background:var(--panel-2,var(--line))}}' +
       '.theme-sw svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
-      '.theme-sw .tsw-m{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:max-content;min-width:150px;margin:0;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}' +
+      '.theme-sw .tsw-m{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:max-content;min-width:150px;margin:0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}' +
       '.theme-sw .tsw-m[hidden]{display:none}' +
-      '.theme-sw .tsw-m button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;font-family:var(--body,var(--f-b,inherit));font-size:14px;line-height:1.2;text-align:left;white-space:nowrap;cursor:pointer}' +
+      '.theme-sw .tsw-m button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:11px;background:none;color:var(--ink);font:inherit;font-family:var(--body,var(--f-b,inherit));font-size:14px;line-height:1.2;text-align:left;white-space:nowrap;cursor:pointer}' +
       '.theme-sw .tsw-m button:focus-visible{background:var(--panel-2,var(--line))}' +
       '.theme-sw .tsw-m button[aria-checked="true"]{color:var(--accent);font-weight:600}' +
       '.theme-sw .tsw-m small{margin-left:auto;padding-left:8px;font-size:12px;font-weight:400;color:var(--ink-2)}' +
-      // in the top bar: right after Sign in, also when the two wrap onto a second line (the nav's margin-left:auto
-      // still pushes them right on a wide screen; on a phone the wordmark's margin pushes them right, as before)
-      '.topbar{justify-content:flex-start}.topbar .theme-sw{margin-left:-8px}' +
-      '@media (max-width:700px){.topbar .theme-sw{order:1}.topbar>:first-child{margin-right:auto}}';
+      // in the top bar it comes last, after Sign in (site.css gives the bar its look and order)
+      '.topbar{justify-content:flex-start}';
     document.head.appendChild(css);
   }
   function show(el, v) {
@@ -176,4 +174,54 @@
   window.addEventListener('load', function () { switches.forEach(function (el) { label(el, read()); }); tint(); });
 
   window.SiteTheme = { get: read, set: set, wire: wire };
+
+  /* ---------- the top bar's menu on a narrow screen: one row that swipes ----------
+     The current page is scrolled into view, and site.css fades whichever edge has more beyond it. */
+  function navRow() {
+    var n = document.querySelector('.topbar .nav');
+    if (!n) return;
+    function mark() {
+      var over = n.scrollWidth - n.clientWidth;
+      n.classList.toggle('fade-l', over > 2 && n.scrollLeft > 2);
+      n.classList.toggle('fade-r', over > 2 && n.scrollLeft < over - 2);
+    }
+    function centre() {
+      var c = n.querySelector('[aria-current="page"]');
+      if (c && n.scrollWidth > n.clientWidth) n.scrollLeft = c.offsetLeft - (n.clientWidth - c.offsetWidth) / 2;
+      mark();
+    }
+    n.addEventListener('scroll', mark, { passive: true });
+    // the bar narrows when Sign in arrives, and the words widen when the web font does
+    if (window.ResizeObserver) new ResizeObserver(centre).observe(n);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
+    centre();
+  }
+
+  /* ---------- a long reading page (.guide): its headings listed beside it on a wide screen ---------- */
+  function contents() {
+    var g = document.querySelector('.guide'), h = g ? g.querySelectorAll('h2') : [];
+    if (h.length < 4 || g.querySelector('.toc') || g.hasAttribute('data-no-toc')) return;
+    var nav = document.createElement('nav'), links = [];
+    nav.className = 'toc';
+    nav.setAttribute('aria-label', 'On this page');
+    Array.prototype.forEach.call(h, function (x, i) {
+      if (!x.id) x.id = 'part-' + (i + 1);
+      var a = document.createElement('a');
+      a.href = '#' + x.id;
+      a.textContent = x.textContent;
+      nav.appendChild(a);
+      links.push(a);
+    });
+    g.insertBefore(nav, g.firstChild);
+    function spot() {
+      var on = 0;
+      for (var i = 0; i < h.length; i++) if (h[i].getBoundingClientRect().top < 140) on = i;
+      links.forEach(function (a, i) { if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', spot, { passive: true });
+    spot();
+  }
+  function pageBits() { navRow(); contents(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pageBits);
+  else pageBits();
 })();

@@ -13,6 +13,6 @@ default, since these pages are dark unless Light is picked, and the black one wh
 (`.wordmark::before`, 36 × 28 px, hanging 4 px over the line above and below so the bar is no taller than it was
 with the old dot), and large in the home page hero, beside the name, or above it on screens up to 860 px wide or
 taller than they are wide (`.hero-logo`, inside the `<h1>` and sized in em so it grows and shrinks with the name,
-with `aria-hidden` since the name says the same; the name tops out at 218 px so the two always fit the 1180 px
+with `aria-hidden` since the name says the same; the name tops out at 176 px so the two always fit the 1180 px
 column). The favicon and app icons in `icons/` are separate and unchanged. To change the logo, replace both SVGs
 (and PNGs) under the same names, keeping the two versions identical apart from that one colour.

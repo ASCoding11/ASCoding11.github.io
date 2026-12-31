@@ -42,36 +42,44 @@ HEAD = '''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script>
-<link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/pages.css">
-<meta name="theme-color" content="#08090B">
+<link rel="stylesheet" href="/site.css?v=20261231a">
+<link rel="stylesheet" href="/pages.css?v=20261231a">
+<meta name="theme-color" content="#0A0808">
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
-.pg-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:22px 0 46px}}
-.pg-card{{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .16s,transform .16s}}
-@media (hover:hover) and (pointer:fine){{.pg-card:hover{{border-color:var(--ink-3);transform:translateY(-2px)}}}}
+.pg-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:18px 0 0}}
+.pg-card{{display:block;border-radius:18px;overflow:hidden;background:var(--panel);color:var(--ink);text-decoration:none;transition:background-color .16s,transform .2s var(--ease)}}
+@media (hover:hover) and (pointer:fine){{.pg-card:hover{{background:var(--panel-2);transform:translateY(-3px)}}}}
 .pg-card img{{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--panel-2)}}
-.pg-card div{{padding:14px 16px 16px}}
-.pg-card h3{{margin:0 0 6px;font:600 19px/1.2 var(--display)}}
-.pg-card p{{margin:0;color:var(--ink-2);font-size:15px;line-height:1.45}}
-.pg-cat{{margin:40px 0 0;font:600 26px/1.2 var(--display)}}
-.pg-hero{{display:block;width:100%;height:auto;max-width:760px;aspect-ratio:8/5;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:26px 0 0}}
-.pg-body{{max-width:68ch;font-size:17px;line-height:1.6}}
-.pg-body h2{{font:600 24px/1.25 var(--display);margin:36px 0 10px}}
+.pg-card div{{padding:14px 18px 18px}}
+.pg-card h3{{margin:0 0 6px;font:expanded 680 18px/1.2 var(--head);letter-spacing:-.028em}}
+.pg-card p{{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.45}}
+.pg-cat{{margin:56px 0 0;scroll-margin-top:84px}}
+.pg-hero{{display:block;width:100%;height:auto;aspect-ratio:8/5;max-height:640px;object-fit:cover;border-radius:28px;margin:30px 0 0}}
+.pg-meta{{font-size:14px;font-weight:500;color:var(--ink-3);margin:12px 0 0}}
+.pg-actions{{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}}
+.pg-body{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:16.5px;line-height:1.65}}
+.pg-body > section{{background:var(--panel);border-radius:18px;padding:26px 28px}}
+.pg-body > section.wide,.pg-body > .pg-actions{{grid-column:1/-1}}
+.pg-body > .pg-actions{{margin:10px 0 0}}
+.pg-body h2{{font-size:21px;margin:0 0 10px}}
+.pg-body p{{margin:0}}
+.pg-body ol,.pg-body ul{{margin:0;padding-left:20px}}
 .pg-body li{{margin:6px 0}}
-.pg-meta{{font:500 13px/1.4 var(--mono);color:var(--ink-2);letter-spacing:.04em;margin:14px 0 0}}
-.pg-actions{{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}}
+.pg-body li::marker{{color:var(--accent)}}
+.pg-about{{max-width:44em;margin:64px 0 0;color:var(--ink-2);font-size:15.5px}}
+@media (max-width:760px){{.pg-body{{grid-template-columns:minmax(0,1fr)}}.pg-body > section{{padding:22px 20px}}.pg-hero{{border-radius:18px}}}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="/">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/"{cur}>Games</a><a href="/projects/">Web Apps</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a></nav>
+    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/"{cur}>Games</a><a href="/projects/">Web Apps</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering</a></nav>
   </div>
 '''
 
@@ -86,23 +94,23 @@ FOOT = '''  </main>
 
 
 # The hub's search box and tabs (play/find.js), only on the hub
-FIND_CSS = '''.pg-find{margin:34px 0 0}
-.pg-box{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 8px 0 15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .15s,box-shadow .15s}
-.pg-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+FIND_CSS = '''.pg-find{margin:8px 0 0}
+.pg-box{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 10px 0 22px;border:2px solid transparent;border-radius:999px;background:var(--panel);transition:border-color .16s}
+.pg-box:focus-within{border-color:var(--accent)}
 .pg-box svg{flex:none;color:var(--ink-2)}
 .pg-box input{flex:1;min-width:0;padding:13px 0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:17px}
 .pg-box input::placeholder{color:var(--ink-2)}
 .pg-box input::-webkit-search-cancel-button{display:none}
-.pg-x{flex:none;width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--ink-2);font-size:22px;line-height:1;cursor:pointer}
+.pg-x{flex:none;width:40px;height:40px;border:0;border-radius:999px;background:var(--panel-2);color:var(--ink-2);font-size:22px;line-height:1;cursor:pointer}
 @media (hover:hover) and (pointer:fine){.pg-x:hover{color:var(--ink)}}
 .pg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.pg-tab{flex:none;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink-2);font:600 15px/1 var(--body,inherit);white-space:nowrap;cursor:pointer}
-@media (hover:hover) and (pointer:fine){.pg-tab:hover{color:var(--ink);border-color:var(--ink-3)}}
-.pg-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.pg-tab small{margin-left:7px;font:500 12px/1 var(--mono);opacity:.75}
+.pg-tab{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:var(--panel-2);color:var(--ink-2);font:600 14.5px/1 var(--body,inherit);white-space:nowrap;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.pg-tab:hover{color:var(--ink)}}
+.pg-tab[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.pg-tab small{margin-left:7px;font-size:12px;opacity:.85}
 .pg-msg{margin:18px 0 0;color:var(--ink-2);font-size:16px}
 .pg-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
-.pg-more p{margin:0;color:var(--ink-2);font-size:16px}
+.pg-more p{margin:0;color:var(--ink-2);font-size:15px}
 .pg-more .btn{font-family:inherit;cursor:pointer}
 .pg-find :focus-visible:not(input){outline:2px solid var(--accent);outline-offset:2px}
 .pg-find [hidden],.pg-off{display:none!important}
@@ -187,17 +195,16 @@ def main():
                       img=f'{GH}/play/img/{games[0]["slug"]}.jpg', cur=' aria-current="page"')
     out = out.replace('</style>', FIND_CSS + '</style>', 1)
     out += '''  <main>
-  <header>
-    <p class="kicker">Free to play</p>
-    <h1>Games</h1>
-    <p class="intro">Every game here is made by the ASCoding team and runs right in the browser, with nothing to install.
-    Most can be played alone against bots or online with friends, and they work on computers and phones.</p>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Free to play</p>
+      <h1>Games</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Every game here is made by the ASCoding team and runs right in the browser, with nothing to install.
+      Most can be played alone against bots or online with friends, and they work on computers and phones.</p>
+    </div>
   </header>
-  <section class="pg-body" aria-label="About the games">
-    <p>We design each game ourselves: the names, characters, maps, art and sounds are our own, drawn and made in code.
-    Many games have online rooms you can share with a code, leaderboards, and a rating for every game with a winner.
-    Pick a game below to read how it plays, see its controls and tips, and start playing.</p>
-  </section>
 '''
     find = search_words()
     out += '  <div class="pg-find" id="find"></div>\n'   # find.js fills it
@@ -207,6 +214,12 @@ def main():
             continue
         out += f'  <h2 class="pg-cat" id="{c.lower()}">{e(c)} games</h2>\n  <div class="pg-grid">\n'
         out += ''.join(hub_card(g, find) for g in gs) + '  </div>\n'
+    out += '''  <section class="pg-about" aria-label="About the games">
+    <p>We design each game ourselves: the names, characters, maps, art and sounds are our own, drawn and made in code.
+    Many games have online rooms you can share with a code, leaderboards, and a rating for every game with a winner.
+    Pick a game above to read how it plays, see its controls and tips, and start playing.</p>
+  </section>
+'''
     out += FOOT.replace('<script src="/analytics/', '<script src="/gamefind.js?v=20261223b" defer></script>\n<script src="/play/find.js?v=20261225a" defer></script>\n<script src="/analytics/', 1)
     open(os.path.join(PLAY, 'index.html'), 'w').write(out)
 
@@ -221,25 +234,37 @@ def main():
         d = f'{g["name"]} is a free {g["cat"].lower()} game you can play in your browser. {g["tag"]}'
         out = HEAD.format(title=e(title), desc=e(d), url=f'{COM}/play/{g["slug"]}/', img=f'{GH}/play/img/{g["slug"]}.jpg', cur='')
         out += f'''  <main>
-  <header>
-    <p class="kicker"><a href="/play/#{g["cat"].lower()}" style="color:inherit">{e(g["cat"])} game</a></p>
-    <h1>{e(g["name"])}</h1>
-    <p class="intro">{e(g["tag"])}</p>
-    <p class="pg-meta">Players: {e(g["players"])} · Free · Runs in the browser</p>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker"><a href="/play/#{g["cat"].lower()}" style="color:inherit">{e(g["cat"])} game</a></p>
+      <h1>{e(g["name"])}</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">{e(g["tag"])}</p>
+      <p class="pg-meta">Players: {e(g["players"])} · Free · Runs in the browser</p>
     <div class="pg-actions"><a class="btn primary" href="/#play={words[g["slug"]]}">Play {e(g["name"])}</a><a class="btn" href="/play/">All games</a></div>
+    </div>
     <picture><source media="(min-width:700px) and (hover:hover)" type="image/webp" srcset="/play/img/{g["slug"]}-1280.webp">{webp_source(g)}<img class="pg-hero" src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} gameplay screenshot" width="560" height="350"></picture>
   </header>
   <article class="pg-body">
+    <section class="wide">
     <h2>About {e(g["name"])}</h2>
     <p>{e(g["about"])}</p>
+    </section>
+    <section>
     <h2>How to play</h2>
     <ol>
 ''' + ''.join(f'      <li>{e(s)}</li>\n' for s in g['how']) + f'''    </ol>
+    </section>
+    <section>
     <h2>Controls</h2>
     <p>{e(g["controls"])}</p>
+    </section>
+    <section class="wide">
     <h2>Tips</h2>
     <ul>
 ''' + ''.join(f'      <li>{e(s)}</li>\n' for s in g['tips']) + f'''    </ul>
+    </section>
     <div class="pg-actions"><a class="btn primary" href="/#play={words[g["slug"]]}">Play {e(g["name"])}</a></div>
   </article>
   <h2 class="pg-cat">More games like this</h2>

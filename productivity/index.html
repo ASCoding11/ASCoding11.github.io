@@ -18,13 +18,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../pages.css"> <!-- the home page's look, black like it (see README) -->
+<link rel="stylesheet" href="../site.css?v=20261231a">
+<link rel="stylesheet" href="../pages.css?v=20261231a"> <!-- the home page's look, black like it (see README) -->
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened pages and games for no-internet play (see README) -->
-<meta name="theme-color" content="#08090B">
+<meta name="theme-color" content="#0A0808">
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -35,13 +35,17 @@
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="../">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering Projects</a></nav>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../play/">Games</a><a href="../projects/">Web Apps</a><a href="../productivity/" aria-current="page">Productivity</a><a href="../engineering/">Engineering</a></nav>
   </div>
   <main>
-  <header>
-    <p class="kicker">Tools that save time</p>
-    <h1>Productivity</h1>
-    <p class="intro">Tools we build to get work done faster. Like our web development projects, they run right in the browser, with nothing to install.</p>
+  <header class="page-head">
+    <div class="title">
+      <p class="kicker">Tools that save time</p>
+      <h1>Productivity</h1>
+    </div>
+    <div class="lead">
+      <p class="intro">Tools we build to get work done faster. Like our web development projects, they run right in the browser, with nothing to install.</p>
+    </div>
     <nav class="jump" aria-label="On this page">
       <ul class="related">
         <li><a href="#docket"><b>Docket</b><span>Turns school assignments into a study plan</span></a></li>
@@ -71,21 +75,24 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Canvas API</li><li>iCalendar parsing</li><li>Scheduling algorithm</li>
         </ul>
-        <ul class="feats">
-          <li><b>One-click Canvas import:</b> a bookmark button pulls in due dates, points, instructions and what you've already turned in</li>
-          <li><b>Moodle and Schoology too:</b> their calendar files come in as homework to plan, not just dates</li>
-          <li>Reads Google, Apple and Outlook calendars, including repeating events</li>
-          <li>Estimates time and difficulty from the kind of work, word and page counts, points and how hard the class is for you</li>
-          <li>Add your own activities: practices, games, clubs, a job</li>
-          <li>Spreads big projects and test prep over several days and flags anything that won't fit</li>
-          <li>Learns from how long things actually took you</li>
-          <li>Export the plan to your calendar; nothing ever leaves your browser</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../docket/">Open Docket</a>
           <a class="btn" href="../docket/guide/">Study planning guide</a>
         </div>
-        <p class="note">Free. No account needed. Your assignments stay on your own device.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>One-click Canvas import:</b> a bookmark button pulls in due dates, points, instructions and what you've already turned in</li>
+            <li><b>Moodle and Schoology too:</b> their calendar files come in as homework to plan, not just dates</li>
+            <li>Reads Google, Apple and Outlook calendars, including repeating events</li>
+            <li>Estimates time and difficulty from the kind of work, word and page counts, points and how hard the class is for you</li>
+            <li>Add your own activities: practices, games, clubs, a job</li>
+            <li>Spreads big projects and test prep over several days and flags anything that won't fit</li>
+            <li>Learns from how long things actually took you</li>
+            <li>Export the plan to your calendar; nothing ever leaves your browser</li>
+          </ul>
+          <p class="note">Free. No account needed. Your assignments stay on your own device.</p>
+        </details>
       </div>
     </article>
     <div class="how" aria-label="How Docket works">
@@ -103,21 +110,24 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Text parsing</li><li>Local storage</li>
         </ul>
-        <ul class="feats">
-          <li><b>The top 50 built in:</b> pick schools from the U.S. News top 50 and your intended major, and the 2026–27 prompts, word limits, plans and deadlines fill in, including the ones specific to the college you're applying to</li>
-          <li>For any other school, paste its supplement page and it pulls out each prompt, its limit, and whether it's optional</li>
-          <li>Write in the app with a live count against each school's limit</li>
-          <li>A reuse map groups similar prompts (Why us, community, academic interest…) across all your schools</li>
-          <li>Start a new essay from one you've already written, then tailor it</li>
-          <li>Save versions before big rewrites and restore any of them</li>
-          <li>Deadline timeline with the daily pace you need to finish on time</li>
-          <li>Download every draft as one text file, or a backup to move to another computer</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../prompted/">Open Prompted</a>
           <a class="btn" href="../prompted/guide/">Supplemental essay guide</a>
         </div>
-        <p class="note">Free. No account needed. Your essays stay on your own device.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>The top 50 built in:</b> pick schools from the U.S. News top 50 and your intended major, and the 2026–27 prompts, word limits, plans and deadlines fill in, including the ones specific to the college you're applying to</li>
+            <li>For any other school, paste its supplement page and it pulls out each prompt, its limit, and whether it's optional</li>
+            <li>Write in the app with a live count against each school's limit</li>
+            <li>A reuse map groups similar prompts (Why us, community, academic interest…) across all your schools</li>
+            <li>Start a new essay from one you've already written, then tailor it</li>
+            <li>Save versions before big rewrites and restore any of them</li>
+            <li>Deadline timeline with the daily pace you need to finish on time</li>
+            <li>Download every draft as one text file, or a backup to move to another computer</li>
+          </ul>
+          <p class="note">Free. No account needed. Your essays stay on your own device.</p>
+        </details>
       </div>
     </article>
     <div class="how" aria-label="How Prompted works">
@@ -135,18 +145,21 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Canvas import</li><li>Grade maths</li>
         </ul>
-        <ul class="feats">
-          <li><b>Works backwards from your goal:</b> the score you need on what's left, for every class at once</li>
-          <li>Shows what a zero is costing you, and what handing it in late would bring back</li>
-          <li>Try a guess on a test you haven't taken and watch the grade move</li>
-          <li>Handles weighted categories, points, dropped scores and extra credit</li>
-          <li>Brings your classes in from Canvas with one bookmark, or paste a list of scores</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../grade-planner/">Open Grade planner</a>
           <a class="btn" href="../grade-planner/#sample">See an example</a>
         </div>
-        <p class="note">Free. No account needed. Your grades stay in your own browser. It's a close estimate: your school's gradebook is the real one.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Works backwards from your goal:</b> the score you need on what's left, for every class at once</li>
+            <li>Shows what a zero is costing you, and what handing it in late would bring back</li>
+            <li>Try a guess on a test you haven't taken and watch the grade move</li>
+            <li>Handles weighted categories, points, dropped scores and extra credit</li>
+            <li>Brings your classes in from Canvas with one bookmark, or paste a list of scores</li>
+          </ul>
+          <p class="note">Free. No account needed. Your grades stay in your own browser. It's a close estimate: your school's gradebook is the real one.</p>
+        </details>
       </div>
     </article>
 
@@ -160,18 +173,21 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>College applications</li><li>Writing</li>
         </ul>
-        <ul class="feats">
-          <li><b>Shows what gets cut off:</b> a live count on every box, with the part that won't fit crossed out</li>
-          <li>One-click trims for wordy phrases, spelled-out numbers and filler, with undo</li>
-          <li>Turns hours a week into hours a year, and flags a total nobody could manage</li>
-          <li>Start from a quick list, then move the best ones to the top</li>
-          <li>Copy each box straight across, or the whole list as text for a counselor</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../activities-list/">Open Activities list</a>
           <a class="btn" href="../activities-list/#sample">See an example</a>
         </div>
-        <p class="note">Free. No account needed. Your list stays in your own browser. Not connected to Common App: check the limits on the form itself.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Shows what gets cut off:</b> a live count on every box, with the part that won't fit crossed out</li>
+            <li>One-click trims for wordy phrases, spelled-out numbers and filler, with undo</li>
+            <li>Turns hours a week into hours a year, and flags a total nobody could manage</li>
+            <li>Start from a quick list, then move the best ones to the top</li>
+            <li>Copy each box straight across, or the whole list as text for a counselor</li>
+          </ul>
+          <p class="note">Free. No account needed. Your list stays in your own browser. Not connected to Common App: check the limits on the form itself.</p>
+        </details>
       </div>
     </article>
 
@@ -185,18 +201,21 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Essays and projects</li><li>Revision</li>
         </ul>
-        <ul class="feats">
-          <li><b>Paste a rubric table or a plain list</b> and it becomes a checklist, with points and levels kept</li>
-          <li>Tap the sentences that meet each requirement, on a computer or a phone</li>
-          <li>Paste a new version and your marks move with it, with a warning where you changed a marked part</li>
-          <li>Checks word limits it finds in the rubric against your draft</li>
-          <li>Copy what's left to do, with your notes</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../rubric-check/">Open Rubric check</a>
           <a class="btn" href="../rubric-check/#sample">See an example</a>
         </div>
-        <p class="note">Free. No account needed. No AI. Your drafts stay in your own browser.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Paste a rubric table or a plain list</b> and it becomes a checklist, with points and levels kept</li>
+            <li>Tap the sentences that meet each requirement, on a computer or a phone</li>
+            <li>Paste a new version and your marks move with it, with a warning where you changed a marked part</li>
+            <li>Checks word limits it finds in the rubric against your draft</li>
+            <li>Copy what's left to do, with your notes</li>
+          </ul>
+          <p class="note">Free. No account needed. No AI. Your drafts stay in your own browser.</p>
+        </details>
       </div>
     </article>
 
@@ -210,18 +229,21 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Studying</li><li>Practice</li>
         </ul>
-        <ul class="feats">
-          <li><b>Paste notes, a two-column table or a Quizlet export</b> and it finds the terms, and shows you the lines it couldn't use</li>
-          <li>Choices at first, then you type the answer once you've had it right</li>
-          <li>Missed cards come back within the round and again the next day</li>
-          <li>Set a test date and everything is asked again before it</li>
-          <li>Fix, add or remove any card by hand</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../test-me/">Open Test me</a>
           <a class="btn" href="../test-me/#sample">See an example</a>
         </div>
-        <p class="note">Free. No account needed. No AI. Your notes stay in your own browser.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>Paste notes, a two-column table or a Quizlet export</b> and it finds the terms, and shows you the lines it couldn't use</li>
+            <li>Choices at first, then you type the answer once you've had it right</li>
+            <li>Missed cards come back within the round and again the next day</li>
+            <li>Set a test date and everything is asked again before it</li>
+            <li>Fix, add or remove any card by hand</li>
+          </ul>
+          <p class="note">Free. No account needed. No AI. Your notes stay in your own browser.</p>
+        </details>
       </div>
     </article>
 
@@ -235,18 +257,21 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Group projects</li><li>Sharing</li>
         </ul>
-        <ul class="feats">
-          <li><b>One link for the whole group.</b> Open it, pick your name, and start</li>
-          <li>See what's late and what nobody has taken yet</li>
-          <li>Changes show up for everyone within seconds, and changes made offline go out later</li>
-          <li>Copy a summary to paste into the group chat</li>
-          <li>Names and tasks are scrambled before they're sent, so only people with the link can read them</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../group-board/">Open Group board</a>
           <a class="btn" href="../group-board/#sample">See an example</a>
         </div>
-        <p class="note">Free. No account needed. Anyone with the link can change the board, so send it only to your group. It doesn't send reminders.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>One link for the whole group.</b> Open it, pick your name, and start</li>
+            <li>See what's late and what nobody has taken yet</li>
+            <li>Changes show up for everyone within seconds, and changes made offline go out later</li>
+            <li>Copy a summary to paste into the group chat</li>
+            <li>Names and tasks are scrambled before they're sent, so only people with the link can read them</li>
+          </ul>
+          <p class="note">Free. No account needed. Anyone with the link can change the board, so send it only to your group. It doesn't send reminders.</p>
+        </details>
       </div>
     </article>
 
@@ -260,17 +285,20 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Canvas API</li><li>SVG and canvas drawing</li>
         </ul>
-        <ul class="feats">
-          <li><b>One bookmark, no password:</b> it reads your courses and submissions from the Canvas you're already signed in to</li>
-          <li>Total turned in, top courses, peak hour, closest call, busiest week and best scores</li>
-          <li>Find out what kind of student you are, from The First Bell to The Night Shift</li>
-          <li>Switch between a year, a term or all time</li>
-          <li>Save a picture to share, with your average left off unless you add it</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../canvas-wrapped/">Open Canvas Wrapped</a>
         </div>
-        <p class="note">Free. No account needed. Your grades stay on your own device.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>One bookmark, no password:</b> it reads your courses and submissions from the Canvas you're already signed in to</li>
+            <li>Total turned in, top courses, peak hour, closest call, busiest week and best scores</li>
+            <li>Find out what kind of student you are, from The First Bell to The Night Shift</li>
+            <li>Switch between a year, a term or all time</li>
+            <li>Save a picture to share, with your average left off unless you add it</li>
+          </ul>
+          <p class="note">Free. No account needed. Your grades stay on your own device.</p>
+        </details>
       </div>
     </article>
     <article class="project" id="handwriting">
@@ -283,17 +311,20 @@
         <ul class="tags" aria-label="Built with">
           <li>JavaScript</li><li>Image processing</li><li>Letter matching</li><li>Font making</li>
         </ul>
-        <ul class="feats">
-          <li><b>One photo to start:</b> it straightens the picture, erases the paper's printed lines and finds each letter</li>
-          <li>Check the matches and fix any it got wrong, or draw a missing letter with your finger</li>
-          <li>Keeps several versions of each letter, so typing looks less repeated</li>
-          <li>Lined, plain, grid, dotted or yellow paper, with six inks</li>
-          <li>Save a page as a PDF or picture, or your letters as a font for other apps</li>
-        </ul>
         <div class="actions">
           <a class="btn primary" href="../handwriting/">Open Handwriting Typewriter</a>
         </div>
-        <p class="note">Free. No account needed. Your photo stays on your own device. Works best with separate letters, not joined-up cursive.</p>
+        <details class="more">
+          <summary>What's inside</summary>
+          <ul class="feats">
+            <li><b>One photo to start:</b> it straightens the picture, erases the paper's printed lines and finds each letter</li>
+            <li>Check the matches and fix any it got wrong, or draw a missing letter with your finger</li>
+            <li>Keeps several versions of each letter, so typing looks less repeated</li>
+            <li>Lined, plain, grid, dotted or yellow paper, with six inks</li>
+            <li>Save a page as a PDF or picture, or your letters as a font for other apps</li>
+          </ul>
+          <p class="note">Free. No account needed. Your photo stays on your own device. Works best with separate letters, not joined-up cursive.</p>
+        </details>
       </div>
     </article>
     </div>
