@@ -364,6 +364,7 @@
     var left = Math.max(0, Math.ceil(((hs.nx || 0) - N.now()) / 1000)); $('netSay').textContent = hs.ph === 'run' ? T('A round is on. You join the next one.') : pub ? (left ? T('Starting in {n}…', { n: left }) : T('Starting…')) : N.amHost ? T('Press Start when everyone is here.') : T('Waiting for the host to start.');
   }
   function hostStart() {
+    if (N.cut) { toast(T('No connection. Try again in a moment.')); return; }
     var h = N.humans().slice(0, N.MAX), seed = (Math.random() * 4294967296) >>> 0, el = h.map(function (e) { return [e.uid, e.me ? myName() : e.n, e.me ? chIdx() : e.ch]; }), n = O.bots ? Math.max(0, (el.length > 3 ? 6 : 5) - el.length) : 0;
     N.hs = { ph: 'run', id: seed.toString(36) + (N.now() % 1e6).toString(36), mode: O.mode, seed: seed, w: seed % 5, v: N.rules ? N.rules() : 1, t0: Math.round(N.now() + 1200), bots: O.bots, el: el, bl: n ? botList(n, seed, '') : [], rk: [], nx: 0 }; N.send(true); netTick();
   }
@@ -394,8 +395,8 @@
       if (!N.hs) N.hs = { ph: 'lobby', id: '', mode: O.mode, bots: O.bots, seed: 1, w: 0, t0: 0, el: [], bl: [], rk: [], nx: isPub() ? now + 6000 : 0 };
       if (newHost && N.hs.ph === 'run' && G.rid === N.hs.id) adopt(N.hs);
       if (newHost) { O.mode = N.hs.mode; O.bots = N.hs.bots; if (N.hs.ph !== 'run' && isPub() && N.hs.nx < now) N.hs.nx = now + 5000; }
-      h = N.hs; if (h.ph === 'run' && (G.rid === h.id)) hostEnd(h); else if (h.ph === 'run' && now > h.t0 + 200000) { h.ph = 'end'; h.nx = now + 4000; }
-      if (h.ph !== 'run' && h.nx && now > h.nx) { if (isPub()) { if (h.ph === 'end') O.mode = O.mode === 'race' ? 'stand' : 'race'; hostStart(); return; } h.nx = 0; }
+      h = N.hs; if (h.ph === 'run' && (G.rid === h.id)) hostEnd(h); else if (h.ph === 'run' && (now > h.t0 + 200000 || (!N.cut && now > h.t0 + 8000 && !N.humans().some(function (e) { return e.rd === h.id; })))) { h.ph = 'end'; h.nx = now + 4000; }      // nobody is playing it any more: on to the next one
+      if (!N.cut && h.ph !== 'run' && h.nx && now > h.nx) { if (isPub()) { if (h.ph === 'end') O.mode = O.mode === 'race' ? 'stand' : 'race'; hostStart(); return; } h.nx = 0; }
     }
     if (!N.amHost && G.mode === 'online' && G.bots.length) handBack();
     h = N.hs; if (!h) { lobby(); return; }
@@ -419,7 +420,7 @@
   function hostEnd(h) {       // only the host: is the round over, and in what order did they come?
     var Rn = G.Rn, t = Rn.t, st = [], up = 0, first = 0, open_ = 0, folk = 0, last = 0; if (t < 3.5 || (N.cut && h.el.length > 1)) return;
     Rn.ps.forEach(function (p) {
-      var o = N.others[p.nid], here = p === G.me || p.bot || (o && N.now() - o.ts < 8000), out = null, fin = p.fin || null; if (o && o.rd === h.id) { fin = o.f; out = o.o; } else if (!p.remote && Rn.mode === 'stand' && !p.alive) out = p.dt; else if (p.bot && p.remote && !p.alive) out = p.dt;
+      var o = N.others[p.nid], here = p === G.me || p.bot || (o && N.now() - o.ts < 8000 && (o.rd === h.id || t < 8)), out = null, fin = p.fin || null; if (o && o.rd === h.id) { fin = o.f; out = o.o; } else if (!p.remote && Rn.mode === 'stand' && !p.alive) out = p.dt; else if (p.bot && p.remote && !p.alive) out = p.dt;
       if (!here && out == null && !fin) out = p.gone || (p.gone = t); if (p.bot && p.remote && N.amHost) out = out == null ? (p.gone || (p.gone = t)) : out; if (out == null && !fin) { up++; if (here) { open_++; if (!p.bot) folk++; } } if (fin && !p.bot) last = Math.max(last, fin); if (fin && (!first || fin < first)) first = fin; st.push({ p: p, out: out, fin: fin, b: Math.max(p.best, o && o.rd === h.id ? o.b : 0) });
     });
     var race = Rn.mode === 'race', over = race ? open_ === 0 || (!folk && last && t > last + 2.5) || (first && t > first + 18) || t > 150 : up <= (Rn.ps.length > 1 ? 1 : 0) || t > 170; if (!over) { h.wait = 0; return; } if (!h.wait) { h.wait = t; return; } if (t - h.wait < 0.7) return;

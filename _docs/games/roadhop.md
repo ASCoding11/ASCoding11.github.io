@@ -58,7 +58,9 @@ and thinks again from its new tile. Rounds with another person in them are rated
 **Losing signal, reloading, leaving** (`net.js` joins through [`../netkeep.js`](../site/netkeep.md)): a player whose
 connection drops keeps playing on their own screen, stays in the round for the others until the room forgets them
 (9 s, `FRESH`), and is put back in the same round at the row they reached when the signal returns. While cut off, a
-browser decides nothing for the room (`N.cut`): it doesn't take over as host, run the bots or end the round. A host
+browser decides nothing for the room (`N.cut`): it doesn't take over as host, run the bots, end
+the round or start the next one. Somebody who loaded the page again waits in the lobby and is out of the running round
+for everyone else (`hostEnd`: their entry no longer names it), and a round that nobody is in any more ends at once. A host
 who comes back gets the room back, or carries on as a guest if someone took over and a new round began
 (`handBack()`). Reloading in the middle of a round leaves that round (`sessionStorage['roadhop:round']` remembers
 it, so the player can't start it again from row 0) and waits in the room for the next one. Leaving with Back and

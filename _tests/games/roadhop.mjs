@@ -112,6 +112,9 @@ export default {
       // loading the page again is leaving the round: you wait for the next one
       const now = t => t.eval(() => __clk.now); await a.load(true); await a.run(Math.max(0, await now(b) - await now(a))); await a.press('#joinRoom'); a.need(await both(9000, () => a.eval(() => __rh.N.on && !!__rh.N.hs)), 'not back in the room after a reload'); await both(1500);
       a.same((await st(a)).on, false, 'whether you are in the same round again from row 0 after a reload');
+      // ... and for the others you are out of it. When the last one in the round goes too, it is over: nobody waits for it
+      await b.eval(() => { __rh.G.Rn.ps.forEach(p => { p.gone = 0; }); }); await both(1000); b.same(await b.eval(() => __rh.G.Rn.ps.some(p => p.nid && !p.bot && p !== __rh.G.me && p.gone > 0)), true, 'whether somebody who loaded the page again is out of the round');
+      await b.db.cut(b.page); a.need(await both(20000, () => a.eval(() => __rh.N.amHost && __rh.N.hs.ph !== 'run')), 'a round that nobody is in any more goes on');
     },
   },
   breaks: [
@@ -142,6 +145,8 @@ export default {
     { name: 'without signal you are host of everybody’s bots', file: 'net.js', find: 'if (N.cut) { if (N.onTick) N.onTick(false); return; }', put: '', test: 'online' },
     { name: 'back again, and still playing the bots of the new host', file: 'game.js', find: '&& G.bots.length) handBack();', put: '&& false) handBack();', test: 'online' },
     { name: 'a reload is a new life', file: 'game.js', find: "O.done = sessionStorage.getItem('roadhop:round') || '';", put: '', test: 'online' },
+    { name: 'who loads the page again still counts as racing', file: 'game.js', find: ' && (o.rd === h.id || t < 8)), out = null', put: '), out = null', test: 'online' },
+    { name: 'a round that nobody is in goes on', file: 'game.js', find: '(!N.cut && now > h.t0 + 8000 && ', put: '(false && ', test: 'online' },
     { name: 'nobody sees your hops', file: 'net.js', find: "this.a.push([this.s].concat(e));", put: '', test: 'online' },
     { name: 'the pause does not stop the traffic', file: 'game.js', find: 'else if (!G.paused) { G.acc += dt;', put: 'else { G.acc += dt;' },
     { name: 'nothing is saved', file: 'game.js', find: "try { localStorage.setItem('roadhop:save', JSON.stringify(sv)); } catch (e) {}", put: '' },
