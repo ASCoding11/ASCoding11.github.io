@@ -943,6 +943,28 @@
   ]
  },
  {
+  "slug": "groundbreaker",
+  "folder": "groundbreaker",
+  "name": "Groundbreaker",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free superhero flying game",
+  "tag": "Fly, hit hard and bring down walls in a city that breaks piece by piece.",
+  "about": "Groundbreaker is a third-person superhero story in five chapters. Rafa Castellan is 19 and late for everything, until his grandmother's strength turns up on a bus. He learns to fly by crashing, fights his way across a city whose buildings break where they are hit, and finds out what its best-loved hero has been paying to keep it safe.",
+  "how": [
+   "Hold to fly where you look. Push for more speed, and brake before the wall, not after.",
+   "Punch to go to whoever you look at; the third one throws them. Hold and let go for a haymaker.",
+   "Pick up a car, or somebody dazed, and throw it.",
+   "Knocked down? Hold on to get back up, a little stronger each time."
+  ],
+  "controls": "WASD to move, mouse to look, Space to jump (hold for a leap), Shift to fly, C to drop or slam, click to punch, right click to pick up and throw, Q to clap, V to dodge, E to help somebody or get up. Controllers and touch screens work too.",
+  "tips": [
+   "Punch just as their blow comes, fist to fist, to stop it.",
+   "A clap knocks back a whole crowd and blows out fire.",
+   "A slam from high up hits much harder than one from a rooftop."
+  ]
+ },
+ {
   "slug": "keyed-up",
   "folder": "keyed-up",
   "name": "Keyed Up",
@@ -1025,6 +1047,28 @@
    "Try a thing with itself. Two of the same can make something bigger.",
    "Pairs you have already tried fade while you hold a thing, so go for the bright ones.",
    "When you find something new, try it with the four things you started with first."
+  ]
+ },
+ {
+  "slug": "wwii-frontline",
+  "folder": "ironveil",
+  "name": "WWII: Frontline",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 shooter campaign in your browser",
+  "tag": "A Second World War campaign: eight missions behind the lines with your squad beside you.",
+  "about": "WWII: Frontline is a single-player first-person shooter set in 1944. You are Sergeant Rowan, whose glider came down in the wrong field in Normandy. Over eight missions you spike guns, save a bridge, wreck a rail yard and hold a village against tanks, ending six months later in the snow of the Ardennes. Your squad fights beside you, and the radio tells you where to go next. Every mission has checkpoints along the way and a grade at the end.",
+  "how": [
+   "Pick a mission and follow the marker to your first target. The map shows where everything is.",
+   "Go in quietly and use the rifle butt from behind, or go in loud with your squad.",
+   "Hold E at a target to plant a charge, then get clear.",
+   "Finish a mission to unlock the next one."
+  ],
+  "controls": "Mouse to look, left click to fire, right click to aim, W A S D to move, C to crouch, R to reload, F for the rifle butt, G for a grenade, hold E to plant a charge, M for the map. On-screen touch controls appear on phones.",
+  "tips": [
+   "Stay low and out of the light: guards take longer to see you.",
+   "For the top grade, be quick, make your shots count and don't restart.",
+   "If a mission is too hard, pick Recruit in Settings: they miss more and hits hurt less."
   ]
  }
 ]

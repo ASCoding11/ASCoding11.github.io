@@ -2,13 +2,15 @@
 
 `e63334287a3deaa3/ironveil/` · [All notes](../../README.md)
 
-WWII: Frontline (formerly Midnight Ops; **preview, admin page only**: it was open to everyone for an hour on 7
-December 2026 and went back to preview for a last play-through before it opens. Ready for the opening: the card
-picture `ironveil/preview.jpg` (1920 × 1200), the phone thumbnail `m/thumbs/ironveil.jpg` (560 × 350), the card's
-Spanish in `e63334287a3deaa3/es.js`, and play-time counting (`stats.js`, plus the site's page counts) that loads by
-itself once `IV_PREVIEW` is false; the card, phone row, typed addresses and What's new entry go back in when it
-opens, the way pull request #454 did it. Back Room folder; the folder keeps the working title `ironveil`, and the
-display name is `MO.GAME_NAME` in `js/core.js`), a single-player first-person Second World War shooter.
+WWII: Frontline (formerly Midnight Ops), a Back Room game **open to everyone since January 2027**: a card at the end of
+Shooters, a phone row, the typed addresses `/wwii-frontline`, `/ironveil` and `/midnight-ops`, its Games page
+`play/wwii-frontline/`, and indexed by search engines. Setting `window.IV_PREVIEW` in `index.html` to `true` takes it
+back to a private preview (take the card, phone row, addresses, Games page and sitemap lines out with it). Warzone runs
+on the same page and is still a preview (`window.WZ_PREVIEW`), so the page marks itself `noindex` and drops its
+canonical link when it runs as Warzone. Blood is off until the player turns it on. The card picture
+`ironveil/preview.jpg` (1920 × 1200) and the phone thumbnail `m/thumbs/ironveil.jpg` (560 × 350) are real pictures of
+The Crossroads; retake both when the look changes. The folder keeps the working title `ironveil`, and the display name
+is `MO.GAME_NAME` in `js/core.js`. It is a single-player first-person Second World War shooter.
 
 **Rebuilt from scratch** so that everything but the soldiers' bodies and faces (see The photo-real soldiers) is made
 in code when the page opens: there are no other model, texture or sound files, only three.js (`/lib/three/r187/three.min.js`) plus `../autores.js` and `/e63334287a3deaa3/lang.js`
@@ -41,7 +43,9 @@ down), mortars and shells too: whatever hurts the player passes its cause as the
 `BY` in `js/mission.js` has the words. On Regular, the second fall at one checkpoint or the third in a mission also
 shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes back in at the checkpoint. Men who fell
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
-whose post stays empty when you come back (`downs`) still counts. A fall goes into the kept checkpoint at once (`keepFall()`:
+whose post stays empty when you come back (`downs`) still counts. Those emptied posts are also kept in the checkpoint
+save (`cp.dn`, optional, written by `keepDowns()` and cleared at the next checkpoint), so closing the page and pressing
+Continue counts him too. A fall goes into the kept checkpoint at once (`keepFall()`:
 one retry more, the time and the rounds), so Quit and then Continue counts it just as Try again does. If another tab has
 reached a later checkpoint or finished meanwhile (`mine` is the one this tab wrote), that one stays.
 
@@ -1730,8 +1734,8 @@ choosing. Keep the centre line of any corridor soldiers must walk (a trench, a d
 **Still kept in this folder for WWII: Ironwing:** `env/core.js`, `env/post.js`, `env/texgen.js`, `env/scans/` (with
 `CREDITS-env.md`) and `assets/lib/meshopt_decoder.js`; WWII: Frontline itself no longer loads them.
 
-**To test:** serve the repo, set `sessionStorage` `ironveil:preview` = `1` (the admin page's preview button does
-this), open `/e63334287a3deaa3/ironveil/?q=low` (`q` forces a quality preset). **Climbing, vaulting and the roll
+**To test:** serve the repo and open `/e63334287a3deaa3/ironveil/?q=low` (only Warzone still needs the preview flag:
+`sessionStorage` `ironveil:preview` = `1`) (`q` forces a quality preset). **Climbing, vaulting and the roll
 (December 2026):** a jump only reaches 0.74 m, so most of what stands on a map (crates, walls, lorries, wagons:
 about 370 of the 2,200 collision boxes across the eight missions have tops between 1.2 and 2.2 m) could never be
 stood on. `player.js` now has three moves, all worked out from the same collision boxes that stop you (`phys.js` is
