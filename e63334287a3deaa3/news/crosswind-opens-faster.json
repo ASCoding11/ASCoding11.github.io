@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Crosswind: you're in the air sooner",
+  "tags": ["Crosswind"],
+  "items": [
+    "The coast takes about half as long to build, so the title and your first flight both open sooner."
+  ],
+  "es": {
+    "Crosswind: you're in the air sooner": "Crosswind: despegas antes",
+    "Crosswind": "Crosswind",
+    "The coast takes about half as long to build, so the title and your first flight both open sooner.": "La costa tarda más o menos la mitad en levantarse, así que el menú y tu primer vuelo se abren antes."
+  }
+}
