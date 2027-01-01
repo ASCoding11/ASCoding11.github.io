@@ -1068,5 +1068,27 @@
    "For the top grade, be quick, make your shots count and don't restart.",
    "If a mission is too hard, pick Recruit in Settings: they miss more and hits hurt less."
   ]
+ },
+ {
+  "slug": "wwii-ironwing",
+  "folder": "ironwing",
+  "name": "WWII: Ironwing",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 plane game in your browser",
+  "tag": "Fly a carrier fighter through ten missions of dogfights, bombing runs and deck landings.",
+  "about": "WWII: Ironwing is a single-player air combat game set in a made-up corner of the Second World War. You fly off the carrier Resolute over the Kalder Sea. Across ten missions you defend an island airfield, escort bombers, hunt tankers by moonlight and finish in a jet, going after the enemy carrier before the light goes. The first mission teaches you to fly, drop a bomb and land on the ship. Every nation, badge, ship and pilot in it is invented, there is no blood, and the crews are never shown.",
+  "how": [
+   "Start with Flight School: launch from the ship, fly through the rings, hit the drones and land again.",
+   "Point the mouse where you want to go. The aircraft follows the circle.",
+   "Follow the gold diamond to your objective, then fly home and land. Hold L and the aircraft lands by itself.",
+   "Finish a mission to open the next one, and go back for the medals you missed."
+  ],
+  "controls": "Mouse to aim, left click or Space for guns, right click or B to drop a bomb, R for a rocket, W and S for the throttle, A and D to roll, G for the landing gear, hold L to auto-land, hold C to look around, P to pause. An on-screen stick, throttle and buttons appear on phones.",
+  "tips": [
+   "Drop bombs low and level: a ring on the water shows where each one will land.",
+   "Aim a little ahead of a turning aircraft, and open fire when you are close.",
+   "If a mission is too hard, pick Recruit. You can change the difficulty before every mission."
+  ]
  }
 ]
