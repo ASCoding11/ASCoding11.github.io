@@ -1961,10 +1961,11 @@ const skinMat=new THREE.MeshLambertMaterial({color:'#f6d2a2'});
 const faceMats=[skinMat,skinMat,skinMat,skinMat,skinMat,new THREE.MeshLambertMaterial({map:faceTex})];
 function shade(hex,k){const c=new THREE.Color(hex);if(k<0)c.multiplyScalar(1+k);else c.lerp(new THREE.Color('#ffffff'),k);return '#'+c.getHexString()}
 // Hats: unlocked by level, or bought with coins (kept in the profile as hats). Worn hats travel online as k.
+// coins: the price of a hat that is bought. Hats are looks only, so they are slow to earn (owner decision, January 2027).
 const HATS=[
   {id:'',n:'No hat',lv:1},{id:'cap',n:'Cap',lv:1},{id:'party',n:'Party hat',lv:2},{id:'beanie',n:'Beanie',lv:3},
   {id:'top',n:'Top hat',lv:5},{id:'crown',n:'Crown',lv:8},{id:'cone',n:'Traffic cone',lv:12},
-  {id:'halo',n:'Halo',coins:100},{id:'horns',n:'Viking helmet',coins:200},{id:'prop',n:'Propeller cap',coins:300},{id:'wizard',n:'Wizard hat',coins:500}];
+  {id:'halo',n:'Halo',coins:500},{id:'horns',n:'Viking helmet',coins:1500},{id:'prop',n:'Propeller cap',coins:3500},{id:'wizard',n:'Wizard hat',coins:9000}];
 const HAT_SET=new Set(HATS.map(h=>h.id)),HAT_TINT={cap:1,beanie:1,prop:1}; // these take your colour
 const hatMats=new Map();
 function hatMat(col,basic){const k=col+(basic?'b':'');let m=hatMats.get(k);if(!m){m=basic?new THREE.MeshBasicMaterial({color:col}):new THREE.MeshLambertMaterial({color:col});hatMats.set(k,m)}return m}

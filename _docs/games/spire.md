@@ -78,8 +78,9 @@ pays each thing once: 3 coins a stage, 20 a world, and 100 (300 XP) at the summi
 The last stage counts in `obbyBest` only at the summit (`onFinish`), not at the checkpoint before it, or no finish would
 ever be the first. Hats
 (`HATS`): a cap, party hat, beanie, top hat, crown and traffic cone unlock with your level, and a halo, Viking
-helmet, propeller cap and wizard hat cost 100 to 500 coins (the menu's Hat row; a locked one says what it needs, or
-offers to buy it). Captains (`captains.js`) wear every hat without the level or the coins (`capHats()`, since 17
+helmet, propeller cap and wizard hat cost 500 to 9,000 coins (the menu's Hat row; a locked one says what it needs, or
+offers to buy it). Hats are looks only, so they are slow to earn on purpose (owner decision, January 2027; play pays
+about 10 to 12 coins a minute). Captains (`captains.js`) wear every hat without the level or the coins (`capHats()`, since 17
 December 2026; nothing is added to the profile, and a captain's saved `spire:hat` comes back once the account is
 known). Your hat travels online as `k` on your node. In a tower the sky runs on toward sunset as the camera climbs
 (`skyAt`); online a place pill beside the clock shows where you are (finishers in order, then everyone else by

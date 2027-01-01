@@ -218,6 +218,8 @@
       'Nights survived': 'Noches superadas', 'Stars': 'Estrellas', 'Birdies': 'Birdies', 'Rounds': 'Rondas', 'Streak': 'Racha',
       'Fastest': 'Más rápido', 'Fastest Easy': 'Fácil más rápido', 'Fastest Medium': 'Medio más rápido', 'Fastest Hard': 'Difícil más rápido',
       'Squares': 'Casillas', 'Unlimited streak': 'Racha ilimitada', 'Found': 'Encontradas',
+      'Best run': 'Mejor bajada', 'Farthest run (m)': 'Bajada más larga (m)', 'Farthest (m)': 'Más larga (m)', 'Best single trick': 'Mejor truco individual',
+      'Best trick': 'Mejor truco', 'Flips landed (all time)': 'Volteretas logradas (histórico)', 'Flips': 'Volteretas',
       'Course record · {t} · {n} lap': 'Récord del circuito · {t} · {n} vuelta', 'Course record · {t} · {n} laps': 'Récord del circuito · {t} · {n} vueltas',
       'Clean course record · {t} · {n} lap': 'Récord limpio del circuito · {t} · {n} vuelta',
       'Clean course record · {t} · {n} laps': 'Récord limpio del circuito · {t} · {n} vueltas', 'Fastest lap · {t}': 'Vuelta más rápida · {t}',
@@ -520,6 +522,13 @@
     { d: 'stringwatch', n: 'Stringwatch', st: [
       { k: 'night', l: 'Furthest night survived', chip: 'Furthest night', f: 'n', u: 'night', lo: 1, hi: 6 },
       { k: 'nights', l: 'Nights survived (all time)', chip: 'Nights survived', f: 'n', u: 'night', rate: 1 / 270 }] },
+    // Powder Flip: one run, one life. Skilled test skiers score about 75,000 in 5 km and 155,000 at most; the ceilings leave
+    // room for a very long clean run. A flip takes 0.84 s in the air, plus the ride to the next jump.
+    { d: 'ski', n: 'Powder Flip', st: [
+      { k: 'score', l: 'Best run', chip: 'Best run', f: 'n', hi: 5000000 },
+      { k: 'dist', l: 'Farthest run (m)', chip: 'Farthest (m)', f: 'n', hi: 100000 },
+      { k: 'trick', l: 'Best single trick', chip: 'Best trick', f: 'n', hi: 100000 },
+      { k: 'flips', l: 'Flips landed (all time)', chip: 'Flips', f: 'n', u: 'flip', rate: 1 / 2 }] },
     // Long Hunt: open is the best Open Season score (always three minutes long), far the longest heart, head or bird shot; the land
     // ends at 600 m. A bolt takes at least 0.7 s, and the quickest hunt about ten seconds with its walk to the hide.
     { d: 'longhunt', n: 'Long Hunt', st: [
@@ -724,7 +733,7 @@
     hunt: ['cacería', 'cacerías'], hole: ['hoyo', 'hoyos'], hand: ['mano', 'manos'], gold: ['oro', 'oros'], dive: ['buceo', 'buceos'],
     disc: ['disco', 'discos'], 'cut-off': ['corte', 'cortes'], crystal: ['cristal', 'cristales'], bout: ['asalto', 'asaltos'],
     birdie: ['birdie', 'birdies'], bed: ['cama', 'camas'], animal: ['animal', 'animales'], ace: ['hoyo en uno', 'hoyos en uno'],
-    Gloomwarden: ['Gloomwarden', 'Gloomwardens'], chip: ['ficha', 'fichas']
+    Gloomwarden: ['Gloomwarden', 'Gloomwardens'], chip: ['ficha', 'fichas'], flip: ['voltereta', 'volteretas']
   };
   function isEs() { try { return !!window.BackRoomLang && BackRoomLang.get() === 'es'; } catch (e) { return false; } }
   function unitEs(u, v) { return isEs() && UNIT_ES[u] ? UNIT_ES[u][Math.round(v) === 1 ? 0 : 1] : ''; }
@@ -1225,7 +1234,7 @@
   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle', 'forkful',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
-  var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
+  var TOP_MIN = { blockstorm: 5, coil: 300, ski: 3000, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
     rampline: 5, flipline: 200, tidewick: 1000, longhunt: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
     'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putt Putt card at most 36 strokes,

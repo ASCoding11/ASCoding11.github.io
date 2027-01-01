@@ -62,6 +62,28 @@
   ]
  },
  {
+  "slug": "longspur",
+  "folder": "longspur",
+  "name": "Longspur",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free cowboy game in your browser",
+  "tag": "An open-world Western: ride for the sheriff, bring in a gang and roam the country on horseback.",
+  "about": "Longspur is a single-player open-world Western. You start on foot in a small railroad town, and Sheriff Ada Brandt has work for you: fetch a horse, run rustlers off a ranch, guard a pay coach, clear a hideout and face the gang behind it all. Around the town is a 4 km square of red mesas, prairie, river and pine hills, with a railroad, camps, other riders and wildlife, and a day that turns to night every half hour. When the five jobs are done, the wanted posters keep coming.",
+  "how": [
+   "Find Sheriff Brandt in town and take a job. A mark on the map and the compass shows where to go.",
+   "Ride there. Your horse has its own stamina, so save the gallop for when you need it, and whistle if it has wandered off.",
+   "Get behind cover, aim over the shoulder and steady your hand: time slows while the meter lasts.",
+   "Spend your pay in town on rounds, tonics and a repeater, then ride out again. After the fifth job the sheriff hands out wanted posters for as long as you like."
+  ],
+  "controls": "W A S D to walk or steer, mouse to look, Shift to run or gallop, E to mount, talk and open, right click to aim, left click to fire, Q to steady your hand, H to whistle and M for the map. Touch controls appear on phones.",
+  "tips": [
+   "Buy a tonic or two before a big fight. Going down costs a tenth of your cash and three hours at the doctor's.",
+   "Click the map to set your own mark, then follow it on the compass.",
+   "Hunt on the way to a job: shops in town buy meat and pelts."
+  ]
+ },
+ {
   "slug": "driftfall",
   "folder": "drop-zone",
   "name": "Battle Royale",
@@ -551,6 +573,29 @@
   ]
  },
  {
+  "slug": "greenroom",
+  "folder": "surf",
+  "name": "Greenroom",
+  "cat": "Sports",
+  "players": "One player",
+  "search": "free online surfing game",
+  "tag": "Read the wave, stand up and ride it: carves, airs and barrels on five breaks.",
+  "about": "Greenroom is a surfing game about reading a wave. You paddle in, stand up when the light says so and ride the wave until it runs out, then paddle for the next one. The wave keeps changing as you go: a clean wall to carve, a steep bowl, a hollow barrel, a ramp to fly from, and slow or fast stretches in between. A strip along the top of the screen shows each change at least two seconds before it reaches you. Harder moves are worth more, a new clean move raises your multiplier, and one wipeout ends the run.",
+  "how": [
+   "Press Up to paddle as the wave lifts you, then press Space when the light turns on to stand up.",
+   "Steer up the face and back down to keep your speed, and turn back toward the breaking part with a cutback when you get too far ahead.",
+   "For an air, hold Space while you climb and let go at the top. Spin or flip in the air, and hold Space to grab the board.",
+   "When the barrel comes, press Down to slow until the wave closes over you, then speed up to come out of it."
+  ],
+  "controls": "Left and Right arrows or A and D turn, and spin in the air. Up or W paddles, goes faster and frontflips. Down or S slows down and backflips. Space or Shift stands up, loads an air and grabs the board. Keys can be changed.",
+  "tips": [
+   "Mix your moves: the same one again and again scores next to nothing.",
+   "Land with the board pointing the way you're going. Half a spin too many is what ends most runs.",
+   "Goals unlock surfers, suits and boards, so look at the list before you paddle out.",
+   "Today's swell is the same set of waves for everyone until midnight. Your best is kept on this computer, and there is no shared ranking."
+  ]
+ },
+ {
   "slug": "sandspike",
   "folder": "sandspike",
   "name": "Sandspike",
@@ -769,6 +814,28 @@
   "tips": [
    "Stay away from big snakes' heads.",
    "Eat what a crashed snake leaves behind, but watch for others doing the same."
+  ]
+ },
+ {
+  "slug": "powder-flip",
+  "folder": "ski",
+  "name": "Powder Flip",
+  "cat": "Sports",
+  "players": "One player, with a shared daily ranking",
+  "tag": "Ski down an endless mountain, land spins and flips, and don't fall.",
+  "about": "Powder Flip is a freestyle ski game with one life and one score. You carve down a mountain that never ends, tuck to build speed, jump at the lip and turn the time in the air into spins, flips, corks and grabs. The harder the trick, the more it pays, and linking tricks builds a multiplier. Fall once and the run is over. On the way down the day goes by, from sunrise on the ridge to the northern lights.",
+  "how": [
+   "Carve left and right to follow the slope and line up a jump.",
+   "Hold the button to tuck and go faster, and let go right at the lip to jump higher.",
+   "In the air, sideways spins, up is a frontflip and down is a backflip. Hold a corner for a cork, and hold the button to grab your skis.",
+   "Let go before you land. The ring on the snow turns whole and teal when you're lined up."
+  ],
+  "controls": "Arrow keys or WASD to steer and spin, Space or Shift to tuck, jump and grab, R to start again. On a phone, slide your left thumb and hold the button on the right.",
+  "tips": [
+   "The same trick twice in a row pays less, so mix spins, flips and grabs.",
+   "Land something small between big jumps to keep the multiplier alive.",
+   "A wobbly landing still counts, but it scores less. Straighten out a moment earlier.",
+   "The daily mountain is the same all day, so learn where its big jumps are."
   ]
  },
  {
