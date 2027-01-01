@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Looks take longer to earn": "Los adornos tardan más en conseguirse",
+    "Asteroid Run": "Asteroid Run",
+    "Spire": "Spire",
+    "Flip Rider": "Flip Rider",
+    "Slide Squad": "Slide Squad",
+    "Trails in Asteroid Run, hats in Spire, vehicles and places in Flip Rider, and stripes, kits, wheels and smoke in Slide Squad now cost more coins.": "Las estelas de Asteroid Run, los sombreros de Spire, los vehículos y lugares de Flip Rider, y las franjas, kits, ruedas y humo de Slide Squad ahora cuestan más monedas.",
+    "You keep every coin you have and every look you already own.": "Conservas todas tus monedas y todo lo que ya tienes.",
+    "Runners, cars and parts cost the same as before, and playing pays the same.": "Los corredores, los coches y las piezas cuestan lo mismo que antes, y jugar da lo mismo.",
     "Name filter update": "Filtro de nombres actualizado",
     "Names and gift notes go through an updated name filter that understands Spanish as well as English and hides phone numbers.": "Los nombres y las notas de regalo pasan por un filtro actualizado que entiende tanto español como inglés y oculta los números de teléfono.",
     "Swaphop: every jump swaps the blocks": "Swaphop: cada salto cambia los bloques",
