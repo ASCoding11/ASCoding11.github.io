@@ -51,14 +51,15 @@
 
   // ---- where they are
   F.make = function (guard, home, t, late) {
-    return { guard: guard, v: (guard ? FAST.g : FAST.t) * EXTRA, home: home, start: late ? 0 : t, x: late ? null : home[0], z: late ? null : home[1], t: t, left: SPARE, pose: 0, at: -1, trail: [], work: {}, unheard: late ? 8000 : 0, used: {}, jt: 0, ft: 0, from: null, came: 0, quiet: null, looked: 0, bad: 0, why: '' };
+    return { guard: guard, v: (guard ? FAST.g : FAST.t) * EXTRA, home: home, start: late ? 0 : t, x: late ? null : home[0], z: late ? null : home[1], t: t, left: SPARE, pose: 0, at: -1, trail: [], all: [t], work: {}, unheard: late ? 8000 : 0, used: {}, jt: 0, ft: 0, from: null, came: 0, quiet: null, looked: 0, bad: 0, why: '' };
   };
   function inside(c, x, z, m) { return x > c[0] - m && x < c[2] + m && z > c[1] - m && z < c[3] + m; }
   F.report = function (r, now, p, jail, freed) {
-    var dt = (p.t - r.t) / 1000, d, room, jump = false, cell = WP.CELL;
+    var dt = (p.t - r.t) / 1000, hush, d, room, jump = false, cell = WP.CELL;
     function no(why) { r.bad++; r.why = why; return false; }
     if (r.came && now - r.came > GAP) r.quiet = [r.came, now]; r.came = now;      // (by this clock: when nothing came at all)
     if (p.t > now + AHEAD) return no('clock');
+    hush = p.t - r.all[r.all.length - 1]; if (hush > 0) { r.all.push(p.t); while (r.all[0] < p.t - KEEP) r.all.shift(); }      // (a report that is turned down is still not a silence)
     if (p.t < r.start) return gap(r.home[0], r.home[1], p.x, p.z) < SPARE || no('early');
     if (r.trail.length && dt <= 0) return false; if (!floor(p.x, p.z)) return no('solid');
     if (r.x === null) jump = true;
@@ -74,7 +75,7 @@
       else if (!clear(r.x, r.z, p.x, p.z)) { if (now - r.looked < 400) return no('wall'); if (walk(r.x, r.z, p.x, p.z, room * 1.1 + 1.5) === Infinity) { r.looked = now; return no('wall'); } }
       if (!jump && dt * 1000 <= GAP && d < 1 && r.pose) r.work[r.pose + ':' + r.at] = (r.work[r.pose + ':' + r.at] || 0) + dt * 1000;
     }
-    if (dt * 1000 > GAP) r.unheard += dt * 1000;
+    if (hush > GAP) r.unheard += hush;
     r.left = jump ? SPARE : room - d; r.x = p.x; r.z = p.z; r.t = p.t; r.pose = p.pose; r.at = p.at; r.trail.push({ t: p.t, x: p.x, z: p.z, j: jump }); while (r.trail[0].t < p.t - KEEP) r.trail.shift(); return true;
   };
   function around(r, t) { var i = r.trail.length - 1; while (i >= 0 && r.trail[i].t > t) i--; return [r.trail[i] || null, r.trail[i + 1] || null]; }
@@ -83,13 +84,19 @@
     var l = around(r, t), a = l[0], b = l[1], k; if (!a) return b && b.t - t < 300 ? b : null; if (!b || b.j) return t - a.t < GAP ? a : null; if (b.t - a.t > GAP) return null;
     k = (t - a.t) / (b.t - a.t); return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
   }
-  // were they within `reach` of a place at t? false: they cannot have been
-  function near(r, x, z, t, reach) {
+  // was there a silence in the `span` before t?
+  function silent(r, t, span) {
+    var l = r.all, i; if (l[0] > t - span || t - l[l.length - 1] > GAP) return true; for (i = 1; i < l.length; i++) if (l[i] - l[i - 1] > GAP && l[i] > t - span && l[i - 1] < t) return true; return false;
+  }
+  // could they have walked from where they were last seen to within `reach` of a place by t?
+  function walked(r, x, z, t, reach) { var a = around(r, t)[0]; return !a || walk(a.x, a.z, x, z, reach + 0.4 + r.v * (t - a.t) / 1000) < Infinity; }
+  // were they within `reach` of a place at t? false: they cannot have been, or what came of them meanwhile was turned down
+  function near(r, x, z, t, reach, loose) {
     var l = around(r, t), a = l[0], b = l[1]; if (!a && !b) return null;
     if (a && gap(a.x, a.z, x, z) > reach + 0.4 + r.v * (t - a.t) / 1000) return false; if (b && !b.j && gap(b.x, b.z, x, z) > reach + 0.4 + r.v * (b.t - t) / 1000) return false;
-    return !a || (b ? b.t : t) - a.t > GAP ? null : true;
+    return a && (b ? b.t : t) - a.t <= GAP ? true : loose || !a || (silent(r, t, t - a.t) && walked(r, x, z, t, reach)) ? null : false;
   }
-  // was there a silence in the `span` before t?
+  // was there a time in the `span` before t when nobody knew where they were?
   function dark(r, t, span) {
     var l = r.trail, i; if (!l.length || l[0].t > t - span || t - l[l.length - 1].t > GAP) return true; for (i = 1; i < l.length; i++) if (l[i].t - l[i - 1].t > GAP && l[i].t > t - span && l[i - 1].t < t) return true; return false;
   }
@@ -97,10 +104,10 @@
 
   // ---- what they say they did
   F.judge = function (e, c) {
-    var r = c.recs[e.u], guard = c.r.sides[e.u] === 'g', w = c.wanted[e.i], n, b = 0, i, j, p, q, seen;
+    var r = c.recs[e.u], guard = c.r.sides[e.u] === 'g', w = c.wanted[e.i], n, b = 0, i, j, p, q;
     // did they put in the time? What was done while nothing was heard of them is not known, but the same silence covers only one thing
     function enough(ms, need, k) {
-      if (ms >= need) return true; k += e.i; if (r.used[k] || r.unheard + (e.t - r.t > GAP ? e.t - r.t : 0) >= need - ms) { if (!r.used[k]) { r.used[k] = true; r.unheard -= need - ms; } return null; } return false;
+      var late = e.t - r.all[r.all.length - 1]; if (ms >= need) return true; k += e.i; if (r.used[k] || r.unheard + (late > GAP ? late : 0) >= need - ms) { if (!r.used[k]) { r.used[k] = true; r.unheard -= need - ms; } return null; } return false;
     }
     function both(a, b) { return a === false || b === false ? false : a && b ? true : null; }
     if (!r) return false; if (e.k === 'bk') return true;
@@ -120,16 +127,16 @@
       case 'fr':
         b = c.st.jail[e.u]; if (guard || c.looks.indexOf(e.l) < 0) return false; if (!b) return null; if (e.t - b.t < 8500) return false; return near(r, (WP.CELL[0] + WP.CELL[2]) / 2, (WP.CELL[1] + WP.CELL[3]) / 2, e.t, 4);
       case 'tp':
-        if (guard || e.t < c.r.t0 + 20000 || e.t - c.st.tip < 40000) return false; for (i = -600; i <= 600; i += 200) { p = place(r, e.t + i); if (p) { seen = true; q = MAP.at(p.x, p.z); if (q && q.id === e.r) return true; } } return seen && !dark(r, e.t, 1000) ? false : null;
+        if (guard || e.t < c.r.t0 + 20000 || e.t - c.st.tip < 40000) return false; for (i = -600; i <= 600; i += 200) { p = place(r, e.t + i); if (p) { q = MAP.at(p.x, p.z); if (q && q.id === e.r) return true; } } return silent(r, e.t, 1000) ? null : false;
       case 'ar':
         if (!guard || c.again(e)) return false;
-        if (!e.p) { q = c.visitor(e.v, e.t); if (!q) return false; p = place(r, e.t); if (!p) return null; return gap(p.x, p.z, +e.x, +e.z) < 2 && gap(p.x, p.z, q.x, q.z) < 7; }
+        if (!e.p) { q = c.visitor(e.v, e.t); if (!q) return false; p = place(r, e.t); if (!p) return c.deaf(e.t) ? null : false; return gap(p.x, p.z, +e.x, +e.z) < 2 && gap(p.x, p.z, q.x, q.z) < 7; }
         b = c.recs[e.p]; if (!b || b.guard) return false;
         // what the guard saw was a little behind, so anywhere the thief has just been will do. Of somebody whose line is down it is the last place heard
         function by(p, q) { return p && q && gap(p.x, p.z, q.x, q.z) < 3 && clear(p.x, p.z, q.x, q.z); }
         for (i = -500; i <= 300; i += 100) { p = place(r, e.t + i); if (!p) continue; if (by(p, around(b, e.t)[0])) return true; for (j = -1800; j <= 300; j += 100) if (by(p, place(b, e.t + j))) return true; }
-        if (dark(b, e.t, 2500)) { p = place(r, e.t); return p && near(b, p.x, p.z, e.t, 3.4) === false ? false : null; } if (!dark(r, e.t, 1500)) return false;
-        for (j = -1800; j <= 300; j += 300) { q = place(b, e.t + j); if (q && near(r, q.x, q.z, e.t, 3.4) !== false) return null; } return false;
+        if (dark(b, e.t, 2500)) { p = place(r, e.t); return p && (near(b, p.x, p.z, e.t, 3.4, true) === false || !walked(b, p.x, p.z, e.t, 3.4)) ? false : null; } if (!silent(r, e.t, 1500) || !c.deaf(e.t)) return false;      // (nobody can be caught by a guard who was not seen: pages whose line is down arrest nobody)
+        for (j = -1800; j <= 300; j += 300) { q = place(b, e.t + j); if (q && near(r, q.x, q.z, e.t, 3.4) !== false && walked(r, q.x, q.z, e.t, 3.4)) return null; } return false;
     }
     return false;
   };

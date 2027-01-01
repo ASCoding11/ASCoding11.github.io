@@ -6,15 +6,17 @@
 // of the cell and reloads: still out, in the clothes the others see.
 // last: with made-up players and no network, one of two is given up after about 12 s, the last of a side (or both at once) after a minute, and whoever is back within it plays on.
 // cards: every screen of the card at ten sizes, in both languages, with eight players (made up, no network).
+// WHO=folder (outside the repo) keeps who signed in there for the next run, so the same few players are used again instead of new ones every time. Parts side by side need a folder each.
 // TWIST=dog (js/twists.js) plays with that twist; without it the players are new, so there is none.
 // The windows are stepped 30 times a second without drawing, so this says nothing about how it looks or how fast it runs.
-const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', URL_ = BASE + '/e63334287a3deaa3/wet-paint/', part = process.argv[2] || 'steal', SHOTS = process.env.SHOTS || '', TWIST = process.env.TWIST || '';
+const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', URL_ = BASE + '/e63334287a3deaa3/wet-paint/', part = process.argv[2] || 'steal', SHOTS = process.env.SHOTS || '', TWIST = process.env.TWIST || '', WHO = process.env.WHO || '', fs = require('fs'), fresh = {};
+const keep = async () => { for (const n in fresh) { const s = await fresh[n].storageState({ indexedDB: true }).catch(() => null); if (!s || !JSON.stringify(s).includes('firebase:authUser')) continue; s.cookies = []; s.origins.forEach(o => { o.localStorage = []; }); fs.mkdirSync(WHO, { recursive: true }); fs.writeFileSync(WHO + '/' + n + '.json', JSON.stringify(s), { mode: 0o600 }); } };
 let bad = 0; const errors = [], t00 = Date.now(), ok = (v, name, x) => { console.log(((Date.now() - t00) / 1000).toFixed(1).padStart(5), v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(x)); if (!v) bad++; return v; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   async function open(name, hash, o) {
-    const c = o && o.ctx || await b.newContext({ viewport: o && o.phone ? { width: 390, height: 780 } : { width: 900, height: 560 }, hasTouch: !!(o && o.phone), isMobile: !!(o && o.phone) }), p = await c.newPage(); p.setDefaultNavigationTimeout(120000); p.name = name; p.on('pageerror', e => errors.push(name + ': ' + e.message + ((e.stack || '').split('\n')[1] || '')));
+    const old = WHO && !(o && o.ctx) && fs.existsSync(WHO + '/' + name + '.json') ? WHO + '/' + name + '.json' : undefined, c = o && o.ctx || await b.newContext({ storageState: old, viewport: o && o.phone ? { width: 390, height: 780 } : { width: 900, height: 560 }, hasTouch: !!(o && o.phone), isMobile: !!(o && o.phone) }), p = await c.newPage(); p.setDefaultNavigationTimeout(120000); if (WHO && !old && !(o && o.ctx)) fresh[name] = c; p.name = name; p.on('pageerror', e => errors.push(name + ': ' + e.message + ((e.stack || '').split('\n')[1] || '')));
     await c.addInitScript(([n, tw]) => { if (tw) localStorage.setItem('wetpaint:rounds', '2'); delete Element.prototype.requestPointerLock; if (!localStorage.getItem('wetpaint:name')) localStorage.setItem('wetpaint:name', n); window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 33);
       // __cut: the line goes silent without closing. What is sent and what comes in waits, and is all delivered when it is back
       const W = window.WebSocket, late = []; let cut = false; window.__cut = on => { cut = on; if (!on) late.splice(0).forEach(f => f()); }; const hold = f => { if (cut) late.push(f); else f(); }, on = Object.getOwnPropertyDescriptor(W.prototype, 'onmessage');
@@ -127,5 +129,5 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       await C.evaluate(() => { document.getElementById('newJob').click(); document.getElementById('newJob').click(); }); await until(A, () => Object.keys(WP.online.now().st.gone).length === 1, 'Cy leaves the round', 6000); await same([A, B], 'without Cy'); await A.evaluate(() => { window.__said = []; new MutationObserver(() => __said.push(document.getElementById('toast').textContent)).observe(document.getElementById('toast'), { childList: true, characterData: true, subtree: true }); }); await B.context().close(); await until(A, () => __said.some(t => /^Bo lost the connection\.$/.test(t)), 'Ann is told that Bo\u2019s line dropped', 20000); await until(A, () => WP.online.view() === 'end', 'Bo\u2019s line drops: nobody left to guard', 90000); ok(await A.evaluate(() => document.getElementById('netS').textContent) === 'There are no guards left.', 'and it says so');
     }
   }
-  ok(!errors.length, 'no errors', errors.slice(0, 6)); console.log(bad ? bad + ' FAILED' : 'all passed'); await b.close(); process.exit(bad ? 1 : 0);
-})().catch(e => { console.log('BROKE', e.message.slice(0, 500), errors.slice(0, 5)); process.exit(1); });
+  ok(!errors.length, 'no errors', errors.slice(0, 6)); console.log(bad ? bad + ' FAILED' : 'all passed'); await keep(); await b.close(); process.exit(bad ? 1 : 0);
+})().catch(async e => { console.log('BROKE', e.message.slice(0, 500), errors.slice(0, 5)); await keep().catch(() => {}); process.exit(1); });

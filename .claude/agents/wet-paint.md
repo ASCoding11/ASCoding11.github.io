@@ -25,7 +25,7 @@ Its notes have more detailed points on single areas; read them before touching t
 
 - three.js r187, the site's own copy in `/lib/three/r187/` (one global `THREE`, not ES modules)
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
-- Firebase Realtime Database rooms under `rooms/wp-<code>`
+- Firebase Realtime Database rooms under `rooms/wp-<code>` (seven letters and digits)
 - the game relay (`../netrelay.js`; prefix `wp` is in `RELAY_PREFIXES` in `netrelay-config.js`), falling back to Firebase if the relay address is blanked
 - `../netsmooth.js` for other players (timestamped `ts` updates, drawn from a short history)
 - `../stats.js` for play time / Leaderboards

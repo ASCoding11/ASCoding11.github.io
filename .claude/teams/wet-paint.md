@@ -10,7 +10,7 @@ For the director (the main session), when a job on Wet Paint is big enough for a
 - **Words and Spanish:** spread through the files above. Taken by a `checker` for the Spanish, the game's agent for new lines.
 - **Shop, locker and looks players pick:** `js/locker.js`, `locker.css`. Taken by a `builder`. Skills: `game-ui-ux`.
 - **Sound and music:** `js/sound.js`. Taken by a `builder`. Skills: `audio-design`.
-- **Online play:** `js/net.js`, `js/online.js`. Taken by a `builder`, and it waits for an owner. Rooms under `rooms/wp-<code>`; test with two windows in one private room.
+- **Online play:** `js/net.js`, `js/online.js`, `js/fair.js`. Taken by a `builder`, and it waits for an owner. Rooms under `rooms/wp-<code>`; test with two windows in one private room.
 - **Computer-controlled characters:** spread through the files above. Taken by a `builder`. On the smart bots plan, `_docs/site/smart-bots.md`. Skills: `game-ai`, `ai-behavior-trees-utility-ai`.
 - **Controls, screens and phones:** spread through the files above. Taken by a `builder`. Skills: `game-ui-ux`, `input-systems`.
 - **Levels, places and content:** `js/map.js`, `js/stage.js`, `js/world.js`. Taken by a `builder`, under the design lead. Skills: `level-design`.

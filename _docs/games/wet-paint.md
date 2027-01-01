@@ -15,7 +15,7 @@ the first uniform).
 **Built so far: the museum, its cast of three visitors and two guards, a crowd made of them, a game for one player
 on either side (a thief against computer guards, or a guard against two computer thieves; see `js/heist.js` below),
 and the same game with friends, two to eight in a room with a code (see `js/online.js` below).** An invite link,
-`index.html#wp-1234`, opens the card for friends with the code filled in; a party from the friends panel comes in the
+`index.html#wp-k7mq2xd`, opens the card for friends with the code filled in; a party from the friends panel comes in the
 same way with its own code, `#wp-p` and six letters or digits (`code()` in `js/online.js`). Play time is counted by
 `../stats.js` with `data-board="off"`, because there is no leaderboard. The cover (`preview.jpg`, 1920 × 1200, its two
 `.webp` sizes and `../m/thumbs/wet-paint.jpg`) is a real round: the thief sliding a fake in, in the Portrait Gallery.
@@ -415,7 +415,7 @@ real ones in the public domain (`CREDITS.md`).
     triangles) and move their limbs on every second or third frame. On a phone everyone's texture but your own
     kind's is 512 px.
   - `js/online.js` (`WP.online`) **is a round with friends: thieves against guards, all of them people.** "With
-    friends" on the start card opens a second card (`#netCard`): make a room or type a four-number code, pick a side
+    friends" on the start card opens a second card (`#netCard`): make a room or type a seven-character code, pick a side
     (whoever comes in goes to the smaller one), and whoever has been in the room longest starts.
 
     **The rules:** all the thieves work on the same three paintings, in the same steps as in a round for one, and
@@ -449,11 +449,20 @@ real ones in the public domain (`CREDITS.md`).
       (`WP.easel.pack`, up to about 6 kB, in pieces of 1,500 letters, because one message of 8,000 makes the relay
       hang up), so the guards see the copy that was really painted.
 
-      **It trusts the pages:** it is a game between friends, and a changed page could cheat.
+      **Every screen keeps its own account of the round:** `js/fair.js` (`WP.fair`) holds, for each player, where
+      they have been heard to be and when (speed, walls and the cell are checked as it comes in), and `judge()`
+      says of every entry in the log: yes, no, or not known (that player's line was down, so nobody can tell). An
+      entry counts on a screen when its own account says yes. Where it isn't known, what most of the other screens
+      say decides; each puts its answers in its own player entry (`ok`, `no`), and the names of its own log entries
+      in `ks`. A round is the one most of the room is in (`may()` in `js/online.js`), not whatever was written last.
+      The limits are set a little wide of what a real player on a bad line does, so change them only together with
+      `tests/online.js signal`, `leave` and `steal`. A page whose own line is down arrests nobody (`N.steady()`),
+      and what it missed meanwhile is for the others to say (`N.deaf()`).
     - `js/net.js` (`WP.net`) carries it: the site's shared Firebase project only signs people in without a name
       (`firebase-app/auth/database-compat` 10.12.2), and the room is on the game relay (`../netrelay.js`; `wp` is in
       `../netrelay-config.js`) under `rooms/wp-<code>`: `players/<uid>`, `round` and `log/<round id>` (the fields
-      are listed at the top of the file). None of these scripts is fetched until somebody opens a room. Other
+      are listed at the top of the file; anything written at once stays under about 3.5 kB, because the relay
+      hangs up on more than 4). None of these scripts is fetched until somebody opens a room. Other
       players are drawn with `../netsmooth.js`. Names go through `/namefilter.js` on the way out and again on the
       way in.
     - It stores the name last used in localStorage `wetpaint:name` and which tab this is in sessionStorage
@@ -462,8 +471,9 @@ real ones in the public domain (`CREDITS.md`).
       that has arrived, so `picture()` waits for `ART.when`, `copyOf()` doesn't keep one made too early, and
       `unpack()` matches the painter's colours to the nearest ones here (browsers can mix them differently). `leave`
       holds every picture back 2.5 s to check it.
-    - **Tests:** `tests/online.js rules`, `cards`, `steal`, `arrests` and `leave` (see its header; the last three
-      open two to four real windows in a room on the real relay). If the round's rules change, change `rules` with
+    - **Tests:** `tests/online.js rules`, `cards`, `last`, `steal`, `arrests`, `leave` and `signal` (see its header; the last four
+      open two to four real windows in a room on the real relay). Give `WHO=<folder outside the repo>` to use the
+      same few players every time: many new sign-ins in a short while are turned away for some minutes. If the round's rules change, change `rules` with
       them. `heist.js` knows about a round with friends through `net` (`job.join`, `job.part`, `job.grabbed`), which
       is null in a round for one. `wp` is in the invite links of the home page's
       `index.html`, and `data-invite="wp"` is on its Play button, like the other online games.

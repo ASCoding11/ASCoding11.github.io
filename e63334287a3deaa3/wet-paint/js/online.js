@@ -108,7 +108,7 @@
       if (s === N.had) return true; if (!sound(r)) return false;
       if (hosts && r.t0 > now - 2000 && r.t0 < now + SOON + 3000 && Object.keys(r.sides).every(function (id) { return met[id]; })) return true;
       l.forEach(function (p) { var t = playing(p); if (t && round(t).sides[p.uid]) { of++; if (t === s) n++; } });
-      return n * 2 > of && (hosts || (r.t0 < cameIn && l.some(function (p) { return p.rd0 === s && playing(p) === s; })));
+      return n * 2 > of && ((hosts && of > 1) || (r.t0 < cameIn && l.some(function (p) { return p.rd0 === s && playing(p) === s; })));
     }
     for (var i = 0; i < l.length; i++) if ((s = playing(l[i])) && may(s)) return begin(s);
     if (N.had && N.round && !N.round.over && (round(N.had) || {}).id === N.round.id && !l.some(playing) && may(N.had)) begin(N.had);
@@ -172,14 +172,15 @@
    * could not see (a line that was down, a page that came in later) goes by what the other screens make of it: each publishes which lines it believes (ok)
    * and which it does not (no) in its own entry. So no single page can make something up for everybody, or make something that happened go away. */
   N.on.log = function (key, e) {
-    if (!R || R.done || R.keys[key] || !e || typeof e !== 'object' || !R.r.sides[e.u]) return; var now = N.now(), n = 0;
-    if (e.k === 'im') { if (R.r.sides[e.u] !== 't' || (R.pieces[e.u] = (R.pieces[e.u] || 0) + 1) > 240) return; R.keys[key] = true; R.bits[key] = { u: e.u, d: String(e.d).slice(0, 2000) }; pictures(); settle(); return; }
-    e.key = key; e.t = Math.min(+e.t || 0, now + 1500); R.acts.forEach(function (a) { if (a.e.u === e.u && Math.abs(a.e.t - e.t) < 20000) n++; }); if (n >= 40 && e.u !== N.uid) return;
-    R.keys[key] = true; R.acts.push({ key: key, e: e, at: now, old: e.t < R.came - 500, on: false, fin: false, listed: false, v: null, said: 0 }); R.acts.sort(function (a, b) { return a.e.t - b.e.t || (a.key > b.key ? 1 : -1); }); settle();
+    if (!R || R.done || R.keys[key] || !e || typeof e !== 'object' || !R.r.sides[e.u]) return; var now = N.now(), n = 0, mine = e.u === N.uid, said = N.said(e.u, key), l;
+    if (e.k === 'im') { if (R.r.sides[e.u] !== 't') return; l = R.pieces[e.u] = R.pieces[e.u] || []; if (l.length >= 240) delete R.bits[l.shift()]; l.push(key); R.keys[key] = true; R.bits[key] = { u: e.u, d: String(e.d).slice(0, 2000) }; pictures(); settle(); return; }      // (the newest 240 are kept: a picture is put together as soon as the line that names its pieces is here)
+    if (!(+e.t > R.r.t0 - 20000)) return;
+    e.key = key; e.t = Math.min(+e.t, now + 1500); R.acts.forEach(function (a) { if (a.e.u === e.u && a.listed === said && Math.abs(a.e.t - e.t) < 20000) n++; }); if (n >= 40 && !(mine && said)) return;
+    R.keys[key] = true; R.acts.push({ key: key, e: e, at: now, old: e.t < R.came - 500, on: false, fin: false, listed: said, v: null, said: 0 }); R.acts.sort(function (a, b) { return a.e.t - b.e.t || (a.key > b.key ? 1 : -1); }); settle();
   };
   function judge(e, at) {
     var now = N.now();
-    return WP.fair.judge(e, { r: R.r, st: R.st, recs: R.recs, wanted: job.wanted, at: at, exits: job.OUT, looks: TYPES,
+    return WP.fair.judge(e, { r: R.r, st: R.st, recs: R.recs, wanted: job.wanted, at: at, deaf: N.deaf, exits: job.OUT, looks: TYPES,
       ago: function (id) { return id === N.uid ? (N.steady() ? 0 : 1e9) : now - (R.heard[id] || R.came); },
       last: function (id) { for (var k in R.r.sides) if (k !== id && R.r.sides[k] === R.r.sides[id] && !R.st.gone[k]) return false; return true; },
       holds: function (e) { var c = copy(e); return c ? c.holds : c === undefined && now - at > 900 ? false : null; },
@@ -190,9 +191,9 @@
   function weigh(a, now, here) {
     var mine = a.e.u === N.uid, who = null, of = 0, yes = 0, no = 0, old = now - a.at;
     here.forEach(function (p) { if (p.uid === a.e.u) { who = p; return; } if (p.me || p.aw || p.dn || p.rd !== R.text || !R.r.sides[p.uid]) return; of++; if (p.ok[a.key]) yes++; else if (p.no[a.key]) no++; });
-    if (mine) return !(yes + no > 1 && no > yes);
+    if (mine && N.said(N.uid, a.key)) return !(no > yes && (yes + no > 1 || (a.e.k === 'ar' && N.deaf(a.e.t))));      // (an arrest made while your own line was down is for the others to say)
     // is it theirs at all? Their own entry says so. Of somebody who is not here any more the others know
-    a.listed = a.listed || N.said(a.e.u, a.key) || (!who && a.old && (of ? yes * 2 > of : true)); if (!a.listed) { if (old > 4000) a.fin = true; return false; }
+    a.listed = a.listed || N.said(a.e.u, a.key) || (!who && a.old && (of ? yes * 2 > of : !mine)); if (!a.listed) { if (old > 4000) a.fin = true; return false; }
     if (a.old) a.v = null; else if (a.v !== true && (!a.said || old < 1000)) { a.v = judge(a.e, a.at); a.said++; }
     if (a.v === true) return no <= yes + 1;
     if (a.v === false) return of && old > 3000 ? yes > no : false;

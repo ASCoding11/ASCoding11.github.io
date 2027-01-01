@@ -20,6 +20,7 @@
  *   net.now()                     the clock everybody shares, in ms
  *   net.set({ ... })              change your own entry (null takes a field away)
  *   net.here()                    everybody in the room, you included, the longest there first: [{ uid, n, sd, j, aw, rid, ts, s, wr, me }]
+ *   net.deaf(t)                   was your own line down around t?
  *   net.steady()                  does the server answer you? Only somebody it answers may say that others have gone (js/online.js, look)
  *   net.host()                    is it you? Whoever has been in the room longest
  *   net.start(round), net.over(why)     (your own rd and dn are set by js/online.js)
@@ -36,7 +37,7 @@
   var CONFIG = { apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM', authDomain: 'rumblekarts.firebaseapp.com', databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com', projectId: 'rumblekarts',
     storageBucket: 'rumblekarts.firebasestorage.app', messagingSenderId: '910009166464', appId: '1:910009166464:web:cb0f8872c8f06749fc9465' };      // the site's shared project, as every online game here uses it
   var BLOCKED = 'Could not reach the game server. A school or work network may be blocking it.', nothing = function () {};
-  var db = null, uid = null, off = 0, refs = null, others = {}, mine = {}, sent = 0, beat = 0, up = true, wait = null, info = null, late = 0, tab = null, shut = false, answered = -1e9, seen = {}, said = [], place = 0, MEMO = 'wetpaint:said';      // answered: when the server last confirmed something you wrote
+  var db = null, uid = null, off = 0, refs = null, others = {}, mine = {}, sent = 0, beat = 0, up = true, wait = null, info = null, late = 0, tab = null, shut = false, answered = -1e9, holes = [], DEAF = 2500, seen = {}, said = [], place = 0, MEMO = 'wetpaint:said';      // answered: when the server last confirmed something you wrote
   var N = WP.net = { PIECE: 1500, MAX: 8, room: null, round: null, uid: null, up: true, on: {} };
 
   function limit(p, ms, why) { var t; return Promise.race([p, new Promise(function (_, no) { t = setTimeout(function () { no(new Error(why || BLOCKED)); }, ms); })]).then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; }); }
@@ -99,7 +100,9 @@
   };
   // your whole entry, at the start and whenever the room has lost it, and its removal should your line drop
   function whole() { var o = {}, k; for (k in mine) if (mine[k] !== null && mine[k] !== undefined) o[k] = mine[k]; o.ts = Math.round(N.now()); sent = performance.now(); var p = refs.me.set(o).then(heard); refs.me.onDisconnect().remove(); return p; }
-  function heard() { answered = performance.now(); }
+  function heard() { var p = performance.now(); if (answered > 0 && p - answered > DEAF) { holes.push([N.now() - p + answered, N.now()]); holes = holes.slice(-20); } answered = p; }
+  // was your own line down around t? Then what you did not hear says nothing about anybody else
+  N.deaf = function (t) { var d = performance.now() - answered; return (d > DEAF && t > N.now() - d - 1500) || holes.some(function (h) { return t > h[0] - 1500 && t < h[1] + 1500; }); };
   N.steady = function () { return !!refs && up && performance.now() - answered < ANSWER; };      // (something is written every BEAT, so an answer is never far off. `up` alone is not enough: a line can go silent without closing)
   N.set = function (o) { if (!refs || shut) return; for (var k in o) mine[k] = o[k]; o.ts = Math.round(N.now()); sent = performance.now(); if ('rd' in o || 'dn' in o || 'ks' in o) keep(); refs.me.update(o).then(heard, nothing); };
   // the server's clock, once the page has stopped loading: written and read back, the quickest of four
