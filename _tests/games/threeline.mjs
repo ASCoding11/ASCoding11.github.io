@@ -1,4 +1,4 @@
-// Threeline: an admin-only preview. TL is the game, TL.G what is going on now, TL.save what is kept
+// Threeline. TL is the game, TL.G what is going on now, TL.save what is kept
 const plays = () => TL.G.running && !TL.G.paused && !TL.Menu.at && getComputedStyle(document.querySelector('#load')).opacity === '0';
 // (the loading screen fades by the real clock, which the test clock doesn't move)
 const faded = async t => { for (let i = 0; i < 300 && !await t.eval(() => getComputedStyle(document.querySelector('#load')).opacity === '0'); i++) await new Promise(ok => setTimeout(ok, 20)); };
@@ -20,7 +20,6 @@ const own = t => t.eval(() => [TL.G.player.hp, TL.G.player.th]);
 
 export default {
   limit: 300,
-  flags: { 'threeline:preview': '1' },
   ready: () => window.TL && TL.Menu.at === 'title' && getComputedStyle(document.querySelector('#load')).opacity === '0',
   start: async t => { await t.press('.list .go'); await opens(t, 'Chapter 1'); await skip(t, () => !TL.G.cine, 8000, 'the first scene cannot be skipped'); },
   playing: plays,

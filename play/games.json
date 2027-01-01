@@ -84,6 +84,28 @@
   ]
  },
  {
+  "slug": "starving-trials",
+  "folder": "hemlock",
+  "name": "Starving Trials",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free survival game in your browser",
+  "tag": "A forest survival game: start with nothing, find food and a weapon, and outlast eleven bots.",
+  "about": "Starving Trials is a single-player survival game set in one big forest. Twelve contenders begin on a ring of stones with empty hands, and eleven of them are bots. You look for a knife, sword, axe, spear or bow, live on what grows wild, climb trees, hide in bushes and sleep when you dare, while day turns to night and the fog closes in. Storms, steam vents, wildfire, wolves, a stampede and a flash flood keep everyone moving. The last one standing wins.",
+  "how": [
+   "Pick Easy, Normal or Hard, choose how you look and press Play against bots.",
+   "Decide early: run in for the weapons by the stones, or slip into the trees and search there.",
+   "Eat and rest when it is quiet. Some wild food is poisonous, and it is different food every match, so check the logbook first.",
+   "Block when a swing comes in, strike when it is spent, and stay ahead of the fog until nobody else is left."
+  ],
+  "controls": "W A S D to walk, tap W twice and hold to sprint, mouse to look, click to swing, hold Shift to block or aim the bow, E to pick up or climb a tree, and R to eat. Touch controls appear on phones.",
+  "tips": [
+   "Raise your guard just as a swing comes in and you parry it.",
+   "Hounds can't climb. A tree is a good place to wait.",
+   "The first supply crate lands within the first minute and has the backpack in it."
+  ]
+ },
+ {
   "slug": "driftfall",
   "folder": "drop-zone",
   "name": "Battle Royale",
@@ -344,6 +366,28 @@
    "A green pad always starts you with orange solid, so you can count the jumps from there.",
    "On a green pad or a plain block, an extra jump on the spot swaps the colours. Don't try it on an orange or blue one: it drops you.",
    "Blocks that aren't solid turn see-through, and the sign at the bottom says which colour is on."
+  ]
+ },
+ {
+  "slug": "threeline",
+  "folder": "threeline",
+  "name": "Threeline",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free swinging action game",
+  "tag": "Swing through three versions of one city in a story of five chapters.",
+  "about": "Threeline is a third-person action story in five chapters, about an hour in all. Marlow mends trams in a city of brick, Dez rides a courier bike through rain and neon, and Pip goes to school among glass towers. They have never met, but each can throw a line: a living cord that holds to walls and beams. When somebody starts sewing their three cities together, they have to learn to trust each other fast.",
+  "how": [
+   "Hold Shift in the air to throw a line to the nearest wall and swing. Jump to let go with a kick.",
+   "Keep Shift held on the ground to run, and run straight up a wall when you reach one.",
+   "In a fight, strike, pull people in with a line, and dodge when the line trembles.",
+   "Play the five chapters in order, or pick Free swing to take any of the three to any of the cities."
+  ],
+  "controls": "WASD to move, mouse to look, Shift to run and swing, Space to jump or let go, C to dive, Q to zip, click to strike, E or right click to pull, X to dodge, R for a hero's own move, 1, 2 and 3 to change hero, Esc to pause. Controllers and touch screens work too.",
+  "tips": [
+   "Let go near the top of a swing, not the bottom: you keep your speed and gain height.",
+   "A line only holds to something real. Over open ground or water, steer for a building first.",
+   "A dive turns height into speed: drop first, then throw the line."
   ]
  },
  {
@@ -1089,6 +1133,28 @@
    "Use the Thompson indoors and the rifle down the long streets.",
    "Reload behind cover, never in the middle of the road.",
    "New to it? Start on Easy with 2v2, then move up to Regular."
+  ]
+ },
+ {
+  "slug": "wwii-ironwing",
+  "folder": "ironwing",
+  "name": "WWII: Ironwing",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 plane game in your browser",
+  "tag": "Fly a carrier fighter through ten missions of dogfights, bombing runs and deck landings.",
+  "about": "WWII: Ironwing is a single-player air combat game set in a made-up corner of the Second World War. You fly off the carrier Resolute over the Kalder Sea. Across ten missions you defend an island airfield, escort bombers, hunt tankers by moonlight and finish in a jet, going after the enemy carrier before the light goes. The first mission teaches you to fly, drop a bomb and land on the ship. Every nation, badge, ship and pilot in it is invented, there is no blood, and the crews are never shown.",
+  "how": [
+   "Start with Flight School: launch from the ship, fly through the rings, hit the drones and land again.",
+   "Point the mouse where you want to go. The aircraft follows the circle.",
+   "Follow the gold diamond to your objective, then fly home and land. Hold L and the aircraft lands by itself.",
+   "Finish a mission to open the next one, and go back for the medals you missed."
+  ],
+  "controls": "Mouse to aim, left click or Space for guns, right click or B to drop a bomb, R for a rocket, W and S for the throttle, A and D to roll, G for the landing gear, hold L to auto-land, hold C to look around, P to pause. An on-screen stick, throttle and buttons appear on phones.",
+  "tips": [
+   "Drop bombs low and level: a ring on the water shows where each one will land.",
+   "Aim a little ahead of a turning aircraft, and open fire when you are close.",
+   "If a mission is too hard, pick Recruit. You can change the difficulty before every mission."
   ]
  }
 ]

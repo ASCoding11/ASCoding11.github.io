@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: the animals' skin and fur (fauna.js builds the animals out of parts; this file makes one coat of them).
+ * Starving Trials: the animals' skin and fur (fauna.js builds the animals out of parts; this file makes one coat of them).
  *
  * Skin: an animal is lofted in parts (a body, a neck, four legs, a skull, a muzzle, a tail) that push into one another.
  * Skin holds the same parts as distances and joins them with a soft minimum, so that every corner near a joint can be

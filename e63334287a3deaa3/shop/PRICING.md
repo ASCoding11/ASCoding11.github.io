@@ -144,7 +144,7 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Halfsky (`halfsky`) | mobile auto-runners | usd | 4 | 0 | 41 | $0.29 | $2.49 |
 | Hotspot (`hotspot`) | geography guessing apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
 | Hunch (`hunch`) | Wordle-style apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
-| Hunger Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 61 | $1.49 | $12.99 |
+| Starving Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 61 | $1.49 | $12.99 |
 | Hype Cycle Exchange (`hype-cycle-exchange`) | class games | usd | 3 | 0 | 26 | $0.29 | $1.99 |
 | Idle Garage Tycoon (`gearhead`) | Roblox tycoons | robux | 3 | 0 | 13 | $0.59 | $5.99 |
 | Idle Mine Tycoon (`motherlode`) | Roblox tycoons | robux | 4 | 0 | 15 | $0.59 | $6.99 |

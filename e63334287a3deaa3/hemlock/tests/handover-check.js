@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: the host leaves in the middle of an online match. Does the next page take the bots over and do they
+ * Starving Trials: the host leaves in the middle of an online match. Does the next page take the bots over and do they
  * carry on sensibly? And is what is sent for the bots still the same in shape and size? Two pages share a match over a
  * stand-in database kept in this program (ironveil/tests/fakedb.js, as phone-check.js does): nothing goes to the real one,
  * and the browser cannot reach any other machine.
@@ -156,6 +156,7 @@ async function open(b, root, uid, DB, seen, tag, dice) {
   p.on('pageerror', e => said(String(e.stack || e).split('\n').slice(0, 3).join(' | ').slice(0, 320))); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) said('console ' + m.text().slice(0, 300)); });
   await DB.attach(p);
   await p.addInitScript(([uid, db, dice]) => {
+    window.HK_ONLINE = true;      // (rooms are off for players: see "Opening rooms" in the game's notes)
     let s = 20260 + dice * 977; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     sessionStorage.setItem('hemlock:preview', '1'); localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: uid, quality: 'low', bots: 'normal', volume: 0, music: 0 }));
     const auth = { currentUser: { uid }, onAuthStateChanged: f => { setTimeout(f, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp() {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) };
