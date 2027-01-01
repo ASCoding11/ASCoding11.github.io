@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Starving Trials: outlast everyone in the forest": "Starving Trials: aguanta más que todos en el bosque",
+    "New game: twelve start with empty hands in a huge forest. Grab a weapon, find food and be the last one standing.": "Juego nuevo: doce empiezan con las manos vacías en un bosque enorme. Toma un arma, busca comida y sé quien quede en pie al final.",
+    "Block as well as you swing: swords, axes, spears, knives and bows each fight their own way.": "Bloquea tan bien como golpeas: espadas, hachas, lanzas, cuchillos y arcos pelean cada uno a su manera.",
+    "Watch the sky and the trees: storms, wildfire, wolves, floods and four supply crates change every match.": "Vigila el cielo y los árboles: tormentas, incendios, lobos, inundaciones y cuatro cajas de suministros cambian cada partida.",
+    "Starving Trials": "Starving Trials",
     "Threeline: swing through three cities at once": "Threeline: colúmpiate por tres ciudades a la vez",
     "New game: a story in five chapters about Marlow, Dez and Pip, who live in three versions of one city.": "Juego nuevo: una historia en cinco capítulos sobre Marlow, Dez y Pip, que viven en tres versiones de una misma ciudad.",
     "Throw a line to swing, run up walls, dive, and let go with a kick. In fights, pull people off their feet or tie them up.": "Lanza una cuerda para columpiarte, corre por las paredes, cae en picada y suéltate con una patada. En las peleas, derriba a la gente de un tirón o átala.",

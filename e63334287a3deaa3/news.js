@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.270', title: 'Starving Trials: outlast everyone in the forest', kind: 'game',
+     games: ['Starving Trials'], img: 'm/thumbs/hemlock.jpg', tags: ['Starving Trials'], items: [
+      'New game: twelve start with empty hands in a huge forest. Grab a weapon, find food and be the last one standing.',
+      'Block as well as you swing: swords, axes, spears, knives and bows each fight their own way.',
+      'Watch the sky and the trees: storms, wildfire, wolves, floods and four supply crates change every match.']},
     {date: '2027-01-01', version: '2.269', title: 'Threeline: swing through three cities at once', kind: 'game',
      games: ['Threeline'], img: 'm/thumbs/threeline.jpg', tags: ['Threeline'], items: [
       'New game: a story in five chapters about Marlow, Dez and Pip, who live in three versions of one city.',
