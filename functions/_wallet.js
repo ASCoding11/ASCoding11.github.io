@@ -203,31 +203,98 @@ export function cleanText(t, max) {
   return String(t == null ? '' : t).replace(/[|<>\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 // ---------- Rude words in gift notes and names: a copy of /namefilter.js's NameFilter.clean ----------
-// The word lists are generated from namefilter.js (_namefilter.js, ROT13 there too). Keep these functions in step with
-// namefilter.js's clean(), norm(), squash(), unsafe() and mask(); the server tests compare the two on sample text.
-const rot = w => w.replace(/[a-z]/g, c => String.fromCharCode((c.charCodeAt(0) - 84) % 26 + 97));
-const NF_WORDS = NAMEFILTER.words.map(rot), NF_WORST = NAMEFILTER.worst.map(rot), NF_SAFE = NAMEFILTER.safe, NF_LEET = NAMEFILTER.leet;
-const NF_RE = new RegExp('(^|[^a-z])(' + NF_WORDS.join('|') + ')[a-z]*', 'g');
-function nfNorm(s) { const low = s.toLowerCase(); let out = ''; for (let i = 0; i < low.length; i++) { const c = low.charAt(i); out += (c.length === s.charAt(i).length && NF_LEET[c]) || c; } return out; }
-const nfSquash = n => n.replace(/[^a-z]/g, '').replace(/(.)\1{2,}/g, '$1');
-const NF_WORST_SQ = NF_WORST.map(nfSquash);
-function nfUnsafe(sq) { for (const w of NF_SAFE) sq = sq.split(w).join('_'); return sq; }
-function nfMask(s, n) {
-  if (n.length !== s.length) return s;
-  let out = s, m; NF_RE.lastIndex = 0;
-  while ((m = NF_RE.exec(n))) { const st = m.index + m[1].length, len = m[0].length - m[1].length; out = out.slice(0, st + 1) + new Array(len).join('*') + out.slice(st + len); }
-  return out;
-}
-export function nameClean(name) {
-  if (name == null) return name;
-  const s = String(name); if (!s) return s;
-  const n = nfNorm(s), sq = nfUnsafe(nfSquash(n));
-  for (const w of NF_WORST_SQ) if (sq.indexOf(w) !== -1) {
-    const masked = nfMask(s, n);
-    if (nfUnsafe(nfSquash(nfNorm(masked))).indexOf(w) !== -1 || masked === s) return 'Player';
+// The word lists are generated from namefilter.js (_namefilter.js, ROT13 there too). Everything from norm() to clean() below
+// is namefilter.js's own text: change it there, then copy it here; the server tests compare the two on sample text.
+export const nameClean = (function () {
+  const rot = w => w.replace(/[a-z]/g, c => String.fromCharCode((c.charCodeAt(0) - 84) % 26 + 97));
+  const WORDS = NAMEFILTER.words.map(rot), WHOLE = NAMEFILTER.whole.map(rot), WORST = NAMEFILTER.worst.map(rot), SAFE = NAMEFILTER.safe, LEET = NAMEFILTER.leet;
+
+  // Lower case, look-alikes and accented letters as the plain letter, one character for each of the name's own, so a place in
+  // one is the same place in the other. ñ stays itself: it is its own letter in Spanish, and swapping it for n changes words.
+  function norm(s) {
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i).toLowerCase().charAt(0);
+      if (c > '~' && c !== '\u00f1') c = c.normalize('NFKD').charAt(0);
+      out += LEET[c] || c;
+    }
+    return out;
   }
-  return n.length === s.length ? nfMask(s, n) : s;
-}
+  // Letters only, letters repeated three or more times squashed: "F.u.u.u.c k" -> "fuck". Doubles stay, so "Shiitake" is fine.
+  function squash(n) { return n.replace(/[^a-z]/g, '').replace(/(.)\1{2,}/g, '$1'); }
+  function unsafe(sq) { for (var i = 0; i < SAFE.length; i++) sq = sq.split(SAFE[i]).join('_'); return sq; }
+  // Each letter once, or held down (three or more).
+  function stretch(w) { return w.replace(/./g, function (c) { return c + '(?:' + c + c + '+)?'; }); }
+
+  // Where a word can start or end: beside anything that isn't a letter in the name as typed (a digit too, though it may
+  // stand for one), and where a capital follows a small letter ("bigDog").
+  function outside(s, n, i) { var c = s.charAt(i); return !/[a-z\u00f1]/.test(n.charAt(i)) || c.toLowerCase() === c.toUpperCase(); }
+  function hump(s, i) { var a = s.charAt(i - 1), b = s.charAt(i); return a !== a.toUpperCase() && b !== b.toLowerCase(); }
+  // How many characters the rude word starting at i takes up, with the rest of its word; 0 if there isn't one.
+  function wordAt(s, n, i) {
+    if (!outside(s, n, i - 1) && !hump(s, i)) return 0;
+    var t = n.slice(i), m = WORD_RE.exec(t);
+    if (m) return m[0].length;
+    m = WHOLE_RE.exec(t);
+    var end = m ? i + m[0].length : 0;
+    return m && (outside(s, n, end) || hump(s, end)) ? m[0].length : 0;
+  }
+  function mask(s, n) {
+    var out = '', i = 0;
+    while (i < s.length) {
+      var len = wordAt(s, n, i) || 1;
+      out += s.charAt(i) + new Array(len).join('*');
+      i += len;
+    }
+    return out;
+  }
+  // A word spelled out a letter at a time ("a.b.c", "a b c").
+  function spelled(n) {
+    var re = /(?:^|[^a-z\u00f1])((?:([a-z\u00f1])\2*[^a-z\u00f1]{1,3}){2,}([a-z\u00f1])\3*)(?![a-z\u00f1])/g, m;
+    while ((m = re.exec(n))) {
+      var w = m[1].replace(/([a-z\u00f1])\1+/g, '$1').replace(/[^a-z\u00f1]/g, '');
+      if (wordAt(w, w, 0)) return true;
+    }
+    return false;
+  }
+  // Phone numbers: seven or more digits with at most three spaces, dots, dashes or brackets between them. Counting up or
+  // down, a couple of digits repeated (1000000), thousands with commas and two years (2026-2027) aren't one.
+  function hidePhone(s) {
+    var shape = '', i, c, k, d, BASE = [0x30, 0x660, 0x6f0, 0xff10];
+    for (i = 0; i < s.length; i++) {
+      c = s.charAt(i); k = c.charCodeAt(0); d = -1;
+      for (var b = 0; b < 4; b++) if (k >= BASE[b] && k < BASE[b] + 10) d = k - BASE[b];
+      shape += d >= 0 ? d : c.toLowerCase() !== c.toUpperCase() || (k > 0x58f && k < 0x2000) || (k > 0x303f && k < 0xd800) ? 'a' : c === ',' ? ',' : ' ';
+    }
+    var starred = shape.replace(/\d(?:[^\da]{0,3}\d){6,}/g, function (p) {
+      var ds = p.replace(/\D/g, ''), kinds = 0;
+      for (var j = 0; j < 10; j++) if (ds.indexOf(j) !== -1) kinds++;
+      if (kinds < 3 || '01234567890'.indexOf(ds) !== -1 || '09876543210'.indexOf(ds) !== -1 ||
+        /^\d{1,3}(,\d{3})+$/.test(p) || /^(19|20)\d\d\D+(19|20)\d\d$/.test(p)) return p;
+      return p.replace(/\d/g, '*');
+    });
+    var out = '';
+    for (i = 0; i < s.length; i++) out += starred.charAt(i) === '*' ? '*' : s.charAt(i);
+    return out !== s && starred.indexOf('a') === -1 ? 'Player' : out;      // nothing but a number
+  }
+
+  // An x or two in front is decoration ("xXNameXx").
+  var WORD_RE = new RegExp('^x*?(?:' + WORDS.map(stretch).join('|') + ')[a-z\\u00f1]*');
+  var WHOLE_RE = new RegExp('^x*?(?:' + WHOLE.map(stretch).join('|') + ')s*x*');
+  var WORST_SQ = WORST.map(squash);
+
+  function clean(name) {
+    if (name == null) return name;
+    // An accent typed as its own character is joined to its letter first; a clean name still comes back exactly as it was.
+    var typed = String(name), whole = typed.normalize('NFC'), s = hidePhone(whole), n = norm(s);
+    if (spelled(n)) return 'Player';
+    var out = mask(s, n), sq = unsafe(squash(n)), left = unsafe(squash(norm(out)));
+    // Masking can't cover a word spread across the name, so the whole name goes.
+    for (var i = 0; i < WORST_SQ.length; i++) if (sq.indexOf(WORST_SQ[i]) !== -1 && (out === s || left.indexOf(WORST_SQ[i]) !== -1)) return 'Player';
+    return out === whole ? typed : out;
+  }
+  return clean;
+})();
 // A gift note: at most NOTE_MAX characters (longer is refused, not cut), a rude word masked the way namefilter.js masks
 // names ("F***"); a note that hides one of the worst words some other way (which namefilter.js turns into "Player") is
 // refused. -> the note to keep

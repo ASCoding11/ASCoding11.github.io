@@ -1,5 +1,4 @@
 // Spire
-import { OWNERS } from '../../functions/_captains.js';
 const top = t => t.eval(() => { __tw.autopilot(true); __tw.advance(150); });
 // the bot that climbs behind the menu climbs for you until this is true
 const climb = async (t, until, words) => t.need(await t.eval(f => { const g = (0, eval)('(' + f + ')'); const { G } = __tw; __tw.autopilot(true, G.mode === 'obby' && G.W.cps[G.cp].route); for (let i = 0; i < 1200 && !g(); i++) __tw.advance(0.25); __tw.autopilot(false); return g(); }, until.toString()), words);
@@ -47,10 +46,11 @@ export default {
       await t.load(true); t.same([await open(), await coins()], [3, paid], 'stages to pick from and coins after opening the game again'); await t.press('#obbyGo'); t.same(await t.eval(() => __tw.G.cp), 2, 'the landing Continue starts on'); await backAt(t, 2, 'after Continue');
       await quit(t); await open(); await t.press('#worlds .stages button'); await climb(t, () => __tw.G.cp === 1, 'the first stage was not cleared again'); await quit(t); t.same([await coins(), await open()], [paid, 3], 'coins and stages after the first stage a second time');
     },
-    'until the hat shop opens, only an owner sees the hats it will sell': { spec: { flags: { 'spire:profile': JSON.stringify({ xp: 99, coins: 900, hats: ['horns'] }) } }, test: async t => {
-      const as = id => t.eval(id => __captains.as(id), id), shown = () => t.eval(() => [[...document.querySelectorAll('#hats button')].map(b => b.title).filter(s => /Coming soon/.test(s)).length, [...document.querySelectorAll('#hats button')].some(b => b.title === 'Viking helmet' && !b.classList.contains('locked')), !document.querySelector('#hatShopHelp').hidden]);
-      await as(null); await tab(t, 'you'); t.same(await shown(), [0, true, false], 'hats marked Coming soon, the hat you own, and the help about buying'); await as('somebody'); t.same(await shown(), [0, true, false], 'the same for a signed-in player');
-      t.need(await as(OWNERS[0]), 'the owner is not taken for one'); await t.eval(() => BackRoomCaptains.setPerks('spire', false)); await t.eval(() => __tw.renderHats()); t.same(await shown(), [3, true, true], 'the same for an owner without the free hats'); await as(null); t.same(await shown(), [0, true, false], 'the same after the owner signs out');
+    'the hat shop sells its hats to everyone, takes the price once, and a hat you buy stays yours': { spec: { flags: { 'spire:profile': JSON.stringify({ xp: 99, coins: 0, hats: [] }) } }, test: async t => {
+      const now = () => t.eval(() => { const p = JSON.parse(localStorage['spire:profile']); return [p.coins, p.hats.length, document.querySelectorAll('#hats .coin').length]; }), purse = async n => { await t.eval(n => { const p = JSON.parse(localStorage['spire:profile']); p.coins = n; localStorage['spire:profile'] = JSON.stringify(p); }, n); await t.load(true); await tab(t, 'you'); };
+      const first = () => t.eval(() => { const b = document.querySelector('#hats button:has(.coin)'); b.id = 'want'; return +b.textContent; }); await t.eval(() => __captains.as(null)); await tab(t, 'you'); const n = (await now())[2], cost = await first(); t.same([n > 2, await t.eval(() => !document.querySelector('#hatShopHelp').hidden)], [true, true], 'more than two hats with a price, and the help about buying');
+      await purse(cost - 1); await first(); await t.press('#want'); t.same([await t.seen('#hatBuy'), ...await now()], [false, cost - 1, 0, n], 'the Buy button, coins, hats and hats with a price, one coin short'); await purse(cost); await first(); await t.press('#want'); await t.press('#hatBuy'); t.same(await now(), [0, 1, n - 1], 'coins, hats and hats with a price after buying one');
+      await t.load(true); await tab(t, 'you'); t.same([...await now(), await t.eval(() => document.querySelectorAll('#hats [aria-pressed=true]:not(.locked)').length)], [0, 1, n - 1, 1], 'the same after opening the game again, and the hat you wear');
     } },
     [HATS]: { spec: { flags: { 'spire:profile': JSON.stringify({ xp: 99, hats: ['halo'] }) } }, test: async t => {
       // (one point short of the next level, and a hat bought while the shop was open)
@@ -106,8 +106,8 @@ export default {
     { name: 'the first time to the end is nothing special', find: 'const coins=first?100:10,xp=first?300:40;', put: 'const coins=10,xp=40;', test: PRIZES },
     { name: 'the last checkpoint already counts as the end', find: 'if(fresh&&cp<OBBY_STAGES){', put: 'if(fresh){', test: PRIZES },
     { name: 'a world pays every time', find: 'if(fresh)addCoins(20,', put: 'if(cp>=profile.obbyBest)addCoins(20,', test: PRIZES },
-    { name: 'everyone sees the hats of the closed shop', find: 'const hatShopShown=()=>HAT_SHOP_OPEN||', put: 'const hatShopShown=()=>true||', test: 'until the hat shop opens, only an owner sees the hats it will sell' },
-    { name: 'a hat you bought is hidden too', find: 'if(h.coins&&!shop&&!hatOwned(h))continue;', put: 'if(h.coins&&!shop)continue;', test: 'until the hat shop opens, only an owner sees the hats it will sell' },
+    { name: 'the hat shop is shut', find: 'const HAT_SHOP_OPEN=true;', put: 'const HAT_SHOP_OPEN=false;', test: 'the hat shop sells its hats to everyone, takes the price once, and a hat you buy stays yours' },
+    { name: 'a hat costs nothing', find: 'profile.coins-=h.coins;profile.hats.push(h.id);', put: 'profile.hats.push(h.id);', test: 'the hat shop sells its hats to everyone, takes the price once, and a hat you buy stays yours' },
     { name: 'nothing is saved', find: "function saveProfile(){store.set('profile',profile)}", put: 'function saveProfile(){}', test: 'reaching the top wins, gives coins and keeps the best time' },
     { name: 'falling does nothing', find: "pl.dead=true;ev.push('die')", put: '', test: 'falling off puts you back at the start and counts' },
     { name: 'nobody comes back after a fall', find: 'if(G.respawnAt&&', put: 'if(false&&', test: 'falling off puts you back at the start and counts' },

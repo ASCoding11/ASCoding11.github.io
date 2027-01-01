@@ -1,4 +1,4 @@
-// The page itself in a real browser: keys, touch, falling, pausing, winning, the saved time and the preview gate.
+// The page itself in a real browser: keys, touch, falling, pausing, winning, the saved time, and that it opens for everyone.
 //   python3 -m http.server 8962   (from the repo root)      then      node e63334287a3deaa3/swaphop/tests/page.cjs
 const { chromium, devices } = require('playwright'), assert = require('node:assert/strict');
 const U = `http://localhost:${process.env.PORT || 8962}/e63334287a3deaa3/swaphop/`, { defaultBrowserType, ...phone } = devices['iPhone 13'];
@@ -20,7 +20,7 @@ const U = `http://localhost:${process.env.PORT || 8962}/e63334287a3deaa3/swaphop
   for (const v of [{ width: 390, height: 844 }, { width: 844, height: 390 }, { width: 667, height: 375 }, { width: 360, height: 640 }]) {
     await p.setViewportSize(v); await p.waitForTimeout(150); const hit = await p.evaluate(() => { const q = ['#stage', '#nums', '#side', '#stick', '#jump'], r = q.map(s => document.querySelector(s).getBoundingClientRect()), out = []; r.forEach((a, i) => { if (a.left < 0 || a.top < 0 || a.right > innerWidth || a.bottom > innerHeight) out.push(q[i] + ' off screen'); r.forEach((c, k) => { if (k > i && a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom) out.push(q[i] + ' over ' + q[k]); }); }); return out; }); assert.deepEqual(hit, [], v.width + 'x' + v.height);
   } ok('nothing overlaps at four phone sizes');
-  const c = await b.newContext(), g = await c.newPage(); await g.route('http://site.test/**', async r => { const u = new URL(r.request().url()); if (u.pathname === '/e63334287a3deaa3/') return r.fulfill({ contentType: 'text/html', body: 'back room' }); await r.fulfill({ response: await r.fetch({ url: `http://localhost:${process.env.PORT || 8962}${u.pathname}` }) }); });
-  await g.goto('http://site.test/e63334287a3deaa3/swaphop/').catch(() => {}); await g.waitForURL('http://site.test/e63334287a3deaa3/'); ok('without the preview flag it goes to the Back Room');
+  const c = await b.newContext(), g = await c.newPage(); await g.route('http://site.test/**', async r => r.fulfill({ response: await r.fetch({ url: `http://localhost:${process.env.PORT || 8962}${new URL(r.request().url()).pathname}` }) }));
+  await g.goto('http://site.test/e63334287a3deaa3/swaphop/'); await g.waitForFunction(() => window.SHready, null, { timeout: 40000 }); await g.click('#play'); assert.equal(await g.isVisible('#hud'), true); ok('on the real site it opens and plays for somebody who is signed out');
   assert.deepEqual(errors, []); await b.close(); console.log('all passed');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

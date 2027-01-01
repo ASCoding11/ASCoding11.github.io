@@ -17,7 +17,7 @@
  *   wallet.js      MANGOS_PER_EMERALD, EMERALD_PACKS (count and dollar price of each pack; its Stripe lookup key is the
  *                  pack id with _ for -, e.g. emeralds_7), and PAYMENTS.enabled (the one switch: while it is false the
  *                  server only serves captains)
- *   /namefilter.js the rude-word lists (WORDS, WORST, SAFE, LEET), kept in ROT13 as there, for the server's check of
+ *   /namefilter.js the rude-word lists (WORDS, WHOLE, WORST, SAFE, LEET), kept in ROT13 as there, for the server's check of
  *                  gift notes (functions/_wallet.js cleanNote, a copy of NameFilter.clean)
  *   tycoon-shop.js the tycoon games' passes and products and their prices in emeralds (CATALOG.TYCOON, in mangos)
  *   miles.js       OWNERS (captains: never charged, own everything, never paid rewards). Vice Captains are not included,
@@ -45,13 +45,14 @@ const OUT_GS = path.join(BR, 'gameshop.js');                         // only its
 function nameFilterData() {
   const src = fs.readFileSync(path.join(ROOT, 'namefilter.js'), 'utf8');
   const out = {};
-  for (const [k, re] of [['words', /var WORDS = (\[[\s\S]*?\])\.map\(rot\);/], ['worst', /var WORST = (\[[\s\S]*?\])\.map\(rot\);/],
+  for (const [k, re] of [['words', /var WORDS = (\[[\s\S]*?\])\.map\(rot\);/], ['whole', /var WHOLE = (\[[\s\S]*?\])\.map\(rot\);/],
+    ['worst', /var WORST = (\[[\s\S]*?\])\.map\(rot\);/],
     ['safe', /var SAFE = (\[[\s\S]*?\]);/], ['leet', /var LEET = (\{[\s\S]*?\});/]]) {
     const m = re.exec(src);
     if (!m) throw new Error('namefilter.js: could not find ' + k.toUpperCase() + ' (keep it as one `var` the way it is written now)');
     out[k] = vm.runInNewContext('(' + m[1] + ')');
   }
-  if (!out.words.length || !out.worst.length) throw new Error('namefilter.js: empty word list');
+  if (!out.words.length || !out.whole.length || !out.worst.length) throw new Error('namefilter.js: empty word list');
   return out;
 }
 

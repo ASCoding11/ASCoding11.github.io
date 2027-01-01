@@ -924,9 +924,9 @@ function pause() { if (G.state !== 'play') return; G.state = 'paused'; $('#pScor
 function resume() { if (G.state !== 'paused') return; G.state = 'play'; showScreen(null); last = performance.now(); }
 function quitRun() { finalizeRun(); rollMissions(); run = null; G.state = 'idle'; showMenu(); }
 
-// The hangar shop is closed for now (the owner's call): skins can't be bought with shards or seen in the hangar, skins already owned stay yours to equip,
-// and shards still add up. Set this to true to open buying again.
-const SHOP_OPEN = false;
+// The hangar shop is open, for shards that only come from play. false closes it: skins can't be bought or seen in the hangar, skins already owned
+// stay yours to equip, and shards still add up.
+const SHOP_OPEN = true;
 // While it is closed, only the skins a save owns are shown.
 function renderHangar() {
   $('#hShards').textContent = save.shards;
