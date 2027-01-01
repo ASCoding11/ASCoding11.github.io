@@ -17,12 +17,12 @@
 
   // ---------------------------------------------------------------- the height
   const ends = []; for (const id of CW.FIELD_IDS) for (const e of CW.FIELDS[id].ends) ends.push(e);
-  const lakeNear = (x, z) => { let k = 1; for (const q of L.lakes) { const c = Math.cos(q.rot), s = Math.sin(q.rot), a = ((x - q.x) * c + (z - q.z) * s) / q.rx, b = (-(x - q.x) * s + (z - q.z) * c) / q.rz; k *= smooth(1.0, 1.7, Math.sqrt(a * a + b * b)); } return k; };
+  const lakeNear = (x, z) => { let k = 1; for (const q of L.lakes) k *= smooth(1.0, 1.7, CW.lakeR(q, x, z)); return k; };
   const pq = {};
   T.height = function (x, z) {
     // a pad's plane is carried one grid cell past its edge: the mesh's triangles that reach over the edge then lie in it too
     for (let i = 0; i < 4; i++) { const f = CW.FIELDS[CW.FIELD_IDS[i]]; if (Math.abs(x - f.x) > 2100 || Math.abs(z - f.z) > 2100) continue; f.uv(x, z, pq); if (Math.abs(pq.u) < f.pad.u + 46 && Math.abs(pq.v) < f.pad.v + 46) return f.elev + (f.rise ? f.rise * pq.u / f.len : 0); }
-    let h = CW.roughHeight(x, z);
+    let h = CW.roughHeight(x, z); if (h === -60) return h;      // the flat bed of the open sea
     const s = CW.shore(x, z); if (s < 0) return h;
     if (s < 45) return lerp(-0.6, h, s / 45);
     let pad = 1; for (let i = 0; i < 4; i++) { const w = CW.padAt(CW.FIELDS[CW.FIELD_IDS[i]], x, z); if (w > 0) pad *= 1 - w; }

@@ -98,36 +98,58 @@
     farms: [{ x: 8000, z: 4500, r: 5200 }, { x: -13500, z: 3500, r: 4200 }, { x: -2000, z: 3600, r: 3000 }], woods: [{ x: 15500, z: -4500, r: 4500 }, { x: -16500, z: -3500, r: 4200 }, { x: 3000, z: -7000, r: 4200 }, { x: -7500, z: -3500, r: 4500 }, { x: 13500, z: 9000, r: 2600 }]
   };
 
+  /* Opening the game asks these for over two million heights, each for the same spot more than once. So every line's sums are
+     worked out once, the last answer is kept, and what is too far away to matter is passed over. The answers are the same to the last digit. */
+  // a line's pieces, one after another: from x, from z, along x, along z, length squared
+  function pieces(p, closed) {
+    const n = p.length, o = new Float64Array((closed ? n : n - 1) * 5); let k = 0;
+    for (let i = closed ? 0 : 1; i < n; i++) { const a = p[(i || n) - 1], b = p[i], ex = b[0] - a[0], ez = b[1] - a[1]; o[k++] = a[0]; o[k++] = a[1]; o[k++] = ex; o[k++] = ez; o[k++] = ex * ex + ez * ez; }
+    return o;
+  }
   // how far (x, z) is inside a closed line: + inside, - outside, in metres
-  function inside(p, x, z) {
+  function inside(o, p, x, z) {
     let best = 1e18, odd = false;
-    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-      const ax = p[j][0], az = p[j][1], bx = p[i][0], bz = p[i][1], ex = bx - ax, ez = bz - az, t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez), 0, 1), dx = x - ax - ex * t, dz = z - az - ez * t, d = dx * dx + dz * dz;
+    for (let i = 0, k = 0; k < o.length; i++, k += 5) {
+      const ax = o[k], az = o[k + 1], ex = o[k + 2], ez = o[k + 3], q = ((x - ax) * ex + (z - az) * ez) / o[k + 4], t = q < 0 ? 0 : q > 1 ? 1 : q, dx = x - ax - ex * t, dz = z - az - ez * t, d = dx * dx + dz * dz;
       if (d < best) best = d;
-      if ((az > z) !== (bz > z) && x < ex * (z - az) / ez + ax) odd = !odd;
+      if ((az > z) !== (p[i][1] > z) && x < ex * (z - az) / ez + ax) odd = !odd;
     }
     return odd ? Math.sqrt(best) : -Math.sqrt(best);
   }
-  // metres from the shore: + on land, - at sea
-  CW.shore = (x, z) => { let d = inside(L.coast, x, z); for (const i of L.isles) d = Math.max(d, inside(i.pts, x, z)); return d; };
-  // nearest point of an open line [x, z, a, b]: { d, a, b } (the same object every time)
-  const near = { d: 0, a: 0, b: 0 };
-  CW.along = function (p, x, z) {
-    let best = 1e18;
-    for (let i = 1; i < p.length; i++) { const A = p[i - 1], B = p[i], ex = B[0] - A[0], ez = B[1] - A[1], t = clamp(((x - A[0]) * ex + (z - A[1]) * ez) / (ex * ex + ez * ez), 0, 1), dx = x - A[0] - ex * t, dz = z - A[1] - ez * t, d = dx * dx + dz * dz;
-      if (d < best) { best = d; near.a = A[2] + (B[2] - A[2]) * t; near.b = A[3] + (B[3] - A[3]) * t; } }
-    near.d = Math.sqrt(best); return near;
+  // metres from the shore: + on land, - at sea. On the main land an island counts only inside the box round it
+  const coast = pieces(L.coast, true), isles = L.isles.map(i => { const X = i.pts.map(p => p[0]), Z = i.pts.map(p => p[1]); return { p: i.pts, o: pieces(i.pts, true), x0: Math.min(...X), x1: Math.max(...X), z0: Math.min(...Z), z1: Math.max(...Z) }; });
+  let shX = NaN, shZ = NaN, shD = 0;
+  CW.shore = (x, z) => {
+    if (x === shX && z === shZ) return shD; let d = inside(coast, L.coast, x, z);
+    for (const i of isles) if (d < 0 || x >= i.x0 && x <= i.x1 && z >= i.z0 && z <= i.z1) d = Math.max(d, inside(i.o, i.p, x, z));
+    shX = x; shZ = z; return shD = d;
   };
-  // a place in a lake's own ellipse: 0 its middle, 1 its shore
-  const lakeR = (k, x, z) => { const c = Math.cos(k.rot), t = Math.sin(k.rot), a = ((x - k.x) * c + (z - k.z) * t) / k.rx, b = (-(x - k.x) * t + (z - k.z) * c) / k.rz; return Math.sqrt(a * a + b * b); };
+  // nearest point of an open line [x, z, a, b]: { d, a, b } (the same object every time)
+  const near = { d: 0, a: 0, b: 0 }, lines = new Map();
+  CW.along = function (p, x, z) {
+    let l = lines.get(p); if (!l) lines.set(p, l = { o: pieces(p), x: NaN, z: NaN, d: 0, a: 0, b: 0 });
+    if (x !== l.x || z !== l.z) {
+      const o = l.o; let best = 1e18, at = 0, u = 0;
+      for (let k = 0; k < o.length; k += 5) { const ex = o[k + 2], ez = o[k + 3], q = ((x - o[k]) * ex + (z - o[k + 1]) * ez) / o[k + 4], t = q < 0 ? 0 : q > 1 ? 1 : q, dx = x - o[k] - ex * t, dz = z - o[k + 1] - ez * t, d = dx * dx + dz * dz; if (d < best) { best = d; at = k; u = t; } }
+      const A = p[at / 5], B = p[at / 5 + 1]; l.x = x; l.z = z; l.d = Math.sqrt(best); l.a = A[2] + (B[2] - A[2]) * u; l.b = A[3] + (B[3] - A[3]) * u;
+    }
+    near.d = l.d; near.a = l.a; near.b = l.b; return near;
+  };
+  // a place in a lake's own ellipse: 0 its middle, 1 its shore, 9 anywhere past 1.7 (nothing asks further out)
+  for (const k of L.lakes) { k.cos = Math.cos(k.rot); k.sin = Math.sin(k.rot); k.far = (1.7 * Math.max(k.rx, k.rz) + 1) ** 2; }
+  const lakeR = CW.lakeR = (k, x, z) => { const p = x - k.x, q = z - k.z; if (p * p + q * q > k.far) return 9; const a = (p * k.cos + q * k.sin) / k.rx, b = (-p * k.sin + q * k.cos) / k.rz; return Math.sqrt(a * a + b * b); };
   const pq = {};
+  for (const id of CW.FIELD_IDS) { const p = CW.FIELDS[id].pad; CW.FIELDS[id].far = (Math.hypot(p.u + p.blend, p.v + p.blend) + 1) ** 2; }
   // how much of a field's levelled ground is here: 1 on the pad, 0 past its blend; and the height of that ground
-  CW.padAt = function (f, x, z) { f.uv(x, z, pq); const du = Math.abs(pq.u) - f.pad.u, dv = Math.abs(pq.v) - f.pad.v, d = Math.hypot(Math.max(0, du), Math.max(0, dv)); return d >= f.pad.blend ? 0 : 1 - smooth(0, f.pad.blend, d); };
+  CW.padAt = function (f, x, z) { const a = x - f.x, b = z - f.z; if (a * a + b * b > f.far) return 0; f.uv(x, z, pq); const du = Math.abs(pq.u) - f.pad.u, dv = Math.abs(pq.v) - f.pad.v, d = Math.hypot(Math.max(0, du), Math.max(0, dv)); return d >= f.pad.blend ? 0 : 1 - smooth(0, f.pad.blend, d); };
   CW.padHeight = function (f, x, z) { f.uv(x, z, pq); return f.elev + (f.rise ? f.rise * clamp(pq.u / f.len, -f.pad.u / f.len, f.pad.u / f.len) : 0); };
   /* the height of the ground without any detail; below zero under the sea. terrain.js adds ridges and bumps: exactly this on a
      pad, no more than 3 m up within 2 km of a runway's ends (tests/layout.test.mjs checks the approaches are clear) */
+  let seaX = 0, seaZ = 0, seaR = -1;      // round the last spot far out at sea: how far from it (squared) the bed is flat for certain
   CW.roughHeight = function (x, z) {
+    const a = x - seaX, b = z - seaZ; if (a * a + b * b < seaR) return -60;
     const s = CW.shore(x, z);
+    if (s < -1698) { seaX = x; seaZ = z; seaR = (s + 1698) ** 2; return -60; }
     if (s < 0) return Math.max(-60, s * 0.035 - 0.6);
     let h = 2 + 14 * smooth(0, 700, s) + 70 * smooth(600, 9000, s), m = 0;
     for (const p of L.peaks) { const q = ((x - p.x) ** 2 + (z - p.z) ** 2) / (p.r * p.r); if (q < 30) { const a = p.h / Math.pow(1 + q, 1.6); m += a * a * a; } }

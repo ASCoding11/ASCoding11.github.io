@@ -22,6 +22,11 @@ Crosswind (Back Room, Arcade section), a realistic single-player flight simulato
   aircraft's nose is -z, its right +x. `omega.y` is nose left, `omega.z` roll left; controls are + for nose up, right, right.
 - **Moving a field, a hill or the coast** in `layout.js` can put a hill in an approach or a lesson's start in the ground:
   `tests/layout.test.mjs` checks the pads, the approaches and the starts.
+- **Opening** is mostly working out the land: 2.4 million heights, then the chart's 4 million points (a few rows at a time while the title is
+  up, the rest at once when a flight starts). So `layout.js` works each line's sums out once (`pieces`), keeps the last answer of `CW.shore`
+  and `CW.along`, and passes over lakes, pads, islands and deep sea too far away to matter. Those shortcuts change no height, not by the last
+  digit: `tests/layout.test.mjs` compares them with the plain sums. A new lake or field needs nothing extra; `CW.lakeR` answers 9 anywhere
+  past 1.7.
 - **The flight model is held to real figures** (stall, takeoff and landing run, climb, cruise, glide) by `tests/aero.test.mjs`. A change
   to `data.js` or `aero.js` has to pass it, and then the lessons and challenges again, because their limits were set on this model.
 - **In lessons and challenges** the landing guide can't be retuned, a failed engine stays failed and the autopilot only holds heading and
