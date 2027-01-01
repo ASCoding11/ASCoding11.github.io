@@ -192,6 +192,7 @@
     { k: 's-melon', n: 'Melon Merge', d: 'melon-merge', solo: 1 },
     { k: 's-2048', n: '2048', d: '2048', solo: 1 },
     { k: 's-gridpop', n: 'Gridpop', d: 'gridpop', solo: 1 },
+    { k: 's-smooshery', n: 'Smooshery', d: 'smooshery', solo: 1 },
     { k: 's-beatvault', n: 'Geometry Run', d: 'beatvault', solo: 1 },
     { k: 's-halfsky', n: 'Halfsky', d: 'halfsky', solo: 1 },
     { k: 's-windrow', n: 'Leaf Sweep', d: 'windrow', solo: 1 },
