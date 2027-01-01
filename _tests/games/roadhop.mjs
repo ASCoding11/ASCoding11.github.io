@@ -97,6 +97,30 @@ export default {
     'a save from a day that has not come yet does not stand in the way of today': async t => {
       await t.eval(() => { const o = JSON.parse(localStorage['roadhop:save'] || '{}'); o.day = { d: 20270301, s: 90, rp: 'x', sent: 0 }; localStorage['roadhop:save'] = JSON.stringify(o); }); await t.load(true); await t.press('#bDaily'); await hopTo(t, 3); const n = await G(t, () => __rh.G.me.best); await menu(t); const s = await saved(t); t.same([s.day.d, s.day.s], [20261220, n], 'the day in the save, and its best');
     },
+    'a round played back from its presses ends the same, and a changed one does not count': async t => {
+      const r = await t.eval(() => {
+        const R = __rh.R, out = [];
+        for (let seed = 1; seed <= 6; seed++) for (const mode of ['race', 'stand']) {
+          const o = { seed: seed * 7919, world: seed % 4, mode, finish: mode === 'race' ? 60 : 0, one: mode === 'race', rules: 1 }, Rn = R.newRun(o), p = Rn.ps[0], b = R.newBot(seed, 0.5), tape = new R.Tape(), dice = R.rng(seed), done = () => p.fin || (mode === 'stand' && !p.alive); let end = null, shoved = 0; p.ev = null; b.next = 3;
+          for (let i = 0; i < 9600 && end === null; i++) {
+            if (Rn.t >= 3) { const n = p.q.length; R.stepBot(Rn, p, b); if (p.q.length > n) tape.add(p.q[p.q.length - 1], Rn.i); if (mode === 'stand' && dice() < 0.01) { const d = dice() * 4 | 0; tape.add(4 + d, Rn.i); if (R.shove(Rn.C, p, d, Rn.t)) shoved++; } }
+            R.stepRun(Rn); if (done()) end = Rn.i;
+          }
+          const up = end === null ? Rn.i : end, judge = (s, u, now) => { const J = new R.Judge(o, 0, 360); J.feed(s, u, now === undefined ? u : now); J.to(J.up); return J; }, J = judge(tape.s, up), same = J => !J.bad && (J.p.fin || null) === (p.fin || null) && J.p.best === p.best && J.out() === (mode === 'stand' && !p.alive ? p.dt : null);
+          const early = new R.Tape(); early.add(0, 20); const pushed = new R.Tape(); pushed.add(4, 400); const late = new R.Judge(o, 0, 360); late.feed('', 1200, 1200); late.feed(tape.s, up, up); const other = new R.Judge(o, 0, 360); other.feed(tape.s, up, up); const two = new R.Tape(); two.s = (tape.s[0] === 'A' ? 'B' : 'A') + tape.s.slice(1); two.li = tape.li; two.add(0, up + 50); other.feed(two.s, up + 300, up + 300);
+          out.push([same(J), judge(tape.s, up, up - 600).up === 0, judge(early.s, 600).bad, judge(pushed.s, 600).bad === (mode === 'race'), late.bad, other.bad, mode === 'race' || shoved > 0].map(Number).join(''));
+        }
+        return out;
+      });
+      t.same(r.filter(x => x !== '1111111').length, 0, 'rounds where something was off (same end, ahead of the clock, before the start, pushes, filled in later, changed): ' + r.join(' '));
+    },
+    'a hop online goes one row at a time, after the start and no faster than legs allow': async t => {
+      const r = await t.eval(() => {
+        const C = __rh.R.newRun({ seed: 7919, world: 0, mode: 'race', finish: 60, one: true }).C, m = new __rh.N.Remote(0, 0), ok = e => m.fair(C, e, 10), hop = (n, at, r0, r1) => [n, at, 'h', 0, r0, 0, r1, 0, 0.125, -1, 0, 0];
+        const a = [ok(hop(1, 3.5, 30, 31)), ok(hop(1, 3.5, 0, 2)), ok(hop(1, 1, 0, 1)), ok(hop(1, 3.5, 0, 1))]; m.p.r = 1; return a.concat([ok(hop(2, 3.52, 1, 2)), ok(hop(2, 4, 'x', 2))]).map(Number).join('');
+      });
+      t.same(r, '000100', 'from 30 rows ahead, two rows, before the start, a good one, too soon, no row');
+    },
   },
   online: {
     join: async (t, room, seat, both) => { await t.press('#bOnline'); await t.page.fill('#name', 'tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); t.need(await both(12000, () => t.eval(() => __rh.N.on && !document.querySelector('#lobby').hidden)), 'could not get into the room'); },
@@ -145,6 +169,11 @@ export default {
     { name: 'without signal you are host of everybody’s bots', file: 'net.js', find: 'if (N.cut) { if (N.onTick) N.onTick(false); return; }', put: '', test: 'online' },
     { name: 'back again, and still playing the bots of the new host', file: 'game.js', find: '&& G.bots.length) handBack();', put: '&& false) handBack();', test: 'online' },
     { name: 'a reload is a new life', file: 'game.js', find: "O.done = sessionStorage.getItem('roadhop:round') || '';", put: '', test: 'online' },
+    { name: 'a tape can be changed afterwards', file: 'core.js', find: 's.slice(0, this.s.length) !== this.s || ', put: '', test: 'a round played back from its presses ends the same, and a changed one does not count' },
+    { name: 'a press counts before the start', file: 'core.js', find: ' || at < this.from', put: '', test: 'a round played back from its presses ends the same, and a changed one does not count' },
+    { name: 'a push is left out of a round played back', file: 'core.js', find: ' else shove(Rn.C, p, e[0] - 4, Rn.t); }', put: ' }', test: 'a round played back from its presses ends the same, and a changed one does not count' },
+    { name: 'a hop can start far ahead', file: 'net.js', find: ' || e[4] - r0 > reach) return false;', put: ') return false;', test: 'a hop online goes one row at a time, after the start and no faster than legs allow' },
+    { name: 'a hop counts before the start', file: 'net.js', find: " || t < 2.9) return false;", put: ') return false;', test: 'a hop online goes one row at a time, after the start and no faster than legs allow' },
     { name: 'who loads the page again still counts as racing', file: 'game.js', find: ' && (o.rd === h.id || t < 8) && t - J.up * R.STEP < 9', put: '', test: 'online' },
     { name: 'a round that nobody is in goes on', file: 'game.js', find: '(!N.cut && now > h.t0 + 8000 && ', put: '(false && ', test: 'online' },
     { name: 'nobody sees your hops', file: 'net.js', find: "this.a.push([this.s].concat(e));", put: '', test: 'online' },
