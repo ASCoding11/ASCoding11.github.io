@@ -4,6 +4,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] }); let bad = 0;
   const open = async (q, seed) => { const p = await (await b.newContext({ viewport: { width: 480, height: 270 } })).newPage(); p.on('pageerror', e => { bad++; console.log('BAD  ' + e.message.slice(0, 200)); }); await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    await p.route(/\/(stats|gameshop)\.js/, r => r.abort()); // the site's own scripts draw a random number as they load, which would move every number after it; tests/page.js has them in
     await p.addInitScript(s => { let a = s * 7919 + 13; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }, seed || 1);
     await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/threeline/?test&q=low&${q}`); await p.waitForFunction('window.TL&&TL.G&&TL.G.running&&TL.G.player', null, { timeout: 90000 }); return p; };
   const line = (who, v, lim, s, u) => { const t = v >= lim[0] && v <= lim[1]; if (!t) bad++; console.log(`${t ? 'ok  ' : 'BAD '} ${who}: ${s}: ${(+v).toFixed(1)} ${u} (${lim[0] === -1e9 ? 'at most ' + lim[1] : lim[1] === 1e9 ? 'at least ' + lim[0] : lim.join(' to ')})`); }, most = v => [-1e9, v], least = v => [v, 1e9];
