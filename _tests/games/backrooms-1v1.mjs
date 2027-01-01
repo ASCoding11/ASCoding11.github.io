@@ -42,7 +42,6 @@ export default {
   fresh: () => __br.score.you === 0 && __br.score.opp === 0 && __br.player.hp === 100,
   saves: ['br1v1-diff'], saved: () => document.querySelector('#diffSeg [aria-checked=true]').id,
 
-  known: [{ size: 'computer', test: AGAIN, has: 'wins counted once more', bug: 'opening the page again on the end screen of an online match you won, and going back into the room, counts the win a second time' }],
   rules: {
     'shooting the Entity down wins the round, and the fifth round the match': async t => {
       await fight(t); t.same(await t.eval(() => [__br.opp.hp, __br.opp.shield]), [100, 50], 'the Entity’s health and shield'); t.check(await shoot(t, () => !__br.opp.alive), 'four seconds of rifle fire did not bring the Entity down');
@@ -236,14 +235,15 @@ export default {
     { name: 'a won match is not counted', find: 'if(won&&window.BackRoomStats)BackRoomStats.add(\'wins\',1);', put: '', test: COUNTED },
     { name: 'a lost match is counted as won', find: 'if(won&&window.BackRoomStats)BackRoomStats.add(\'wins\',1);', put: 'if(window.BackRoomStats)BackRoomStats.add(\'wins\',1);', test: COUNTED },
     { name: 'online the rounds Red wins do not count', find: 'sr:(cur.sr|0)+(w===\'r\'?1:0)', put: 'sr:(cur.sr|0)', test: FULL },
-    { name: 'online a won match is not counted', find: 'if(RD&&roster.get(Net.uid)===(RD.mw===\'b\'?\'b\':\'r\')&&window.BackRoomStats)', put: 'if(false)', test: FULL },
+    { name: 'online a won match is not counted', find: 'if(RD&&roster.get(Net.uid)===(RD.mw===\'b\'?\'b\':\'r\')&&window.BackRoomStats&&store', put: 'if(false&&store', test: FULL },
     { name: 'online every match goes to five', find: 'const to=[3,5,10].includes(r.to)?r.to:5;', put: 'const to=5;', test: FULL },
     { name: 'the room stays on the end screen', find: 'else if(r.ph===\'end\'){if(now>=+r.pt)upd(()=>lobbyPatch())}', put: '', test: FULL },
-    { name: 'online the loser gets the win as well', find: 'if(RD&&roster.get(Net.uid)===(RD.mw===\'b\'?\'b\':\'r\')&&window.BackRoomStats)', put: 'if(RD&&window.BackRoomStats)', test: FULL },
+    { name: 'online the loser gets the win as well', find: 'if(RD&&roster.get(Net.uid)===(RD.mw===\'b\'?\'b\':\'r\')&&window.BackRoomStats&&store', put: 'if(RD&&window.BackRoomStats&&store', test: FULL },
     { name: 'the match goes on against nobody', find: '    if(!lr||!lb){upd(', put: '    if(false){upd(', test: LEFT },
     { name: 'the one who left wins', find: 'ph:\'end\',mw:lr?\'r\':\'b\',fm:1', put: 'ph:\'end\',mw:lr?\'b\':\'r\',fm:1', test: LEFT },
     { name: 'the other window is not told of a build', find: '  if(online&&owner===player)Net.send({type:\'b\'', put: '  if(false)Net.send({type:\'b\'', test: BUILDS },
     { name: 'the other window is not told of a door', find: 'function sendEdit(pc){', put: 'function sendEdit(pc){return;', test: BUILDS },
+    { name: 'a win counts again after a reload', find: "&&store.get('wonMatch','')!==won", put: '', test: AGAIN },
     { name: 'online a reload loses you the round', find: '&&!(performance.now()-Net.gone.get(u)<10000)', put: '', test: BACK },
     { name: 'a reload in mid-round gives you a new body', find: 'return h&&h.room===Net.room&&h.m===r.id&&h.sd===r.seed?h:null}', put: 'return null}', test: BACK },
     { name: 'the host can start a match against nobody', find: '$(\'startMatch\').disabled=!(nr&&nb);', put: '$(\'startMatch\').disabled=false;', test: MENU },

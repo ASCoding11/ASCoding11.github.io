@@ -1,5 +1,5 @@
-// The address each public page gives search engines. A page whose canonical link names ascoding11.github.io has to be
-// listed in _routes.json, or ascoding11.com sends it out unchanged (functions/_middleware.js) and it looks like a copy.
+// The address each public page gives search engines: ascoding11.com, on both addresses the site is served at, so Google
+// doesn't take one for a copy of the other (_docs/site/search-engines.md).
 'use strict';
 const { test } = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const { ROOT } = require('./lib.js');
@@ -12,12 +12,25 @@ const pages = [];
   }
 })('', 0);
 
+const headOf = p => fs.readFileSync(path.join(ROOT, p, p.endsWith('/') ? 'index.html' : ''), 'utf8').split(/<\/head>/i)[0];
+
 test('every page Google may list says ascoding11.com is its main address', () => {
-  const missed = pages.filter(p => {
-    const head = fs.readFileSync(path.join(ROOT, p, p.endsWith('/') ? 'index.html' : ''), 'utf8').split(/<\/head>/i)[0];
-    return /rel="canonical" href="https:\/\/ascoding11\.github\.io/.test(head) && !/name="robots" content="[^"]*noindex/.test(head) && !routes.includes(p);
-  });
-  assert.ok(pages.length > 60);
+  const open = pages.map(p => [p, headOf(p)]).filter(([, head]) => !/name="robots" content="[^"]*noindex/.test(head));
+  const wrong = [];
+  let named = 0;
+  for (const [p, head] of open) {
+    const at = 'https://ascoding11.com' + (p === '/privacy.html' ? '/privacy' : p);
+    for (const m of head.matchAll(/(?:rel="canonical" href|(?:property|name)="(?:og|twitter):url" content)="([^"]*)"/g)) {
+      named++;
+      if (m[1] !== at) wrong.push(p + ' says ' + m[1]);
+    }
+  }
+  assert.ok(named > 150, 'only ' + named + ' addresses found');
+  assert.deepEqual(wrong, []);
+});
+
+test('ascoding11.com runs its Function on every Games page, which adds the AdSense site code', () => {
+  const missed = pages.filter(p => p.startsWith('/play/') && !/noindex/.test(headOf(p)) && !routes.includes(p));
   assert.deepEqual(missed, [], 'add these to _routes.json: ' + missed.join(', '));
 });
 
