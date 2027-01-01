@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: what the leaves of the forest are made of (world.js grows the trees and bushes with it, cover.js the
+ * Starving Trials: what the leaves of the forest are made of (world.js grows the trees and bushes with it, cover.js the
  * ferns, herbs and grass).
  *
  * A crown is a darker, lumpy middle (world.js: oakGeo and the others) covered in sprays: flat cards, each a picture of

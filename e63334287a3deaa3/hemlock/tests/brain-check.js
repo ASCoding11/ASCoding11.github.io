@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: do the bots behave better than they did, and what does it cost? Real solo matches and short staged
+ * Starving Trials: do the bots behave better than they did, and what does it cost? Real solo matches and short staged
  * situations, stepped much faster than real time and without drawing. It leans on play-measure.js, next to it: the
  * clumsy stand-in player, the duels and the matches with no player are that file's own.
  *   node e63334287a3deaa3/hemlock/tests/brain-check.js scenes  [easy,normal,hard] [times each]   (staged situations: SCENES below)
