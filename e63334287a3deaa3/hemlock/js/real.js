@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: the photo-real contenders. The body under the clothes' extras (tunic or shirt, sleeves, trousers, boots,
+ * Starving Trials: the photo-real contenders. The body under the clothes' extras (tunic or shirt, sleeves, trousers, boots,
  * hands) and the face, neck and ears are those of the site's shared people (../../peoplekit: Microsoft Rocketbox avatars,
  * MIT), fitted to this game's own figure. Everything else body.js makes stays as it was and goes over them: the tunic's
  * skirt, belt, buckle and pouch, bracers, boot cuffs, strap, scarf, hood, shoulder guard, the signs a bot's kind wears,

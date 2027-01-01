@@ -7,7 +7,7 @@
      <script src="../loadscreen.js"></script>
      <script>LoadScreen.open({
        game: 'hemlock',                    // the game's folder; also where its own keys are saved (keybinds:<game>)
-       name: 'Hunger Trials',
+       name: 'Starving Trials',
        line: 'Last one standing',          // optional, a few words under the name
        art: 'load.webp', spot: '50% 40%',  // the game's own picture, and what stays in view when it is cropped (phones: spotUp)
        tiny: 'data:image/webp;base64,...', // the same picture 24 pixels wide, on screen until the real one is here
