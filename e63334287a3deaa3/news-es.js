@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: study tools and 3D places are easier to find": "Página de inicio: las herramientas de estudio y los lugares en 3D se encuentran más fácil",
+    "Home page": "Página de inicio",
+    "A new Study tools button sits right beside Play games.": "Un nuevo botón, Study tools, está justo al lado de Play games.",
+    "A new Learn and explore row opens Grade planner, Test me, Handwriting Typewriter, the Colosseum, the Pyramids of Giza and the Eiffel Tower in one tap.": "Una nueva fila, Learn and explore, abre Grade planner, Test me, Handwriting Typewriter, el Coliseo, las pirámides de Guiza y la Torre Eiffel con un toque.",
+    "Rubric check, Group board and Activities list are now on the home page too, under Web applications.": "Rubric check, Group board y Activities list ahora también están en la página de inicio, en Web applications.",
     "Backrooms 1v1–4v4: online wins count once": "Backrooms 1v1–4v4: las victorias en línea cuentan una vez",
     "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
     "Opening the page again on the end screen of a match you won no longer counts the win twice.": "Volver a abrir la página en la pantalla final de una partida que ganaste ya no cuenta la victoria dos veces.",

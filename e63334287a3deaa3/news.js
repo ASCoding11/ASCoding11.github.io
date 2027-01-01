@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-31', version: '2.259.2', title: 'Home page: study tools and 3D places are easier to find', kind: 'fix',
+     tags: ['Home page'], items: [
+      'A new Study tools button sits right beside Play games.',
+      'A new Learn and explore row opens Grade planner, Test me, Handwriting Typewriter, the Colosseum, the Pyramids of Giza and the Eiffel Tower in one tap.',
+      'Rubric check, Group board and Activities list are now on the home page too, under Web applications.']},
     {date: '2026-12-30', version: '2.259.1', title: 'Backrooms 1v1–4v4: online wins count once', kind: 'fix',
      tags: ['Backrooms 1v1–4v4'], items: [
       'Opening the page again on the end screen of a match you won no longer counts the win twice.']},
