@@ -794,6 +794,28 @@
   ]
  },
  {
+  "slug": "powder-flip",
+  "folder": "ski",
+  "name": "Powder Flip",
+  "cat": "Sports",
+  "players": "One player, with a shared daily ranking",
+  "tag": "Ski down an endless mountain, land spins and flips, and don't fall.",
+  "about": "Powder Flip is a freestyle ski game with one life and one score. You carve down a mountain that never ends, tuck to build speed, jump at the lip and turn the time in the air into spins, flips, corks and grabs. The harder the trick, the more it pays, and linking tricks builds a multiplier. Fall once and the run is over. On the way down the day goes by, from sunrise on the ridge to the northern lights.",
+  "how": [
+   "Carve left and right to follow the slope and line up a jump.",
+   "Hold the button to tuck and go faster, and let go right at the lip to jump higher.",
+   "In the air, sideways spins, up is a frontflip and down is a backflip. Hold a corner for a cork, and hold the button to grab your skis.",
+   "Let go before you land. The ring on the snow turns whole and teal when you're lined up."
+  ],
+  "controls": "Arrow keys or WASD to steer and spin, Space or Shift to tuck, jump and grab, R to start again. On a phone, slide your left thumb and hold the button on the right.",
+  "tips": [
+   "The same trick twice in a row pays less, so mix spins, flips and grabs.",
+   "Land something small between big jumps to keep the multiplier alive.",
+   "A wobbly landing still counts, but it scores less. Straighten out a moment earlier.",
+   "The daily mountain is the same all day, so learn where its big jumps are."
+  ]
+ },
+ {
   "slug": "asteroid-run",
   "folder": "asteroid-run",
   "name": "Asteroid Run",
