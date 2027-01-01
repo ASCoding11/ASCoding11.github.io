@@ -88,6 +88,6 @@ Each specialist is scored out of 100 by its own lead once its work is checked, a
 
 ## What waits for an owner
 
-A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`longspur:preview`). Everything else merges once it is tested.
+A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`longspur:preview`); its stats and leaderboard rows. Everything else merges once it is tested.
 
 Only the director commits, opens the one pull request and merges. `.claude/agents/longspur.md` has what must stay true.
