@@ -43,6 +43,8 @@
 /crosslet/  /go/crosslet  200
 /crosswind  /go/crosswind  200
 /crosswind/  /go/crosswind  200
+/curb-club  /go/curb-club  200
+/curb-club/  /go/curb-club  200
 /daily  /go/daily  200
 /daily/  /go/daily  200
 /dark-splash  /go/dark-splash  200
@@ -83,8 +85,12 @@
 /glidepuck/  /go/glidepuck  200
 /golf-tour  /go/golf-tour  200
 /golf-tour/  /go/golf-tour  200
+/greenroom  /go/greenroom  200
+/greenroom/  /go/greenroom  200
 /gridpop  /go/gridpop  200
 /gridpop/  /go/gridpop  200
+/groundbreaker  /go/groundbreaker  200
+/groundbreaker/  /go/groundbreaker  200
 /hail-mary  /go/hail-mary  200
 /hail-mary/  /go/hail-mary  200
 /halfsky  /go/halfsky  200
@@ -95,6 +101,10 @@
 /hunch/  /go/hunch  200
 /hush-pools  /go/hush-pools  200
 /hush-pools/  /go/hush-pools  200
+/ironveil  /go/ironveil  200
+/ironveil/  /go/ironveil  200
+/ironwing  /go/ironwing  200
+/ironwing/  /go/ironwing  200
 /journeyman  /go/journeyman  200
 /journeyman/  /go/journeyman  200
 /kartwheel  /go/kartwheel  200
@@ -113,6 +123,8 @@
 /long-hunt/  /go/long-hunt  200
 /longhunt  /go/longhunt  200
 /longhunt/  /go/longhunt  200
+/longspur  /go/longspur  200
+/longspur/  /go/longspur  200
 /lunge-line  /go/lunge-line  200
 /lunge-line/  /go/lunge-line  200
 /mainstream  /go/mainstream  200
@@ -137,6 +149,8 @@
 /pitchside/  /go/pitchside  200
 /poopdle  /go/poopdle  200
 /poopdle/  /go/poopdle  200
+/powder-flip  /go/powder-flip  200
+/powder-flip/  /go/powder-flip  200
 /props-vs-hunters  /go/props-vs-hunters  200
 /props-vs-hunters/  /go/props-vs-hunters  200
 /puffer-party  /go/puffer-party  200
@@ -169,8 +183,12 @@
 /shell-crackers/  /go/shell-crackers  200
 /showdown  /go/showdown  200
 /showdown/  /go/showdown  200
+/skate  /go/skate  200
+/skate/  /go/skate  200
 /sketchy  /go/sketchy  200
 /sketchy/  /go/sketchy  200
+/ski  /go/ski  200
+/ski/  /go/ski  200
 /sky-duel  /go/sky-duel  200
 /sky-duel/  /go/sky-duel  200
 /sleight  /go/sleight  200
@@ -199,6 +217,10 @@
 /sudoku/  /go/sudoku  200
 /sumo-duel  /go/sumo-duel  200
 /sumo-duel/  /go/sumo-duel  200
+/surf  /go/surf  200
+/surf/  /go/surf  200
+/swaphop  /go/swaphop  200
+/swaphop/  /go/swaphop  200
 /tank-duel  /go/tank-duel  200
 /tank-duel/  /go/tank-duel  200
 /teamsheet  /go/teamsheet  200
@@ -229,6 +251,10 @@
 /wet-paint/  /go/wet-paint  200
 /windrow  /go/windrow  200
 /windrow/  /go/windrow  200
+/wwii-frontline  /go/wwii-frontline  200
+/wwii-frontline/  /go/wwii-frontline  200
+/wwii-ironwing  /go/wwii-ironwing  200
+/wwii-ironwing/  /go/wwii-ironwing  200
 /yardstick  /go/yardstick  200
 /yardstick/  /go/yardstick  200
 # End of the game addresses

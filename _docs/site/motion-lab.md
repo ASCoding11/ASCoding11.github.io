@@ -6,8 +6,9 @@
 and **MotionKit**, the engine under it, made to be shared by every game with people or creatures in it (three.js
 r187 with `../autores.js`; no Firebase, no ads, no account). It is a tool, not a game: `noindex`, no Back Room card,
 phone row, sitemap or What's new entry. It opens from the admin page's **Motion Lab tab** (this page in a frame) or
-ascoding11.com/motion-lab (its own line in `404.html`, since it has no card for the home page to open); anyone with
-the address can use it.
+ascoding11.com/motion-lab (its own line in `404.html`, since it has no card for the home page to open). It is never
+open to players (owner decision, January 2027): [tools-gate.js](tools-gate.md), its first script, shows anyone but a
+captain or a browser that has used the admin page "Not available yet". Keep that line when the folder is copied here again.
 
 - **The page:** Tune (a move, a body, 46 sliders from 0 to 100, single joints, slow motion, bones, ghosts and arcs),
   Play (run, jump and fight dummies with that character; touch controls on phones), Line-up (every drawn body doing

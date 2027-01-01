@@ -1057,8 +1057,9 @@ function loadSave(){
   return o;
 }
 // cosmetic trails, bought with crystals
-const TRAILS=[{id:'none',name:'None',cost:0},{id:'spark',name:'Sparks',cost:40,col:0xffd23f},{id:'comet',name:'Comet',cost:90,col:0x3fe0ff},
-  {id:'ember',name:'Embers',cost:130,col:0xff6a2a},{id:'rainbow',name:'Rainbow',cost:200,col:null}];
+// Trails are looks only, so they are slow to earn (owner decision, January 2027): runners keep their low prices.
+const TRAILS=[{id:'none',name:'None',cost:0},{id:'spark',name:'Sparks',cost:500,col:0xffd23f},{id:'comet',name:'Comet',cost:1500,col:0x3fe0ff},
+  {id:'ember',name:'Embers',cost:3500,col:0xff6a2a},{id:'rainbow',name:'Rainbow',cost:9000,col:null}];
 const bits=n=>(n&1)+(n>>1&1)+(n>>2&1);
 let save=loadSave();
 const saveNow=()=>store.set('save',save);
@@ -1066,11 +1067,11 @@ if(save.mig){delete save.mig;saveNow()}   // keep the runners an old save had, f
 const clearedCount=()=>Object.keys(save.lv).length;
 const crystalTotal=()=>{let n=save.bank;for(const k in save.lv)n+=bits(save.lv[k].c);return n};
 const wallet=()=>Math.max(0,crystalTotal()-save.spent);
-// The shop is closed for now (the owner's call): runners and trails can't be bought with crystals. Runners still unlock free by playing,
-// what a save already owns stays owned, and crystals still add up. Set this to true to open buying again.
-const SHOP_OPEN=false;
-// While it is closed, what it will sell (trails marked Coming soon, and the lines about buying) shows only to the site's owners, as
-// for everything on sale before January 1. Everyone else sees what they own and what unlocks free.
+// The shop is open: runners and trails can be bought with crystals, which only come from playing. false closes it: nothing can be bought,
+// runners still unlock free by playing, what a save already owns stays owned, and crystals still add up.
+const SHOP_OPEN=true;
+// While it is closed, what it will sell (trails marked Coming soon, and the lines about buying) shows only to the site's owners.
+// Everyone else sees what they own and what unlocks free.
 const shopShown=()=>SHOP_OPEN||!!(window.BackRoomCaptains&&BackRoomCaptains.captain());
 const isOpen=i=>i===0||!!save.lv[i]||PRED[i].some(p=>!!save.lv[p]);
 const freeMet=ch=>!!ch.free&&(ch.free.lv!=null?clearedCount()>=ch.free.lv:!!save.lv[ch.free.at]);

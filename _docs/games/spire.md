@@ -78,8 +78,9 @@ pays each thing once: 3 coins a stage, 20 a world, and 100 (300 XP) at the summi
 The last stage counts in `obbyBest` only at the summit (`onFinish`), not at the checkpoint before it, or no finish would
 ever be the first. Hats
 (`HATS`): a cap, party hat, beanie, top hat, crown and traffic cone unlock with your level, and a halo, Viking
-helmet, propeller cap and wizard hat cost 100 to 500 coins (the menu's Hat row; a locked one says what it needs, or
-offers to buy it). Captains (`captains.js`) wear every hat without the level or the coins (`capHats()`, since 17
+helmet, propeller cap and wizard hat cost 500 to 9,000 coins (the menu's Hat row; a locked one says what it needs, or
+offers to buy it). Hats are looks only, so they are slow to earn on purpose (owner decision, January 2027; play pays
+about 10 to 12 coins a minute). Captains (`captains.js`) wear every hat without the level or the coins (`capHats()`, since 17
 December 2026; nothing is added to the profile, and a captain's saved `spire:hat` comes back once the account is
 known). Your hat travels online as `k` on your node. In a tower the sky runs on toward sunset as the camera climbs
 (`skyAt`); online a place pill beside the clock shows where you are (finishers in order, then everyone else by
@@ -136,10 +137,10 @@ climber's own pivots (fewer draw calls than the plain climber's eleven) with pic
 so the hit box, speed and jump are the game's own; an outfit with its own headgear hides your hat while it is worn.
 Everyone else's page only adds `captains.js`, as every hidden wardrobe does.
 
-**The hat shop is closed for now** (`HAT_SHOP_OPEN = false` above `hatMsg`, the owner's call): the four coin hats
-can't be bought and only the owners see them (`hatShopShown()`, marked "Soon"; the help line about
+**The hat shop is open** since January 1, 2027 (`HAT_SHOP_OPEN = true` above `hatMsg`): the four coin hats show to
+everyone and can be bought with coins from play. Set to `false`, they can't be bought and only the owners see them (`hatShopShown()`, marked "Soon"; the help line about
 buying too), hats already in `profile.hats` stay wearable, level hats still unlock by level, and
-coins still add up; set it to `true` to open buying again.
+coins still add up.
 
 **Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
 below a dot counts.

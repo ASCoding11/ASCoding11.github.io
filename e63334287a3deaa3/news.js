@@ -117,6 +117,70 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.268', title: 'WWII: Ironwing, a carrier fighter campaign in ten missions', kind: 'game',
+     games: ['WWII: Ironwing:ironwing'], img: 'm/thumbs/ironwing.jpg', tags: ['WWII: Ironwing', 'Air combat'], items: [
+      'Ten missions over the Kalder Sea, from your first carrier launch to a hunt for the enemy carrier before dark',
+      'Dogfight, drop bombs, fire rockets and land on a moving deck, or hold one key and let the aircraft land itself',
+      'Scramble sends wave after wave at you, and there is a new daily sortie to fly every day',
+      'Mouse and keyboard, or touch. It shows war violence, with no blood and no real nations or badges']},
+    {date: '2027-01-01', version: '2.267', title: 'Curb Club: two minutes, one board, one long combo', kind: 'game',
+     games: ['Curb Club'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
+      'Real pushes, pops, grinds and hard falls, on a board that rolls and turns with weight',
+      'Four spots to skate: a school yard, a downtown plaza, a warehouse and a park above the bay',
+      'Two-minute runs with 40 goals, free skate with no clock, and battles against bots']},
+    {date: '2027-01-01', version: '2.266', title: 'Groundbreaker: a superhero story you fly through', kind: 'game',
+     games: ['Groundbreaker'], img: 'm/thumbs/groundbreaker.jpg', tags: ['Groundbreaker'], items: [
+      'New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.',
+      'Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.',
+      'Get knocked down and you can get back up, a little stronger each time. Every chapter keeps your best time.']},
+    {date: '2027-01-01', version: '2.265', title: 'WWII: Frontline, a war campaign in eight missions', kind: 'game',
+     games: ['WWII: Frontline:ironveil'], img: 'm/thumbs/ironveil.jpg', tags: ['WWII: Frontline', 'War campaign'], items: [
+      'Eight missions, from a field in Normandy to a radio mast in the snowy Ardennes',
+      'A squad that fights beside you: go in quietly with the rifle butt, or go in loud',
+      'Checkpoints in every mission, a grade at the end and three difficulties',
+      'Mouse and keyboard, or touch. It shows war violence, and blood is off until you turn it on']},
+    {date: '2027-01-01', version: '2.264', title: 'Longspur: saddle up for an open-world Western', kind: 'game',
+     games: ['Longspur'], img: 'm/thumbs/longspur.jpg', tags: ['Longspur'], items: [
+      'New game: ride out across mesas, prairie, a river and pine hills, all on one map with no loading between them.',
+      'Five jobs for the sheriff: chase off rustlers, guard the pay coach, clear a hideout and stand against the gang at dusk.',
+      'When the story ends, the wanted posters don\'t. Track outlaws to their camps, hunt, or catch the train.']},
+    {date: '2027-01-01', version: '2.263', title: 'Greenroom', kind: 'game',
+     games: ['Greenroom:surf'], img: 'm/thumbs/surf.jpg', tags: ['Greenroom', 'Surfing', 'Tricks', 'Daily'], items: [
+      'A brand-new surfing game: paddle in, stand up and ride each wave to its very end.',
+      'Carve the face, launch airs off the lip, spin, flip and grab your board six different ways.',
+      'Slow down at the right moment and the wave closes over you: that\'s the barrel.',
+      'You always see what the wave does next, so every wipeout is yours to fix.',
+      'Five breaks, 39 goals, and new surfers, suits and boards to unlock by playing.',
+      'Today\'s swell gives everyone the same waves until midnight.',
+      'Open it by typing ascoding11.com/greenroom.']},
+    {date: '2027-01-01', version: '2.262', title: 'Powder Flip', kind: 'game',
+     games: ['Powder Flip:ski'], img: 'm/thumbs/ski.jpg', tags: ['Powder Flip', 'Skiing', 'Tricks', 'Daily'], items: [
+      'Ski down an endless mountain and turn every jump into spins, flips, corks and grabs.',
+      'One life. Harder tricks score more, linking them builds a multiplier, and one fall ends the run.',
+      'Seven places, from sunrise on the ridge to the northern lights.',
+      'A daily mountain that\'s the same for everyone, with its own ranking.',
+      'Finish goals to unlock skiers, outfits and skis.',
+      'Open it by typing ascoding11.com/powder-flip.']},
+    {date: '2027-01-01', version: '2.261.2', title: 'Looks take longer to earn', kind: 'fix',
+     tags: ['Asteroid Run', 'Spire', 'Flip Rider', 'Slide Squad'], items: [
+      'Trails in Asteroid Run, hats in Spire, vehicles and places in Flip Rider, and stripes, kits, wheels and smoke in Slide Squad now cost more coins.',
+      'You keep every coin you have and every look you already own.',
+      'Runners, cars and parts cost the same as before, and playing pays the same.']},
+    {date: '2027-01-01', version: '2.261.1', title: 'Name filter update', kind: 'fix',
+     items: [
+      'Names and gift notes go through an updated name filter that understands Spanish as well as English and hides phone numbers.']},
+    {date: '2027-01-01', version: '2.261', title: 'Swaphop: every jump swaps the blocks', kind: 'game',
+     games: ['Swaphop'], img: 'm/thumbs/swaphop.jpg', tags: ['Swaphop'], items: [
+      'New game: a blocky obby where orange and blue blocks take turns being solid, and every jump flips them.',
+      'Six stages in one run, from a warm up to sliding blocks and a last climb. Green pads save your place.',
+      'A clean run takes about 45 seconds. The clock keeps your best, so go beat it.']},
+    {date: '2027-01-01', version: '2.260.1', title: 'The shops inside four games are open, and playing pays for it all', kind: 'fix',
+     tags: ['Asteroid Run', 'Flip Rider', 'Spire', 'Slide Squad'], items: [
+      'Asteroid Run: trade crystals for runners and trails.',
+      'Flip Rider: spend coins on vehicles, riders and places.',
+      'Spire: four hats you can buy with coins.',
+      'Slide Squad: stripes, kits, wheels and smoke for your credits.',
+      'Everything is paid for with what you earn by playing. No real money.']},
     {date: '2027-01-01', version: '2.260', title: 'Smooshery: smoosh two things, make a new one', kind: 'game',
      games: ['Smooshery'], img: 'm/thumbs/smooshery.jpg', tags: ['Smooshery', 'Puzzle'], items: [
       'Start with water, fire, dirt and wind, and smoosh two together to make something new.',

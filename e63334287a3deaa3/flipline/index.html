@@ -1215,34 +1215,35 @@ function statsHook(kind,k,v){if(TEST)return;if(window.BackRoomStats){try{BackRoo
 // ======================= DATA =======================
 // Places: a night city of light, each with its own colours. Ids are the original ones (saves keep them); hazards keep one look
 // everywhere (hot red with cream stripes and teeth) and coins are always gold, so neither is ever used for a place's own lights.
+// cost, here and in VEH: looks only, so they are slow to earn (owner decision, January 2027).
 const THEMES=[
   {id:'canyon',n:'Circuit City',cost:0,kind:'city',sky:['#05061a','#141a4a','#3a1f5e'],hz:0.66,glow:'#7a4dff',acc:'#36e7ff',acc2:'#b9f6ff',moon:[0.74,0.2],moonC:'#c9d4ff',
    tower:['#1c1f4e','#12153a','#0b0d26'],panel:['#1a2050','#080a1c','#232a62'],win:['#36e7ff','#b9f6ff','#8a7dff'],sign:['#36e7ff','#b98cff','#7dffcf'],mote:'#b9f6ff',music:0},
-  {id:'frost',n:'Cryo Grid',cost:300,kind:'cryo',sky:['#020d1c','#0b2c4a','#1f5f7a'],hz:0.62,glow:'#4fd8ff',acc:'#a8f0ff',acc2:'#e6fbff',moon:[0.28,0.18],moonC:'#e6f6ff',
+  {id:'frost',n:'Cryo Grid',cost:3000,kind:'cryo',sky:['#020d1c','#0b2c4a','#1f5f7a'],hz:0.62,glow:'#4fd8ff',acc:'#a8f0ff',acc2:'#e6fbff',moon:[0.28,0.18],moonC:'#e6f6ff',
    tower:['#123552','#0b2540','#06182c'],panel:['#163a5a','#06121f','#1d4a6e'],win:['#a8f0ff','#e6fbff'],sign:['#a8f0ff','#7da9ff'],mote:'#ffffff',music:1},
-  {id:'tide',n:'Harbour Lights',cost:500,kind:'harbour',sky:['#03111a','#0b2e3a','#164f5a'],hz:0.7,glow:'#21c7a8',acc:'#2ff5c8',acc2:'#c4fff0',moon:[0.62,0.24],moonC:'#d8fff5',
+  {id:'tide',n:'Harbour Lights',cost:5000,kind:'harbour',sky:['#03111a','#0b2e3a','#164f5a'],hz:0.7,glow:'#21c7a8',acc:'#2ff5c8',acc2:'#c4fff0',moon:[0.62,0.24],moonC:'#d8fff5',
    tower:['#0f3440','#0a2630','#061a22'],panel:['#11393f','#04141a','#17484f'],win:['#2ff5c8','#ffd36b','#c4fff0'],sign:['#2ff5c8','#ffd36b'],mote:'#c4fff0',music:2},
-  {id:'orchard',n:'Bio Dome',cost:700,kind:'dome',sky:['#040f08','#0f2e1a','#1f4f26'],hz:0.68,glow:'#7dff5a',acc:'#b6ff4a',acc2:'#eaffc4',moon:[0.2,0.22],moonC:'#efffd8',
+  {id:'orchard',n:'Bio Dome',cost:7000,kind:'dome',sky:['#040f08','#0f2e1a','#1f4f26'],hz:0.68,glow:'#7dff5a',acc:'#b6ff4a',acc2:'#eaffc4',moon:[0.2,0.22],moonC:'#efffd8',
    tower:['#163b20','#0e2b17','#071c0e'],panel:['#18401f','#06140a','#21522a'],win:['#b6ff4a','#eaffc4','#5affc8'],sign:['#b6ff4a','#5affc8'],mote:'#eaffc4',music:3},
-  {id:'lantern',n:'Night Market',cost:900,kind:'market',sky:['#0e0614','#2a1230','#4f2a1c'],hz:0.66,glow:'#ff9a3c',acc:'#ffb547',acc2:'#ffe2a8',moon:[0.8,0.16],moonC:'#ffe9c4',
+  {id:'lantern',n:'Night Market',cost:9000,kind:'market',sky:['#0e0614','#2a1230','#4f2a1c'],hz:0.66,glow:'#ff9a3c',acc:'#ffb547',acc2:'#ffe2a8',moon:[0.8,0.16],moonC:'#ffe9c4',
    tower:['#2e1a2c','#21121f','#140a13'],panel:['#33202c','#0e070c','#432a38'],win:['#ffb547','#ffe2a8','#ff8fd0'],sign:['#ffb547','#ff8fd0','#ffe2a8'],mote:'#ffe2a8',music:4},
-  {id:'rust',n:'Ultraviolet Yard',cost:1200,kind:'yard',sky:['#08031a','#1d0d46','#3d1670'],hz:0.64,glow:'#c45dff',acc:'#b98cff',acc2:'#f0dcff',moon:[0.4,0.15],moonC:'#efe2ff',
+  {id:'rust',n:'Ultraviolet Yard',cost:12000,kind:'yard',sky:['#08031a','#1d0d46','#3d1670'],hz:0.64,glow:'#c45dff',acc:'#b98cff',acc2:'#f0dcff',moon:[0.4,0.15],moonC:'#efe2ff',
    tower:['#2a1858','#1c0f40','#100828'],panel:['#2a1a5c','#0a0520','#36226e'],win:['#b98cff','#f0dcff','#7dffcf'],sign:['#b98cff','#7dffcf'],mote:'#f0dcff',music:5},
 ];
 // Vehicles: identical physics, drawn differently, all electric now; c = body, rim light, dark trim. Three are won by feats.
 const VEH=[
   {id:'hopper',n:'Volt Hopper',cost:0,k:'dirt',c:['#eef3ff','#36e7ff','#1a2140']},
-  {id:'postie',n:'Postie',cost:150,k:'scooter',c:['#3d7bff','#ffe36b','#141a33']},
-  {id:'float',n:'Milk Float',cost:250,k:'cart',c:['#f2f5ff','#7cf0ff','#1a2140']},
-  {id:'mower',n:'Lawn Racer',cost:350,k:'mower',c:['#2ee08a','#f7ff7a','#132a24']},
-  {id:'tuk',n:'Neon Tuk',cost:450,k:'tuk',c:['#ffcf3a','#7a6bff','#1a1630']},
-  {id:'tub',n:'Bath Cruiser',cost:550,k:'tub',c:['#f4f7ff','#7ce3ff','#c9a24a']},
-  {id:'cone',n:'Cone Cart',cost:650,k:'icecream',c:['#ff9ad5','#8fffe0','#d79a5a']},
-  {id:'soapbox',n:'Soapbox',cost:750,k:'soapbox',c:['#c98d55','#36e7ff','#1a1630']},
-  {id:'sofa',n:'Couch Potato',cost:850,k:'sofa',c:['#8b5cff','#f0d9a8','#1a1630']},
-  {id:'toaster',n:'Toast Rocket',cost:950,k:'toaster',c:['#c9ced6','#ffb547','#1a1630']},
-  {id:'chopper',n:'Long Fork',cost:1100,k:'chopper',c:['#1fb3d6','#e9e2d0','#121a2a']},
-  {id:'trolley',n:'Trolley Dash',cost:1300,k:'trolley',c:['#b9c3c9','#36e7ff','#121a2a']},
+  {id:'postie',n:'Postie',cost:1500,k:'scooter',c:['#3d7bff','#ffe36b','#141a33']},
+  {id:'float',n:'Milk Float',cost:2500,k:'cart',c:['#f2f5ff','#7cf0ff','#1a2140']},
+  {id:'mower',n:'Lawn Racer',cost:3500,k:'mower',c:['#2ee08a','#f7ff7a','#132a24']},
+  {id:'tuk',n:'Neon Tuk',cost:4500,k:'tuk',c:['#ffcf3a','#7a6bff','#1a1630']},
+  {id:'tub',n:'Bath Cruiser',cost:5500,k:'tub',c:['#f4f7ff','#7ce3ff','#c9a24a']},
+  {id:'cone',n:'Cone Cart',cost:6500,k:'icecream',c:['#ff9ad5','#8fffe0','#d79a5a']},
+  {id:'soapbox',n:'Soapbox',cost:7500,k:'soapbox',c:['#c98d55','#36e7ff','#1a1630']},
+  {id:'sofa',n:'Couch Potato',cost:8500,k:'sofa',c:['#8b5cff','#f0d9a8','#1a1630']},
+  {id:'toaster',n:'Toast Rocket',cost:9500,k:'toaster',c:['#c9ced6','#ffb547','#1a1630']},
+  {id:'chopper',n:'Long Fork',cost:11000,k:'chopper',c:['#1fb3d6','#e9e2d0','#121a2a']},
+  {id:'trolley',n:'Trolley Dash',cost:13000,k:'trolley',c:['#b9c3c9','#36e7ff','#121a2a']},
   {id:'golden',n:'Golden Hopper',feat:'quad',k:'dirt',c:['#ffc83a','#fff3c4','#7a5310']},
   {id:'weed',n:'Static Ball',feat:'noflip',k:'weed',c:['#7cf0ff','#b98cff','#1a2140']},
   {id:'comet',n:'Comet',feat:'all',k:'comet',c:['#dfe6f0','#5a8cff','#121a2a']},
@@ -1280,9 +1281,9 @@ const TIERS=['Tier 1: the basics','Tier 2: the grid','Tier 3: the machines','Tie
 
 // ======================= SAVE =======================
 const SAVE_KEY='flipline:save',SAVE_V=1;
-// The garage shop is closed for now (the owner's call): nothing can be bought or is shown for sale (garList), what a save already owns stays owned and can be chosen,
-// and coins still add up from play. Set this to true to open buying again; nothing else needs to change.
-const SHOP_OPEN=false;
+// The garage shop is open, for coins that only come from play. false closes it: nothing can be bought or is shown for sale (garList), what a save already owns
+// stays owned and can be chosen, and coins still add up; nothing else needs to change.
+const SHOP_OPEN=true;
 // While it is closed, what it will sell isn't shown: the garage has what a save owns and the secret vehicles you win by playing.
 const garList=tab=>(tab==='veh'?VEH:tab==='rid'?RID:THEMES).filter(it=>SHOP_OPEN||it.feat||owned(it.id));
 function freshSave(){return{v:SAVE_V,coins:0,veh:'hopper',rid:'sol',thm:'canyon',own:{hopper:1,sol:1,canyon:1},

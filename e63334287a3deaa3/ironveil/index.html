@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While IV_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', set by the "WWII: Frontline (preview)" button on
-   the admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it
-   to false to open the game to everyone (the play-time counting below then loads too). It was open for an hour on
-   7 December 2026 and went back to preview for a last play-through. This is page-only gating, like the site's other
-   hidden features: anyone who reads the source can set the flag. It is not security. */
-window.IV_PREVIEW = true;
+/* OPEN TO EVERYONE. Set IV_PREVIEW to true to take the game back to a private preview: it then runs only in a browser
+   that holds the preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', which the Warzone button on the
+   admin page sets). Without the flag the page shows "Not available yet" and loads none of the game's scripts. While it is
+   false the play-time counting below loads too. The gate is page-only, like the site's other hidden features: anyone who
+   reads the source can set the flag. It is not security. */
+window.IV_PREVIEW = false;
 /* The same switch for WWII Frontline: Warzone, which is this page too (window.IV_WZ, set by ../warzone/index.html): each game opens on
    its own. The browser's flag is one for both ('ironveil:preview'). While it is true nothing is counted (stats.js, the tracker). */
 window.WZ_PREVIEW = true;
@@ -40,7 +39,11 @@ window.IV_MP = window.IV_WZ === true;
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>WWII: Frontline</title>
 <script>if (window.IV_MP) document.title = 'WWII Frontline: Warzone';</script>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/ironveil/">
+<meta name="description" content="WWII: Frontline is a Second World War shooter campaign of eight missions, from Normandy to the Ardennes, with your squad beside you. Free to play in your browser.">
+<script>/* Warzone is this page too, and it is still a preview: keep it out of search. */
+if (window.IV_MP) { document.querySelector('meta[name="robots"]').content = 'noindex,nofollow,noarchive'; document.querySelector('link[rel="canonical"]').remove(); document.querySelector('meta[name="description"]').remove(); }</script>
 <meta name="referrer" content="no-referrer">
 <script>if (!window.IV_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&family=Teko:wght@500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap">');</script>
 <style>

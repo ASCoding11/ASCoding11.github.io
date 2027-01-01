@@ -188,6 +188,7 @@
     { k: 's-flipline', n: 'Flip Rider', d: 'flipline', solo: 1 },
     { k: 's-asteroid', n: 'Asteroid Run', d: 'asteroid-run', solo: 1 },
     { k: 's-rollaway', n: 'Sloped', d: 'rollaway', solo: 1 },
+    { k: 's-swaphop', n: 'Swaphop', d: 'swaphop', solo: 1 },
     { k: 's-stackfall', n: 'Stackfall', d: 'stackfall', solo: 1 },
     { k: 's-melon', n: 'Melon Merge', d: 'melon-merge', solo: 1 },
     { k: 's-2048', n: '2048', d: '2048', solo: 1 },
@@ -204,6 +205,10 @@
     { k: 's-brescape', n: 'Backrooms Escape', d: 'backrooms-escape', solo: 1 },
     { k: 's-crosswind', n: 'Crosswind', d: 'crosswind', solo: 1 },
     { k: 's-longhunt', n: 'Long Hunt', d: 'longhunt', solo: 1 },
+    { k: 's-ironwing', n: 'WWII: Ironwing', d: 'ironwing', solo: 1 },
+    { k: 's-groundbreaker', n: 'Groundbreaker', d: 'groundbreaker', solo: 1 },
+    { k: 's-ironveil', n: 'WWII: Frontline', d: 'ironveil', solo: 1 },
+    { k: 's-longspur', n: 'Longspur', d: 'longspur', solo: 1 },
     { k: 's-nearword', n: 'Nearword', d: 'nearword', solo: 1 },
     { k: 's-hotspot', n: 'Hotspot', d: 'hotspot', solo: 1 },
     { k: 's-sudoku', n: 'Sudoku', d: 'ninefold', solo: 1 },
@@ -212,7 +217,9 @@
     { k: 's-forkful', n: 'Forkful', d: 'forkful', solo: 1 },
     { k: 's-mainstream', n: 'Mainstream', d: 'mainstream', solo: 1 },
     { k: 's-thereabouts', n: 'Thereabouts', d: 'thereabouts', solo: 1 },
-    { k: 's-yardstick', n: 'Yardstick', d: 'yardstick', solo: 1 }
+    { k: 's-yardstick', n: 'Yardstick', d: 'yardstick', solo: 1 },
+    { k: 's-ski', n: 'Powder Flip', d: 'ski', solo: 1 },
+    { k: 's-surf', n: 'Greenroom', d: 'surf', solo: 1 }
   ];
   // a solo game has no room limit beyond the party's own
   GAMES.forEach(function (g) { if (g.solo) g.max = MAX; });
