@@ -45,7 +45,9 @@ Elo row to its entry in leaderboard.js.
 signed rating, `sg`: `v1.<what it says>.<signature>`, where what it says is the game's folder, the account, the rating,
 matches, wins, peak and time. It is a second rating beside today's, starting at 1000, and never changes `r`, `g`, `wn`
 or `pk`. It is kept in `elo:<folder>` and on the rating node, always the newest of the two (`newer`, `keepSigned`), and
-only if it is for this account and this game. So a guest who signs in to a Google account that already exists starts a
+only if it is for this account and this game. An answer can come after other matches were saved, so only `sg` is written
+then, never the whole node (a transaction on `<account>/sg`), and one that comes before the account's rating could be read
+waits for it (`early`). So a guest who signs in to a Google account that already exists starts a
 new signed rating there. A match needs an `id` that is the same on every player's page; without one it isn't sent. With
 no answer (the relay is off, the game isn't on it, or the server has no signing key) everything works as before.
 `stats.js` copies each game's `sg` into the board entry, and `leaderboard.js` can show it (`SIGNED`, in its notes).

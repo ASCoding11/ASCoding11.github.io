@@ -83,7 +83,9 @@ question goes to `rooms/none/players/none`, because it is a cancelled `onDisconn
 **Match results (January 2027).** `NetRelay.result(game, { id, won, o, sg, newer }, cb)` sends how a match ended to the
 server the page's room is on, which answers once the other players' pages have said the same, or `cb(null)` when it
 can't (no room, an older server, or one without a signing key; the server says which in its `hello`). `elo.js` is the
-only one that calls it. `NetRelay.key()` gives the server's public key. Both need the game server's own update first.
+only one that calls it. With more than one room open, it goes to the one whose code is in the match's `id`. If the line
+drops before the answer is in, the page asks again once it is back, and a page that leaves the room keeps its connection up
+to 90 seconds for the answer (`asks`). `NetRelay.key()` gives the server's public key. Both need the game server's own update first.
 
 **4 KB.** The relay closes the connection on a message of more than 4096 bytes. `netrelay.js` cuts a bigger write into pieces, small fields first, and refuses
 a single field that is too big (`maxMessage`; before December 2026 it was sent again for ever, and that player was cut off several times a second). Keep any

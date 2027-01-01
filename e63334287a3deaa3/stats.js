@@ -741,7 +741,8 @@
     }
     // Keep the node small enough for leaderboard.js (16,000 characters): drop the oldest days first.
     var days = Object.keys(nd.d).sort();
-    while (days.length && JSON.stringify(nd).length > NODE_CAP) delete nd.d[days.shift()];
+    var room = NODE_CAP + (nd.sg ? JSON.stringify(nd.sg).length : 0);      // (signed ratings never cost a player their history)
+    while (days.length && JSON.stringify(nd).length > room) delete nd.d[days.shift()];
     if (!has(nd.d)) delete nd.d;
     if (!has(nd.lg)) delete nd.lg;
     return nd;

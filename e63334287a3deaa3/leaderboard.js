@@ -243,7 +243,7 @@
       'Loading the schools…': 'Cargando las escuelas…'
     });
   })(0);
-  var TOP = 25, MAX_NODES = 20000, NODE_MAX = 16000, MAX_STATS = 240, STALE = 180 * 86400000;
+  var TOP = 25, MAX_NODES = 20000, NODE_MAX = 20000, MAX_STATS = 240, STALE = 180 * 86400000;
   var EPOCH = Date.UTC(2026, 9, 21);            // the day stats.js started counting
   var WEEK_DAYS = 7, DAY_GAMES = 12, DAY_REST = '_';   // This week: the most dates (Monday to Sunday); games a day accepted (stats.js keeps 8); d's other-games key
   var NAME_MAX = 14;
@@ -802,7 +802,10 @@
   // vouch(nodes) checks the signatures, each one once, so wait for it before parse().
   var SIGNED = {}, SIGN_KEY = null, SEALS = new Map(), sealKey = null;
   function sealOf(v, g) { var t = v && v.sg && typeof v.sg === 'object' ? v.sg[g] : null; return typeof t === 'string' && t.length < 900 ? t : ''; }
-  async function vouch(all) {
+  // One call at a time, so that none goes on while another is still checking the same ones.
+  var sealing = Promise.resolve();
+  function vouch(all) { return sealing = sealing.catch(function () {}).then(function () { return checkSeals(all); }); }
+  async function checkSeals(all) {
     var todo = [];
     for (var g in SIGNED) for (var u in all || {}) { var t = sealOf(all[u], g); if (t && !SEALS.has(t)) { SEALS.set(t, null); todo.push(t); } }
     if (!todo.length) return;

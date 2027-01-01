@@ -80,9 +80,19 @@
     var x = signed(a, uid), y = signed(b, uid);
     return x && (!y || x.g > y.g || (x.g === y.g && x.t >= y.t)) ? a : y ? b : undefined;
   }
+  var early = null;                        // signed before the account's rating could be read: kept until it has been
   function keepSigned(sg, uid) {
-    var c = conn(); if (!c || c.uid !== uid || synced !== uid || rank.uid !== uid || sg === rank.sg || newer(rank.sg, sg, uid) !== sg) return;
-    rank.sg = sg; saveLocal(); push();
+    var c = conn(); if (!c || c.uid !== uid || !signed(sg, uid)) return;
+    if (synced !== uid) { early = { uid: uid, sg: early && early.uid === uid ? newer(early.sg, sg, uid) : sg }; return; }
+    if (rank.uid !== uid || sg === rank.sg || newer(rank.sg, sg, uid) !== sg) return;
+    rank.sg = sg;
+    // Only the signed rating is written. It can come half an hour after the match, and another tab or device may have saved
+    // more matches by then.
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (v && v.uid === uid && newer(v.sg, sg, uid) === sg) { v.sg = sg; localStorage.setItem(KEY, JSON.stringify(v)); }
+    } catch (e) {}
+    try { if (rank.g) c.db.ref(PATH + uid + '/sg').transaction(function (x) { return newer(x, sg, uid) === sg ? sg : undefined; }).catch(function () {}); } catch (e) {}
   }
 
   // The game's own Firebase app (the default one), once the game has signed in. Never signs in or makes an app itself.
@@ -156,6 +166,7 @@
       } else if (rank.uid && rank.uid !== c.uid) {
         rank = { r: START, g: 0, wn: 0, pk: START, uid: c.uid, sg: sg }; saveLocal();   // another account's rating was in this browser
       } else { rank.uid = c.uid; rank.an = c.an; saveLocal(); if (rank.g) push(); }
+      if (early && early.uid === c.uid) { var e = early.sg; early = null; keepSigned(e, c.uid); }
       tell();
       return true;
     });
