@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.273', title: 'Grand Burglary: 16 jobs in a full-size Manhattan', kind: 'game',
+     cover: 'A whole city to rob', games: ['Grand Burglary:slickwater'], img: 'm/thumbs/slickwater.jpg', tags: ['Grand Burglary'], items: [
+      'Play as Mara, who picks locks, and Jonah, who drives, and switch between them on the job',
+      'Pull off 16 story jobs, from a tow pound to an auction house, four of them big heists',
+      'Explore Manhattan from the Battery to 110th Street by car, boat, helicopter or subway']},
     {date: '2027-01-01', version: '2.272', title: 'Stormrig, a flying suit story in five chapters', kind: 'game',
      games: ['Stormrig:stormrig'], img: 'm/thumbs/stormrig.jpg', tags: ['Stormrig', 'Story action'], items: [
       'Build a suit from scrap, smash out of a mine under the sea, then build one that flies.',

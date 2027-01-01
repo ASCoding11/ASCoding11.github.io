@@ -1119,6 +1119,27 @@
   ]
  },
  {
+  "slug": "grand-burglary",
+  "folder": "slickwater",
+  "name": "Grand Burglary",
+  "cat": "Racing",
+  "players": "1",
+  "search": "free open-world heist game",
+  "tag": "An open-world heist game with 16 jobs in a full-size Manhattan.",
+  "about": "Grand Burglary is a single-player crime caper that runs in your browser. Mara picks locks, Jonah drives, and you switch between them to pull off 16 story jobs, four of them big heists. The city is Manhattan at full size, from the Battery to 110th Street, with nearly 59,000 buildings where they stand in real life and about 200 rooms to walk into. Between jobs you can race, take on bounties and favors, or go for a drive with the radio on. There are guns and police chases, but blood is off unless you turn it on, and passers-by are never killed.",
+  "how": [
+   "Follow the marker on the small map to your next job, on foot or in a car.",
+   "Switch between Mara and Jonah when a job needs a lock picked or a fast getaway.",
+   "If the police chase you, get out of their sight and stay there until they give up."
+  ],
+  "controls": "WASD to move and drive, the mouse to look and aim, F to get in or out of a car. The full list is under Controls in the menu. A controller works too, and touch controls appear on phones.",
+  "tips": [
+   "Look around before you go in. Most places have a quieter way than the front door.",
+   "Sneak up behind a guard who hasn't seen you to get past without a fight.",
+   "It is a big game. A laptop or desktop on a good connection gives the smoothest drive."
+  ]
+ },
+ {
   "slug": "crosswind",
   "folder": "crosswind",
   "name": "Crosswind",

@@ -275,7 +275,7 @@ looks ten seconds ahead and climbs in time, and one who sees a slope too late sc
 25%), and the four missions with no island fly exactly as they did. An earlier, bigger rewrite of the pilots was dropped: it made the fights harder and
 took more of your wingmen. The `homing` check in `tests/play.js` fails now and then on the old game too (28 of 100 matched starts on both).
 
-**Grand Burglary** (30 December 2026, in the game through Nico's #1191; the game itself is still an admin-only preview):
+**Grand Burglary** (30 December 2026, in the game through Nico's #1191; open to everyone since January 2027):
 when guards lost the player they all walked to the same spot, then picked cover without checking what the others had
 picked, so in 41% of moments two were looking in the same place (3 guards, 12 places). Our fix in `search()` in
 `js/ai.js` sent one to where you were last seen and the others each to a place of their own. Nico's side took it with one
