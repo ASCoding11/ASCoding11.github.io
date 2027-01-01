@@ -164,7 +164,8 @@ small updates a second, paused while the tab is hidden, and still with reduced m
   server code (see the tests' headers).
 - **Motion Lab** (`motion-lab/`, see [its notes](motion-lab.md)): the owners' animation playground, the page itself in
   a frame as wide as the window. It loads the first time the tab is opened, keeps the same saved settings as
-  ascoding11.com/motion-lab, and has Full screen and Open on its own above it.
+  ascoding11.com/motion-lab, and has Full screen and Open on its own above it. Opening the tab sets the
+  `tools:preview` flag, which lets this browser past the lock on the owners' tools ([tools-gate.js](tools-gate.md)).
 - **Code map** (`d06440218d1813a3/codemap/`, see [its notes](code-map.md)): how the files the pages and games share fit
   together, in a frame, with a search and a tour. A script makes the map from this repo (`.claude/scripts/gen_code_map.mjs`)
   and the viewer is the site's own. The map is sealed, and this page opens it with the admin key and hands it to the frame.

@@ -95,7 +95,7 @@ checks that nothing on the HUD overlaps, and has a scripted player finish all fi
 player's health up, so it shows the jobs can be finished, not that they are fair). In a browser driven by a script
 `window.__ls` is the game, `window.__lsStop` set before load stops the page's own loop so the script can step it
 with `LS.tick(dt)` and `LS.draw(dt)`, and `LS.skipDraw` skips the picture; `?cam=x,y,z,yaw,pitch`, `?hour=14.5` and
-`?only=land,sky` are for screenshots; `tests/map.html` draws the land as a relief map.
+`?only=land,sky` are for screenshots; `tests/map.html` draws the land as a relief map (owners only, behind [tools-gate.js](../site/tools-gate.md)).
 
 **Not checked:** the frame rate on a real graphics card or a school laptop (it starts on High on computers and Low
 on phones and steps down by itself; the people are skinned meshes with pictures now, about six draw calls each and
