@@ -326,6 +326,27 @@
   ]
  },
  {
+  "slug": "swaphop",
+  "folder": "swaphop",
+  "name": "Swaphop",
+  "cat": "Obby",
+  "players": "1",
+  "search": "free block-swap obby game",
+  "tag": "A short obby where every jump swaps which blocks are solid.",
+  "about": "Swaphop is a short 3D obby with one rule that changes everything: orange and blue blocks are never solid at the same time, and every jump you make swaps them. Six stages run straight into each other, from an easy warm up to sliding blocks and a last climb. A clean run takes about 45 seconds, and the clock keeps your best time.",
+  "how": [
+   "Jump from block to block to reach the finish. Each jump swaps which colour holds you up.",
+   "Look at the block after next, and work out which colour will be solid when you land.",
+   "Green pads save your place. Red blocks send you back to the last green pad."
+  ],
+  "controls": "WASD to run, Space to jump, mouse to look around, and R to go back to the last green pad. Touch controls appear on phones.",
+  "tips": [
+   "A green pad always starts you with orange solid, so you can count the jumps from there.",
+   "On a green pad or a plain block, an extra jump on the spot swaps the colours. Don't try it on an orange or blue one: it drops you.",
+   "Blocks that aren't solid turn see-through, and the sign at the bottom says which colour is on."
+  ]
+ },
+ {
   "slug": "escapade",
   "folder": "escapade",
   "name": "Escapade",
