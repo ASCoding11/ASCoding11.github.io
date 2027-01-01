@@ -1,0 +1,25 @@
+{
+  "kind": "fix",
+  "title": "Looks take longer to earn",
+  "tags": [
+    "Asteroid Run",
+    "Spire",
+    "Flip Rider",
+    "Slide Squad"
+  ],
+  "items": [
+    "Trails in Asteroid Run, hats in Spire, vehicles and places in Flip Rider, and stripes, kits, wheels and smoke in Slide Squad now cost more coins.",
+    "You keep every coin you have and every look you already own.",
+    "Runners, cars and parts cost the same as before, and playing pays the same."
+  ],
+  "es": {
+    "Looks take longer to earn": "Los adornos tardan más en conseguirse",
+    "Asteroid Run": "Asteroid Run",
+    "Spire": "Spire",
+    "Flip Rider": "Flip Rider",
+    "Slide Squad": "Slide Squad",
+    "Trails in Asteroid Run, hats in Spire, vehicles and places in Flip Rider, and stripes, kits, wheels and smoke in Slide Squad now cost more coins.": "Las estelas de Asteroid Run, los sombreros de Spire, los vehículos y lugares de Flip Rider, y las franjas, kits, ruedas y humo de Slide Squad ahora cuestan más monedas.",
+    "You keep every coin you have and every look you already own.": "Conservas todas tus monedas y todo lo que ya tienes.",
+    "Runners, cars and parts cost the same as before, and playing pays the same.": "Los corredores, los coches y las piezas cuestan lo mismo que antes, y jugar da lo mismo."
+  }
+}
