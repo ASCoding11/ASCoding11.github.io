@@ -824,10 +824,17 @@
   var _f1 = new T.Vector3();
 
   // ---- weapons
+  // round the two pools of the World Trade Center memorial nobody fights: what you hold is put away, and nothing is fired, thrown or swung
+  P.hallowed = function (p) { return Math.abs(p.pos.x - 458) < 90 && Math.abs(p.pos.z - 5628) < 100; };
+  function awayNow() { if (RP.G.time - (P._told || -9) > 4) { P._told = RP.G.time; RP.emit('callout', RP.t('Not here. This is a memorial.')); } }
   function stepWeapon(p, dt) {
     var I = In(), d = def(p), inv = p.inv[p.cur];
     p.fireHeld = I.down('fire');
     if (p.swap) return;
+    if (P.hallowed(p)) {
+      p.tdTarget = null; if (I.pressed('fire') || I.pressed('melee')) awayNow();
+      if (p.cur !== 'fists') equip(p, 'fists'); return;
+    }
     if (I.pressed('melee') && (p.stealth || p.state === 'cover') && !nearestEnemy(p, 3, 360)) { whistle(p); return; }   // nobody in reach and keeping low: a whistle
     // takedown takes over the attack button when one is available
     var td = P.takedownTarget(p);
@@ -1051,6 +1058,7 @@
   function stepThrow(p, dt) {
     var I = In();
     if (!I.pressed('throw')) return;
+    if (P.hallowed(p)) { awayNow(); return; }
     var id = p.throwId, inv = p.inv[id];
     if (id === 'sticky' && RP.Combat.detonateSticky(p)) { RP.Audio.ui('tick'); return; }
     if (!inv || inv.reserve <= 0) { RP.emit('callout', WP.DEFS[id] ? RP.t('None left: {w}', { w: RP.t(WP.DEFS[id].name) }) : RP.t('Nothing to throw')); return; }

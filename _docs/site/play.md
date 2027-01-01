@@ -39,10 +39,12 @@ page opens the game and the address bar still ends up as `ascoding11.com/<name>`
 address itself, which answers with a 404 status before it forwards, so search engines saw a link to a missing page on
 every game's page (changed December 2026). The script reads `GO` and `OLD` from `404.html` for the word (an old slug
 such as `driftfall` becomes `drop-zone`) and stops if a slug isn't there. They load
-`pages.css`, are indexed, and every address is in `sitemap.xml` and `_routes.json` (so `functions/_middleware.js`
+`pages.css`, are indexed, and every address is in `sitemap.xml`. One line in `_routes.json`, `/play/*`, covers them all (so `functions/_middleware.js`
 adds the AdSense site code; the script writes ascoding11.com as their main address itself). The Back Room itself is still
 noindex. Only original games belong here (no secret or preview games, nothing made from another game's characters or
 art). The games go by the names they have in the Back Room (13 were still under their old ones until 23 Dec 2026),
 while their addresses (`slug`) keep the name they were first published under; when you rename a game, change its
 `name` and text in the JSON too. When a game is added there, add it to `games.json`, rerun the script and add the
-new address to `sitemap.xml` and `_routes.json`.
+new address to `sitemap.xml`. Don't add it to `_routes.json`: `/play/*` is already there, and Cloudflare turns down the whole
+deploy when one line covers another (`_tests/main-address.test.js` checks). Each game had its own line until January 2027,
+when the list reached Cloudflare's 100.
