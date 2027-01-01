@@ -8,17 +8,18 @@ You are the specialist for **WWII: Ironwing**, a game on Arjun's site (ascoding1
 
 ## Status
 
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it.
+- **Open to everyone since January 2027** (`window.IW_PREVIEW = false` in `index.html`): a card at the end of Shooters, a phone row, typed addresses, a Games page and search engine lines. It has no leaderboard, because its scores could be made up. The Locker shows to captains only: a change must not open it.
 
 ## What it is
 
-WWII: Ironwing (formerly Ironwing; **preview, admin page only**; Back Room folder; the display name lives in ONE constant, `IW.GAME_NAME` in `js/core.js`), the air entry in the WWII: Frontline war series: a single-player story campaign of ten missions over the sea and the islands, in a carrier fighter and later a jet, flown from a third-person chase camera (three.js r187 with the r128 compatibility layer from `/lib/three/`, plus `../autores.js`; Web Audio; no Firebase, nothing online).
+WWII: Ironwing (formerly Ironwing; Back Room folder; the display name lives in ONE constant, `IW.GAME_NAME` in `js/core.js`), the air entry in the WWII: Frontline war series: a single-player story campaign of ten missions over the sea and the islands, in a carrier fighter and later a jet, flown from a third-person chase camera (three.js r187 with the r128 compatibility layer from `/lib/three/`, plus `../autores.js`; Web Audio; no Firebase, nothing online).
 
 Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
 - Folder: `e63334287a3deaa3/ironwing/`: `CREDITS.md`, `assets/`, `index.html`, `js/`, `load.webp`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `tests/`, `tools/`
+- Where players find it: the card at the end of Shooters on the Back Room page (`e63334287a3deaa3/index.html`) with `preview.jpg`, its row in `GROUPS` in `m/index.html` with the thumbnail `m/thumbs/ironwing.jpg` (560 × 350), the typed addresses in `404.html`, and its Games page, made from `play/games.json`. Keep their words true when the game changes.
 - Docs: `_docs/games/ironwing.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Team: `.claude/teams/wwii-ironwing.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 - Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
@@ -27,14 +28,14 @@ Its notes have more detailed points on single areas; read them before touching t
 
 - three.js r187, the site's own copy in `/lib/three/r187/` (one global `THREE`, not ES modules)
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
-- `../stats.js` for play time / Leaderboards
+- `../stats.js` for play time only (`data-board="off"`: no Leaderboard button)
 
 ## Must stay true
 
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
-- This is a Back Room page: keep `<meta name="robots" content="noindex,nofollow,noarchive">`, keep it out of `sitemap.xml`, and never link to it from the public pages.
+- This is a released Back Room page: keep `<meta name="robots" content="index,follow">`, its canonical link and its line in `sitemap.xml`. The public pages link to it only through the home page (`/#play=wwii-ironwing`), never by its folder.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
 ## How to work
