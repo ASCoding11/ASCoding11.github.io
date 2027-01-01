@@ -409,7 +409,11 @@
     'Change to: {m}': 'Cambiar a: {m}', 'Loading the map...': 'Cargando el mapa...',
     '{n} has an older copy of this page and can\'t come to this map. Ask them to reload it.': '{n} tiene una copia antigua de esta página y no puede venir a este mapa. Pídele que la recargue.',
     'This match needs the newest version. Reload the page.': 'Esta partida necesita la versión más nueva. Recarga la página.',
-    'Team Deathmatch or Strongpoints, from one against one to four against four. Play against computer soldiers, with friends, or both. A preview.': 'Duelo por equipos o Posiciones, desde uno contra uno hasta cuatro contra cuatro. Juega contra soldados del ordenador, con amigos o las dos cosas. Es una versión de prueba.',
+    'Team Deathmatch or Strongpoints, from one against one to four against four. Play against computer soldiers, with friends, or both.': 'Duelo por equipos o Posiciones, desde uno contra uno hasta cuatro contra cuatro. Juega contra soldados del ordenador, con amigos o las dos cosas.',
+    // (bots only, while WZ_ONLINE is off)
+    'Team Deathmatch or Strongpoints, from one against one to four against four. You and your squad against computer soldiers.': 'Duelo por equipos o Posiciones, desde uno contra uno hasta cuatro contra cuatro. Tú y tu escuadra contra soldados del ordenador.',
+    'Set up a match': 'Preparar una partida', 'Change the match': 'Cambiar la partida', 'Computer soldiers fill both teams. Start when you are ready.': 'Los soldados del ordenador completan los dos equipos. Empieza cuando quieras.',
+    'Playing with friends is not open yet. You can play against computer soldiers now.': 'Jugar con amigos aún no está abierto. Ya puedes jugar contra soldados del ordenador.',
     '{n} against {n}. First to {k}.': '{n} contra {n}. Gana quien llegue a {k}.',
     'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Blank for a new room': 'Vacío para una sala nueva', 'Enter the room': 'Entrar en la sala', 'Join the room': 'Unirse a la sala',
     'Room': 'Sala', 'Copy invite link': 'Copiar enlace de invitación', 'Copied': 'Copiado', 'Copy failed': 'No se pudo copiar',

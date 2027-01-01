@@ -1,5 +1,5 @@
 /* WWII Frontline: Warzone (once "WWII: Frontline Versus"). Team Deathmatch for two to eight players, one to four a side (the host picks
-   1v1, 2v2, 3v3 or 4v4 in the room), on Night Drop's hamlet. A preview. Its own game, at ../warzone/ (see that page).
+   1v1, 2v2, 3v3 or 4v4 in the room), on Night Drop's hamlet. Its own game, at ../warzone/ (see that page).
    Style brief: the campaign's own (dark, wet, brass on night; angular; physically based; realistic; Black Ops One and
    Oswald). Nothing new is drawn for it: the players are the campaign's soldiers, guns, sounds and HUD.
 
@@ -75,6 +75,9 @@
   /* QUICK MATCH (open rooms with strangers): its button shows only when this is true. The owners decide at the opening, because a
      changed page can still cheat there (WHAT IS CHECKED, above). Rooms with friends don't need it. */
   const QUICK_MATCH = false;
+  /* ONLINE: the page's own switch (WZ_ONLINE in ../index.html). While it is off a match is you against computer soldiers: the room lives in this page (localRoom), nothing is
+     loaded from or sent to a server, and the lobby has no room codes, invite links or bots off. */
+  const ONLINE = window.WZ_ONLINE === true;
   /* TELLING THE SIDES APART without the name tags. As each player sees it, on every quality: everyone on the other side wears the
      flared helmet with an orange stripe over it and a wide orange band on both arms; everyone on his own side the round helmet with a pale blue band round it, and
      blue bands on the arms. Lit, so they show in the dark; blue against orange, and round the helmet or over it from front to back, so it does not rest on
@@ -200,11 +203,35 @@
   function private_(raw) { const s = String(raw || '').normalize('NFKC').toLowerCase(), l = s.replace(/[^\p{L}\p{N}]+/gu, ' ');
     if ((s.match(/\p{Nd}/gu) || []).length >= 7) return 'phone';
     if (/[^\s@]{3,}\s*@\s*[^\s@]{3,}|@[^\s@]+\.[^\s@]/.test(s) || /gmail|\bg mail\b|hotmail|outlook\W?com|icloud|yahoo/.test(l) || /https?\W|(^|[^\p{L}])www\s?\./u.test(s) || /[\p{L}\p{N}_-]{2,}(\s?\.\s?(com|net|org)|\.(edu|gov|info|biz|io|co|gg|tv|app|dev|xyz|es|mx|uk|fr))(?![\p{L}\p{N}])/u.test(s) || /dot ?com\b/.test(l)) return 'address'; return ''; }
+  /* A match on your own: a stand-in for the few database calls Net makes, kept in this page, so one set of rules runs both kinds of match. A write lands whole and is then
+     told to whoever listens; a listener hears only what changed for it. */
+  function localRoom() {
+    const tree = { '.info': { connected: true, serverTimeOffset: 0 } }, subs = [], keys = (o) => o && typeof o === 'object' ? Object.keys(o) : [], parts = (p) => String(p).split('/').filter(Boolean);
+    const get = (at) => at.reduce((o, k) => o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null, tree), str = (v) => JSON.stringify(v === undefined ? null : v);
+    const clean = (v) => { if (!v || typeof v !== 'object') return v === undefined ? null : v; if (v['.sv']) return Date.now(); if (Array.isArray(v)) return v.map(clean); const o = {}; keys(v).forEach((k) => { const c = clean(v[k]); if (c !== null) o[k] = c; }); return o; };
+    const put = (o, at, v) => { const k = at[0]; if (at.length > 1) { if (!o[k] || typeof o[k] !== 'object') { if (v === null) return; o[k] = {}; } put(o[k], at.slice(1), v); v = o[k]; } if (v === null || (typeof v === 'object' && !keys(v).length)) delete o[k]; else o[k] = v; };
+    const snap = (key, v) => ({ key: key, val: () => v == null ? null : JSON.parse(JSON.stringify(v)), exists: () => v != null, forEach: (fn) => { keys(v).sort().forEach((k) => { fn(snap(k, v[k])); }); } });
+    const tell = (s) => {
+      const v = get(s.at); if (s.ev === 'value') { const j = str(v); if (j !== s.was) { s.was = j; s.fn(snap(s.at[s.at.length - 1], v)); } return; }
+      const old = s.was || {}, now = {}; keys(v).forEach((k) => { now[k] = str(v[k]); }); s.was = now;
+      new Set(keys(old).concat(keys(now))).forEach((k) => { const ev = !(k in old) ? 'child_added' : !(k in now) ? 'child_removed' : old[k] !== now[k] ? 'child_changed' : ''; if (ev === s.ev && s.on) s.fn(snap(k, k in now ? v[k] : JSON.parse(old[k]))); });
+    };
+    const wrote = (at) => { subs.slice().forEach((s) => { if (s.on && s.at.every((k, i) => i >= at.length || k === at[i])) tell(s); }); return Promise.resolve(); };
+    const ref = (path) => { const at = parts(path); return { key: at[at.length - 1], child: (p) => ref(path + '/' + p),
+      set: (v) => { put(tree, at, clean(v)); return wrote(at); }, remove: () => { put(tree, at, null); return wrote(at); },
+      update: (o) => { keys(o).forEach((k) => put(tree, at.concat(parts(k)), clean(o[k]))); return wrote(at); },
+      once: (ev, fn) => { const s = snap(at[at.length - 1], get(at)); if (fn) fn(s); return Promise.resolve(s); },
+      on: (ev, fn) => { const s = { at: at, ev: ev, fn: fn, on: true }; subs.push(s); Promise.resolve().then(() => { if (s.on) tell(s); }); return fn; },
+      off: (ev, fn) => { for (let i = subs.length; i--;) { const s = subs[i]; if (s.at.join('/') === at.join('/') && (!ev || s.ev === ev) && (!fn || s.fn === fn)) { s.on = false; subs.splice(i, 1); } } },
+      onDisconnect: () => ({ remove: () => Promise.resolve(), cancel: () => Promise.resolve() }) }; };
+    return { ref: ref };
+  }
   const Net = MP.net = {
     ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(), sentAt: 0, fullAt: 0, off: false, pub: false, looseT: 0,
     now() { return Date.now() + this.offset; },
     async init() {
       if (this.ready) return;
+      if (!ONLINE) { this.uid = 'you'; this.db = localRoom(); this.ready = true; return; }
       if (!window.firebase || !firebase.database) { await script(SDK + 'firebase-app-compat.js'); await script(SDK + 'firebase-auth-compat.js'); await script(SDK + 'firebase-database-compat.js'); }
       if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       await timeout(((a) => new Promise((r) => { const s = a.onAuthStateChanged(() => { s(); r(); }); }).then(() => a.currentUser || a.signInAnonymously()))(firebase.auth()), 25000, 'Signing in timed out. Check your connection.');
@@ -248,7 +275,7 @@
       for (const md of ['', 'hold']) this.refs.rounds[md].on('value', (s) => onRound(s.val(), md));
       let was = false; this.info = (s) => { const up = !!s.val(); if (up && this.off) this.back(); if (was || up) this.off = !up; was = was || up; netNote(); }; this.db.ref('.info/connected').on('value', this.info);
       clearInterval(this.beat); this.beat = setInterval(beat, 1000); clearTimeout(this.clk); this.clk = setTimeout(() => { if (MP.state === 'lobby' && !document.hidden) this.clock(); }, 4000);
-      if (!pub) try { history.replaceState(null, '', location.pathname + location.search + '#' + room); } catch (e) {}
+      if (!pub && ONLINE) try { history.replaceState(null, '', location.pathname + location.search + '#' + room); } catch (e) {}
       return true;
     },
     leave() {
@@ -321,7 +348,7 @@
   const LV = ['Easy', 'Regular', 'Hard']; let botLv = 1, hostLv = -1;      // how hard the computer's side fights, when every player is on the other: 0 easy, 1 regular, 2 hard (bots.js TB.level). The host's choice; it goes with the match (`lv`), and before it with his entry: `bt` is 0 for no bots, 2, 3 or 4 for the three levels (1 from a page of before that: on, and no more is known; hostLv -1). A page of before reads any of them as on
   const firstLv = () => { const s = store('botlv'); botLv = s === '0' ? 0 : s === '2' ? 2 : s === '1' ? 1 : MP.record && MP.record.read().m ? 1 : 0; }, btOf = () => (botsOn ? 2 + botLv : 0);      // (nothing chosen yet: Easy for whoever has not finished a match)
   const BT = ['mp-bt0', 'mp-bt1', 'mp-bt2', 'mp-bt3'], oneSide = (l) => l.every((r) => r.tm === l[0].tm);
-  let botsOn = store('bots') !== '0';      // do they fill the sides? The host's choice, followed by the rest
+  let botsOn = !ONLINE || store('bots') !== '0';      // do they fill the sides? The host's choice, followed by the rest
   const teamOf = (uid) => (uid === Net.uid ? me.tm : (who(uid) || {}).tm);
   const nameOf = (uid) => (uid === Net.uid ? me.name : (who(uid) || {}).n || '?');
 
@@ -671,18 +698,18 @@
     $('mp-code-k').textContent = T(Net.pub ? 'Quick match' : 'Room'); $('mp-code-l').textContent = Net.pub ? '' : Net.code; $('mp-copy').hidden = Net.pub; $('mp-start').textContent = T(Net.pub ? 'Practice now' : 'Start the match');
     const fill = Net.pub ? false : going() ? !!round.bt : botsOn;
     for (let t = 0; t < 2; t++) { const c = $('mp-t' + t); c.textContent = ''; c.className = 'mp-col ' + (t === me.tm ? 'f' : 'e'); c.appendChild(el('h3', '', T(TEAMS[t]) + (t === me.tm ? '  ·  ' + T('your side') : '')));
-      const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); badge(d, r.uid); d.appendChild(el('span', '', r.n)); if (rankOf(r.uid) >= 0) d.appendChild(el('small', 'rk-t', T(MP.record.RANKS[rankOf(r.uid)][1]))); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
+      const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); badge(d, r.uid); d.appendChild(el('span', '', r.n)); if (rankOf(r.uid) >= 0) d.appendChild(el('small', 'rk-t', T(MP.record.RANKS[rankOf(r.uid)][1]))); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? (ONLINE ? T('Host') : '') : r.in ? T('In the fight') : '')); c.appendChild(d); });
       for (let i = ps.length; i < size; i++) { const d = el('div', 'mp-r open', T(fill ? 'Bot' : 'Open')); if (i === ps.length && size - i > 1) d.dataset.n = '× ' + (size - i); c.appendChild(d); } }      // (a small screen shows only the first of these rows, with how many it stands for)
     const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), on = going(), over = n[0] > size || n[1] > size;
     $('mp-map').hidden = !isHost || on || Net.pub;
     { const one = oneSide(list), pick = isHost && !on, rl = on && round ? (round.bt ? round.lv : -2) : isHost ? botLv : hostLv; $('mp-bots').hidden = Net.pub;      // four choices for the host, and the one it is in words for everybody else. With people on both sides there is only on and off
       $('mp-bt-l').textContent = pick ? T(one || !botsOn ? 'Bots' : 'Bots: all the same, with people on both sides') : T('Bots: {l}', { l: T(on ? (rl === -2 ? 'Off' : one ? LV[rl] : 'On') : !botsOn ? 'Off' : one && rl >= 0 ? LV[rl] : 'On') });
-      BT.forEach((id, i) => { const b = $(id), lit = i ? botsOn && (one ? botLv === i - 1 : i === 2) : !botsOn; b.hidden = !pick; b.disabled = !one && (i === 1 || i === 3); b.classList.toggle('sel', lit); b.setAttribute('aria-pressed', String(lit)); b.textContent = T(i ? !one && i === 2 ? 'On' : LV[i - 1] : 'Off'); }); } $('mp-map-l').textContent = T(MAPS[MAP].name); $('mp-mode').hidden = $('mp-map').hidden; $('mp-mode').textContent = T(mode ? 'Change to: Team Deathmatch' : 'Change to: Strongpoints'); $('mp-mode-l').textContent = T(mode ? 'Strongpoints: hold A, B and C' : 'Team Deathmatch');
+      BT.forEach((id, i) => { const b = $(id), lit = i ? botsOn && (one ? botLv === i - 1 : i === 2) : !botsOn; b.hidden = !pick || (!ONLINE && !i); b.disabled = !one && (i === 1 || i === 3); b.classList.toggle('sel', lit); b.setAttribute('aria-pressed', String(lit)); b.textContent = T(i ? !one && i === 2 ? 'On' : LV[i - 1] : 'Off'); }); } $('mp-map-l').textContent = T(MAPS[MAP].name); $('mp-mode').hidden = $('mp-map').hidden; $('mp-mode').textContent = T(mode ? 'Change to: Team Deathmatch' : 'Change to: Strongpoints'); $('mp-mode-l').textContent = T(mode ? 'Strongpoints: hold A, B and C' : 'Team Deathmatch');
     $('mp-size-l').textContent = T('{n} against {n}. First to {k}.', { n: size, k: on && round ? round.lim : mode ? TH.goal : fill ? goal(size) : goal(Math.max(n[0], n[1]) - (n[0] && n[1] ? 0 : list.length > 1 ? 1 : 0)) });
     for (let i = 1; i <= TV.perTeam; i++) { const b = $('mp-sz' + i); b.hidden = !isHost || on || Net.pub; b.classList.toggle('sel', i === size); }
     drawRifle();
     $('mp-start').hidden = on || !isHost || (Net.pub && list.length > 1); $('mp-fight').hidden = !on; $('mp-swap').disabled = n[1 - me.tm] >= size;
-    $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 && fill ? T('Bots fill the empty places, so you can start now. Send the link to bring friends in.') : list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T(!fill ? 'Everyone here goes in when you start.' : oneSide(list) ? 'You are all on one side: you will fight the bots together.' : 'There are people on both sides, so all bots fight the same. Easy and Hard are for when you are all on one side.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
+    $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 && fill ? T(ONLINE ? 'Bots fill the empty places, so you can start now. Send the link to bring friends in.' : 'Computer soldiers fill both teams. Start when you are ready.') : list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T(!fill ? 'Everyone here goes in when you start.' : oneSide(list) ? 'You are all on one side: you will fight the bots together.' : 'There are people on both sides, so all bots fight the same. Easy and Hard are for when you are all on one side.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
     $('mp-rule').hidden = !mode || on; $('mp-rule').textContent = mode ? T('Stand in a ring to take it. One of theirs in it holds you up. Each place your side holds scores a point every {n} seconds.', { n: TH.every }) : '';
     const mv = isHost && !on && !Net.pub && !fill ? evenOut(present()) : [], eb = $('mp-even'); if (!mv.length) evenOn = false; eb.hidden = !mv.length; eb.classList.toggle('sel', evenOn); eb.setAttribute('aria-pressed', String(evenOn));
     if (mv.length) $('mp-wait').textContent = evenOn ? T('When you start, these change sides: {n}.', { n: mv.map(nameOf).join(', ') }) : T('The last match was one-sided. You can even the sides before the next one.');
@@ -693,12 +720,12 @@
   }
   const err = (t) => { $('mp-err').textContent = t || ''; }, note = (t) => { const e = $('mp-note'); if (e) { e.textContent = t ? T(t) : ''; e.hidden = !t; } };
   const drawRifle = () => { [['mp-r1', !scoped], ['mp-r2', scoped]].forEach(([id, on]) => { $(id).classList.toggle('sel', on); $(id).setAttribute('aria-pressed', String(on)); }); };
-  const leaveRoom = () => { if (MP.state === 'over' || MP.state === 'match') UI.toTitle(); Net.leave(); round = null; size = clamp(parseInt(store('size'), 10) || TV.perTeam, 1, TV.perTeam); botsOn = store('bots') !== '0'; note(''); MP.state = 'join'; lobby(); };
+  const leaveRoom = () => { if (MP.state === 'over' || MP.state === 'match') UI.toTitle(); Net.leave(); round = null; size = clamp(parseInt(store('size'), 10) || TV.perTeam, 1, TV.perTeam); botsOn = !ONLINE || store('bots') !== '0'; note(''); MP.state = 'join'; lobby(); };
   /* THE OTHER MAP: the host's button. His entry says so (`mp`), every page in the room opens again on it, and each comes back by itself to the
      same room and side, with its old time of joining, so the host is still the host. `ironveil:mpback` (this tab only) carries that over, for three minutes. */
   let backT = 0;
   function reopen(map, o) { if (MP.leaving) return; MP.leaving = true; err(T('Loading the map...')); note('Loading the map...'); try { sessionStorage.setItem('ironveil:mpback', JSON.stringify(Object.assign({ t: Date.now() }, o))); } catch (e) {}
-    const u = new URL(location.href); u.searchParams.set('map', map); u.hash = 'mo-' + o.c; location.replace(u.toString()); }
+    const u = new URL(location.href); u.searchParams.set('map', map); u.hash = ONLINE ? 'mo-' + o.c : ''; location.replace(u.toString()); }
   function changeMap() { if (!Net.host() || going() || Net.pub || MP.leaving) return; Net.upd({ mp: tag(other) }); note('Loading the map...'); setTimeout(() => { if (Net.refs) reopen(other, { c: Net.code, j: Net.j, tm: me.tm }); }, 1000); }      // (a second, so the others have read it before his entry goes)
   function comeBack() { let r = null; try { r = JSON.parse(sessionStorage.getItem('ironveil:mpback')); sessionStorage.removeItem('ironveil:mpback'); } catch (e) {} if (!r || Date.now() - r.t > 180000 || !/^[a-z0-9]{1,8}$/.test(r.c)) return; $('mp-code').value = r.c; backT = performance.now() + 12000;
     ['pointerdown', 'keydown'].forEach((k) => addEventListener(k, () => MO.audio.init(), { once: true, capture: true })); join(false, r); }      // (nobody has clicked on this page yet, so the browser holds the sound back until they do)
@@ -714,12 +741,12 @@
   const quick = async () => { await Net.init(); let best = '', bn = -1; const n = await Promise.all([1, 2, 3, 4].map((i) => Net.count('pub-' + i))); n.forEach((c, i) => { if (c < TV.perTeam * 2 && c > bn) { bn = c; best = 'pub-' + (i + 1); } }); if (!best) throw new Error('Every room is full. Try again in a minute.'); await Net.join(best, true); };
   async function join(q, res) {
     if (MP.busy) return; q = q === true; const bad = private_($('mp-name').value); if (bad) { err(T(bad === 'phone' ? 'That looks like a phone number. To keep you safe, pick a nickname with fewer than 7 digits.' : 'That looks like an e-mail or web address. To keep you safe, pick a nickname instead.')); $('mp-name').focus(); return; }
-    const nm = cleanName($('mp-name').value) || me.name, typed = String($('mp-code').value || '').toLowerCase().replace(/^mo-/, '').replace(/[^a-z0-9]/g, '').slice(0, 8); let code = typed;
-    me.name = nm; store('name', nm); MP.busy = true; err(T('Connecting...')); $('mp-go').disabled = $('mp-quick').disabled = true;
+    const nm = cleanName($('mp-name').value) || me.name, typed = String($('mp-code').value || '').toLowerCase().replace(/^mo-/, '').replace(/[^a-z0-9]/g, '').slice(0, 8); let code = typed || (ONLINE ? '' : 'solo');
+    me.name = nm; store('name', nm); MP.busy = true; if (ONLINE) err(T('Connecting...')); $('mp-go').disabled = $('mp-quick').disabled = true;
     try { MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click'); } catch (e) {}
-    try { if (q) await quick(); else { await Net.init(); if (!typed) for (let i = 0; i < 6; i++) { code = String(Math.floor(1000 + Math.random() * 9000)); if (!await Net.count(code)) break; }      // (a new room: one with nobody in it)
+    try { if (q) await quick(); else { await Net.init(); if (!code) for (let i = 0; i < 6; i++) { code = String(Math.floor(1000 + Math.random() * 9000)); if (!await Net.count(code)) break; }      // (a new room: one with nobody in it)
         if (!await Net.join(code, false, res && res.c === code ? res : null)) { MP.busy = false; return; } }
-      actT = performance.now(); MP.state = 'lobby'; MP.lk = ''; err(''); aloneNote = typed && !q && !res && !!Net.alone; note(aloneNote ? T('Nobody is in room {c} yet. If a friend gave you this code, check it with them.', { c: code }) : ''); lobby(); if (q) setTimeout(() => { if (MP.state === 'lobby' && Net.pub && going()) enter(); }, 600); }
+      actT = performance.now(); MP.state = 'lobby'; MP.lk = ''; err(''); aloneNote = ONLINE && typed && !q && !res && !!Net.alone; note(aloneNote ? T('Nobody is in room {c} yet. If a friend gave you this code, check it with them.', { c: code }) : ''); lobby(); if (q) setTimeout(() => { if (MP.state === 'lobby' && Net.pub && going()) enter(); }, 600); }
     catch (e) { Net.leave(); err(T(e && e.message || String(e))); }
     MP.busy = false; $('mp-go').disabled = $('mp-quick').disabled = false;
   }
@@ -732,7 +759,7 @@
 @media (min-width:1000px){#mp-lobby:has(#mp-join:not([hidden])){justify-content:flex-start;padding-left:clamp(28px,6vw,110px);background:linear-gradient(90deg,rgba(5,7,9,.72),rgba(5,7,9,.3) 55%,rgba(5,7,9,.05))}#mp-lobby:has(#mp-join:not([hidden])) .card{width:560px}}
 .mp-in{font:inherit;font-family:var(--f-ui);font-size:16px;letter-spacing:.08em;color:var(--ink);background:rgba(232,227,214,.07);border:1px solid var(--line);padding:8px 10px;width:min(240px,52vw);text-transform:none}
 .mp-in::placeholder{color:rgba(232,227,214,.35)}
-#mp-err{min-height:1.4em;color:var(--brass-hot);margin:12px 0 0}
+#mp-err{min-height:1.4em;color:var(--brass-hot);margin:12px 0 0}#mp-err.off:empty{display:none}
 .mp-code{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 12px;font-family:var(--f-ui);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .mp-code b{font-family:var(--f-num);font-weight:600;font-size:34px;line-height:1;letter-spacing:.12em;color:var(--brass-hot)}
 .mp-code .btn,.mp-size .btn{min-height:34px;padding:0 14px;font-size:12px}
@@ -771,7 +798,7 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
 #mp-pl{display:none;position:absolute;left:calc(var(--gl) + 2px);top:calc(var(--gt) + 92px);gap:6px}#mp-pl.on{display:flex}body.mp.touch #mp-pl{left:calc(var(--gl) + 98px);top:calc(var(--gt) + 130px)}@media (min-width:600px) and (min-height:461px){body.mp.touch #mp-pl{left:calc(var(--gl) + 126px)}}@media (max-height:460px){body.mp.touch #mp-pl{top:calc(var(--gt) + 96px)}}#mp-pl span{position:relative;width:26px;height:26px;border:1.5px solid rgba(207,199,178,.7);background:rgba(9,11,13,.6);overflow:hidden;text-align:center}#mp-pl span.f{border-color:#8cc8ff}#mp-pl span.e{border-color:#ff9d86}#mp-pl span.in{box-shadow:0 0 0 2px var(--brass)}#mp-pl i{position:absolute;left:0;right:0;bottom:0}#mp-pl i.f{background:#2f6fb4}#mp-pl i.e{background:#b5432c}#mp-pl b{position:relative;font-family:var(--f-ui);font-weight:600;font-size:15px;line-height:23px;color:#fff;text-shadow:0 1px 2px #000}
 .h-mark.f{color:#8cc8ff}.h-mark.f i{border-color:#8cc8ff;background:#2f6fb4}.h-mark.e{color:#ff9d86}.h-mark.e i{border-color:#ff9d86;background:#b5432c}
 #mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
-#mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
+#mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-code[hidden],#mp-join .row[hidden]{display:none!important}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
 body:has(#mp-board.on) #intro,body:not(.touch):has(#mp-board.on) #h-hint{opacity:0}body.touch:has(#mp-board.on) #touch .tb:not(#t-board):not(#t-pause){opacity:.15}body.touch:has(#mp-board.on) #t-board{border-color:var(--brass);color:var(--brass)}      /* (the button that shuts the table again stays in sight) */
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}#mp-lobby .card>h2:has(~ #mp-room:not([hidden]))+p,#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
@@ -811,18 +838,18 @@ body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-co
     document.head.appendChild(css); document.body.classList.add('mp'); document.body.classList.toggle('mp-day', MAPS[MAP].mood === 'day');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-lobby"><div class="card">
-      <h2>WWII Frontline: Warzone</h2><p>Team Deathmatch or Strongpoints, from one against one to four against four. Play against computer soldiers, with friends, or both. A preview.</p>
+      <h2>WWII Frontline: Warzone</h2><p>Team Deathmatch or Strongpoints, from one against one to four against four. ${ONLINE ? 'Play against computer soldiers, with friends, or both.' : 'You and your squad against computer soldiers.'}</p>
       <div id="mp-join">
         <label class="row"><span>Your name</span><input class="mp-in" id="mp-name" maxlength="14" autocomplete="off" spellcheck="false" data-noi18n></label>
         <div class="mp-quick"><button class="btn go" id="mp-quick">Quick match</button><span>or play with friends:</span></div>
-        <label class="row"><span>Room code</span><input class="mp-in" id="mp-code" maxlength="11" autocomplete="off" spellcheck="false" placeholder="Blank for a new room"></label>
-        <p id="mp-err" aria-live="polite" data-noi18n></p>
-        <div class="t-btns"><button class="btn go" id="mp-go">Enter the room</button><button class="btn" id="mp-set1">Settings</button><button class="btn" id="mp-ctl1">Controls</button><a class="btn" href="/e63334287a3deaa3/">Back</a></div>
+        <label class="row"${ONLINE ? '' : ' hidden'}><span>Room code</span><input class="mp-in" id="mp-code" maxlength="11" autocomplete="off" spellcheck="false" placeholder="Blank for a new room"></label>
+        <p id="mp-err"${ONLINE ? '' : ' class="off"'} aria-live="polite" data-noi18n></p>
+        <div class="t-btns"><button class="btn go" id="mp-go">${ONLINE ? 'Enter the room' : 'Set up a match'}</button><button class="btn" id="mp-set1">Settings</button><button class="btn" id="mp-ctl1">Controls</button><a class="btn" href="/e63334287a3deaa3/">Back</a></div>
         <div id="mp-rc" class="rc" data-noi18n></div>
       </div>
       <div id="mp-room" hidden>
         <p id="mp-note" aria-live="polite" data-noi18n hidden></p>
-        <div class="mp-code"><span id="mp-code-k" data-noi18n></span><b id="mp-code-l" data-noi18n></b><button class="btn" id="mp-copy">Copy invite link</button></div>
+        <div class="mp-code"${ONLINE ? '' : ' hidden'}><span id="mp-code-k" data-noi18n></span><b id="mp-code-l" data-noi18n></b><button class="btn" id="mp-copy">Copy invite link</button></div>
         <div class="mp-size mp-moder"><span id="mp-mode-l" data-noi18n></span><button class="btn" id="mp-mode" data-noi18n></button></div><p id="mp-rule" data-noi18n hidden></p>
         <div class="mp-size mp-mapr"><span id="mp-map-l" data-noi18n></span><button class="btn" id="mp-map" data-noi18n></button></div>
         <div class="mp-size mp-bots" id="mp-bots"><span id="mp-bt-l" data-noi18n></span><button class="btn" id="mp-bt0" data-noi18n></button><button class="btn" id="mp-bt1" data-noi18n></button><button class="btn" id="mp-bt2" data-noi18n></button><button class="btn" id="mp-bt3" data-noi18n></button></div>
@@ -834,13 +861,14 @@ body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-co
       </div></div></div>`), $('boot'));
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-over"><div class="card">
       <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div><div id="mp-rc2" class="rc" data-noi18n hidden></div><p id="mp-tip" data-noi18n hidden></p>
-      <div class="t-btns"><button class="btn go" id="mp-again" hidden>Play again</button><button class="btn" id="mp-back">Back to the room</button></div></div></div>`), $('boot'));
+      <div class="t-btns"><button class="btn go" id="mp-again" hidden>Play again</button><button class="btn" id="mp-back">${ONLINE ? 'Back to the room' : 'Change the match'}</button></div></div></div>`), $('boot'));
     const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><em id="mp-dh"></em><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-how" role="status"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
     const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); addEventListener('pointerdown', (e) => { if (!MO.touch || MP.state !== 'match' || MP.menu) return; const r = $('mp-score').getBoundingClientRect(), p = 10; if (e.clientX < r.left - p || e.clientX > r.right + p || e.clientY < r.top - p || e.clientY > r.bottom + p) return; e.stopPropagation(); flip(); }, true);      // (the touch layer lies over the score, so the tap is caught before it; a second tap puts the table away)
     { const b = $('t-board'); if (b) b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (MP.state === 'match' && !MP.menu) flip(); }); }
     $('mp-safe').textContent = T('Protected'); $('mp-name').value = me.name;
     document.querySelector('.mp-quick').hidden = !QUICK_MATCH;
-    const m = /^#mo-([a-z0-9]{3,8})$/i.exec(location.hash); if (m) { $('mp-code').value = m[1].toLowerCase(); $('mp-go').textContent = 'Join the room'; document.querySelector('.mp-quick').hidden = true; }      // (a friend sent this link: his room, not a stranger's)
+    const m = /^#mo-([a-z0-9]{3,8})$/i.exec(location.hash); if (m && !ONLINE) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} err(T('Playing with friends is not open yet. You can play against computer soldiers now.')); MP.noInvite = true; }
+    if (m && ONLINE) { $('mp-code').value = m[1].toLowerCase(); $('mp-go').textContent = 'Join the room'; document.querySelector('.mp-quick').hidden = true; }      // (a friend sent this link: his room, not a stranger's)
     const on = (id, fn) => $(id).addEventListener('click', fn), click = () => { if (MO.audio.ready) MO.audio.play('ui_click'); };
     on('mp-go', join); on('mp-quick', () => join(true)); $('mp-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); }); $('mp-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
     ['mp-set1', 'mp-set2'].forEach((id) => on(id, () => $('b-settings').click())); ['mp-ctl1', 'mp-ctl2'].forEach((id) => on(id, () => $('b-controls').click()));
@@ -850,7 +878,7 @@ body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-co
     on('mp-swap', () => { click(); me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); MP.lk = ''; lobby(); });
     $('mp-map').textContent = T('Change to: {m}', { m: T(MAPS[other].name) }); on('mp-map', () => { click(); changeMap(); });
     on('mp-mode', () => { if (!Net.host() || going() || Net.pub) return; click(); mode = mode ? '' : 'hold'; store('mode', mode || 'tdm'); MP.lk = ''; lobby(); });
-    BT.forEach((id, i) => on(id, () => { if (!Net.host() || going()) return; click(); botsOn = i > 0; if (i && oneSide(present())) { botLv = i - 1; store('botlv', String(botLv)); } store('bots', botsOn ? '1' : '0'); MP.lk = ''; lobby(); }));
+    BT.forEach((id, i) => on(id, () => { if (!Net.host() || going()) return; click(); botsOn = i > 0; if (i && oneSide(present())) { botLv = i - 1; store('botlv', String(botLv)); } if (ONLINE) store('bots', botsOn ? '1' : '0'); MP.lk = ''; lobby(); }));
     on('mp-even', () => { click(); evenOn = !evenOn; MP.lk = ''; lobby(); });
     on('mp-copy', () => { const b = $('mp-copy'), done = (ok) => { b.textContent = T(ok ? 'Copied' : 'Copy failed'); setTimeout(() => { b.textContent = T('Copy invite link'); }, 1600); };
       try { navigator.clipboard.writeText(link()).then(() => done(true), () => done(false)); } catch (e) { done(false); } });
@@ -862,7 +890,7 @@ body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-co
     if (window.BackRoomLang && BackRoomLang.apply) { BackRoomLang.apply($('mp-lobby')); BackRoomLang.apply($('mp-over')); }
   }
   /* the language was changed: what this file wrote itself is written again */
-  MP.relang = () => { MP.lk = ''; $('mp-safe').textContent = T('Protected'); $('mp-map').textContent = T('Change to: {m}', { m: T(MAPS[other].name) }); if (lkB) lkB.forEach((b) => { b.textContent = T('Locker'); }); if (MP.state !== 'match') lobby(); };
+  MP.relang = () => { MP.lk = ''; if (MP.noInvite && $('mp-err').textContent) err(T('Playing with friends is not open yet. You can play against computer soldiers now.')); $('mp-safe').textContent = T('Protected'); $('mp-map').textContent = T('Change to: {m}', { m: T(MAPS[other].name) }); if (lkB) lkB.forEach((b) => { b.textContent = T('Locker'); }); if (MP.state !== 'match') lobby(); };
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests

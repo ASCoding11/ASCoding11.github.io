@@ -45,6 +45,7 @@ const DB = require('./fakedb.js')(), ONLINE = HOME.replace(/ironveil.*/, 'warzon
     check(!r.bad.length, w + 'x' + h + ': nothing printed through anything else (' + r.tried + ' tried, ' + r.men + ' men)', r.bad); }
   // Warzone: a letter over the name of a man of yours
   { const q = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); q.setDefaultTimeout(300000); q.on('pageerror', (e) => errs.push(e.message)); await DB.attach(q); await q.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await q.addInitScript(require('./online.js'));
     await q.addInitScript((db) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0, hints: false }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: 'ua' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, DB.script);
     await q.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await q.goto(ONLINE); await q.waitForFunction(() => window.__ready); await q.evaluate(() => { MO.R.render = () => {}; MO.mp._.TV.afk = 1e9; });

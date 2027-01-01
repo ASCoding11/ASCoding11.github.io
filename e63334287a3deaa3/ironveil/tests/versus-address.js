@@ -1,5 +1,6 @@
-/* WWII Frontline: Warzone by its address, for somebody who is no admin (no preview flag anywhere): ascoding11.com/warzone leads to the lobby, a room's code
-   lets a second player in, an invite's code comes along, nothing is counted, and WWII: Frontline itself stays shut. On a stand-in database (fakedb.js).
+/* WWII Frontline: Warzone by its address, for a plain visitor (no preview flag anywhere): ascoding11.com/warzone leads to the lobby, a room's code
+   lets a second player in, an invite's code comes along, play is counted under Warzone's own name, and WWII: Frontline opens too. Online play is switched on here
+   (online.js); versus-solo.js is what a visitor gets while it is off. On a stand-in database (fakedb.js).
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-address.js      (SHOTS=<folder> also takes pictures) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765', DB = require('./fakedb.js')();
@@ -8,7 +9,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] }), errs = [], counted = [];
   const open = async (uid, path, size, touch) => {
     const p = await (await browser.newContext({ viewport: size, hasTouch: !!touch, isMobile: !!touch })).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); p.on('request', (r) => { if (/\/stats\.js|\/analytics\//.test(r.url())) counted.push(r.url()); }); await DB.attach(p);
-    await p.addInitScript(([uid, db]) => { localStorage.setItem('ironveil:terms', '1'); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} }));
+    await p.addInitScript(require('./online.js')); await p.addInitScript(([uid, db]) => { localStorage.setItem('ironveil:terms', '1'); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} }));
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script]);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await p.goto(BASE + path); return p; };
@@ -27,7 +28,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   await Promise.all([a.context().close(), b.context().close()]);
   const c = await open('uc', '/warzone/?map=hamlet#mo-' + code, { width: 1280, height: 720 }); await ready(c);
   check(await c.evaluate((k) => document.getElementById('mp-code').value === k && /map=hamlet/.test(location.search), code), 'a room code and a map in the address come along'); await c.context().close();
-  check(!counted.length, 'nothing is counted while it is a preview', counted);
-  const d = await open('ud', '/e63334287a3deaa3/ironveil/', { width: 1280, height: 720 }); check(await d.evaluate(() => window.IV_LOCKED === true && getComputedStyle(document.getElementById('locked')).display === 'flex' && !document.getElementById('app')), 'WWII: Frontline itself still says "Not available yet"');
+  check(counted.some((u) => /stats\.js/.test(u)), 'play is counted, now that it is open', counted);
+  const d = await open('ud', '/e63334287a3deaa3/ironveil/', { width: 1280, height: 720 }); await ready(d); check(await d.evaluate(() => !window.IV_LOCKED && !window.IV_MP && !!document.getElementById('app')), 'WWII: Frontline itself opens too, as the campaign'); await d.context().close();
   check(!errs.length, 'no errors', errs); await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
 })();

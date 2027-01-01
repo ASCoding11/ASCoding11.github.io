@@ -67,6 +67,7 @@ async function match([idle, back, seed]) {
 }
 const open = async (browser, o) => {
   const p = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e.stack || e).slice(0, 300)));
+  await p.addInitScript(require('./online.js'));
   await p.addInitScript(clock); if (o.seed != null) await p.addInitScript(() => { let a = 1; const first = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; Math.random = () => (window.__rng || first)(); window.__V.fixed = true; });      // (before the page's scripts: some keep Math.random for themselves)
   await p.addInitScript(([db, o]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '1'); localStorage.setItem('ironveil:mpbotlv', String(o.lv)); localStorage.setItem('ironveil:mpsize', String(o.size)); localStorage.setItem('ironveil:mpmode', o.mode || 'tdm'); localStorage.setItem('ironveil:mprecord', '{"v":1,"m":9,"p":900}');
     localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: { hold: 1 }, seen: {} }));
