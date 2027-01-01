@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.263', title: 'Greenroom', kind: 'game',
+     games: ['Greenroom:surf'], img: 'm/thumbs/surf.jpg', tags: ['Greenroom', 'Surfing', 'Tricks', 'Daily'], items: [
+      'A brand-new surfing game: paddle in, stand up and ride each wave to its very end.',
+      'Carve the face, launch airs off the lip, spin, flip and grab your board six different ways.',
+      'Slow down at the right moment and the wave closes over you: that\'s the barrel.',
+      'You always see what the wave does next, so every wipeout is yours to fix.',
+      'Five breaks, 39 goals, and new surfers, suits and boards to unlock by playing.',
+      'Today\'s swell gives everyone the same waves until midnight.',
+      'Open it by typing ascoding11.com/greenroom.']},
     {date: '2027-01-01', version: '2.262', title: 'Powder Flip', kind: 'game',
      games: ['Powder Flip:ski'], img: 'm/thumbs/ski.jpg', tags: ['Powder Flip', 'Skiing', 'Tricks', 'Daily'], items: [
       'Ski down an endless mountain and turn every jump into spins, flips, corks and grabs.',

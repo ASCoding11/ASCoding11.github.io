@@ -2,10 +2,9 @@
 
 `e63334287a3deaa3/surf/` · [All notes](../../README.md)
 
-Greenroom (Back Room; **preview, admin page only**: `window.SURF_PREVIEW` at the top of its `index.html` sends anyone
-without the `surf:preview` flag, which the admin page's "Greenroom (preview)" button sets, back to the Back Room before
-the game loads; localhost always opens it. It has no card, phone row, typed address, Games page, leaderboard, shop or
-What's new entry yet), a single-player surfing game, sister to [Powder Flip](ski.md) (three.js r187, `../autores.js`,
+Greenroom (Back Room, Sports; open to everyone since January 2027, typed address `/greenroom`; it was an admin-page
+preview before that, and `window.SURF_PREVIEW = true` at the top of its `index.html` would send visitors back to the Back
+Room again), a single-player surfing game, sister to [Powder Flip](ski.md) (three.js r187, `../autores.js`,
 `../modelkit.js` for the surfer, `../scenery.js`; everything else, waves, sky, shore, sound and music, is made in code).
 Paddle into a wave, stand up when it says so, ride it to its end, then the next one. One wipeout ends the run. One stick
 and one button: up paddles and later goes faster, down slows you, sideways turns (toward the wave climbs, away drops);
@@ -66,12 +65,12 @@ flips. Keys are rebindable (keybinds.js, id `surf`).
   board. Add goals only at the end and never change an id. Nothing is sold in it.
 - **Today's swell:** the seed is the date on this computer. The best is kept in this browser only: no online ranking.
 - **Saved in this browser:** `greenroom:v1` (bests, runs, goals done, what you wear, hints seen, settings, daily bests; `slow` is
-  how far a slow machine has stepped itself down). A part of a damaged save that isn't what it should be starts again and the rest is
-  kept (`mend` in `game.js`). While `SURF_PREVIEW` is on, Settings has **Unlock everything** (`greenroom:test`): every
+  how far a slow machine has stepped itself down; the page opens again at the lower step only from the title screen with no menu open). A part of a damaged save that isn't what it should be starts again and the rest is
+  kept (`mend` in `game.js`). `../keepsave.js` (`surf: 'greenroom:'`) keeps an old tab from saving over a newer one. Only while
+  `SURF_PREVIEW` is on, Settings has **Unlock everything** (`greenroom:test`): every
   surfer, suit and board, and a start at any place, played on a copy of the save so bests and goals aren't touched. Nothing
-  is sent anywhere: no account, stats, Firebase or ads.
+  is sent anywhere: no account, stats, leaderboard, Firebase or ads. `../gameshop.js` is loaded like in every game with a card, and nothing is for sale.
 - Automated browsers get `window.__sf`, and `?gfx=0|1|2`, `seed`, `kit` and `all` work only there. The site's own test is
   `_tests/games/surf.mjs`.
-- **To open it to everyone:** `SURF_PREVIEW = false`, then the new-game checklist (card, robots line, canonical link, sitemap, typed
-  address, phone row, keepsave, stats, What's new). Not done yet: play on a phone (the touch controls are written but untested), and a
-  listen to the sound by ear.
+- **Not checked yet:** play on a phone (the touch controls are written but untested), Safari on a Mac, a controller, a real graphics
+  card, and the sound by ear.
