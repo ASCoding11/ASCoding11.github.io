@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Curb Club: two minutes, one board, one long combo": "Curb Club: dos minutos, una tabla y un solo combo largo",
+    "Real pushes, pops, grinds and hard falls, on a board that rolls and turns with weight": "Impulsos, saltos, grinds y caídas de verdad, sobre una tabla que rueda y gira con peso",
+    "Four spots to skate: a school yard, a downtown plaza, a warehouse and a park above the bay": "Cuatro lugares para patinar: un patio de escuela, una plaza del centro, un almacén y un parque sobre la bahía",
+    "Two-minute runs with 40 goals, free skate with no clock, and battles against bots": "Rondas de dos minutos con 40 objetivos, patinaje libre sin reloj y batallas contra bots",
+    "Curb Club": "Curb Club",
     "Groundbreaker: a superhero story you fly through": "Groundbreaker: una historia de superhéroes que se vive volando",
     "New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.": "Juego nuevo: una historia de superhéroes en cinco capítulos. Eres Rafa, de 19 años, que llega tarde a todo y de pronto es muy fuerte.",
     "Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.": "Vuela hacia donde miras, cae en picada desde el cielo, lanza autos y mira cómo los edificios se rompen donde los golpeas.",
