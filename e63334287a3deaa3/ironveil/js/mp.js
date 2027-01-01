@@ -593,7 +593,7 @@
     MO.audio.play(mine >= theirs ? 'mission_done' : 'mission_fail', { vol: 0.9 }); MO.audio.setIntensity(0); UI.show(''); show('mp-over');
   }
   /* out of the match (the menu's Quit, or after the scores): main.js's toTitle clears the rest and shows the lobby */
-  MP.leaveMatch = () => { if (MP.hold) MP.hold.hide(); if (MP.bots) MP.bots.clear(); stopPrac(); clearPups(); $('intro').classList.remove('on'); MP.menu = false; respawnT = 0; protectT = 0; MO.player.god = false; $('mp-dead').classList.remove('on'); $('mp-board').classList.remove('on'); if (Net.refs) { MP.state = 'lobby'; Net.upd({ rid: '', s: null, e: null }); Net.evs = []; } else MP.state = 'join'; };
+  MP.leaveMatch = () => { if (MP.hold) MP.hold.hide(); if (MP.bots) MP.bots.clear(); stopPrac(); clearPups(); $('intro').classList.remove('on'); MP.menu = false; respawnT = 0; protectT = 0; MO.player.god = false; $('mp-dead').classList.remove('on'); $('mp-board').classList.remove('on'); if (Net.refs) { MP.state = 'lobby'; Net.upd({ rid: '', s: null, e: null }); Net.evs = []; if (!ONLINE && round && round.st === 'play') { const r = Net.refs.rounds[round.md]; round = null; r.remove(); } } else MP.state = 'join'; };      // (offline nobody else is in the match, so quitting it ends it)
 
   MP.update = (dt) => {
     if (!steel && MAPS[MAP].mood === 'day') dayGun();
