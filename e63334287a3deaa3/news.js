@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.261.1', title: 'Name filter update', kind: 'fix',
+     items: [
+      'Names and gift notes go through an updated name filter that understands Spanish as well as English and hides phone numbers.']},
     {date: '2027-01-01', version: '2.261', title: 'Swaphop: every jump swaps the blocks', kind: 'game',
      games: ['Swaphop'], img: 'm/thumbs/swaphop.jpg', tags: ['Swaphop'], items: [
       'New game: a blocky obby where orange and blue blocks take turns being solid, and every jump flips them.',
