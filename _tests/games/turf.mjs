@@ -1,4 +1,4 @@
-// Patch Attack (a preview, open on this machine)
+// Patch Attack
 const D = { right: ['ArrowRight', 60, 0], down: ['ArrowDown', 0, 60], left: ['ArrowLeft', -60, 0], up: ['ArrowUp', 0, -60] };
 const go = async (t, d, ms) => { if (!t.touch) return t.key(D[d][0], ms); await t.finger('touchStart', [[195, 420]]); await t.finger('touchMove', [[195 + D[d][1], 420 + D[d][2]]]); await t.run(ms); await t.finger('touchEnd'); }, path = async (t, ...a) => { for (const [d, ms] of a) await go(t, d, ms); };
 // an arena with nobody in the way: you start in the middle, everyone else stands still at the edge (at: where the first one stands)

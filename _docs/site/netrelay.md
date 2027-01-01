@@ -68,8 +68,8 @@ on-disconnect writes: the player's entry is gone. `netrelay.js` then does this b
 
 **Who went quiet, them or me?** A page without a signal hears nobody, so everybody looks gone to it, and it would take the round over by itself. Games that
 pick a host in the browser call `NetRelay.keepUp(Net)` on every join and judge the others by `Net.asOf()` instead of the clock (`Net.ok`, `Net.heard(t)`; the
-comment above `keepUp` says how). Spire, Turbo Trail, Tumble Trials, Tower Defense, Escapade, Slipstream and Slither Snake use it. They also work
-without it, with an older copy of `netrelay.js`.
+comment above `keepUp` says how). Spire, Turbo Trail, Tumble Trials, Tower Defense, Escapade, Slipstream, Slither Snake and
+Patch Attack use it. They also work without it, with an older copy of `netrelay.js`.
 
 **The spare Firebase connection (December 2026).** A game on the relay still has Firebase's own database object, and `stats.js` and
 `elo.js` save and read through it. Firebase allows a limited number of connections at once for the whole site, so `restful()` closes

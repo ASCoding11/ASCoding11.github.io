@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While TURF_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'turf:preview' = '1', set by the "Patch Attack (preview)" button on the admin
-   page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
-   Set it to false to open the game to everyone, then put its card and the rest back (../new-games-launch.md has the
-   steps). Page-only gating like Hunger Trials': it is not security. */
-window.TURF_PREVIEW = true;
+/* PREVIEW GATE, off: the game is open to everyone. While TURF_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'turf:preview' = '1'), or on localhost (development and tests). Anyone else
+   is sent to the Back Room before any game script loads. Page-only gating like Hunger Trials': it is not security. */
+window.TURF_PREVIEW = false;
 (function () {
   if (!window.TURF_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -25,7 +23,8 @@ window.TURF_PREVIEW = true;
 <script src="es.js"></script> <!-- Patch Attack's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Patch Attack</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/turf/">
 <meta name="description" content="Patch Attack: leave your patch, draw a loop and get home to claim everything inside. Snip the others' ribbons before they snip yours. Free to play in your browser, alone or with friends.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1491,9 +1490,9 @@ let landCol=new Uint8Array(64);
 const colOf=l=>V.mode==='team'?TEAM[l]:landCol[l];
 const pct=n=>V?n/V.total*100:0;
 const fmt=p=>(p>=99.5?'100':p<10?p.toFixed(1):p.toFixed(p<99.5&&p>=99?1:0))+'%';
-function cleanName(n){return String(n||'').replace(/[^\p{L}\p{N} \-.'!?]/gu,'').replace(/\s+/g,' ').trim().slice(0,14)}
-function safeName(n){n=cleanName(n);return window.BackRoomNameFilter&&BackRoomNameFilter.mask?BackRoomNameFilter.mask(n):n}
-let myName=cleanName(store.get('name',''));
+function cleanName(n){return String(n||'').replace(/[^\p{L}\p{N} \-.'!?*]/gu,'').replace(/\s+/g,' ').trim().slice(0,14)}
+function safeName(n){n=cleanName(n);return window.NameFilter?NameFilter.clean(n).slice(0,14):n}   // /namefilter.js, for every name that is shown or sent
+let myName=safeName(store.get('name',''));
 
 function view(b){                          // what the screen keeps about one creature
   const l=decLook(b.look);
@@ -1558,7 +1557,7 @@ function onEvent(e){
         run.claimed+=e.cells.length;ST.cells+=e.cells.length;if(p>run.big)run.big=p;if(p>ST.big){if(ST.big>1&&p>=2)cheer(LT('Your biggest loop yet!'),'big');ST.big=p}
         sfx('claim',p);punch(.12+p*.05);b.sq=.45;b.glad=clock;shake(p>4?.35:p>1.5?.18:0);
         if(p>=1.2)threads(e.cells,p);popMine(p);
-        if(p>=.15)if(mine)hush=clock+1.5;floats.push({x:e.x,y:e.y-64,s:'+'+fmt(p),t:0,b:clamp(p/6,0,1)});
+        if(p>=.15)if(mine)hush=clock+1.5;if(p>=.05)floats.push({x:e.x,y:e.y-64,s:'+'+fmt(p),t:0,b:clamp(p/6,0,1)});
         if(pct(e.cut)>=1)toast(LT('Cut off {p} more!',{p:fmt(pct(e.cut))}));
         if(p>3)run.marks.push({t:run.t,k:'big',p});
         tipDone(1);
@@ -1997,10 +1996,12 @@ const SEND=80,FILL=10,MAXP=8,SEND_PTS=12;
 const MAXMSG=2900;                         // characters in one update; the relay's limit is 4,096 bytes with its own wrapping
 const linesOf=t=>{const o=[''];for(const l of t.split(';')){const a=o[o.length-1];if(a&&a.length+l.length>MAXMSG-200)o.push(l);else o[o.length-1]=a?a+';'+l:l}return o};
 const NEXT=12;                             // seconds between rounds online
-const cleanRoom=s=>String(s||'').toLowerCase().replace(/^pa-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17);
+const cleanRoom=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/^(pa-|pub-)+/,'').slice(0,17);   // arenas are joined with Quick match, never by a typed code
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,pub:false,ref:null,j:0,host:false,hostId:null,others:new Map(),L:null,path:[],sendT:0,
   now(){return Date.now()+this.offset},
+  // Tells a page that lost its own signal from others who left: NetRelay.keepUp (netrelay.js) fills these in on every join.
+  ok:Infinity,heard(){},asOf(){return this.now()},
   async init(){
     if(this.ready)return;
     if(!window.firebase||!firebase.database){await loadScript(FIREBASE_SDK+'firebase-app-compat.js');await loadScript(FIREBASE_SDK+'firebase-auth-compat.js');await loadScript(FIREBASE_SDK+'firebase-database-compat.js')}
@@ -2016,7 +2017,7 @@ const Net={
   async join(room,pub){
     await this.init();const n=await withTimeout(this.count(room),10000,NET_BLOCKED);if(n>=MAXP)throw new Error('That room is full. Try another code.');
     this.room=room;this.pub=pub;this.others.clear();this.host=false;this.hostId=null;this.H=null;this.L=null;this.path=[];this.sp=0;this.rq=0;this.seq=-1;this.rid=0;this.pred=null;this.sent={};this.fullT=0;this.elT=this.now()+(n?900:200);this.sendT=0;this.last=0;this.simT=0;this.hold=null;
-    this.ref=this.db.ref('rooms/'+room+'/players/'+this.uid);this.all=this.db.ref('rooms/'+room+'/players');this.j=Math.round(this.now());
+    this.ref=this.db.ref('rooms/'+room+'/players/'+this.uid);this.all=this.db.ref('rooms/'+room+'/players');this.j=Math.round(this.now());if(window.NetRelay&&NetRelay.keepUp)NetRelay.keepUp(this);
     this.cfg={m:pub?'endless':setup.mode,h:pub?'round':setup.shape,f:1};
     // An arena to look at until the runner's first map arrives.
     S=P.newMatch({shape:this.cfg.h,mode:this.cfg.m,seed:1});V=mkView(S);S=null;me=null;run=null;over=null;online=true;state='join';mode='online';resetFx();cam.x=cam.y=0;
@@ -2027,7 +2028,7 @@ const Net={
   base(){const l=this.L;return{n:myName||'Guest',c:COLS[look.col].c,x:l?Math.round(l.x):0,z:l?Math.round(l.y):0,h:l?Math.round(l.h*100)/100:0,ts:Math.round(this.now()),j:this.j,g:PACE,lk:encLook(look),sp:this.sp,rq:this.rq,p:this.packPath()}},
   packPath(){const a=this.path.slice(-SEND_PTS);if(!a.length)return'';let t=a[0][0],o=[t.toString(36)];for(const q of a){o.push((q[0]-t).toString(36),Math.round(q[1]*4).toString(36),Math.round(q[2]*4).toString(36),Math.round((wrap(q[3])+Math.PI)*100).toString(36));t=q[0]}return o.join(',')},
   readPath(s){const f=String(s||'').split(',');if(f.length<5)return[];let t=parseInt(f[0],36);const o=[];for(let i=1;i+3<f.length&&o.length<40;i+=4){t+=parseInt(f[i],36);const x=parseInt(f[i+1],36)/4,y=parseInt(f[i+2],36)/4,h=parseInt(f[i+3],36)/100-Math.PI;if(![t,x,y,h].every(isFinite)||Math.abs(x)>1500||Math.abs(y)>1500)break;o.push([t,x,y,h])}return o},
-  humans(){const t=this.now();let n=1;for(const o of this.others.values())if(t-o.ts<9000)n++;return n},
+  humans(){const t=this.asOf();let n=1;for(const o of this.others.values())if(t-o.ts<9000)n++;return n},
 
   // ---------- hearing from others ----------
   node(uid,v){
@@ -2039,8 +2040,9 @@ const Net={
     o.ts=v.ts;o.j=+v.j||v.ts;o.name=safeName(v.n)||'Guest';o.look=encLook(decLook(v.lk));o.sp=+v.sp|0;o.rq=+v.rq|0;o.g=+v.g|0;o.v=v.s?v:null;
     if(uid===this.hostId&&!this.host&&v.s)this.fromHost(v);
   },
+  // Whoever has been quiet for 3.5 s can't run the match (or be handed it back). Somebody who has only just joined waits longer before deciding that.
   elect(){
-    if(!online)return;const t=this.now();let b=this.uid,bj=this.j;for(const [k,o] of this.others){if(t-o.ts>(o.uid===this.hostId?3500:9000))continue;if(o.j<bj||(o.j===bj&&k<b)){b=k;bj=o.j}}
+    if(!online)return;const t=this.asOf();let b=this.uid,bj=this.j;for(const [k,o] of this.others){if(t-o.ts>(this.hostId?3500:9000))continue;if(o.j<bj||(o.j===bj&&k<b)){b=k;bj=o.j}}
     if(b===this.hostId)return;const was=this.hostId;this.hostId=b;
     if(b===this.uid)this.takeOver(was);
     else{if(this.host)this.dropHost();this.fresh=true;const o=this.others.get(b);if(o&&o.v)this.fromHost(o.v)}
@@ -2074,7 +2076,7 @@ const Net={
   roster(s){
     const ids=new Set();
     for(const r of s.b){const [id,slot,land,name,lk,bot]=r;if(typeof id!=='string'||!(land>0&&land<64))continue;ids.add(id);let b=V.bodies.get(id);
-      if(!b){b=addView({id,slot:+slot,land:+land,name:bot?String(name).slice(0,14):safeName(name)||'Guest',look:lk,bot:!!bot,x:0,y:0,h:0,alive:false,out:false,tr:[]});b.born=-99;b.snaps=[];b.lag=NetSmooth.lag();b.hist=[];b.sp=-1;b.t0=0;
+      if(!b){b=addView({id,slot:+slot,land:+land,name:safeName(name)||'Guest',look:lk,bot:!!bot,x:0,y:0,h:0,alive:false,out:false,tr:[]});b.born=-99;b.snaps=[];b.lag=NetSmooth.lag();b.hist=[];b.sp=-1;b.t0=0;
         if(id===this.uid){me=b;b.lag=null}dirtyAll();miniDirty=true}
       else if(b.lk!==lk){const l=decLook(lk);b.cr=l.cr;b.rb=l.rb;if(V.mode!=='team'&&landCol[b.land]!==l.col){landCol[b.land]=l.col;dirtyAll()}}
       b.lk=lk}
@@ -2170,13 +2172,15 @@ const Net={
     onEvent({k:'claim',id:me.id,land:me.land,cells:r.cells,drop:r.drop,took:r.took,cut:r.cut,x:this.L.x,y:this.L.y});
   },
   send(){
+    // Cut off for so long that somebody else runs the match now: come back as the newest here, so it stays that way.
+    if(this.others.size&&this.now()-this.ok>3500&&this.j<=this.ok){this.j=Math.round(this.now());this.elect()}
     const u=this.base(),now=u.ts;if(document.hidden&&!this.host&&this.last&&now-this.last<900)return;this.last=now;
     // Only what has changed; everything again every 3 s, in case the server dropped our node while the Wi-Fi was away.
     if(now>this.fullT)this.fullT=now+3000;else for(const k in u)if(k!=='ts'&&k!=='p'&&this.sent[k]===u[k])delete u[k];
     Object.assign(this.sent,u);const L=[u];if(this.host&&this.H){const H=this.H,at=k=>k==='s'?0:k[1]==='/'?1:k[0]==='m'?k==='m'?3:2:k==='b'?4:5;
       L.push(Object.fromEntries(Object.entries(H.out).sort((p,q)=>at(p[0])-at(q[0]))));H.out={}}   // the round, its events, the map, then where everyone is
     // The relay hangs up on anyone who sends more than 4 KB at once, so a big update goes as several, in order.
-    let o={},n=0;const go=()=>{if(n){this.ref.update(o).catch(()=>this.resend());o={};n=0}};
+    let o={},n=0;const go=()=>{if(n){this.ref.update(o).then(()=>this.heard(now)).catch(()=>this.resend());o={};n=0}};
     for(const q of L)for(const k in q)for(const v of k==='t'&&q[k]?linesOf(q[k]):[q[k]]){const z=k.length+8+(JSON.stringify(v===undefined?null:v)||'').length;if(n&&(n+z>MAXMSG||k in o))go();o[k]=v===undefined?null:v;n+=z}
     go();
   },
@@ -2209,8 +2213,8 @@ const Net={
   },
   // Bodies follow who is really here: people in and out, bots making up the numbers.
   people(){
-    const H=this.H,S1=H.S,now=this.now(),want=new Map([[this.uid,{name:myName||'Guest',look:encLook(look)}]]);
-    for(const [k,o] of this.others)if(now-o.ts<9000&&want.size<MAXP)want.set(k,o);
+    const H=this.H,S1=H.S,seen=this.asOf(),want=new Map([[this.uid,{name:myName||'Guest',look:encLook(look)}]]);
+    for(const [k,o] of this.others)if(seen-o.ts<9000&&want.size<MAXP)want.set(k,o);
     // One pace for the whole room: the fastest one everybody's page knows (an older page says nothing, which is 0).
     S1.pace=V.pace=Math.min(PACE,...[...want].map(([k,o])=>k===this.uid?PACE:o.g|0));
     for(const b of S1.bodies.slice())if(!b.bot&&!want.has(b.id))P.removeBody(S1,b.id);
@@ -2219,7 +2223,7 @@ const Net={
     for(const [k,o] of want)if(!P.bodyOf(S1,k)){
       let team;if(S1.mode==='team'){const n=[0,0,0];for(const b of S1.bodies)if(!b.bot)n[b.land]++;team=n[1]<=n[2]?1:2;if(S1.bodies.filter(b=>b.land===team).length>=4)room(team)}else if(S1.bodies.length>=FILL)room();
       const b=P.addBody(S1,{id:k,name:o.name,look:fix(o.look),team,driven:true});b.auto=S1.mode!=='endless';P.spawn(S1,b)}
-    const bots=S1.bodies.filter(b=>b.bot),fill=this.cfg.f?Math.max(0,FILL-want.size):0;
+    const bots=S1.bodies.filter(b=>b.bot),fill=this.cfg.f?Math.max(0,(S1.mode==='team'?8:FILL)-want.size):0;
     if(bots.length<fill){const id='b'+Math.floor(Math.random()*1e6).toString(36),b=P.addBody(S1,{id,bot:true,name:botNameFor(S1),look:fix(botLook(S1.bodies.filter(b=>!b.bot).map(b=>decLook(b.look).cr)))});P.spawn(S1,b);if(bots.length+1<fill)this.people()}
     else if(bots.length>fill)room();
   },

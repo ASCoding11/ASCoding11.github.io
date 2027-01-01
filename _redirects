@@ -131,6 +131,8 @@
 /overdrop/  /go/overdrop  200
 /overland  /go/overland  200
 /overland/  /go/overland  200
+/patch-attack  /go/patch-attack  200
+/patch-attack/  /go/patch-attack  200
 /patchwork-tower  /go/patchwork-tower  200
 /patchwork-tower/  /go/patchwork-tower  200
 /pitchside  /go/pitchside  200
@@ -217,6 +219,8 @@
 /tumble-trials/  /go/tumble-trials  200
 /turbo-trail  /go/turbo-trail  200
 /turbo-trail/  /go/turbo-trail  200
+/turf  /go/turf  200
+/turf/  /go/turf  200
 /unfurl  /go/unfurl  200
 /unfurl/  /go/unfurl  200
 /updraft  /go/updraft  200

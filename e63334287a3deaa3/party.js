@@ -149,6 +149,7 @@
       var b = doc.querySelector('#sizeSeg [data-s="' + Math.min(3, Math.max(1, Math.ceil(n / 2))) + '"]'); if (b) b.click();
     } },
     { k: 'cl', n: 'Slither Snake', d: 'coil', max: 8, nk: 'coil:name' },
+    { k: 'pa', n: 'Patch Attack', d: 'turf', max: 8, nk: 'turf:name' },
     { k: 'sd', n: 'Showdown', d: 'showdown', max: 8, nk: 'sd:name' },
     { k: 'br', n: 'Backrooms 1v1–4v4', d: 'backrooms-1v1', max: 8, nk: 'br1v1-name' },
     { k: 'cf', n: 'Chromaflage', d: 'chromaflage', max: 8, nk: 'chroma-name' },
