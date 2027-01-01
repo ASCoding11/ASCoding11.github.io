@@ -44,6 +44,7 @@
   // ---- sound
   let ac = null, mute = false; try { mute = localStorage.getItem('swaphop:mute') === '1'; } catch (e) {}
   function beep(f, f2, d, type, vol, at) { if (!ac || mute) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + (at || 0); o.type = type || 'square'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f2 || f, t + d); g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0008, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); }
+  const tr = (en, vars) => (window.BackRoomLang ? BackRoomLang.t(en, vars) : en.replace(/\{(\w+)\}/g, (m, k) => vars[k]));   // the words in Spanish (es.js), or as they are
   function setMute(v) { mute = v; try { localStorage.setItem('swaphop:mute', v ? '1' : '0'); } catch (e) {} $('mute').textContent = 'Sound: ' + (v ? 'off' : 'on'); } setMute(mute);
 
   // ---- the runner
@@ -56,10 +57,12 @@
   }
 
   // ---- controls: keys and mouse, or a stick, a jump button and dragging
-  let yaw = 0, pitch = 0.42, playing = false; const key = {}, st = { x: 0, y: 0 }; let tJump = false;
+  let yaw = 0, pitch = 0.42, playing = false, held = false, said = null; const key = {}, st = { x: 0, y: 0 }; let tJump = false;
   const turn = (dx, dy, k) => { yaw -= dx * k; pitch = Math.max(-0.1, Math.min(1.2, pitch + dy * k)); };
-  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat) setMute(!mute); if (!playing) return; key[e.code] = 1; if (e.code === 'KeyR' && !e.repeat) G.spawn(S.pad); if (e.code === 'Escape') pause(); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault(); });
-  addEventListener('keyup', e => { key[e.code] = 0; }); const drop = () => { for (const k in key) key[k] = 0; st.x = st.y = 0; tJump = false; $('stick').firstElementChild.style.transform = ''; }; addEventListener('blur', drop);
+  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat) setMute(!mute); if (e.code === 'Space') { if (!e.repeat) held = playing; if (held) e.preventDefault(); } if (!playing || S.won) return; key[e.code] = 1; if (e.code === 'KeyR' && !e.repeat) G.spawn(S.pad); if (e.code === 'Escape') pause(); if (/^(Space|Arrow)/.test(e.code)) e.preventDefault(); });
+  addEventListener('keyup', e => { key[e.code] = 0; if (e.code === 'Space' && held) { held = false; e.preventDefault(); } });   // (held: a jump still down after the finish must not press the button on the card)
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  const drop = () => { for (const k in key) key[k] = 0; st.x = st.y = 0; tJump = false; $('stick').firstElementChild.style.transform = ''; }; addEventListener('blur', drop);
   document.addEventListener('mousemove', e => { if (playing && document.pointerLockElement) turn(e.movementX, e.movementY, 0.0024); }); document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && playing && !touch && !S.won) pause(); });
   $('gl').addEventListener('click', lock); function lock() { if (touch || !playing) return; try { const p = $('gl').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
   function finger(el, down, move, up) { let id = null; el.addEventListener('pointerdown', e => { if (id !== null) return; e.preventDefault(); id = e.pointerId; try { el.setPointerCapture(id); } catch (_) {} down(e); }); el.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); }); const end = e => { if (e.pointerId === id) { id = null; up(e); } }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); }
@@ -70,11 +73,12 @@
   }
 
   // ---- menus
-  const best = () => { $('best').textContent = save.best ? `Your best time: ${save.best.toFixed(1)} seconds.` : ''; }; best();
+  const best = () => { $('best').textContent = save.best ? tr('Your best time: {t} seconds.', { t: save.best.toFixed(1) }) : ''; }; best();
   function start(fresh) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); if (fresh) { G.reset(); me.yaw = yaw = 0; pitch = 0.42; } playing = true; $('menu').hidden = $('won').hidden = true; $('hud').hidden = $('side').hidden = false; document.body.classList.add('playing'); if (document.activeElement) document.activeElement.blur(); stage(); lock(); }
-  function pause() { if (!playing) return; playing = false; drop(); if (document.pointerLockElement) document.exitPointerLock(); document.body.classList.remove('playing'); $('menu').hidden = false; $('play').textContent = 'Keep going'; $('again').hidden = false; best(); $('play').focus(); }
-  function win() { playing = false; drop(); if (document.pointerLockElement) document.exitPointerLock(); document.body.classList.remove('playing'); const t = S.run, old = save.best, rec = !old || t < old; if (rec) save.best = +t.toFixed(2); $('result').textContent = `${t.toFixed(1)} seconds, ${S.falls} ${S.falls === 1 ? 'fall' : 'falls'}. ` + (rec ? (old ? `That beats your ${old.toFixed(1)}.` : 'That is the time to beat.') : `Your best is ${old.toFixed(1)}.`); $('won').hidden = false; $('hud').hidden = $('side').hidden = true; $('replay').focus(); }
-  function stage() { $('sName').textContent = `${S.pad + 1}/${PADS.length} ${PADS[S.pad].name}`; $('sTip').textContent = PADS[S.pad].tip; }
+  function pause() { if (!playing || S.won) return; playing = false; drop(); if (document.pointerLockElement) document.exitPointerLock(); document.body.classList.remove('playing'); $('menu').hidden = false; $('play').textContent = 'Keep going'; $('again').hidden = false; best(); $('play').focus(); }
+  function win() { playing = false; drop(); if (document.pointerLockElement) document.exitPointerLock(); document.body.classList.remove('playing'); const t = S.run, old = save.best, rec = !old || t < old; if (rec) save.best = +t.toFixed(2); said = () => { $('result').textContent = tr(S.falls === 1 ? '{t} seconds, 1 fall.' : '{t} seconds, {n} falls.', { t: t.toFixed(1), n: S.falls }) + ' ' + (rec ? (old ? tr('That beats your {t}.', { t: old.toFixed(1) }) : tr('That is the time to beat.')) : tr('Your best is {t}.', { t: old.toFixed(1) })); }; said(); $('won').hidden = false; $('hud').hidden = $('side').hidden = true; $('replay').focus(); }
+  function stage() { $('sName').textContent = `${S.pad + 1}/${PADS.length} ${tr(PADS[S.pad].name)}`; $('sTip').textContent = tr(PADS[S.pad].tip); }
+  document.addEventListener('backroom:lang', () => { best(); stage(); if (said) said(); });
   $('play').onclick = () => start(false); $('again').onclick = $('replay').onclick = () => start(true); $('menuBtn').onclick = pause; $('mute').onclick = () => setMute(!mute);
 
   function events() {

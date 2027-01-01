@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While SH_PREVIEW is true the game opens only in a browser that holds the preview flag ('swaphop:preview' = '1',
-   set by the "Swaphop (preview)" card on the admin page), or on localhost. Anyone else is sent to the Back Room before
-   anything loads. To open it to everyone, set this to false and do the rest of the checklist in
-   .claude/skills/new-game/SKILL.md. Page-only gating: it is not security. */
-window.SH_PREVIEW = true;
+/* PREVIEW GATE, off since Swaphop was released (January 2027): the game is open to everyone. Set SH_PREVIEW back to true to
+   make it a private preview again: then it opens only in a browser that holds the preview flag ('swaphop:preview' = '1' in
+   sessionStorage or localStorage), or on localhost, and anyone else is sent to the Back Room before anything loads.
+   Page-only gating: it is not security. */
+window.SH_PREVIEW = false;
 (function () {
   if (!window.SH_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -19,7 +19,13 @@ window.SH_PREVIEW = true;
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Swaphop</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/swaphop/">
+<meta name="description" content="Swaphop is a 3D obby where every jump swaps which blocks are solid. Six stages, one clock and your best time to beat. Free to play in your browser.">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Swaphop's Spanish words -->
+<script src="/e63334287a3deaa3/stats.js" data-game="swaphop" data-board="off" defer></script> <!-- play time for the Back Room (see README); no Leaderboards entry yet -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="swaphop" data-name="Swaphop" data-after="#mute" defer></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="theme-color" content="#5cc3ff">
 <style>
 /* The course fills the screen. Top left: stage and its tip. Top right: time and falls. Bottom corners belong to thumbs. */
@@ -40,7 +46,7 @@ button:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
 h1,h2{font:900 clamp(40px,11vw,60px)/1 var(--f);margin:0 0 10px;letter-spacing:-.02em}h1 span{color:#c24f00}h1 em{font-style:normal;color:var(--b)}h2{font-size:34px}
 .card p{margin:0 0 14px}.go{width:100%;border:4px solid var(--ink);background:var(--go);color:#fff;font:900 24px/1 var(--f);padding:16px;min-height:60px}.go:hover{background:#178339}.go:disabled{background:#6b7280;cursor:default}
 .row{display:flex;gap:10px;margin-top:10px}.row a,.row button{flex:1;text-align:center;color:var(--ink);background:#fff;border:3px solid var(--ink);padding:11px 8px;min-height:46px;text-decoration:none;font-weight:700}
-.keys{font-size:15px}.keys b{font-weight:800}.small{font-size:13px;margin:14px 0 0!important}.small a{color:inherit}
+.lang{margin-top:12px}.keys{font-size:15px}.keys b{font-weight:800}.small{font-size:13px;margin:14px 0 0!important}.small a{color:inherit}
 #touch{display:none}
 body.touch.playing #touch{display:block}
 #look{position:fixed;inset:0}
@@ -56,21 +62,22 @@ body.touch .kb,body:not(.touch) .tc{display:none}
 <body>
 <canvas id="gl"></canvas>
 <div id="hud" hidden>
-  <div class="box" id="stage" aria-live="polite"><b id="sName"></b><span id="sTip"></span></div>
-  <div class="box" id="nums"><div id="time">0.0</div><div><span id="falls">0</span> falls</div><button id="menuBtn" type="button">Menu</button></div>
+  <div class="box" id="stage" aria-live="polite"><b id="sName" data-noi18n></b><span id="sTip" data-noi18n></span></div>
+  <div class="box" id="nums"><div id="time">0.0</div><div>Falls: <span id="falls">0</span></div><button id="menuBtn" type="button">Menu</button></div>
 </div>
 <div id="side" hidden aria-hidden="true"><i class="a on">▲ ORANGE</i><i class="b">● BLUE</i></div>
 <div id="touch"><div id="look"></div><div id="stick"><i></i></div><button id="jump" type="button" data-no-ad-refresh>JUMP</button></div>
 <div class="over" id="menu"><div class="card">
-  <h1><span>Swap</span><em>hop</em></h1>
+  <h1 data-noi18n><span>Swap</span><em>hop</em></h1>
   <p>An obby where every jump swaps the blocks. Orange is solid, then blue is, then orange. Think one jump ahead.</p>
   <p class="keys kb"><b>W A S D</b> run · <b>Mouse</b> look · <b>Space</b> jump<br><b>R</b> back to the pad · <b>M</b> sound · <b>Esc</b> menu</p>
   <p class="keys tc"><b>Stick</b> to run · <b>Drag</b> to look · <b>JUMP</b> to jump</p>
   <button class="go" id="play" type="button" disabled>Loading</button>
   <div class="row"><button id="again" type="button" hidden>Start over</button><button id="mute" type="button">Sound: on</button><a href="/e63334287a3deaa3/">Back Room</a></div>
-  <p class="small"><span id="best"></span> Runner animated with MotionKit (<a href="../motionkit/CREDITS.md">credits</a>).</p>
+  <div class="lang" data-lang-toggle></div>
+  <p class="small"><span id="best" data-noi18n></span> Runner animated with MotionKit (<a href="../motionkit/CREDITS.md">credits</a>).</p>
 </div></div>
-<div class="over" id="won" hidden><div class="card"><h2>You made it!</h2><p id="result"></p><button class="go" id="replay" type="button">Run it again</button><div class="row"><a href="/e63334287a3deaa3/">Back Room</a></div></div></div>
+<div class="over" id="won" hidden><div class="card"><h2>You made it!</h2><p id="result" data-noi18n></p><button class="go" id="replay" type="button">Run it again</button><div class="row"><a href="/e63334287a3deaa3/">Back Room</a></div></div></div>
 <script>
 if (!window.SH_LOCKED) ['/lib/three/r187/three.min.js', '../autores.js', '../motionkit/motionkit.js', '../motionkit/moves.js', '../motionkit/presets.js', '../motionkit/actor.js', '../motionkit/figure.js', 'core.js', 'game.js'].forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
 </script>

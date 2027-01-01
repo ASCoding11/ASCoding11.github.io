@@ -80,10 +80,12 @@ export default {
       await level1(t); await hold(t, 100); await trick(t, 28, 4); await crash(t); await t.needs(() => !document.querySelector('#results').hidden, 3000, 'no results after a crash'); await t.press('#resBtns .btn:last-child'); t.same(await garage(), [['quad', false, false], ['noflip', true, false], ['all', true, false]], 'the secret bikes after four flips');
       const n = await t.eval(() => __fl.VEH.find(v => v.feat === 'quad').id); await t.press(`#shop .item[data-id=${n}] button`); await t.load(true); t.same(await garage(), [['quad', true, true], ['noflip', true, false], ['all', true, false]], 'the secret bikes after choosing it and opening the game again'); t.same(await t.eval(() => __fl.VEH.find(v => v.id === __fl.save.veh).feat), 'quad', 'the bike you ride');
     },
-    'until the garage shop opens, it shows only what is yours and what you win by playing': async t => {
-      const items = () => t.eval(() => [...document.querySelectorAll('#shop .item')].map(e => e.dataset.id)), secret = await t.eval(() => __fl.VEH.filter(v => v.feat).map(v => v.id)), dear = await t.eval(() => [__fl.VEH, __fl.THEMES].map(l => l.filter(v => v.cost && !v.feat).pop().id));
-      await t.eval(() => { __fl.save.coins = 99999; __fl.persist(); }); await t.press('#mGarage'); t.same(await items(), ['hopper', ...secret], 'the vehicles at first'); t.check(!/Coming soon|Buy/.test(await t.text('#garage')), 'the garage has something for sale'); t.same([await t.seen('#garPlaces'), await t.seen('#garPlacesNote')], [false, false], 'the places and their line, with only the first one yours');
-      await t.eval(ids => { for (const id of ids) __fl.save.own[id] = 1; __fl.persist(); }, dear); await t.load(true); await t.press('#mGarage'); t.same(await items(), ['hopper', dear[0], ...secret], 'the vehicles with one bought before the shop closed'); await t.press('#garPlaces'); t.same(await items(), ['canyon', dear[1]], 'the places with one bought before the shop closed'); await t.press(`#shop .item[data-id=${dear[1]}] button`); await t.load(true); t.same(await t.eval(() => __fl.save.thm), dear[1], 'the place after opening the game again');
+    'the garage sells vehicles and places to everyone, takes the price once, and what you buy stays yours': async t => {
+      const goods = await t.eval(() => [__fl.VEH, __fl.THEMES].map(l => { const v = l.find(v => v.cost && !v.feat); return { id: v.id, cost: v.cost, all: l.length }; })), secret = await t.eval(() => __fl.VEH.filter(v => v.feat).map(v => v.id)), btn = id => `#shop .item[data-id=${id}] button`, off = id => t.eval(q => document.querySelector(q).disabled, btn(id));
+      const now = () => t.eval(() => [__fl.save.coins, __fl.save.veh, __fl.save.thm]), purse = async (n, tab) => { await t.eval(n => { __fl.save.coins = n; __fl.persist(); }, n); await t.load(true); await t.press('#mGarage'); if (tab) await t.press(tab); }; const [car, place] = goods;
+      await purse(99999); t.same(await t.eval(() => document.querySelectorAll('#shop .item').length), car.all, 'the vehicles shown'); t.same(await Promise.all(secret.map(off)), secret.map(() => true), 'the secret vehicles can’t be bought');
+      for (const [g, tab] of [[car, ''], [place, '#garPlaces']]) { await purse(g.cost - 1, tab); t.same(await off(g.id), true, `${g.id} is out of reach one coin short`); await purse(g.cost, tab); await t.press(btn(g.id)); t.same((await now())[0], 0, `the coins left after buying ${g.id}`); }
+      t.same(await t.eval(() => document.querySelectorAll('#shop .item').length), place.all, 'the places shown'); await t.load(true); t.same(await now(), [0, car.id, place.id], 'coins, vehicle and place after opening the game again');
     },
     'a loop raises the multiplier for what comes after it, and a sloppy landing halves that': async t => {
       const now = () => t.eval(() => { const s = __fl.G.s; return { rm: s.rm, ts: s.ts, combo: s.combo, loops: s.loops, coins: s.coins, gems: s.gems, x: s.x }; });
@@ -158,8 +160,8 @@ export default {
     },
   },
   breaks: [
-    { name: 'everyone sees what the closed garage will sell', find: 'filter(it=>SHOP_OPEN||it.feat||owned(it.id))', put: 'filter(it=>true)', test: 'until the garage shop opens, it shows only what is yours and what you win by playing' },
-    { name: 'a vehicle you own is hidden too', find: 'filter(it=>SHOP_OPEN||it.feat||owned(it.id))', put: 'filter(it=>it.feat||!it.cost)', test: 'until the garage shop opens, it shows only what is yours and what you win by playing' },
+    { name: 'the garage shop is shut', find: 'const SHOP_OPEN=true;', put: 'const SHOP_OPEN=false;', test: 'the garage sells vehicles and places to everyone, takes the price once, and what you buy stays yours' },
+    { name: 'a vehicle costs nothing', find: 'save.coins-=it.cost;save.own[it.id]=1;', put: 'save.own[it.id]=1;', test: 'the garage sells vehicles and places to everyone, takes the price once, and what you buy stays yours' },
     { name: 'flips are not counted', find: 's.st.flips+=n;', put: '', test: 'a backflip scores, and letting go too late crashes' },
     { name: 'a flip gives half', find: 'pts+=100*n*(n+1)/2', put: 'pts+=50*n*(n+1)/2', test: 'a backflip scores, and letting go too late crashes' },
     { name: 'medals are not kept', find: 'rec.m=m;medals=m;', put: 'medals=m;', test: 'finishing a level gives medals and coins and opens the next' },
