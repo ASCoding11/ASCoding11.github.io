@@ -275,7 +275,7 @@
     "Heist": "Robos",
     "Open world": "Mundo abierto",
     "16 jobs": "16 golpes",
-    "Swap between a lock picker and a driver, and pull off 16 jobs across Manhattan.": "Alterna entre una experta en cerraduras y un conductor, y da 16 golpes por todo Manhattan.",
+    "Pick locks, drive the getaway and pull off 16 jobs across Manhattan.": "Abre cerraduras, conduce en la huida y da 16 golpes por todo Manhattan.",
     "A single-player crime caper in a full-size Manhattan, from the Battery to 110th Street. Mara picks locks and Jonah drives. They haven't spoken in six years, and their father has left them a garage, a debt and one unfinished job.": "Una aventura de robos para un jugador en un Manhattan a tamaño real, desde el Battery hasta la calle 110. Mara abre cerraduras y Jonah maneja. Llevan seis años sin hablarse, y su padre les dejó un taller, una deuda y un golpe sin terminar.",
     "16 story jobs, four of them big heists, with more than one way in": "16 golpes de la historia, cuatro de ellos grandes robos, con más de una forma de entrar",
     "Switch between Mara and Jonah as the job needs picking or driving": "Cambia entre Mara y Jonah según haga falta abrir una cerradura o manejar",
