@@ -60,7 +60,7 @@
   };
 
   // ---------------- The connection ----------------
-  var N = { on: false, uid: null, db: null, off: 0, room: null, refs: null, j: 0, others: {}, hs: null, amHost: false, host: null, node: null, v: 1, onTick: null, onNode: null, lastKey: '', lastAt: 0, tm: 0, tk: 0, ready: null, now: function () { return Date.now() + N.off; } };
+  var N = { on: false, uid: null, db: null, off: 0, room: null, refs: null, j: 0, others: {}, hs: null, amHost: false, host: null, node: null, v: 1, onTick: null, onNode: null, lastKey: '', lastAt: 0, up: true, okAt: 0, cut: false, backAt: 0, tm: 0, tk: 0, ready: null, now: function () { return Date.now() + N.off; } };
   N.name = name; N.Log = Log; N.Remote = Remote; N.COLORS = COLORS; N.MAX = MAX; N.r3 = r3;
   N.init = function () {
     if (N.ready) return N.ready;
@@ -78,14 +78,16 @@
   N.code = function (s) { return String(s || '').toLowerCase().replace(/^#?cr-/, '').replace(/[^a-z0-9-]/g, '').slice(0, 12); };
   // node(): the caller's part of our record
   N.join = function (code, node) {
-    var room = PRE + code;
+    var room = PRE + code, K = window.NetKeep;
     return N.init().then(function () { return N.count(room); }).then(function (n) {
       if (n >= MAX) throw err('That room is full. Try another code.');
-      var rr = N.db.ref('rooms/' + room); N.room = room; N.others = {}; N.hs = null; N.amHost = false; N.host = null; N.node = node; N.j = N.now(); N.lastKey = '';
+      var rr = N.db.ref('rooms/' + room); N.room = room; N.others = {}; N.hs = null; N.amHost = false; N.host = null; N.node = node; N.j = N.now(); N.lastKey = ''; N.up = true; N.okAt = Date.now(); N.cut = false; N.backAt = 0;
       N.refs = { players: rr.child('players'), me: rr.child('players/' + N.uid) }; N.on = true;
-      return wait(N.refs.me.set(N.build()), 10000).catch(function () { N.on = false; N.refs = null; N.room = null; throw err(BLOCKED); });
+      return wait(K && K.enter ? K.enter(N.refs, N.uid, N.build(), MAX, N.now(), FRESH) : N.refs.me.set(N.build()), 10000).catch(function (e) { N.on = false; N.refs = null; N.room = null; throw err(e && e.full ? 'That room is full. Try another code.' : BLOCKED); });
     }).then(function () {
-      var r = N.refs, up = function (s) { if (s.key !== N.uid) got(s.key, s.val()); }; r.me.onDisconnect().remove();
+      var r = N.refs, up = function (s) { if (s.key !== N.uid) got(s.key, s.val()); };
+      if (K) r.keep = K.hold(r.me); else r.me.onDisconnect().remove();      // netkeep.js puts the entry back after a lost connection
+      r.con = N.db.ref('.info/connected'); r.onCon = function (s) { N.up = s.val() === true; if (N.up) N.okAt = Date.now(); }; r.con.on('value', r.onCon);
       r.players.on('child_added', up); r.players.on('child_changed', up); r.players.on('child_removed', function (s) { delete N.others[s.key]; });
       clearInterval(N.tm); clearInterval(N.tk); N.tm = setInterval(function () { if (!N.amHost || performance.now() - N.lastAt > SEND * 2) N.send(); }, SEND); N.tk = setInterval(tick, 250);
       try { history.replaceState(null, '', '#' + room); } catch (e) {}
@@ -94,14 +96,15 @@
   };
   N.leave = function () {
     clearInterval(N.tm); clearInterval(N.tk);
-    if (N.refs) { var r = N.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
-    N.refs = null; N.room = null; N.on = false; N.others = {}; N.hs = null; N.amHost = false; N.host = null;
+    if (N.refs) { var r = N.refs; try { r.players.off(); if (r.con) r.con.off('value', r.onCon); if (r.keep) window.NetKeep.leave(r.me, r.keep); else { r.me.onDisconnect().cancel(); r.me.remove(); } } catch (e) {} }
+    N.refs = null; N.room = null; N.on = false; N.others = {}; N.hs = null; N.amHost = false; N.host = null; N.cut = false;
     try { if (/^#cr-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   };
   N.build = function () { var o = N.node ? N.node() : {}; o.j = N.j; o.v = N.v; o.ts = Math.round(N.now()); if (N.amHost && N.hs) o.hs = JSON.stringify(N.hs); return o; };
   N.send = function (force) {
-    if (!N.on || !N.refs) return; var o = N.build(), t = o.ts, key, at = performance.now(); o.ts = 0; key = JSON.stringify(o); o.ts = t;
-    if (!force && key === N.lastKey && at - N.lastAt < 1500) return; N.lastKey = key; N.lastAt = at; N.refs.me.set(JSON.parse(JSON.stringify(o))).catch(function () {});
+    if (!N.on || !N.refs) return; if (N.up === false || Date.now() - N.okAt > FRESH - 1000) N.j = N.now();      // away: back of the line, as somebody else is host by now
+    var o = N.build(), t = o.ts, key, at = performance.now(); o.ts = 0; key = JSON.stringify(o); o.ts = t;
+    if (!force && key === N.lastKey && at - N.lastAt < 1500) return; N.lastKey = key; N.lastAt = at; N.refs.me.set(JSON.parse(JSON.stringify(o))).then(function () { N.okAt = Date.now(); }, function () {});
   };
   function got(uid, v) {
     if (!v || typeof v !== 'object') return;
@@ -118,8 +121,14 @@
   // The newest rules everyone here has. A copy of the page from before there were two sets sends no v, which counts as 1.
   N.rules = function () { return N.humans().reduce(function (v, e) { return Math.min(v, e.me ? N.v : e.v || 1); }, N.v); };
   N.humans = function () { var a = [{ uid: N.uid, j: N.j, me: 1 }], k, o; for (k in N.others) { o = N.others[k]; if (N.now() - o.ts < FRESH) a.push(o); } return a.sort(function (p, q) { return p.j - q.j || (p.uid < q.uid ? -1 : 1); }); };
+  // Without a connection nobody can be heard, so nothing is decided (N.cut) until the room has been heard from again: whoever was
+  // host stays it on this screen, and nobody takes over the bots because everybody else looks gone.
   function tick() {
-    if (!N.on) return; var h = N.humans()[0], was = N.amHost, o;
+    if (!N.on) return; var at = Date.now(), h, was, o;
+    if (N.up === false || at - N.okAt > 5000) { N.cut = true; N.backAt = 0; }
+    else if (N.cut) { N.backAt = N.backAt || at; if (at - N.backAt > 3000 || (at - N.backAt > 400 && N.humans().length > 1)) N.cut = false; }
+    if (N.cut) { if (N.onTick) N.onTick(false); return; }
+    h = N.humans()[0]; was = N.amHost;
     if (h.uid !== N.uid && N.host && N.host !== h.uid) N.hs = null;
     N.amHost = h.uid === N.uid; if (!N.amHost) { o = N.others[h.uid]; if (o && o.hs) N.hs = o.hs; } N.host = h.uid;
     if (N.onTick) N.onTick(N.amHost && !was);

@@ -395,6 +395,7 @@
       h = N.hs; if (h.ph === 'run' && (G.rid === h.id)) hostEnd(h); else if (h.ph === 'run' && now > h.t0 + 200000) { h.ph = 'end'; h.nx = now + 4000; }
       if (h.ph !== 'run' && h.nx && now > h.nx) { if (isPub()) { if (h.ph === 'end') O.mode = O.mode === 'race' ? 'stand' : 'race'; hostStart(); return; } h.nx = 0; }
     }
+    if (!N.amHost && G.mode === 'online' && G.bots.length) handBack();
     h = N.hs; if (!h) { lobby(); return; }
     if (h.ph === 'run' && h.id !== G.rid && h.id !== O.done && now < h.t0 + 200000) { startNet(h); return; }
     if (h.ph === 'end' && G.mode === 'online' && G.rid === h.id && O.shown !== h.id) endNet(h);
@@ -408,9 +409,13 @@
       var l = O.blog[e[0]] = new N.Log(); l.s = m.s + 20; var b = R.newBot(h.seed + i, 0.5); b.next = G.Rn.t + 0.3; G.bots.push([p, b]);
     });
   }
+  // The other way round: back after a lost connection, and somebody else is host now. The bots are theirs to play from here on.
+  function handBack() {
+    G.bots.forEach(function (q) { var p = q[0], m = new N.Remote(p.id, p.x); m.p = p; m.s = -1; p.remote = 1; p.fin = 0; if (p.alive) p.best = 0; O.rem[p.nid] = m; delete O.blog[p.nid]; }); G.bots = [];
+  }
   N.onTick = netTick;
   function hostEnd(h) {       // only the host: is the round over, and in what order did they come?
-    var Rn = G.Rn, t = Rn.t, st = [], up = 0, first = 0, open_ = 0, folk = 0, last = 0; if (t < 3.5) return;
+    var Rn = G.Rn, t = Rn.t, st = [], up = 0, first = 0, open_ = 0, folk = 0, last = 0; if (t < 3.5 || (N.cut && h.el.length > 1)) return;
     Rn.ps.forEach(function (p) {
       var o = N.others[p.nid], here = p === G.me || p.bot || (o && N.now() - o.ts < 8000), out = null, fin = p.fin || null; if (o && o.rd === h.id) { fin = o.f; out = o.o; } else if (!p.remote && Rn.mode === 'stand' && !p.alive) out = p.dt; else if (p.bot && p.remote && !p.alive) out = p.dt;
       if (!here && out == null && !fin) out = p.gone || (p.gone = t); if (p.bot && p.remote && N.amHost) out = out == null ? (p.gone || (p.gone = t)) : out; if (out == null && !fin) { up++; if (here) { open_++; if (!p.bot) folk++; } } if (fin && !p.bot) last = Math.max(last, fin); if (fin && (!first || fin < first)) first = fin; st.push({ p: p, out: out, fin: fin, b: Math.max(p.best, o && o.rd === h.id ? o.b : 0) });
