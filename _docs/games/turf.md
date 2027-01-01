@@ -78,7 +78,13 @@ is in danger, and tumble away when snipped.
   loop closed first goes by when it happened and not by whose Wi-Fi is faster. The runner's own path waits in the
   same queue, so it gets no head start. We chose this over each browser judging its own snips (as Slither Snake
   does) because two browsers would disagree about land, and over a server because the site has none. The cost: a
-  snip reaches you up to about half a second late on bad Wi-Fi, and a cheater who runs a room could bend it.
+  snip reaches you up to about half a second late on bad Wi-Fi.
+  - **Every page checks what it is told** (January 2027). Other players' moves are checked as they arrive (`fair`), and
+    what the runner says happened is checked before it is drawn: loops, land, snips, spawns, positions, new rounds and
+    the end of a match (`whole`, `judge`, `rows`, `astray`, `fromHost`). Something that doesn't add up is a `strike`; enough of them
+    and the page stops following that runner and picks the next person (`elect`). `Net.log` counts the reasons.
+    Honest matches on slow Wi-Fi must never reach that point, so after any change here play long two-window matches
+    at 0, 150 and 300 ms, in all three modes, and look for an empty `Net.log` and one runner at the end.
   - Each browser writes only its own node: `n c x z h ts` (the shared rules), `j` joined at, `lk` look, `g` the
     fastest pace it knows, `sp` which of its spawns it is steering, `rq` asks to come back in, `p` its last 0.4 s of
     path. Only what changed is sent, and everything again every 3 s. The runner adds `s` (round and who is in it),
@@ -93,9 +99,11 @@ is in danger, and tumble away when snipped.
     needs them.
   - Your own claim shows at once and is confirmed or taken back by the runner (`guess`, `unguess`). Someone who
     joins late, comes back or misses an event loads `m` and carries on from its number; a spawn they missed is
-    picked up from `b`. When the runner leaves (or goes quiet for 3.5 s) the next longest-there person carries on
+    picked up from `b`. When the runner leaves (or goes quiet for 4.5 s) the next longest-there person carries on
     from their own copy of the map, mid-round. Someone cut off for longer than that comes back as the newest person
     and follows whoever runs it now (`send`), with `NetRelay.keepUp` telling their own lost signal from everyone else's. A hidden tab keeps running the match from a timer.
+  - **Party chat is off until the player turns it on** (`partyChat`, saved as `turf:pchat`): a button on the title
+    screen and one in Pause, shown only inside the Back Room. While it is off, `gamechat.js` isn't loaded at all.
 - **Saved in this browser:** `turf:name`, `turf:look` (creature, ribbon, colour), `turf:stats` (rounds, snips, wins,
   best and biggest loop, total cells; the unlocks in `NEED` are worked out from these, so there is no separate list
   of what is owned), `turf:mode`, `turf:shape`, `turf:level`, `turf:muted`, `turf:shake`, `turf:tips`, `turf:room`.

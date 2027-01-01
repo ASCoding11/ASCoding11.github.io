@@ -118,6 +118,15 @@ export default {
       const own = () => t.eval(([x, me]) => { const { P, S } = __pa, who = (dx, dy) => (P.ownerAt(S, x + dx, dy) === me ? 'you' : P.ownerAt(S, x + dx, dy) ? 'them' : 'nobody'); let base = 0; for (let k = 0; k < S.lock.length; k++) if (S.lock[k] === 3 - me && S.grid[k] !== 3 - me) base++; return [who(0, 0), who(0, -115), who(0, 115), base]; }, [x, me]); t.same(await own(), ['them', 'them', 'them', 0], 'the middle, both sides, and what they have lost of the base before');
       const on = x > 0 ? 'right' : 'left', off = x > 0 ? 'left' : 'right'; await path(t, ['up', 950], [on, 2200], ['down', 1850], [off, 2200], ['up', 900]); await t.needs(() => !__pa.me.out && __pa.run.claimed > 0, 2500, 'the loop round their base never closed'); t.same(await own(), ['them', 'you', 'you', 0], 'the same after a loop round all of it'); t.same(await t.eval(me => __pa.S.bodies.filter(b => b.land !== me).map(b => b.alive), me), [true, true, true, true], 'whether the four in the base are still in');
     },
+    'party chat is off until you turn it on': async t => {
+      // the game as it opens in the Back Room, with a party message waiting
+      await t.eval(() => { window.BackRoomChat = { v: 1, state: () => ({ party: 'p1', mates: 1 }), recent: () => [], send: async () => true, listen: f => { window.__say = f; return () => {}; }, seen() {} }; const f = document.createElement('iframe'); f.id = 'inRoom'; f.style = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99'; f.src = location.href; document.body.append(f); });
+      await t.needs(() => { const w = document.getElementById('inRoom').contentWindow; return !!(window.__say && w.__pa && w.__pa.state === 'menu'); }, 8000, 'the game did not open');
+      const see = () => t.eval(() => { const d = document.getElementById('inRoom').contentDocument, b = d.querySelector('.pchat'); return [!b.hidden, b.getAttribute('aria-pressed'), !!d.querySelector('script[src*="gamechat.js"]')]; });
+      t.same(await see(), [true, 'false', false], 'the switch is there, it is off, and the chat is not loaded');
+      t.same(await t.eval(() => window.__say({ id: '1', t: Date.now(), mine: false, u: 'z', name: 'Zed', x: 'hello' }) === true && !document.getElementById('inRoom').contentDocument.body.innerText.includes('hello')), true, 'a message does not show while it is off');
+      await t.eval(() => document.getElementById('inRoom').contentDocument.querySelector('.pchat').click()); t.same(await see(), [true, 'true', true], 'on after one press');
+    },
   },
   online: {
     join: async (t, room, seat, both) => { await t.page.fill('#name', 'tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); t.need(await both(15000, () => t.eval(() => !!(__pa.Net.room && __pa.me && __pa.state === 'play'))), 'could not get into the room'); },
@@ -126,6 +135,7 @@ export default {
       a.same(await b.eval(() => __pa.Net.rid), await a.eval(() => __pa.Net.rid), 'the round'); await a.key('ArrowRight', 200); await b.key('ArrowRight', 200); await both(2000);
       // each window shows the other player where they really are (one of the two runs the arena for both, so both ways count)
       for (const [t, other, who] of [[a, b, 'second'], [b, a, 'first']]) { const [id, x, y] = await other.eval(() => [__pa.Net.uid, __pa.me.x, __pa.me.y]), v = await t.eval(u => { const v = __pa.V.bodies.get(u); return v && v.alive ? [v.x, v.y] : null; }, id); a.need(v, `the ${who} player can’t be seen in the other window`); const off = Math.hypot(x - v[0], y - v[1]); a.check(off < 120, `the ${who} player is ${Math.round(off)} away from where the other window shows them`); }
+      for (const t of [a, b]) t.same(await t.eval(() => __pa.Net.bad.size), 0, 'players this window stopped following, though both just play');
     },
   },
   breaks: [
@@ -157,6 +167,8 @@ export default {
     { name: 'of two who meet only one goes', find: 'for (const [b, a, why] of dead) knock(', put: 'for (const [b, a, why] of dead.slice(0, 1)) knock(', test: 'at home nobody can snip you, and out there running into each other takes both' },
     { name: 'a base can be taken', find: 'const can = k => !(S.lock && S.lock[k] && S.lock[k] !== land);', put: 'const can = k => true;', test: 'in Teams the land round a base can be taken, the base never' },
     { name: 'your path is never sent', find: 'p:this.packPath()}', put: "p:''}", test: 'online' },
+    { name: 'what an ordinary player does is not believed', find: 'if(c<0){o.no', put: 'if(1){o.no', test: 'online' },
+    { name: 'party chat starts on', find: "store.get('pchat',false)===true", put: "store.get('pchat',true)===true", test: 'party chat is off until you turn it on' },
     { name: 'the pause does not stop the arena', find: 'if(!paused){clock+=dt;', put: 'if(1){clock+=dt;' },
     { name: 'a bad number in the save is kept', find: "if(typeof ST[k]!=='number'||!(ST[k]>=0))ST[k]=0;", put: ';', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'a good number is wiped with the bad', find: "if(typeof ST[k]!=='number'||!(ST[k]>=0))ST[k]=0;", put: 'ST[k]=0;', test: 'a save with a bad part in it still opens, and keeps the rest' },

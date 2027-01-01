@@ -274,10 +274,11 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
   #menu .panel{padding:14px 26px 12px} #menu .logo{width:70%;margin:-8px auto 0} #menu .sub{font-size:15px;margin-bottom:8px} #menu .who{margin-bottom:8px}
   #menu .modes canvas{height:32px;width:50px} #menu .modes button{padding:5px} #menu .opts{gap:6px 18px;margin-bottom:10px} #menu #play{padding:11px 18px 9px} #menu #netMsg{font-size:13px;letter-spacing:-.01em} #menu .who canvas{width:70px;height:70px}
 }
+/* Party chat is off in this game until the player turns it on (see partyChat) */
+.nochat #bk-gamechat{visibility:hidden!important}
 @media (prefers-reduced-motion:reduce){#feed div{animation:none}#toast{transition:none}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="turf" defer></script>
-<script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <script src="/adrefresh.js" defer></script>
 </head>
 <body>
@@ -321,6 +322,7 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
         <div class="row"><button class="btn" id="quick" type="button">Quick match</button>
         <label class="room"><span data-noi18n>pa-</span><input class="text" id="room" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Room code"></label>
         <button class="btn" id="joinRoom" type="button">Play in room</button></div>
+        <div class="row" style="margin-top:8px"><button class="btn pchat" type="button" aria-pressed="false" hidden>Party chat: off</button></div>
         <p class="msg" id="netMsg">Up to 8 people. A new room uses the mode and arena picked above.</p>
       </div>
       <details><summary>How to play</summary>
@@ -352,7 +354,7 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
     <h2>Paused</h2><p class="why" id="pauseMsg"></p>
     <div id="hostOpts" hidden><p class="lbl" style="margin-bottom:6px">You run this room. Changes start a new round.</p><div class="opts"><div class="seg" id="hMode" role="radiogroup" aria-label="Mode"><button type="button" role="radio" data-m="endless">Endless</button><button type="button" role="radio" data-m="match">3 minutes</button><button type="button" role="radio" data-m="team">Teams</button></div><div class="seg" id="hShape" role="radiogroup" aria-label="Arena"><button type="button" role="radio" data-s="round">Hoop</button><button type="button" role="radio" data-s="square">Quilt</button><button type="button" role="radio" data-s="ring">Button</button></div><div class="seg" id="hBots" role="radiogroup" aria-label="Bots"><button type="button" role="radio" data-b="1">Bots on</button><button type="button" role="radio" data-b="0">No bots</button></div></div></div>
     <button class="cta" id="resume" type="button">Keep playing</button>
-    <div class="row" style="margin-top:14px"><button class="btn" id="copyInvite" type="button" hidden>Copy invite link</button><button class="btn" id="keysPause" type="button">Controls</button><button class="btn" id="shakeBtn" type="button" aria-pressed="true">Screen shake: on</button><button class="btn" id="leave" type="button">Leave</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="copyInvite" type="button" hidden>Copy invite link</button><button class="btn" id="keysPause" type="button">Controls</button><button class="btn" id="shakeBtn" type="button" aria-pressed="true">Screen shake: on</button><button class="btn pchat" type="button" aria-pressed="false" hidden>Party chat: off</button><button class="btn" id="leave" type="button">Leave</button></div>
     <p class="msg" id="inviteMsg"></p><div data-lang-toggle></div>
   </div></section>
 
@@ -2015,19 +2017,20 @@ const Net={
     await new Promise(res=>{setTimeout(res,3000);this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()})});
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});this.ready=true;
   },
-  async count(room){const s=await this.db.ref('rooms/'+room+'/players').once('value');let n=0;s.forEach(c=>{const v=c.val();if(c.key!==this.uid&&v&&this.now()-(+v.ts||0)<9000)n++});return n},
+  async count(room){const s=await this.db.ref('rooms/'+room+'/players').once('value');let n=0;this.there=new Set();s.forEach(c=>{const v=c.val();this.there.add(c.key);if(c.key!==this.uid&&v&&this.now()-(+v.ts||0)<9000)n++});return n},
   async join(room,pub){
     await this.init();const n=await withTimeout(this.count(room),10000,NET_BLOCKED);if(n>=MAXP)throw new Error('That room is full. Try another code.');
     this.room=room;this.pub=pub;this.others.clear();this.host=false;this.hostId=null;this.H=null;this.L=null;this.path=[];this.sp=0;this.rq=0;this.seq=-1;this.rid=0;this.pred=null;this.sent={};this.fullT=0;this.elT=this.now()+(n?900:200);this.sendT=0;this.last=0;this.simT=0;this.hold=null;
+    this.met.clear();this.skip.clear();this.log=[];this.gapT=this.syncT=this.inT=this.endAt=this.rowT=this.rowAt=this.foul=this.foulT=this.hostT=0;this.trust=false;
     this.ref=this.db.ref('rooms/'+room+'/players/'+this.uid);this.all=this.db.ref('rooms/'+room+'/players');this.j=Math.round(this.now());if(window.NetRelay&&NetRelay.keepUp)NetRelay.keepUp(this);
     this.cfg={m:pub?'endless':setup.mode,h:pub?'round':setup.shape,f:1};
     // An arena to look at until the runner's first map arrives.
     S=P.newMatch({shape:this.cfg.h,mode:this.cfg.m,seed:1});V=mkView(S);S=null;me=null;run=null;over=null;online=true;state='join';mode='online';resetFx();cam.x=cam.y=0;
-    await withTimeout(this.ref.set(this.base()),10000,NET_BLOCKED);this.ref.onDisconnect().remove();
+    const t0=this.now();await withTimeout(this.ref.set(this.base()),10000,NET_BLOCKED);if(this.now()-t0>700)this.j=Math.round(this.now());this.ref.onDisconnect().remove();   // slow to get in: count from when the others could see us
     const up=s=>{if(s.key!==this.uid)this.node(s.key,s.val())};this.all.on('child_added',up);this.all.on('child_changed',up);this.all.on('child_removed',s=>{if(s.key===this.uid)this.resend();else{this.others.delete(s.key);this.elect()}});
     if(!pub)try{history.replaceState(null,'','#'+room)}catch(e){}
   },
-  base(){const l=this.L;return{n:myName||'Guest',c:COLS[look.col].c,x:l?Math.round(l.x):0,z:l?Math.round(l.y):0,h:l?Math.round(l.h*100)/100:0,ts:Math.round(this.now()),j:this.j,g:PACE,lk:encLook(look),sp:this.sp,rq:this.rq,p:this.packPath()}},
+  base(){const l=this.L;return{n:myName||'Guest',c:COLS[look.col].c,x:l?Math.round(l.x):0,z:l?Math.round(l.y):0,h:l?Math.round(l.h*100)/100:0,ts:Math.round(this.now()),j:this.j,g:PACE,lk:encLook(look),sp:this.sp,rq:this.rq,w:this.hostId||'',p:this.packPath()}},   // w: whose match this page follows
   packPath(){const a=this.path.slice(-SEND_PTS);if(!a.length)return'';let t=a[0][0],o=[t.toString(36)];for(const q of a){o.push((q[0]-t).toString(36),Math.round(q[1]*4).toString(36),Math.round(q[2]*4).toString(36),Math.round((wrap(q[3])+Math.PI)*100).toString(36));t=q[0]}return o.join(',')},
   readPath(s){const f=String(s||'').split(',');if(f.length<5)return[];let t=parseInt(f[0],36);const o=[];for(let i=1;i+3<f.length&&o.length<40;i+=4){t+=parseInt(f[i],36);const x=parseInt(f[i+1],36)/4,y=parseInt(f[i+2],36)/4,h=parseInt(f[i+3],36)/100-Math.PI;if(![t,x,y,h].every(isFinite)||Math.abs(x)>1500||Math.abs(y)>1500)break;o.push([t,x,y,h])}return o},
   humans(){const t=this.asOf();let n=1;for(const o of this.others.values())if(t-o.ts<9000)n++;return n},
@@ -2035,54 +2038,227 @@ const Net={
   // ---------- hearing from others ----------
   node(uid,v){
     if(!v||typeof v.x!=='number'||typeof v.ts!=='number')return;let o=this.others.get(uid);if(!o){o={uid,pts:[],lastP:0,seen:0,late:[]};this.others.set(uid,o)}
-    const now=this.now();if(v.ts!==o.ts){const pts=this.readPath(v.p);if(o.lastP&&pts.length){o.late.push(now-o.lastP);if(o.late.length>40)o.late.shift()}
+    const now=this.now();if(v.ts!==o.raw){const pts=this.readPath(v.p);if(o.lastP&&pts.length){o.late.push(now-o.lastP);if(o.late.length>40)o.late.shift()}
       const vb=V&&V.bodies.get(uid);
-      for(const q of pts)if(q[0]>o.lastP&&q[0]<now+1500){o.lastP=q[0];q.push(+v.sp|0);o.pts.push(q);if(vb&&vb.sp===(+v.sp|0))vb.snaps.push({t:q[0],x:q[1],y:q[2],h:q[3]})}
+      for(const q of pts)if(q[0]>o.lastP&&q[0]<now+1500){o.lastP=q[0];q.push(+v.sp|0);if(!this.fair(o,q,vb))continue;o.pts.push(q);if(vb&&vb.sp===(+v.sp|0))vb.snaps.push({t:q[0],x:q[1],y:q[2],h:q[3]})}
       if(vb&&pts.length&&vb.lag)vb.lag.note(o.lastP,now);if(o.pts.length>300)o.pts.splice(0,o.pts.length-300)}
-    o.ts=v.ts;o.j=+v.j||v.ts;o.name=safeName(v.n)||'Guest';o.look=encLook(decLook(v.lk));o.sp=+v.sp|0;o.rq=+v.rq|0;o.g=+v.g|0;o.v=v.s?v:null;
+    const w=typeof v.w==='string'?v.w:'';if(w!==o.w){o.w=w;o.wT=now}
+    o.raw=v.ts;o.ts=Math.min(v.ts,now+500);o.j=this.came(uid,v);o.name=safeName(v.n)||'Guest';o.look=encLook(decLook(v.lk));o.sp=+v.sp|0;o.rq=+v.rq|0;o.g=+v.g|0;o.v=v.s?v:null;
     if(uid===this.hostId&&!this.host&&v.s)this.fromHost(v);
   },
   // Whoever has been quiet for 3.5 s can't run the match (or be handed it back). Somebody who has only just joined waits longer before deciding that.
+  // Whoever runs the match keeps it while they are here. Without one: the runner most people follow, or else who has been here longest.
   elect(){
-    if(!online)return;const t=this.asOf();let b=this.uid,bj=this.j;for(const [k,o] of this.others){if(t-o.ts>(this.hostId?3500:9000))continue;if(o.j<bj||(o.j===bj&&k<b)){b=k;bj=o.j}}
-    if(b===this.hostId)return;const was=this.hostId;this.hostId=b;
+    if(!online)return;const t=this.asOf(),now=this.now(),h=this.hostId,live=(k,o)=>t-o.ts<=(h?4500:9000)&&!this.barred(k);
+    let b=null,bj=Infinity;const first=(k,j)=>{if(j<bj||(j===bj&&k<b)){b=k;bj=j}};
+    if(h===this.uid){first(h,this.j);for(const [k,o] of this.others)if(o.v&&live(k,o))first(k,o.j)}
+    else{
+      const o=h&&this.others.get(h);
+      if(o&&live(h,o)){const slow=this.rid&&!over&&now-Math.max(this.rowAt,this.hostT,this.gapT)>6000;if(!slow&&(o.v||now-this.hostT<2500))return;this.skip.set(h,now+10000)}
+      let top=-1;
+      if(!h){const n=new Map();for(const [k,q] of this.others)if(q.w&&q.w!==k&&live(k,q))n.set(q.w,(n.get(q.w)||0)+1);
+        for(const [k,q] of this.others)if(q.v&&live(k,q)){const c=n.get(k)||0;if(c>top){top=c;b=null;bj=Infinity}if(c===top)first(k,q.j)}}
+      if(top<0){first(this.uid,this.j);for(const [k,q] of this.others)if(live(k,q))first(k,q.j)}
+    }
+    if(b!==h)this.follow(b);
+  },
+  follow(b){
+    const was=this.hostId;this.hostId=b;this.hostT=this.now();this.foul=0;
     if(b===this.uid)this.takeOver(was);
-    else{if(this.host)this.dropHost();this.fresh=true;const o=this.others.get(b);if(o&&o.v)this.fromHost(o.v)}
+    else{if(this.host){this.dropHost();this.inT=this.now();for(const v of V?V.bodies.values():[])if(v.bot){v.at=null;v.rec=[]}}this.fresh=true;this.trust=this.bad.has(b);const o=this.others.get(b);if(o&&o.v)this.fromHost(o.v)}
   },
   dropHost(){this.host=false;this.H=null;if(this.ref)this.ref.update({s:null,b:null,e:null,m:null,mp:null,t:null}).catch(()=>{})},
+
+  // ---------- everyone keeps the rules ----------
+  // Each page works out for itself what could have happened, from the moves it heard: how far somebody can have got, what a
+  // loop fences in, who was where at a snip, how long a match lasts. What doesn't add up is left out, and a runner whose
+  // match keeps not adding up is no longer followed here: the next person runs it on, from a copy that does.
+  bad:new Map(),skip:new Map(),met:new Map(),there:new Set(),log:[],gapT:0,syncT:0,inT:0,endAt:0,rowT:0,rowAt:0,foul:0,foulT:0,hostT:0,trust:false,
+  // When somebody joined, as far as this page can tell.
+  came(uid,v){
+    const now=this.now(),m=this.met.get(uid),j=+v.j||+v.ts||now;
+    if(!m){const e=this.there.has(uid)?j:Math.max(j,now-(now-this.j<10000?3000:1500));this.met.set(uid,{j:e,raw:j});return e}
+    if(j!==m.raw){m.raw=j;if(j>m.j)m.j=j}return m.j;
+  },
+  barred(k){const t=this.now();return(this.bad.get(k)||0)>t||(this.skip.get(k)||0)>t},
+  // Can they have got to q since their last point? (o: who, q: [t,x,y,h,life], b: their body here)
+  fair(o,q,b){
+    if(!b||b.sp!==q[4])return true;if(P.edge(V.shape,q[1],q[2])>4-P.EDGE)return false;
+    const a=o.at;if(!a||a.n!==q[4]){o.at={n:q[4],t:q[0],x:q[1],y:q[2],c:60}}
+    else{const c=a.c+Math.max(0,q[0]-a.t)*P.PACES[V.pace|0].speed*.00106-Math.hypot(q[1]-a.x,q[2]-a.y);
+      if(c<0){o.no=(o.no||0)+1;o.noT=this.now();return false}a.t=q[0];a.x=q[1];a.y=q[2];a.c=Math.min(c,120)}
+    const r=o.rec||(o.rec=[]);r.push([q[0],q[1],q[2],0,this.inn(b,q[1],q[2])]);if(r.length>3000)r.splice(0,500);return true;
+  },
+  gap(){return this.now()-this.gapT<12000},                       // this page's own connection was away
+  calm(){return this.gap()||this.now()-this.syncT<3000},
+  // Something in the runner's match doesn't add up: 3 is certain, less could be a slow connection. True: no longer following them.
+  strike(n,why){
+    if(this.host||!this.hostId)return false;const now=this.now();this.foul=Math.max(0,this.foul-(now-(this.foulT||now))/20000)+n;this.foulT=now;
+    this.log.push([why,n]);if(this.log.length>60)this.log.shift();if(this.foul<3)return false;
+    const k=this.hostId;this.bad.set(k,this.pub||this.bad.has(k)?Infinity:now+60000);this.foul=0;this.elect();return true;
+  },
+  copy(){let s=this.scr;if(!s||s.shape!==V.shape||s.mode!==V.mode)s=this.scr=P.newMatch({shape:V.shape,mode:V.mode,seed:1});s.grid.set(V.A);P.recount(s);return s},
+  // The cells of c that aren't in (or within three cells of) has.
+  // Did loop `c` cut `x` clean off? It may touch what its owner kept only along the cut, and the bigger piece is the one that stays.
+  split(x,c,has){
+    const A=V.A,W=V.W,gone=new Set(c),took=new Map(),left=new Map();let n=0;for(const k of x)took.set(A[k],(took.get(A[k])||0)+1);
+    for(let k=0;k<A.length;k++)if(took.has(A[k])&&!gone.has(k))left.set(A[k],(left.get(A[k])||0)+1);
+    for(const[v,m]of took)if(m>(left.get(v)||0)*1.15+40)return false;
+    for(const k of x)for(const d of[1,-1,W,-W])if(A[k+d]===A[k]&&!gone.has(k+d)&&this.extra([k],has).length&&++n>4)return false;
+    return true;
+  },
+  extra(c,has){const W=V.W,o=[];for(const k of c){let ok=false;for(let r=0;r<4&&!ok;r++)for(const d of[r,-r,r*W,-r*W,r*W+r,r*W-r,-r*W+r,-r*W-r])if(has.has(k+d)){ok=true;break}if(!ok)o.push(k)}return o},
+  recOf(b){return b===me?this.path:b.bot?b.rec||[]:(this.others.get(b.id)||{}).rec||[]},
+  // The ribbon somebody has out (or has just closed at x,y), from their own moves.
+  inn(b,x,y){return b&&P.ownerAt(V,x,y)===b.land?1:0},
+  // The trip from when they were last seen at home at the time: a teammate's land may have covered part of it since.
+  trip(r,i,x,y){let j=i;while(j>0&&!r[j][4]&&r[i][0]-r[j][0]<90000)j--;const tr=[];for(let n=j;n<=i;n++)tr.push(r[n][1],r[n][2]);if(x!=null)tr.push(x,y);return tr},
+  // The times in the last three seconds somebody went by this spot, the likeliest first: they may have crossed it twice.
+  passes(r,x,y){
+    const e=r.length-1,all=[];if(e<0)return[];const end=r[e][0]-3000,D=k=>Math.hypot(r[k][1]-x,r[k][2]-y);
+    for(let k=e;k>=0&&r[k][0]>end;k--){const q=D(k);if(q<=70&&(k===e||q<=D(k+1))&&(!k||q<=D(k-1)))all.push([q+(r[e][0]-r[k][0])*.08,k])}
+    all.sort((a,b)=>a[0]-b[0]);const out=[];for(const[,k]of all)if(out.length<4&&out.every(v=>Math.abs(r[v][0]-r[k][0])>120))out.push(k);return out;
+  },
+  // The same ending with the earlier times they left home: along their own edge, two pages can disagree on whether they were in or out.
+  *trips(b,x,y,at){
+    const s=this.copy(),r=this.recOf(b);let i=r.length-1;if(at!=null)i=at;const own=k=>r[k][4]||P.ownerAt(s,r[k][1],r[k][2])===b.land;
+    for(let j=i-1,n=0;j>=0&&n<8&&r[i][0]-r[j][0]<90000;j--)if(own(j)&&!own(j+1)){const tr=[];for(let k=j;k<=i;k++)tr.push(r[k][1],r[k][2]);if(x!=null)tr.push(x,y);n++;yield tr}
+  },
+  loop(b,x,y,at){
+    const s=this.copy(),r=this.recOf(b);let i=r.length-1;if(i<0)return{none:true,tr:[]};
+    if(x!=null){if(at==null)at=this.passes(r,x,y)[0];if(at==null)return{far:1,tr:[]};i=at}const all=this.trip(r,i,x,y);   // back to when they were last seen at home
+    const own=k=>P.ownerAt(s,r[k][1],r[k][2])===b.land;let k=i;while(k>0&&own(k)&&r[i][0]-r[k][0]<1500)k--;if(own(k)){const tr=[];for(let n=k;n<=i;n++)tr.push(r[n][1],r[n][2]);if(x!=null)tr.push(x,y);return{home:true,tr,all,gap:0,known:true}}   // a hop too short to see can still close a whole bay
+    let j=k,gap=0;while(j>0&&!own(j)){gap=Math.max(gap,r[j][0]-r[j-1][0]);j--}
+    const tr=[];for(let n=j;n<=i;n++)tr.push(r[n][1],r[n][2]);if(x!=null)tr.push(x,y);return{tr,all,gap,known:own(j)};
+  },
+  // How much of the arena the best gain in this map would be (0 to 1).
+  grew(m){const base=P.maskOf(V.shape).grid,g=base.slice();if(!unpackMap(m.d,g,base))return 0;const n=new Int32Array(64);for(let k=0;k<g.length;k++)if(g[k]&&g[k]!==255&&g[k]!==V.A[k])n[g[k]&63]++;return Math.max(...n)/V.total},
+  gone:new Map(),
+  // Could the loop that closed on this pass have won this land?
+  drew(q,b,c,d,few,at){
+      const A=V.A,now=this.now(),team=V.mode==='team',id=q.i,r=this.loop(b,q.x,q.y,at);if(r.home&&few)return 0;
+      if(!r.known){const z=this.recOf(b)[0];return few?0:z&&z[0]-this.inT<1500?(c.length>2000?1:0):c.length>600?2:now-this.inT<60000?0:1.5}   // (they may have left home before this page was looking)
+      const f=P.claim(this.scr,q.o,r.tr),got=new Set(f.cells),drop=new Set(f.drop||[]),hurt=new Set(f.hurt);let x=this.extra(c,got);
+      if(x.length>40||team&&this.extra(d,drop).length>60){                // the same loop drawn wider: a neck too thin to be sure of may have closed
+        const fits=()=>x.length<=40&&!(team&&this.extra(d,drop).length>60);
+        for(const t of function*(me){yield r.tr;yield r.all;yield*me.trips(b,q.x,q.y,at)}(this)){
+          const w=[];for(let i=0;i<t.length;i+=2)for(const[u,v]of[[0,0],[14,0],[-14,0],[0,14],[0,-14],[0,0]])w.push(t[i]+u,t[i+1]+v);
+          const z=P.claim(this.copy(),q.o,w);for(const k of z.cells)got.add(k);for(const k of z.drop||[])drop.add(k);for(const v of z.hurt)hurt.add(v);
+          x=this.extra(c,got);if(fits())break}
+      }
+      const n=x.length;if(team&&this.extra(d,drop).length>60)return 1.5;if(n<=60)return 0;
+      if(r.gap>500&&id!==this.hostId)return n>400?1.5:.5;
+      if(q.u&&n<=600&&x.every(k=>hurt.has(A[k])))return 1.5;      // a piece cut off somebody's land
+      if(x.every(k=>hurt.has(A[k]))&&this.split(x,c,got))return 0;
+      const o=this.others.get(id);if(o&&o.noT&&now-o.noT<12000)return 1;      // part of their way never got here
+      return n>150?Math.min(3,2+(n-150)/600):1;      // by how much land it is about
+  },
+  // Everything an event needs is there and is the right kind of thing.
+  whole(q){
+    const n=(...a)=>a.every(Number.isFinite),t=v=>v==null||typeof v==='string',k=q.k;if(!t(q.i)||!t(q.b)||!t(q.w)||!t(q.c)||!t(q.d))return false;
+    if(k==='l')return n(q.o)&&typeof q.c==='string';if(k==='a')return q.i!=null;if(k==='o')return true;
+    return q.i!=null&&n(q.x,q.y)&&(k==='c'?n(q.o)&&typeof q.c==='string':k==='k'?n(q.o):k==='s'&&n(q.h)&&Number.isInteger(q.n)&&q.n>=0);
+  },
+  // What an event from the runner is worth: 0 if it can have happened.
+  judge(q){
+    const A=V.A,N=A.length,W=V.W,id=q.i,b=id!=null?V.bodies.get(id):null,now=this.now(),team=V.mode==='team';
+    if(id!=null&&!b){                                                     // somebody who has left since; their colour may already be promised to the next one in
+      if(!team)for(const v of V.bodies.values())if(v.land===q.o&&v.alive)return 3;const g=this.gone.get(id);
+      return q.k==='k'||q.k==='s'||(this.calm()||g&&g.land===q.o&&now-g.t<8000)&&(!q.c||cellsOf(q.c,N).length<600)?0:1.5;
+    }
+    if(q.k==='l'){
+      if(team)return 3;const c=cellsOf(q.c,N);
+      if(!q.o){const s=this.copy(),has=new Set();for(const l of new Set(c.map(k=>A[k])))if(l&&l!==P.OUT)for(const k of P.tidy(s,l,0))has.add(k);return this.extra(c,has).length>40?3:0}
+      if(!b||b.land!==q.o||q.w!=='spawn'||b.alive&&!this.calm()||c.length>460)return 3;
+      let x0=1e9,x1=-1,y0=1e9,y1=-1;for(const k of c){const x=k%W,y=k/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}return x1-x0>25||y1-y0>25?3:0;
+    }
+    if(q.k==='c'){
+      if(!b||b.land!==q.o||!b.alive&&!this.calm())return 3;const c=cellsOf(q.c,N).filter(k=>A[k]!==q.o&&A[k]!==P.OUT),d=q.d?cellsOf(q.d,N):[];
+      if(V.lock)for(const k of c)if(V.lock[k]&&V.lock[k]!==q.o)return 3;if(!team&&d.length>40)return 3;
+      const few=c.length+d.length<(this.calm()||now-this.inT<12000?1500:60);if(this.gap())return 0;if(now-this.inT<5000)return c.length>1500?.5:0;   // it may have begun before this page was looking
+      const rec=this.recOf(b);let best=9;
+      for(const at of this.passes(rec,q.x,q.y)){const v=this.drew(q,b,c,d,few,at);if(!v){rec[at][4]=1;return 0}best=Math.min(best,v)}
+      return best<9?best:few?0:2;
+    }
+    if(q.k==='k'){
+      if(b.land!==q.o)return 3;if(!b.alive||this.gap())return 0;const mine=b===me;
+      if(q.w==='left'){const o=this.others.get(id);return mine?now-this.inT<8000?0:3:o&&this.asOf()-o.ts<3000&&o.w===this.hostId?1:0}
+      if(q.w==='cover'){if(team)return 3;let n=0;for(let k=0;k<N;k++)if(A[k]===q.o)n++;return n>30?3:0}
+      if(now-this.inT<5000)return 0;if(b.bornT&&(this.batT||now)-b.bornT<(CALM-1)*1000)return 3;
+      const rs=this.passes(this.recOf(b),q.x,q.y).map(at=>this.loop(b,q.x,q.y,at));if(!rs.length)rs.push(this.loop(b));   // where it happened, as their own screen can be a little ahead
+      const out=rs.filter(r=>!r.home&&!r.none&&r.tr.length>3);if(!out.length){if(!rs[0].home)return 1;if(!mine)return b.bot?.5:1;const p=this.path,s=this.scr;for(let i=p.length-1;i>=0&&now-p[i][0]<4000;i--)if(P.ownerAt(s,p[i][1],p[i][2])!==b.land)return 1;return 3}
+      if(out.some(r=>!r.known)&&now-this.inT<60000)return 0;const odd=w=>!mine&&out.some(r=>r.gap>500)?Math.min(w,.5):w,ways=out.flatMap(r=>r.all.length>r.tr.length?[r.tr,r.all]:[r.tr]);let d=1e9;
+      if(q.b==null||q.b===id){
+        for(const t of ways){
+          const L=[0];for(let i=2;i<t.length;i+=2)L.push(L[i/2-1]+Math.hypot(t[i]-t[i-2],t[i+1]-t[i-1]));const end=L[L.length-1];
+          for(let i=L.length-1;i>=0&&end-L[i]<300;i--)for(let j=0;j<i&&L[i]-L[j]>58;j++)d=Math.min(d,Math.hypot(t[2*i]-t[2*j],t[2*i+1]-t[2*j+1]));
+        }
+        const u=b.bot?2:1;return odd(d>45*u?b.bot?1.5:3:d>25*u?b.bot?.5:1.5:0);
+      }
+      const a=V.bodies.get(q.b);if(!a)return 1.5;if(a.land===b.land)return 3;const p=this.recOf(a);let some=false;
+      for(let i=p.length-1;i>=0&&now-p[i][0]<2500;i--){some=true;for(const t of ways)for(let j=0;j<t.length;j+=2)d=Math.min(d,Math.hypot(p[i][1]-t[j],p[i][2]-t[j+1]))}
+      return odd(!some?1:d>150?3:d>60?1.5:0);
+    }
+    if(q.k==='s'){
+      if(!b||(b.alive||q.n<=b.sp)&&!this.calm())return 3;
+      if(team){const c=this.copy().bases[b.land];return Math.hypot(q.x-c.x,q.y-c.y)>P.BASE_R+8?3:0}
+      return P.ownerAt({W,org:V.org,grid:A},q.x,q.y)===b.land?0:2;
+    }
+    if(q.k==='o')return V.mode==='endless'||V.T<this.endAt-3000?3:0;
+    if(q.k==='a'){if(V.mode!=='endless'||!b)return 3;let n=0;for(let k=0;k<N;k++)if(A[k]===b.land)n++;return n<V.total*.98?3:0}
+    return 0;
+  },
 
   // ---------- following the runner ----------
   fromHost(v){
     let s;if(v.s!==this.sTxt||this.fresh){try{s=JSON.parse(v.s)}catch(e){return}this.sTxt=v.s;this.sObj=s}else s=this.sObj;
     if(!s||!P.SHAPES[s.h]||!['endless','match','team'].includes(s.m)||!Array.isArray(s.b))return;
-    const m=this.mapOf(v);
+    const m=this.mapOf(v),h=this.hostId;
     if(s.r!==this.rid||this.fresh){
-      if(!m||m.r!==s.r)return;
-      if(s.r!==this.rid)this.newRound(s);this.fresh=false;this.loadMap(m);
+      if(!m||m.r!==s.r)return;const own=this.gap();
+      if(this.pub&&(s.m!=='endless'||s.h!=='round'||s.r!==this.rid&&this.rid&&!over&&!own)&&this.strike(3,'round'))return;
+      if(s.r===this.rid&&!this.trust&&!own&&this.grew(m)>.12&&this.strike(3,'map'))return;
+      if(s.r!==this.rid&&this.rid&&!over&&!own&&this.now()-this.syncT<15000&&this.strike(1.2,'again'))return;   // a friend may start a round again, just not over and over
+      if(s.r!==this.rid)this.newRound(s);this.fresh=this.trust=false;this.syncT=this.now();this.loadMap(m);this.catchUp();
     }
-    this.roster(s);V.pace=clamp(s.g|0,0,PACE);
+    if(this.roster(s))return;V.pace=clamp(s.g|0,0,PACE);
     // Each event names its round (r), so one left over from the round before is never drawn on this one's map.
     const e=v.e||{},next=()=>{let q=null;try{q=JSON.parse(e[this.seq+1]||'null')}catch(_){}return q&&q.r===s.r?q:null};
-    if(m&&m.r===s.r&&m.q>this.seq&&!next())this.loadMap(m);
-    for(let q;(q=next());){this.seq++;this.event(q)}
-    if(typeof v.b==='string')this.rows(v.b);
+    if(m&&m.r===s.r&&m.q>this.seq&&!next()){
+      if(!this.gap()){const n=this.grew(m);if(this.strike(n>.12?3:n>.06?2:1,'jump'))return}
+      this.syncT=this.now();this.loadMap(m);this.catchUp();
+    }
+    this.batT=parseInt(v.b)||0;
+    for(let q;(q=next());){const w=this.whole(q)?this.judge(q):3;if(w&&this.strike(w,q.k+(q.w||'')))return;this.seq++;this.event(q)}
+    if(typeof v.b==='string')this.rows(v.b);if(this.hostId!==h)return;
     if(v.t&&v.t!==this.tTxt){this.tTxt=v.t;for(const part of String(v.t).split(';')){const f=part.split(':');for(const b of V.bodies.values())if(b!==me&&b.slot===+f[0]&&b.out&&(!b.hist||!b.hist.length||b.hist[0][0]>b.t0+350)){b.pre=unpackLine(f[1]);b.tr=b.pre.slice()}}}
   },
   newRound(s){
+    this.inT=this.now();this.endAt=this.rowT=0;for(const o of this.others.values()){o.at=null;o.rec=[]}for(const v of V.bodies.values())v.rec=[];
     this.rid=s.r;S=null;const q=P.newMatch({shape:s.h,mode:s.m,calm:CALM,seed:1});V=mkView(q);V.left=180;V.A=q.grid.slice();me=null;over=null;this.pred=null;this.L=null;this.path=[];resetFx();$('end').hidden=true;run=null;
   },
   loadMap(m){
     if(!Number.isSafeInteger(m.q))return;
     const base=P.maskOf(V.shape).grid,g=base.slice();if(!unpackMap(m.d,g,base))return;V.A.set(g);V.grid.set(g);P.recount(V);this.pred=null;this.seq=m.q;dirtyAll();miniDirty=true;
   },
+  // True: this runner isn't followed any more.
+  // A whole map came in place of the events: who went out and came back meanwhile is in the next rows. After a break of our own, records start again.
+  catchUp(){
+    const cut=this.gap();if(cut){this.inT=this.now();for(const o of this.others.values()){o.at=null;o.rec=[]}}
+    for(const b of V.bodies.values())if(b!==me){b.re=true;if(cut){b.at=null;b.rec=[]}}
+  },
   roster(s){
     const ids=new Set();
-    for(const r of s.b){const [id,slot,land,name,lk,bot]=r;if(typeof id!=='string'||!(land>0&&land<64))continue;ids.add(id);let b=V.bodies.get(id);
-      if(!b){b=addView({id,slot:+slot,land:+land,name:safeName(name)||'Guest',look:lk,bot:!!bot,x:0,y:0,h:0,alive:false,out:false,tr:[]});b.born=-99;b.snaps=[];b.lag=NetSmooth.lag();b.hist=[];b.sp=-1;b.t0=0;
+    if(!this.host){const at=new Set();let no=s.b.length>14;for(const r of s.b){const b=V.bodies.get(r[0]);const mv=b&&(b.slot!==+r[1]||b.land!==+r[2]);if(at.has(r[1])||mv&&!this.gap())no=true;else if(mv)V.bodies.delete(r[0]);at.add(r[1])}
+      if(me&&!over&&!this.gap()&&this.now()-Math.max(this.hostT,this.inT)>8000&&!s.b.some(r=>r[0]===this.uid))no=true;if(no&&this.strike(3,'who'))return true}
+    for(const r of s.b){const [id,slot,land]=r,lk=r[4],who=this.others.get(id),bot=!!r[5]&&!who&&id!==this.uid;if(typeof id!=='string'||!(land>0&&land<64))continue;ids.add(id);let b=V.bodies.get(id);
+      const name=id===this.uid?myName:who?who.name:!bot?'':BOT_NAMES.includes(r[3])?r[3]:'Scrap';
+      if(!b){b=addView({id,slot:+slot,land:+land,name:safeName(name)||'Guest',look:lk,bot:!!bot,x:0,y:0,h:0,alive:false,out:false,tr:[]});b.born=-99;b.snaps=[];b.lag=NetSmooth.lag();b.hist=[];b.sp=-1;b.t0=0;b.kt=-1;
         if(id===this.uid){me=b;b.lag=null}dirtyAll();miniDirty=true}
       else if(b.lk!==lk){const l=decLook(lk);b.cr=l.cr;b.rb=l.rb;if(V.mode!=='team'&&landCol[b.land]!==l.col){landCol[b.land]=l.col;dirtyAll()}}
       b.lk=lk}
-    for(const b of [...V.bodies.values()])if(!ids.has(b.id)){V.bodies.delete(b.id);if(b===me)me=null}
+    for(const b of [...V.bodies.values()])if(!ids.has(b.id)){V.bodies.delete(b.id);this.gone.set(b.id,{land:b.land,t:this.now()});if(b===me){me=null;this.L=null;this.path=[];this.pred=null}}
+    return false;
   },
   // Write a change into the agreed map and onto the screen, taking back a guess of ours that is still waiting.
   put(cells,land){const A=V.A,g=V.grid;for(const k of cells){if(A[k]===255||A[k]===undefined)continue;A[k]=land;g[k]=land}},
@@ -2098,10 +2274,12 @@ const Net={
       else onEvent({k:'claim',id,land:q.o,cells:c,drop:d,took:q.z,cut:q.u,x:q.x,y:q.y});
     }
     else if(q.k==='k'){
+      const by=q.b!=null&&V.bodies.get(q.b);if(by&&by.kt>=0)by.kt++;
       if(b===me)this.unguess();const c=[];if(V.mode!=='team'){const A=V.A;for(let k=0;k<N;k++)if(A[k]===q.o)c.push(k);this.put(c,0);if(this.pred)for(const k of c)V.grid[k]=0;P.recount(V)}
       if(b){const at=b===me&&this.L?{x:this.L.x,y:this.L.y}:b;onEvent({k:'ko',id,by:q.b,why:q.w,x:at.x||q.x,y:at.y||q.y,land:q.o,cells:c,tr:b.tr});b.tr=[];b.pre=null;b.alive=false;b.out=false;if(b===me){this.L=null;this.path=[]}}
     }
     else if(q.k==='s'&&b){
+      const o=this.others.get(id),t=this.now();if(o){o.at={n:q.n,t:t-1300,x:q.x,y:q.y,c:60};o.rec=[[t-500,q.x,q.y]]}b.rec=[[t-500,q.x,q.y]];b.at=null;b.bornT=this.calm()?0:this.rowT;
       b.sp=q.n;b.snaps.length=0;b.hist=[];b.pre=null;b.tr=[];b.out=false;b.h=q.h;
       if(b===me){this.sp=q.n;this.rq=0;this.L={x:q.x,y:q.y,h:q.h,want:q.h};this.path=[];this.simT=0;me.out=false;
         if(!run||run.done||V.mode==='endless'){newRun();if(run)run.t=0}state='play';goHud();camAt(me,q)}
@@ -2110,14 +2288,27 @@ const Net={
     else if(q.k==='o')onEvent({k:'over'});else if(q.k==='a')onEvent({k:'all',id});
   },
   rows(txt){
-    if(txt===this.bTxt)return;this.bTxt=txt;const f=txt.split(';'),h=f[0].split(','),T=+h[0],now=this.now();if(!(T>0))return;V.left=+h[1]<0?Infinity:+h[1]/10;V.T=T;
+    if(txt===this.bTxt)return;this.bTxt=txt;const f=txt.split(';'),h=f[0].split(','),T=+h[0],now=this.now();if(!(T>0))return;
+    if(!this.host){
+      if(T>now+1500||T<this.rowT-1500)return;this.rowT=T;this.rowAt=now;
+      if(V.mode!=='endless'&&+h[1]>=0){const e=T+h[1]*100;if(e<Math.max(this.rid+174000,this.endAt-2500)&&this.strike(3,'clock'))return;this.endAt=Math.max(this.endAt,e)}
+    }
+    V.left=+h[1]<0?Infinity:+h[1]/10;V.T=T;
     const by=new Map();for(const b of V.bodies.values())by.set(b.slot,b);
-    for(let i=1;i<f.length;i++){const r=f[i].split(',').map(Number),b=by.get(r[0]);if(!b)continue;const alive=!!(r[1]&1),out=!!(r[1]&2);b.kills=r[7]|0;b.wait=r[8]/10;
+    for(let i=1;i<f.length;i++){const r=f[i].split(',').map(Number),b=by.get(r[0]);if(!b)continue;const alive=!!(r[1]&1),out=!!(r[1]&2);if(b.kt<0||this.host||this.calm())b.kt=r[7]|0;b.kills=Math.min(r[7]|0,b.kt);b.wait=r[8]/10;
       if(b===me){                              // a spawn or a snip we never heard about (joined, reconnected, or the map came first)
-        if(!over){const at={i:b.id,x:r[2]/4,y:r[3]/4};if(alive&&(!this.L||this.sp!==r[6]))this.event(Object.assign(at,{k:'s',h:r[4]/100,n:r[6]}));else if(!alive&&this.L&&this.sp===r[6])this.event(Object.assign(at,{k:'k',w:'left',o:b.land}))}
+        if(!over){const at={i:b.id,x:r[2]/4,y:r[3]/4};
+          if(!this.host&&!this.calm()&&(alive&&(!this.L||this.sp!==r[6])&&this.strike(1.5,'row s')||!alive&&this.L&&this.sp===r[6]&&this.strike(3,'row k')))return;
+          if(alive&&(!this.L||this.sp!==r[6]))this.event(Object.assign(at,{k:'s',h:r[4]/100,n:r[6]}));else if(!alive&&this.L&&this.sp===r[6])this.event(Object.assign(at,{k:'k',w:'left',o:b.land}))}
+        if(this.astray(T,r,alive,now))return;
         this.settle(T,alive,out,T+r[5]);continue}
+      if(b.re){b.re=false;if(b.sp>=0&&b.sp!==r[6]){const o=this.others.get(b.id);b.sp=-1;b.snaps.length=0;b.hist=[];b.pre=null;b.tr=[];b.at=null;b.rec=[];b.bornT=0;if(o){o.at=null;o.rec=[]}}}
       if(alive&&r[6]===b.sp||b.sp<0){b.alive=alive;b.sp=r[6]}
       if(b.sp!==r[6])continue;
+      if(b.bot&&!this.host){
+        const x=r[2]/4,y=r[3]/4,a=b.at;if(!a||a.n!==r[6])b.at={n:r[6],t:T,x,y,c:60};
+        else{const c=a.c+Math.max(0,T-a.t)*P.PACES[V.pace|0].speed*.00106-Math.hypot(x-a.x,y-a.y);if(c<0){if(this.strike(.5,'bot'))return;continue}a.t=T;a.x=x;a.y=y;a.c=Math.min(c,120)}
+        const q=b.rec||(b.rec=[]);q.push([T,x,y,0,this.inn(b,x,y)]);if(q.length>1500)q.splice(0,300)}
       if(b.bot){if(b.lag.note(T,now)){b.snaps.push({t:T,x:r[2]/4,y:r[3]/4,h:r[4]/100})}}
       else if(!b.snaps.length){b.x=r[2]/4;b.y=r[3]/4}
       if(out&&alive){if(!b.out||Math.abs(b.t0-(T+r[5]))>60){b.out=true;b.t0=T+r[5];b.pre=null;this.retrace(b)}}else if(b.out&&(!b.shown||b.shown>=T-20)){b.out=false;b.tr=[];b.pre=null}
@@ -2125,6 +2316,15 @@ const Net={
   },
   retrace(b){b.tr=[];for(const q of b.hist||[])if(q[0]>=b.t0-30)b.tr.push(q[1],q[2])},
   // The runner says whether we were out at time T, and since when; bring our own idea of our ribbon in line.
+  // Where the runner has our creature should be somewhere we just were. Lag puts it a little behind, never elsewhere for seconds.
+  astray(T,r,alive,now){
+    if(this.host||over||!alive||!this.L||this.sp!==r[6]||this.calm()){this.offT=0;return false}
+    const x=r[2]/4,y=r[3]/4,p=this.path;let d=1e9,n=0;
+    for(let i=p.length-1;i>=0&&p[i][0]>T-2500;i--){n++;d=Math.min(d,Math.hypot(p[i][1]-x,p[i][2]-y))}
+    if(n<20||d<130){this.offT=0;return false}
+    if(!this.offT){this.offT=now;return false}
+    if(now-this.offT<2200)return false;
+    this.offT=now-700;return this.strike(1.5,'off')},
   settle(T,alive,out,t0){
     if(!alive||!this.L||!this.path.length||T<this.path[0][0]+60)return;
     if(out&&(!me.out?T>(this.homeAt||0)+400:me.t0>t0+260&&me.t0<T)){me.out=true;me.t0=t0;this.retraceMe();if(this.pred&&this.pred.at<T-100)this.unguess()}
@@ -2145,7 +2345,7 @@ const Net={
         if(!l||Math.hypot(l[1]-b.x,l[2]-b.y)>6){q.push([rt,b.x,b.y]);if(q.length>900)q.splice(0,200);if(b.out&&rt>=b.t0-30)b.tr.push(b.x,b.y)}}
     }
     if(V.left!==Infinity&&!over)V.left=Math.max(0,V.left-dt);
-    if(this.pred&&now-this.pred.at>2500)this.unguess();
+    if(this.pred&&now-this.pred.at>2500){const n=this.pred.n;this.unguess();if(n>100&&!this.gap()&&now-this.rowT<1500&&now-this.ok<1500)this.strike(1,'mine')}
     if(this.hold&&now>this.hold){this.hold=null;setMsg('')}
     if(now-this.sendT>=SEND||hidden&&now-this.sendT>=SEND){this.sendT=now;this.send()}
   },
@@ -2160,7 +2360,7 @@ const Net={
     const L=this.L,ms=P.TICK*1000;if(!this.simT||Math.abs(now-this.simT)>400)this.simT=now-ms;
     L.want=aim.a;let n=0;
     while(this.simT+ms<=now&&n<24){this.simT+=ms;n++;L.px=L.x;L.py=L.y;L.ph=L.h;P.advance(V,L,P.TICK);const t=Math.round(this.simT);this.k=(this.k||0)+1;
-      if(this.k%2===0||!this.path.length){this.path.push([t,L.x,L.y,L.h]);if(this.path.length>1800)this.path.splice(0,300)}
+      if(this.k%2===0||!this.path.length){this.path.push([t,L.x,L.y,L.h,this.inn(me,L.x,L.y)]);if(this.path.length>1800)this.path.splice(0,300)}
       const own=P.ownerAt(V,L.x,L.y)===me.land;
       if(!me.out&&!own){me.out=true;me.t0=t;me.tr=[L.x,L.y];onEvent({k:'out',id:me.id})}
       else if(me.out){const r=me.tr,z=r.length;if(z<2||Math.hypot(L.x-r[z-2],L.y-r[z-1])>=7)r.push(L.x,L.y);if(own)this.guess(t)}}
@@ -2175,6 +2375,7 @@ const Net={
   },
   send(){
     // Cut off for so long that somebody else runs the match now: come back as the newest here, so it stays that way.
+    if(this.now()-this.ok>1500)this.gapT=this.now();
     if(this.others.size&&this.now()-this.ok>3500&&this.j<=this.ok){this.j=Math.round(this.now());this.elect()}
     const u=this.base(),now=u.ts;if(document.hidden&&!this.host&&this.last&&now-this.last<900)return;this.last=now;
     // Only what has changed; everything again every 3 s, in case the server dropped our node while the Wi-Fi was away.
@@ -2216,7 +2417,8 @@ const Net={
   // Bodies follow who is really here: people in and out, bots making up the numbers.
   people(){
     const H=this.H,S1=H.S,seen=this.asOf(),want=new Map([[this.uid,{name:myName||'Guest',look:encLook(look)}]]);
-    for(const [k,o] of this.others)if(seen-o.ts<9000&&want.size<MAXP)want.set(k,o);
+    // (not those who follow somebody else's match)
+    for(const [k,o] of this.others)if(seen-o.ts<9000&&want.size<MAXP&&(!o.w||o.w===this.uid||this.now()-Math.max(o.wT,this.hostT)<6000))want.set(k,o);
     // One pace for the whole room: the fastest one everybody's page knows (an older page says nothing, which is 0).
     S1.pace=V.pace=Math.min(PACE,...[...want].map(([k,o])=>k===this.uid?PACE:o.g|0));
     for(const b of S1.bodies.slice())if(!b.bot&&!want.has(b.id))P.removeBody(S1,b.id);
@@ -2330,6 +2532,28 @@ setInterval(()=>{const p=performance.now();if(p-lastFrame<400||!online)return;la
 $('mute').onclick=()=>{initAudio();setMuted(!muted)};$('pauseBtn').onclick=openPause;$('resume').onclick=unpause;$('leave').onclick=menu;$('toMenu').onclick=menu;$('again').onclick=again;$('play').onclick=play;
 $('lookBtn').onclick=$('meCv').onclick=openWard;$('meCv').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openWard()}};$('wDone').onclick=closeWard;$('keysMenu').onclick=$('keysPause').onclick=()=>KB.open();$('name').addEventListener('change',saveName);
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;
+// Party chat (../gamechat.js) is off in this game until the player turns it on, on the title or in Pause (saved as turf:pchat).
+// Off, nothing anyone writes shows over the game: it waits in the Back Room's Party panel. The chat script is only loaded once it is
+// turned on; the Back Room's Chat button asks BackRoomGameChat to open, and while it is off that leads to the switch instead.
+const partyChat=(()=>{
+  const btns=[...document.querySelectorAll('.pchat')],key='KeyT';let on=store.get('pchat',false)===true,real=null,asked=false,quiet=null,told=false;
+  const host=()=>{try{const h=parent!==window&&parent.BackRoomChat;return h&&h.v>=1?h:null}catch(e){return null}};
+  const door={open(){if(on&&real)return real.open();const m=state==='menu';if(m)btns[0].scrollIntoView({block:'center'});else{openPause();if($('pause').hidden)return false}btns[m?0:1].focus();return true},
+    get active(){return on&&!!real&&real.active},get isOpen(){return on&&!!real&&real.isOpen},key};
+  const load=()=>{if(asked)return;asked=true;delete window.BackRoomGameChat;const s=document.createElement('script');s.src='/e63334287a3deaa3/gamechat.js';
+    s.onload=()=>{real=window.BackRoomGameChat||null;window.BackRoomGameChat=door};s.onerror=()=>{asked=false;window.BackRoomGameChat=door};document.head.append(s)};
+  const paint=()=>{document.documentElement.classList.toggle('nochat',!on);for(const b of btns){b.textContent=on?'Party chat: on':'Party chat: off';b.setAttribute('aria-pressed',on)}};
+  const moved=()=>{try{return JSON.stringify(JSON.parse(localStorage.getItem('keybinds:turf')).b).includes('"'+key+'"')}catch(e){return false}};
+  // Turned off again after it was on: its key does nothing.
+  addEventListener('keydown',e=>{if(!on&&asked&&e.code===key&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||'')&&!moved())e.stopImmediatePropagation()},true);
+  // A message while it is off: say so once, without showing what was written.
+  const hush=m=>{if(on)return false;if(!told&&state!=='menu'&&!(m&&m.mine)){told=true;const d=document.createElement('div');d.textContent=LT('Party chat is off. Turn it on in Pause.');$('feed').prepend(d);setTimeout(()=>d.remove(),6000)}return true};
+  const look=()=>{const h=host();for(const b of btns)b.hidden=!h;if(h&&!quiet)quiet=h.listen(hush)};
+  for(const b of btns)b.onclick=()=>{on=!on;store.set('pchat',on);if(on)load();paint()};
+  window.BackRoomGameChat=door;if(on)load();paint();look();setInterval(look,3000);
+  addEventListener('pagehide',()=>{if(quiet)quiet();quiet=null});
+  return door;
+})();
 const paintShake=()=>{$('shakeBtn').textContent=shakeOn?'Screen shake: on':'Screen shake: off';$('shakeBtn').setAttribute('aria-pressed',shakeOn)};$('shakeBtn').onclick=()=>{shakeOn=!shakeOn;store.set('shake',shakeOn);paintShake()};paintShake();
 $('copyInvite').onclick=()=>{const url=location.origin+'/#'+Net.room,m=$('inviteMsg'),done=ok=>{m.textContent=ok?'Invite link copied.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
 radios('modes','m',()=>setup.mode,v=>{setup.mode=v;store.set('mode',v)});radios('shapes','s',()=>setup.shape,v=>{setup.shape=v;store.set('shape',v)});radios('levels','l',()=>setup.level,v=>{setup.level=+v;store.set('level',+v)});
