@@ -268,7 +268,7 @@
     "Radar, target boxes, a kill feed, contrails and four planes to pick from": "Radar, recuadros de blanco, registro de bajas, estelas y cuatro aviones para elegir",
     "Glowing tracers, burning wrecks that fall out of the sky, and respawns that put you straight back into the fight": "Trazadoras brillantes, restos en llamas que caen del cielo y reapariciones que te devuelven enseguida al combate",
     "Mouse and keyboard (the keys can be changed), or a stick, throttle and buttons on a phone.": "Mouse y teclado (las teclas se pueden cambiar), o palanca, acelerador y botones en el celular.",
-    // WWII: Frontline: its card and phone row are off while it is back in preview (see README); the Spanish stays ready.
+    // WWII: Frontline
     "War campaign": "Campaña de guerra",
     "A Second World War campaign: eight missions behind the lines, most of them by night, with your squad beside you.": "Una campaña de la Segunda Guerra Mundial: ocho misiones tras las líneas enemigas, casi todas de noche, con tu escuadra a tu lado.",
     "8 missions": "8 misiones", "Squad": "Escuadra", "Checkpoints": "Puntos de control",
@@ -277,7 +277,9 @@
     "A squad that fights beside you, and a radio that tells you where to go next": "Una escuadra que pelea a tu lado y una radio que te dice adónde ir después",
     "Go in quietly and take sentries with the rifle butt, or go in loud": "Entra en silencio y elimina a los centinelas a culatazos, o entra haciendo ruido",
     "Rifles, a Thompson, a scoped rifle, grenades and charges": "Fusiles, una Thompson, un fusil con mira telescópica, granadas y cargas explosivas",
-    "Soldiers fall the way the shot hits them; a Blood effects setting turns blood into dust": "Los soldados caen según dónde les da el disparo; el ajuste Efectos de sangre cambia la sangre por polvo",
+    "Soldiers fall the way the shot hits them; blood is off until you turn it on, and hits kick up dust instead": "Los soldados caen según dónde les da el disparo; la sangre está apagada hasta que la actives y, mientras tanto, los impactos levantan polvo",
+    "A Second World War campaign: eight missions behind the lines, with your squad beside you.": "Una campaña de la Segunda Guerra Mundial: ocho misiones tras las líneas enemigas, con tu escuadra a tu lado.",
+    "WWII: Frontline in play: two squadmates push up a wet cobbled street towards a tank behind steel hedgehogs, with a Thompson in hand": "WWII: Frontline en juego: dos compañeros avanzan por una calle mojada de adoquines hacia un tanque tras erizos de acero, con una Thompson en la mano",
     "Quality settings from phones to gaming PCs, and a Brightness setting": "Ajustes de calidad desde teléfonos hasta PC gamer, y un ajuste de Brillo",
     "Mouse and keyboard, or on-screen sticks and buttons on a phone (best sideways). It shows war violence: a note says so the first time it opens.": "Mouse y teclado, o palancas y botones en pantalla en el teléfono (mejor en horizontal). Muestra violencia de guerra: un aviso lo dice la primera vez que se abre.",
     "Obbies, towers, climbs and runs. Race friends or chase your best time.": "Obbies, torres, escaladas y carreras. Corre contra tus amigos o supera tu mejor tiempo.",
