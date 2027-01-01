@@ -63,14 +63,16 @@ look in the console.
 **The tabs** (`.tabs`: one pill-shaped bar with the three names, thin dividers between them and a bubble that slides
 to the chosen one; a `role="tablist"` with the arrow, Home and End keys): the chosen tab is not written to the
 address, because any short `#word` after this page's address is read as a game invite code. *Web applications* lists
-Hype Cycle Exchange, Boxed, Docket and Prompted beside a browser-window preview, which follows the row under the
+ten apps (Hype Cycle Exchange, Boxed, Docket, Rubric check, Group board, Prompted, Activities list, Canvas Wrapped, Handwriting
+Typewriter and Explore; the rows and the pictures in `.view` must be in the same order) beside a browser-window preview
+that stays in view while the long list scrolls (`position:sticky`, above 900px wide), which follows the row under the
 pointer or with keyboard focus and otherwise steps through them every 5 seconds. *Engineering* is a grid of five
 project pictures (Joukowsky Dynamics, Tideline, Jarvis, Harvest Steps, Project Daedalus) and Applied Robotics as a drawn
 tile with no photo. Each picture is a screenshot of its project's page, menus and all, so `--w --h --cx --cy` on its
 tile say which part to show, and the picture is sized so that part always covers the tile and the menus never
 appear.
 
-**The pictures and loading:** the nine pictures in these two panels are each project's `preview.jpg` (Hype Cycle
+**The pictures and loading:** the pictures in these two panels are each project's `preview.jpg` (Hype Cycle
 Exchange: `preview.png`; all 1920 × 1200), each with two WebP copies in the same folder, `preview-1280.webp` (1280 × 800)
 and `preview-1920.webp`, both at quality 85 (the full-size copy is about half the original's size, the smaller one
 about a quarter). They sit in a `<picture>`, so the browser picks the smaller copy wherever it is sharp enough for
@@ -106,8 +108,9 @@ For its first day the button went to `play/`, a list to read about the games tha
 **The Study tools button and the Learn and explore row** (`#learnGo` and `.learn`; December 2026, taken from a home page
 redesign that was not used as a whole): the button beside Play games is a plain link to `productivity/`. The row is the
 first thing under the hero, inside `section[aria-label="Sections"]` so that `reveal()` takes it away with that section when
-the Back Room opens. It has six plain links, study tools and 3D places in turn (Docket, Colosseum, Handwriting Typewriter,
-Pyramids of Giza, Boxed, Eiffel Tower), and links to all of each. Names go under the pictures, not on them, because the
+the Back Room opens. It has six plain links, study tools and 3D places in turn (Grade planner, Colosseum, Handwriting
+Typewriter, Pyramids of Giza, Test me, Eiffel Tower), and links to all of each. The other three study tools of December 2026
+(Rubric check, Group board, Activities list) are in the Web applications list just below. Names go under the pictures, not on them, because the
 study tools' pictures are pale and busy. Pictures load only when the row comes near the screen, from each page's
 `preview-640.webp`; a page added here needs that file as well as `preview-1280.webp`, made again when its picture changes.
 On phones the row swipes sideways.
