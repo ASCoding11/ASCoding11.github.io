@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Agent 00X: a spy story on the Amalfi Coast": "Agent 00X: una historia de espías en la costa de Amalfi",
+    "Agent 00X": "Agent 00X",
+    "Spy action": "Acción y espías",
+    "Five missions: sneak into a villa, hold a square, outrun a helicopter, follow a courier and get an informant out": "Cinco misiones: cuélate en una villa, resiste en una plaza, escapa de un helicóptero, sigue a un mensajero y saca a una informante",
+    "Take guards down quietly from behind, or fight from cover. It's your call": "Derriba a los guardias en silencio por la espalda o pelea a cubierto. Tú decides",
+    "Then roam the whole town, try five jobs for medals and pick up a new assignment every day": "Después recorre todo el pueblo, prueba cinco trabajos con medallas y toma un encargo nuevo cada día",
+    "It's a shooter, with no blood unless you turn it on. Keyboard and mouse, controller or touch": "Es un juego de disparos, sin sangre a menos que la actives. Teclado y mouse, control o pantalla táctil",
     "Starving Trials: outlast everyone in the forest": "Starving Trials: aguanta más que todos en el bosque",
     "New game: twelve start with empty hands in a huge forest. Grab a weapon, find food and be the last one standing.": "Juego nuevo: doce empiezan con las manos vacías en un bosque enorme. Toma un arma, busca comida y sé quien quede en pie al final.",
     "Block as well as you swing: swords, axes, spears, knives and bows each fight their own way.": "Bloquea tan bien como golpeas: espadas, hachas, lanzas, cuchillos y arcos pelean cada uno a su manera.",
