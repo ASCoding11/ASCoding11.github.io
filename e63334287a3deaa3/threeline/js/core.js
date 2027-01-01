@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var TL = window.TL = window.TL || {};
-  TL.GAME_NAME = 'Threeline'; TL.SLUG = 'threeline'; TL.ASSET_V = '1';
+  TL.GAME_NAME = 'Threeline'; TL.SLUG = 'threeline'; TL.ASSET_V = '2';
   TL.STEP = 1 / 60;
 
   // ------------------------------------------------------------------ tuning: every number that decides how it feels

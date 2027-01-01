@@ -188,6 +188,7 @@
     { k: 's-asteroid', n: 'Asteroid Run', d: 'asteroid-run', solo: 1 },
     { k: 's-rollaway', n: 'Sloped', d: 'rollaway', solo: 1 },
     { k: 's-swaphop', n: 'Swaphop', d: 'swaphop', solo: 1 },
+    { k: 's-threeline', n: 'Threeline', d: 'threeline', solo: 1 },
     { k: 's-stackfall', n: 'Stackfall', d: 'stackfall', solo: 1 },
     { k: 's-melon', n: 'Melon Merge', d: 'melon-merge', solo: 1 },
     { k: 's-2048', n: '2048', d: '2048', solo: 1 },
