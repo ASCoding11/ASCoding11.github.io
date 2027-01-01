@@ -43,7 +43,9 @@ down), mortars and shells too: whatever hurts the player passes its cause as the
 `BY` in `js/mission.js` has the words. On Regular, the second fall at one checkpoint or the third in a mission also
 shows "Try again on Recruit" (`#b-easy`), which changes the setting and comes back in at the checkpoint. Men who fell
 after your last checkpoint and stand up again when you fall are not counted twice in "Enemies down" (`sure`); one
-whose post stays empty when you come back (`downs`) still counts. A fall goes into the kept checkpoint at once (`keepFall()`:
+whose post stays empty when you come back (`downs`) still counts. Those emptied posts are also kept in the checkpoint
+save (`cp.dn`, optional, written by `keepDowns()` and cleared at the next checkpoint), so closing the page and pressing
+Continue counts him too. A fall goes into the kept checkpoint at once (`keepFall()`:
 one retry more, the time and the rounds), so Quit and then Continue counts it just as Try again does. If another tab has
 reached a later checkpoint or finished meanwhile (`mine` is the one this tab wrote), that one stays.
 
