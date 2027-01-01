@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While TW_PREVIEW is true the game is a private preview: it runs only in a browser that holds the preview
-   flag (sessionStorage or localStorage 'thunderwake:preview' = '1', set by the Thunderwake card on the admin page), or on
-   localhost. Without the flag the page says "Not available yet" and loads none of the game's scripts. Set it to false to
-   open the game to everyone. This is page-only gating, like the site's other hidden features: anyone who reads the source
+/* PREVIEW GATE, off since the game was released (January 2027). While TW_PREVIEW is true the game is a private preview: it runs only in a browser that holds the preview
+   flag (sessionStorage or localStorage 'thunderwake:preview' = '1'), or on
+   localhost. Without the flag the page says "Not available yet" and loads none of the game's scripts. False
+   is open to everyone. This is page-only gating, like the site's other hidden features: anyone who reads the source
    can set the flag. It is not security. */
-window.TW_PREVIEW = true;
+window.TW_PREVIEW = false;
 (function () {
   if (!window.TW_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -21,7 +21,9 @@ window.TW_PREVIEW = true;
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
 <title>Thunderwake</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Two sons of Thor, one hammer and a very angry sea serpent. A free story action game in five chapters, made from the old Norse poems and played in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/thunderwake/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0d0f12">
 <script>if (!window.TW_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze:wght@600;700;800&display=swap"><link rel="stylesheet" href="game.css">');</script>
@@ -47,5 +49,7 @@ else {
   ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 }
 </script>
+<script src="/e63334287a3deaa3/stats.js" data-game="thunderwake" data-board="off" defer></script> <!-- play time -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="thunderwake" data-name="Thunderwake" defer></script> <!-- the shop in this game (gameshop.js) -->
 </body>
 </html>

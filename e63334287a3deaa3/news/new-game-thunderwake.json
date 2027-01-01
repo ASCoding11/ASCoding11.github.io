@@ -1,0 +1,27 @@
+{
+  "kind": "game",
+  "title": "Thunderwake: two brothers, one hammer, one angry serpent",
+  "games": [
+    "Thunderwake"
+  ],
+  "img": "m/thumbs/thunderwake.jpg",
+  "tags": [
+    "Thunderwake",
+    "Story action"
+  ],
+  "items": [
+    "Throw the hammer, bend it round corners and call it back through everyone in the way.",
+    "Five chapters from the old Norse poems: crash a giants’ wedding in a veil, race goats across the sky and face the World Serpent.",
+    "Find silver off the path and cut runes that change your hammer and your lightning.",
+    "Hold out as long as you can in The long night, a survival mode that keeps your best hour."
+  ],
+  "es": {
+    "Thunderwake: two brothers, one hammer, one angry serpent": "Thunderwake: dos hermanos, un martillo y una serpiente furiosa",
+    "Thunderwake": "Thunderwake",
+    "Story action": "Acción con historia",
+    "Throw the hammer, bend it round corners and call it back through everyone in the way.": "Lanza el martillo, cúrvalo en las esquinas y llámalo de vuelta a través de todos los que estén en medio.",
+    "Five chapters from the old Norse poems: crash a giants’ wedding in a veil, race goats across the sky and face the World Serpent.": "Cinco capítulos sacados de los viejos poemas nórdicos: cuélate con velo en una boda de gigantes, corre con cabras por el cielo y enfréntate a la Serpiente del Mundo.",
+    "Find silver off the path and cut runes that change your hammer and your lightning.": "Encuentra plata fuera del camino y talla runas que cambian tu martillo y tus rayos.",
+    "Hold out as long as you can in The long night, a survival mode that keeps your best hour.": "Aguanta todo lo que puedas en La noche larga, un modo de supervivencia que guarda tu mejor hora."
+  }
+}
