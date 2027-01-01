@@ -914,5 +914,26 @@
    "If the wings stop lifting, push the nose down first, then add power.",
    "Land into the wind. It shortens your landing and keeps you straight."
   ]
+ },
+ {
+  "slug": "smooshery",
+  "folder": "smooshery",
+  "name": "Smooshery",
+  "cat": "Puzzle",
+  "players": "1",
+  "search": "free merge and discover puzzle game",
+  "tag": "A combining puzzle with 203 clay things to make.",
+  "about": "Smooshery is an original combining puzzle made of modelling clay. You start with four lumps: water, fire, dirt and wind. Drag one onto another and, if they go together, they smoosh into something new, which you can use straight away. There are 203 things to find, from mud and steam to castles, robots and dragons, and more than 700 pairs that work, so most things can be made in more than one way. There is no clock and no way to lose. Your game saves in your browser as you play.",
+  "how": [
+   "Drag one thing onto another, or tap one and then the other.",
+   "If the pair works, they turn into something new and it joins your shelf.",
+   "Look at the wanted card for something to aim for, and use a hint if you get stuck."
+  ],
+  "controls": "Mouse or touch to drag or tap. On a keyboard, Tab moves between things and Enter picks them. H is a hint and B opens the book.",
+  "tips": [
+   "Try a thing with itself. Two of the same can make something bigger.",
+   "Pairs you have already tried fade while you hold a thing, so go for the bright ones.",
+   "When you find something new, try it with the four things you started with first."
+  ]
  }
 ]
