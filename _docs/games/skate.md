@@ -2,17 +2,25 @@
 
 `e63334287a3deaa3/skate/` · [All notes](../../README.md)
 
-Curb Club (Back Room; **preview, admin page only**: `window.SKATE_PREVIEW` at the top of its `index.html` sends
-anyone without the `skate:preview` flag, which the admin page's "Curb Club (preview)" button sets, back to the Back
-Room before the game loads; localhost always opens it. It was public for a short while on 23 December 2026. While it
-is a preview it has no Back Room card, phone row, typed address, Games page, leaderboard, Parties or Online entry,
-or What's new entry, and invite links open nothing: to play together, everyone opens it from the admin page and
-types the same room code. `new-games-launch.md` has the steps to open it), an original arcade skateboarding game:
-two-minute runs, free skate, a lesson, and battles against bots or up to 8 people online (three.js r187 from
-`/lib/three/r187/` with `../autores.js` and `../modelkit.js`; Web Audio; Firebase only for stats.js
-and online rooms under the prefix `gr`). Its crew, spots, gap names, music and signature tricks are its own: no real
-skaters, brands or songs, and nothing from other skating games; ordinary skate words (kickflip, revert) are fine.
-Nothing is for sale.
+Curb Club (Back Room; public since 1 January 2027), an original, realistic skateboarding game: two-minute runs, free
+skate, a lesson, and battles against bots or, once online play is on, up to 8 people (three.js r187 from
+`/lib/three/r187/` with `../autores.js` and `../modelkit.js`; Web Audio; Firebase only for stats.js and online rooms
+under the prefix `gr`). Its crew, spots, gap names, music and signature tricks are its own: no real skaters, brands or
+songs, and nothing from other skating games; ordinary skate words (kickflip, revert) are fine. Nothing is for sale.
+
+**Online play is switched off** by one line at the top of `index.html`, `window.SKATE_ONLINE = false` (owner decision,
+1 January 2027: it opens later). While it is off there is no Play online button, no ranking, the game server scripts are not loaded, no room is opened, nothing is sent to
+the leaderboard, and an invite link (`#gr-abcd`) stays on the title with a line saying online opens soon. `?online=1` turns it on,
+on localhost only; `tests/online.js` and the site tests use that. Saved progress is the same either way. To switch it on, an owner decides, then:
+
+1. `SKATE_ONLINE = true`, and take `data-board="off"` off the `stats.js` line.
+2. Put back its line in three shared lists: `party.js`
+   `{ k: 'gr', n: 'Curb Club', d: 'skate', max: 8, nk: 'skate:name', ids: { name: 'name', room: 'room', join: 'onGo' } },`,
+   `social.js` `{ k: 'gr', n: 'Curb Club', d: 'skate', room: ROOM },`, and its board in `leaderboard.js` with its `TOP_PICK` and
+   table entries (copy them from commit `4361936`).
+3. Say online again on the card (with `data-invite="gr"` on Play), the phone row, `gamesearch.js` and `play/games.json`, then
+   run `python3 .claude/scripts/gen_play_pages.py`.
+4. Change the switched-off rule in `_tests/games/skate.mjs` to match, and write a What's new entry.
 
 - **Files.** `core.js` (window.CC) is the world and the skating with no drawing, stepped at 120 a second, and runs
   in Node; its tuning is all in `CC.PH` and the trick tables under it. `levels.js` has the level builder
