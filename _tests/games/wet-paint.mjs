@@ -138,7 +138,10 @@ export default {
     // a thief and a guard in one round: what the thief has sketched is sketched in the guard's window too
     then: async (a, b, both) => {
       const go = () => { const b = document.querySelector('#netGo'); return !b.hidden && !b.disabled; }; a.need(await both(5000, async () => await a.eval(go) || await b.eval(go)), 'nobody in the room can start: ' + await a.text('#netWait')); await (await a.eval(go) ? a : b).press('#netGo'); a.need(await both(6000, async () => await a.eval(() => WP.online.view()) === 'brief' && await b.eval(() => WP.online.view()) === 'brief'), 'the round did not come to both windows'); for (const t of [a, b]) await t.press('#netReady');
-      a.same([await a.eval(() => WP.museum.job.side()), await b.eval(() => WP.museum.job.side())], ['thief', 'guard'], 'the sides'); a.same(await b.eval(() => WP.museum.job.wanted.map(w => w.id)), await a.eval(() => WP.museum.job.wanted.map(w => w.id)), 'the three pictures in the second window'); await both(9500); await at(a, 0); await a.page.keyboard.down('f'); const ok = await both(5000, () => b.eval(() => WP.online.now().st.w[0].step === 1)); await a.page.keyboard.up('f'); a.need(ok, 'the second window never heard of the sketch');
+      a.same([await a.eval(() => WP.museum.job.side()), await b.eval(() => WP.museum.job.side())], ['thief', 'guard'], 'the sides'); a.same(await b.eval(() => WP.museum.job.wanted.map(w => w.id)), await a.eval(() => WP.museum.job.wanted.map(w => w.id)), 'the three pictures in the second window'); await both(9500);
+      // the other window doesn't take a thief for somewhere they can't have walked to yet, so wait for as long as the walk would take
+      await at(a, 0); a.need(await both(25000, () => a.eval(() => { const r = WP.online.now().recs[WP.net.uid], m = WP.museum.pos; return !!r && Math.hypot(r.x - m.x, r.z - m.z) < 0.6; })), 'the thief never got to the picture');
+      await a.page.keyboard.down('f'); const ok = await both(5000, () => b.eval(() => WP.online.now().st.w[0].step === 1)); await a.page.keyboard.up('f'); a.need(ok, 'the second window never heard of the sketch');
     },
   },
   breaks: [
