@@ -301,15 +301,16 @@ const zoneOf = i => ZONES[Math.floor(i / ZONE_LEN) % ZONES.length];
 function zoneName(z) { return ZONES[z % ZONES.length].name + ROMAN[Math.min(Math.floor(z / ZONES.length), ROMAN.length - 1)]; }
 
 // ---------- ships ----------
+// Ships are looks only, so they are slow to earn (owner decision, January 2027); going on after a crash (REVIVE_COST) stays cheap.
 const SKINS = [
   { id: 'comet',  name: 'Comet',  cost: 0,   body: '#F4F7FF', trail: ['#7FE7FF'] },
-  { id: 'ember',  name: 'Ember',  cost: 60,  body: '#FFE0C2', trail: ['#FF6A3D', '#FFC24B'] },
-  { id: 'mint',   name: 'Mint',   cost: 100, body: '#E4FFF3', trail: ['#3DF5A6', '#7FE7FF'] },
-  { id: 'violet', name: 'Violet', cost: 150, body: '#F1E6FF', trail: ['#A77BFF', '#FF7AD9'] },
-  { id: 'gold',   name: 'Gold',   cost: 220, body: '#FFF3C4', trail: ['#FFD24B', '#FF9F1C'] },
-  { id: 'rose',   name: 'Rose',   cost: 300, body: '#FFE3EC', trail: ['#FF4F86', '#FFB3C8'] },
-  { id: 'prism',  name: 'Prism',  cost: 450, body: '#FFFFFF', trail: 'rainbow' },
-  { id: 'nova',   name: 'Nova',   cost: 700, body: '#FFFFFF', trail: ['#FFFFFF', '#7FE7FF', '#A77BFF'], sparkle: true },
+  { id: 'ember',  name: 'Ember',  cost: 1000, body: '#FFE0C2', trail: ['#FF6A3D', '#FFC24B'] },
+  { id: 'mint',   name: 'Mint',   cost: 1500, body: '#E4FFF3', trail: ['#3DF5A6', '#7FE7FF'] },
+  { id: 'violet', name: 'Violet', cost: 2200, body: '#F1E6FF', trail: ['#A77BFF', '#FF7AD9'] },
+  { id: 'gold',   name: 'Gold',   cost: 3000, body: '#FFF3C4', trail: ['#FFD24B', '#FF9F1C'] },
+  { id: 'rose',   name: 'Rose',   cost: 4000, body: '#FFE3EC', trail: ['#FF4F86', '#FFB3C8'] },
+  { id: 'prism',  name: 'Prism',  cost: 5500, body: '#FFFFFF', trail: 'rainbow' },
+  { id: 'nova',   name: 'Nova',   cost: 8000, body: '#FFFFFF', trail: ['#FFFFFF', '#7FE7FF', '#A77BFF'], sparkle: true },
 ].map(k => ({ ...k, trailC: k.trail === 'rainbow' ? null : k.trail.map(hexRgb) }));
 const skinById = id => SKINS.find(k => k.id === id) || SKINS[0];
 function trailCss(k) {

@@ -93,6 +93,10 @@ Credits are only ever earned by driving; nothing is for real money.
 - **Sheets on a short window:** the last buttons of Settings and How to drift sit in `.acts`, which sticks to the bottom
   of the sheet, so Done is always in view (its offsets are the padding of `.box`). While a sheet is open a message shows
   at the top, off those buttons.
+- **Looks are slow to earn on purpose** (owner decision, January 2027: playing shouldn't buy looks quickly): stripes, kits,
+  wheels and smoke cost 15,000 to 150,000 credits (`js/cars.js`), 25 times the old prices, against about 450 to 500 credits
+  a minute. Cars, parts and what driving pays are as before, so nobody falls behind. Looks are saved by their place in
+  those lists: never reorder them.
 - **Looks with a price are on sale** since January 1, 2027, for credits from play: `LOOKS_OPEN = true` in `js/game.js`.
   Set to `false`, the Look tab leaves out stripes, kits, wheels and smoke a save doesn't own, and a heading with nothing left under it but
   the free one. Owners (`captains.js`, which arrives after the game) see and can buy them all. What a save owns stays

@@ -6,11 +6,12 @@
   'use strict';
   const T = window.THREE, MK = window.MK, DR = window.DR, PI = Math.PI;
   const PAINTS = ['#e8572a', '#c8102e', '#7d2434', '#ef6aa0', '#5a3fb0', '#1f2a44', '#2b6fd6', '#62b6e8', '#12b5a6', '#2f8f5b', '#9ccc3c', '#f2c230', '#c98b4a', '#e9ecef', '#8b929b', '#1b1d22'];
-  const SMOKES = [['#f4f4f4', 'White', 0], ['#3a3d44', 'Charcoal', 800], ['#ff9a6b', 'Peach', 1200], ['#8fd0ff', 'Sky', 1200], ['#ffb3d6', 'Pink', 1600], ['#b6f09a', 'Lime', 1600], ['#c3a6ff', 'Violet', 2200], ['#ff5a4a', 'Red', 2600], ['#ffd84a', 'Gold', 3500], ['party', 'Confetti', 6000]];
-  const RIMS = [['steel', 'Steelies', 0], ['multi', 'Tens', 700], ['five', 'Fives', 900], ['turbine', 'Turbines', 1400], ['dish', 'Deep dish', 1800], ['wire', 'Wires', 2200], ['aero', 'Aero discs', 2600]];
+  // The last number is the price. Looks are slow to earn (owner decision, January 2027): cars and parts keep theirs.
+  const SMOKES = [['#f4f4f4', 'White', 0], ['#3a3d44', 'Charcoal', 20000], ['#ff9a6b', 'Peach', 30000], ['#8fd0ff', 'Sky', 30000], ['#ffb3d6', 'Pink', 40000], ['#b6f09a', 'Lime', 40000], ['#c3a6ff', 'Violet', 55000], ['#ff5a4a', 'Red', 65000], ['#ffd84a', 'Gold', 90000], ['party', 'Confetti', 150000]];
+  const RIMS = [['steel', 'Steelies', 0], ['multi', 'Tens', 17500], ['five', 'Fives', 22500], ['turbine', 'Turbines', 35000], ['dish', 'Deep dish', 45000], ['wire', 'Wires', 55000], ['aero', 'Aero discs', 65000]];
   const RIMC = ['#c9d0d8', '#f4f4f2', '#22252b', '#c9a227', '#b8743a', '#d63b2f', '#2b6fd6', '#e85fa8'];
-  const STYLES = [['plain', 'Plain', 0], ['twin', 'Twin stripes', 600], ['side', 'Side flash', 600], ['two', 'Two-tone', 1200], ['slash', 'Slashes', 1800]];
-  const KITS = [['stock', 'Factory', 0], ['street', 'Street', 1500], ['duck', 'Ducktail', 3000], ['wing', 'Big wing', 5000]];
+  const STYLES = [['plain', 'Plain', 0], ['twin', 'Twin stripes', 15000], ['side', 'Side flash', 15000], ['two', 'Two-tone', 30000], ['slash', 'Slashes', 45000]];
+  const KITS = [['stock', 'Factory', 0], ['street', 'Street', 40000], ['duck', 'Ducktail', 75000], ['wing', 'Big wing', 125000]];
   // the look of a car: every field has a safe value, whatever a save or another player sends
   const pick = (v, n) => { v = Math.floor(+v); return v >= 0 && v < n ? v : 0; };
   const cleanLook = (id, l) => { l = l || {}; const c = DR.carOf(id), hex = (v, d) => /^#[0-9a-f]{6}$/i.test(v || '') ? v : d; return { paint: hex(l.paint, c.paint), two: hex(l.two, '#f4f4f2'), style: pick(l.style, STYLES.length), rim: pick(l.rim, RIMS.length), rimc: hex(l.rimc, '#c9d0d8'), smoke: pick(l.smoke, SMOKES.length), kit: pick(l.kit, KITS.length), low: DR.clamp(+l.low || 0, 0, 1), camber: DR.clamp(l.camber == null ? 0.4 : +l.camber || 0, 0, 1) }; };

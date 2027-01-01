@@ -2,10 +2,7 @@
 
 `e63334287a3deaa3/ski/` · [All notes](../../README.md)
 
-Powder Flip (Back Room; **preview, admin page only**: `window.SKI_PREVIEW` at the top of its `index.html` sends
-anyone without the `ski:preview` flag, which the admin page's "Powder Flip (preview)" button sets, back to the Back
-Room before the game loads; localhost always opens it. Until it opens it has no card, phone row, typed address,
-Games page, leaderboard or What's new entry; `ski-launch.patch` holds all of them, with the steps on top), a
+Powder Flip (Back Room, Sports; open to everyone since January 2027, typed address `/powder-flip`), a
 single-player freestyle ski game (three.js r187, `../autores.js`, `../modelkit.js` for the skier; everything else,
 mountain, sky, sound and music, is made in code). One endless mountain, one life, one score: a fall ends the run.
 One stick and one button: carve on snow, spin and flip in the air; hold to tuck, let go to jump, hold in the air to
@@ -40,9 +37,10 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
   bests). The bests are written when a run ends and when it is left (`leave`: Menu, Start again, R, the page closed or
   put away), and a new daily best goes to the ranking at the same moments (and again at the end of the run if the first send got no
   answer: `rank`); a run counts only when it ends. Both go on
-  from the save as it is stored at that moment (`newest`), so what another tab saved stays. While `SKI_PREVIEW` is on, Settings has **Unlock everything** (`powderflip:test`): every skier, outfit and
-  ski, and a start in any part of the mountain, played on a copy of the save so bests, goals, stats and the daily
-  ranking aren't touched; it disappears when the game opens. With Graphics on Auto, a slow machine steps itself down
+  from the save as it is stored at that moment (`newest`), so what another tab saved stays. `window.SKI_PREVIEW` at the top of `index.html` is off since the game opened. Turned on, it sends anyone
+  without the `ski:preview` flag back to the Back Room, and gives Settings an **Unlock everything** switch
+  (`powderflip:test`) that plays on a copy of the save, so bests, goals, stats and the daily ranking aren't touched.
+  Escape pauses and carries on in a run, and goes back from the menu screens. With Graphics on Auto, a slow machine steps itself down
   on the title screen, or to Low behind a short fade in the middle of a run (`slow` in the save, `pace()` and
   `toLow()` in `js/game.js`; Low's cheaper shader lines are under `#ifdef LOW`). Nothing can end a run in the first
   160 m except landing a flip badly (`PF.FREE`). Stats: `score`, `dist`, `trick`, `flips`; `goals` is also kept in
