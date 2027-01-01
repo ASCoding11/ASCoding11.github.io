@@ -7,7 +7,7 @@
   'Something went wrong loading the game. Try reloading the page.': 'Algo salió mal al cargar el juego. Prueba a recargar la página.',
   'A horse, a six-gun and a whole basin to ride. The Kell gang has the town of Longspur by the throat, and the Sheriff is one deputy short.': 'Un caballo, un revólver y toda una cuenca por recorrer. La banda de Kell tiene al pueblo de Longspur agarrado por el cuello, y a la sheriff le falta un ayudante.',
   'Continue': 'Continuar', 'New game': 'Partida nueva', 'Start over? This replaces your saved game': '¿Empezar de cero? Esto reemplaza tu partida guardada', 'How to play': 'Cómo jugar', 'Settings': 'Ajustes', 'Back Room': 'Back Room',
-  'Preview. Saves in this browser.': 'Versión de prueba. Se guarda en este navegador.', 'Paused': 'En pausa', 'Back to the saddle': 'De vuelta a la silla', 'Map': 'Mapa', 'Save and leave': 'Guardar y salir', 'Back': 'Volver', 'Close': 'Cerrar', 'Leave': 'Salir', 'Yes': 'Sí',
+  'Saves in this browser.': 'Se guarda en este navegador.', 'Paused': 'En pausa', 'Back to the saddle': 'De vuelta a la silla', 'Map': 'Mapa', 'Save and leave': 'Guardar y salir', 'Back': 'Volver', 'Close': 'Cerrar', 'Leave': 'Salir', 'Yes': 'Sí',
   // how to play
   'Take jobs from the Sheriff, buy what you need along Main Street, and ride anywhere you can see.': 'Acepta trabajos de la sheriff, compra lo que necesites en la calle Mayor y cabalga hasta donde alcance la vista.',
   'Folk in town are not targets. Outlaws show as red marks on the compass once they have seen you; the brass diamond is your job.': 'La gente del pueblo no es un blanco. Los forajidos aparecen como marcas rojas en la brújula cuando te han visto; el rombo dorado es tu trabajo.',

@@ -1,4 +1,4 @@
-// Longspur: an admin-only preview. window.__ls is the game, there because the browser is driven by a script
+// Longspur. window.__ls is the game, there because the browser is driven by a script
 const gone = () => !document.querySelector('.scr') && !document.querySelector('#screens .veil.on');
 const fresh = async t => { await t.press('.menu .btn.go'); await t.needs(() => __ls.state === 'play', 3000, 'New game did not start'); await t.run(300); };
 const stand = (t, x, z, a = 0) => t.eval(([x, z, a]) => { const p = __ls.player; if (p.a.mount) p.a.off(); p.a.place(x, z, a); }, [x, z, a]);
@@ -24,7 +24,6 @@ const JOBS = 'rustlers, the hideout and the last Kell: every one of them has to 
 
 export default {
   limit: 300,
-  flags: { 'longspur:preview': '1' },
   ready: () => window.__lsReady && !document.querySelector('#ls'),
   start: t => t.press('.menu .btn.go'),
   playing: () => __ls.state === 'play' && !document.querySelector('.scr'),
