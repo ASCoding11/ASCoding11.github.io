@@ -1,4 +1,4 @@
-/* Hunger Trials in Spanish (the Back Room's lang.js: see its notes). English → Spanish, in our own words. Loaded in the
+/* Starving Trials in Spanish (the Back Room's lang.js: see its notes). English → Spanish, in our own words. Loaded in the
    <head> right after lang.js, before the game's own scripts. Fixed page text is switched by lang.js itself; words the
    game puts together (the HUD, messages, the feed, the logbook, the map) go through HK.t() in core.js, which uses this
    list and fills in the {name} parts. Bot names, player names and the game's name stay as they are. Spanish is "tú",
@@ -9,7 +9,8 @@
     // ---------------- menu, lobby, pause, end ----------------
     'Find a weapon. Find cover. Be the last one standing.': 'Busca un arma. Busca dónde cubrirte. Sé quien quede en pie.',
     'Your name': 'Tu nombre', 'Contender': 'Contendiente',
-    'Play solo against bots': 'Jugar solo contra bots',
+    'Play solo against bots': 'Jugar solo contra bots', 'Play against bots': 'Jugar contra bots',
+    'Playing with friends isn\'t open yet. Bots are.': 'Jugar con amigos aún no está abierto. Contra bots, sí.',
     'Play online: room code': 'Jugar en línea: código de sala', 'Join or create': 'Entrar o crear',
     'How to play': 'Cómo se juega', 'Settings': 'Ajustes', 'Language': 'Idioma',
     'Everyone starts on a stone around the ring with nothing in their hands. Weapons and supplies lie in the middle and all over the forest. Last one standing wins. A blade only hurts what it actually passes through, so aim your cuts, raise your guard when a swing is coming (raise it at the last moment and you parry), and watch your stamina.':
@@ -52,6 +53,7 @@
     'Bots': 'Bots', 'Easy': 'Fáciles', 'Normal': 'Normales', 'Hard': 'Difíciles',
     // your look (menu)
     'Your look': 'Tu aspecto', 'New face': 'Otra cara', 'Surprise me': 'Sorpréndeme', 'Done': 'Listo',
+    'Drag to turn round.': 'Arrastra para girar.',
     'Drag to turn round. Other players see you like this.': 'Arrastra para girar. Así te ven los demás.',
     'Build': 'Complexión', 'Masculine': 'Masculina', 'Feminine': 'Femenina',
     'Head': 'Cabeza', 'Oval': 'Ovalada', 'Square': 'Cuadrada', 'Round': 'Redonda', 'Narrow': 'Estrecha', 'Heart': 'De corazón', 'Rugged': 'Marcada',

@@ -106,6 +106,28 @@
   ]
  },
  {
+  "slug": "starving-trials",
+  "folder": "hemlock",
+  "name": "Starving Trials",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free survival game in your browser",
+  "tag": "A forest survival game: start with nothing, find food and a weapon, and outlast eleven bots.",
+  "about": "Starving Trials is a single-player survival game set in one big forest. Twelve contenders begin on a ring of stones with empty hands, and eleven of them are bots. You look for a knife, sword, axe, spear or bow, live on what grows wild, climb trees, hide in bushes and sleep when you dare, while day turns to night and the fog closes in. Storms, steam vents, wildfire, wolves, a stampede and a flash flood keep everyone moving. The last one standing wins.",
+  "how": [
+   "Pick Easy, Normal or Hard, choose how you look and press Play against bots.",
+   "Decide early: run in for the weapons by the stones, or slip into the trees and search there.",
+   "Eat and rest when it is quiet. Some wild food is poisonous, and it is different food every match, so check the logbook first.",
+   "Block when a swing comes in, strike when it is spent, and stay ahead of the fog until nobody else is left."
+  ],
+  "controls": "W A S D to walk, tap W twice and hold to sprint, mouse to look, click to swing, hold Shift to block or aim the bow, E to pick up or climb a tree, and R to eat. Touch controls appear on phones.",
+  "tips": [
+   "Raise your guard just as a swing comes in and you parry it.",
+   "Hounds can't climb. A tree is a good place to wait.",
+   "The first supply crate lands within the first minute and has the backpack in it."
+  ]
+ },
+ {
   "slug": "driftfall",
   "folder": "drop-zone",
   "name": "Battle Royale",
