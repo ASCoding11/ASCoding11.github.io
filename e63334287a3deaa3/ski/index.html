@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While SKI_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'ski:preview' = '1', set by the "Powder Flip (preview)" button on the admin
-   page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
-   Set it to false to open the game to everyone, then put its card and the rest in (../ski-launch.patch has the steps).
+/* PREVIEW GATE, off since January 2027: the game is open to everyone. While SKI_PREVIEW is true the game is a private
+   preview: it opens only in a browser that holds the preview flag (sessionStorage or localStorage 'ski:preview' = '1'),
+   or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
    Page-only gating like Hunger Trials': it is not security. */
-window.SKI_PREVIEW = true;
+window.SKI_PREVIEW = false;
 (function () {
   if (!window.SKI_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -24,7 +23,8 @@ window.SKI_PREVIEW = true;
 <script src="es.js"></script> <!-- Powder Flip's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Powder Flip</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/ski/">
 <meta name="description" content="Powder Flip: a 3D ski game. Ride down one endless mountain, throw spins and flips off the jumps, and land every one: a single fall ends the run. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1b2747">
