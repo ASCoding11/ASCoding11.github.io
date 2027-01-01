@@ -22,7 +22,8 @@ Spanish in `js/es.js`.
 
 **It is an original story:** it was asked for as "like" a well-known armoured-hero film, and only the kind of game
 is meant. Never add that film's names, suit shapes, red and gold, round chest light, face plate, villains, scenes,
-lines or music. Nobody is killed: people are knocked out cold. No swearing or sexual content. Read its `DESIGN.md`
+lines or music. That goes for paints too: none is red or orange-red all over, because beside the warm chest lamp
+it reads as red and gold at night. Nobody is killed: people are knocked out cold. No swearing or sexual content. Read its `DESIGN.md`
 (world, suits, chapters, look, rules, code) before changing it.
 
 - **Files:** plain scripts in `js/`, one per system, all on `window.SR`, each with its use written at the top (the
