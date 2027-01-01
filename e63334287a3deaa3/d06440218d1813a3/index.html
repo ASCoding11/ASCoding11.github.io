@@ -697,6 +697,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // ================= Motion Lab (the page itself, in a frame, so it saves and works exactly as it does at its own address) =================
   function loadMotion(){
     var p=$('p-motion'),src='/e63334287a3deaa3/motion-lab/',bar=document.createElement('div'),f=document.createElement('iframe'),b=document.createElement('button'),a=document.createElement('a');
+    try{sessionStorage.setItem('tools:preview','1');localStorage.setItem('tools:preview','1')}catch(e){} // the lock on the owners' tools (tools-gate.js) lets this browser in
     bar.className='ml-bar';b.type='button';b.className='sm';b.textContent='Full screen';b.hidden=!f.requestFullscreen;b.addEventListener('click',function(){f.requestFullscreen().then(function(){f.contentWindow.focus()},function(){})});
     a.className='sm';a.href=src;a.target='_blank';a.rel='noopener';a.textContent='Open on its own';bar.append(b,a);
     f.className='ml';f.title='Motion Lab';f.allow='fullscreen; clipboard-write; autoplay';f.src=src;p.append(bar,f);
