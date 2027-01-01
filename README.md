@@ -92,6 +92,7 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Thereabouts](_docs/games/thereabouts.md) `e63334287a3deaa3/thereabouts/`: a daily estimation game
 - [Poopdle](_docs/games/poopdle.md) `e63334287a3deaa3/poopdle/`: a daily word ladder like Weaver
 - [Hotspot](_docs/games/hotspot.md) `e63334287a3deaa3/hotspot/`: a daily "find the mystery country" game like Globle
+- [Road Rascals](_docs/games/roadhop.md) `e63334287a3deaa3/roadhop/`: a road-crossing hopper for one player, two on one keyboard, or up to 8 online
 
 ## Preview games
 
@@ -112,7 +113,6 @@ Open only from the admin page.
 - [Swaphop](_docs/games/swaphop.md) `e63334287a3deaa3/swaphop/`: a short blocky obby where every jump swaps which blocks are solid
 - [Say Squish!](_docs/games/say-squish.md) `e63334287a3deaa3/say-squish/`: a party game for phones: squeeze into the group photo, for 2 to 8 by link or alone with bots
 - [Wet Paint](_docs/games/wet-paint.md) `e63334287a3deaa3/wet-paint/`: a museum heist: paint fakes and swap them, or play the guard *(long: search it)*
-- [Road Rascals](_docs/games/roadhop.md) `e63334287a3deaa3/roadhop/`: a road-crossing hopper for one player, two on one keyboard, or up to 8 online
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
 - [Greenroom](_docs/games/surf.md) `e63334287a3deaa3/surf/`: a single-player surfing game, sister to Powder Flip
 - [Full Paddock](_docs/games/paddock.md) `e63334287a3deaa3/paddock/`: an original circuit racing game with 27 cars of every kind, from a town hatchback to a stock car and a Grand Prix single-seater, on eight circuits

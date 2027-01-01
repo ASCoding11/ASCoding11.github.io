@@ -5,7 +5,7 @@
 in-game party chat (Back Room). Every multiplayer game loads it with one line in its `<head>`
 (`<script src="/e63334287a3deaa3/gamechat.js" defer></script>`): Shell Crackers, Rumble Karts, Slipstream,
 Boostball, Slither Snake, Showdown, Backrooms 1v1–4v4, Chromaflage, Spire, Turbo Trail, Escapade, Updraft, Props vs
-Hunters, Tumble Trials, Deepword, Puffer Party, Putt Putt and Smash Dudes. It does nothing unless the game is open
+Hunters, Tumble Trials, Deepword, Puffer Party, Putt Putt, Smash Dudes and Road Rascals. It does nothing unless the game is open
 inside a Back Room page whose Online panel offers `window.BackRoomChat` (the home page's game layer, the phone page,
 or party.js's own layer) and the player is in a party with someone else; a game opened on its own shows nothing new.
 Then the party chat shows as a small feed on the left (about a third of the way down; fewer lines on a short screen)

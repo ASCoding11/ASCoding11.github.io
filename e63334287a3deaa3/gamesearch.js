@@ -120,6 +120,7 @@
     'fastbreak': 'basketball hoops 3v3 sports',
     'fairwild': 'golf golfing sports clubs courses',
     'hush-pools': 'horror scary creepy pools liminal stealth quiet',
+    'roadhop': 'road crossing cross street traffic frog hop hopper jump cars trains animals endless arcade race',
     'crosswind': 'flight simulator plane airplane aeroplane pilot flying airliner cockpit landing airport',
     'stringwatch': 'horror scary creepy puppets night survive',
     'backrooms-escape': 'horror scary creepy backrooms liminal tapes escape',
@@ -236,7 +237,7 @@
     'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o',
     'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2',
     'coil': 'o', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
-    'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's', 'crosswind': 's',
+    'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's', 'crosswind': 's', 'roadhop': 'os2',
     'hype-cycle-exchange': 's', 'boxed': 'sd'
   };
   var HOW_WORDS = { o: 'online multiplayer', s: 'solo', 2: '2p local', c: 'coop', d: 'daily puzzle' };
@@ -265,7 +266,7 @@
       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
       'Basketball, soccer, football, volleyball, air hockey and golf, big and mini.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire y golf, grande y mini.',
       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
-      'Quick games with a joystick feel: a snake arena, two one-button runners, tower defense, a garden to sweep and a flood to clear.':
+      'Quick games with a joystick feel: a snake arena, two one-button runners, tower defense, a garden to sweep, a flood to clear and a road to hop across.':
         'Juegos rápidos con sensación de joystick: una arena de serpientes, dos juegos de correr con un botón, defensa de torres, un jardín que barrer y una inundación que despejar.',
       'Snakes, runners, tower defense and more.': 'Serpientes, carreras, defensa de torres y más.',
       'On the court, the field and the green': 'En la cancha, el campo y el green', 'Duels, brawls and battles': 'Duelos, peleas y batallas', 'Snakes, runners and more': 'Serpientes, carreras y más',
