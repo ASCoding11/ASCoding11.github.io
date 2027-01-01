@@ -15,7 +15,7 @@ Keeps a player in their online room through a bad connection, and tells them whe
   typed code by Slipstream, Slither Snake, Spire, Turbo Trail, Tumble Trials, Escapade, Updraft, Putt Putt, Shell Crackers, Backrooms 1v1–4v4, Battle Royale,
   Blockstorm, Sky Duel, Bed Battles, Dark Splash, Patch Attack and Curb Club. The other online games already say it in their own lobby or waiting screen.
 - **`NetKeep.hold(me)`**, for the games whose rooms are straight on Firebase: Showdown, Props vs Hunters, Deepword, Puffer Party, Scribble Live, Smash Dudes, Glidepuck,
-  Tank Duel, Sumo Duel, Sandspike and Golf Tour. Called right after joining instead of `me.onDisconnect().remove()`; it returns a function that the
+  Tank Duel, Sumo Duel, Sandspike, Golf Tour and Road Rascals. Called right after joining instead of `me.onDisconnect().remove()`; it returns a function that the
   game calls first thing when it leaves (`refs.keep`). It asks for the on-disconnect removal again on every reconnect (Firebase forgets it after one use, which left
   ghosts), puts the entry back whole when it was removed or only bits of it are there, keeps one newest state while there is no connection instead
   of a queue of old positions (a part the game names by its path, `'ev/e5'`, goes to its place in it: Firebase takes a path in an update, never in a set), and opens a new connection when Firebase has answered nothing for 12 seconds. While there is no connection it starts
