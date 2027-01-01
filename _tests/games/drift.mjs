@@ -1,5 +1,4 @@
 // Slide Squad
-import { OWNERS } from '../../functions/_captains.js';
 const go = () => DBG.G && DBG.G.phase === 'go' && document.querySelector('#pause').hidden && document.querySelector('#res').hidden;
 const drive = async (t, mode = 'run', place = 'lot') => { await t.press('#mDrive'); await t.press(`#modeSeg [data-v=${mode}]`); await t.press(`[data-p=${place}]`); await t.needs(go, 9000, 'the drive never started'); };
 const end = async (t, n) => { await t.eval(n => { DBG.G.S.total = n; DBG.finish(); }, n); await t.needs(() => !document.querySelector('#res').hidden, 5000, 'the time is up and there are no results'); await t.run(1100); };
@@ -11,7 +10,6 @@ const RACE = 'a race is all its laps, the place you take pays, the first win pay
 const GARAGE = 'every step of a part costs its price and the car gets quicker, a look is tried on first, and both stay';
 const STREAK = 'the Daily slide counts days in a row: each pays more, short of the target it is not done, and a missed day starts again';
 const CHAIN = 'swapping sides raises the multiplier, a hard knock loses the chain, and in a free drift every slide you bank pays';
-const LOOKS = 'until looks go on sale only an owner sees the ones with a price, and a look you own stays yours';
 const PICK = 'all six places fit on a laptop screen, and a message never covers one';
 const HUD = 'the race list agrees with the big place number at once, and the gaps and the speed can be read';
 const CUP = 'a cup is three races against the same five people, the points add up, the winner is paid once, and a plain race is as it was after it';
@@ -20,9 +18,6 @@ const DONE = 'Done stays in view in Settings on a short window, and a message ne
 const laps = (t, n) => t.eval(n => { const r = DBG.G.race; for (let i = 0; i < 120 * 900 && r.phase !== 'end' && r.me.n0 < n; i++) { r.ev.length = 0; r.step({ steer: 0, thr: 0, brk: 0, hb: 0 }); } return [r.me.n0, r.phase]; }, n);
 // to the results of a race; slides, clean passes and a clean race pay a little each, so they are left out. The credits it brought
 const flag = async t => { await laps(t, 99); t.same(await t.eval(() => DBG.G.race.phase), 'end', 'a race of a quarter of an hour'); const a = await t.eval(() => { Object.assign(DBG.G.race.me, { slid: 0, passes: 0, knocks: 1 }); return DBG.save.cr; }); await t.needs(() => !document.querySelector('#res').hidden, 9000, 'the race is over and there are no results'); const n = await t.eval(() => DBG.save.cr) - a; t.same((await t.text('#resC')).replace(/\D/g, ''), '' + n, 'the credits on the results'); return n; };
-
-// stands in for the signed-in account; captains.js only arrives once the game itself has loaded
-const as = async (t, id) => { await t.needs(() => window.__captains, 9000, 'captains.js never loaded'); return t.eval(id => __captains.as(id), id); };
 
 export default {
   ready: () => window.DBG && !document.querySelector('#home').hidden && document.querySelector('#load').hidden,
@@ -109,22 +104,15 @@ export default {
       await t.eval(() => { DBG.G.o.auto = null; }); await t.press('#rAgain'); await t.needs(go, 9000, 'no third race'); const c = await flag(t); t.same(await t.eval(() => DBG.G.race.me.done), false, 'a race you stood still in is finished'); t.check(c > 0 && c < b / 2, `${c} credits for standing still, ${b} for a win`);
       await t.load(true); await t.press('#mDrive'); await t.press('#modeSeg [data-v=race]'); t.same([await t.text('[data-p=lot] .pos'), await t.text('[data-p=lot] span.b')], ['1st', time], 'the best place and time on the card after opening the game again');
     },
-    [LOOKS]: async t => {
-      const shown = () => t.eval(() => [document.querySelectorAll('#garB .pr').length, document.querySelectorAll('#garB .opt button').length, [...document.querySelectorAll('#garB .sec')].map(e => e.textContent)]), tab = async () => { await t.press('#mGar'); await t.press('#garT [data-t=look]'); };
-      const none = [0, 0, ['Paint', 'Wheel colour']]; await as(t, null); await tab(); t.same(await shown(), none, 'prices, looks to pick and headings, signed out'); await as(t, 'somebody'); t.same(await shown(), none, 'the same for a signed-in player');
-      t.need(await as(t, OWNERS[0]), 'the owner is not taken for one'); const o = await shown(); t.check(o[0] > 9 && o[2].length === 6, 'an owner sees ' + JSON.stringify(o)); await as(t, null); t.same(await shown(), none, 'the same after the owner signs out');
-      await t.eval(() => { DBG.save.bits['style:2'] = 1; DBG.store(); }); await t.load(true); await as(t, null); await tab(); t.same(await shown(), [0, 2, ['Paint', 'Stripes', 'Wheel colour']], 'the same with one set of stripes bought before'); await t.press('#garB .opt button:nth-child(2)'); await t.load(true); t.same(await t.eval(() => DBG.save.own[DBG.save.car].look.style), 2, 'the stripes on the car after opening the game again');
-      await t.press('#mGar'); await t.press('#garT [data-t=cars]'); t.check((await shown())[0] > 0, 'the cars lost their prices'); await t.press('#garT [data-t=parts]'); t.check((await shown())[0] > 0, 'the parts lost their prices');
-    },
     [GARAGE]: async t => {
-      const cash = n => t.eval(n => { DBG.save.cr = n; DBG.store(); }, n), tab = async k => { await t.press('#mGar'); await t.press(`#garT [data-t=${k}]`); }, menu = () => t.press('#homeBtn'); await as(t, OWNERS[0]); // an owner, so the looks with a price are there
+      const cash = n => t.eval(n => { DBG.save.cr = n; DBG.store(); }, n), tab = async k => { await t.press('#mGar'); await t.press(`#garT [data-t=${k}]`); }, menu = () => t.press('#homeBtn');
       const fast = async () => { await drive(t, 'free'); await t.key('ArrowUp', 4000); const v = await t.eval(() => DBG.G.c.v); await t.key('Escape'); await t.press('#pQuit'); return v; }, v = await fast();
       await tab('parts'); const part = () => t.eval(() => { const p = document.querySelector('#garB .part'), b = p.querySelector('.buy'); return [p.querySelectorAll('.pips .y').length, b ? +b.textContent.replace(/\D/g, '') : 0]; }); let last = 0;
       for (let i = 0; i < 4; i++) { const [n, p] = await part(); t.check(n === i && p > last, `step ${n + 1} of the engine costs ${p}, the one before it ${last}`); last = p; await cash(p - 1); await t.press('#garB .part .buy'); t.same([(await part())[0], await t.eval(() => DBG.save.cr)], [i, p - 1], 'steps and credits, one credit short of the next'); await cash(p); await t.press('#garB .part .buy'); t.same([(await part())[0], await credits(t)], [i + 1, 0], 'steps and credits after paying for one'); }
       t.same(await part(), [4, 0], 'steps of the engine and the price of another'); await menu();
       const looks = '#garB .opt button', i = (await tab('look'), await t.eval(q => [...document.querySelectorAll(q)].findIndex(b => b.querySelector('.pr')), looks)), look = () => t.eval(([q, i]) => { const b = document.querySelectorAll(q)[i], p = b.querySelector('.pr'); return [b.getAttribute('aria-pressed'), p ? +p.textContent.replace(/\D/g, '') : 0]; }, [looks, i]), pick = async i => { await t.eval(([q, i]) => { document.querySelectorAll(q)[i].id = 'want'; }, [looks, i]); await t.press('#want'); };
       const [, p] = await look(); await cash(p); await pick(i); t.same([...await look(), await credits(t)], ['true', p, p], 'a look tried on: worn, its price and the credits'); await t.press('#garT [data-t=parts]'); await t.press('#garT [data-t=look]'); t.same(await look(), ['false', p], 'a look only tried on, after leaving the page'); await pick(i); await pick(i); t.same([...await look(), await credits(t)], ['true', 0, 0], 'a look bought: worn, its price and the credits');
-      await pick(i - 1); await t.load(true); await as(t, OWNERS[0]); await tab('look'); t.same(await look(), ['false', 0], 'the look you took off, after opening the game again'); await pick(i); t.same((await look())[0], 'true', 'a look of yours after one press'); await t.press('#garT [data-t=parts]'); t.same((await part())[0], 4, 'steps of the engine after opening the game again'); await menu(); const w = await fast(); t.check(w > v + 0.4, `after four seconds of gas ${w.toFixed(1)} m/s with the engine, ${v.toFixed(1)} without`);
+      await pick(i - 1); await t.load(true); await tab('look'); t.same(await look(), ['false', 0], 'the look you took off, after opening the game again'); await pick(i); t.same((await look())[0], 'true', 'a look of yours after one press'); await t.press('#garT [data-t=parts]'); t.same((await part())[0], 4, 'steps of the engine after opening the game again'); await menu(); const w = await fast(); t.check(w > v + 0.4, `after four seconds of gas ${w.toFixed(1)} m/s with the engine, ${v.toFixed(1)} without`);
     },
     [STREAK]: async t => {
       // the last one done was on that day, two in a row
@@ -150,6 +138,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'looks with a price are hidden', file: 'js/game.js', find: 'LOOKS_OPEN = true', put: 'LOOKS_OPEN = false', test: GARAGE },
     { name: 'Done is below the edge of a short window', file: 'index.html', find: '.box>.acts{position:sticky;', put: '.box>.acts{', test: DONE },
     { name: 'a message covers Done', file: 'index.html', find: '.dlg:not([hidden])~#toast,', put: '', test: DONE },
     { name: 'a message covers the places', file: 'index.html', find: ',#pick:not([hidden])~#toast{', put: '{', test: PICK },
@@ -177,9 +166,6 @@ export default {
     { name: 'a race waits for you for ever', file: 'js/race.js', find: 'if (firstHome != null && r.t', put: 'if (0 && r.t', test: RACE },
     { name: 'a part is paid for and never fitted', file: 'js/game.js', find: 'own.up[p.id]++;', put: '', test: GARAGE },
     { name: 'an engine changes nothing', file: 'js/core.js', find: "(1 + 0.11 * lv('eng'))", put: '1', test: GARAGE },
-    { name: 'looks with a price show to everyone', file: 'js/game.js', find: 'if (!see(i)) return;', put: '', test: LOOKS },
-    { name: 'an owner misses the looks too', file: 'js/game.js', find: 'LOOKS_OPEN || !!(', put: 'LOOKS_OPEN && !!(', test: LOOKS },
-    { name: 'a look you own is hidden', file: 'js/game.js', find: 'has(k, i) || looksShown()', put: 'looksShown()', test: LOOKS },
     { name: 'a look tried on is yours', file: 'js/game.js', find: 'if (has(k, i)) return set(k, i);', put: 'return set(k, i);', test: GARAGE },
     { name: 'a look has to be bought again', file: 'js/game.js', find: 'save.bits[bit(k, i)] = 1;', put: '', test: GARAGE },
     { name: 'a missed day keeps the days in a row', file: 'js/game.js', find: 'if (save.daily.last !== dayKey(y)) save.daily.streak = 0;', put: '', test: STREAK },

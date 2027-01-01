@@ -1,0 +1,24 @@
+{
+  "kind": "fix",
+  "title": "The shops inside four games are open, and playing pays for it all",
+  "tags": ["Asteroid Run", "Flip Rider", "Spire", "Slide Squad"],
+  "items": [
+    "Asteroid Run: trade crystals for runners and trails.",
+    "Flip Rider: spend coins on vehicles, riders and places.",
+    "Spire: four hats you can buy with coins.",
+    "Slide Squad: stripes, kits, wheels and smoke for your credits.",
+    "Everything is paid for with what you earn by playing. No real money."
+  ],
+  "es": {
+    "The shops inside four games are open, and playing pays for it all": "Las tiendas de cuatro juegos están abiertas, y todo se paga jugando",
+    "Asteroid Run": "Asteroid Run",
+    "Flip Rider": "Flip Rider",
+    "Spire": "Spire",
+    "Slide Squad": "Slide Squad",
+    "Asteroid Run: trade crystals for runners and trails.": "Asteroid Run: cambia cristales por corredores y estelas.",
+    "Flip Rider: spend coins on vehicles, riders and places.": "Flip Rider: gasta monedas en vehículos, pilotos y lugares.",
+    "Spire: four hats you can buy with coins.": "Spire: cuatro gorros que puedes comprar con monedas.",
+    "Slide Squad: stripes, kits, wheels and smoke for your credits.": "Slide Squad: franjas, kits, ruedas y humo por tus créditos.",
+    "Everything is paid for with what you earn by playing. No real money.": "Todo se paga con lo que ganas jugando. Sin dinero real."
+  }
+}
