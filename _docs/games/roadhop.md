@@ -48,10 +48,19 @@ wobble, float, spooky, sparkle, honk), never the rules, so daily scores stay fai
 **Online**: rooms `rooms/cr-<code>` (invite links are `ascoding11.com/#cr-<code>`), Quick match uses `cr-pub-1` to `cr-pub-4`, up to 8 people, bots (Normal) fill in except
 in party rooms. Each browser writes only its own node `players/<uid>`: `n`, `c`, `x`, `z`, `h`, `ts` for the shared
 rules, plus `ch` (character), `j` (joined), `k` (its last 7 hops with times), `v` (the newest rules it knows), `sv`
-(a shove request), `b` (best row) and, from the host, `hs` (the round: mode, seed, start time, bots, order) and `bt`
-(the bots' hops). Others are shown by replaying whole hops a moment late (`../netsmooth.js` picks how late), not by
-moving to a position. Each player's own browser decides their fate; a shove (Last one standing) is a request the
-pushed player's browser carries out. The host is whoever has been in the room longest; if they leave, the next one
+(a shove request), `b` (best row), `hv` (who they take as host), `rp` (their tape, see below) and, from
+the host, `hs` (the round: mode, seed, start time, bots, order) and `bt` (the bots' hops). Others are shown by replaying
+whole hops a moment late (`../netsmooth.js` picks how late), not by moving to a position; a hop that couldn't happen (too
+far, too soon, before the start) is left out (`fair` in `net.js`). Each player's own browser plays their own rascal; a
+shove (Last one standing) is a request the pushed player's browser carries out, if the pusher was beside them.
+
+**Results are worked out on every page.** Each player's browser keeps a tape (`R.Tape`): every press and every push they
+took, with its step. It goes out as `rp` every 1.4 s, and after their run ends until the round closes. Every other page
+plays it back with the same rules (`R.Judge`), so finishing times, who went out when and the order at the end are the
+same everywhere and are never read from a message (`places()` in `game.js`). So anything that moves or stops a player
+must go through a press or a push that is taped; anything else makes the other pages see a different run. A tape can
+only grow, can't run ahead of the clock and is at most 24,000 characters. Rating and wins count only for a run that
+plays back. The host is whoever has been in the room longest; if they leave, the next one
 takes over the bots (`adopt()`). A bot that is pushed drops the hops it had planned (`stepBot`, when `p.ns` changes)
 and thinks again from its new tile. Rounds with another person in them are rated (`../elo.js`).
 
@@ -68,7 +77,8 @@ returning with Forward opens the menu (`pageshow` in `game.js`).
 
 **Daily course**: the seed is the UTC date. The ranking is one node each in `rooms/cr-d<YYYYMMDD>/players/<uid>`
 with `s` (rows), `ch` and `rp` (the whole run as seed and presses); every score shown is checked by playing the run
-back, and the best one can be chased as a ghost. Yesterday's own node is removed the next time that browser posts.
+back, and the best one can be chased as a ghost. The ranking looks through up to 3,000 rows, a few at a time so
+the page stays smooth, and plays each run back once per visit. Yesterday's own node is removed the next time that browser posts.
 
 **Coming back**: a new world on a solo run pays 10 coins (`G.bonus`); the results say how close you were to your
 best or the next world (`nearLine()`) and show the mission nearest to done (`misLine()`). Online, a race ends 2.5 s
