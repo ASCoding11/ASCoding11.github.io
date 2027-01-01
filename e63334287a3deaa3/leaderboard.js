@@ -218,6 +218,8 @@
       'Nights survived': 'Noches superadas', 'Stars': 'Estrellas', 'Birdies': 'Birdies', 'Rounds': 'Rondas', 'Streak': 'Racha',
       'Fastest': 'Más rápido', 'Fastest Easy': 'Fácil más rápido', 'Fastest Medium': 'Medio más rápido', 'Fastest Hard': 'Difícil más rápido',
       'Squares': 'Casillas', 'Unlimited streak': 'Racha ilimitada', 'Found': 'Encontradas',
+      'Best run': 'Mejor bajada', 'Farthest run (m)': 'Bajada más larga (m)', 'Farthest (m)': 'Más larga (m)', 'Best single trick': 'Mejor truco individual',
+      'Best trick': 'Mejor truco', 'Flips landed (all time)': 'Volteretas logradas (histórico)', 'Flips': 'Volteretas',
       'Course record · {t} · {n} lap': 'Récord del circuito · {t} · {n} vuelta', 'Course record · {t} · {n} laps': 'Récord del circuito · {t} · {n} vueltas',
       'Clean course record · {t} · {n} lap': 'Récord limpio del circuito · {t} · {n} vuelta',
       'Clean course record · {t} · {n} laps': 'Récord limpio del circuito · {t} · {n} vueltas', 'Fastest lap · {t}': 'Vuelta más rápida · {t}',
@@ -731,7 +733,7 @@
     hunt: ['cacería', 'cacerías'], hole: ['hoyo', 'hoyos'], hand: ['mano', 'manos'], gold: ['oro', 'oros'], dive: ['buceo', 'buceos'],
     disc: ['disco', 'discos'], 'cut-off': ['corte', 'cortes'], crystal: ['cristal', 'cristales'], bout: ['asalto', 'asaltos'],
     birdie: ['birdie', 'birdies'], bed: ['cama', 'camas'], animal: ['animal', 'animales'], ace: ['hoyo en uno', 'hoyos en uno'],
-    Gloomwarden: ['Gloomwarden', 'Gloomwardens'], chip: ['ficha', 'fichas']
+    Gloomwarden: ['Gloomwarden', 'Gloomwardens'], chip: ['ficha', 'fichas'], flip: ['voltereta', 'volteretas']
   };
   function isEs() { try { return !!window.BackRoomLang && BackRoomLang.get() === 'es'; } catch (e) { return false; } }
   function unitEs(u, v) { return isEs() && UNIT_ES[u] ? UNIT_ES[u][Math.round(v) === 1 ? 0 : 1] : ''; }
