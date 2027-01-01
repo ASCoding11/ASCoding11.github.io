@@ -22,6 +22,7 @@ const MOUNTAIN = { query: '?seed=2' }, on = (t, o) => t.eval(o => { __pf.jump(o.
 const crevasse = async (t, o) => { const a = await t.eval(o => { __pf.M.ensure(3000); const g = __pf.M.feats.find(f => f.t === 'g'); g.done = 0; __pf.jump(g.d + g.L + 1); const S = __pf.S; Object.assign(S, { x: g.x, d: o.into ? g.d + g.L / 2 : g.d + g.L - 1, y: S.y + 1, g: false, rail: null, air: .1, hi: 0, vx: 0, vd: o.into ? 3 : 12, vh: o.into ? 3 : 12, vy: -4, va: 0, h: 0, flip: 0, spin: 0, ws: 0, wf: 0, grab: null, grabs: {}, wob: 0, mult: o.mult, mT: 5 }); return [S.score, S.dist]; }, o); await t.needs(() => __pf.S.g || __pf.S.over, 3000, 'the skier never came down'); return t.eval(([s, d]) => ({ over: __pf.S.over, why: __pf.S.why, extra: __pf.S.score - s - Math.max(0, Math.floor(__pf.S.dist) - Math.floor(d)) }), a); };
 const RAMP = 'a ramp throws you into the air when you just ride over it', FAR = 'a long jump over a crevasse pays like a short one';
 const LAND = 'a landing a little off scores less, one well off costs the next multiplier, one far off ends the run', RAIL = 'a log is ridden by coming down on it: the longer the slide the more it pays, and letting go of Space hops off', GAP = 'jumping a crevasse pays, falling in ends the run', ICE = 'seven places come round in order, and the ice of the lake turns slowly', RANKED = 'a best of today reaches the ranking also when the page was put away while it was being sent', LEAVE = 'the bests of a run you leave are kept', TAB = 'what another tab saved stays when a run here ends or is left', DAYS = 'a run begun before midnight is for its own day, and days from a clock that ran ahead do not push today out';
+const BACK = 'Escape goes back from every menu screen';
 
 export default {
   ready: () => window.__pf && __pf.mode === 'title',
@@ -46,6 +47,13 @@ export default {
     'three goals unlock new skis, for good': async t => {
       await go(t, 'Skier'); await go(t, 'Skis'); t.check(await t.eval(() => document.querySelector('#ui .items button:nth-child(2)').disabled), 'the second skis are open from the start'); await go(t, 'Ride'); await t.run(400); await jump(t, 0, 1); await landed(t); await jump(t, -1); await landed(t); t.same(await t.eval(() => Object.keys(__pf.save.done).sort()), ['back1', 'spin360'], 'the goals done after a 360 and a backflip'); await t.eval(() => { __pf.jump(700); __pf.S.dist = 700; }); await t.run(400); await fall(t);
       t.check(/Unlocked: /.test(await t.text('#ui .panel')), 'the end of the run does not say what was unlocked'); await t.load(true); await go(t, 'Skier'); await go(t, 'Skis'); await t.press('#ui .items button:nth-child(2)'); await t.load(true); t.same(await t.eval(() => __pf.save.kit.s), 1, 'the skis picked, after opening the game again');
+    },
+    [BACK]: async t => {
+      const title = () => t.eval(() => __pf.mode === 'title' && !document.querySelector('#ui .panel'));
+      for (const l of ['Daily mountain', 'Skier', 'Settings', 'How to play']) {
+        await go(t, l); t.check(!await title(), l + ' did not open'); await t.key('Escape'); t.check(await title(), 'Escape does not go back from ' + l);
+      }
+      await ride(t);
     },
     'the Daily mountain is the same all day, with its own best': async t => {
       await go(t, 'Daily mountain'); await ride(t, 'Ride today'); const shape = () => t.eval(() => { __pf.M.ensure(500); return [100, 250, 400].map(d => [__pf.M.at(__pf.M.L, d).toFixed(3), __pf.M.surface(0, d).toFixed(3)]); }), a = await shape(); await t.eval(() => { __pf.S.score = 1500; }); await fall(t); const n = digits(await t.text('#ui .big')); await ride(t, 'Ride again'); t.same(await shape(), a, 'the mountain of the second go'); await t.load(true); t.same(digits(await t.text('#ui .act .b2')), n, 'today’s best on the menu');
@@ -138,6 +146,7 @@ export default {
     } },
   },
   breaks: [
+    { name: 'Escape does nothing on a menu screen', file: 'js/game.js', find: "ui.querySelector('.panel')) show('title');", put: "false) show('title');", test: BACK },
     { name: 'Menu loses the bests', file: 'js/game.js', find: 'function home() { leave();', put: 'function home() {', test: LEAVE },
     { name: 'Start again loses the bests', file: 'js/game.js', find: '() => { leave(); mode =', put: '() => { mode =', test: LEAVE },
     { name: 'R loses the bests', file: 'js/game.js', find: 'return; leave(); A.start();', put: 'return; A.start();', test: LEAVE },
