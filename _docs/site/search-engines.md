@@ -20,8 +20,9 @@ pages do. `sitemap.xml` and `robots.txt` still name github.io in the files and t
 ascoding11.com; the github.io list is kept so Google comes back to the old addresses and sees where they point. Pictures
 (`og:image`) and the site data's `url` lines still name github.io, where they open just as well.
 
-**A new public page** goes in `sitemap.xml`, and in `_routes.json` if it is under `play/`, because the middleware also
-adds the AdSense site code there. `node --test _tests/main-address.test.js` checks both the addresses and the `play/`
+**A new public page** goes in `sitemap.xml`. One under `play/` needs nothing in `_routes.json`: its `/play/*` line sends
+every Games page through the middleware, which adds the AdSense site code there, and a second line for one page would
+stop the deploy. `node --test _tests/main-address.test.js` checks both the addresses and the `play/`
 pages, and that the list stays under Cloudflare's 100.
 
 **Descriptions:** Google cuts a page's description at about 155 characters and its title at about 60, so the public pages'

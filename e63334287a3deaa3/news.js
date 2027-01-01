@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.272', title: 'Stormrig, a flying suit story in five chapters', kind: 'game',
+     games: ['Stormrig:stormrig'], img: 'm/thumbs/stormrig.jpg', tags: ['Stormrig', 'Story action'], items: [
+      'Build a suit from scrap, smash out of a mine under the sea, then build one that flies.',
+      'Hover over the waves, go flat out through the storm and catch lightning to fill your suit.',
+      'Bring down giant machines. The last one is made of a harbour crane, a dredger and half a ship.',
+      'Finish chapter 3 to open Patrol: five calls for help in one night, against the clock.']},
     {date: '2027-01-01', version: '2.271', title: 'Agent 00X: a spy story on the Amalfi Coast', kind: 'game',
      games: ['Agent 00X:blacktie'], img: 'm/thumbs/blacktie.jpg', tags: ['Agent 00X', 'Spy action'], items: [
       'Five missions: sneak into a villa, hold a square, outrun a helicopter, follow a courier and get an informant out',
