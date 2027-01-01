@@ -1024,5 +1024,27 @@
    "Pairs you have already tried fade while you hold a thing, so go for the bright ones.",
    "When you find something new, try it with the four things you started with first."
   ]
+ },
+ {
+  "slug": "wwii-frontline",
+  "folder": "ironveil",
+  "name": "WWII: Frontline",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 shooter campaign in your browser",
+  "tag": "A Second World War campaign: eight missions behind the lines with your squad beside you.",
+  "about": "WWII: Frontline is a single-player first-person shooter set in 1944. You are Sergeant Rowan, whose glider came down in the wrong field in Normandy. Over eight missions you spike guns, save a bridge, wreck a rail yard and hold a village against tanks, ending six months later in the snow of the Ardennes. Your squad fights beside you, and the radio tells you where to go next. Every mission has checkpoints along the way and a grade at the end.",
+  "how": [
+   "Pick a mission and follow the marker to your first target. The map shows where everything is.",
+   "Go in quietly and use the rifle butt from behind, or go in loud with your squad.",
+   "Hold E at a target to plant a charge, then get clear.",
+   "Finish a mission to unlock the next one."
+  ],
+  "controls": "Mouse to look, left click to fire, right click to aim, W A S D to move, C to crouch, R to reload, F for the rifle butt, G for a grenade, hold E to plant a charge, M for the map. On-screen touch controls appear on phones.",
+  "tips": [
+   "Stay low and out of the light: guards take longer to see you.",
+   "For the top grade, be quick, make your shots count and don't restart.",
+   "If a mission is too hard, pick Recruit in Settings: they miss more and hits hurt less."
+  ]
  }
 ]
