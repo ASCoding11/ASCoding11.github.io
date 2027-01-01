@@ -1,4 +1,4 @@
-// Greenroom (preview, admin page only)
+// Greenroom
 const up = async (t) => { // paddle, stand up when it says so
   await t.page.keyboard.down('ArrowUp'); await t.needs(() => __sf.S.mode === 'paddle' && __sf.S.now, 14000, 'the wave never came close enough to stand up');
   await t.page.keyboard.up('ArrowUp'); await t.key('Space', 120); await t.needs(() => __sf.S.mode === 'ride', 3000, 'pressing Space in time did not stand the surfer up');
