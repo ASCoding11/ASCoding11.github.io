@@ -83,6 +83,8 @@
 /glidepuck/  /go/glidepuck  200
 /golf-tour  /go/golf-tour  200
 /golf-tour/  /go/golf-tour  200
+/greenroom  /go/greenroom  200
+/greenroom/  /go/greenroom  200
 /gridpop  /go/gridpop  200
 /gridpop/  /go/gridpop  200
 /hail-mary  /go/hail-mary  200
@@ -203,6 +205,8 @@
 /sudoku/  /go/sudoku  200
 /sumo-duel  /go/sumo-duel  200
 /sumo-duel/  /go/sumo-duel  200
+/surf  /go/surf  200
+/surf/  /go/surf  200
 /swaphop  /go/swaphop  200
 /swaphop/  /go/swaphop  200
 /tank-duel  /go/tank-duel  200
