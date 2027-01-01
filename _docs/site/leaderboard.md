@@ -189,6 +189,13 @@ ace and game-badge lines only show on Ranked, since the ranked boards decide the
 everything in `BackRoomBoards` never read `gu`. Admin merges fold `gu` like `g`. Unranked scores only exist from
 December 2026 on: before that, unranked play wasn't recorded.
 
+**Signed ratings (January 2027):** a game listed in `SIGNED` (`{ '<folder>': 1 }`) shows the rating the game server
+signed (`sg` in the entry, see `elo.md`) on its Elo board instead of the page's own number, and nobody without one is
+on that board. `SIGN_KEY` is the server's public key, as its `/key` address gives it. Each signature is checked once,
+in the browser, before the list is read (`vouch`), so anything else that calls `parse` on raw entries and uses `elo` has to
+wait for `vouch` first, as the wallet and the admin page do. `SIGNED` is empty for now, so every board is as it was.
+Listing a game that already has a board empties it until its players have played again: that is an owner's choice.
+
 **Spanish.** `leaderboard.js` adds its own words to `lang.js` (the `es` map near the top). A new board needs Spanish for
 its `l`, `chip` and unit: the first two go in that map (or are covered by a `{n}` pattern in it), a unit goes in
 `UNIT_ES`, because `fmt()` writes the unit in the player's language itself. The boards are drawn again when the language

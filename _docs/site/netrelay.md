@@ -80,6 +80,11 @@ isn't a relay room (a queue, ratings), the connection stays open for as long as 
 party on it (`window.Party`: the home page, the Back Room, the phone page): the party, chat and the Online list listen on that same one. The last
 question goes to `rooms/none/players/none`, because it is a cancelled `onDisconnect`, and that also cancels the ones waiting below its path.
 
+**Match results (January 2027).** `NetRelay.result(game, { id, won, o, sg, newer }, cb)` sends how a match ended to the
+server the page's room is on, which answers once the other players' pages have said the same, or `cb(null)` when it
+can't (no room, an older server, or one without a signing key; the server says which in its `hello`). `elo.js` is the
+only one that calls it. `NetRelay.key()` gives the server's public key. Both need the game server's own update first.
+
 **4 KB.** The relay closes the connection on a message of more than 4096 bytes. `netrelay.js` cuts a bigger write into pieces, small fields first, and refuses
 a single field that is too big (`maxMessage`; before December 2026 it was sent again for ever, and that player was cut off several times a second). Keep any
 one field under about 3.5 KB. Tests: `.claude/scripts/online/tests/shared.mjs` (real browsers) and

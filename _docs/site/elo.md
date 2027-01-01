@@ -40,6 +40,16 @@ boards); as with Shell Crackers, the board keeps the best value it has seen, so 
 To rate another game: add the script tag and one `report` call, add its folder to the list in stats.js, and add the
 Elo row to its entry in leaderboard.js.
 
+**Signed ratings (January 2027):** in a game on the relay, `report()` also sends the result to the game server
+(`NetRelay.result`). Once the players' pages agree on it, the server works out the change itself and answers with a
+signed rating, `sg`: `v1.<what it says>.<signature>`, where what it says is the game's folder, the account, the rating,
+matches, wins, peak and time. It is a second rating beside today's, starting at 1000, and never changes `r`, `g`, `wn`
+or `pk`. It is kept in `elo:<folder>` and on the rating node, always the newest of the two (`newer`, `keepSigned`), and
+only if it is for this account and this game. So a guest who signs in to a Google account that already exists starts a
+new signed rating there. A match needs an `id` that is the same on every player's page; without one it isn't sent. With
+no answer (the relay is off, the game isn't on it, or the server has no signing key) everything works as before.
+`stats.js` copies each game's `sg` into the board entry, and `leaderboard.js` can show it (`SIGNED`, in its notes).
+
 **Ranked or unranked:** a match in a game the player has set to Unranked (the switch from `stats.js`, below) isn't
 rated when everyone else in it chose Unranked too: `report()` gives null, marks the match as handled, and the pill
 says "Unranked match · rating unchanged"; `BackRoomElo.ranked()` tells a game which mode it is in.
