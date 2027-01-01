@@ -27,7 +27,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], proxy: PROXY ? { server: PROXY, bypass: 'localhost,127.0.0.1' } : undefined });
   const pages = [];
   for (let i = 0; i < 3; i++) {
-    const ctx = await browser.newContext({ viewport: { width: 240, height: 150 } }), page = await ctx.newPage(); page.errs = [];
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 240, height: 150 } }), page = await ctx.newPage(); page.errs = [];
     page.on('pageerror', (e) => page.errs.push(String(e.message || e)));
     if (DB) await DB.attach(page);
     await page.addInitScript(require('./online.js'));

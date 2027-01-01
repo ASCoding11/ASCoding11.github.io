@@ -9,7 +9,7 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
 (async () => {
   const DB = require('./fakedb.js')(), browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const pages = await Promise.all(['ua', 'ub', 'uc'].map(async (uid) => {
-    const page = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); page.errs = []; page.uid = uid; page.on('pageerror', (e) => page.errs.push(String(e.message || e))); await DB.attach(page);
+    const page = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 240, height: 150 } })).newPage(); page.errs = []; page.uid = uid; page.on('pageerror', (e) => page.errs.push(String(e.message || e))); await DB.attach(page);
     await page.addInitScript(require('./online.js')); await page.addInitScript(([uid, db]) => {
       try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };

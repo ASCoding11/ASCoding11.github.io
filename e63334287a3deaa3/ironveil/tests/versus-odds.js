@@ -66,7 +66,7 @@ async function match([idle, back, seed]) {
   const sc = MO.mp._.sc(), me = MO.mp.me; return { a: sc[me.tm], b: sc[1 - me.tm], k: me.k, d: me.d, bk: me.bk, falls: falls, pile: pile, s: Math.round((V.t - t0) / 1000), longest: Math.round(longest), empty: H && H.on() ? empty.map(Math.round) : null, walk: walk.reduce((a, q) => a + q, 0) / Math.max(1, walk.length), thrown: G ? G.thrown : 0, boomed: G ? G.kills : 0, ran: G ? G.run : 0 };
 }
 const open = async (browser, o) => {
-  const p = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e.stack || e).slice(0, 300)));
+  const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 240, height: 150 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e.stack || e).slice(0, 300)));
   await p.addInitScript(require('./online.js'));
   await p.addInitScript(clock); if (o.seed != null) await p.addInitScript(() => { let a = 1; const first = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; Math.random = () => (window.__rng || first)(); window.__V.fixed = true; });      // (before the page's scripts: some keep Math.random for themselves)
   await p.addInitScript(([db, o]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '1'); localStorage.setItem('ironveil:mpbotlv', String(o.lv)); localStorage.setItem('ironveil:mpsize', String(o.size)); localStorage.setItem('ironveil:mpmode', o.mode || 'tdm'); localStorage.setItem('ironveil:mprecord', '{"v":1,"m":9,"p":900}');

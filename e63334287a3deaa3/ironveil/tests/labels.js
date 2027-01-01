@@ -9,7 +9,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
 const DB = require('./fakedb.js')(), ONLINE = HOME.replace(/ironveil.*/, 'warzone/?map=hamlet');
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] });
-  const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage(), errs = []; p.setDefaultTimeout(300000); p.on('pageerror', (e) => errs.push(e.message)); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  const p = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } })).newPage(), errs = []; p.setDefaultTimeout(300000); p.on('pageerror', (e) => errs.push(e.message)); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   await p.addInitScript(() => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); }); await p.goto(HOME); await p.waitForFunction(() => window.__ready && MO.mission.state === 'title', null, { polling: 200 });
   await p.evaluate(() => { window.requestAnimationFrame = () => 0; MO.save.settings.hints = false; __mo.deploy(false); }); await p.waitForFunction(() => MO.mission.state !== 'title', null, { polling: 100 });
   await p.evaluate(() => { for (let i = 0; i < 120 && MO.mission.state !== 'play'; i++) __mo.step(5); for (let i = 0; i < 40; i++) __mo.step(5); });
@@ -44,7 +44,7 @@ const DB = require('./fakedb.js')(), ONLINE = HOME.replace(/ironveil.*/, 'warzon
       clear(); $('h-hint').textContent = hintWas; return { men: men.length, tried: tried, bad: [...new Set(bad)] }; });
     check(!r.bad.length, w + 'x' + h + ': nothing printed through anything else (' + r.tried + ' tried, ' + r.men + ' men)', r.bad); }
   // Warzone: a letter over the name of a man of yours
-  { const q = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); q.setDefaultTimeout(300000); q.on('pageerror', (e) => errs.push(e.message)); await DB.attach(q); await q.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  { const q = await (await b.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } })).newPage(); q.setDefaultTimeout(300000); q.on('pageerror', (e) => errs.push(e.message)); await DB.attach(q); await q.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await q.addInitScript(require('./online.js'));
     await q.addInitScript((db) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0, hints: false }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: 'ua' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, DB.script);
