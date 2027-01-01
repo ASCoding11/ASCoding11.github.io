@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stormrig, a flying suit story in five chapters": "Stormrig, la historia de un traje volador en cinco capítulos",
+    "Stormrig": "Stormrig",
+    "Story action": "Acción con historia",
+    "Build a suit from scrap, smash out of a mine under the sea, then build one that flies.": "Arma un traje con chatarra, sal a golpes de una mina bajo el mar y luego construye uno que vuela.",
+    "Hover over the waves, go flat out through the storm and catch lightning to fill your suit.": "Flota sobre las olas, cruza la tormenta a toda velocidad y atrapa rayos para cargar tu traje.",
+    "Bring down giant machines. The last one is made of a harbour crane, a dredger and half a ship.": "Derriba máquinas gigantes. La última está hecha con una grúa de puerto, una draga y medio barco.",
+    "Finish chapter 3 to open Patrol: five calls for help in one night, against the clock.": "Termina el capítulo 3 para abrir la Patrulla: cinco llamadas de auxilio en una noche, contra el reloj.",
     "Agent 00X: a spy story on the Amalfi Coast": "Agent 00X: una historia de espías en la costa de Amalfi",
     "Agent 00X": "Agent 00X",
     "Spy action": "Acción y espías",
