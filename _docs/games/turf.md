@@ -71,7 +71,7 @@ is in danger, and tumble away when snipped.
   offline, moving things follow a clock that ticks with the screen (`Net.fc`; `Date.now()` only counts whole
   milliseconds), and others are drawn along a curve through their updates using the headings (`Net.curve`).
 - **Online** (`Net`; rooms `rooms/pa-<code>`, prefix `pa`, public arenas `pa-pub-1…6` in Endless, 8 people, bots
-  fill to 10, or to 4 against 4 in Teams; through the game relay; invite links `#pa-<code>`). **Who decides:** everyone steers their own
+  fill to 10, or to 4 against 4 in Teams; through the game relay; invite links `#pa-<code>`; an arena's own code, `pub-3`, from a friend's Join link or typed, joins that arena just like Quick match, `arenaOf`). **Who decides:** everyone steers their own
   creature in their own browser, and the person who has been in the room longest runs the match for everyone: the
   same core as offline, with the final say on loops, land and snips. It judges slightly in the past (`D`, 60 to 380
   ms, following how late people's updates arrive), and every point of a path carries the time it was made, so whose

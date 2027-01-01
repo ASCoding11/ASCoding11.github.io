@@ -1996,7 +1996,9 @@ const SEND=80,FILL=10,MAXP=8,SEND_PTS=12;
 const MAXMSG=2900;                         // characters in one update; the relay's limit is 4,096 bytes with its own wrapping
 const linesOf=t=>{const o=[''];for(const l of t.split(';')){const a=o[o.length-1];if(a&&a.length+l.length>MAXMSG-200)o.push(l);else o[o.length-1]=a?a+';'+l:l}return o};
 const NEXT=12;                             // seconds between rounds online
-const cleanRoom=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/^(pa-|pub-)+/,'').slice(0,17);   // arenas are joined with Quick match, never by a typed code
+const cleanRoom=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/^(pa-|pub-)+/,'').slice(0,17);
+// The code of a public arena (a friend's Join link, or typed): joined just like Quick match joins it, never as a private room.
+const arenaOf=s=>{const m=/^(?:pa-)?pub-([1-6])$/.exec(String(s||'').trim().toLowerCase());return m?'pub-'+m[1]:''};
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,pub:false,ref:null,j:0,host:false,hostId:null,others:new Map(),L:null,path:[],sendT:0,
   now(){return Date.now()+this.offset},
@@ -2287,8 +2289,8 @@ Net.optP=[radios('hMode','m',()=>Net.cfg&&Net.cfg.m,v=>{if(Net.host){Net.cfg.m=v
 function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
 const busy=on=>{for(const i of['quick','joinRoom','play'])$(i).disabled=on};
 async function joinPrivate(){
-  initAudio();saveName();const typed=cleanRoom($('room').value),code=typed||['patch','stitch','felt','loop','thread','snip'][Math.floor(Math.random()*6)]+'-'+Math.floor(100+Math.random()*900);$('room').value=code;store.set('room',code);
-  busy(true);setMsg('Connecting…');try{Net.leave();await Net.join('pa-'+code,false);setMsg('');goHud();if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.room?Net.others.size:-1)}catch(e){menu();setMsg(e.message||String(e),true)}finally{busy(false)}
+  initAudio();saveName();const pub=arenaOf($('room').value),typed=pub||cleanRoom($('room').value),code=typed||['patch','stitch','felt','loop','thread','snip'][Math.floor(Math.random()*6)]+'-'+Math.floor(100+Math.random()*900);$('room').value=code;if(!pub)store.set('room',code);
+  busy(true);setMsg('Connecting…');try{Net.leave();await Net.join('pa-'+code,!!pub);setMsg('');goHud();if(!pub&&window.NetKeep&&NetKeep.alone)NetKeep.alone(typed,()=>Net.room?Net.others.size:-1)}catch(e){menu();setMsg(e.message||String(e),true)}finally{busy(false)}
 }
 async function quickMatch(){
   initAudio();saveName();busy(true);setMsg('Finding an arena…');
@@ -2337,10 +2339,10 @@ addEventListener('resize',resize);
 setMuted(muted);resize();$('name').value=myName;$('room').value=store.get('room','')||'';logo();menu();
 // An invite opens this page with #pa-<code>: fill in the room and point at the join button.
 const inv=/^#pa-([a-z0-9-]{1,17})$/.exec(INV);
-if(inv&&!/^pub-/.test(inv[1])){$('room').value=inv[1];setMsg(LT('You were invited to room {r}. Press Play in room to join.',{r:'pa-'+inv[1]}));$('joinRoom').style.cssText='background:var(--go);border-color:var(--go);color:#fff'}
+if(inv&&(arenaOf(inv[1])||!/^pub-/.test(inv[1]))){$('room').value=inv[1];setMsg(LT('You were invited to room {r}. Press Play in room to join.',{r:'pa-'+inv[1]}));$('joinRoom').style.cssText='background:var(--go);border-color:var(--go);color:#fff'}
 requestAnimationFrame(frame);
 // For automated tests only (Playwright sets navigator.webdriver).
-if(TEST)window.__pa={P,Net,perf,cam,aim,setup,ST,look,tiles,get V(){return V},get S(){return S},get me(){return me},get run(){return run},get state(){return state},get over(){return over},get clock(){return clock},menu,play,showEnd,onEvent,COLS,CRS,openWard,openPause,creature,portrait,stepLocal};
+if(TEST)window.__pa={P,Net,arenaOf,cleanRoom,perf,cam,aim,setup,ST,look,tiles,get V(){return V},get S(){return S},get me(){return me},get run(){return run},get state(){return state},get over(){return over},get clock(){return clock},menu,play,showEnd,onEvent,COLS,CRS,openWard,openPause,creature,portrait,stepLocal};
 })();
 </script>
 </body>
