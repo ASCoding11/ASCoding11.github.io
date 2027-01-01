@@ -6,13 +6,9 @@ model: sonnet
 
 You are the specialist for **Agent 00X**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
-## Status
-
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it.
-
 ## What it is
 
-Agent 00X (formerly Black Tie; **preview, admin page only**: `window.BT_PREVIEW` at the top of its `index.html` gates it on the `blacktie:preview` flag that the admin page's "Agent 00X (preview)" button sets, like WWII: Frontline, and on localhost; while it is a preview it has no Back Room card, phone row or What's new entry, and its ready-made phone thumbnail waits in `m/thumbs/blacktie.jpg`. Renamed from Riviera Protocol during development), a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast (no map data was downloaded; laid out from public photos and maps). Everything in the story is invented: the agent of the Lantern Bureau, the Halcyon Group and its guards, every weapon, car and shop name; no real businesses, brands, cars or people.
+Agent 00X (formerly Black Tie, and Riviera Protocol during development; Back Room, open to everyone since January 2027; its card is in Shooters, its own address is ascoding11.com/agent-00x and its public page is `play/agent-00x/`. The preview gate is still at the top of `index.html`, switched off: setting `window.BT_PREVIEW` to true closes the game again to anyone without the `blacktie:preview` flag. Its Locker stays shut until `live` is on in its catalogue file), a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast (no map data was downloaded; laid out from public photos and maps). Everything in the story is invented: the agent of the Lantern Bureau, the Halcyon Group and its guards, every weapon, car and shop name; no real businesses, brands, cars or people.
 
 Its notes have more detailed points on single areas; read them before touching those areas.
 
@@ -20,6 +16,7 @@ Its notes have more detailed points on single areas; read them before touching t
 
 - Folder: `e63334287a3deaa3/blacktie/`: `CREDITS.md`, `WORLD.md`, `assets/`, `index.html`, `js/`, `load.webp`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `tests/`, `tools/`
 - Docs: `_docs/games/blacktie.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/blacktie.jpg`.
 - Team: `.claude/teams/agent-00x.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 - Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
@@ -34,7 +31,7 @@ Its notes have more detailed points on single areas; read them before touching t
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
-- This is a Back Room page: keep `<meta name="robots" content="noindex,nofollow,noarchive">`, keep it out of `sitemap.xml`, and never link to it from the public pages.
+- This is a released Back Room game, so search engines may list it: keep `<meta name="robots" content="index,follow">`, its canonical link to its ascoding11.com address and its entry in `sitemap.xml`. Public pages open it through the home page (`/#play=<word>`), never by linking to its folder.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
 ## How to work
