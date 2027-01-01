@@ -551,6 +551,29 @@
   ]
  },
  {
+  "slug": "greenroom",
+  "folder": "surf",
+  "name": "Greenroom",
+  "cat": "Sports",
+  "players": "One player",
+  "search": "free online surfing game",
+  "tag": "Read the wave, stand up and ride it: carves, airs and barrels on five breaks.",
+  "about": "Greenroom is a surfing game about reading a wave. You paddle in, stand up when the light says so and ride the wave until it runs out, then paddle for the next one. The wave keeps changing as you go: a clean wall to carve, a steep bowl, a hollow barrel, a ramp to fly from, and slow or fast stretches in between. A strip along the top of the screen shows each change at least two seconds before it reaches you. Harder moves are worth more, a new clean move raises your multiplier, and one wipeout ends the run.",
+  "how": [
+   "Press Up to paddle as the wave lifts you, then press Space when the light turns on to stand up.",
+   "Steer up the face and back down to keep your speed, and turn back toward the breaking part with a cutback when you get too far ahead.",
+   "For an air, hold Space while you climb and let go at the top. Spin or flip in the air, and hold Space to grab the board.",
+   "When the barrel comes, press Down to slow until the wave closes over you, then speed up to come out of it."
+  ],
+  "controls": "Left and Right arrows or A and D turn, and spin in the air. Up or W paddles, goes faster and frontflips. Down or S slows down and backflips. Space or Shift stands up, loads an air and grabs the board. Keys can be changed.",
+  "tips": [
+   "Mix your moves: the same one again and again scores next to nothing.",
+   "Land with the board pointing the way you're going. Half a spin too many is what ends most runs.",
+   "Goals unlock surfers, suits and boards, so look at the list before you paddle out.",
+   "Today's swell is the same set of waves for everyone until midnight. Your best is kept on this computer, and there is no shared ranking."
+  ]
+ },
+ {
   "slug": "sandspike",
   "folder": "sandspike",
   "name": "Sandspike",
