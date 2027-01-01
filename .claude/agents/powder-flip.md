@@ -8,7 +8,7 @@ You are the specialist for **Powder Flip**, a game on Arjun's site (ascoding11.g
 
 ## What it is
 
-Powder Flip (Back Room; preview, admin page only), a single-player freestyle ski game (three.js r187, `../autores.js`, `../modelkit.js` for the skier; everything else, mountain, sky, sound and music, is made in code). One endless mountain, one life, one score: a fall ends the run. One stick and one button: carve on snow, spin and flip in the air; hold to tuck, let go to jump, hold in the air to grab. Keys are rebindable (keybinds.js, id `ski`).
+Powder Flip (Back Room, Sports; open to everyone since January 2027), a single-player freestyle ski game (three.js r187, `../autores.js`, `../modelkit.js` for the skier; everything else, mountain, sky, sound and music, is made in code). One endless mountain, one life, one score: a fall ends the run. One stick and one button: carve on snow, spin and flip in the air; hold to tuck, let go to jump, hold in the air to grab. Keys are rebindable (keybinds.js, id `ski`).
 
 Its notes have more detailed points on single areas; read them before touching those areas.
 
@@ -16,7 +16,7 @@ Its notes have more detailed points on single areas; read them before touching t
 
 - Folder: `e63334287a3deaa3/ski/`: `es.js`, `index.html`, `js/`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `style.css`, `tests/`
 - Docs: `_docs/games/ski.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
-- Button: on the admin page only, while it is a preview.
+- Button: its card in the Sports section of `e63334287a3deaa3/index.html` and its row in `m/index.html`; typed address `/powder-flip`.
 - Team: `.claude/teams/powder-flip.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
@@ -24,7 +24,7 @@ Its notes have more detailed points on single areas; read them before touching t
 - three.js r187 as a global (`/lib/three/r187/three.min.js`), with its own shaders in `js/look.js`
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
 - Firebase (shared `rumblekarts` project)
-- `../stats.js` for play time (its Leaderboards rows wait in `ski-launch.patch`)
+- `../stats.js` for play time and its Leaderboards rows (`score`, `dist`, `trick`, `flips`)
 - `../keybinds.js` rebindable controls (keep its `keybinds:<id>` storage key)
 - a daily ranking at `rooms/sj-d<YYYYMMDD>` (`js/board.js`); `sj` is not an invite prefix
 
@@ -33,7 +33,7 @@ Its notes have more detailed points on single areas; read them before touching t
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
-- It is an admin-only preview (`SKI_PREVIEW` at the top of its `index.html`): keep it `noindex` and off every list until an owner opens it, then follow `e63334287a3deaa3/ski-launch.patch`.
+- It is open to everyone: `SKI_PREVIEW` at the top of its `index.html` stays `false`. Nothing in it is for sale; skiers, outfits and skis are unlocked by playing.
 - After any change to `js/core.js`, run `tests/core.test.js` on a few thousand mountains: a skier on the safe line must never be made to fall.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
