@@ -136,6 +136,7 @@
       'Most wrecks in a round': 'Más choques en una ronda', 'Wrecks (all time)': 'Choques (histórico)', 'Wrecks counted for K/D': 'Choques para K/D', 'Times wrecked': 'Veces chocado',
       'Most knockouts in a match': 'Más derribos en una partida', 'Knockouts (all time)': 'Derribos (histórico)', 'Knockouts': 'Derribos', 'Best match': 'Mejor partida', 'Best placing': 'Mejor puesto', 'Matches played': 'Partidas jugadas', 'Touches (all time)': 'Toques (histórico)',
       'Longest touch streak': 'Racha de toques más larga', 'Most goals in a match': 'Más goles en una partida', 'Goals (all time)': 'Goles (histórico)', 'Longest snake': 'Serpiente más larga',
+      'Most land at once in Endless (%)': 'Más tierra a la vez en Sin fin (%)', 'Most land (%)': 'Más tierra (%)', 'Rivals snipped (all time)': 'Rivales cortados (histórico)', 'Snips': 'Cortes', 'Rounds won (all time)': 'Rondas ganadas (histórico)',
       'Cut-offs (all time)': 'Cortes (histórico)', 'Best Daily score': 'Mejor puntaje diario', 'Best Daily streak': 'Mejor racha diaria', 'Biggest pot (practice)': 'Bote más grande (práctica)',
       'Hands played (practice)': 'Manos jugadas (práctica)', 'Most hiders found in a round': 'Más escondidos encontrados en una ronda', 'Hiders found (all time)': 'Escondidos encontrados (histórico)',
       'Rounds stayed hidden': 'Rondas sin ser encontrado', 'Fastest tower': 'Torre más rápida', 'Fastest obby (all 49 stages)': 'Obby más rápido (las 49 etapas)', 'Fastest obby': 'Obby más rápido',
