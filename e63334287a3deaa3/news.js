@@ -117,6 +117,36 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.267', title: 'Curb Club: two minutes, one board, one long combo', kind: 'game',
+     games: ['Curb Club'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
+      'Real pushes, pops, grinds and hard falls, on a board that rolls and turns with weight',
+      'Four spots to skate: a school yard, a downtown plaza, a warehouse and a park above the bay',
+      'Two-minute runs with 40 goals, free skate with no clock, and battles against bots']},
+    {date: '2027-01-01', version: '2.266', title: 'Groundbreaker: a superhero story you fly through', kind: 'game',
+     games: ['Groundbreaker'], img: 'm/thumbs/groundbreaker.jpg', tags: ['Groundbreaker'], items: [
+      'New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.',
+      'Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.',
+      'Get knocked down and you can get back up, a little stronger each time. Every chapter keeps your best time.']},
+    {date: '2027-01-01', version: '2.265', title: 'WWII: Frontline, a war campaign in eight missions', kind: 'game',
+     games: ['WWII: Frontline:ironveil'], img: 'm/thumbs/ironveil.jpg', tags: ['WWII: Frontline', 'War campaign'], items: [
+      'Eight missions, from a field in Normandy to a radio mast in the snowy Ardennes',
+      'A squad that fights beside you: go in quietly with the rifle butt, or go in loud',
+      'Checkpoints in every mission, a grade at the end and three difficulties',
+      'Mouse and keyboard, or touch. It shows war violence, and blood is off until you turn it on']},
+    {date: '2027-01-01', version: '2.264', title: 'Longspur: saddle up for an open-world Western', kind: 'game',
+     games: ['Longspur'], img: 'm/thumbs/longspur.jpg', tags: ['Longspur'], items: [
+      'New game: ride out across mesas, prairie, a river and pine hills, all on one map with no loading between them.',
+      'Five jobs for the sheriff: chase off rustlers, guard the pay coach, clear a hideout and stand against the gang at dusk.',
+      'When the story ends, the wanted posters don\'t. Track outlaws to their camps, hunt, or catch the train.']},
+    {date: '2027-01-01', version: '2.263', title: 'Greenroom', kind: 'game',
+     games: ['Greenroom:surf'], img: 'm/thumbs/surf.jpg', tags: ['Greenroom', 'Surfing', 'Tricks', 'Daily'], items: [
+      'A brand-new surfing game: paddle in, stand up and ride each wave to its very end.',
+      'Carve the face, launch airs off the lip, spin, flip and grab your board six different ways.',
+      'Slow down at the right moment and the wave closes over you: that\'s the barrel.',
+      'You always see what the wave does next, so every wipeout is yours to fix.',
+      'Five breaks, 39 goals, and new surfers, suits and boards to unlock by playing.',
+      'Today\'s swell gives everyone the same waves until midnight.',
+      'Open it by typing ascoding11.com/greenroom.']},
     {date: '2027-01-01', version: '2.262', title: 'Powder Flip', kind: 'game',
      games: ['Powder Flip:ski'], img: 'm/thumbs/ski.jpg', tags: ['Powder Flip', 'Skiing', 'Tricks', 'Daily'], items: [
       'Ski down an endless mountain and turn every jump into spins, flips, corks and grabs.',

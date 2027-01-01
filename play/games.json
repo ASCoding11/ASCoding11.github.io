@@ -62,6 +62,28 @@
   ]
  },
  {
+  "slug": "longspur",
+  "folder": "longspur",
+  "name": "Longspur",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free cowboy game in your browser",
+  "tag": "An open-world Western: ride for the sheriff, bring in a gang and roam the country on horseback.",
+  "about": "Longspur is a single-player open-world Western. You start on foot in a small railroad town, and Sheriff Ada Brandt has work for you: fetch a horse, run rustlers off a ranch, guard a pay coach, clear a hideout and face the gang behind it all. Around the town is a 4 km square of red mesas, prairie, river and pine hills, with a railroad, camps, other riders and wildlife, and a day that turns to night every half hour. When the five jobs are done, the wanted posters keep coming.",
+  "how": [
+   "Find Sheriff Brandt in town and take a job. A mark on the map and the compass shows where to go.",
+   "Ride there. Your horse has its own stamina, so save the gallop for when you need it, and whistle if it has wandered off.",
+   "Get behind cover, aim over the shoulder and steady your hand: time slows while the meter lasts.",
+   "Spend your pay in town on rounds, tonics and a repeater, then ride out again. After the fifth job the sheriff hands out wanted posters for as long as you like."
+  ],
+  "controls": "W A S D to walk or steer, mouse to look, Shift to run or gallop, E to mount, talk and open, right click to aim, left click to fire, Q to steady your hand, H to whistle and M for the map. Touch controls appear on phones.",
+  "tips": [
+   "Buy a tonic or two before a big fight. Going down costs a tenth of your cash and three hours at the doctor's.",
+   "Click the map to set your own mark, then follow it on the compass.",
+   "Hunt on the way to a job: shops in town buy meat and pelts."
+  ]
+ },
+ {
   "slug": "agent-00x",
   "folder": "blacktie",
   "name": "Agent 00X",
@@ -468,6 +490,28 @@
   ]
  },
  {
+  "slug": "curb-club",
+  "folder": "skate",
+  "name": "Curb Club",
+  "cat": "Sports",
+  "players": "1, against the computer",
+  "tag": "Lifelike skateboarding: two-minute runs and very long combos.",
+  "about": "Curb Club is an original skateboarding game with a lifelike look: real pushes, pops, grinds and falls. You get two minutes in one of four spots: a school yard after the last bell, a downtown plaza with a drained fountain, a warehouse full of plywood, and a park with two bowls above the bay. Flips, grabs, grinds and lip tricks all join into one combo if you link them with manuals and reverts, and every trick raises the multiplier. Fall, and the whole combo is gone. Each spot has ten goals, and goals open new spots, skaters, boards and outfits.",
+  "how": [
+   "Hold the ollie button to crouch and let go to jump. A longer hold is a higher jump.",
+   "Flip or grab in the air, and hold grind near a rail or ledge to snap onto it.",
+   "Hold manual as you land to keep the combo alive, then do another trick.",
+   "Put the board down flat to bank the points before you lose your balance."
+  ],
+  "controls": "WASD or arrow keys to steer, Space to ollie, J flip, K grab, L grind, I manual, O signature trick. All of them can be changed. Gamepads and touch work too.",
+  "tips": [
+   "Repeating a trick is worth less each time, so use the direction keys to vary it.",
+   "On a ramp, let go of the ollie right at the top for the most height, and hold manual as you come down to revert.",
+   "Short on balance? Bank early: a small combo you keep beats a big one you drop.",
+   "Turn on Help balancing in Settings while you learn."
+  ]
+ },
+ {
   "slug": "blitzline",
   "folder": "blitzline",
   "name": "Blitzline",
@@ -570,6 +614,29 @@
    "A brace stops a shove, but not a grip.",
    "A throw works best on someone who is pushing hard.",
    "Keep yourself near the middle; the edge is where bouts are lost."
+  ]
+ },
+ {
+  "slug": "greenroom",
+  "folder": "surf",
+  "name": "Greenroom",
+  "cat": "Sports",
+  "players": "One player",
+  "search": "free online surfing game",
+  "tag": "Read the wave, stand up and ride it: carves, airs and barrels on five breaks.",
+  "about": "Greenroom is a surfing game about reading a wave. You paddle in, stand up when the light says so and ride the wave until it runs out, then paddle for the next one. The wave keeps changing as you go: a clean wall to carve, a steep bowl, a hollow barrel, a ramp to fly from, and slow or fast stretches in between. A strip along the top of the screen shows each change at least two seconds before it reaches you. Harder moves are worth more, a new clean move raises your multiplier, and one wipeout ends the run.",
+  "how": [
+   "Press Up to paddle as the wave lifts you, then press Space when the light turns on to stand up.",
+   "Steer up the face and back down to keep your speed, and turn back toward the breaking part with a cutback when you get too far ahead.",
+   "For an air, hold Space while you climb and let go at the top. Spin or flip in the air, and hold Space to grab the board.",
+   "When the barrel comes, press Down to slow until the wave closes over you, then speed up to come out of it."
+  ],
+  "controls": "Left and Right arrows or A and D turn, and spin in the air. Up or W paddles, goes faster and frontflips. Down or S slows down and backflips. Space or Shift stands up, loads an air and grabs the board. Keys can be changed.",
+  "tips": [
+   "Mix your moves: the same one again and again scores next to nothing.",
+   "Land with the board pointing the way you're going. Half a spin too many is what ends most runs.",
+   "Goals unlock surfers, suits and boards, so look at the list before you paddle out.",
+   "Today's swell is the same set of waves for everyone until midnight. Your best is kept on this computer, and there is no shared ranking."
   ]
  },
  {
@@ -896,6 +963,28 @@
   ]
  },
  {
+  "slug": "groundbreaker",
+  "folder": "groundbreaker",
+  "name": "Groundbreaker",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free superhero flying game",
+  "tag": "Fly, hit hard and bring down walls in a city that breaks piece by piece.",
+  "about": "Groundbreaker is a third-person superhero story in five chapters. Rafa Castellan is 19 and late for everything, until his grandmother's strength turns up on a bus. He learns to fly by crashing, fights his way across a city whose buildings break where they are hit, and finds out what its best-loved hero has been paying to keep it safe.",
+  "how": [
+   "Hold to fly where you look. Push for more speed, and brake before the wall, not after.",
+   "Punch to go to whoever you look at; the third one throws them. Hold and let go for a haymaker.",
+   "Pick up a car, or somebody dazed, and throw it.",
+   "Knocked down? Hold on to get back up, a little stronger each time."
+  ],
+  "controls": "WASD to move, mouse to look, Space to jump (hold for a leap), Shift to fly, C to drop or slam, click to punch, right click to pick up and throw, Q to clap, V to dodge, E to help somebody or get up. Controllers and touch screens work too.",
+  "tips": [
+   "Punch just as their blow comes, fist to fist, to stop it.",
+   "A clap knocks back a whole crowd and blows out fire.",
+   "A slam from high up hits much harder than one from a rooftop."
+  ]
+ },
+ {
   "slug": "keyed-up",
   "folder": "keyed-up",
   "name": "Keyed Up",
@@ -978,6 +1067,28 @@
    "Try a thing with itself. Two of the same can make something bigger.",
    "Pairs you have already tried fade while you hold a thing, so go for the bright ones.",
    "When you find something new, try it with the four things you started with first."
+  ]
+ },
+ {
+  "slug": "wwii-frontline",
+  "folder": "ironveil",
+  "name": "WWII: Frontline",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 shooter campaign in your browser",
+  "tag": "A Second World War campaign: eight missions behind the lines with your squad beside you.",
+  "about": "WWII: Frontline is a single-player first-person shooter set in 1944. You are Sergeant Rowan, whose glider came down in the wrong field in Normandy. Over eight missions you spike guns, save a bridge, wreck a rail yard and hold a village against tanks, ending six months later in the snow of the Ardennes. Your squad fights beside you, and the radio tells you where to go next. Every mission has checkpoints along the way and a grade at the end.",
+  "how": [
+   "Pick a mission and follow the marker to your first target. The map shows where everything is.",
+   "Go in quietly and use the rifle butt from behind, or go in loud with your squad.",
+   "Hold E at a target to plant a charge, then get clear.",
+   "Finish a mission to unlock the next one."
+  ],
+  "controls": "Mouse to look, left click to fire, right click to aim, W A S D to move, C to crouch, R to reload, F for the rifle butt, G for a grenade, hold E to plant a charge, M for the map. On-screen touch controls appear on phones.",
+  "tips": [
+   "Stay low and out of the light: guards take longer to see you.",
+   "For the top grade, be quick, make your shots count and don't restart.",
+   "If a mission is too hard, pick Recruit in Settings: they miss more and hits hurt less."
   ]
  }
 ]

@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While LS_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'longspur:preview' = '1', set by the "Longspur (preview)" button on the
-   admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it to
-   false to open the game to everyone (then also give it a card, a phone row and the rest: see CLAUDE.md). This is
-   page-only gating, like the site's other hidden features: anyone who reads the source can set the flag. */
-window.LS_PREVIEW = true;
+/* PREVIEW GATE, off since Longspur was released (January 2027): the game is open to everyone. Set LS_PREVIEW back to true
+   to make it a private preview again: then it runs only in a browser that holds the preview flag ('longspur:preview' = '1'
+   in sessionStorage or localStorage), and anyone else sees "Not available yet" and loads none of the game's scripts.
+   This is page-only gating, like the site's other hidden features: anyone who reads the source can set the flag. */
+window.LS_PREVIEW = false;
 (function () {
   if (!window.LS_PREVIEW) return;
   var ok = false;
@@ -22,10 +21,12 @@ window.LS_PREVIEW = true;
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
 <script src="es.js"></script> <!-- Longspur's Spanish words -->
 <title>Longspur</title>
-<meta name="description" content="An open-world Western: ride out from the town of Longspur across mesa, prairie and pine hills.">
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Longspur is an open-world Western. Ride out from a frontier town across mesa, prairie and pine hills, and bring in a gang for the sheriff. Free to play in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/longspur/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1d1712">
+<script src="/e63334287a3deaa3/stats.js" data-game="longspur" data-board="off" defer></script> <!-- play time for the Back Room (see README); no Leaderboards entry -->
 <script>if (!window.LS_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Zilla+Slab:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css">');</script>
 </head>
 <body>

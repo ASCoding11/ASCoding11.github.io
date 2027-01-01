@@ -38,7 +38,7 @@
   var OLD_NAMES = {
     'backrooms-1v1': ['Backrooms 1v1'],          // Backrooms 1v1–4v4
     'beatvault': ['Beatvault', 'Pulsebox'],      // Geometry Run
-    'blacktie': ['Riviera Protocol', 'Black Tie'],  // Agent 00X
+    'blacktie': ['Riviera Protocol', 'Black Tie'],       // Agent 00X
     'bunkfall': ['Bunkfall'],                    // Bed Battles
     'coil': ['Coil'],                            // Slither Snake
     'drop-zone': ['Driftfall'],                  // Battle Royale
@@ -83,6 +83,8 @@
     'blockstorm': 'blocky blocks fps guns pixel',
     'longhunt': 'sniper snipe sniping hunting hunt animals deer rifle scope wildlife shooting guns',
     'blacktie': 'spy spies secret agent stealth sneak shooting guns third person missions car chase helicopter italy open world',
+    'ironveil': 'ww2 wwii world war two army soldier soldiers shooting guns military normandy campaign missions',
+    'longspur': 'western cowboy cowboys wild west horse horses riding sheriff outlaw outlaws open world gunslinger shooting guns story',
     'sky-duel': 'planes airplanes jets flying dogfight air missiles 1v1',
     'updraft': 'obby climb climbing tower jump platformer parkour',
     'tumble-trials': 'knockout obstacle course beans party falling',
@@ -116,6 +118,7 @@
     'rimshot': 'basketball hoops streetball dunk sports 1v1',
     'tread-duel': 'tanks tank shooting bounce top down 1v1',
     'ringout': 'sumo wrestling push shove pushing 1v1',
+    'groundbreaker': 'superhero super hero powers flying fly punch beat em up story campaign city destruction action',
     'glidepuck': 'air hockey hockey puck table sports 1v1',
     'sandspike': 'volleyball beach volley sports 1v1',
     'blitzline': 'american football gridiron quarterback touchdown sports',
@@ -123,6 +126,8 @@
     'fastbreak': 'basketball hoops 3v3 sports',
     'fairwild': 'golf golfing sports clubs courses',
     'ski': 'skiing snow mountain downhill tricks flips spins jumps winter sports freestyle',
+    'surf': 'surfing waves ocean sea beach barrel tricks spins water sports',
+    'skate': 'skateboarding skateboard skater skatepark tricks combo kickflip sports',
     'hush-pools': 'horror scary creepy pools liminal stealth quiet',
     'crosswind': 'flight simulator plane airplane aeroplane pilot flying airliner cockpit landing airport',
     'stringwatch': 'horror scary creepy puppets night survive',
@@ -179,6 +184,7 @@
     'sky-duel': ['ace combat', 'war thunder'],
     'longhunt': ['thehunter', 'deer hunter', 'big buck hunter'],
     'blacktie': ['hitman', 'uncharted'],
+    'ironveil': ['call of duty', 'medal of honor', 'battlefield'],
     'slipstream': ['forza', 'gran turismo', 'need for speed'],
     'rumble-karts': ['mario kart', 'smash karts'],
     'kartwheel': ['mario kart'],
@@ -234,14 +240,14 @@
   // A game with no line here goes by its card's chips.
   var HOW = {
     'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os',
-    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's',
+    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's', 'ironveil': 's', 'longspur': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',
     'forkful': 'sd', 'mainstream': 'sd', 'thereabouts': 'sd', 'yardstick': 'sd',
     'stackfall': 's', 'melon-merge': 's', '2048': 's', 'gridpop': 's', 'smooshery': 's',
-    'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o', 'ski': 's',
-    'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2',
+    'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o', 'ski': 's', 'surf': 's', 'skate': 's',
+    'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2', 'groundbreaker': 's',
     'coil': 'o', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
     'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's', 'crosswind': 's',
     'hype-cycle-exchange': 's', 'boxed': 'sd'
@@ -270,7 +276,7 @@
       'How do you want to play?': '¿Cómo quieres jugar?', 'Every game': 'Todos', 'Online with friends': 'En línea con amigos', 'Solo': 'Solo',
       'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios',
       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
-      'Basketball, soccer, football, volleyball, air hockey, golf big and mini, and skiing.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire, golf grande y mini, y esquí.',
+      'Basketball, soccer, football, volleyball, air hockey, golf big and mini, skiing, surfing and skateboarding.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire, golf grande y mini, esquí, surf y skate.',
       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
       'Quick games with a joystick feel: a snake arena, two one-button runners, tower defense, a garden to sweep and a flood to clear.':
         'Juegos rápidos con sensación de joystick: una arena de serpientes, dos juegos de correr con un botón, defensa de torres, un jardín que barrer y una inundación que despejar.',

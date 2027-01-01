@@ -204,6 +204,9 @@
     { k: 's-brescape', n: 'Backrooms Escape', d: 'backrooms-escape', solo: 1 },
     { k: 's-crosswind', n: 'Crosswind', d: 'crosswind', solo: 1 },
     { k: 's-longhunt', n: 'Long Hunt', d: 'longhunt', solo: 1 },
+    { k: 's-groundbreaker', n: 'Groundbreaker', d: 'groundbreaker', solo: 1 },
+    { k: 's-ironveil', n: 'WWII: Frontline', d: 'ironveil', solo: 1 },
+    { k: 's-longspur', n: 'Longspur', d: 'longspur', solo: 1 },
     { k: 's-blacktie', n: 'Agent 00X', d: 'blacktie', solo: 1 },
     { k: 's-nearword', n: 'Nearword', d: 'nearword', solo: 1 },
     { k: 's-hotspot', n: 'Hotspot', d: 'hotspot', solo: 1 },
@@ -214,7 +217,8 @@
     { k: 's-mainstream', n: 'Mainstream', d: 'mainstream', solo: 1 },
     { k: 's-thereabouts', n: 'Thereabouts', d: 'thereabouts', solo: 1 },
     { k: 's-yardstick', n: 'Yardstick', d: 'yardstick', solo: 1 },
-    { k: 's-ski', n: 'Powder Flip', d: 'ski', solo: 1 }
+    { k: 's-ski', n: 'Powder Flip', d: 'ski', solo: 1 },
+    { k: 's-surf', n: 'Greenroom', d: 'surf', solo: 1 }
   ];
   // a solo game has no room limit beyond the party's own
   GAMES.forEach(function (g) { if (g.solo) g.max = MAX; });

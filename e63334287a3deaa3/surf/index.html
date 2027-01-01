@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While SURF_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'surf:preview' = '1', set by the "Greenroom (preview)" button on the admin
-   page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
-   Set it to false to open the game to everyone, then add its card and the rest (the new-game skill has the list).
+/* PREVIEW GATE, off since January 2027: the game is open to everyone. While SURF_PREVIEW is true the game is a private
+   preview: it opens only in a browser that holds the preview flag (sessionStorage or localStorage 'surf:preview' = '1'),
+   or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
    Page-only gating like Powder Flip's: it is not security. */
-window.SURF_PREVIEW = true;
+window.SURF_PREVIEW = false;
 (function () {
   if (!window.SURF_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -20,10 +19,12 @@ window.SURF_PREVIEW = true;
 })();
 </script>
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="surf" data-name="Greenroom" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="es.js"></script> <!-- Greenroom's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Greenroom</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/surf/">
 <meta name="description" content="Greenroom: a 3D surfing game. Paddle into a wave, read what it does next, ride inside the barrel and land airs. One wipeout ends the run. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#06222b">
@@ -87,6 +88,7 @@ window.SURF_PREVIEW = true;
 <script src="../modelkit.js"></script>
 <script src="../scenery.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../keepsave.js"></script> <!-- an old tab never saves over a newer one -->
 <script src="js/core.js"></script>
 <script src="js/goals.js"></script>
 <script src="js/look.js"></script>
