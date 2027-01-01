@@ -1,0 +1,23 @@
+{
+  "kind": "game",
+  "title": "Groundbreaker: a superhero story you fly through",
+  "games": [
+    "Groundbreaker"
+  ],
+  "img": "m/thumbs/groundbreaker.jpg",
+  "tags": [
+    "Groundbreaker"
+  ],
+  "items": [
+    "New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.",
+    "Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.",
+    "Get knocked down and you can get back up, a little stronger each time. Every chapter keeps your best time."
+  ],
+  "es": {
+    "Groundbreaker: a superhero story you fly through": "Groundbreaker: una historia de superhéroes que se vive volando",
+    "New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.": "Juego nuevo: una historia de superhéroes en cinco capítulos. Eres Rafa, de 19 años, que llega tarde a todo y de pronto es muy fuerte.",
+    "Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.": "Vuela hacia donde miras, cae en picada desde el cielo, lanza autos y mira cómo los edificios se rompen donde los golpeas.",
+    "Get knocked down and you can get back up, a little stronger each time. Every chapter keeps your best time.": "Si te derriban, puedes levantarte, un poco más fuerte cada vez. Cada capítulo guarda tu mejor tiempo.",
+    "Groundbreaker": "Groundbreaker"
+  }
+}
