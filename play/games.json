@@ -347,6 +347,28 @@
   ]
  },
  {
+  "slug": "threeline",
+  "folder": "threeline",
+  "name": "Threeline",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free swinging action game",
+  "tag": "Swing through three versions of one city in a story of five chapters.",
+  "about": "Threeline is a third-person action story in five chapters, about an hour in all. Marlow mends trams in a city of brick, Dez rides a courier bike through rain and neon, and Pip goes to school among glass towers. They have never met, but each can throw a line: a living cord that holds to walls and beams. When somebody starts sewing their three cities together, they have to learn to trust each other fast.",
+  "how": [
+   "Hold Shift in the air to throw a line to the nearest wall and swing. Jump to let go with a kick.",
+   "Keep Shift held on the ground to run, and run straight up a wall when you reach one.",
+   "In a fight, strike, pull people in with a line, and dodge when the line trembles.",
+   "Play the five chapters in order, or pick Free swing to take any of the three to any of the cities."
+  ],
+  "controls": "WASD to move, mouse to look, Shift to run and swing, Space to jump or let go, C to dive, Q to zip, click to strike, E or right click to pull, X to dodge, R for a hero's own move, 1, 2 and 3 to change hero, Esc to pause. Controllers and touch screens work too.",
+  "tips": [
+   "Let go near the top of a swing, not the bottom: you keep your speed and gain height.",
+   "A line only holds to something real. Over open ground or water, steer for a building first.",
+   "A dive turns height into speed: drop first, then throw the line."
+  ]
+ },
+ {
   "slug": "escapade",
   "folder": "escapade",
   "name": "Escapade",
@@ -465,6 +487,28 @@
    "Playing to the fat part of the fairway beats going for every pin.",
    "Check the mini-map before a tee shot on a dogleg.",
    "Hit a few balls on the practice ground to learn how far each club really carries."
+  ]
+ },
+ {
+  "slug": "curb-club",
+  "folder": "skate",
+  "name": "Curb Club",
+  "cat": "Sports",
+  "players": "1, against the computer",
+  "tag": "Lifelike skateboarding: two-minute runs and very long combos.",
+  "about": "Curb Club is an original skateboarding game with a lifelike look: real pushes, pops, grinds and falls. You get two minutes in one of four spots: a school yard after the last bell, a downtown plaza with a drained fountain, a warehouse full of plywood, and a park with two bowls above the bay. Flips, grabs, grinds and lip tricks all join into one combo if you link them with manuals and reverts, and every trick raises the multiplier. Fall, and the whole combo is gone. Each spot has ten goals, and goals open new spots, skaters, boards and outfits.",
+  "how": [
+   "Hold the ollie button to crouch and let go to jump. A longer hold is a higher jump.",
+   "Flip or grab in the air, and hold grind near a rail or ledge to snap onto it.",
+   "Hold manual as you land to keep the combo alive, then do another trick.",
+   "Put the board down flat to bank the points before you lose your balance."
+  ],
+  "controls": "WASD or arrow keys to steer, Space to ollie, J flip, K grab, L grind, I manual, O signature trick. All of them can be changed. Gamepads and touch work too.",
+  "tips": [
+   "Repeating a trick is worth less each time, so use the direction keys to vary it.",
+   "On a ramp, let go of the ollie right at the top for the most height, and hold manual as you come down to revert.",
+   "Short on balance? Bank early: a small combo you keep beats a big one you drop.",
+   "Turn on Help balancing in Settings while you learn."
   ]
  },
  {
@@ -919,6 +963,28 @@
   ]
  },
  {
+  "slug": "groundbreaker",
+  "folder": "groundbreaker",
+  "name": "Groundbreaker",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free superhero flying game",
+  "tag": "Fly, hit hard and bring down walls in a city that breaks piece by piece.",
+  "about": "Groundbreaker is a third-person superhero story in five chapters. Rafa Castellan is 19 and late for everything, until his grandmother's strength turns up on a bus. He learns to fly by crashing, fights his way across a city whose buildings break where they are hit, and finds out what its best-loved hero has been paying to keep it safe.",
+  "how": [
+   "Hold to fly where you look. Push for more speed, and brake before the wall, not after.",
+   "Punch to go to whoever you look at; the third one throws them. Hold and let go for a haymaker.",
+   "Pick up a car, or somebody dazed, and throw it.",
+   "Knocked down? Hold on to get back up, a little stronger each time."
+  ],
+  "controls": "WASD to move, mouse to look, Space to jump (hold for a leap), Shift to fly, C to drop or slam, click to punch, right click to pick up and throw, Q to clap, V to dodge, E to help somebody or get up. Controllers and touch screens work too.",
+  "tips": [
+   "Punch just as their blow comes, fist to fist, to stop it.",
+   "A clap knocks back a whole crowd and blows out fire.",
+   "A slam from high up hits much harder than one from a rooftop."
+  ]
+ },
+ {
   "slug": "keyed-up",
   "folder": "keyed-up",
   "name": "Keyed Up",
@@ -1044,6 +1110,28 @@
    "Stay low and out of the light: guards take longer to see you.",
    "For the top grade, be quick, make your shots count and don't restart.",
    "If a mission is too hard, pick Recruit in Settings: they miss more and hits hurt less."
+  ]
+ },
+ {
+  "slug": "wwii-ironwing",
+  "folder": "ironwing",
+  "name": "WWII: Ironwing",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 plane game in your browser",
+  "tag": "Fly a carrier fighter through ten missions of dogfights, bombing runs and deck landings.",
+  "about": "WWII: Ironwing is a single-player air combat game set in a made-up corner of the Second World War. You fly off the carrier Resolute over the Kalder Sea. Across ten missions you defend an island airfield, escort bombers, hunt tankers by moonlight and finish in a jet, going after the enemy carrier before the light goes. The first mission teaches you to fly, drop a bomb and land on the ship. Every nation, badge, ship and pilot in it is invented, there is no blood, and the crews are never shown.",
+  "how": [
+   "Start with Flight School: launch from the ship, fly through the rings, hit the drones and land again.",
+   "Point the mouse where you want to go. The aircraft follows the circle.",
+   "Follow the gold diamond to your objective, then fly home and land. Hold L and the aircraft lands by itself.",
+   "Finish a mission to open the next one, and go back for the medals you missed."
+  ],
+  "controls": "Mouse to aim, left click or Space for guns, right click or B to drop a bomb, R for a rocket, W and S for the throttle, A and D to roll, G for the landing gear, hold L to auto-land, hold C to look around, P to pause. An on-screen stick, throttle and buttons appear on phones.",
+  "tips": [
+   "Drop bombs low and level: a ring on the water shows where each one will land.",
+   "Aim a little ahead of a turning aircraft, and open fire when you are close.",
+   "If a mission is too hard, pick Recruit. You can change the difficulty before every mission."
   ]
  }
 ]
