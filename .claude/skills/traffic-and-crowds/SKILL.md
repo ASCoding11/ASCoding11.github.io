@@ -1,57 +1,48 @@
 ---
 name: traffic-and-crowds
-description: Change Slickwater's ambient traffic or people (js/traffic.js, js/peds.js): spawning and removal, density, lanes and lights, reactions, witnesses, new pedestrian or driver behaviour. Use when streets look empty or jammed, things pop in or vanish in view, cars get stuck, or a new reaction or person type is wanted.
+description: Change Grand Burglary's traffic, people on the street or City Patrol (js/traffic.js, js/peds.js, js/crowd.js, js/idlers.js, js/police.js in e63334287a3deaa3/slickwater/): density by hour and district, lanes and lights, reactions, witnesses, new behaviour. Use when streets look empty or jammed, things pop in or vanish in view, cars get stuck, or a new reaction or kind of person is wanted.
 ---
 
 # Traffic and crowds
 
-Read `open-world-game` first. The street only has to look alive near the player. Design before intelligence: a
-short fixed list of reactions beats a clever brain.
+Read `open-world-game` first. The street only has to be alive near the player. A short fixed list of reactions beats a clever brain.
 
-## Spawning and removal
+## Coming and going
 
-- Spawn far when the spot is on screen and near when it is not: `spawnSeen` and `spawnUnseen` in `TUNING.traffic`
-  and `TUNING.peds`. Cars appear on lane points of the road graph, people on sidewalk lines.
-- Remove at `despawnSeen`, or at `despawnUnseen` once the thing has been off screen for `grace` seconds. Nothing
-  is removed the moment the player looks away, and nothing appears or vanishes in view.
-- Prefer spots ahead of the player's travel so the road ahead is full at speed.
-- Hard caps from `TUNING.budget`, scaled by the district's `cars` and `peds` weights. When full, the farthest
-  unseen one makes way. Types come from the district's `carMix` and `pedMix`.
+- Nothing appears or vanishes in view. A thing comes in where nobody sees it (`RP.Traffic.sees(x, y, z)` says whether a spot is on the
+  screen with nothing in front), or so far away that it is a few pixels. It goes when it has been out of sight for a while.
+- How many depends on the hour and the district; missions may turn it down (`.density`, `.calm(id, x, z, r)`), and must give it back.
+- Anything with `keep` or `mission` set is never taken away, by anybody.
 
-## Cheap simulation
+## Cars (js/traffic.js)
 
-- Ambient cars run on rails: lane following, a gap to the car ahead, stop lines at red and amber, a smooth arc
-  through the crossroads, one approach at a time unless two facing approaches can share it. A waiting approach
-  claims the next go so nobody starves.
-- Only a hard hit (6 m/s or more) hands a car to full physics, for about a second, and only when
-  `SW.vehicles.fullCount` allows. Going back to rails re-acquires the nearest lane with `nearestEdge` and eases on,
-  with no jump.
-- `veh.bumped` is a closing speed in m/s set by vehicle.js: read it, then clear it.
-- People are drawn by `js/crowd.js`: 13 looks on shared shapes bent in the vertex shader, about 8 draw calls for everyone.
-  peds.js only hands over where each one is and what they are doing.
+- On rails: a lane of the real street network, its distance kept by the "intelligent driver" rule (1.2 s and 2 m), slower into bends,
+  red lights, stop signs, into a junction only when let in and when there is room on the far side.
+- What blocks a lane is passed: change lane, or edge round it. A standing car, a delivery, a person: all are things to stop for.
+- After a hard knock real physics has the car for a second or two, then it eases back onto its lane.
+- Most jams come from three things: a lane in the data that ends in nothing, two cars each waiting for the other, an obstacle nobody
+  told the traffic about. `tests/traffic-check.js` counts knots at many places and prints where; look at the place before changing a rule.
 
-## The reaction lists
+## People (js/peds.js, js/crowd.js, js/idlers.js)
 
-Cars: brake for the player or a person ahead; honk, wait, then pull round a blocker when the oncoming lane is
-clear; stop after a bump then drive on; flee fast after a hard hit; pull right for a siren. People: step aside and
-look; flee from cars on the sidewalk, crashes and sirens; tumble when hit, get up and run (nobody stays down);
-witness. Add a reaction as one more entry with a clear trigger and an end; do not add general planning.
+- They walk from corner to corner, wait for the walk signal, stop at windows, look at phones, talk, hail cabs; others sit, wait, sell,
+  play chess. They notice what happens a moment late, and not all alike: run, duck, dive, film, shout. Everybody gets up again.
+- Near you they are full actors; everybody else is one draw call (`RP.Crowd`), with the same body, clothes and step, so the change isn't
+  seen. New movement goes through the character-animation skill, into both.
+- What makes a district is who is there and what they do at that hour: bankers with lunch, skaters, tourists looking up, a queue.
 
-## Witnesses
+## City Patrol (js/police.js)
 
-On a `crime` event the nearest one or two people within `witnessR` with a clear line stop, raise a phone under a
-coral marker for `reportTime` seconds, then emit `ped:report`. Being hit, or the player's car passing within 4 m at
-speed, cancels it. The marker is how the player learns the rule, so keep it visible.
+Witness, call, clue, search: see `open-world-game`. A person who calls it in shows a phone over their head, because that is how the
+player learns the rule. Officers use the same cars, roads and eyes as everybody.
 
 ## Never
 
-Never leave a car stuck: off screen and still for 20 s it is removed; on screen it reverses or takes another edge.
-Never let people cross against the lights into a standing queue: that deadlocked the first build.
+Never leave a car stuck in view: after a while it backs up or takes another way. Never let people cross against the lights into a
+standing queue. Never give an officer knowledge that nobody could have told them.
 
 ## Check before finishing
 
-`tests/traffic-check.js` and `tests/peds-check.js`: caps held for 3 minutes at 0, 12 and 35 m/s; every spawn and
-removal logged with distance and in-view flag and asserted; no overlap; no red light run; no car still for 30 s;
-people on sidewalks or crossings and outside every box; one report per witnessed crime and none without line of
-sight. Then look at a screenshot of a busy street. Mean step cost in the first build: about 0.03 ms each, with
-rare spikes of several ms at the first street fill that have not been traced.
+`node tests/traffic-check.js` (ten simulated minutes at five places: red lights run, overlaps, cars off their lane, cars that stand too
+long), then with `tests/play.js`: `traffic-play.js`, `peds-play.js`, `crowd-stays.js`, `police-play.js` (six parts), `crowd-check.js` for the
+cost. Then look at a busy corner at 8:30, 13:00 and 22:00.

@@ -1,0 +1,8 @@
+// how many curbs that "loose" takes away belong to a raised patch after all (both ends are corners of it)?
+const fs=require('fs'),zlib=require('zlib'),R='/home/user/ASCoding11.github.io/e63334287a3deaa3/slickwater/',dir=R+'assets/city/t/';
+global.self=global; global.importScripts=()=>{}; global.onmessage=null; (0,eval)(fs.readFileSync(R+'js/city/worker.js','utf8').replace("'use strict';",''));
+let all=0,gone=0,on=0,len=0,ex=[]; for(const f of fs.readdirSync(dir)){ const [tx,tz]=f.replace('.bin','').split('_').map(Number); const b=zlib.gunzipSync(fs.readFileSync(dir+f)); const t=unpack(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)); const m={tx,tz,cuts:[],gone:[],url:''},ox=tx*256+128,oz=tz*256+128;
+  relay(t,m); strip(t,tx*256,tz*256); marks(t); painted(t,m); const K=kinds(t); if(t.stripped) overrun(t,K);
+  const V=new Set(); let rv=0; for(let r=0;r<t.n_gC;r++){ const n=t.gC[r*2],y=t.flat[r]?0:GY[t.gK[r*2]]; if(y>=.1) for(let j=0;j<n;j++){ const x=t.gX[(rv+j)*2],z=t.gX[(rv+j)*2+1]; for(let a=-1;a<2;a++) for(let c=-1;c<2;c++) V.add((x+a)*100000+z+c); } rv+=n; }
+  for(let i=0;i<t.n_cX;i++) if(t.cK[i]===0){ all++; const q=[t.cX[i*4],t.cX[i*4+1],t.cX[i*4+2],t.cX[i*4+3]]; if(!loose(t,K,...q)) continue; gone++; if(V.has(q[0]*100000+q[1])&&V.has(q[2]*100000+q[3])){ on++; const l=Math.hypot(q[2]-q[0],q[3]-q[1])/64; len+=l; if(q[1]/64+oz>-1130) ex.push([l,(q[0]/64+ox).toFixed(1),(q[1]/64+oz).toFixed(1)]); } } }
+ex.sort((a,b)=>b[0]-a[0]); console.log('curbs',all,'loose',gone,'of them on a raised patch',on,'metres',len.toFixed(0),'south of 59th',ex.length); console.log(ex.slice(0,24).map(e=>e[0].toFixed(1)+'@'+e[1]+','+e[2]).join(' '));

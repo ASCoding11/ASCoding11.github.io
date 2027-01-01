@@ -19,6 +19,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PLAY = os.path.join(ROOT, 'play')
 BR = os.path.join(ROOT, 'e63334287a3deaa3')
 GH = 'https://ascoding11.github.io'
+COM = 'https://ascoding11.com'  # the main address, for the canonical link and og:url (_docs/site/search-engines.md)
 CATS = ['Shooter', 'Racing', 'Obby', 'Party', 'Puzzle', 'Sports', 'Fighting', 'Arcade', 'Horror']   # the Back Room's game types
 
 e = lambda s: html.escape(s, quote=True)
@@ -182,7 +183,7 @@ def main():
     # The hub
     desc = (f'{len(games)} free browser games by ASCoding: shooters, racing, obbies, sports, puzzles and more. Play solo or '
             'online with friends, on a phone or computer.')
-    out = HEAD.format(title='Free Browser Games by ASCoding', desc=e(desc), url=GH + '/play/',
+    out = HEAD.format(title='Free Browser Games by ASCoding', desc=e(desc), url=COM + '/play/',
                       img=f'{GH}/play/img/{games[0]["slug"]}.jpg', cur=' aria-current="page"')
     out = out.replace('</style>', FIND_CSS + '</style>', 1)
     out += '''  <main>
@@ -218,7 +219,7 @@ def main():
         title = f'{g["name"]}: {g["search"]}' if g.get('search') else f'{g["name"]}: play free online | ASCoding Games'
         assert len(title) <= 60, f'title over 60 characters: {title}'
         d = f'{g["name"]} is a free {g["cat"].lower()} game you can play in your browser. {g["tag"]}'
-        out = HEAD.format(title=e(title), desc=e(d), url=f'{GH}/play/{g["slug"]}/', img=f'{GH}/play/img/{g["slug"]}.jpg', cur='')
+        out = HEAD.format(title=e(title), desc=e(d), url=f'{COM}/play/{g["slug"]}/', img=f'{GH}/play/img/{g["slug"]}.jpg', cur='')
         out += f'''  <main>
   <header>
     <p class="kicker"><a href="/play/#{g["cat"].lower()}" style="color:inherit">{e(g["cat"])} game</a></p>

@@ -61,6 +61,17 @@ function authReply(url, body) {
 }
 
 // ---- the stand-in servers
+// The kept copy of the relay follows its main branch: tests against a server that has been replaced prove nothing. With no
+// connection the copy at hand is used, and the run says so. A GAME_SERVER folder is never touched.
+let looked = false;
+export function freshRelay(gs) {
+  if (looked) return; looked = true;
+  const git = (...a) => execFileSync('git', ['-C', gs, ...a], { encoding: 'utf8', timeout: 30000, stdio: ['ignore', 'pipe', 'ignore'] }).trim(), was = git('rev-parse', 'HEAD');
+  try { git('fetch', '--depth', '1', 'origin', 'HEAD'); } catch (_) { console.warn(`Couldn't look for a newer game relay: testing with ${was.slice(0, 7)}`); return; }
+  const now = git('rev-parse', 'FETCH_HEAD'); if (now === was) return;
+  git('reset', '--hard', now); fs.rmSync(path.join(gs, 'node_modules'), { recursive: true, force: true });   // (installed again before it starts)
+  console.log(`Game relay: ${was.slice(0, 7)} is now ${now.slice(0, 7)}`);
+}
 // Two tests that start in the same moment can be given the same port, and then one of them talks to the other's server. So once more.
 export const startLab = o => bootLab(o).catch(() => bootLab(o));
 async function bootLab({ firestore = false, quiet = true } = {}) {
@@ -72,6 +83,7 @@ async function bootLab({ firestore = false, quiet = true } = {}) {
   if (firestore) { lab.fsPort = await freePort(); java(download(FS_JAR, path.join(CACHE, 'firestore.jar')), ['--host', '127.0.0.1', '--port', String(lab.fsPort), '--rules', path.join(HERE, 'firestore.rules')]); }
   const gs = process.env.GAME_SERVER || path.join(CACHE, 'game-server');
   if (!fs.existsSync(gs)) execFileSync('git', ['clone', '--depth', '1', RELAY_REPO, gs], { stdio: 'inherit' });
+  else if (!process.env.GAME_SERVER) freshRelay(gs);
   if (!fs.existsSync(path.join(gs, 'node_modules'))) execFileSync('npm', ['ci'], { cwd: gs, stdio: 'inherit' });
   lab.relayPort = await freePort();
   const boot = `import { start } from ${JSON.stringify(path.join(gs, 'src/index.js'))};

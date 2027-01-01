@@ -80,6 +80,7 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Long Hunt](_docs/games/longhunt.md) `e63334287a3deaa3/longhunt/`: a single-player long-range hunting game
 - [Stringwatch](_docs/games/stringwatch.md) `e63334287a3deaa3/stringwatch/`: a single-player night-shift survival horror game
 - [Crosswind](_docs/games/crosswind.md) `e63334287a3deaa3/crosswind/`: a realistic single-player flight simulator with three aircraft, four airfields, lessons and challenges
+- [Smooshery](_docs/games/smooshery.md) `e63334287a3deaa3/smooshery/`: a single-player combining puzzle: smoosh two clay things together to find all 203
 - [Golf Tour](_docs/games/fairwild.md) `e63334287a3deaa3/fairwild/`: a full-length golf game
 - [Blitzline](_docs/games/blitzline.md) `e63334287a3deaa3/blitzline/`: original eleven-on-eleven American football against the computer, in 3D under stadium lights
 - [Fastbreak](_docs/games/fastbreak.md) `e63334287a3deaa3/fastbreak/`: original full-court basketball against the computer, five on five, in 3D seen from the sideline
@@ -101,7 +102,7 @@ Open only from the admin page.
 - [WWII: Frontline](_docs/games/ironveil.md) `e63334287a3deaa3/ironveil/`: a single-player first-person Second World War shooter *(long: search it)*
 - [WWII Frontline: Warzone](_docs/games/warzone.md) `e63334287a3deaa3/warzone/`: the online team game made from WWII: Frontline
 - [WWII: Ironwing](_docs/games/ironwing.md) `e63334287a3deaa3/ironwing/`: the air entry in the WWII: Frontline war series *(long: search it)*
-- [Grand Burglary](_docs/games/slickwater.md) `e63334287a3deaa3/slickwater/`: a single-player open-world driving and getaway game in an invented port city
+- [Grand Burglary](_docs/games/slickwater.md) `e63334287a3deaa3/slickwater/`: a single-player open-world crime caper in a real Manhattan
 - [Longspur](_docs/games/longspur.md) `e63334287a3deaa3/longspur/`: an open-world Western
 - [Agent 00X](_docs/games/blacktie.md) `e63334287a3deaa3/blacktie/`: a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast *(long: search it)*
 - [Hunger Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing
@@ -245,6 +246,7 @@ What each part of the site is, in the order it was written.
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
 - `handwriting/` [notes](_docs/site/handwriting.md): Handwriting Typewriter, photograph your handwriting and type in it
+- `group-board/` [notes](_docs/site/group-board.md): Group board, a shared list of who's doing what in a group project, opened by one link
 - `test-me/` [notes](_docs/site/test-me.md): Test me, quizzes from terms and definitions in pasted notes, with missed cards brought back
 - `rubric-check/` [notes](_docs/site/rubric-check.md): Rubric check, a rubric and a draft side by side, checked point by point by the student
 - `activities-list/` [notes](_docs/site/activities-list.md): Activities list, college activities and honors written to the Common App's limits

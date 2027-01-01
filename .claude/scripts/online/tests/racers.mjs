@@ -238,3 +238,46 @@ for (const [game, wait] of [['spire', 14000], ['turbo-trail', 36000]]) test(`${g
 for (const game of ['slipstream', 'coil']) test(`${game}: when the first player closes the tab, the next one runs the computer's players at once`, { game, players: 3 }, async ({ ps: [a, b, c], ok }) => {
   ok(await until(async () => await runs([a, b, c]) === 'Ann', 8000), 'Ann should be running them: ' + await runs([a, b, c])); await a.leave(); const t = Date.now(); ok(await until(async () => await runs([b, c]) === 'Ben', 25000, 100), 'who runs them now: ' + await runs([b, c])); const s = (Date.now() - t) / 1000; ok(s < 5, `nobody ran them for ${s.toFixed(1)} s`);
 });
+
+// Slide Squad: whose battle comes next. A battle is 180 seconds and its results are up for 14.
+const battle = p => p.eval(() => __df.Net.rd && __df.Net.rd.id), leads = p => p.eval(() => __df.Net.people()[0].me === true);
+const inBattle = async ([a, b], ok, left) => {
+  ok(await until(async () => await battle(a) && await battle(a) === await battle(b) && await leads(a) && !await leads(b), 40000), 'not in one battle with Ann in front');
+  const t0 = await a.eval(s => Math.round(__df.Net.now() - (194 - s) * 1000), left); for (const p of [a, b]) await p.eval(t => { __df.Net.rd.t0 = t; __df.Net.dirty = true; }, t0); return battle(a);
+};
+test('drift: a battle ends while the first driver has no signal, and they come back to the one the others went on to', { game: 'drift', players: 2 }, async ({ ps: [a, b], ok }) => {
+  const old = await inBattle([a, b], ok, 12); a.line.cut(); await sleep(13000);
+  ok(await a.eval(() => __df.Net.people().length) === 2, 'the page without a signal thought everyone else had left');
+  ok(await until(async () => await battle(b) !== old, 15000), 'nobody began the next battle'); const next = await battle(b); await sleep(3000); a.line.restore();
+  ok(await until(async () => await battle(a) === next, 20000), 'the first driver is in a battle of their own'); await sleep(4000); ok(await battle(b) === next && await battle(a) === next, 'the battle under way was thrown away');
+});
+test('drift: the first driver is looking at another tab when a battle ends, and the others still get the next one', { game: 'drift', players: 2 }, async ({ ps: [a, b], ok }) => {
+  const old = await inBattle([a, b], ok, 8); await a.eval(() => __lab.hide(true)); ok(await until(async () => await battle(b) !== old, 25000), 'the results stayed up: nobody began the next battle');
+  const next = await battle(b); await a.eval(() => __lab.hide(false)); await sleep(6000); ok(await battle(a) === next && await battle(b) === next, 'two different battles once the first driver looked again');
+});
+test('drift: the second driver is looking at another tab, the first one leaves in the next battle, and the third keeps that battle', { game: 'drift', players: 3 }, async ({ ps: [a, b, c], ok }) => {
+  const old = await inBattle([a, b], ok, 8); await b.eval(() => __lab.hide(true)); ok(await until(async () => await battle(c) !== old && await battle(a) === await battle(c), 30000), 'the next battle never began');
+  const next = await battle(c); await sleep(4000); await a.leave(); await sleep(14000); ok(await battle(c) === next, 'the battle under way was thrown away'); ok(await battle(b) === next, 'the hidden driver, now the first one, holds another battle');
+});
+// A result is worked out 1.6 seconds after the end, so that the others' last points are in it. Both tests end a battle that was driven from its start.
+const toEnd = async ([a, b], ok) => {
+  await inBattle([a, b], ok, 196); const id = await battle(a), left = s => a.eval(s => Math.round(__df.Net.now() - (180 - s) * 1000), s).then(async t0 => { for (const p of [a, b]) await p.eval(t => { __df.Net.rd.t0 = t; __df.Net.dirty = true; }, t0); });
+  await sleep(4000); for (const p of [a, b]) await p.eval(() => { BackRoomElo.report = o => { localStorage.setItem('t:rep', JSON.stringify(o)); return Promise.resolve(null); }; });
+  await left(4); ok(await until(() => a.eval(() => __df.Net.now() - __df.Net.rd.t0 > 180200), 9000, 40) && await battle(a) === id, 'the battle never ended');
+}, told = p => p.eval(() => JSON.parse(localStorage.getItem('t:rep') || 'null'));
+test('drift: a player who is gone a moment after the end still counts in the result', { game: 'drift', players: 2 }, async ({ ps: [a, b], ok }) => {
+  const uid = await b.eval(() => __df.Net.uid); await toEnd([a, b], ok); await b.leave(); await sleep(3000); const r = await told(a), o = r && r.opp.find(x => x.u === uid);
+  ok(r, 'the match was not reported'); ok(o && o.u, 'the player who left is missing from the result: ' + JSON.stringify(r)); ok(await a.eval(() => /Ben/.test(document.getElementById('resB').textContent)), 'they are not on the list of results');
+});
+test('drift: a player who reloads a moment after the end has their own result counted', { game: 'drift', players: 2 }, async ({ ps: [a, b], ok }) => {
+  const uid = await a.eval(() => __df.Net.uid); await toEnd([a, b], ok); await b.reload(); const r = await told(b);
+  ok(r && r.opp.some(x => x.u === uid), 'their result was lost: ' + JSON.stringify(r));
+});
+
+for (const [who, i] of [['the leader', 0], ['another player', 1]]) test(`keyed-up: ${who} loses the signal for 25 seconds in a race, and whoever stayed runs it`, { game: 'keyed-up', players: 2 }, async ({ ps, ok }) => {
+  const st = p => p.eval(() => ({ host: __ku.G.host, ph: __ku.G.rs && __ku.G.rs.ph, key: __ku.G.race && __ku.G.race.key })), [a, b] = ps, gone = ps[i], here = ps[1 - i];
+  ok(await until(async () => { const [x, y] = [await st(a), await st(b)]; return x.host && !y.host && x.ph === 'lobby' && y.ph === 'lobby' && await a.eval(() => __ku.Net.others.size) === 1; }, 20000), 'not in one lobby with Ann leading');
+  await a.eval(() => __ku.startRace()); ok(await until(async () => (await st(a)).ph === 'race' && (await st(b)).ph === 'race', 20000), 'the race never began for both'); const { key } = await st(a);
+  gone.line.cut(); await sleep(25000); gone.line.restore(); await sleep(8000); const [g, h] = [await st(gone), await st(here)];
+  ok(h.host && !g.host, `who runs it now: ${[h.host && 'who stayed', g.host && 'who was away'].filter(Boolean).join(' and ') || 'nobody'}`); ok(h.key === key && g.key === key, 'the race was thrown away');
+});

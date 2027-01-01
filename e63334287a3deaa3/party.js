@@ -191,6 +191,7 @@
     { k: 's-melon', n: 'Melon Merge', d: 'melon-merge', solo: 1 },
     { k: 's-2048', n: '2048', d: '2048', solo: 1 },
     { k: 's-gridpop', n: 'Gridpop', d: 'gridpop', solo: 1 },
+    { k: 's-smooshery', n: 'Smooshery', d: 'smooshery', solo: 1 },
     { k: 's-beatvault', n: 'Geometry Run', d: 'beatvault', solo: 1 },
     { k: 's-halfsky', n: 'Halfsky', d: 'halfsky', solo: 1 },
     { k: 's-windrow', n: 'Leaf Sweep', d: 'windrow', solo: 1 },
@@ -655,11 +656,13 @@
   // Fill in the game's room box and press its own join button, once its menu is ready.
   function autoJoin(fr, g, r) {
     var ids = g.ids || { name: 'name', room: 'room', join: 'joinRoom' };
-    var tries = 0, n = members.length;
+    var tries = 0, n = members.length, page = null;
     function fire(el, t) { el.dispatchEvent(new Event(t, { bubbles: true })); }
     function tick() {
       if (!fr.isConnected) return;
       var d; try { d = fr.contentDocument; } catch (e) { return; }
+      // offline.js may open the page again: its Join button is there before the game listens to it, so wait until that page has loaded too, and a moment more
+      if (d !== page) { if (d && d.readyState === 'complete') page = d; if (++tries < 180) setTimeout(tick, 250); return; }
       var btn = d && d.getElementById(ids.join), room = d && d.getElementById(ids.room);
       if (!btn || !room || btn.disabled) { if (++tries < 180) setTimeout(tick, 250); return; }   // 45 s: a 3D game takes its time on a slow phone
       // Party launches always play under the party name, even over a name the game saved or made up
@@ -681,7 +684,7 @@
         try { fr.contentWindow.addEventListener('pagehide', put); } catch (e) {}
       }
     }
-    fr.addEventListener('load', function () { setTimeout(tick, 200); }, { once: true });
+    fr.addEventListener('load', function () { try { page = fr.contentDocument; } catch (e) {} setTimeout(tick, 200); }, { once: true });
   }
 
   // Direct visits to the Back Room page have no home-page layer, so games open in this one.

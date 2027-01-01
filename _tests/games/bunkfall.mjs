@@ -1,4 +1,5 @@
 // Bed Battles (bunkfall)
+import { onlineTest } from '../lib/online.mjs';
 const start = async t => { await t.press('#bSolo'); await t.needs(() => __bunk.G.mode === 'play' && __bunk.matchSec() > 0.5, 8000, 'the match did not start'); };
 // everybody else stands still, far from you
 const still = t => t.eval(() => { for (const e of __bunk.ents.values()) if (e.kind === 'bot') e.kind = 'dummy'; });
@@ -17,6 +18,32 @@ const use = async (t, ms) => { await t.page.mouse.down({ button: 'right' }); awa
 // someone from another team, standing still with full health (hits count on him like on you, and nothing moves him)
 const foe = (t, x, z) => t.eval(([x, z]) => { const e = window.__one = [...__bunk.ents.values()].find(e => e.team === 1); Object.assign(e, { kind: 'me', hp: 20, shield: 0, hurtUntil: 0, iframeT: 0, onGround: true }); e.pos.set(x, 18.01, z); e.vel.set(0, 0, 0); }, [x, z]);
 
+// the mouse over the game; moving it there turns your view, so give that a frame before you aim
+const center = async t => { await t.page.mouse.move(683, 384); await t.run(50); };
+// the first sleeper of the other team, window.__one: it stands where you put it for as long as this lasts, and can be hurt
+const other = t => t.eval(() => { window.__one = [...__bunk.ents.values()].find(e => e.team === 1); });
+const stand = async (t, ms, [x, z], fresh) => {
+  await t.eval(([x, z, fresh]) => { __one.kind = 'bot'; if (fresh) Object.assign(__one, { hp: 20, shield: 0, hurtUntil: 0, iframeT: 0 }); }, [x, z, fresh]);
+  for (let i = 0; i < ms; i += 50) { await t.eval(([x, z]) => { for (const k in __one.inv) __one.inv[k] = 0; __one.atkCd = __one.ai.placeCd = 99; __one.pos.set(x, 18.01, z); __one.vel.set(0, 0, 0); }, [x, z]); await t.run(50); }
+  return t.eval(() => { __one.kind = 'dummy'; return +(20 - __one.hp).toFixed(2); });
+};
+const drop = async (t, high) => { await t.eval(h => { const m = __bunk.me; m.shield = 0; m.hp = 20; m.regenT = 0; __bunk.tp(56.5, 18.01 + h, 51.5); }, high); await t.run(100); await t.needs(() => __bunk.me.onGround || !__bunk.me.alive, 4000, 'you never landed'); return +(20 - (await me(t)).hp).toFixed(1); };
+
+const ROOM = {
+  join: async (t, room) => { await t.page.fill('#iName', t.uid.slice(0, 8)); await t.press('#bOnline'); await t.page.fill('#iRoom', room); await t.press('#bJoin'); await t.needs(() => !document.querySelector('#sLobby').hidden, 15000, 'could not get into the room: ' + await t.text('#onMsg')); },
+  players: () => 1 + [...__bunk.Net.others.keys()].filter(k => __bunk.Net.live(k)).length,
+};
+const onlinePlay = () => __bunk.G.mode === 'play' && !!__bunk.me && __bunk.matchSec() > 0.3;
+const go = async (a, b, both, bots) => {
+  if (!bots) { await a.press('#lFill [data-v="0"]'); a.need(await both(4000, () => b.eval(() => document.querySelector('#lFill .on').dataset.v === '0')), 'the other window never saw that the host turned the bots off'); }
+  await a.press('#bStart'); a.need(await both(15000, async () => await a.eval(onlinePlay) && await b.eval(onlinePlay)), 'the match did not start in both windows'); await both(2000);
+};
+const online = then => ({ spec: { online: { ...ROOM, then } }, test: onlineTest });
+
+const RICH = { cu: 99, ag: 99, mo: 99 };
+const SNEAK = 'sneaking keeps you on the edge, walking takes you over it', FALL = 'a long fall hurts and a short one does not', HEAL = 'left alone you get better by yourself, and faster at home with the upgrade', TOOLS = 'your tools are still yours after a knockout, the bow and the pillow are not';
+const HITS = 'the pillow pushes more than it hurts, and a hit while falling hurts more', SHARP = 'Sharp blades hit harder and are sold once', KEPT = 'the settings and your name stay', LEAVE = 'leaving a match and starting another gives a new one';
+const WIN = 'online, a broken bed and the last knockout end the match for both', HOST = 'online, the match and its bots go on when the host leaves', BACK = 'online, opening the page again puts you back with your things';
 const STALL = 'the stall key does not get you stuck behind a pause';
 
 export default {
@@ -120,10 +147,56 @@ export default {
       const r = await t.eval(() => [__bunk.get(56, 18, 47), __bunk.get(56, 19, 47), __bunk.get(57, 18, 47), 20 - __one.hp, __one.vel.z, __bunk.me.hp]); t.same(r.slice(0, 3), [0, 0, 10], 'two blocks of felt and a brick after an ember hit them (0: gone)'); t.check(r[3] > 1 && r[4] < -1, `the one behind the felt lost ${r[3].toFixed(1)} health and is thrown back at ${(-r[4]).toFixed(1)}`); t.same(r[5], 20, 'your health, five blocks away');
       await lookAt(t, 56.5, 18, 52, [56.5, 18.01, 53]); await t.run(500); await use(t, 60); await t.run(300); const own = await t.eval(() => 20 - __bunk.me.hp); t.check(own > 0 && own < 1.5, `an ember at your own feet took ${own.toFixed(1)} health`);
     },
+    [SNEAK]: async t => {
+      await start(t); await still(t); const x0 = await t.eval(() => { let x = 51; while (__bunk.get(x, 17, 17)) x--; __bunk.tp(x + 2.5, 18.01, 17.5); __bunk.look(Math.PI / 2, -0.3); return x + 1; }); await t.page.keyboard.down('Shift'); await t.page.keyboard.down('w'); await t.run(3000);
+      const [x, y] = await t.eval(() => [__bunk.me.pos.x, __bunk.me.pos.y]); t.check(x < x0 + 0.5 && y > 17.9, `three seconds of sneaking to the edge at ${x0} got you to ${x.toFixed(2)}, ${y.toFixed(1)} high (the ground is 18)`); await t.page.keyboard.up('Shift'); await t.run(1200); await t.page.keyboard.up('w'); t.check(await t.eval(() => __bunk.me.pos.y < 17 || !__bunk.me.alive), 'walking on without sneaking did not take you over the edge');
+    },
+    [FALL]: async t => {
+      await start(t); await still(t); const [low, high, higher] = [await drop(t, 3), await drop(t, 8), await drop(t, 14)]; t.same(low, 0, 'health lost in a fall of 3 blocks'); t.check(high > 0 && higher > high, `a fall of 8 blocks took ${high}, and one of 14 took ${higher}`); await drop(t, 40); t.same((await me(t)).alive, false, 'alive after a fall of 40 blocks');
+    },
+    [HEAL]: async t => {
+      await start(t); await still(t);
+      const lost = await drop(t, 10), hurt = 20 - lost; t.check(lost > 0, 'the fall did not hurt'); await t.run(3000); t.same((await me(t)).hp, hurt, 'health three seconds after the fall'); await t.run(5000); const later = (await me(t)).hp; t.check(later > hurt + 0.5 && later < 20, `health went from ${hurt} to ${later.toFixed(1)} in eight seconds`);
+      await buy(t, RICH, ['up_h']); await t.eval(() => { Object.assign(__bunk.me, { hp: 5, regenT: 0 }); }); await t.run(3000); const home = (await me(t)).hp; t.check(home > 6.5, `with the healing upgrade, three seconds on your island took you from 5 health to ${home.toFixed(1)}`);
+    },
+    [HITS]: async t => {
+      await start(t); await still(t); await other(t); await buy(t, RICH, ['pillow']); await center(t); const hit = async jump => { await stand(t, 50, [56.5, 50], true); await lookAt(t, 56.5, 19, 50, [56.5, 18.01, 52]); if (jump) { await t.key(' '); await t.needs(() => !__bunk.me.onGround && __bunk.me.vel.y < -1.5, 2000, 'you never came down from a jump'); await t.eval(() => { __one.pos.set(56.5, 18.01, 50); __bunk.look(0, Math.atan2(19 - __bunk.me.pos.y - 1.55, 2)); }); } await t.eval(() => { __one.kind = 'bot'; __one.vel.set(0, 0, 0); }); await t.page.mouse.down(); await t.page.mouse.up(); const r = await t.eval(() => { __one.kind = 'dummy'; return [+(20 - __one.hp).toFixed(2), Math.hypot(__one.vel.x, __one.vel.z)]; }); await t.run(600); return r; };
+      await hold(t, 'blade'); const [d, push] = await hit(), [fall] = await hit(true); await hold(t, 'pillow'); const [soft, far] = await hit(); t.check(d > 0 && fall > 1.2 * d, `a hit takes ${d}, and one while falling ${fall}`); t.check(soft > 0 && soft < d && far > 1.2 * push, `the pillow takes ${soft} and pushes at ${far.toFixed(1)}; the blade takes ${d} and pushes at ${push.toFixed(1)}`);
+    },
+    [TOOLS]: async t => {
+      await start(t); await still(t); await buy(t, RICH, ['shears', 'axe', 'pick', 'bow', 'pillow']); const has = () => t.eval(() => { const m = __bunk.me; return [m.shears, m.axeT, m.pickT, m.inv.bow, m.inv.pillow].map(Number); }); t.same(await has(), [1, 1, 1, 1, 1], 'shears, axe, pick, bow and pillow after buying them');
+      await t.eval(() => __bunk.tp(56, -30, 30)); await t.needs(() => !__bunk.me.alive, 1000, 'falling into the clouds did nothing'); await t.needs(() => __bunk.me.alive, 6000, 'you never woke up'); t.same(await has(), [1, 1, 1, 0, 0], 'the same five after waking up');
+    },
+    [SHARP]: async t => {
+      await start(t); await still(t); await other(t); await center(t); const hit = async () => { await stand(t, 50, [56.5, 50], true); await lookAt(t, 56.5, 19, 50, [56.5, 18.01, 52]); await t.eval(() => { __one.kind = 'bot'; }); await t.page.mouse.down(); await t.page.mouse.up(); const d = await t.eval(() => { __one.kind = 'dummy'; return +(20 - __one.hp).toFixed(2); }); await t.run(600); return d; };
+      const plain = await hit(); await buy(t, RICH, ['up_s']); const sharp = await hit(); t.check(plain > 0 && sharp > plain, `a hit takes ${plain}, and ${sharp} with Sharp blades`); await buy(t, RICH, []); const mo = () => t.eval(() => __bunk.me.cur.mo), a = await mo(); await buy(t, RICH, ['up_s']); t.same(await mo(), a + 99, 'moonstone after trying to buy it again (99 more was given)'); t.same(await hit(), sharp, 'what a hit takes after trying to buy it again');
+    },
+    [KEPT]: async t => {
+      const want = { segGfx: '0', segSens: '1.5', segSnd: '0', segShake: '0' }, on = () => t.eval(ids => ids.map(id => document.querySelector(`#${id} .on`).dataset.v), Object.keys(want)); await t.page.fill('#iName', 'Dreamer'); await t.press('#bSet'); t.check((await on()).every((v, i) => v !== Object.values(want)[i]), 'one of the settings already was what this test changes it to'); for (const [id, v] of Object.entries(want)) await t.press(`#${id} [data-v="${v}"]`); await t.press('#bSetBack');
+      await t.load(true); await t.press('#bSet'); t.same(await on(), Object.values(want), 'graphics, mouse speed, sound and shake after opening the game again'); await t.press('#bSetBack'); t.same(await t.eval(() => document.querySelector('#iName').value), 'Dreamer', 'your name after opening the game again');
+    },
+    [LEAVE]: async t => {
+      await start(t); await still(t); await buy(t, RICH, ['armor', 'up_f']); await t.eval(() => { __bunk.setBlock(56, 18, 40, 5); __bunk.breakBed(1, 'me'); __bunk.me.kills = 3; __bunk.skip(60); }); await t.run(200); await esc(t); await t.press('#bQuit'); t.need(await t.seen('#bSolo'), 'leaving did not go back to the menu'); await t.run(500); await start(t);
+      t.same(await t.eval(() => { const m = __bunk.me; return [__bunk.get(56, 18, 40), __bunk.G.beds.join(), m.kills, m.armor, m.cur.mo, __bunk.G.up[0].f || 0, __bunk.matchSec() < 5, __bunk.ents.size]; }), [0, '1,1,1,1', 0, 0, 0, 0, true, 4], 'the block you placed, beds, knockouts, armour, moonstone, upgrade, a new clock and sleepers in the next match');
+    },
+    [WIN]: online(async (a, b, both) => {
+      await go(a, b, both, false); a.same(await a.eval(() => [__bunk.me.team, __bunk.ents.size]), [0, 2], 'the team of the host, and sleepers in a match of two without bots'); await b.eval(() => __bunk.tp(56.5, 18.01, 50)); await both(500);
+      const [x, z] = await a.eval(() => __BF.TEAMS[1].bed); await a.page.mouse.move(683, 384); await both(100); if (!await a.eval(() => !!document.pointerLockElement)) { await a.page.mouse.click(683, 384); await both(100); } await lookAt(a, x + 0.5, 18.3, z + 0.5, [x - 1.2, 18.01, z + 0.5]); await a.page.mouse.down(); await both(2100); await a.page.mouse.up(); await both(800); a.same([await a.eval(() => __bunk.G.beds.slice(0, 2).join()), await b.eval(() => __bunk.G.beds.slice(0, 2).join())], ['1,0', '1,0'], 'beds of the two teams, in the window that broke one and in the other');
+      await b.eval(() => { __bunk.tp(56.5, 18.01, 50); __bunk.me.hp = 2; }); await lookAt(a, 56.5, 19, 50, [56.5, 18.01, 52]); await both(700); await a.page.mouse.down(); await both(100); await a.page.mouse.up(); const over = () => !document.querySelector('#sOver').hidden; a.need(await both(15000, async () => await a.eval(over) && await b.eval(over)), 'the results did not come in both windows after the last knockout');
+      a.same(await a.text('#oTitle'), 'Your team wins!', 'the results of the winner'); a.check(!/^Your team/.test(await b.text('#oTitle')), 'the one who lost is told the same'); await both(500); a.same([await stats(a), await stats(b)], [[1, 1, 1], [0, 0, 0]], 'wins, beds and final knockouts counted for the winner and for the other');
+      await a.press('#bAgain'); a.need(await both(6000, async () => await a.eval(() => !document.querySelector('#sLobby').hidden) && await b.eval(() => !document.querySelector('#sLobby').hidden)), 'they did not both get back to the lobby'); await a.press('#bStart'); a.need(await both(15000, async () => await a.eval(onlinePlay) && await b.eval(onlinePlay)), 'the second match did not start in both windows'); a.same(await b.eval(() => __bunk.G.beds.slice(0, 2).join()), '1,1', 'beds in the second match');
+    }),
+    [HOST]: online(async (a, b, both) => {
+      await go(a, b, both, true); const bots = () => b.eval(() => [...__bunk.ents.values()].filter(e => /bot$/.test(e.kind)).map(e => [e.pos.x, e.pos.z])), moved = async (ms, words) => { const p = await bots(); a.same(p.length, 2, 'bots in the other window'); let far = 0; await both(ms, async () => { const q = await bots(); q.forEach((v, i) => { if (p[i]) far = Math.max(far, Math.hypot(v[0] - p[i][0], v[1] - p[i][1])); }); return far > 1; }); a.check(far > 1, words); };
+      await moved(9000, 'the bots stand still in the other window'); await esc(a); await a.press('#bQuit'); a.need(await both(15000, () => b.eval(() => __bunk.G.host)), 'nobody took over from the host who left'); await both(500); a.same(await b.eval(() => [__bunk.G.mode, [...__bunk.ents.values()].filter(e => e.kind === 'remote').length]), ['play', 0], 'the match in the other window, and sleepers of players who left'); await moved(12000, 'the bots stopped when the host left');
+    }),
+    [BACK]: online(async (a, b, both) => {
+      await go(a, b, both, false); const things = () => b.eval(() => { const m = __bunk.me; return [m.team, m.armor, m.blade, m.cur.cu, m.inv.felt, m.kills, Math.round(m.pos.x), Math.round(m.pos.z)]; }); await b.eval(() => { const m = __bunk.me; Object.assign(m, { armor: 1, blade: 2, kills: 2 }); m.cur.cu = 9; m.inv.felt = 7; __bunk.tp(56.1, 18.01, 50.1); __bunk.setBlock(56, 18, 40, 6); }); await both(1600); const had = await things();
+      await b.page.goto('about:blank'); await a.db.write([...a.db.pages.get(b.page)], null); await a.run(5000); a.same(await a.eval(() => __bunk.G.mode), 'play', 'the match, five seconds after the other one went away'); await b.load(); await b.run(Math.max(0, await a.eval(() => __clk.now) - await b.eval(() => __clk.now))); await b.press('#bOnline'); await b.page.fill('#iRoom', 'testroom'); await b.press('#bJoin'); a.need(await both(9000, () => b.eval(onlinePlay)), 'opening the page again did not lead back into the match'); a.same(await things(), had, 'team, armour, blade, copper, felt, knockouts and place after opening the page again'); a.same(await b.eval(() => __bunk.get(56, 18, 40)), 6, 'the block that was placed before'); await both(1500); a.same(await a.eval(() => [__bunk.G.mode, [...__bunk.ents.values()].filter(e => e.kind === 'remote' && e.alive).length]), ['play', 1], 'the match of the one who stayed, and the other sleeper in it');
+    }),
   },
   online: {
-    join: async (t, room) => { await t.page.fill('#iName', t.uid.slice(0, 8)); await t.press('#bOnline'); await t.page.fill('#iRoom', room); await t.press('#bJoin'); await t.needs(() => !document.querySelector('#sLobby').hidden, 15000, 'could not get into the room: ' + await t.text('#onMsg')); },
-    players: () => 1 + [...__bunk.Net.others.keys()].filter(k => __bunk.Net.live(k)).length,
+    ...ROOM,
     then: async (a, b, both) => {
       await a.press('#bStart'); const on = () => __bunk.G.mode === 'play' && __bunk.me && __bunk.matchSec() > 0.3; a.need(await both(15000, async () => await a.eval(on) && await b.eval(on)), 'the match did not start in both windows');
       await both(500); const at = (t, id) => t.eval(id => { const e = [...__bunk.ents.values()].find(e => (id ? e.kind === 'remote' : e.kind === 'me')); return [e.pos.x, e.pos.z]; }, id); await a.page.keyboard.down('w'); await both(700); await a.page.keyboard.up('w'); await both(1000);
@@ -168,5 +241,34 @@ export default {
     { name: 'an ember leaves felt alone', find: 'if ((isFelt(t) || t === B.PLANK) && breakable(bx, byy, bz))', put: 'if (false)', test: 'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back' },
     { name: 'an ember hurts nobody', find: 'routeHit(e, self ? 0.5 : 1 + 6 * f,', put: 'if (self) routeHit(e, self ? 0.5 : 1 + 6 * f,', test: 'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back' },
     { name: 'your own ember hits you as hard', find: 'routeHit(e, self ? 0.5 : 1 + 6 * f,', put: 'routeHit(e, 1 + 6 * f,', test: 'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back' },
+    { name: 'sneaking does not hold you', find: 'if (e.sneak && ground && e.vel.y <= 0 && supported(', put: 'if (false && supported(', test: SNEAK },
+    { name: 'sneaking cannot be let go', find: "me.sneak = live && (held('sneak') || sneakToggle);", put: 'me.sneak = live;', test: SNEAK },
+    { name: 'no fall hurts', find: 'if (d > FALL_SAFE) fallHurt(', put: 'if (false) fallHurt(', test: FALL },
+    { name: 'every fall hurts', find: 'if (d > FALL_SAFE) fallHurt(e, Math.floor(d - 2.5));', put: 'if (d > 1) fallHurt(e, Math.ceil(d));', test: FALL },
+    { name: 'nobody gets better', find: 'if (e.regenT > 4 || home)', put: 'if (home)', test: HEAL },
+    { name: 'you get better straight away', find: 'if (e.regenT > 4 || home)', put: 'if (true)', test: HEAL },
+    { name: 'the healing upgrade does nothing', find: 'home = G.up[e.team].h &&', put: 'home = false &&', test: HEAL },
+    { name: 'the pillow hits like a blade', find: 'pillow ? PILLOW_D :', put: '', test: HITS },
+    { name: 'the pillow does not push', find: 'if (pillow) kb *= PILLOW_KB;', put: '', test: HITS },
+    { name: 'a falling hit is an ordinary one', find: '(crit ? CRIT : 1)', put: '1', test: HITS },
+    { name: 'the bow survives a knockout', find: 'for (const k in e.inv) e.inv[k] = 0; e.held', put: 'e.held', test: TOOLS },
+    { name: 'a knockout takes your tools', find: 'e.alive = false; e.hp = 0;\n', put: 'e.alive = false; e.hp = 0; e.axeT = e.pickT = e.shears = 0;\n', test: TOOLS },
+    { name: 'Sharp blades does nothing', find: '(G.up[e.team].s ? 1 : 0)', put: '0', test: SHARP },
+    { name: 'an upgrade can be bought twice', find: 'if (it.up) return G.up[e.team][it.up] ? null : it.cost;', put: 'if (it.up) return it.cost;', test: SHARP },
+    { name: 'the mouse speed is forgotten', find: "store.set('sens', S.sens);", put: '', test: KEPT },
+    { name: 'the sound comes back on', find: "store.set('snd', S.snd);", put: '', test: KEPT },
+    { name: 'your name is forgotten', find: "store.set('name', S.name);", put: '', test: KEPT },
+    { name: 'upgrades stay for the next match', find: 'G.up = [{}, {}, {}, {}]; G.bellRung', put: 'G.up = G.up || [{}, {}, {}, {}]; G.bellRung', test: LEAVE },
+    { name: 'Quit does not leave', find: "$('bQuit').onclick = () => quitToMenu();", put: "$('bQuit').onclick = () => {};", test: LEAVE },
+    { name: 'the other window keeps a broken bed', find: "breakBed(t, v.by || '', true);", put: '', test: WIN },
+    { name: 'hits on other players are not sent', find: "else Net.ev(Object.assign({ k: 'h'", put: "else if (false) Net.ev(Object.assign({ k: 'h'", test: WIN },
+    { name: 'the other window never hears the match is over', find: "if (G.R && G.R.id === v.id && G.mode === 'play') endRound(", put: "if (G.host && G.mode === 'play') endRound(", test: WIN },
+    { name: 'the one who lost gets the win too', find: 'const won = me && w === me.team;', put: 'const won = !!me;', test: WIN },
+    { name: 'nobody runs the bots after the host', find: "for (const e of ents.values()) if (e.kind === 'rbot') {", put: 'for (const e of []) {', test: HOST },
+    { name: 'the bots of the host are not sent', find: 'o.bt = JSON.stringify(arr);', put: '', test: HOST },
+    { name: 'a reload costs you everything', find: 'function carryOn() {', put: 'function carryOn() { return;', test: BACK },
+    { name: 'a reload loses you the match', find: 'if (performance.now() - G.backT[t] < 10000) return true;', put: '', test: BACK },
+    { name: 'embers break brick', find: '(isFelt(t) || t === B.PLANK) && breakable(bx, byy, bz)', put: 'breakable(bx, byy, bz)', test: 'a bridge seed grows a bridge you can walk on, and an ember blows felt apart and throws people back' },
+    { name: 'the stall opens over the pause', find: 'if (G.paused) return;   // the stall', put: '// the stall', test: STALL },
   ],
 };

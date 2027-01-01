@@ -5,8 +5,8 @@ import { GAMES } from '../games.mjs';
 import { roomOf } from '../play.mjs';
 
 const FULL = /full|llen/i;
-// Two games keep the Join button on a screen of its own, and the message about a full room is there too: open it as a player does. join() alone presses the button on a hidden screen.
-const OPEN = { bunkfall: 'bOnline', fairwild: 'tOnline' };
+// Some games keep the Join button on a screen of its own, and the message about a full room is there too: open it as a player does. join() alone presses the button on a hidden screen.
+const OPEN = { bunkfall: 'bOnline', fairwild: 'tOnline', drift: 'mNet' };
 const showJoin = async p => { const id = OPEN[p.game]; if (id && !await until(() => p.eval(i => { const e = document.getElementById(i); if (!e || !e.offsetWidth) return false; e.click(); return true; }, id), 30000)) throw new Error('no way to the Join screen on ' + p.game); };
 // The duels have their own test of this (duels.mjs), and in Lokop anyone past the last seat watches.
 for (const [game, g] of Object.entries(GAMES)) if (g.max > 2 && !g.watch && game !== 'boostball') test(`${game}: two people press Join for the last seat at once, and only one of them gets it`, { game, players: 0 }, async ({ lab, code, ok, nodes }) => {

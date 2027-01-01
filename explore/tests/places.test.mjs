@@ -46,7 +46,7 @@ for (const id of places) {
   }
   assert.ok(!indoors(P, place.start[0], place.start[1]), `${id}: the walk starts inside a building`);
 
-  assert.ok(page.includes(`<link rel="canonical" href="https://ascoding11.github.io/explore/${id}/">`) && page.includes('name="robots" content="index,follow'), `${id}: canonical link or robots tag`);
+  assert.ok(page.includes(`<link rel="canonical" href="https://ascoding11.com/explore/${id}/">`) && page.includes('name="robots" content="index,follow'), `${id}: canonical link or robots tag`);
   assert.match(page, /openstreetmap\.org\/copyright/, `${id}: the map's credit`);
   assert.ok(hub.includes(`href="${id}/"`) && hub.includes(`/explore/${id}/"`), `${id}: not on explore/index.html`);
   assert.ok(sitemap.includes(`/explore/${id}/</loc>`), `${id}: not in sitemap.xml`); assert.ok(typed.includes(`'${id}'`), `${id}: not in PLACES in 404.html`);

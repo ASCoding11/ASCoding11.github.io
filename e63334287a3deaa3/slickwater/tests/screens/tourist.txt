@@ -1,0 +1,155 @@
+# what they type | the address or corner it is at (found by house number, so by the City's data) | metres it may be off
+Katz | 205 E Houston St | 90
+katz's deli | 205 E Houston St | 90
+Flatiron | 175 5th Ave | 90
+flat iron building | 175 5th Ave | 90
+Washington Sq | 5th Ave & Washington Sq N | 260
+washington square park | 5th Ave & Washington Sq N | 260
+5 Av & 23 St | 5th Ave & W 23rd St | 60
+5th and 23rd | 5th Ave & W 23rd St | 60
+MoMA | 11 W 53rd St | 110
+museum of modern art | 11 W 53rd St | 110
+350 5th Ave | 350 5th Ave | 5
+1535 broadway | 1535 Broadway | 5
+times sq | 1500 Broadway | 200
+Empire State | 350 5th Ave | 110
+Chrysler building | 405 Lexington Ave | 90
+rockefeller center | Rockefeller Center | 5
+30 rock | Rockefeller Center | 5
+top of the rock | Rockefeller Center | 5
+radio city | 1260 6th Ave | 120
+the met | 1000 5th Ave | 200
+metropolitan museum | 1000 5th Ave | 200
+guggenheim | 1071 5th Ave | 90
+natural history museum | 200 Central Park W | 200
+the high line | 820 Washington St | 2000
+hudson yards | 20 Hudson Yards | 300
+the vessel | 20 Hudson Yards | 200
+the edge | 30 Hudson Yards | 5
+penn station | 4 Pennsylvania Plz | 250
+msg | 4 Pennsylvania Plz | 150
+madison square garden | 4 Pennsylvania Plz | 150
+macy's | 151 W 34th St | 130
+grand central | 89 E 42nd St | 150
+public library | 476 5th Ave | 120
+bryant park | 476 5th Ave | 200
+the plaza | 768 5th Ave | 100
+fao schwarz | Rockefeller Center | 5
+apple store | 767 5th Ave | 110
+tiffany | 727 5th Ave | 90
+st patrick's | 631 5th Ave | 130
+carnegie hall | 881 7th Ave | 90
+lincoln center | 10 Lincoln Center Plaza | 200
+columbus circle | 10 Columbus Cir | 160
+the dakota | 1 W 72nd St | 90
+strand | 828 Broadway | 80
+stonewall | 53 Christopher St | 80
+chelsea market | 75 9th Ave | 130
+the whitney | 99 Gansevoort St | 100
+new museum | 235 Bowery | 80
+tenement museum | 103 Orchard St | 90
+wall street | 11 Wall St | 600
+stock exchange | 11 Wall St | 100
+nyse | 11 Wall St | 100
+charging bull | 26 Broadway | 120
+one world trade | 285 Fulton St | 160
+freedom tower | 285 Fulton St | 160
+oculus | 185 Greenwich St | 200
+9/11 memorial | 180 Greenwich St | 200 | left in peace: no way there
+trinity church | 75 Broadway | 100
+brooklyn bridge | Brooklyn Bridge, Manhattan end | 5
+woolworth building | 233 Broadway | 90
+city hall | 260 Broadway | 200
+south street seaport | 19 Fulton St | 220
+staten island ferry | 4 South St | 220
+battery park | 1 Battery Pl | 450
+webster hall | 125 E 11th St | 70
+joe's pizza | 7 Carmine St | 70
+magnolia bakery | 401 Bleecker St | 70
+friends apartment | 90 Bedford St | 60
+ghostbusters firehouse | 14 N Moore St | 60
+port authority | 625 8th Ave | 170
+ed sullivan theater | 1697 Broadway | 90
+union square | 1 Union Sq W | 220
+tompkins square | 500 E 9th St | 350
+gramercy park | 1 Gramercy Park W | 200
+united nations | 405 E 42nd St | 350
+4 penn plaza | 4 Pennsylvania Plaza | 5
+bloomingdale's | 1000 3rd Ave | 5
+saks | 611 5th Ave | 5
+zabar's | 2245 Broadway | 30
+levain | 167 W 74th St | 30
+comedy cellar | 117 MacDougal St | 30
+w 110th st | Central Park N | 900
+the frick | 1 E 70th St | 5
+roosevelt island tram | Roosevelt Island Tramway | 5
+little island | Little Island | 5
+noodle | Number Nine Noodle | 5
+clock loft | The clock loft | 5
+ps 51 | P.S. 51 | 5
+hess triangle | 110 7th Ave S | 40
+canal and mott | Canal St & Mott St | 5
+34th & 7th | W 34th St & 7th Ave | 5
+42 & lex | E 42nd St & Lexington Ave | 5
+broadway and houston | Broadway & E Houston St | 30
+Bleecker & MacDougal | Bleecker St & MacDougal St | 5
+86th & lex | E 86th St & Lexington Ave | 5
+14th street union square | E 14th St & Broadway | 150
+55 water street | 55 Water St | 5
+strawberry fields | W 72nd St & Central Park W | 140
+the ramble | Belvedere Castle | 260
+bethesda fountain | Bethesda Terrace | 5
+central park zoo | 830 5th Ave | 200
+jackie o reservoir | 1071 5th Ave | 500
+delacorte theater | Belvedere Castle | 120
+wollman rink | 800 5th Ave | 400
+harlem meer | 5th Ave & E 105th St | 700
+tavern on the green | W 67th St & Central Park W | 120
+cleopatra's needle | 1000 5th Ave | 260
+conservatory garden | E 105th St & 5th Ave | 150
+zoo | Central Park Zoo | 5
+gracie mansion | E 88th St & East End Ave | 180
+pier 17 | 19 Fulton St | 280
+chelsea piers | W 21st St & 11th Ave | 260
+intrepid | W 46th St & 12th Ave | 190
+javits center | W 37th St & 11th Ave | 200
+seagram building | 375 Park Ave | 5
+citicorp center | 601 Lexington Ave | 5
+59th street bridge | Queensboro Bridge | 5 | shut
+holland tunnel | Canal St & Varick St | 700 | shut
+queens midtown tunnel | Midtown Tunnel | 5 | shut
+st marks place | St Mark's Pl & 2nd Ave | 220
+cooper union | 7 E 7th St | 60
+jefferson market library | 425 6th Ave | 60
+sheridan square | W 4th St & Washington Pl | 130
+fidi | 11 Wall St | 600
+soho | Broadway & Prince St | 330
+dewitt clinton park | W 53rd St & 11th Ave | 170
+confucius plaza | 33 Bowery | 120
+five points | Worth St & Baxter St | 110
+foley square | 40 Centre St | 160
+federal hall | 26 Wall St | 60
+castle clinton | 1 Battery Pl | 420
+fraunces tavern | 54 Pearl St | 60
+zuccotti park | Broadway & Liberty St | 110
+irish hunger memorial | Vesey St & North End Ave | 130
+brookfield place | 200 Vesey St | 220
+whitehall terminal | 4 South St | 220
+moynihan train hall | 421 8th Ave | 60
+fit | 227 W 27th St | 60
+diamond district | W 47th St & 5th Ave | 150
+tkts | W 47th St & Broadway | 90
+paley park | 3 E 53rd St | 50
+trump tower | 725 5th Ave | 60
+time warner center | 10 Columbus Cir | 60
+the pierre | 2 E 61st St | 60
+met life tower | 1 Madison Ave | 60
+the standard hotel | 848 Washington St | 60
+minetta tavern | 113 MacDougal St | 5
+cafe wha | 115 MacDougal St | 5
+the ear inn | 326 Spring St | 20
+puck building | 295 Lafayette St | 60
+the tombs | 125 White St | 5
+african burial ground | 290 Broadway | 110
+skyscraper museum | 39 Battery Pl | 130
+west side highway | 12th Ave | 12000

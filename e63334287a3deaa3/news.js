@@ -117,6 +117,40 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.260', title: 'Smooshery: smoosh two things, make a new one', kind: 'game',
+     games: ['Smooshery'], img: 'm/thumbs/smooshery.jpg', tags: ['Smooshery', 'Puzzle'], items: [
+      'Start with water, fire, dirt and wind, and smoosh two together to make something new.',
+      'Find all 203 things, from mud and steam to castles, robots and dragons.',
+      'Stuck? Use a hint, or aim for the thing on the wanted card.',
+      'Open the book to see everything you’ve made and how you made it.']},
+    {date: '2026-12-31', version: '2.259.2', title: 'Home page: study tools and 3D places are easier to find', kind: 'fix',
+     tags: ['Home page'], items: [
+      'A new Study tools button sits right beside Play games.',
+      'A new Learn and explore row opens Grade planner, Test me, Handwriting Typewriter, the Colosseum, the Pyramids of Giza and the Eiffel Tower in one tap.',
+      'Rubric check, Group board and Activities list are now on the home page too, under Web applications.']},
+    {date: '2026-12-30', version: '2.259.1', title: 'Backrooms 1v1–4v4: online wins count once', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Opening the page again on the end screen of a match you won no longer counts the win twice.']},
+    {date: '2026-12-30', version: '2.259', title: 'New tool: Group board', kind: 'feature',
+     tags: ['Tool'], items: [
+      'Send your group one link and see who\'s doing what, by when.',
+      'Late tasks and tasks nobody has taken stand out, so nothing gets missed.',
+      'It\'s on the Productivity page, free, with no account.']},
+    {date: '2026-12-30', version: '2.258.6', title: 'Slide Squad and Keyed Up: online races survive a bad signal', kind: 'fix',
+     tags: ['Slide Squad', 'Keyed Up'], items: [
+      'Slide Squad: lose the signal as a battle ends and you come back to the battle your friends are in, instead of pulling them out of it.',
+      'Slide Squad: the next battle starts on time even when the first driver is looking at another tab.',
+      'Slide Squad: a battle counts even if your rival leaves, or loses the signal, the moment it ends.',
+      'Keyed Up: a racer who drops out for a moment comes back to the same race, and whoever stayed keeps running it.',
+      'Slide Squad and Keyed Up: when two people go for a room\'s last seat at once, only one gets it.']},
+    {date: '2026-12-30', version: '2.258.5', title: 'Sloped: your best stays when you leave a run', kind: 'fix',
+     items: [
+      'A new best is now kept if you quit to the title, restart or press R in the middle of a run, or close the page.',
+      'A Daily drop that runs past midnight now counts for the day you started it.']},
+    {date: '2026-12-30', version: '2.258.4', title: 'Games start right after an update', kind: 'fix',
+     items: [
+      'Over 100 games no longer get stuck on loading because your browser kept an old piece of them.',
+      'Games you open straight from their link are now saved for playing without internet too. Big ones may need a second visit.']},
     {date: '2026-12-30', version: '2.258.3', title: 'Alone in a lobby? Now it tells you how to play bots', kind: 'fix',
      tags: ['Shell Crackers', 'Props vs Hunters', 'Chromaflage'], items: [
       'Shell Crackers, Props vs Hunters and Chromaflage: if nobody else is online yet, the waiting screen says how to jump into practice with bots.',

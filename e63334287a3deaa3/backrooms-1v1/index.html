@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- this game's Spanish words -->
@@ -2726,7 +2727,10 @@ function renderLobby(){
 function showOnlineEnd(){
   state='end';lobbyShown=false;$('lobby').hidden=true;$('osd').hidden=false;$('hud').hidden=true;$('pause').hidden=true;paused=false;hideGhosts();
   fillOnlineEnd();
-  if(RD&&roster.get(Net.uid)===(RD.mw==='b'?'b':'r')&&window.BackRoomStats)BackRoomStats.add('wins',1);
+  // each win counts once: opening the page again brings this screen back, so the match last counted is kept (br1v1-wonMatch), with
+  // its seed, as a room used again can start its match numbers over
+  const won=RD?Net.room+':'+RD.id+':'+RD.seed:'';
+  if(RD&&roster.get(Net.uid)===(RD.mw==='b'?'b':'r')&&window.BackRoomStats&&store.get('wonMatch','')!==won){store.set('wonMatch',won);BackRoomStats.add('wins',1)}
   // ranked rating (../elo.js): opp is everyone on the other team (mates: your own team, whose Ranked choice counts too)
   if(RD&&roster.has(Net.uid)&&window.BackRoomElo){try{const mt=roster.get(Net.uid),s=mt===(RD.mw==='b'?'b':'r')?1:0;BackRoomElo.report({id:Net.room+':'+RD.id,won:!!s,mates:[...roster].filter(([u,t])=>u!==Net.uid&&t===mt).map(([u])=>u),opp:[...roster].filter(([u,t])=>u!==Net.uid&&t!==mt).map(([u])=>({u,s}))})}catch(e){}}
   $('end').hidden=false;showAd('adEnd');

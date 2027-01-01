@@ -1,0 +1,5 @@
+// the pieces of street in a box: node edges.js x0 z0 x1 z1 [name part]
+const fs=require('fs'),J=JSON.parse(fs.readFileSync('assets/city/roads.json'));const [x0,z0,x1,z1,nm]=process.argv.slice(2);const K=['street','highway','ramp','deck','park'];
+J.E.forEach((e,k)=>{const st=e[3]===3?3:2;let x=J.N[e[0]*4],z=J.N[e[0]*4+1],y=J.N[e[0]*4+2];const P=[[x/10,z/10,y/10]];for(let i=0;i<e[18].length;i+=st){x+=e[18][i];z+=e[18][i+1];if(st===3)y+=e[18][i+2];P.push([x/10,z/10,y/10]);}P.push([J.N[e[1]*4]/10,J.N[e[1]*4+1]/10,J.N[e[1]*4+2]/10]);
+ if(!P.some(p=>p[0]>=+x0&&p[0]<=+x1&&p[1]>=+z0&&p[1]<=+z1))return;const n=J.names[e[2]]||'';if(nm&&!new RegExp(nm,'i').test(n))return;const L=P.reduce((a,p,i)=>i?a+Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0,0);
+ const s=Math.max(1,Math.ceil(P.length/7));console.log(k,n,K[e[3]],'ok',e[4],'w',(e[5]+e[6])/100,'f',JSON.stringify(e[16]),'r',JSON.stringify(e[17]),e[0]+'>'+e[1],L.toFixed(0)+'m',P.filter((p,i)=>i%s===0||i===P.length-1).map(p=>p[0].toFixed(0)+','+p[1].toFixed(0)+(p[2]?'^'+p[2].toFixed(1):'')).join(' '));});

@@ -66,7 +66,7 @@ Puzzles 61 h, Arcade 15 h; re-count now and then from the admin page's play-time
 cards to match): **Cars** (Slipstream, Boostball, Rampline, Rumble Karts), **Shooters** (Shell Crackers, Backrooms
 1v1–4v4, Battle Royale, Blockstorm, Sky Duel), **Parkour** (Updraft, Tumble Trials, Turbo Trail, Spire, Asteroid
 Run, Escapade), **Party games** (Chromaflage, Props vs Hunters, Showdown, Puffer Party, Scribble Live), **Puzzles**
-(eleven puzzle covers: Deepword, Trivium and nine daily puzzles; then Stackfall, Melon Merge, 2048, Gridpop; the
+(eleven puzzle covers: Deepword, Trivium and nine daily puzzles; then Smooshery, Stackfall, Melon Merge, 2048, Gridpop; the
 fifteen least played puzzles came off the list on 18 Nov 2026 and four more on 10 Dec 2026, of which Poopdle and
 Forkful came back on 15 Dec 2026, see below; Forkful sits after Hunch)
 

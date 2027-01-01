@@ -204,6 +204,9 @@ and material from `events.js` (`tkHat`), one extra draw call each. The game read
 Back Room page (see `events.js` below) once, when it loads (off means no hats are made); it has no button of its
 own.
 
+**Online wins** count once a match: the match last counted is kept as `br1v1-wonMatch` (room, match number and seed), as
+opening the page again within the 12-second end screen brings that screen back.
+
 **Locker** (hidden: captains only for now): `locker.js` holds 36 outfits (18 sports kits, 4 robots, 4 pirates with
 eye patches, 6 costume-party suits, astronaut, wizard, firefighter and knight), 19 gun skins (7 of them animated:
 Gold, Chrome, Neon Pulse, Frostbite, Lava, Galaxy, Rainbow Flow and Circuit Board shine, pulse, flow or twinkle on
