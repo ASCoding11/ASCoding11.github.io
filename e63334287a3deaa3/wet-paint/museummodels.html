@@ -6,8 +6,7 @@
 /* WORKSHOP GATE. The game itself (index.html) is open to everyone; this page is for the people who make it. While
    WP_PREVIEW is true it opens only in a browser that holds the flag 'wetpaint:preview' = '1' (sessionStorage or
    localStorage), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
-   loads. Keep it true. How to set the flag: _docs/games/wet-paint.md. Page-only gating like Hunger Trials': it is
-   not security. */
+   loads. Keep it true. How to set the flag: _docs/games/wet-paint.md. */
 window.WP_PREVIEW = true;
 (function () {
   if (!window.WP_PREVIEW) return;

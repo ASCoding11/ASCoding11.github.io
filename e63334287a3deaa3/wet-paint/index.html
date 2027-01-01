@@ -8,7 +8,7 @@
    in a browser that holds the preview flag (sessionStorage or localStorage 'wetpaint:preview' = '1', set by an admin page card), or on
    localhost (development and tests); anyone else is sent to the Back Room before any game script loads, except by an invite
    link (this page with #wp-1234 at the end), which lets a friend into that room and only into the online part of the game
-   (WP_GUEST; js/online.js). Page-only gating like Hunger Trials': it is not security.
+   (WP_GUEST; js/online.js).
    The workshop pages (cast.html, basebody.html, museummodels.html) keep their own gate, still closed, so the link to the
    first of them ("Change character") shows only where it opens: with the flag, or on localhost (html.backstage, wp.css). */
 window.WP_PREVIEW = false;
