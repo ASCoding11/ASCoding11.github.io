@@ -2,10 +2,10 @@
 
 `e63334287a3deaa3/blacktie/` · [All notes](../../README.md)
 
-Agent 00X (formerly Black Tie; **preview, admin page only**: `window.BT_PREVIEW` at the top of its `index.html`
-gates it on the `blacktie:preview` flag that the admin page's "Agent 00X (preview)" button sets, like WWII:
-Frontline, and on localhost; while it is a preview it has no Back Room card, phone row or What's new entry, and its
-ready-made phone thumbnail waits in `m/thumbs/blacktie.jpg`. Renamed from Riviera Protocol during development), a
+Agent 00X (formerly Black Tie, and Riviera Protocol during development; Back Room, open to everyone since January 2027;
+its card is in Shooters, its own address is ascoding11.com/agent-00x and its public page is `play/agent-00x/`. The preview
+gate is still at the top of `index.html`, switched off: setting `window.BT_PREVIEW` to true closes the game again to anyone
+without the `blacktie:preview` flag. Its Locker stays shut until `live` is on in its catalogue file), a
 single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi
 Coast (no map data was downloaded; laid out from public photos and maps). Everything in the story is invented: the
 agent of the Lantern Bureau, the Halcyon Group and its guards, every weapon, car and shop name; no real businesses,

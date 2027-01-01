@@ -78,6 +78,7 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Glidepuck](_docs/games/glidepuck.md) `e63334287a3deaa3/glidepuck/`: air hockey seen from above, for one player against a bot, two players online or two players on one computer or one touch screen
 - [Sandspike](_docs/games/sandspike.md) `e63334287a3deaa3/sandspike/`: beach volleyball in side view, two a side or one-on-one, for one player with a bot partner against bots, two players on one computer
 - [Long Hunt](_docs/games/longhunt.md) `e63334287a3deaa3/longhunt/`: a single-player long-range hunting game
+- [Stormrig](_docs/games/stormrig.md) `e63334287a3deaa3/stormrig/`: a single-player third-person story action game in five chapters and a Patrol mode
 - [Stringwatch](_docs/games/stringwatch.md) `e63334287a3deaa3/stringwatch/`: a single-player night-shift survival horror game
 - [Crosswind](_docs/games/crosswind.md) `e63334287a3deaa3/crosswind/`: a realistic single-player flight simulator with three aircraft, four airfields, lessons and challenges
 - [WWII: Ironwing](_docs/games/ironwing.md) `e63334287a3deaa3/ironwing/`: the air entry in the WWII: Frontline war series *(long: search it)*
@@ -105,11 +106,10 @@ Open only from the admin page.
 - [Grand Burglary](_docs/games/slickwater.md) `e63334287a3deaa3/slickwater/`: a single-player open-world crime caper in a real Manhattan
 - [Longspur](_docs/games/longspur.md) `e63334287a3deaa3/longspur/`: an open-world Western
 - [Agent 00X](_docs/games/blacktie.md) `e63334287a3deaa3/blacktie/`: a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast *(long: search it)*
-- [Hunger Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing
+- [Starving Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing
 - [Groundbreaker](_docs/games/groundbreaker.md) `e63334287a3deaa3/groundbreaker/`: a single-player third-person story action game in five chapters
 - [Thunderwake](_docs/games/thunderwake.md) `e63334287a3deaa3/thunderwake/`: a single-player third-person story action game in five chapters
 - [Threeline](_docs/games/threeline.md) `e63334287a3deaa3/threeline/`: a single-player third-person story action game in five chapters
-- [Stormrig](_docs/games/stormrig.md) `e63334287a3deaa3/stormrig/`: a single-player third-person story action game in five chapters and a Patrol mode
 - [Swaphop](_docs/games/swaphop.md) `e63334287a3deaa3/swaphop/`: a short blocky obby where every jump swaps which blocks are solid
 - [Say Squish!](_docs/games/say-squish.md) `e63334287a3deaa3/say-squish/`: a party game for phones: squeeze into the group photo, for 2 to 8 by link or alone with bots
 - [Wet Paint](_docs/games/wet-paint.md) `e63334287a3deaa3/wet-paint/`: a museum heist: paint fakes and swap them, or play the guard *(long: search it)*

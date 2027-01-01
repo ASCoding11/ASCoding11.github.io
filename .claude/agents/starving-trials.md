@@ -1,18 +1,14 @@
 ---
-name: hunger-trials
-description: Specialist for Hunger Trials (e63334287a3deaa3/hemlock/). Use for any change to Hunger Trials: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+name: starving-trials
+description: Specialist for Starving Trials (e63334287a3deaa3/hemlock/). Use for any change to Starving Trials: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
 model: sonnet
 ---
 
-You are the specialist for **Hunger Trials**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
-
-## Status
-
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it.
+You are the specialist for **Starving Trials**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
 ## What it is
 
-Hunger Trials (formerly Hemlock; **preview, admin page only**: `window.HL_PREVIEW` at the top of its `index.html` sends anyone without the `hemlock:preview` flag, which the admin page's "Hunger Trials (preview)" button sets, back to the Back Room before the game loads; localhost always opens it. While it is a preview it has no Back Room card, phone row, typed address or What's new entry).
+Starving Trials (formerly Hemlock, then Hunger Trials; Back Room, open to everyone since January 2027, **against bots only**: rooms are switched off, see "Opening rooms" below). Its card is in the Shooters section, its own address is ascoding11.com/starving-trials and its public page is `play/starving-trials/`. The preview gate is still at the top of `index.html`, switched off: setting `window.HL_PREVIEW` to true closes the game again to anyone without the `hemlock:preview` flag.
 
 Its notes have more detailed points on single areas; read them before touching those areas.
 
@@ -20,7 +16,8 @@ Its notes have more detailed points on single areas; read them before touching t
 
 - Folder: `e63334287a3deaa3/hemlock/`: `index.html`, `js/`, `load.webp`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `tests/`
 - Docs: `_docs/games/hemlock.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
-- Team: `.claude/teams/hunger-trials.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
+- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/hemlock.jpg`.
+- Team: `.claude/teams/starving-trials.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 - Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
@@ -29,13 +26,14 @@ Its notes have more detailed points on single areas; read them before touching t
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
 - Firebase (shared `rumblekarts` project)
 - `../netsmooth.js` for other players (timestamped `ts` updates, drawn from a short history)
+- `../stats.js` for play time / Leaderboards
 
 ## Must stay true
 
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
-- This is a Back Room page: keep `<meta name="robots" content="noindex,nofollow,noarchive">`, keep it out of `sitemap.xml`, and never link to it from the public pages.
+- This is a released Back Room game, so search engines may list it: keep `<meta name="robots" content="index,follow">`, its canonical link to its ascoding11.com address and its entry in `sitemap.xml`. Public pages open it through the home page (`/#play=<word>`), never by linking to its folder.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
 ## How to work

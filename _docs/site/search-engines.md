@@ -7,8 +7,8 @@ with a Back Room card are indexed, so Google and AdSense can review the games:
 `<meta name="robots" content="index,follow">`, a canonical link written straight to its ascoding11.com address (not
 through `functions/_middleware.js`, since `_routes.json` is capped at 100 rules) and an entry in `sitemap.xml`; the
 games listed in `play/games.json` also got a `<meta name="description">`. Still noindex and out of the sitemap:
-Rumble Karts, Starhop and Abyssal (secret), the admin-only previews (Warzone, Slickwater,
-Black Tie, Hemlock, Road Rascals, the tycoons), Wet Paint's three workshop pages, archived games without a card, the admin page, analytics,
+Rumble Karts, Starhop and Abyssal (secret), the admin-only previews (Warzone,
+Road Rascals, the tycoons), Wet Paint's three workshop pages, archived games without a card, the admin page, analytics,
 `offline.html`, `404.html` and the old redirect pages at the site root. When a preview opens to everyone, give it
 the same tag, canonical link and sitemap entry.
 
@@ -20,8 +20,9 @@ pages do. `sitemap.xml` and `robots.txt` still name github.io in the files and t
 ascoding11.com; the github.io list is kept so Google comes back to the old addresses and sees where they point. Pictures
 (`og:image`) and the site data's `url` lines still name github.io, where they open just as well.
 
-**A new public page** goes in `sitemap.xml`, and in `_routes.json` if it is under `play/`, because the middleware also
-adds the AdSense site code there. `node --test _tests/main-address.test.js` checks both the addresses and the `play/`
+**A new public page** goes in `sitemap.xml`. One under `play/` needs nothing in `_routes.json`: its `/play/*` line sends
+every Games page through the middleware, which adds the AdSense site code there, and a second line for one page would
+stop the deploy. `node --test _tests/main-address.test.js` checks both the addresses and the `play/`
 pages, and that the list stays under Cloudflare's 100.
 
 **Descriptions:** Google cuts a page's description at about 155 characters and its title at about 60, so the public pages'

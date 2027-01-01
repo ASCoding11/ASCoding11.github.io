@@ -47,11 +47,11 @@
   'use strict';
   if (window.BackRoomKeep) return;
   var OWN = {
-    '2048': 'g48:', 'asteroid-run': 'asteroid-run:', beatvault: 'beatvault:', blitzline: 'blitzline:', blockstorm: 'blockstorm_', crosswind: 'crosswind:', drift: 'drift:', ebbwork: 'ebbwork:',
-    escapade: 'escapade:', fairwild: 'fairwild:', fastbreak: 'fastbreak:', flipline: 'flipline:', glidepuck: 'glidepuck:', gridpop: 'gridpop:', groundbreaker: 'groundbreaker:', halfsky: 'halfsky:',
+    '2048': 'g48:', 'asteroid-run': 'asteroid-run:', beatvault: 'beatvault:', blacktie: 'blacktie:', blitzline: 'blitzline:', blockstorm: 'blockstorm_', crosswind: 'crosswind:', drift: 'drift:', ebbwork: 'ebbwork:',
+    escapade: 'escapade:', fairwild: 'fairwild:', fastbreak: 'fastbreak:', flipline: 'flipline:', glidepuck: 'glidepuck:', gridpop: 'gridpop:', groundbreaker: 'groundbreaker:', halfsky: 'halfsky:', hemlock: 'hemlock:',
     'hush-pools': 'hushpools:', ironveil: 'ironveil:', 'keyed-up': 'keyedup:', ironwing: 'ironwing:', longhunt: 'longhunt:', longspur: 'longspur:', 'melon-merge': 'melon-merge:', paddock: 'paddock:', pitchside: 'pitchside:',
-    rampline: 'rampline:', rimshot: 'rimshot:', ringout: 'ringout:', roadhop: 'roadhop:', rollaway: 'rollaway:', sandspike: 'sandspike:', skate: 'skate:', ski: 'powderflip:', smooshery: 'smooshery:',
-    spire: 'spire:', surf: 'greenroom:', swaphop: 'swaphop:', 'tread-duel': 'tread-duel:', 'turbo-trail': 'turbotrail:', turf: 'turf:', updraft: 'updraft:', warzone: 'ironveil:', 'wet-paint': 'wetpaint:', windrow: 'windrow:',
+    rampline: 'rampline:', rimshot: 'rimshot:', ringout: 'ringout:', roadhop: 'roadhop:', rollaway: 'rollaway:', sandspike: 'sandspike:', skate: 'skate:', ski: 'powderflip:', slickwater: 'slickwater:', smooshery: 'smooshery:',
+    spire: 'spire:', stormrig: 'stormrig:', surf: 'greenroom:', swaphop: 'swaphop:', threeline: 'threeline:', 'tread-duel': 'tread-duel:', 'turbo-trail': 'turbotrail:', turf: 'turf:', updraft: 'updraft:', warzone: 'ironveil:', 'wet-paint': 'wetpaint:', windrow: 'windrow:',
     ninefold: ['ninefold:', 'daily:ninefold']
   };
   var here = (/\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(location.pathname) || [])[1] || '';

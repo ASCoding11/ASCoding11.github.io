@@ -117,6 +117,33 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.273', title: 'Grand Burglary: 16 jobs in a full-size Manhattan', kind: 'game',
+     cover: 'A whole city to rob', games: ['Grand Burglary:slickwater'], img: 'm/thumbs/slickwater.jpg', tags: ['Grand Burglary'], items: [
+      'Play as Mara, who picks locks, and Jonah, who drives, and switch between them on the job',
+      'Pull off 16 story jobs, from a tow pound to an auction house, four of them big heists',
+      'Explore Manhattan from the Battery to 110th Street by car, boat, helicopter or subway']},
+    {date: '2027-01-01', version: '2.272', title: 'Stormrig, a flying suit story in five chapters', kind: 'game',
+     games: ['Stormrig:stormrig'], img: 'm/thumbs/stormrig.jpg', tags: ['Stormrig', 'Story action'], items: [
+      'Build a suit from scrap, smash out of a mine under the sea, then build one that flies.',
+      'Hover over the waves, go flat out through the storm and catch lightning to fill your suit.',
+      'Bring down giant machines. The last one is made of a harbour crane, a dredger and half a ship.',
+      'Finish chapter 3 to open Patrol: five calls for help in one night, against the clock.']},
+    {date: '2027-01-01', version: '2.271', title: 'Agent 00X: a spy story on the Amalfi Coast', kind: 'game',
+     games: ['Agent 00X:blacktie'], img: 'm/thumbs/blacktie.jpg', tags: ['Agent 00X', 'Spy action'], items: [
+      'Five missions: sneak into a villa, hold a square, outrun a helicopter, follow a courier and get an informant out',
+      'Take guards down quietly from behind, or fight from cover. It\'s your call',
+      'Then roam the whole town, try five jobs for medals and pick up a new assignment every day',
+      'It\'s a shooter, with no blood unless you turn it on. Keyboard and mouse, controller or touch']},
+    {date: '2027-01-01', version: '2.270', title: 'Starving Trials: outlast everyone in the forest', kind: 'game',
+     games: ['Starving Trials:hemlock'], img: 'm/thumbs/hemlock.jpg', tags: ['Starving Trials'], items: [
+      'New game: twelve start with empty hands in a huge forest. Grab a weapon, find food and be the last one standing.',
+      'Block as well as you swing: swords, axes, spears, knives and bows each fight their own way.',
+      'Watch the sky and the trees: storms, wildfire, wolves, floods and four supply crates change every match.']},
+    {date: '2027-01-01', version: '2.269', title: 'Threeline: swing through three cities at once', kind: 'game',
+     games: ['Threeline'], img: 'm/thumbs/threeline.jpg', tags: ['Threeline'], items: [
+      'New game: a story in five chapters about Marlow, Dez and Pip, who live in three versions of one city.',
+      'Throw a line to swing, run up walls, dive, and let go with a kick. In fights, pull people off their feet or tie them up.',
+      'In Free swing, take any of the three to any of the cities. Every chapter keeps your best time.']},
     {date: '2027-01-01', version: '2.268', title: 'WWII: Ironwing, a carrier fighter campaign in ten missions', kind: 'game',
      games: ['WWII: Ironwing:ironwing'], img: 'm/thumbs/ironwing.jpg', tags: ['WWII: Ironwing', 'Air combat'], items: [
       'Ten missions over the Kalder Sea, from your first carrier launch to a hunt for the enemy carrier before dark',

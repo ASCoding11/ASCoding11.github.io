@@ -2,9 +2,9 @@
 
 `e63334287a3deaa3/threeline/` · [All notes](../../README.md)
 
-Threeline (**preview, admin page only**: `window.TL_PREVIEW` at the top of its `index.html` shows "Not available
-yet" to anyone without the `threeline:preview` flag, which the admin page's "Threeline" card sets; localhost always
-opens; `noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry until it opens), a
+Threeline (**open to everyone since January 2027**: a Back Room card in the Parkour section, a phone row, the typed
+address ascoding11.com/threeline and a public page, `play/threeline/`; the preview gate is still at the top of its
+`index.html`, switched off with `window.TL_PREVIEW = false`), a
 single-player third-person story action game in five chapters (three.js r187 with `../autores.js`; no Firebase, no
 ads). Three people in three versions of one city, Marlow (brick and trams), Dez (rain and neon) and Pip (glass and
 gardens), can each throw a *line*, a living cord to swing from; the first three chapters are one each, then the
@@ -24,7 +24,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   `levels/ch1.js` to `ch5.js`. The renderer and animation began as another of the site's games; these copies are its
   own.
 - **Saved** in localStorage only: `threeline:save` (chapter reached, save point, best times) and
-  `threeline:settings`. Neither is in the account's list yet.
+  `threeline:settings`. Neither is in the account's list yet. It is in `OWN` in `../keepsave.js`, so an old tab never saves
+  over a newer one. `../stats.js` counts play time with its board off (`data-board="off"`): best times live in the browser,
+  so they could be made up. The title screen links to `CREDITS.md`, which the 100STYLE walks need (CC BY 4.0): keep the link.
+- **No marks on the people** (January 2027): `tools/people/marks.py` paints a few maker's tags on clothes, and the red cross and
+  hospital's name on a card, out of the finished people. `all.sh` runs it last; a person made on their own needs it too. Raise
+  `TL.ASSET_V` in `js/core.js` whenever a file in `assets/` changes, or returning players keep the old one.
 - **The place in the story** (December 2026; `placed`, `begun`, `ended` in `menu.js`, `tests/saves.js`): `cpc` and `cp` are
   where Continue goes, and only the story's own run moves them: Continue, Begin, Start again, the chapter it is in, and the
   furthest one while it is unfinished (once the story is done, whatever was played last). Begin that chapter again and it has two places, the story's (`cp`) and the furthest (`at`): "Carry on" in the Chapters list opens the story's, and "From your furthest save point" the other. Every other chapter keeps its own place in `at`, so playing an older one again takes

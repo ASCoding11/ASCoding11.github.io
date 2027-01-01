@@ -22,7 +22,7 @@
  * Two kinds of look, by number:
  *   priced   the catalogue file's items, numbered in the order written, from 1 or the row's own first number. Worn when owned (the shop's locker).
  *            A slot may have a second row of its own first number: the looks that were earned until 24 December 2026 in
- *            Agent 00X, Hunger Trials and Grand Burglary keep their numbers (61 on) there, and `e` in the store keeps them for
+ *            Agent 00X, Starving Trials and Grand Burglary keep their numbers (61 on) there, and `e` in the store keeps them for
  *            whoever had earned one.
  *   earned   cfg.earned, numbered from 61. Never sold and not in the catalogue: { slot, no, name, rarity, desc, how (what to
  *            do, in words), of (how many), at() (how far the player has got, from the game's own save or count()) }.

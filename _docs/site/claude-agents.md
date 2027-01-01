@@ -56,6 +56,6 @@ games, genre skills and games that share data folders. A folder in the Back Room
 **Why the script was mended (December 2026).** After the notes were split into one file per game it took a bold point at
 the top of a game's notes for the game's name, made agents for folders that aren't games (`news`, `schools`, `replays`),
 left an agent under the old name beside the new one for 13 renamed games, wrote over the hand-written agents, and said
-every 3D game used three.js r128. Until then about 27 games, among them Hunger Trials, Smash Dudes, Glidepuck, Sumo Duel,
+every 3D game used three.js r128. Until then about 27 games, among them Starving Trials, Smash Dudes, Glidepuck, Sumo Duel,
 Tank Duel, Sandspike, Blitzline, Fastbreak, Pitchside, Golf Tour and Agent 00X, had no agent, so a team working on one
 had no specialist who knew it.

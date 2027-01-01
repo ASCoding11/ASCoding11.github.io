@@ -64,7 +64,7 @@ Then nine sections, **most played type first, and inside each the most played ga
 from the Leaderboards data, counted on 13 Nov 2026: Cars 294 h, Shooters 159 h, Parkour 68 h, Party games 66 h,
 Puzzles 61 h, Arcade 15 h; re-count now and then from the admin page's play-time list and move sections, buttons and
 cards to match): **Cars** (Slipstream, Boostball, Rampline, Rumble Karts), **Shooters** (Shell Crackers, Backrooms
-1v1–4v4, Battle Royale, Blockstorm, Sky Duel), **Parkour** (Updraft, Tumble Trials, Turbo Trail, Spire, Asteroid
+1v1–4v4, Battle Royale, Blockstorm, Sky Duel, Long Hunt, Stormrig), **Parkour** (Updraft, Tumble Trials, Turbo Trail, Spire, Asteroid
 Run, Escapade), **Party games** (Chromaflage, Props vs Hunters, Showdown, Puffer Party, Scribble Live), **Puzzles**
 (eleven puzzle covers: Deepword, Trivium and nine daily puzzles; then Smooshery, Stackfall, Melon Merge, 2048, Gridpop; the
 fifteen least played puzzles came off the list on 18 Nov 2026 and four more on 10 Dec 2026, of which Poopdle and
