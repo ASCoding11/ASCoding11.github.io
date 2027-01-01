@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Powder Flip": "Powder Flip",
+    "Skiing": "Esquí",
+    "Tricks": "Trucos",
+    "Daily": "Diario",
+    "Ski down an endless mountain and turn every jump into spins, flips, corks and grabs.": "Baja una montaña sin fin y convierte cada salto en giros, volteretas, corks y agarres.",
+    "One life. Harder tricks score more, linking them builds a multiplier, and one fall ends the run.": "Una vida. Los trucos más difíciles dan más puntos, enlazarlos sube el multiplicador y una caída termina la bajada.",
+    "Seven places, from sunrise on the ridge to the northern lights.": "Siete lugares, desde el amanecer en la cresta hasta la aurora boreal.",
+    "A daily mountain that's the same for everyone, with its own ranking.": "Una montaña del día igual para todos, con su propio ranking.",
+    "Finish goals to unlock skiers, outfits and skis.": "Cumple objetivos para desbloquear esquiadores, ropa y esquís.",
+    "Open it by typing ascoding11.com/powder-flip.": "Ábrelo escribiendo ascoding11.com/powder-flip.",
     "Looks take longer to earn": "Los adornos tardan más en conseguirse",
     "Asteroid Run": "Asteroid Run",
     "Spire": "Spire",
