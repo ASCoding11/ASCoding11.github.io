@@ -33,7 +33,7 @@
     "Arrow keys or WASD to carve and spin, Space to tuck, jump and grab. On a phone, slide your left thumb and hold the button. Your bests and unlocks save in this browser.": "Flechas o WASD para girar, Espacio para agacharte, saltar y agarrar. En el teléfono, desliza el pulgar izquierdo y mantén el botón. Tus récords y premios se guardan en este navegador.",
     "Ski down an endless mountain, land spins and flips, and don't fall: one life, one score.": "Baja una montaña sin fin, haz giros y volteretas y no te caigas: una vida, una puntuación.",
     "20 kinds of round: line up for a Class Photo, hide from the camera in Not Me!, throw pies, dodge a seesaw, share one scarf": "20 tipos de ronda: ponte en fila para la foto de clase, escóndete de la cámara en Not Me!, lanza tartas, esquiva un subibaja, comparte una bufanda",
-    "A show is 1, 3 or 5 rounds with five bots, and the last round counts double": "Un show tiene 1, 3 o 5 rondas con cinco bots, y la última ronda vale doble",
+    "A show is five rounds with five bots, and the last round counts double": "Un show tiene cinco rondas con cinco bots, y la última ronda vale doble",
     "31 solo jobs, with three ticks to earn on each": "31 trabajos para uno, con tres marcas que ganar en cada uno",
     "Secret dares during a round for extra points": "Retos secretos durante la ronda para ganar puntos extra",
     "Every photo lands in an album at the end: put a heart on your favourite and save it": "Todas las fotos van a un álbum al final: pon un corazón en tu favorita y guárdala",
