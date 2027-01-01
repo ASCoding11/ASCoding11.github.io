@@ -283,6 +283,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     ['Hide, bluff and shout',[
       ['chromaflage','Chromaflage','Paint yourself to match the room, then hide. Or hunt the painted.',1],
       ['odd-one-out','Props vs Hunters','Turn into anything in the room, or shoot what doesn\'t belong.',1],
+      ['wet-paint','Wet Paint','Steal art from a busy museum, or catch who does.',1],
       ['showdown','Showdown','No-limit Hold\'em with friends or bots.',0],
       ['puffer-party','Puffer Party','Name something in the category before the pufferfish pops.',0],
       ['sketchy','Scribble Live','Draw the word, guess the others\' drawings. Pick your topics.',0]
@@ -622,7 +623,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   $('myReplays').onclick=function(){openGame({id:'replays',name:'My replays',url:B+'replays/',noLast:1})};
 
   // An invite link (#<room>) opens its game straight away. Room codes start with the game's prefix; any other code is a Rumble Karts room.
-  var PREFIX={tv:'trivium',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',gr:'skate',df:'drift',pa:'turf',ku:'keyed-up'};
+  var PREFIX={tv:'trivium',wp:'wet-paint',sk:'sketchy',br:'backrooms-1v1',sc:'shell-crackers',hm:'hail-mary',cl:'coil',ss:'slipstream',bb:'boostball',qy:'quarry',kw:'kartwheel',sd:'showdown',cf:'chromaflage',tw:'spire',up:'updraft',ph:'odd-one-out',ko:'tumble-trials',dw:'deepword',sr:'turbo-trail',er:'escapade',pf:'puffer-party',dz:'drop-zone',gd:'lunge-line',bs:'blockstorm',lh:'lanternhold',bf:'bunkfall',hp:'hush-pools',vq:'sky-duel',qg:'putterby',qz:'quizstream',kf:'kerfuffle',gk:'glidepuck',td:'tread-duel',rg:'ringout',vb:'sandspike',rs:'rimshot',gr:'skate',df:'drift',pa:'turf',ku:'keyed-up'};
   // Party invites (#pt-<code>) don't open a game: they join the party in the Party panel below. Aisle invites (#xj-) open the Aisle window (aisles.js).
   // A typed game address (ascoding11.com/slipstream) opened on a phone arrives here from the home page as #play=<folder>.
   var typedGame=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);

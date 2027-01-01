@@ -1,0 +1,24 @@
+{
+  "kind": "game",
+  "title": "Wet Paint: pull off a museum heist, or stop one",
+  "tags": [
+    "Wet Paint"
+  ],
+  "games": [
+    "Wet Paint"
+  ],
+  "items": [
+    "Sketch a masterpiece, paint a fake and swap it for the real one before a guard works out it was you.",
+    "Or wear the uniform: watch the crowd, listen for tips and arrest the right visitor.",
+    "Four levels on each side, and a new round every day.",
+    "Online for 2 to 8 players, thieves against guards, with a room code or a link."
+  ],
+  "es": {
+    "Wet Paint: pull off a museum heist, or stop one": "Wet Paint: da el golpe en un museo, o impídelo",
+    "Wet Paint": "Wet Paint",
+    "Sketch a masterpiece, paint a fake and swap it for the real one before a guard works out it was you.": "Haz el boceto de una obra maestra, pinta una falsificación y cámbiala por la original antes de que un guardia descubra que fuiste tú.",
+    "Or wear the uniform: watch the crowd, listen for tips and arrest the right visitor.": "O ponte el uniforme: vigila a la gente, escucha las pistas y arresta al visitante correcto.",
+    "Four levels on each side, and a new round every day.": "Cuatro niveles en cada bando, y una ronda nueva cada día.",
+    "Online for 2 to 8 players, thieves against guards, with a room code or a link.": "En línea para 2 a 8 jugadores, ladrones contra guardias, con un código de sala o un enlace."
+  }
+}

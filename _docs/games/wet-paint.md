@@ -2,17 +2,24 @@
 
 `e63334287a3deaa3/wet-paint/` · [All notes](../../README.md)
 
-Wet Paint (working title; **preview, admin page only**: `window.WP_PREVIEW` at the top of `index.html`, `cast.html`,
-`basebody.html` and `museummodels.html` sends anyone without the `wetpaint:preview` flag, which the admin page's
-"Wet Paint (preview)" card sets, back to the Back Room before anything loads; localhost always opens it. While it is
-a preview it has no Back Room card, phone row, typed address, sitemap entry or What's new entry, and all four pages
-are `noindex`). A museum heist in the making: thieves hide in a crowd of visitors and guards try to tell who is who.
+Wet Paint (a museum heist): thieves hide in a crowd of visitors and guards try to tell who is who. It is a
+public Back Room game: a card and a phone row, the address ascoding11.com/wet-paint, a page in `play/` and two lines in
+`sitemap.xml`. Its three **workshop pages** (`cast.html`, `basebody.html` and `museummodels.html`) are not for players:
+`window.WP_PREVIEW = true` at the top of each sends anyone without the `wetpaint:preview` flag back to the Back Room
+before anything loads, and they stay `noindex` and out of the sitemap. Localhost always opens them, and so does
+`localStorage.setItem('wetpaint:preview', '1')` in the browser's console on the site. On `index.html` `WP_PREVIEW` is
+`false`; the flag (or localhost) only puts the class `backstage` on the page, which shows the "Change character" and
+"Change uniform" links to `cast.html` (`wp.css` hides them from everybody else, so players are Milo and the guards wear
+the first uniform).
 
 **Built so far: the museum, its cast of three visitors and two guards, a crowd made of them, a game for one player
 on either side (a thief against computer guards, or a guard against two computer thieves; see `js/heist.js` below),
-and the same game with friends, two to eight in a room with a code (see `js/online.js` below).** **One way round the
-preview gate:** an invite link, `index.html#wp-1234`, opens for anyone (`WP_GUEST`), but shows only the online part
-of the game. `index.html` is the museum and the game. `cast.html` is the line-up of the three visitors and the
+and the same game with friends, two to eight in a room with a code (see `js/online.js` below).** An invite link,
+`index.html#wp-k7mq2xd`, opens the card for friends with the code filled in; a party from the friends panel comes in the
+same way with its own code, `#wp-p` and six letters or digits (`code()` in `js/online.js`). Play time is counted by
+`../stats.js` with `data-board="off"`, because there is no leaderboard. The cover (`preview.jpg`, 1920 × 1200, its two
+`.webp` sizes and `../m/thumbs/wet-paint.jpg`) is a real round: the thief sliding a fake in, in the Portrait Gallery.
+`index.html` is the museum and the game. `cast.html` is the line-up of the three visitors and the
 guards' six outfits (see below); "Walk the museum" on a visitor's card stores them in `wetpaint:who` and the museum
 plays as them (Milo until someone is picked, or if a retired visitor was saved), and "Dress the guards in this" on
 an outfit's card stores it in `wetpaint:guard` and every guard in the museum wears it. `basebody.html` (it was
@@ -52,7 +59,7 @@ real ones in the public domain (`CREDITS.md`).
   mouse; the guards keep walking). On a touch screen: the left half of the screen is a thumb-stick that appears
   where the finger lands (pushed right out, it runs) and the right half looks round. Left alone, the camera drifts
   round behind the way you walk. The screen shows the room's name and number, a small plan in the corner that opens
-  the full map (numbered, with a list of rooms, the language switch and links to the other two pages), and the label
+  the full map (numbered, with a list of rooms, and the language switch), and the label
   of a picture when you stand in front of one. The page stores nothing of its own (only `../autores.js`'s usual
   resolution key).
   - `js/map.js` (`WP.MAP`) **is the plan and the only place rooms are defined:** `ROOMS` (id, name, rectangle in
@@ -230,7 +237,7 @@ real ones in the public domain (`CREDITS.md`).
     and that nothing of it is left afterwards.
   - **Nothing in the player's way** (December 2026, `tests/player.js`): walking on into a plinth, a pot or a stand
     leads round it, and so does the gap between two that is too narrow for a body. `rounded()` in `js/museum.js`
-    looks over the floor around them for the shortest way on, at most `ROUND` (3.2 m) long and `BACK` steps (0.6 m)
+    looks over the floor around them for the shortest way on, at most `ROUND` (4 m) long and `BACK` steps (0.6 m)
     back; `heading()` then follows it to its end, or drops it after half a second if somebody stands in it. Never
     along a wall, nor away from the rope of a picture they walk up to (`ROPE`: closer than 1.95 m. Further off, what
     stops them is a bench or table in front of the picture, and they go round that). The view does not swing while
@@ -408,7 +415,7 @@ real ones in the public domain (`CREDITS.md`).
     triangles) and move their limbs on every second or third frame. On a phone everyone's texture but your own
     kind's is 512 px.
   - `js/online.js` (`WP.online`) **is a round with friends: thieves against guards, all of them people.** "With
-    friends" on the start card opens a second card (`#netCard`): make a room or type a four-number code, pick a side
+    friends" on the start card opens a second card (`#netCard`): make a room or type a seven-character code, pick a side
     (whoever comes in goes to the smaller one), and whoever has been in the room longest starts.
 
     **The rules:** all the thieves work on the same three paintings, in the same steps as in a round for one, and
@@ -442,11 +449,27 @@ real ones in the public domain (`CREDITS.md`).
       (`WP.easel.pack`, up to about 6 kB, in pieces of 1,500 letters, because one message of 8,000 makes the relay
       hang up), so the guards see the copy that was really painted.
 
-      **It trusts the pages:** it is a game between friends, and a changed page could cheat.
+      **Every screen keeps its own account of the round:** `js/fair.js` (`WP.fair`) holds, for each player, where
+      they have been heard to be and when (speed, walls and the cell are checked as it comes in), and `judge()`
+      says of every entry in the log: yes, no, or not known (that player's line was down, so nobody can tell). An
+      entry counts on a screen when its own account says yes. Where it isn't known, what most of the other screens
+      say decides; each puts its answers in its own player entry (`ok`, `no`), and the names of its own log entries
+      in `ks`. A round is the one most of the room is in (`may()` in `js/online.js`), not whatever was written last.
+      The limits are set a little wide of what a real player on a bad line does, so change them only together with
+      `tests/online.js signal`, `leave` and `steal`. A page whose own line is down arrests nobody (`N.steady()`),
+      and what it missed meanwhile is for the others to say (`N.deaf()`).
+      Walking about during the countdown is followed too, but time spent at a painting counts from the start. A round
+      is over on a screen once everybody else who is in it has it so too, or 1.5 s later (`ends()`); somebody who has
+      just come in waits for the whole log first. A page that was closed and opened again names its own earlier
+      entries once more (`N.adopt()`).
+
+      **Everybody has the players in the same order** (`agree()` in `js/net.js`, each page's order is in `or`), also
+      after somebody has dropped out and come back, so every screen has the same host: the first in that order.
     - `js/net.js` (`WP.net`) carries it: the site's shared Firebase project only signs people in without a name
       (`firebase-app/auth/database-compat` 10.12.2), and the room is on the game relay (`../netrelay.js`; `wp` is in
       `../netrelay-config.js`) under `rooms/wp-<code>`: `players/<uid>`, `round` and `log/<round id>` (the fields
-      are listed at the top of the file). None of these scripts is fetched until somebody opens a room. Other
+      are listed at the top of the file; anything written at once stays under about 3.5 kB, because the relay
+      hangs up on more than 4). None of these scripts is fetched until somebody opens a room. Other
       players are drawn with `../netsmooth.js`. Names go through `/namefilter.js` on the way out and again on the
       way in.
     - It stores the name last used in localStorage `wetpaint:name` and which tab this is in sessionStorage
@@ -455,11 +478,12 @@ real ones in the public domain (`CREDITS.md`).
       that has arrived, so `picture()` waits for `ART.when`, `copyOf()` doesn't keep one made too early, and
       `unpack()` matches the painter's colours to the nearest ones here (browsers can mix them differently). `leave`
       holds every picture back 2.5 s to check it.
-    - **Tests:** `tests/online.js rules`, `cards`, `steal`, `arrests` and `leave` (see its header; the last three
-      open two to four real windows in a room on the real relay). If the round's rules change, change `rules` with
+    - **Tests:** `tests/online.js rules`, `cards`, `last`, `steal`, `arrests`, `leave` and `signal` (see its header; the last four
+      open two to four real windows in a room on the real relay). Give `WHO=<folder outside the repo>` to use the
+      same few players every time: many new sign-ins in a short while are turned away for some minutes. If the round's rules change, change `rules` with
       them. `heist.js` knows about a round with friends through `net` (`job.join`, `job.part`, `job.grabbed`), which
-      is null in a round for one. When the game stops being a preview, add `wp` to the invite links in the home
-      page's `index.html` and `data-invite` to its Play button, like the other online games.
+      is null in a round for one. `wp` is in the invite links of the home page's
+      `index.html`, and `data-invite="wp"` is on its Play button, like the other online games.
 - **`js/basebody.js` (`WP.BASE`) is the base body:** `SHAPE` (the default numbers: 146 cm tall, 43 cm at the hips,
   38 at the shoulders, a 36 cm head, 60 cm legs), `VERSION`, `RANGE` (each slider's least, most and step), `CLAY`
   (its three greys) and `base(shape)`, which turns the numbers into a full description for `WP.Figure.create()`. The
@@ -531,7 +555,7 @@ real ones in the public domain (`CREDITS.md`).
     `../shop/catalog/wet-paint.js`, run `node e63334287a3deaa3/shop/tools/server-data.js` and commit both. That one
     line puts all 29 in the drops, shows the locker to every player who has got away or closed a case once (never
     before), and leaves only the uniform in the guards' row on `cast.html`. It does nothing visible until payments
-    are on (`PAYMENTS.enabled` in `wallet.js`), and the game's preview gate is separate. From then on never rename,
+    are on (`PAYMENTS.enabled` in `wallet.js`). The game being open to everyone does not open it. From then on never rename,
     reorder or remove an item.
   - **Tests:** `python3 -m http.server 8123` from the repo root, then
     `NODE_PATH=$(npm root -g) node e63334287a3deaa3/wet-paint/tests/locker.js` (or one part: `gate`, `data`, `fair`,

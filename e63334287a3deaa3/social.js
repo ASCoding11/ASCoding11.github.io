@@ -242,6 +242,7 @@
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', room: ROOM },
     { k: 'ku', n: 'Keyed Up', d: 'keyed-up', room: ROOM },
     { k: 'df', n: 'Slide Squad', d: 'drift', room: ROOM },
+    { k: 'wp', n: 'Wet Paint', d: 'wet-paint', room: ROOM },
     { k: 'bs', n: 'Blockstorm', d: 'blockstorm', room: ROOM },
     { k: 'lh', n: 'Tower Defense', d: 'lanternhold', room: ROOM },
     { k: 'bf', n: 'Bed Battles', d: 'bunkfall', room: ROOM },
