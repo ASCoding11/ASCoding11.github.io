@@ -2,18 +2,22 @@
 
 `e63334287a3deaa3/ironwing/` · [All notes](../../README.md)
 
-WWII: Ironwing (formerly Ironwing; **preview, admin page only**; Back Room folder; the display name lives in ONE
+WWII: Ironwing (formerly Ironwing; **open to everyone since January 2027**; Back Room folder; the display name lives in ONE
 constant, `IW.GAME_NAME` in `js/core.js`), the air entry in the WWII: Frontline war series: a single-player story
 campaign of ten missions over the sea and the islands, in a carrier fighter and later a jet, flown from a
 third-person chase camera (three.js r187 with the r128 compatibility layer from `/lib/three/`, plus `../autores.js`;
 Web Audio; no Firebase, nothing online).
 
-**Preview gate:** like WWII: Frontline, `window.IW_PREVIEW = true` at the top of `index.html` lets the game run only
-in a browser holding `ironwing:preview` = `1` (set by the "WWII: Ironwing (preview)" button on the admin page);
-without it the page says "Not available yet" and loads none of the game. The unlock order applies in the preview as
-well (see Campaign; `?unlock` opens every mission for testing). Set `IW_PREVIEW` to false to open the game, which
-also turns on play-time counting (`stats.js`, whose Leaderboard button goes in the title menu through
-`data-board-in`), and then give it its card, phone row and What's new entry.
+**Open to everyone** (January 2027): `window.IW_PREVIEW = false` at the top of `index.html`. Players find it by its card
+at the end of Shooters, its phone row, the typed addresses `/ironwing` and `/wwii-ironwing`, its Games page
+(`play/wwii-ironwing/`, from `play/games.json`) and search engines. Setting `IW_PREVIEW` to true takes it back to a
+private preview: the page then says "Not available yet" and loads none of the game unless the browser holds
+`ironwing:preview` = `1` (the admin page's button for that is gone, so set the key by hand). The unlock order applies
+either way (see Campaign; `?unlock` opens every mission for testing).
+
+**No leaderboard, on purpose:** opening the game turns on play-time counting (`stats.js`), with `data-board="off"`, so
+there is no Leaderboard button or Ranked switch. The whole game runs in the browser, so any score it sent could be made
+up. Medals, ranks and best times are the player's own, kept in their own save.
 
 **Missions** (`js/missions/`, registered as data with `IW.missions.register({id, num, title, kind, line, mood, sky,
 aircraft, briefing, loadout: {bombs, rockets}, build(M, data), setup(M, cp, data), step(M, dt), medals})`, the same
