@@ -437,6 +437,8 @@
   $('rAgain').addEventListener('click', function () { if (G.mode !== 'online' || !N.on) return; clearNet(); if (N.amHost) { hostStart(); return; } show('ovNet', true); lobby(); });
   function clearNet() { show('res', false); G.go = 0; G.t0 = 0; startMenu(); }
   addEventListener('pagehide', function () { bank2(); if (N.on) N.leave(); });
+  // Back again with the browser's Forward button, and the page was kept as it was: the room is gone, so the menu and not a race that stands still.
+  addEventListener('pageshow', function (e) { if (e.persisted && G.mode === 'online' && !N.on) startMenu(); });
   function fromHash() { var m = /^#cr-([a-z0-9-]{1,12})$/.exec(location.hash); if (!m) return; $('room').value = m[1]; show('ovNet', true); lobby(); setTimeout(function () { $('joinRoom').focus(); }, 60); }
 
   startMenu(); segs(); requestAnimationFrame(frame); fromHash(); (window.requestIdleCallback || setTimeout)(function () { setTimeout(function () { resend(); loadRank(); }, 1500); });
