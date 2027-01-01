@@ -145,7 +145,7 @@ export default {
     { name: 'without signal you are host of everybody’s bots', file: 'net.js', find: 'if (N.cut) { if (N.onTick) N.onTick(false); return; }', put: '', test: 'online' },
     { name: 'back again, and still playing the bots of the new host', file: 'game.js', find: '&& G.bots.length) handBack();', put: '&& false) handBack();', test: 'online' },
     { name: 'a reload is a new life', file: 'game.js', find: "O.done = sessionStorage.getItem('roadhop:round') || '';", put: '', test: 'online' },
-    { name: 'who loads the page again still counts as racing', file: 'game.js', find: ' && (o.rd === h.id || t < 8)), out = null', put: '), out = null', test: 'online' },
+    { name: 'who loads the page again still counts as racing', file: 'game.js', find: ' && (o.rd === h.id || t < 8) && t - J.up * R.STEP < 9', put: '', test: 'online' },
     { name: 'a round that nobody is in goes on', file: 'game.js', find: '(!N.cut && now > h.t0 + 8000 && ', put: '(false && ', test: 'online' },
     { name: 'nobody sees your hops', file: 'net.js', find: "this.a.push([this.s].concat(e));", put: '', test: 'online' },
     { name: 'the pause does not stop the traffic', file: 'game.js', find: 'else if (!G.paused) { G.acc += dt;', put: 'else { G.acc += dt;' },
