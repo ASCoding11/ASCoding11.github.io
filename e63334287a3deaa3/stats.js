@@ -729,6 +729,9 @@
     // Which of their badges the player picked to show (miles.js: localStorage badges:v1), kept the same way; any account.
     var bp = okBp(x.bp) ? x.bp : okBp(cur.bp) ? cur.bp : '';
     if (bp && !(bp === 'p0' && !okBp(cur.bp))) nd.bp = bp;
+    // Ratings the game server signed for this account (elo.js sg), one a game: the newer of this browser's and the node's.
+    var sg = {}; RATED.forEach(function (g) { var t = newerSg(obj(x.sg) && x.sg[g], obj(cur.sg) && cur.sg[g], x.uid, g); if (t) sg[g] = t; });
+    if (has(sg)) nd.sg = sg;
     // A Google account: say so. Who it is goes in ge, for the admin page only: anyone signed in can read the rest of the node.
     if (x.u) {
       nd.ga = 1;
@@ -773,6 +776,18 @@
     var b = 'p1:' + ok(o.s).join(',') + '/' + ok(o.h).join(',');
     return okBp(b) ? b : '';
   }
+  function readSg(t, uid, g) {
+    try {
+      var p = typeof t === 'string' && t.length < 900 ? t.split('.') : [];
+      var v = p.length === 3 && p[0] === 'v1' ? JSON.parse(atob(p[1].replace(/-/g, '+').replace(/_/g, '/'))) : null;
+      return v && v.u === uid && v.k === g && isFinite(v.g) && isFinite(v.t) ? v : null;
+    } catch (e) { return null; }
+  }
+  function newerSg(a, b, uid, g) {
+    var x = readSg(a, uid, g), y = readSg(b, uid, g);
+    return x && (!y || x.g > y.g || (x.g === y.g && x.t >= y.t)) ? a : y ? b : '';
+  }
+  function localSg(uid) { var o = {}; RATED.forEach(function (g) { var r = sj('elo:' + g); if (r && readSg(r.sg, uid, g)) o[g] = r.sg; }); return o; }
   function okGe(v) { return typeof v === 'string' && /^1\.[A-Za-z0-9+/=]{20,120}\.[A-Za-z0-9+/=]{8,40}\.[A-Za-z0-9+/=]{20,600}$/.test(v); }
   // A Google account's email and name, sealed to the admin key, when this browser hasn't sealed them yet ('' otherwise).
   // The name is only kept as a number (hash), so it can't be read in the browser's storage after signing out.
@@ -815,7 +830,7 @@
       var batch = bg[0], ge = bg[1];
       var keep = Object.keys(o.lkd).filter(function (k) { return o.lkd[k] === uid; });
       var v1 = o.v1 && (!o.v1.u || o.v1.u === uid) ? o.v1 : null;
-      var x = { uid: uid, batch: batch, b: o.b, bu: o.bu, hw: hwOf(o, uid), v1: v1, abs: abs, keep: keep, n: n, u: u, now: c.now(), av: localAv(uid), nt: localNt(uid), bp: localBp(uid), ge: ge };
+      var x = { uid: uid, batch: batch, b: o.b, bu: o.bu, hw: hwOf(o, uid), v1: v1, abs: abs, keep: keep, n: n, u: u, now: c.now(), av: localAv(uid), nt: localNt(uid), bp: localBp(uid), sg: localSg(uid), ge: ge };
       return c.db.ref(PATH + '/' + uid).transaction(function (cur) {
         x.now = c.now();
         return c.J.parse(JSON.stringify(apply(cur, x)));

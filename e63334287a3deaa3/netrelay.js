@@ -170,6 +170,7 @@
   // ---------------- Settings, clock, connection ----------------
   // maxMessage: the most bytes the relay takes in one message (its own limit is 4096).
   var cfg = { url: '', getToken: null, debug: false, maxMessage: 4096 };
+  var settled = [];      // waiting to hear how a match was settled: see result()
   var client = null, conns = {}, offset = 0, timed = false, timeP = null, infoL = [], connected = false;
 
   function httpBase() { return cfg.url.replace(/^ws(s?):/, 'http$1:').replace(/\/+$/, ''); }
@@ -333,6 +334,7 @@
         setTimeout(function () { if (done) return; done = true; if (self.room === room) self.cutLoose(room); rej(noLine()); }, 10000);
         var hello = function (m) {
           if (self.room !== room) return;
+          self.res = !!m.res;
           var mine = self.mine(), there = copy(m.tree); self.heard = Date.now(); self.fails = 0; self.retryAt = 0; self.had = true;
           self.tree = m.tree || null;
           // Joined before the clock was known (a slow line): the server's hello says the time too, near enough.
@@ -352,6 +354,7 @@
           if (!done) { done = true; res(self); }
         };
         room.onMessage('hello', hello);
+        room.onMessage('res', function (m) { if (m && m.g) settled.splice(0).forEach(function (f) { if (!f(m)) settled.push(f); }); });
         room.onMessage('x', function (op) { if (self.room !== room) return; self.heard = Date.now(); self.incoming(op); });
         room.onDrop(function () {
           if (self.room !== room) return;
@@ -897,6 +900,30 @@
         backAt = 0; if (t > net.ok) net.ok = t;
       };
       net.asOf = function () { return Math.min(clock(), net.ok + slack); };
+    },
+    // How a match went, as this page saw it: o = { id, o: [[uid, 1 | 0.5 | 0], ...], won, sg (the newest rating signed here) }.
+    // cb(m) comes once the server and the other players' pages agree, with m = { sg, r, d } (the new signed rating, its number
+    // and the change), or cb(null) when this room can't say: no relay, results switched off there, or nobody to agree with.
+    result: function (g, o, cb) {
+      var c = null, over = false, k, timer, mine;
+      for (k in conns) if (conns[k].res && conns[k].up && conns[k].room) c = conns[k];
+      if (!c) { setTimeout(function () { cb(null); }, 0); return false; }
+      var end = function (m) { if (over) return true; over = true; clearTimeout(timer); cb(m); return true; };
+      settled.push(mine = function (m) { if (over) return true; if (m.g !== g || (o.id && m.id !== o.id)) return false; return end(m); });
+      timer = setTimeout(function () { end(null); }, o.wait || 32 * 60000);
+      var say = function (n) {
+        c.room && c.up ? c.room.request('res', { g: g, id: o.id, o: o.o, won: !!o.won, sg: o.sg }).then(function (r) {
+          if (!r || !r.ok) return end(null);
+          if (r.sg && o.newer) o.newer(r.sg);
+        }, function () { n < 5 ? setTimeout(function () { say(n + 1); }, 2000) : end(null); }) : n < 5 ? setTimeout(function () { say(n + 1); }, 2000) : end(null);
+      };
+      say(0);
+      return true;
+    },
+    // The key results are signed with here (a promise of it, or of null when there is none).
+    key: function () {
+      if (!cfg.url) return Promise.resolve(null);
+      return fetch(httpBase() + '/key').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.key || null; });
     },
     _conns: conns
   };

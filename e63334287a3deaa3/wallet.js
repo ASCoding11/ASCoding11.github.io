@@ -692,9 +692,8 @@
         claimGifts(val, u.uid);
         return boards().then(function () {
           var w = load();
-          if (w.tw < lastWeek()) claimTitles(boardTops(val, Date.now()), u.uid);
-          aisleLater(u.uid);
-          return true;
+          var titles = function () { if (w.tw < lastWeek()) claimTitles(boardTops(val, Date.now()), u.uid); aisleLater(u.uid); return true; };
+          var B = window.BackRoomBoards; return B && B.vouch ? B.vouch(val).then(titles, titles) : titles();
         });
       });
     }).catch(function () { return false; }).then(function (r) { scanning = null; return r; });
