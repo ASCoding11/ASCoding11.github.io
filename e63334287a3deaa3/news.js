@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.269', title: 'Threeline: swing through three cities at once', kind: 'game',
+     games: ['Threeline'], img: 'm/thumbs/threeline.jpg', tags: ['Threeline'], items: [
+      'New game: a story in five chapters about Marlow, Dez and Pip, who live in three versions of one city.',
+      'Throw a line to swing, run up walls, dive, and let go with a kick. In fights, pull people off their feet or tie them up.',
+      'In Free swing, take any of the three to any of the cities. Every chapter keeps your best time.']},
     {date: '2027-01-01', version: '2.268', title: 'WWII: Ironwing, a carrier fighter campaign in ten missions', kind: 'game',
      games: ['WWII: Ironwing:ironwing'], img: 'm/thumbs/ironwing.jpg', tags: ['WWII: Ironwing', 'Air combat'], items: [
       'Ten missions over the Kalder Sea, from your first carrier launch to a hunt for the enemy carrier before dark',
