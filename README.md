@@ -80,6 +80,7 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Long Hunt](_docs/games/longhunt.md) `e63334287a3deaa3/longhunt/`: a single-player long-range hunting game
 - [Stringwatch](_docs/games/stringwatch.md) `e63334287a3deaa3/stringwatch/`: a single-player night-shift survival horror game
 - [Crosswind](_docs/games/crosswind.md) `e63334287a3deaa3/crosswind/`: a realistic single-player flight simulator with three aircraft, four airfields, lessons and challenges
+- [Smooshery](_docs/games/smooshery.md) `e63334287a3deaa3/smooshery/`: a single-player combining puzzle: smoosh two clay things together to find all 203
 - [Golf Tour](_docs/games/fairwild.md) `e63334287a3deaa3/fairwild/`: a full-length golf game
 - [Blitzline](_docs/games/blitzline.md) `e63334287a3deaa3/blitzline/`: original eleven-on-eleven American football against the computer, in 3D under stadium lights
 - [Fastbreak](_docs/games/fastbreak.md) `e63334287a3deaa3/fastbreak/`: original full-court basketball against the computer, five on five, in 3D seen from the sideline
