@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "WWII: Ironwing, a carrier fighter campaign in ten missions": "WWII: Ironwing, una campaña de cazas de portaaviones en diez misiones",
+    "WWII: Ironwing": "WWII: Ironwing",
+    "Air combat": "Combate aéreo",
+    "Ten missions over the Kalder Sea, from your first carrier launch to a hunt for the enemy carrier before dark": "Diez misiones sobre el mar de Kalder, del primer despegue desde el portaaviones a la caza del portaaviones enemigo antes de que oscurezca",
+    "Dogfight, drop bombs, fire rockets and land on a moving deck, or hold one key and let the aircraft land itself": "Pelea en el aire, suelta bombas, dispara cohetes y aterriza en una cubierta en movimiento, o mantén una tecla y deja que el avión aterrice solo",
+    "Scramble sends wave after wave at you, and there is a new daily sortie to fly every day": "Alarma te manda oleada tras oleada, y hay una nueva salida del día para volar cada día",
+    "Mouse and keyboard, or touch. It shows war violence, with no blood and no real nations or badges": "Mouse y teclado, o pantalla táctil. Muestra violencia de guerra, sin sangre y sin países ni insignias reales",
     "Curb Club: two minutes, one board, one long combo": "Curb Club: dos minutos, una tabla y un solo combo largo",
     "Real pushes, pops, grinds and hard falls, on a board that rolls and turns with weight": "Impulsos, saltos, grinds y caídas de verdad, sobre una tabla que rueda y gira con peso",
     "Four spots to skate: a school yard, a downtown plaza, a warehouse and a park above the bay": "Cuatro lugares para patinar: un patio de escuela, una plaza del centro, un almacén y un parque sobre la bahía",
