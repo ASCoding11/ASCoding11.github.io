@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.264', title: 'Longspur: saddle up for an open-world Western', kind: 'game',
+     games: ['Longspur'], img: 'm/thumbs/longspur.jpg', tags: ['Longspur'], items: [
+      'New game: ride out across mesas, prairie, a river and pine hills, all on one map with no loading between them.',
+      'Five jobs for the sheriff: chase off rustlers, guard the pay coach, clear a hideout and stand against the gang at dusk.',
+      'When the story ends, the wanted posters don\'t. Track outlaws to their camps, hunt, or catch the train.']},
     {date: '2027-01-01', version: '2.263', title: 'Greenroom', kind: 'game',
      games: ['Greenroom:surf'], img: 'm/thumbs/surf.jpg', tags: ['Greenroom', 'Surfing', 'Tricks', 'Daily'], items: [
       'A brand-new surfing game: paddle in, stand up and ride each wave to its very end.',
