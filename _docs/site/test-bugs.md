@@ -10,5 +10,4 @@ progress is written or how online play scores.
 
 | Game | What a player sees | Where |
 |---|---|---|
-| Stormrig, Threeline, Say Squish | Only in a browser without the offline worker yet: for up to 4 hours after an update, a player who was there earlier can get the new page with an old script, and the game may not start. Every other game has this fixed. | They lack the `/offline.js` line: `node .claude/scripts/offline_tag.mjs stormrig threeline say-squish` (see [offline.js](offline.md)) |
-| Stormrig (admin preview) | Only looks: a man who gets up on a steep hill pops up as much as 9 cm in one picture, his hands up to 27. And in about one fall in twenty a foot or a knee flicks round to the other side as he begins to get up. | `fromRagdoll` and `_ragBlend` in `stormrig/js/chars.js`: the body falls on what stops him, a little under the hill you see, and each joint turns the short way from one pose to the other |
+| Threeline, Say Squish | Only in a browser without the offline worker yet: for up to 4 hours after an update, a player who was there earlier can get the new page with an old script, and the game may not start. Every other game has this fixed. | They lack the `/offline.js` line: `node .claude/scripts/offline_tag.mjs threeline say-squish` (see [offline.js](offline.md)) |

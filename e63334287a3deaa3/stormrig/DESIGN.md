@@ -1,6 +1,6 @@
 # Stormrig: design and code contract
 
-Working title **Stormrig** (`SR.GAME_NAME` in `js/core.js`). An original armoured-hero action game. The brief from the
+**Stormrig** (`SR.GAME_NAME` in `js/core.js`). An original armoured-hero action game. The brief from the
 owner was the *kind* of game: be held captive, build a suit from scrap while hiding from guards, break out, go home,
 build a better one, fly, be betrayed, fight a giant armoured machine. The world, people, suits, story and look here are
 our own. **Keep them that way**: no other property's names, suit shapes, colours, chest lights, lines or scenes.
@@ -115,7 +115,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   keys, tips). A chapter that is in memory already starts from black, and that screen only comes if it takes long.
 * **The menu's pictures are photographs of the game**: the title's film and its first frame (`assets/ui/title.mp4`, `title.webp`), a poster for each chapter (`load1`…`load5`, `loadp`), the paint
   tiles (`paint0`…`paint4`) and the card's `preview.jpg`
-  (480 × 300 of it is the admin page's `d06440218d1813a3/thumbs/stormrig.jpg`: the hero must stand clear of the giant, or at that size nobody finds them). Each poster is one moment of its chapter, with the hero between the title (lower left) and the keys (lower right). A new look for a
+  (seen small, on a card or a phone: the hero must stand clear of the giant, or at that size nobody finds them). Each poster is one moment of its chapter, with the hero between the title (lower left) and the keys (lower right). A new look for a
   suit or the giant means taking them again. After a new poster its tiny copy and its `spot` in `wait.js` change too (an upright phone shows a quarter of the picture's width, a sideways one
   loses a strip above and below), and the title's tiny copy stands in index.html as well.
 * Low draws straight to the canvas: no bloom, no HDR chain. Every effect shader ends in a step that maps its colour by itself there

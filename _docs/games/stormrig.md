@@ -2,14 +2,23 @@
 
 `e63334287a3deaa3/stormrig/` · [All notes](../../README.md)
 
-Stormrig (working title; the name lives in `SR.GAME_NAME` in `js/core.js` and in the loading screen at the top of
-`<body>`; **preview, admin page only**: `window.SR_PREVIEW` at the top of its `index.html` shows "Not available yet"
-to anyone without the `stormrig:preview` flag, which the admin page's "Stormrig" card sets; localhost always opens;
-`noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry until it opens; the phone
-thumbnail waits in `m/thumbs/stormrig.jpg`), a single-player third-person story action game in five chapters and a
-Patrol mode (three.js r187 with `../autores.js`, `../loadscreen.js` and `../keybinds.js`; no Firebase, no ads). Kit,
-a lifeboat mechanic, is held in a mine under the sea, builds a walking boiler out of scrap behind the guards' backs,
-breaks out in it, goes home to a lighthouse and builds a suit that flies.
+Stormrig, a single-player third-person story action game in five chapters and a Patrol mode (three.js r187 with
+`../autores.js`, `../loadscreen.js` and `../keybinds.js`; no Firebase, no ads). Kit, a lifeboat mechanic, is held in a
+mine under the sea, builds a walking boiler out of scrap behind the guards' backs, breaks out in it, goes home to a
+lighthouse and builds a suit that flies. The name lives in `SR.GAME_NAME` in `js/core.js` and in the loading screen at
+the top of `<body>`.
+
+**Open to everyone since January 2027** (`window.SR_PREVIEW = false` in `index.html`; `true` shows "Not available yet"
+to anyone without the `stormrig:preview` flag, and localhost always opens). Where players find it: the card at the end
+of Shooters, its row in `GROUPS` in `m/index.html`, the typed address in `404.html`, and its Games page, made from
+`play/games.json`. Keep their words true when the game changes. It is free, sells nothing and needs no sign-in: the
+`gameshop.js` tag is there because the site's tests ask every game with a card for it, and shows nothing while the
+shop is off. Play time is counted by the `stats.js` tag.
+
+**The Credits page stays** (`N.credits` in `js/menu.js`, opened from the bottom of the title page). Some of the
+movement is from 100STYLE, whose licence (CC BY 4.0) lets us use it only if players can see its name, its link and that
+we changed it. `CREDITS.md` has the full list; when outside art is added there, add it to that page too, with its
+Spanish in `js/es.js`.
 
 **It is an original story:** it was asked for as "like" a well-known armoured-hero film, and only the kind of game
 is meant. Never add that film's names, suit shapes, red and gold, round chest light, face plate, villains, scenes,

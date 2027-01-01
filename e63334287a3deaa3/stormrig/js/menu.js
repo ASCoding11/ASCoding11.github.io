@@ -44,8 +44,19 @@
     if (SR.Levels.title) SR.Main.start(SR.Levels.title(), {}, bar).then(function () { G.cine = true; go(); }).catch(oops); else { SR.Main.clear(); go(); }
     function draw() {
       var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = SR.save, any = s.done[1] || s.ch > 1 || s.cp, on = N.CH[s.cpc] ? s.cpc : Math.min(5, s.ch), over = s.done[5] && !s.cp; N.back = null; if (over) l.appendChild(patrol()); else if (any) l.appendChild(btn('Continue', function () { N.play(on, s.cpc === on ? s.cp : 0); }, 'go', N.CH[on][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { if (any) sure(); else N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); if (s.done[3] && !over) l.appendChild(btn('Patrol', function () { N.play('patrol'); }, '', 'Fly the coast')); if (s.done[3]) l.appendChild(btn('Paint', N.paint)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
-      b.appendChild(l); b.appendChild(h('p', 'foot', '<a href="/e63334287a3deaa3/">' + txt('Back Room') + '</a>' + (window.SR_PREVIEW ? '<span>' + txt('Preview build') + '</span>' : ''))); if (window.SR_PREVIEW && s.ch < 5) { var o = btn('Open every chapter (preview)', function () { s.ch = 5; [1, 2, 3, 4].forEach(function (c) { s.done[c] = s.done[c] || { t: 0 }; }); SR.writeSave(); draw(); }, 'tiny'); b.appendChild(o); } show('title', b); N.title2 = draw;
+      b.appendChild(l); b.appendChild(h('p', 'foot', '<a href="/e63334287a3deaa3/">' + txt('Back Room') + '</a><a href="#credits" data-cr>' + txt('Credits') + '</a>' + (window.SR_PREVIEW ? '<span>' + txt('Preview build') + '</span>' : ''))); if (window.SR_PREVIEW && s.ch < 5) { var o = btn('Open every chapter (preview)', function () { s.ch = 5; [1, 2, 3, 4].forEach(function (c) { s.done[c] = s.done[c] || { t: 0 }; }); SR.writeSave(); draw(); }, 'tiny'); b.appendChild(o); } b.querySelector('[data-cr]').addEventListener('click', function (e) { e.preventDefault(); A('uiOk'); N.credits(); }); show('title', b); N.title2 = draw;
     }
+  };
+  // whose work is in the game. 100STYLE's licence (CC BY 4.0) asks for its name, its link and "changed" where players can see them: keep this page. CREDITS.md has every file
+  var CREDITS = [['People', 'Microsoft Rocketbox avatar library (MIT licence), changed for this game.', ['github.com/microsoft/microsoft-rocketbox']],
+    ['Movement', 'The 100STYLE dataset by Ian Mason (CC BY 4.0), changed for this game. Also the CMU Graphics Lab Motion Capture Database, Microsoft Rocketbox and Quaternius.', ['ianxmason.github.io/100style', 'creativecommons.org/licenses/by/4.0', 'mocap.cs.cmu.edu', 'quaternius.com']],
+    ['Surfaces', 'Rock, grass, metal and wood scans from Poly Haven (CC0).', ['polyhaven.com']],
+    ['Voices', 'Spoken by Kokoro, a computer voice. No real person was copied.', ['huggingface.co/hexgrad/Kokoro-82M']],
+    ['Everything else', 'The story, the suits, the machines, the coast, the sounds and the music were made for this game. Its people and places are invented.', []]];
+  N.credits = function () {
+    var b = h('div', 'pane crd'); b.appendChild(h('h2', '', txt('Credits')));
+    CREDITS.forEach(function (c) { b.appendChild(h('p', '', '<b>' + txt(c[0]) + '</b>' + txt(c[1]) + '<span>' + c[2].map(function (u) { return '<a href="https://' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>'; }).join('') + '</span>')); });
+    b.appendChild(btn('Back', N.title2, 'back')); N.back = N.title2; show('credits', b); N.redo = N.credits;
   };
   // once the story is told, this is what there is to do: on the last card and on the title
   function patrol(name) { var p = SR.save.best.patrol, n = p && p.nights || 0; return btn(name || 'Patrol', function () { SR.In.lock(); N.play('patrol'); }, 'go', n ? SR.t('Night {n}', { n: n + 1 }) : 'The coast by night. Lamps you keep earn new paint'); }

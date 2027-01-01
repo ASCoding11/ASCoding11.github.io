@@ -8,6 +8,7 @@ For the director (the main session), when a job on Stormrig is big enough for a 
 
 - **Rules and structure:** `assets/`, `game.css`, `index.html`, `js/anim.js`, `js/bird.js`, `js/boot.js`, `js/breach.js`, `js/breakwater.js` and 41 more. Taken by `stormrig`, the game's own agent, with anything no other part claims.
 - **Words and Spanish:** `js/es.js`. Taken by a `checker` for the Spanish, the game's agent for new lines.
+- **Shop, locker and looks players pick:** spread through the files above. Taken by a `builder`. Skills: `game-ui-ux`.
 - **Sound and music:** `assets/`, `js/audio.js`. Taken by a `builder`. Skills: `audio-design`.
 - **Computer-controlled characters:** `js/guard.js`. Taken by a `builder`. On the smart bots plan, `_docs/site/smart-bots.md`. Skills: `game-ai`, `ai-behavior-trees-utility-ai`.
 - **Controls, screens and phones:** `js/hud.js`, `js/input.js`, `js/menu.js`, `js/touch.js`. Taken by a `builder`. Skills: `game-ui-ux`, `input-systems`.
@@ -45,7 +46,7 @@ Director (the main session)
 
 **The game** (`stormrig`, Sonnet; answers to the build lead)
 - Files: `assets/`, `game.css`, `index.html`, `js/anim.js`, `js/bird.js`, `js/boot.js`, `js/breach.js`, `js/breakwater.js` and 41 more.
-- Takes the rules and structure, and the parts without a seat of their own: controls, screens and phones.
+- Takes the rules and structure, and the parts without a seat of their own: shop, locker and looks players pick; controls, screens and phones.
 - Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
 
 **Looks** (`builder`, Sonnet; answers to the design lead)
@@ -87,6 +88,6 @@ Each specialist is scored out of 100 by its own lead once its work is checked, a
 
 ## What waits for an owner
 
-A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`stormrig:preview`). Everything else merges once it is tested.
+A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`stormrig:preview`); its stats and leaderboard rows. Everything else merges once it is tested.
 
 Only the director commits, opens the one pull request and merges. `.claude/agents/stormrig.md` has what must stay true.
