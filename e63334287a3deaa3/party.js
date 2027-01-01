@@ -204,6 +204,7 @@
     { k: 's-brescape', n: 'Backrooms Escape', d: 'backrooms-escape', solo: 1 },
     { k: 's-crosswind', n: 'Crosswind', d: 'crosswind', solo: 1 },
     { k: 's-longhunt', n: 'Long Hunt', d: 'longhunt', solo: 1 },
+    { k: 's-slickwater', n: 'Grand Burglary', d: 'slickwater', solo: 1 },
     { k: 's-nearword', n: 'Nearword', d: 'nearword', solo: 1 },
     { k: 's-hotspot', n: 'Hotspot', d: 'hotspot', solo: 1 },
     { k: 's-sudoku', n: 'Sudoku', d: 'ninefold', solo: 1 },
