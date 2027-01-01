@@ -61,11 +61,11 @@
   function closing(s) { return { win: s.w.filter(function (w) { return w.step === 4; }).length > 1 ? 't' : 'g', why: 'shut' }; }
   function need(r) { var n = 0; for (var k in r.sides) if (r.sides[k] === 't') n++; return n + 1; }
   function tally(r, log) {
-    var s = { w: [0, 1, 2].map(function () { return { step: 0, by: null, hung: 0, holds: 60, v: null, painter: null, seen: false }; }), jail: {}, freed: {}, look: {}, times: {}, took: {}, gone: {}, caught: 0, wrong: 0, tip: 0, over: null, need: need(r) }, end = r.t0 + r.close * 1000, lately = {};
+    var s = { w: [0, 1, 2].map(function () { return { step: 0, by: null, hung: 0, holds: 60, v: null, painter: null, seen: false }; }), jail: {}, freed: {}, look: {}, times: {}, took: {}, gone: {}, caught: 0, wrong: 0, tip: 0, over: null, last: '', need: need(r) }, end = r.t0 + r.close * 1000, lately = {};
     function left(side) { for (var k in r.sides) if (r.sides[k] === side && !s.gone[k]) return true; return false; }
     function back(id) { s.w.forEach(function (w) { if (w.step === 3 && w.by === id) { w.step = 1; w.by = w.v = w.painter = null; w.seen = false; } }); }
     log.forEach(function (e) {
-      if (s.over || !e) return; var w = s.w[e.i], side = r.sides[e.u], t = +e.t || 0, thief = side === 't' && !s.jail[e.u]; if (!side) return; if (t > end) { s.over = closing(s); return; }
+      if (s.over || !e) return; s.last = e.key; var w = s.w[e.i], side = r.sides[e.u], t = +e.t || 0, thief = side === 't' && !s.jail[e.u]; if (!side) return; if (t > end) { s.over = closing(s); return; }
       if (e.k === 'sk') { if (w && thief && w.step === 0) w.step = 1; }
       else if (e.k === 'pt') { if (w && thief && w.step === 1) { w.step = 2; w.v = String(e.v); w.painter = e.u; w.holds = clamp(+e.h || 60, 25, 170); } }
       else if (e.k === 'sw') { if (w && thief && w.step === 2) { w.step = 3; w.by = e.u; w.hung = t; } }
@@ -126,13 +126,13 @@
   }
   function begin(s) {
     var r = round(s), me = N.uid, side = r.sides[me], now = N.now(), late = now > r.t0 + 1500, at = home(r, me); if (R) stop(); view = 'brief'; began[r.id] = true; WP.fair.places = crowd.floor.places;
-    R = { r: r, id: r.id, text: s, side: side, came: now, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, recs: {}, acts: [], bits: Object.create(null), pieces: {}, heard: {}, ok: '', no: '', spot: null, settled: 0, done: false, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, off: {}, silent: 0, cried: 0, held: 0, card: 0 };      // held: when to settle what the log of a round you came back to says about you: in the cell or not, and in which clothes
-    Object.keys(r.sides).forEach(function (id) { R.recs[id] = WP.fair.make(r.sides[id] === 'g', home(r, id), late ? now : r.t0, late); }); N.here().forEach(function (p) { R.names[p.uid] = p.n; });
+    R = { r: r, id: r.id, text: s, side: side, came: now, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, recs: {}, acts: [], bits: Object.create(null), pieces: {}, heard: {}, ok: '', no: '', spot: null, settled: 0, done: false, late: late, news: now, end: '', endAt: 0, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, off: {}, silent: 0, cried: 0, held: 0, card: 0 };      // held: when to settle what the log of a round you came back to says about you: in the cell or not, and in which clothes
+    Object.keys(r.sides).forEach(function (id) { R.recs[id] = WP.fair.make(r.sides[id] === 'g', home(r, id), late ? now : r.t0, late, r.t0 - SOON); }); N.here().forEach(function (p) { R.names[p.uid] = p.n; });
     job.join({ side: side === 'g' ? 'guard' : 'thief', look: firstLook(r, me), ids: r.ids, tw: r.tw || '', shuts: r.close, at: at, rogues: null, crowd: { visitors: VISITORS, guards: 0, seed: r.seed | 0, time: Math.max(0, secs(N.now())), clock: function () { return R ? secs(N.now()) : START; } },
       need: need(r), thieves: uids(r, 't').length, LOCK: LOCK, RUN: RUN, time: function () { return R ? Math.max(0, (N.now() - R.r.t0) / 1000) : 0; }, step: step, did: did, painted: painted, arrest: arrest, freed: freed, mine: mine, busy: busy, next: next, lost: lost, prog: prog, tags: tags, marks: marks, quit: quit,
       caught: function () { return R ? R.st.caught : 0; }, age: function (f) { return f.hung ? Math.max(0, (N.now() - f.hung) / 1000) : 0; }, seed: function (w) { return hash(r.id + w.id) % 1000003; } });
     Object.keys(r.sides).forEach(function (id) { if (id !== me) body(id); });
-    N.set({ rid: r.id, rd: s, dn: null, ok: null, no: null, s: null }); N.follow(r.id); if (N.now() - r.t0 > 5000) say({ k: 'bk' }); job.open(card); show();
+    N.set({ rid: r.id, rd: s, dn: null, ok: '', no: '', s: null }); N.follow(r.id); if (N.now() - r.t0 > 5000) say({ k: 'bk' }); job.open(card); show();
   }
   // somewhere to be: a picture in a public room, not near any of these people. Everybody may start anywhere, so nobody knows where the thieves come in
   function quiet(n, from) {
@@ -176,11 +176,11 @@
     if (e.k === 'im') { if (R.r.sides[e.u] !== 't') return; l = R.pieces[e.u] = R.pieces[e.u] || []; if (l.length >= 240) delete R.bits[l.shift()]; l.push(key); R.keys[key] = true; R.bits[key] = { u: e.u, d: String(e.d).slice(0, 2000) }; pictures(); settle(); return; }      // (the newest 240 are kept: a picture is put together as soon as the line that names its pieces is here)
     if (!(+e.t > R.r.t0 - 20000)) return;
     e.key = key; e.t = Math.min(+e.t, now + 1500); R.acts.forEach(function (a) { if (a.e.u === e.u && a.listed === said && Math.abs(a.e.t - e.t) < 20000) n++; }); if (n >= 40 && !(mine && said)) return;
-    R.keys[key] = true; R.acts.push({ key: key, e: e, at: now, old: e.t < R.came - 500, on: false, fin: false, listed: said, v: null, said: 0 }); R.acts.sort(function (a, b) { return a.e.t - b.e.t || (a.key > b.key ? 1 : -1); }); settle();
+    R.keys[key] = true; R.news = now; R.acts.push({ key: key, e: e, at: now, old: e.t < R.came - 500, on: false, fin: false, listed: said, v: null, said: 0 }); R.acts.sort(function (a, b) { return a.e.t - b.e.t || (a.key > b.key ? 1 : -1); }); settle();
   };
   function judge(e, at) {
     var now = N.now();
-    return WP.fair.judge(e, { r: R.r, st: R.st, recs: R.recs, wanted: job.wanted, at: at, deaf: N.deaf, exits: job.OUT, looks: TYPES,
+    return WP.fair.judge(e, { r: R.r, st: R.log.indexOf(e) < 0 ? R.st : tally(R.r, R.log.filter(function (q) { return q !== e; })), recs: R.recs, wanted: job.wanted, at: at, deaf: N.deaf, exits: job.OUT, looks: TYPES,
       ago: function (id) { return id === N.uid ? (N.steady() ? 0 : 1e9) : now - (R.heard[id] || R.came); },
       last: function (id) { for (var k in R.r.sides) if (k !== id && R.r.sides[k] === R.r.sides[id] && !R.st.gone[k]) return false; return true; },
       holds: function (e) { var c = copy(e); return c ? c.holds : c === undefined && now - at > 900 ? false : null; },
@@ -192,8 +192,8 @@
     var mine = a.e.u === N.uid, who = null, of = 0, yes = 0, no = 0, old = now - a.at;
     here.forEach(function (p) { if (p.uid === a.e.u) { who = p; return; } if (p.me || p.aw || p.dn || p.rd !== R.text || !R.r.sides[p.uid]) return; of++; if (p.ok[a.key]) yes++; else if (p.no[a.key]) no++; });
     if (mine && N.said(N.uid, a.key)) return !(no > yes && (yes + no > 1 || (a.e.k === 'ar' && N.deaf(a.e.t))));      // (an arrest made while your own line was down is for the others to say)
-    // is it theirs at all? Their own entry says so. Of somebody who is not here any more the others know
-    a.listed = a.listed || N.said(a.e.u, a.key) || (!who && a.old && (of ? yes * 2 > of : !mine)); if (!a.listed) { if (old > 4000) a.fin = true; return false; }
+    // is it theirs at all? Their own entry says so. Of somebody who is not here any more, and of what you said before this page was opened anew, the others know
+    a.listed = a.listed || N.said(a.e.u, a.key) || ((mine || !who) && a.old && (of ? yes * 2 > of : !mine)); if (!a.listed) { if (old > 4000) a.fin = true; return false; }
     if (a.old) a.v = null; else if (a.v !== true && (!a.said || old < 1000)) { a.v = judge(a.e, a.at); a.said++; }
     if (a.v === true) return no <= yes + 1;
     if (a.v === false) return of && old > 3000 ? yes > no : false;
@@ -208,12 +208,18 @@
     sync(was, old);
   }
   function settle() {
-    if (!R || R.done || R.settling) return; var r = R, now = N.now(), here = N.here(), ok = [], no = []; r.settling = true; r.settled = now;
+    if (!R || R.done || R.settling) return; var r = R, now = N.now(), here = N.here(), ok = [], no = [], again = []; r.settling = true; r.settled = now;
     r.acts.forEach(function (a) {
-      if (!a.fin && !r.done) { var on = weigh(a, now, here); if (on !== a.on) turn(a, on); if (now - a.at > 12000) a.fin = true; } if (a.e.u === N.uid) return;
+      if (!a.fin && !r.done) { var on = weigh(a, now, here); if (on !== a.on) turn(a, on); if (now - a.at > 12000) a.fin = true; } if (a.e.u === N.uid) { if (a.listed && !N.said(N.uid, a.key)) again.push(a.key); return; }
       if (a.v === true || (a.on && (a.old || now - a.at > 13000))) ok.push(a.key); else if (a.v === false && a.listed && now - a.at > 1000) no.push(a.key);
     });
-    r.settling = false; if (R !== r) return; ok = ok.slice(-100).join(); no = no.slice(-40).join(); if (ok !== r.ok || no !== r.no) { r.ok = ok; r.no = no; N.set({ ok: ok || null, no: no || null }); }
+    r.settling = false; if (R !== r) return; if (again.length) N.adopt(again); ok = ok.slice(-100).join(); no = no.slice(-40).join(); if (ok !== r.ok || no !== r.no) { r.ok = ok; r.no = no; N.set({ ok: ok, no: no }); } ends(now, here);
+  }
+  // there is no way back from the end of a round: it is over once everybody else here has it so too, or has had a moment to say otherwise. Whoever has just come in waits until the whole log is here
+  function ends(now, here) {
+    var k = R.st.last; if (!R.st.over) { R.endAt = 0; return; } if (!R.endAt || R.end !== k) { R.endAt = now; R.end = k; }
+    if (R.late && now - R.came < 5000 && (now - R.came < 1000 || now - R.news < 400)) return;
+    if (now - R.endAt > 1500 || here.every(function (p) { return p.me || p.aw || p.dn || p.rd !== R.text || !R.r.sides[p.uid] || p.ok[k] || N.said(p.uid, k); })) finish();
   }
   // this screen's museum, made to agree
   function sync(was, old) {
@@ -228,7 +234,7 @@
       if (q.seen && !o.seen) { job.noted(w.fake); WP.sound.play('found'); }
     });
     for (id in st.jail) {
-      any = true; if (was.jail[id]) continue; b = R.bodies[id]; n = R.bodies[st.jail[id].by];
+      any = true; if (was.jail[id]) { if (id === me && was.over && !st.over && !job.pen) R.held = N.now() + 300; continue; } b = R.bodies[id]; n = R.bodies[st.jail[id].by];
       if (id === me) { R.spot = [pos.x, pos.z, M.me.root.rotation.y]; if (old) R.held = N.now() + 300; else if (!st.over) job.grabbed(n ? n.p : { x: pos.x, z: pos.z + 1 }); } else if (b) { b.p.jailed = true; b.hold = old ? 0 : 2.2; b.p.flee = null; }
       if (!old && id !== me) { job.toast(thief ? fill('{name} was caught.', { name: nameOf(id) }) : st.jail[id].by === me ? fill('You got {name}!', { name: nameOf(id) }) : fill('{guard} caught {name}!', { guard: nameOf(st.jail[id].by), name: nameOf(id) }), thief); if (st.jail[id].by !== me) WP.sound.play(thief ? 'oops' : 'got'); } job.forget();
     }
@@ -237,7 +243,7 @@
     if (thief && old && st.look[me] !== was.look[me]) R.held = N.now() + 300;       // (caught and out again in one go: a page that came back)
     for (id in st.gone) if (!was.gone[id] && !old && id !== me && !st.over) job.toast(fill('{name} left the round.', { name: nameOf(id) }));
     if (!job.pen) job.barsUp(any); if (st.wrong > was.wrong && !old) { job.toast(thief ? 'They arrested the wrong person!' : 'That was a visitor!', !thief); if (thief) WP.sound.play('oops'); }
-    job.arrests = WRONG - st.wrong; if (st.over) finish(); else if (!job.card) job.hud();
+    job.arrests = WRONG - st.wrong; if (!st.over && !job.card) job.hud();
   }
   // what somebody painted, once all of it is here
   // the copy somebody painted, from its pieces. undefined: they are not all here. null: the picture it is a copy of is not (somebody has just come in)
@@ -281,7 +287,7 @@
     if (R.held && now > R.held && view !== 'brief' && !R.done) { R.held = 0; if (R.side === 't') job.become('thief', lookOf(N.uid)); if (R.st.jail[N.uid] && !job.pen) job.lockUp(); }
     send(now); if (now - R.settled > 150) settle(); if (!R || R.done) return; if (now < R.r.t0) M.keys.act = false;          // you may walk about before it starts, no more
     if (R.side === 't') { if (job.act() === 'paint') { R.paint += dt; if (R.paint > 7) { R.paint = 0; heard('paint'); } } else R.paint = 0; } else witnesses();
-    if (now > R.r.t0 + R.r.close * 1000 + 1200) { R.st.over = closing(R.st); finish(); return; }
+    if (now > R.r.t0 + R.r.close * 1000 + 1200) { R.st.over = R.st.over || closing(R.st); finish(); return; }
     if ((R.tick += dt) > 1) { R.tick = 0; look(); }
     if (view === 'brief') { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) play(); else { put($('netReady'), fill('Ready', {}) + ' \u00b7 ' + i); } } else if (!R.started) { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) { R.started = true; WP.twist.count(); if (!job.today('Go!')) job.toast('Go!'); WP.sound.play('swap'); } else if (R.count !== i) { R.count = i; job.toast(fill('Starts in {n}', { n: i })); } }
   }

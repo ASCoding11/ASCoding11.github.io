@@ -458,6 +458,13 @@ real ones in the public domain (`CREDITS.md`).
       The limits are set a little wide of what a real player on a bad line does, so change them only together with
       `tests/online.js signal`, `leave` and `steal`. A page whose own line is down arrests nobody (`N.steady()`),
       and what it missed meanwhile is for the others to say (`N.deaf()`).
+      Walking about during the countdown is followed too, but time spent at a painting counts from the start. A round
+      is over on a screen once everybody else who is in it has it so too, or 1.5 s later (`ends()`); somebody who has
+      just come in waits for the whole log first. A page that was closed and opened again names its own earlier
+      entries once more (`N.adopt()`).
+
+      **Everybody has the players in the same order** (`agree()` in `js/net.js`, each page's order is in `or`), also
+      after somebody has dropped out and come back, so every screen has the same host: the first in that order.
     - `js/net.js` (`WP.net`) carries it: the site's shared Firebase project only signs people in without a name
       (`firebase-app/auth/database-compat` 10.12.2), and the room is on the game relay (`../netrelay.js`; `wp` is in
       `../netrelay-config.js`) under `rooms/wp-<code>`: `players/<uid>`, `round` and `log/<round id>` (the fields

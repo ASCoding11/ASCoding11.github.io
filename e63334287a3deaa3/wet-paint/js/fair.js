@@ -3,7 +3,7 @@
  * and for how long they have been at what, and holds what they say they did against it. Nothing here touches the line or the
  * screen: js/online.js feeds it and decides what to do with the answer.
  *
- *   fair.make(guard, home, t, late)    a record for one player. home: where they stand until the round starts at t; late: you came in later
+ *   fair.make(guard, home, t, late, from)   a record for one player. home: where they stand when the countdown begins (from); t: when the round starts; late: you came in later
  *                                      (at t), so the first place heard is where they are
  *   fair.report(rec, now, { t, x, z, pose, at }, jail, freed)
  *                                      one report of theirs: true if they can have got there, false if not (then nothing changes, and the next
@@ -50,8 +50,8 @@
   F.clear = clear; F.walk = walk; F.floor = floor;
 
   // ---- where they are
-  F.make = function (guard, home, t, late) {
-    return { guard: guard, v: (guard ? FAST.g : FAST.t) * EXTRA, home: home, start: late ? 0 : t, x: late ? null : home[0], z: late ? null : home[1], t: t, left: SPARE, pose: 0, at: -1, trail: [], all: [t], work: {}, unheard: late ? 8000 : 0, used: {}, jt: 0, ft: 0, from: null, came: 0, quiet: null, looked: 0, bad: 0, why: '' };
+  F.make = function (guard, home, t, late, from) {
+    return { guard: guard, v: (guard ? FAST.g : FAST.t) * EXTRA, home: home, start: late ? 0 : from || t, x: late ? null : home[0], z: late ? null : home[1], t: late ? t : from || t, t0: late ? 0 : t, left: SPARE, pose: 0, at: -1, trail: [], all: [t], work: {}, unheard: late ? 8000 : 0, used: {}, jt: 0, ft: 0, from: null, came: 0, quiet: null, looked: 0, bad: 0, why: '' };
   };
   function inside(c, x, z, m) { return x > c[0] - m && x < c[2] + m && z > c[1] - m && z < c[3] + m; }
   F.report = function (r, now, p, jail, freed) {
@@ -73,7 +73,7 @@
       else if (!jail && dt > 2.5 && d > room && gap(r.home[0], r.home[1], p.x, p.z) < 2) jump = true;
       else if (d > room) return no('fast');
       else if (!clear(r.x, r.z, p.x, p.z)) { if (now - r.looked < 400) return no('wall'); if (walk(r.x, r.z, p.x, p.z, room * 1.1 + 1.5) === Infinity) { r.looked = now; return no('wall'); } }
-      if (!jump && dt * 1000 <= GAP && d < 1 && r.pose) r.work[r.pose + ':' + r.at] = (r.work[r.pose + ':' + r.at] || 0) + dt * 1000;
+      if (!jump && dt * 1000 <= GAP && d < 1 && r.pose && p.t > r.t0) r.work[r.pose + ':' + r.at] = (r.work[r.pose + ':' + r.at] || 0) + Math.min(dt * 1000, p.t - r.t0);
     }
     if (hush > GAP) r.unheard += hush;
     r.left = jump ? SPARE : room - d; r.x = p.x; r.z = p.z; r.t = p.t; r.pose = p.pose; r.at = p.at; r.trail.push({ t: p.t, x: p.x, z: p.z, j: jump }); while (r.trail[0].t < p.t - KEEP) r.trail.shift(); return true;

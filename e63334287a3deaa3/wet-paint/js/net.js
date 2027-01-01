@@ -27,6 +27,7 @@
  *   net.follow(id), net.push(e, loose)   the log of a round (push takes one entry or a list, and gives their names back;
  *                                 `loose` ones are not put in ks: another entry of yours has to name them)
  *   net.said(uid, key)            is that entry theirs?
+ *   net.adopt(keys)               entries of yours that this page does not remember (it was closed and opened again): named in ks once more
  *   net.had                       the round you were in when this page closed, if you are back in the same room
  *   net.on                        what to call: { people(), gone(uid), moved(uid, player), lists(), round(r), log(key, e), line(up) }
  */
@@ -70,6 +71,22 @@
     var t = 0; list.sort(function (a, b) { return b.won - a.won || a.v.j - b.v.j; }).forEach(function (a) { t = Math.max(Math.min(+a.v.j || 0, N.now()), t + 1); seen[a.id + '/' + a.v.j] = t; }); return t + 1;
   }
   function came(id, j) { var k = id + '/' + j; return seen[k] = seen[k] || Math.min(Math.max(j, N.now() - 10000), N.now()); }
+  // whoever drops out and comes back can stand in two places: here where they were, and behind somebody who came in meanwhile on that one's screen.
+  // Each two go the way those who saw both come in have it, and nobody counts for their own place
+  function agree() {
+    var l = N.here(), ids = l.map(function (p) { return p.uid.slice(0, 8); }), o = l.map(function (p) { return p.o; }), won = {}, next, i;
+    l.forEach(function (a, i) { l.slice(i + 1).forEach(function (b, n) {
+      var sum = 0, votes = 0, third = false, w, first;
+      l.forEach(function (p, k) {
+        if (k > i + 1 + n) return; var v = p.me ? ids : (p.or || '').split(','), x = v.indexOf(ids[i]), y = v.indexOf(ids[i + 1 + n]); if (x < 0 || y < 0 || p === (x < y ? a : b)) return;
+        votes++; w = p === a || p === b || third ? 1 : 1.5; if (w > 1) third = true; sum += x < y ? w : -w;      // (of the others, the one who has been here longest weighs a little more, so there is no tie)
+      });
+      if (!sum) sum = votes && a.uid > b.uid ? -1 : 1; first = sum > 0 ? a : b; won[first.uid] = (won[first.uid] || 0) + 1;      // (each lets the other go first: by name)
+    }); });
+    next = l.slice().sort(function (a, b) { return (won[b.uid] || 0) - (won[a.uid] || 0) || l.indexOf(a) - l.indexOf(b); }); if (next.every(function (p, i) { return p === l[i]; })) return;
+    for (i = 1; i < o.length; i++) o[i] = Math.max(o[i], o[i - 1] + 1);
+    next.forEach(function (p, i) { if (p.me) place = o[i]; else { p.o = o[i]; seen[p.uid + '/' + p.j] = o[i]; } });
+  }
   function text(v, most) { return typeof v === 'string' ? v.slice(0, most) : ''; }
   function add(o, s) { s.split(',').forEach(function (k) { if (k) o[k] = true; }); return o; }
   // ---- what this page has said and which round it is in, for when it is loaded again
@@ -95,11 +112,15 @@
       refs.players.on('child_added', node); refs.players.on('child_changed', node); refs.players.on('child_removed', function (s) { if (s.key === uid) { if (refs) whole(); return; } if (others[s.key]) { delete others[s.key]; call('gone', s.key); call('people'); } });
       refs.round.on('value', function (s) { var v = s.val(); N.round = v && typeof v === 'object' && v.id ? v : null; call('round', N.round); });
       var was = false; up = N.up = true; info = function (s) { var on = !!s.val(); if (on && !up) whole(); if ((was || on) && on !== up) { up = N.up = on; call('line', on); } was = was || on; }; db.ref('.info/connected').on('value', info);
-      clearInterval(beat); beat = setInterval(function () { if (refs && performance.now() - sent > BEAT) N.set({}); var l = N.here().map(function (p) { return p.uid.slice(0, 8); }).join(','); if (refs && l !== mine.or) N.set({ or: l }); call('people'); }, 1000); setTimeout(clock, 1500); call('people');
+      clearInterval(beat); beat = setInterval(function () { if (refs && performance.now() - sent > BEAT) N.set({}); agree(); var l = N.here().map(function (p) { return p.uid.slice(0, 8); }).join(','); if (refs && l !== mine.or) N.set({ or: l }); call('people'); }, 1000); setTimeout(clock, 1500); call('people');
     });
   };
   // your whole entry, at the start and whenever the room has lost it, and its removal should your line drop
-  function whole() { var o = {}, k; for (k in mine) if (mine[k] !== null && mine[k] !== undefined) o[k] = mine[k]; o.ts = Math.round(N.now()); sent = performance.now(); var p = refs.me.set(o).then(heard); refs.me.onDisconnect().remove(); return p; }
+  // (what you believe and what not goes after it, on its own: together they could be more than one message may hold)
+  function whole() {
+    var o = {}, v = {}, k; for (k in mine) if (mine[k] !== null && mine[k] !== undefined) (k === 'ok' || k === 'no' ? v : o)[k] = mine[k]; o.ts = Math.round(N.now()); sent = performance.now();
+    var p = refs.me.set(o).then(heard); refs.me.onDisconnect().remove(); if (Object.keys(v).length) N.set(v); return p;
+  }
   function heard() { var p = performance.now(); if (answered > 0 && p - answered > DEAF) { holes.push([N.now() - p + answered, N.now()]); holes = holes.slice(-20); } answered = p; }
   // was your own line down around t? Then what you did not hear says nothing about anybody else
   N.deaf = function (t) { var d = performance.now() - answered; return (d > DEAF && t > N.now() - d - 1500) || holes.some(function (h) { return t > h[0] - 1500 && t < h[1] + 1500; }); };
@@ -111,8 +132,9 @@
   }
   function hear(id, v) {
     if (!v || typeof v !== 'object' || !+v.j) return; var p = others[id], fresh_ = !p; if (!p) p = others[id] = { uid: id };
-    p.n = N.clean(v.n) || 'Player'; p.sd = v.sd === 'g' ? 'g' : 't'; p.j = +v.j; p.aw = !!v.aw; p.rid = String(v.rid || ''); p.ts = Math.min(+v.ts || 0, N.now() + 5000); p.s = typeof v.s === 'string' ? v.s.slice(0, 80) : ''; p.wr = typeof v.wr === 'string' ? v.wr.slice(0, 20) : ''; p.nw = !!v.nw; p.o = came(id, p.j); p.rd = text(v.rd, 1200); p.dn = !!v.dn; if (fresh_) { p.rd0 = p.rd; p.ks = {}; p.raw = ''; }
-    var l = [text(v.ks, 1000), text(v.ok, 1200), text(v.no, 500)], raw = l.join('/') + '/' + p.rd + p.dn; if (raw !== p.raw) { p.raw = raw; if (Object.keys(p.ks).length > 2000) p.ks = {}; add(p.ks, l[0]); p.ok = add({}, l[1]); p.no = add({}, l[2]); raw = null; }
+    p.n = N.clean(v.n) || 'Player'; p.sd = v.sd === 'g' ? 'g' : 't'; p.j = +v.j; p.aw = !!v.aw; p.or = text(v.or, 80); p.rid = String(v.rid || ''); p.ts = Math.min(+v.ts || 0, N.now() + 5000); p.s = typeof v.s === 'string' ? v.s.slice(0, 80) : ''; p.wr = typeof v.wr === 'string' ? v.wr.slice(0, 20) : ''; p.nw = !!v.nw; p.o = came(id, p.j); p.rd = text(v.rd, 1200); p.dn = !!v.dn; if (fresh_) { p.rd0 = p.rd; p.ks = {}; p.raw = ''; }
+    var l = [text(v.ks, 1000), typeof v.ok === 'string' ? v.ok.slice(0, 1400) : null, typeof v.no === 'string' ? v.no.slice(0, 600) : null], raw = l.map(String).join('/') + '/' + p.rd + p.dn;      // (no ok or no at all: it is still on its way)
+    if (raw !== p.raw) { p.raw = raw; if (Object.keys(p.ks).length > 2000) p.ks = {}; add(p.ks, l[0]); p.ok = l[1] === null ? p.ok || {} : add({}, l[1]); p.no = l[2] === null ? p.no || {} : add({}, l[2]); raw = null; }
     call('moved', id, p); if (fresh_) call('people'); if (raw === null) call('lists');
   }
   N.here = function () {
@@ -130,6 +152,7 @@
     keys = l.map(function (e) { e.u = uid; e.t = e.t || Math.round(N.now()); return name_(e); }); if (!loose) { said = said.concat(keys).slice(-60); N.set({ ks: said.join(',') }); }
     l.forEach(function (e, i) { log.child(keys[i]).set(e).catch(nothing); }); return keys;
   };
+  N.adopt = function (keys) { var l = keys.filter(function (k) { return said.indexOf(k) < 0; }).concat(said).slice(-60); if (l.join() === said.join()) return; said = l; N.set({ ks: said.join(',') }); };
   N.said = function (id, key) { return id === uid ? said.indexOf(key) >= 0 : !!(others[id] && others[id].ks[key]); };
   N.leave = function () {
     clearInterval(beat); if (info && db) try { db.ref('.info/connected').off('value', info); } catch (e) {} info = null;
