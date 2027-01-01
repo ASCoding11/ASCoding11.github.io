@@ -118,6 +118,7 @@
     'rimshot': 'basketball hoops streetball dunk sports 1v1',
     'tread-duel': 'tanks tank shooting bounce top down 1v1',
     'ringout': 'sumo wrestling push shove pushing 1v1',
+    'groundbreaker': 'superhero super hero powers flying fly punch beat em up story campaign city destruction action',
     'glidepuck': 'air hockey hockey puck table sports 1v1',
     'sandspike': 'volleyball beach volley sports 1v1',
     'blitzline': 'american football gridiron quarterback touchdown sports',
@@ -245,7 +246,7 @@
     'forkful': 'sd', 'mainstream': 'sd', 'thereabouts': 'sd', 'yardstick': 'sd',
     'stackfall': 's', 'melon-merge': 's', '2048': 's', 'gridpop': 's', 'smooshery': 's',
     'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o', 'ski': 's', 'surf': 's',
-    'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2',
+    'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2', 'groundbreaker': 's',
     'coil': 'o', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
     'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's', 'crosswind': 's',
     'hype-cycle-exchange': 's', 'boxed': 'sd'

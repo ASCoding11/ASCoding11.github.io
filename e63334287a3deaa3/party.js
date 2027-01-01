@@ -205,6 +205,7 @@
     { k: 's-crosswind', n: 'Crosswind', d: 'crosswind', solo: 1 },
     { k: 's-longhunt', n: 'Long Hunt', d: 'longhunt', solo: 1 },
     { k: 's-ironwing', n: 'WWII: Ironwing', d: 'ironwing', solo: 1 },
+    { k: 's-groundbreaker', n: 'Groundbreaker', d: 'groundbreaker', solo: 1 },
     { k: 's-ironveil', n: 'WWII: Frontline', d: 'ironveil', solo: 1 },
     { k: 's-longspur', n: 'Longspur', d: 'longspur', solo: 1 },
     { k: 's-nearword', n: 'Nearword', d: 'nearword', solo: 1 },
