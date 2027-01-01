@@ -1,0 +1,30 @@
+{
+  "kind": "game",
+  "title": "Full Paddock",
+  "games": [
+    "Full Paddock:paddock"
+  ],
+  "img": "m/thumbs/paddock.jpg",
+  "tags": [
+    "Full Paddock",
+    "Racing"
+  ],
+  "items": [
+    "27 cars, from a town hatchback to a Grand Prix single-seater, and every one drives differently.",
+    "Eight circuits: a banked speedway, a mountain pass, harbour streets, a city under floodlights and more.",
+    "Win 17 career events and championships, and pass your tests to earn three licences.",
+    "Race the ghost of your own best lap in time trials.",
+    "Never raced before? First drive teaches you the basics, and driving help stays on until you switch it off.",
+    "Open it by typing ascoding11.com/full-paddock."
+  ],
+  "es": {
+    "Full Paddock": "Full Paddock",
+    "Racing": "Carreras",
+    "27 cars, from a town hatchback to a Grand Prix single-seater, and every one drives differently.": "27 autos, desde uno pequeño de ciudad hasta un monoplaza de Gran Premio, y cada uno se maneja distinto.",
+    "Eight circuits: a banked speedway, a mountain pass, harbour streets, a city under floodlights and more.": "Ocho circuitos: un óvalo peraltado, un paso de montaña, las calles de un puerto, una ciudad iluminada y más.",
+    "Win 17 career events and championships, and pass your tests to earn three licences.": "Gana 17 eventos y campeonatos en el modo carrera y aprueba tus pruebas para conseguir tres licencias.",
+    "Race the ghost of your own best lap in time trials.": "Corre contra el fantasma de tu mejor vuelta en contrarreloj.",
+    "Never raced before? First drive teaches you the basics, and driving help stays on until you switch it off.": "¿Nunca has corrido? La primera lección te enseña lo básico, y las ayudas siguen encendidas hasta que las apagues.",
+    "Open it by typing ascoding11.com/full-paddock.": "Ábrelo escribiendo ascoding11.com/full-paddock."
+  }
+}

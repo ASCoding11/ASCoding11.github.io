@@ -77,6 +77,8 @@
 /forkful/  /go/forkful  200
 /fourcast  /go/fourcast  200
 /fourcast/  /go/fourcast  200
+/full-paddock  /go/full-paddock  200
+/full-paddock/  /go/full-paddock  200
 /geometry-run  /go/geometry-run  200
 /geometry-run/  /go/geometry-run  200
 /glidepuck  /go/glidepuck  200
@@ -131,6 +133,8 @@
 /overdrop/  /go/overdrop  200
 /overland  /go/overland  200
 /overland/  /go/overland  200
+/paddock  /go/paddock  200
+/paddock/  /go/paddock  200
 /patchwork-tower  /go/patchwork-tower  200
 /patchwork-tower/  /go/patchwork-tower  200
 /pitchside  /go/pitchside  200

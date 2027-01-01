@@ -33,7 +33,7 @@
       item('Career', 'Events and championships for prize money', X('{a} of {b} won', { a: Object.values(save.ev).filter((e) => e.p === 1).length, b: FP.EVENTS.length }), () => Menus.career(), !first),
       item('Licence tests', 'One skill at a time, and the way into bigger events', X('{a} of {b}', { a: Object.values(save.lic).filter(Boolean).length, b: FP.TESTS.length }), () => Menus.licences()),
       item('Quick race', 'Any car, any circuit, up to seven rivals', wins ? X(wins === 1 ? '{n} win' : '{n} wins', { n: wins }) : null, () => setup('race')),
-      item('Race online', 'Up to eight people, in an open race or a room of your own', null, () => Menus.online()),
+      window.PADDOCK_ONLINE && item('Race online', 'Up to eight people, in an open race or a room of your own', null, () => Menus.online()),
       item('Time trial', 'You against the clock, then against your own ghost', null, () => setup('trial')),
       item('Garage', 'Your cars: parts, set-up and paint', String(Object.keys(save.own).length), () => Menus.garage()),
       item('Dealership', 'Every car there is, and what it costs', plain(cr(save.money)), () => cars({ buy: true, back: home }))),

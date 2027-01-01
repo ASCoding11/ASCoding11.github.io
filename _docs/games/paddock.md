@@ -2,10 +2,10 @@
 
 `e63334287a3deaa3/paddock/` · [All notes](../../README.md)
 
-Full Paddock (Back Room; **preview, admin page only**: `window.PADDOCK_PREVIEW` at the top of its `index.html` sends
-anyone without the `paddock:preview` flag, which the admin page's "Full Paddock (preview)" button sets, back to the
-Back Room; localhost always opens it. No card, phone row, typed address, Games page, leaderboard or What's new entry
-until an owner opens it; `new-games-launch.md` has the steps), an original circuit racing game with 27 cars of every
+Full Paddock (Back Room; public since 1 January 2027, with **online play switched off**: `window.PADDOCK_ONLINE` at the
+top of its `index.html` is `false`, which hides Race online, and room links open the game as usual. Turning it on also
+needs the invites: `fp: 'paddock'` in the prefix lists of the root `index.html` and `m/index.html`, `data-invite="fp"`
+on the card's Play button, and its `party.js` entry changed from solo), an original circuit racing game with 27 cars of every
 kind, from a town hatchback to a stock car and a Grand Prix single-seater, on eight circuits (three.js r187 with
 `../autores.js`, `../modelkit.js` and `../scenery.js`; Web Audio; no picture files needed to play). Cars have real
 maker and model names (see Real car names below); every circuit, driver and sponsor is invented. Nothing is for real
@@ -80,7 +80,8 @@ money.
   the first open event you haven't won that one of your cars may enter, else the licence tests, else the car you are
   missing (`nextUp`, `carFor` in `career.js`). Each event shows its circuit's shape and whether a car of yours fits.
   Both are worked out from the save each time and store nothing. The event buttons stay in `EVENTS` order: tests count on it.
-- **Online** (`js/net.js`, `js/online.js`; rooms `rooms/fp-<code>`, open rooms `fp-open-1…5`, up to 8 people,
+- **Online** (switched off for the public: see the top of this page; the tests turn it on with `window.__paddockOnline`;
+  `js/net.js`, `js/online.js`; rooms `rooms/fp-<code>`, open rooms `fp-open-1…5`, up to 8 people,
   through the game relay, prefix `fp`). Everybody drives a standard car. The host (longest in the room) sends the
   settings and the race in `rd`: its grid, and `t0`, the server time of the green light, which every browser runs
   its race clock from. Each browser drives its own car and sends where it is, how fast and how it is turning; the

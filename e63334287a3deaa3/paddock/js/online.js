@@ -100,5 +100,5 @@
     tmr = setInterval(() => { if (Game.g !== g || Mn.cur !== 'res') return clearInterval(tmr); if (!g.rep && draw()) clearInterval(tmr); }, 700);
   }
   Object.assign(Mn, { online, room, netDone: done, netOut: () => { if (Net.refs) out(); } });
-  { const m = /^#(fp-[a-z0-9-]+)$/i.exec(location.hash); if (m) setTimeout(() => online(Net.cleanRoom(m[1])), 120); }
+  { const m = window.PADDOCK_ONLINE && /^#(fp-[a-z0-9-]+)$/i.exec(location.hash); if (m) setTimeout(() => online(Net.cleanRoom(m[1])), 120); }
 })();
