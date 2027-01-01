@@ -60,7 +60,7 @@ export default {
         } return out; });
       for (const g in r) t.check(r[g][1] > 9 && r[g][0] < 1, `${g}: ${r[g][1]} pictures of it, and the hand was up to ${r[g][0].toFixed(1)} cm off the board`);
     },
-    'the page is only for browsers with the preview flag': async t => { t.same(await t.eval(() => [window.SURF_PREVIEW, document.querySelector('meta[name=robots]').content]), [true, 'noindex,nofollow,noarchive'], 'the gate and the robots line'); },
+    'the page is open to everyone': async t => { t.same(await t.eval(() => [window.SURF_PREVIEW, document.querySelector('meta[name=robots]').content]), [false, 'index,follow'], 'the gate and the robots line'); },
   },
   breaks: [
     { name: 'the foam never catches anyone', file: 'js/core.js', find: 'if (S.lost > (reb || S.rebT > 0 ? P.GRACE * 2 : P.GRACE)) return', put: 'if (false) return', test: 'staying behind the foam ends the run, says why, and the best is kept' },
@@ -74,7 +74,7 @@ export default {
     { name: 'a bad part of a save wipes the rest', file: 'js/game.js', find: 'for (const k in S0) save[k] = mend(k, o[k]);', put: 'for (const k in S0) if (o[k] != null && !like(S0[k], o[k])) throw 0; else save[k] = mend(k, o[k]);', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'the surfer in a bad save wears what is not there', file: 'js/game.js', find: 'WEAR[j] && Number.isInteger(o[j]) && WEAR[j][o[j]]', put: 'WEAR[j]', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'the surfer in a bad save wears a word', file: 'js/game.js', find: 'Number.isInteger(o[j]) && ', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
-    { name: 'open to everyone', find: 'window.SURF_PREVIEW = true;', put: 'window.SURF_PREVIEW = false;', test: 'the page is only for browsers with the preview flag' },
+    { name: 'locked as a preview again', find: 'window.SURF_PREVIEW = false;', put: 'window.SURF_PREVIEW = true;', test: 'the page is open to everyone' },
     { name: 'the pause does not stop the sea', file: 'js/game.js', find: "mode = 'pause'; A.hold(true);", put: 'A.hold(true);' },
   ],
 };
