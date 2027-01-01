@@ -83,6 +83,8 @@
 /glidepuck/  /go/glidepuck  200
 /golf-tour  /go/golf-tour  200
 /golf-tour/  /go/golf-tour  200
+/greenroom  /go/greenroom  200
+/greenroom/  /go/greenroom  200
 /gridpop  /go/gridpop  200
 /gridpop/  /go/gridpop  200
 /hail-mary  /go/hail-mary  200
@@ -113,6 +115,8 @@
 /long-hunt/  /go/long-hunt  200
 /longhunt  /go/longhunt  200
 /longhunt/  /go/longhunt  200
+/longspur  /go/longspur  200
+/longspur/  /go/longspur  200
 /lunge-line  /go/lunge-line  200
 /lunge-line/  /go/lunge-line  200
 /mainstream  /go/mainstream  200
@@ -137,6 +141,8 @@
 /pitchside/  /go/pitchside  200
 /poopdle  /go/poopdle  200
 /poopdle/  /go/poopdle  200
+/powder-flip  /go/powder-flip  200
+/powder-flip/  /go/powder-flip  200
 /props-vs-hunters  /go/props-vs-hunters  200
 /props-vs-hunters/  /go/props-vs-hunters  200
 /puffer-party  /go/puffer-party  200
@@ -171,6 +177,8 @@
 /showdown/  /go/showdown  200
 /sketchy  /go/sketchy  200
 /sketchy/  /go/sketchy  200
+/ski  /go/ski  200
+/ski/  /go/ski  200
 /sky-duel  /go/sky-duel  200
 /sky-duel/  /go/sky-duel  200
 /sleight  /go/sleight  200
@@ -201,6 +209,8 @@
 /sudoku/  /go/sudoku  200
 /sumo-duel  /go/sumo-duel  200
 /sumo-duel/  /go/sumo-duel  200
+/surf  /go/surf  200
+/surf/  /go/surf  200
 /swaphop  /go/swaphop  200
 /swaphop/  /go/swaphop  200
 /tank-duel  /go/tank-duel  200
