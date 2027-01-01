@@ -243,7 +243,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   // puzzle tile what it is in plain words (shown under its cover, which carries the name), and 1 if that tile
   // is a game of its own (Deepword, Trivium) and so counts towards the number of games].
   // daily (Daily Puzzles), the last puzzle tile, is the dashboard for every daily puzzle and the streak.
-  var MODES={cars:['Cars','Racing, drifting, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],sports:['Sports','Basketball, soccer, football, volleyball, air hockey and golf, big and mini.'],fighting:['Fighting','Swords, sumo, tanks, platform brawls and team bed battles.'],arcade:['Arcade','Snakes, runners, tower defense and more.'],horror:['Horror','Sneak, hide and make it to morning.']};
+  var MODES={cars:['Cars','Racing, drifting, car soccer, kart battles and stunt time trials.'],shooters:['Shooters','Aim, build and outlast.'],parkour:['Parkour','Obbies, towers, climbs and runs.'],partygames:['Party games','Hide, bluff and shout out answers with friends.'],puzzles:['Puzzles','Every puzzle one tap away, then block and number games.'],sports:['Sports','Basketball, soccer, football, volleyball, air hockey, golf big and mini, skiing and surfing.'],fighting:['Fighting','Swords, sumo, tanks, platform brawls and team bed battles.'],arcade:['Arcade','Snakes, runners, tower defense and more.'],horror:['Horror','Sneak, hide and make it to morning.']};
   var GROUPS=[
     ['Racing and car games',[
       ['slipstream','Slipstream','22-car open-wheel races. Draft, brake late, pass.',1],
@@ -252,7 +252,8 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['flipline','Flip Rider','Neon stunt bike, one button: hold to ride, hold in the air to flip.',1],
       ['rumble-karts','Rumble Karts','Three-minute kart brawls with weapons.',1],
       ['keyed-up','Keyed Up','Type fast, drive fast: race your friends word for word.',0],
-      ['drift','Slide Squad','3D drift racing: ten cars, six places, medals and battles for up to 8.',1]
+      ['drift','Slide Squad','3D drift racing: ten cars, six places, medals and battles for up to 8.',1],
+      ['slickwater','Grand Burglary','An open-world heist game in a full-size Manhattan: 16 jobs, two thieves.',1]
     ],'cars'],
     ['Shoot, build and outlast',[
       ['shell-crackers','Shell Crackers','First-person egg shooter. Crack the most shells before the clock runs out.',1],
@@ -260,7 +261,13 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['drop-zone','Battle Royale','New battle royale for up to 30: jump, glide, loot and build. Last one standing wins.',1],
       ['blockstorm','Blockstorm','Blocky FPS on five sky towers in the rain. Kills unlock better guns; capture the flag too.',1],
       ['sky-duel','Sky Duel','Dogfights in little planes over peaks and canyons: guns, homing missiles and flares.',1],
-      ['longhunt','Long Hunt','Long-range hunting: read the wind, hold your breath and make the shot. 20 hunts in four wild places.',1]
+      ['longhunt','Long Hunt','Long-range hunting: read the wind, hold your breath and make the shot. 20 hunts in four wild places.',1],
+      ['ironveil','WWII: Frontline','A Second World War campaign: eight missions behind the lines, with your squad beside you.',1],
+      ['longspur','Longspur','An open-world Western: ride for the sheriff, bring in a gang, then chase wanted posters for as long as you like.',1],
+      ['stormrig','Stormrig','Build a suit from scrap, smash out of a mine and fly home. Five chapters, then a night patrol.',1],
+      ['blacktie','Agent 00X','Spy action on the Amalfi Coast: sneak, drive and shoot through five missions, or roam the town.',1],
+      ['ironwing','WWII: Ironwing','Fly a carrier fighter over the open sea: dogfights, bombs and deck landings in ten missions.',1],
+      ['hemlock','Starving Trials','Twelve go into the forest with nothing: find food and a weapon, block as well as you swing, and be the last one standing.',1]
     ],'shooters'],
     ['Obbies, climbs and runs',[
       ['updraft','Updraft','Climb six thousand metres of junk, clouds, storm, space and another world. Miss a jump and you fall.',1],
@@ -269,7 +276,9 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['spire','Spire','Race up a random tower. Every landing saves your place, so mind the red.',1],
       ['asteroid-run','Asteroid Run','Run tile tunnels in space. Take a wall and the tunnel turns.',0],
       ['rollaway','Sloped','Plunge a chrome ball down a neon skyway and dodge everything at speed.',0],
-      ['escapade','Escapade','World after world of escape rooms. Find the key, crack the code.',1]
+      ['escapade','Escapade','World after world of escape rooms. Find the key, crack the code.',1],
+      ['swaphop','Swaphop','An obby where every jump swaps which blocks are solid.',1],
+      ['threeline','Threeline','Swing through three cities in a story of five chapters.',1]
     ],'parkour'],
     ['Hide, bluff and shout',[
       ['chromaflage','Chromaflage','Paint yourself to match the room, then hide. Or hunt the painted.',1],
@@ -307,14 +316,18 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
       ['pitchside','Pitchside','Eleven-a-side soccer from the TV camera: pass, cross, power up a shot and beat the keeper.',1],
       ['fastbreak','Fastbreak','Five-on-five, full-court basketball: drive, dish, and let it go in the green.',1],
       ['putterby','Putt Putt','Mini golf for up to 8: 18 holes of loops, pipes, ramps and ponds, plus a new hole every day.',0],
-      ['fairwild','Golf Tour','Full-length golf on five wild courses: tournaments, match play and greens you have to read.',0]
+      ['fairwild','Golf Tour','Full-length golf on five wild courses: tournaments, match play and greens you have to read.',0],
+      ['ski','Powder Flip','Ski down an endless mountain, land spins and flips, and don\'t fall: one life, one score.',0],
+      ['surf','Greenroom','Ride each wave to its end: carves, airs and barrels on five breaks. One wipeout ends the run.',0],
+      ['skate','Curb Club','Skateboarding with real weight: two-minute runs, big combos, four spots and bot battles.',1]
     ],'sports'],
     ['Duels, brawls and battles',[
       ['kerfuffle','Smash Dudes','A platform fighter for up to 4 with powers and Supers: knock everyone off the stage.',1],
       ['lunge-line','Lokop','Pixel sword duels. Win, run, and drop into the pit.',1],
       ['bunkfall','Bed Battles','Team bed defence on sky islands: bridge across, break their beds, don\'t fall.',1],
       ['tread-duel','Tank Duel','A top-down tank duel against a bot or a friend online: bank shots, crates and mines.',1],
-      ['ringout','Sumo Duel','Sumo wrestling: shove, grip and throw, and a 15-bout tournament.',0]
+      ['ringout','Sumo Duel','Sumo wrestling: shove, grip and throw, and a 15-bout tournament.',0],
+      ['groundbreaker','Groundbreaker','A superhero story in five chapters: fly, fight and bring down walls.',1]
     ],'fighting'],
     ['Snakes, runners and more',[
       ['crosswind','Crosswind','A realistic flight simulator: lessons, three aircraft, four airfields and scored landings.',1],

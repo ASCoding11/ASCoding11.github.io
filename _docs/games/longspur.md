@@ -2,13 +2,11 @@
 
 `e63334287a3deaa3/longspur/` · [All notes](../../README.md)
 
-Longspur (**preview, admin page only**: `window.LS_PREVIEW` at the top of its `index.html` gates it on the
-`longspur:preview` flag that the admin page's "Longspur (preview)" card sets; without the flag the page says "Not
-available yet" and loads none of the game's scripts, on localhost too. While it is a preview it has no Back Room
-card, phone row, typed address, sitemap entry, `preview.jpg`, play page, What's new entry, `stats.js` tag or
-account-nudge key; its page is `noindex`). A single-player open-world Western made for an owner's ask for a
-realistic game in that genre: you step off the train in the town of Longspur, are handed a horse, and ride for
-Sheriff Brandt against the Kell gang across the Cinder basin.
+Longspur (Back Room, open to everyone since January 2027): a single-player open-world Western made for an owner's ask
+for a realistic game in that genre: you step off the train in the town of Longspur, are handed a horse, and ride for
+Sheriff Brandt against the Kell gang across the Cinder basin. Its card is in the Shooters section, its own address is
+ascoding11.com/longspur and its public page is `play/longspur/`. The preview gate is still at the top of `index.html`,
+switched off: setting `window.LS_PREVIEW` to true closes the game again to anyone without the `longspur:preview` flag.
 
 **Everything is invented and must stay so**: the town, the basin and its places (Halloran Ranch, Pewter Mine, Hollow
 Rock, Dry Wells, Cinder Bridge, Kettle Trestle, four camps), the people, the gang, the story, the HUD and every
@@ -95,7 +93,7 @@ checks that nothing on the HUD overlaps, and has a scripted player finish all fi
 player's health up, so it shows the jobs can be finished, not that they are fair). In a browser driven by a script
 `window.__ls` is the game, `window.__lsStop` set before load stops the page's own loop so the script can step it
 with `LS.tick(dt)` and `LS.draw(dt)`, and `LS.skipDraw` skips the picture; `?cam=x,y,z,yaw,pitch`, `?hour=14.5` and
-`?only=land,sky` are for screenshots; `tests/map.html` draws the land as a relief map.
+`?only=land,sky` are for screenshots; `tests/map.html` draws the land as a relief map (owners only, behind [tools-gate.js](../site/tools-gate.md)).
 
 **Not checked:** the frame rate on a real graphics card or a school laptop (it starts on High on computers and Low
 on phones and steps down by itself; the people are skinned meshes with pictures now, about six draw calls each and
@@ -211,7 +209,11 @@ eyelids (no flaring nostrils, no moving lips), its forelock is a small tuft lyin
 from beside the horse, and from a hand's width away the eyelids' edges are straight-sided and the lashes are flat
 cards.
 
-**To release it:** set `LS_PREVIEW` to false, then give it everything in the checklist in
-`.claude/skills/new-game/SKILL.md` that a preview goes without (a `preview.jpg` and its WebP copies, a Back Room
-card, the robots tag, canonical link and sitemap entry, a phone row and thumbnail, a `GO` entry in `404.html`,
-`stats.js`, a What's new entry) and take its card off the admin page.
+**Site scripts:** `stats.js` counts plays and has `data-board="off"`: there is no leaderboard, so nothing about a save
+is ever sent anywhere. Longspur has no rule in `miles.js`, so it earns only the miles every game gives for time
+played. `gameshop.js` is the same tag every game with a card has. Its key isn't in `account-nudge.js`, so a save stays
+in the one browser and isn't carried by a Google account: adding it changes how saved progress works and waits for an
+owner's go-ahead.
+
+**Pictures:** `preview.jpg` and its WebP copies, and the phone thumbnail, are screenshots of the game itself, a rider
+on the trail west of town.

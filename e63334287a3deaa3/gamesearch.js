@@ -38,12 +38,14 @@
   var OLD_NAMES = {
     'backrooms-1v1': ['Backrooms 1v1'],          // Backrooms 1v1–4v4
     'beatvault': ['Beatvault', 'Pulsebox'],      // Geometry Run
+    'blacktie': ['Riviera Protocol', 'Black Tie'],       // Agent 00X
     'bunkfall': ['Bunkfall'],                    // Bed Battles
     'coil': ['Coil'],                            // Slither Snake
     'drop-zone': ['Driftfall'],                  // Battle Royale
     'ebbwork': ['Ebbwork'],                      // Flood Crew
     'fairwild': ['Fairwild'],                    // Golf Tour
     'flipline': ['Flipline', 'Chromeline'],      // Flip Rider
+    'hemlock': ['Hemlock', 'Hunger Trials'],     // Starving Trials
     'hush-pools': ['Hush Pools', 'Blackwade'],   // Dark Splash
     'kerfuffle': ['Kerfuffle'],                  // Smash Dudes
     'lanternhold': ['Lanternhold'],              // Tower Defense
@@ -57,10 +59,8 @@
     'tread-duel': ['Tread Duel'],                // Tank Duel
     'windrow': ['Windrow'],                      // Leaf Sweep
     // Admin-only previews, ready for when they get a card:
-    'blacktie': ['Riviera Protocol', 'Black Tie'],          // Agent 00X
     'gearhead': ['Gearhead'],                               // Idle Garage Tycoon
     'heartwood': ['Heartwood'],                             // Idle Woodshop Tycoon
-    'hemlock': ['Hemlock'],                                 // Hunger Trials
     'ironveil': ['Ironveil', 'Midnight Ops'],               // WWII: Frontline
     'ironwing': ['Ironwing'],                               // WWII: Ironwing
     'motherlode': ['Motherlode'],                           // Idle Mine Tycoon
@@ -71,6 +71,7 @@
   // games' names (those go in LIKE), and what the game is first: the first words count a little more. When you add a game,
   // add a line here.
   var KEYWORDS = {
+    'slickwater': 'open world heist crime city driving police chase stealth robbery new york manhattan missions story cars',
     'drift': 'drifting racing cars slide sideways tuning garage driving',
     'slipstream': 'racing formula open wheel grand prix track circuit f1 driving sports',
     'boostball': 'rocket soccer football sports ball driving jump flying',
@@ -82,11 +83,19 @@
     'drop-zone': 'battle royale br last one standing building loot storm fps guns',
     'blockstorm': 'blocky blocks fps guns pixel',
     'longhunt': 'sniper snipe sniping hunting hunt animals deer rifle scope wildlife shooting guns',
+    'blacktie': 'spy spies secret agent stealth sneak shooting guns third person missions car chase helicopter italy open world',
+    'ironwing': 'ww2 wwii world war two second world war planes airplanes plane flying fly flight dogfight fighter pilot carrier navy ships bomb air combat campaign missions',
+    'ironveil': 'ww2 wwii world war two army soldier soldiers shooting guns military normandy campaign missions',
+    'longspur': 'western cowboy cowboys wild west horse horses riding sheriff outlaw outlaws open world gunslinger shooting guns story',
+    'stormrig': 'flying suit fly flight armour armor robot mech machine story campaign adventure action shooter hero storm sea lighthouse',
+    'hemlock': 'survival survive forest woods wilderness battle royale last one standing sword axe spear bow archery fighting bots hide climb',
     'sky-duel': 'planes airplanes jets flying dogfight air missiles 1v1',
     'updraft': 'obby climb climbing tower jump platformer parkour',
     'tumble-trials': 'knockout obstacle course beans party falling',
     'turbo-trail': 'obby speedrun levels timer platformer parkour jump',
     'spire': 'obby tower climb race parkour platformer jump',
+    'swaphop': 'obby blocks swap switch colors colours platformer parkour levels timer jump',
+    'threeline': 'swing swinging grapple rope city rooftops climb wall run parkour story campaign chapters action fight hero free swing',
     'asteroid-run': 'space runner endless tunnel gravity running',
     'rollaway': 'ball rolling downhill endless runner neon',
     'escapade': 'escape room obby keys rooms puzzle',
@@ -115,12 +124,16 @@
     'rimshot': 'basketball hoops streetball dunk sports 1v1',
     'tread-duel': 'tanks tank shooting bounce top down 1v1',
     'ringout': 'sumo wrestling push shove pushing 1v1',
+    'groundbreaker': 'superhero super hero powers flying fly punch beat em up story campaign city destruction action',
     'glidepuck': 'air hockey hockey puck table sports 1v1',
     'sandspike': 'volleyball beach volley sports 1v1',
     'blitzline': 'american football gridiron quarterback touchdown sports',
     'pitchside': 'soccer football futbol sports goals',
     'fastbreak': 'basketball hoops 3v3 sports',
     'fairwild': 'golf golfing sports clubs courses',
+    'ski': 'skiing snow mountain downhill tricks flips spins jumps winter sports freestyle',
+    'surf': 'surfing waves ocean sea beach barrel tricks spins water sports',
+    'skate': 'skateboarding skateboard skater skatepark tricks combo kickflip sports',
     'hush-pools': 'horror scary creepy pools liminal stealth quiet',
     'crosswind': 'flight simulator plane airplane aeroplane pilot flying airliner cockpit landing airport',
     'stringwatch': 'horror scary creepy puppets night survive',
@@ -176,7 +189,12 @@
     'blockstorm': ['call of duty', 'cod', 'valorant', 'overwatch', 'krunker', 'counter strike', 'csgo', 'pixel gun'],
     'sky-duel': ['ace combat', 'war thunder'],
     'longhunt': ['thehunter', 'deer hunter', 'big buck hunter'],
+    'blacktie': ['hitman', 'uncharted'],
+    'ironwing': ['war thunder', 'ace combat'],
+    'ironveil': ['call of duty', 'medal of honor', 'battlefield'],
+    'stormrig': ['anthem', 'titanfall', 'armored core'],
     'slipstream': ['forza', 'gran turismo', 'need for speed'],
+    'slickwater': ['gta', 'grand theft auto', 'payday'],
     'rumble-karts': ['mario kart', 'smash karts'],
     'kartwheel': ['mario kart'],
     'boostball': ['rocket league'],
@@ -185,6 +203,7 @@
     'updraft': ['only up', 'getting over it', 'roblox'],
     'spire': ['roblox', 'tower of hell'],
     'turbo-trail': ['roblox'],
+    'swaphop': ['roblox'],
     'tumble-trials': ['fall guys', 'stumble guys'],
     'asteroid-run': ['run 3', 'subway surfers', 'temple run'],
     'rollaway': ['slope game', 'going balls'],
@@ -229,15 +248,15 @@
   // one computer, c co-op, d a daily puzzle. For the All tab's buttons and for searches like "2 player" or "co-op".
   // A game with no line here goes by its card's chips.
   var HOW = {
-    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os',
-    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's',
-    'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os',
+    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os', 'slickwater': 's',
+    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's', 'ironwing': 's', 'ironveil': 's', 'longspur': 's', 'stormrig': 's', 'hemlock': 's',
+    'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's', 'threeline': 's',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',
     'forkful': 'sd', 'mainstream': 'sd', 'thereabouts': 'sd', 'yardstick': 'sd',
     'stackfall': 's', 'melon-merge': 's', '2048': 's', 'gridpop': 's', 'smooshery': 's',
-    'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o',
-    'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2',
+    'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o', 'ski': 's', 'surf': 's', 'skate': 's',
+    'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2', 'groundbreaker': 's',
     'coil': 'o', 'turf': 'os', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
     'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's', 'crosswind': 's',
     'hype-cycle-exchange': 's', 'boxed': 'sd'
@@ -266,7 +285,7 @@
       'How do you want to play?': '¿Cómo quieres jugar?', 'Every game': 'Todos', 'Online with friends': 'En línea con amigos', 'Solo': 'Solo',
       'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios',
       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
-      'Basketball, soccer, football, volleyball, air hockey and golf, big and mini.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire y golf, grande y mini.',
+      'Basketball, soccer, football, volleyball, air hockey, golf big and mini, skiing, surfing and skateboarding.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire, golf grande y mini, esquí, surf y skate.',
       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
       'Quick games with a joystick feel: a snake arena, a land grab, two one-button runners, tower defense, a garden to sweep and a flood to clear.':
         'Juegos rápidos con sensación de joystick: una arena de serpientes, una pelea por la tierra, dos juegos de correr con un botón, defensa de torres, un jardín que barrer y una inundación que despejar.',

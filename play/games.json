@@ -62,6 +62,94 @@
   ]
  },
  {
+  "slug": "longspur",
+  "folder": "longspur",
+  "name": "Longspur",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free cowboy game in your browser",
+  "tag": "An open-world Western: ride for the sheriff, bring in a gang and roam the country on horseback.",
+  "about": "Longspur is a single-player open-world Western. You start on foot in a small railroad town, and Sheriff Ada Brandt has work for you: fetch a horse, run rustlers off a ranch, guard a pay coach, clear a hideout and face the gang behind it all. Around the town is a 4 km square of red mesas, prairie, river and pine hills, with a railroad, camps, other riders and wildlife, and a day that turns to night every half hour. When the five jobs are done, the wanted posters keep coming.",
+  "how": [
+   "Find Sheriff Brandt in town and take a job. A mark on the map and the compass shows where to go.",
+   "Ride there. Your horse has its own stamina, so save the gallop for when you need it, and whistle if it has wandered off.",
+   "Get behind cover, aim over the shoulder and steady your hand: time slows while the meter lasts.",
+   "Spend your pay in town on rounds, tonics and a repeater, then ride out again. After the fifth job the sheriff hands out wanted posters for as long as you like."
+  ],
+  "controls": "W A S D to walk or steer, mouse to look, Shift to run or gallop, E to mount, talk and open, right click to aim, left click to fire, Q to steady your hand, H to whistle and M for the map. Touch controls appear on phones.",
+  "tips": [
+   "Buy a tonic or two before a big fight. Going down costs a tenth of your cash and three hours at the doctor's.",
+   "Click the map to set your own mark, then follow it on the compass.",
+   "Hunt on the way to a job: shops in town buy meat and pelts."
+  ]
+ },
+ {
+  "slug": "stormrig",
+  "folder": "stormrig",
+  "name": "Stormrig",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free flying suit story game in your browser",
+  "tag": "Build a suit from scrap, smash out of a mine and take to the sky: a story in five chapters.",
+  "about": "Stormrig is a single-player action game with a story in five chapters. You are Kit, a lifeboat mechanic held in a mine under the sea and made to mend a machine that stirs up storms. Behind the guards' backs you build a walking boiler out of scrap, and break out in it. Home is a lighthouse, where you build a second suit, one that flies, and then you go and find out who has been luring ships onto the rocks. Your place is saved as you go, and after the third chapter there is a night patrol to fly as well.",
+  "how": [
+   "Start on foot: keep low, stay behind things and get past the guards without being seen.",
+   "Climb into the Kettle, a tonne and a half of boiler plate, and punch your way out.",
+   "Learn to hover and to fly in the second suit, then follow the marker to your next job.",
+   "Finish a chapter to open the next. Patrol opens after the third: five calls in one night, against the clock."
+  ],
+  "controls": "Mouse to look, W A S D to move, left click to blast, right click for a heavy blast. In the flying suit, Shift to fly, Space to rise and C to come down, Q for little rockets, F for the lamp beam, V to dive and R to catch lightning. E picks things up and works them, Esc pauses. The keys can be changed. A controller works too, and on-screen touch controls appear on phones.",
+  "tips": [
+   "Throw a bolt and the guards go to look at the noise. Then go the other way.",
+   "Space skips a scene, and a slide tells you what happened in it.",
+   "If a fight is too hard, pick Easy in Settings. Going down is never the end: you get up and go on."
+  ]
+ },
+ {
+  "slug": "agent-00x",
+  "folder": "blacktie",
+  "name": "Agent 00X",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free 3D spy action game in your browser",
+  "tag": "A spy action game on the Amalfi Coast: five story missions, then the whole town to roam.",
+  "about": "Agent 00X is a single-player, third-person spy game set in a hand-built town on the Amalfi Coast. You work for the Lantern Bureau against the Halcyon Group, a crime company with guards all over town. Five missions take you from a villa at dusk to a fight in the square, a chase on the coast road, a courier to follow through the market and an informant to bring out alive. After that there is free roam, five jobs with medals and a new assignment every day.",
+  "how": [
+   "Pick a mission and follow the marker. The map shows the guards in sight, and where you last saw the others.",
+   "Sneak up behind a guard and use the takedown, or get behind a wall and fight from cover.",
+   "Each mission saves at checkpoints, so after a fall you go on from the last one.",
+   "Finish the extra goals on a second try, or earn medals in the five jobs."
+  ],
+  "controls": "W A S D to move, mouse to look, right click to aim, left click to fire, C to sneak, Q for cover, Space to jump or climb, E to use or get in a car, R to reload, G to throw. A controller works, and touch controls appear on phones.",
+  "tips": [
+   "Guards are much slower to notice you when you sneak and stay out of the lamplight.",
+   "In the square, take cover before you shoot. Between waves, a blue mark on the map is a fresh vest.",
+   "If a mission is too hard, pick Easy in Settings."
+  ]
+ },
+ {
+  "slug": "starving-trials",
+  "folder": "hemlock",
+  "name": "Starving Trials",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free survival game in your browser",
+  "tag": "A forest survival game: start with nothing, find food and a weapon, and outlast eleven bots.",
+  "about": "Starving Trials is a single-player survival game set in one big forest. Twelve contenders begin on a ring of stones with empty hands, and eleven of them are bots. You look for a knife, sword, axe, spear or bow, live on what grows wild, climb trees, hide in bushes and sleep when you dare, while day turns to night and the fog closes in. Storms, steam vents, wildfire, wolves, a stampede and a flash flood keep everyone moving. The last one standing wins.",
+  "how": [
+   "Pick Easy, Normal or Hard, choose how you look and press Play against bots.",
+   "Decide early: run in for the weapons by the stones, or slip into the trees and search there.",
+   "Eat and rest when it is quiet. Some wild food is poisonous, and it is different food every match, so check the logbook first.",
+   "Block when a swing comes in, strike when it is spent, and stay ahead of the fog until nobody else is left."
+  ],
+  "controls": "W A S D to walk, tap W twice and hold to sprint, mouse to look, click to swing, hold Shift to block or aim the bow, E to pick up or climb a tree, and R to eat. Touch controls appear on phones.",
+  "tips": [
+   "Raise your guard just as a swing comes in and you parry it.",
+   "Hounds can't climb. A tree is a good place to wait.",
+   "The first supply crate lands within the first minute and has the backpack in it."
+  ]
+ },
+ {
   "slug": "driftfall",
   "folder": "drop-zone",
   "name": "Battle Royale",
@@ -304,6 +392,49 @@
   ]
  },
  {
+  "slug": "swaphop",
+  "folder": "swaphop",
+  "name": "Swaphop",
+  "cat": "Obby",
+  "players": "1",
+  "search": "free block-swap obby game",
+  "tag": "A short obby where every jump swaps which blocks are solid.",
+  "about": "Swaphop is a short 3D obby with one rule that changes everything: orange and blue blocks are never solid at the same time, and every jump you make swaps them. Six stages run straight into each other, from an easy warm up to sliding blocks and a last climb. A clean run takes about 45 seconds, and the clock keeps your best time.",
+  "how": [
+   "Jump from block to block to reach the finish. Each jump swaps which colour holds you up.",
+   "Look at the block after next, and work out which colour will be solid when you land.",
+   "Green pads save your place. Red blocks send you back to the last green pad."
+  ],
+  "controls": "WASD to run, Space to jump, mouse to look around, and R to go back to the last green pad. Touch controls appear on phones.",
+  "tips": [
+   "A green pad always starts you with orange solid, so you can count the jumps from there.",
+   "On a green pad or a plain block, an extra jump on the spot swaps the colours. Don't try it on an orange or blue one: it drops you.",
+   "Blocks that aren't solid turn see-through, and the sign at the bottom says which colour is on."
+  ]
+ },
+ {
+  "slug": "threeline",
+  "folder": "threeline",
+  "name": "Threeline",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free swinging action game",
+  "tag": "Swing through three versions of one city in a story of five chapters.",
+  "about": "Threeline is a third-person action story in five chapters, about an hour in all. Marlow mends trams in a city of brick, Dez rides a courier bike through rain and neon, and Pip goes to school among glass towers. They have never met, but each can throw a line: a living cord that holds to walls and beams. When somebody starts sewing their three cities together, they have to learn to trust each other fast.",
+  "how": [
+   "Hold Shift in the air to throw a line to the nearest wall and swing. Jump to let go with a kick.",
+   "Keep Shift held on the ground to run, and run straight up a wall when you reach one.",
+   "In a fight, strike, pull people in with a line, and dodge when the line trembles.",
+   "Play the five chapters in order, or pick Free swing to take any of the three to any of the cities."
+  ],
+  "controls": "WASD to move, mouse to look, Shift to run and swing, Space to jump or let go, C to dive, Q to zip, click to strike, E or right click to pull, X to dodge, R for a hero's own move, 1, 2 and 3 to change hero, Esc to pause. Controllers and touch screens work too.",
+  "tips": [
+   "Let go near the top of a swing, not the bottom: you keep your speed and gain height.",
+   "A line only holds to something real. Over open ground or water, steer for a building first.",
+   "A dive turns height into speed: drop first, then throw the line."
+  ]
+ },
+ {
   "slug": "escapade",
   "folder": "escapade",
   "name": "Escapade",
@@ -425,6 +556,28 @@
   ]
  },
  {
+  "slug": "curb-club",
+  "folder": "skate",
+  "name": "Curb Club",
+  "cat": "Sports",
+  "players": "1, against the computer",
+  "tag": "Lifelike skateboarding: two-minute runs and very long combos.",
+  "about": "Curb Club is an original skateboarding game with a lifelike look: real pushes, pops, grinds and falls. You get two minutes in one of four spots: a school yard after the last bell, a downtown plaza with a drained fountain, a warehouse full of plywood, and a park with two bowls above the bay. Flips, grabs, grinds and lip tricks all join into one combo if you link them with manuals and reverts, and every trick raises the multiplier. Fall, and the whole combo is gone. Each spot has ten goals, and goals open new spots, skaters, boards and outfits.",
+  "how": [
+   "Hold the ollie button to crouch and let go to jump. A longer hold is a higher jump.",
+   "Flip or grab in the air, and hold grind near a rail or ledge to snap onto it.",
+   "Hold manual as you land to keep the combo alive, then do another trick.",
+   "Put the board down flat to bank the points before you lose your balance."
+  ],
+  "controls": "WASD or arrow keys to steer, Space to ollie, J flip, K grab, L grind, I manual, O signature trick. All of them can be changed. Gamepads and touch work too.",
+  "tips": [
+   "Repeating a trick is worth less each time, so use the direction keys to vary it.",
+   "On a ramp, let go of the ollie right at the top for the most height, and hold manual as you come down to revert.",
+   "Short on balance? Bank early: a small combo you keep beats a big one you drop.",
+   "Turn on Help balancing in Settings while you learn."
+  ]
+ },
+ {
   "slug": "blitzline",
   "folder": "blitzline",
   "name": "Blitzline",
@@ -527,6 +680,29 @@
    "A brace stops a shove, but not a grip.",
    "A throw works best on someone who is pushing hard.",
    "Keep yourself near the middle; the edge is where bouts are lost."
+  ]
+ },
+ {
+  "slug": "greenroom",
+  "folder": "surf",
+  "name": "Greenroom",
+  "cat": "Sports",
+  "players": "One player",
+  "search": "free online surfing game",
+  "tag": "Read the wave, stand up and ride it: carves, airs and barrels on five breaks.",
+  "about": "Greenroom is a surfing game about reading a wave. You paddle in, stand up when the light says so and ride the wave until it runs out, then paddle for the next one. The wave keeps changing as you go: a clean wall to carve, a steep bowl, a hollow barrel, a ramp to fly from, and slow or fast stretches in between. A strip along the top of the screen shows each change at least two seconds before it reaches you. Harder moves are worth more, a new clean move raises your multiplier, and one wipeout ends the run.",
+  "how": [
+   "Press Up to paddle as the wave lifts you, then press Space when the light turns on to stand up.",
+   "Steer up the face and back down to keep your speed, and turn back toward the breaking part with a cutback when you get too far ahead.",
+   "For an air, hold Space while you climb and let go at the top. Spin or flip in the air, and hold Space to grab the board.",
+   "When the barrel comes, press Down to slow until the wave closes over you, then speed up to come out of it."
+  ],
+  "controls": "Left and Right arrows or A and D turn, and spin in the air. Up or W paddles, goes faster and frontflips. Down or S slows down and backflips. Space or Shift stands up, loads an air and grabs the board. Keys can be changed.",
+  "tips": [
+   "Mix your moves: the same one again and again scores next to nothing.",
+   "Land with the board pointing the way you're going. Half a spin too many is what ends most runs.",
+   "Goals unlock surfers, suits and boards, so look at the list before you paddle out.",
+   "Today's swell is the same set of waves for everyone until midnight. Your best is kept on this computer, and there is no shared ranking."
   ]
  },
  {
@@ -772,6 +948,28 @@
   ]
  },
  {
+  "slug": "powder-flip",
+  "folder": "ski",
+  "name": "Powder Flip",
+  "cat": "Sports",
+  "players": "One player, with a shared daily ranking",
+  "tag": "Ski down an endless mountain, land spins and flips, and don't fall.",
+  "about": "Powder Flip is a freestyle ski game with one life and one score. You carve down a mountain that never ends, tuck to build speed, jump at the lip and turn the time in the air into spins, flips, corks and grabs. The harder the trick, the more it pays, and linking tricks builds a multiplier. Fall once and the run is over. On the way down the day goes by, from sunrise on the ridge to the northern lights.",
+  "how": [
+   "Carve left and right to follow the slope and line up a jump.",
+   "Hold the button to tuck and go faster, and let go right at the lip to jump higher.",
+   "In the air, sideways spins, up is a frontflip and down is a backflip. Hold a corner for a cork, and hold the button to grab your skis.",
+   "Let go before you land. The ring on the snow turns whole and teal when you're lined up."
+  ],
+  "controls": "Arrow keys or WASD to steer and spin, Space or Shift to tuck, jump and grab, R to start again. On a phone, slide your left thumb and hold the button on the right.",
+  "tips": [
+   "The same trick twice in a row pays less, so mix spins, flips and grabs.",
+   "Land something small between big jumps to keep the multiplier alive.",
+   "A wobbly landing still counts, but it scores less. Straighten out a moment earlier.",
+   "The daily mountain is the same all day, so learn where its big jumps are."
+  ]
+ },
+ {
   "slug": "asteroid-run",
   "folder": "asteroid-run",
   "name": "Asteroid Run",
@@ -852,6 +1050,28 @@
   ]
  },
  {
+  "slug": "groundbreaker",
+  "folder": "groundbreaker",
+  "name": "Groundbreaker",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free superhero flying game",
+  "tag": "Fly, hit hard and bring down walls in a city that breaks piece by piece.",
+  "about": "Groundbreaker is a third-person superhero story in five chapters. Rafa Castellan is 19 and late for everything, until his grandmother's strength turns up on a bus. He learns to fly by crashing, fights his way across a city whose buildings break where they are hit, and finds out what its best-loved hero has been paying to keep it safe.",
+  "how": [
+   "Hold to fly where you look. Push for more speed, and brake before the wall, not after.",
+   "Punch to go to whoever you look at; the third one throws them. Hold and let go for a haymaker.",
+   "Pick up a car, or somebody dazed, and throw it.",
+   "Knocked down? Hold on to get back up, a little stronger each time."
+  ],
+  "controls": "WASD to move, mouse to look, Space to jump (hold for a leap), Shift to fly, C to drop or slam, click to punch, right click to pick up and throw, Q to clap, V to dodge, E to help somebody or get up. Controllers and touch screens work too.",
+  "tips": [
+   "Punch just as their blow comes, fist to fist, to stop it.",
+   "A clap knocks back a whole crowd and blows out fire.",
+   "A slam from high up hits much harder than one from a rooftop."
+  ]
+ },
+ {
   "slug": "keyed-up",
   "folder": "keyed-up",
   "name": "Keyed Up",
@@ -896,6 +1116,27 @@
   ]
  },
  {
+  "slug": "grand-burglary",
+  "folder": "slickwater",
+  "name": "Grand Burglary",
+  "cat": "Racing",
+  "players": "1",
+  "search": "free open-world heist game",
+  "tag": "An open-world heist game with 16 jobs in a full-size Manhattan.",
+  "about": "Grand Burglary is a single-player crime caper that runs in your browser. Mara picks locks, Jonah drives, and you switch between them to pull off 16 story jobs, four of them big heists. The city is Manhattan at full size, from the Battery to 110th Street, with nearly 59,000 buildings where they stand in real life and about 200 rooms to walk into. Between jobs you can race, take on bounties and favors, or go for a drive with the radio on. There are guns and police chases, but blood is off unless you turn it on, and passers-by are never killed.",
+  "how": [
+   "Follow the marker on the small map to your next job, on foot or in a car.",
+   "Switch between Mara and Jonah when a job needs a lock picked or a fast getaway.",
+   "If the police chase you, get out of their sight and stay there until they give up."
+  ],
+  "controls": "WASD to move and drive, the mouse to look and aim, F to get in or out of a car. The full list is under Controls in the menu. A controller works too, and touch controls appear on phones.",
+  "tips": [
+   "Look around before you go in. Most places have a quieter way than the front door.",
+   "Sneak up behind a guard who hasn't seen you to get past without a fight.",
+   "It is a big game. A laptop or desktop on a good connection gives the smoothest drive."
+  ]
+ },
+ {
   "slug": "crosswind",
   "folder": "crosswind",
   "name": "Crosswind",
@@ -934,6 +1175,50 @@
    "Try a thing with itself. Two of the same can make something bigger.",
    "Pairs you have already tried fade while you hold a thing, so go for the bright ones.",
    "When you find something new, try it with the four things you started with first."
+  ]
+ },
+ {
+  "slug": "wwii-frontline",
+  "folder": "ironveil",
+  "name": "WWII: Frontline",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 shooter campaign in your browser",
+  "tag": "A Second World War campaign: eight missions behind the lines with your squad beside you.",
+  "about": "WWII: Frontline is a single-player first-person shooter set in 1944. You are Sergeant Rowan, whose glider came down in the wrong field in Normandy. Over eight missions you spike guns, save a bridge, wreck a rail yard and hold a village against tanks, ending six months later in the snow of the Ardennes. Your squad fights beside you, and the radio tells you where to go next. Every mission has checkpoints along the way and a grade at the end.",
+  "how": [
+   "Pick a mission and follow the marker to your first target. The map shows where everything is.",
+   "Go in quietly and use the rifle butt from behind, or go in loud with your squad.",
+   "Hold E at a target to plant a charge, then get clear.",
+   "Finish a mission to unlock the next one."
+  ],
+  "controls": "Mouse to look, left click to fire, right click to aim, W A S D to move, C to crouch, R to reload, F for the rifle butt, G for a grenade, hold E to plant a charge, M for the map. On-screen touch controls appear on phones.",
+  "tips": [
+   "Stay low and out of the light: guards take longer to see you.",
+   "For the top grade, be quick, make your shots count and don't restart.",
+   "If a mission is too hard, pick Recruit in Settings: they miss more and hits hurt less."
+  ]
+ },
+ {
+  "slug": "wwii-ironwing",
+  "folder": "ironwing",
+  "name": "WWII: Ironwing",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 plane game in your browser",
+  "tag": "Fly a carrier fighter through ten missions of dogfights, bombing runs and deck landings.",
+  "about": "WWII: Ironwing is a single-player air combat game set in a made-up corner of the Second World War. You fly off the carrier Resolute over the Kalder Sea. Across ten missions you defend an island airfield, escort bombers, hunt tankers by moonlight and finish in a jet, going after the enemy carrier before the light goes. The first mission teaches you to fly, drop a bomb and land on the ship. Every nation, badge, ship and pilot in it is invented, there is no blood, and the crews are never shown.",
+  "how": [
+   "Start with Flight School: launch from the ship, fly through the rings, hit the drones and land again.",
+   "Point the mouse where you want to go. The aircraft follows the circle.",
+   "Follow the gold diamond to your objective, then fly home and land. Hold L and the aircraft lands by itself.",
+   "Finish a mission to open the next one, and go back for the medals you missed."
+  ],
+  "controls": "Mouse to aim, left click or Space for guns, right click or B to drop a bomb, R for a rocket, W and S for the throttle, A and D to roll, G for the landing gear, hold L to auto-land, hold C to look around, P to pause. An on-screen stick, throttle and buttons appear on phones.",
+  "tips": [
+   "Drop bombs low and level: a ring on the water shows where each one will land.",
+   "Aim a little ahead of a turning aircraft, and open fire when you are close.",
+   "If a mission is too hard, pick Recruit. You can change the difficulty before every mission."
   ]
  }
 ]

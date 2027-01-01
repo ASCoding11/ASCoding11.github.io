@@ -10,9 +10,8 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 - That session had a real browser (Chromium with software drawing, no graphics card). It played the missions, ran the checks below and
   mended what they showed. Pull request 1191 lists the changes.
 
-- **On a phone, before it is on the site:** Cloudflare puts every push of the branch at `https://claude-ecstatic-allen-1pgd6h.ascoding11-github-io.pages.dev`. Open the admin page at that address (not on
-  ascoding11.com: the preview flag and the save belong to one address), unlock it and press Grand Burglary (preview). Loaded from there on 25 December into the first mission without an error. Its scripts come as
-  6.9 MB there (Cloudflare packs less tightly than `gzip -9`, 5.9), half of them the landmarks.
+- **A branch on a real device, before it is merged:** Cloudflare puts every push of a branch at `https://<branch-name-with-dashes>.ascoding11-github-io.pages.dev`; open `/e63334287a3deaa3/slickwater/` there. The save belongs to one
+  address, so it starts empty. Its scripts come as 6.9 MB there (Cloudflare packs less tightly than `gzip -9`, 5.9), half of them the landmarks.
 
 - `main` was last merged in on 28 December, 01:00 (UTC). Phones: an owner has put every phone test off until later (all games together), so only computer sizes are tested now. The phone code and its tests stay.
 
@@ -107,7 +106,7 @@ city, versions to raise, traps) and `slickwater.md` (the game, its owners' rules
 
 - Pull request 980 has an owner's yes for `main` since 30 December. The question of the older outside art (77 people models,
   surface pictures, sounds, synthetic voices; see the handoff) is still open for an owner.
-- The game stays in the admin-only preview, with noindex. Payments stay off. Firebase rules and config are not touched.
+- The game is open to everyone since 1 January 2027. Payments stay off. Firebase rules and config are not touched.
 - Saved games lose nothing: keep the save format. Everything new is built in code, no outside models or pictures.
 - Nothing from Google Maps, Street View or 3D buildings. Invented brand names. The 9/11 Memorial stays quiet. New text needs Spanish.
 - Never skip the commit hook, never force-push. Other games in the repository belong to other sessions.

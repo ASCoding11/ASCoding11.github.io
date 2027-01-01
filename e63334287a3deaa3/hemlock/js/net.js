@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: online play, up to 12 in a room.
+ * Starving Trials: online play, up to 12 in a room.
  *
  * Same shape as the site's other online games: a room is rooms/hk-<code> in the shared Firebase Realtime Database and
  * every player writes ONLY their own node, rooms/hk-<code>/players/<uid> (the shared database rules allow just that,
@@ -174,7 +174,8 @@
   // One room at a time: a newer Join waits until the one before it has let go of the line, and only the newest goes through. unjoin: whoever starts a match
   // alone while a room is still being joined does not want the room any more
   let asks = 0, before = Promise.resolve(); Net.unjoin = () => { asks++; };
-  Net.join = function (name, code) { const mine = ++asks, p = before.then(() => { if (mine === asks) return join(name, code, mine); }); before = p.catch(() => { if (mine !== asks) Net.room = null; }); return p; };
+  Net.join = function (name, code) { if (!window.HK_ONLINE) return Promise.reject(new Error('Playing with friends isn\'t open yet. Bots are.'));      // (off: see index.html)
+    const mine = ++asks, p = before.then(() => { if (mine === asks) return join(name, code, mine); }); before = p.catch(() => { if (mine !== asks) Net.room = null; }); return p; };
   async function join(name, code, mine) {
     A = HK.params.get('net') === 'local' ? LOCAL : FB;
     await A.init(); if (mine !== asks) return;

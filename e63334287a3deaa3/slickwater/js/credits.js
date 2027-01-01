@@ -42,6 +42,7 @@
       ['Faces', 'Synthetic Identity Faces, willalexm (changed)', BY4, 'https://huggingface.co/datasets/willalexm/synthetic-identity-faces'],
       ['Bodies, clothes and movement', 'Microsoft Rocketbox, \u00A9 2020 Microsoft Corporation', MIT, 'https://github.com/microsoft/Microsoft-Rocketbox'],
       ['Heads and expressions', 'MakeHuman, Mika Suominen', CC0, 'http://www.makehumancommunity.org/'],
+      ['Movement', 'The 100STYLE Dataset, Ian Mason (changed)', BY4, 'https://ianxmason.github.io/100style/'],
       ['Movement', 'CMU Graphics Lab Motion Capture Database. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.', FREE, 'https://mocap.cs.cmu.edu/']]],
     ['Surfaces and lettering', '', [
       ['Brick, stone, wood, bark, small things', 'Poly Haven', CC0, 'https://polyhaven.com/'],

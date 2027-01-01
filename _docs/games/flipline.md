@@ -204,11 +204,15 @@ ghost, and the first finish on the new course replaces them, saving `gv: 3`. Tha
 (one-button) and `gv: 2` (arrow keys on Flipline's courses); since 1.54 it is `gv: 4` (one button again), so `gv: 3`
 arrow-key ghosts are replaced the same way.
 
-**The garage shop is closed for now** (`SHOP_OPEN = false` next to `SAVE_KEY`, the owner's call): nothing can be
-bought, and `garList()` leaves out everything for sale, so the garage shows only what is owned and what is won by
+**Vehicles and places are slow to earn on purpose** (owner decision, January 2027: playing shouldn't buy looks quickly):
+1,500 to 13,000 coins each, ten times the old prices, against about 45 to 50 coins a minute of riding. What play pays is
+unchanged, and a save keeps its coins and everything it owns.
+
+**The garage shop is open** since January 1, 2027 (`SHOP_OPEN = true` next to `SAVE_KEY`): vehicles, riders and
+places can be bought with coins from play. Set to `false`, nothing can be bought, and `garList()` leaves out everything for sale, so the garage shows only what is owned and what is won by
 playing (the Places tab and its line hide while the free place is the only one; the click handler refuses too), what a
 save already owns stays owned and can be chosen, the three secret vehicles still unlock by playing, and coins still
-add up and are never changed; set it to `true` to open buying again. Vehicles (12 bought with coins, 3 secret),
+add up and are never changed. Vehicles (12 bought with coins, 3 secret),
 riders (8) and places (6) are looks only; their ids are unchanged, and some display names changed (Volt Hopper, Neon
 Tuk, Static Ball; places Circuit City, Cryo Grid, Harbour Lights, Bio Dome, Night Market, Ultraviolet Yard).
 

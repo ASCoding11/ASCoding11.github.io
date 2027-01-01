@@ -1,8 +1,8 @@
-// Hunger Trials: new items for later, not on sale yet. Drawn by hemlock/locker.js.
+// Starving Trials: new items for later, not on sale yet. Drawn by hemlock/locker.js.
 // The second row of each slot, from 61, was earned by playing until 24 December 2026; now every look comes only out of the drops.
 // Priced like Fortnite; the price rows are in V-Bucks (Fortnite).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'hemlock', name: "Hunger Trials", prefix: 'hl', like: 'Fortnite', bench: 'vbucks',
+  game: 'hemlock', name: "Starving Trials", prefix: 'hl', like: 'Fortnite', bench: 'vbucks',
   prices: {
     outfit: [800, 800, 1200, 1500, 2000],
     pack: [200, 200, 300, 400, 400],

@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: how hard is it, really? Whole solo matches played by a clumsy, slow, human-like player, through the game's own
+ * Starving Trials: how hard is it, really? Whole solo matches played by a clumsy, slow, human-like player, through the game's own
  * controls (the keys, the mouse and where the camera looks), much faster than real time and without drawing.
  *   node e63334287a3deaa3/hemlock/tests/play-measure.js duel   [easy,normal,hard] [how many]
  *   node e63334287a3deaa3/hemlock/tests/play-measure.js stand  [easy,normal,hard] [how many]     (the same duel, but the player does nothing at all)

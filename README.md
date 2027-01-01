@@ -78,8 +78,11 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Glidepuck](_docs/games/glidepuck.md) `e63334287a3deaa3/glidepuck/`: air hockey seen from above, for one player against a bot, two players online or two players on one computer or one touch screen
 - [Sandspike](_docs/games/sandspike.md) `e63334287a3deaa3/sandspike/`: beach volleyball in side view, two a side or one-on-one, for one player with a bot partner against bots, two players on one computer
 - [Long Hunt](_docs/games/longhunt.md) `e63334287a3deaa3/longhunt/`: a single-player long-range hunting game
+- [Stormrig](_docs/games/stormrig.md) `e63334287a3deaa3/stormrig/`: a single-player third-person story action game in five chapters and a Patrol mode
 - [Stringwatch](_docs/games/stringwatch.md) `e63334287a3deaa3/stringwatch/`: a single-player night-shift survival horror game
 - [Crosswind](_docs/games/crosswind.md) `e63334287a3deaa3/crosswind/`: a realistic single-player flight simulator with three aircraft, four airfields, lessons and challenges
+- [WWII: Ironwing](_docs/games/ironwing.md) `e63334287a3deaa3/ironwing/`: the air entry in the WWII: Frontline war series *(long: search it)*
+- [WWII: Frontline](_docs/games/ironveil.md) `e63334287a3deaa3/ironveil/`: a single-player first-person Second World War shooter *(long: search it)*
 - [Smooshery](_docs/games/smooshery.md) `e63334287a3deaa3/smooshery/`: a single-player combining puzzle: smoosh two clay things together to find all 203
 - [Golf Tour](_docs/games/fairwild.md) `e63334287a3deaa3/fairwild/`: a full-length golf game
 - [Blitzline](_docs/games/blitzline.md) `e63334287a3deaa3/blitzline/`: original eleven-on-eleven American football against the computer, in 3D under stadium lights
@@ -99,17 +102,14 @@ Every game on the lists, public, Back Room and daily puzzles.
 Open only from the admin page.
 
 - [Patch Attack](_docs/games/turf.md) `e63334287a3deaa3/turf/`: a land-grabbing arena sewn out of felt, our own take on the loop-and-claim genre
-- [WWII: Frontline](_docs/games/ironveil.md) `e63334287a3deaa3/ironveil/`: a single-player first-person Second World War shooter *(long: search it)*
 - [WWII Frontline: Warzone](_docs/games/warzone.md) `e63334287a3deaa3/warzone/`: the online team game made from WWII: Frontline
-- [WWII: Ironwing](_docs/games/ironwing.md) `e63334287a3deaa3/ironwing/`: the air entry in the WWII: Frontline war series *(long: search it)*
 - [Grand Burglary](_docs/games/slickwater.md) `e63334287a3deaa3/slickwater/`: a single-player open-world crime caper in a real Manhattan
 - [Longspur](_docs/games/longspur.md) `e63334287a3deaa3/longspur/`: an open-world Western
 - [Agent 00X](_docs/games/blacktie.md) `e63334287a3deaa3/blacktie/`: a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast *(long: search it)*
-- [Hunger Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing
+- [Starving Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing
 - [Groundbreaker](_docs/games/groundbreaker.md) `e63334287a3deaa3/groundbreaker/`: a single-player third-person story action game in five chapters
 - [Thunderwake](_docs/games/thunderwake.md) `e63334287a3deaa3/thunderwake/`: a single-player third-person story action game in five chapters
 - [Threeline](_docs/games/threeline.md) `e63334287a3deaa3/threeline/`: a single-player third-person story action game in five chapters
-- [Stormrig](_docs/games/stormrig.md) `e63334287a3deaa3/stormrig/`: a single-player third-person story action game in five chapters and a Patrol mode
 - [Swaphop](_docs/games/swaphop.md) `e63334287a3deaa3/swaphop/`: a short blocky obby where every jump swaps which blocks are solid
 - [Say Squish!](_docs/games/say-squish.md) `e63334287a3deaa3/say-squish/`: a party game for phones: squeeze into the group photo, for 2 to 8 by link or alone with bots
 - [Wet Paint](_docs/games/wet-paint.md) `e63334287a3deaa3/wet-paint/`: a museum heist: paint fakes and swap them, or play the guard *(long: search it)*
@@ -117,7 +117,7 @@ Open only from the admin page.
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
 - [Greenroom](_docs/games/surf.md) `e63334287a3deaa3/surf/`: a single-player surfing game, sister to Powder Flip
 - [Full Paddock](_docs/games/paddock.md) `e63334287a3deaa3/paddock/`: an original circuit racing game with 27 cars of every kind, from a town hatchback to a stock car and a Grand Prix single-seater, on eight circuits
-- [Curb Club](_docs/games/skate.md) `e63334287a3deaa3/skate/`: an original arcade skateboarding game
+- [Curb Club](_docs/games/skate.md) `e63334287a3deaa3/skate/`: an original, realistic skateboarding game (online play switched off for now)
 - [Idle Mine Tycoon](_docs/games/motherlode.md) `e63334287a3deaa3/motherlode/`: a single-player idle mining tycoon drawn in 2D as a bright cartoon cross-section of a mine
 - [Idle Woodshop Tycoon](_docs/games/heartwood.md) `e63334287a3deaa3/heartwood/`: a single-player 3D idle-arcade lumber game, bright and simple *(long: search it)*
 - [Idle Garage Tycoon](_docs/games/gearhead.md) `e63334287a3deaa3/gearhead/`: a bright, candy-coloured third-person 3D garage tycoon built for a fast, happy start *(long: search it)*
@@ -218,6 +218,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/modelkit.js` [notes](_docs/site/modelkit.md): the shared 3D model maker (`window.MK`)
 - `e63334287a3deaa3/peoplekit/` [notes](_docs/site/peoplekit.md): the photo-real people for the realistic 3D games (`window.RealPeople`), used in place of `MK.human`
 - `e63334287a3deaa3/carkit.js` [notes](_docs/site/carkit.md): cars for the 3D games, loaded straight after `modelkit.js`
+- `e63334287a3deaa3/tools-gate.js` [notes](_docs/site/tools-gate.md): the lock on the owners' own tools (Motion Lab, demos, test and workshop pages)
 - `e63334287a3deaa3/tycoon-gate.js` [notes](_docs/site/tycoon-gate.md): the preview gate for the tycoon games
 - `e63334287a3deaa3/tycoon.js` [notes](_docs/site/tycoon.md): the shared numbers for the tycoon games, as `window.Tycoon`
 - `e63334287a3deaa3/tycoon-jobs.js` [notes](_docs/site/tycoon-jobs.md): today's jobs, for the three tycoon games

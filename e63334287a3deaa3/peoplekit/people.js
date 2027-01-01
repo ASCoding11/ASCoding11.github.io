@@ -44,7 +44,7 @@ const HEADS = RP.heads = {
   quiff: { own: 1, s: ['side', 'flat', 'short'], b: 0.2 }, waves: { own: 1, shine: 0.6, fuzz: 0, s: ['long', 'bun', 'side', 'pony'], b: 0 }, locs: { own: 1, shine: 0.35, fuzz: 0, s: ['locs', 'long', 'bun'], b: 0.3 }, afro: { own: 1, shine: 0.12, fuzz: 0, s: ['afro', 'flat'], b: 0.6 },
   wool: { own: 1, fuzz: 0, s: ['short', 'fade'], b: 0.3 }, rolled: { own: 1, fuzz: 0, s: ['short', 'side'], b: 0 }, h_curly: { own: 1, s: ['buzz', 'fade', 'short', 'bald', 'flat'], b: 0.1 }, suit: { own: 1, s: ['buzz', 'fade', 'short', 'bald'], b: 0.1 }, h_dark: { own: 1, fuzz: 0, s: ['side', 'long'], b: 0.4 }, vest: { own: 1, fuzz: 0, s: ['bald'], b: 0 }, shirt: { own: 1, s: ['short', 'side'], b: 0 }
 };
-// women's heads, for a game that asks for one by name (Hunger Trials): pick() leaves them out
+// women's heads, for a game that asks for one by name (Starving Trials): pick() leaves them out
 const WOMEN = { coatf: 1, knit: 1, sheriff: 1, leatherf: 1 };
 
 // ---------- loading ----------

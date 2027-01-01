@@ -9,7 +9,7 @@ key in the browser with both (a wrong password shows "Wrong password"; a wrong n
 number") and keeps it only in memory; Lock or reloading forgets it. Above its tabs, each unreleased game's preview
 button is a card with a screenshot and a one-line description, so the games can be told apart: the pictures are 480
 × 300 copies in `d06440218d1813a3/thumbs/` (from each game's `preview.jpg`, or a shot of its menu for Grand
-Burglary, WWII Frontline: Warzone and Longspur, which have none yet). When a game gets a better `preview.jpg`, or a
+Burglary and WWII Frontline: Warzone, which have none yet). When a game gets a better `preview.jpg`, or a
 new preview game is added, make its thumb the same size and add its card there. It reads Firestore (chat, feedback)
 and the Realtime Database (the Stats tab's leaderboard nodes) with the same anonymous Firebase account the games use
 in that browser (no Google sign-in), so **the lock on the saved chat and feedback is the sealing, not the rules**:
@@ -164,7 +164,8 @@ small updates a second, paused while the tab is hidden, and still with reduced m
   server code (see the tests' headers).
 - **Motion Lab** (`motion-lab/`, see [its notes](motion-lab.md)): the owners' animation playground, the page itself in
   a frame as wide as the window. It loads the first time the tab is opened, keeps the same saved settings as
-  ascoding11.com/motion-lab, and has Full screen and Open on its own above it.
+  ascoding11.com/motion-lab, and has Full screen and Open on its own above it. Opening the tab sets the
+  `tools:preview` flag, which lets this browser past the lock on the owners' tools ([tools-gate.js](tools-gate.md)).
 - **Code map** (`d06440218d1813a3/codemap/`, see [its notes](code-map.md)): how the files the pages and games share fit
   together, in a frame, with a search and a tour. A script makes the map from this repo (`.claude/scripts/gen_code_map.mjs`)
   and the viewer is the site's own. The map is sealed, and this page opens it with the admin key and hands it to the frame.

@@ -130,7 +130,7 @@
     },
     detail: [function (k) {
       var P = L.wound(UT), n = P.length / 2, i; for (i = 0; i < n; i++) { var l = on(k, P, i), e = V.side(P, i); if (Math.abs(e[1][1] - e[0][1]) < l * 0.6 || l < 8) continue; var a = Math.min(e[0][0], e[1][0]) < 1815 ? 10.2 : 0, m = Math.round((l - a) / 1.95), b = (l - a) / m, j; for (j = 0; j < m; j++) V.slab(k, a + j * b + 0.85, a + (j + 1) * b, 6.6, 7.0, 0.12, 'lepD', { under: true }); V.slab(k, 0, l, 58.7, 59.9, 0.1, 'lepD', { z0: -0.2 }); }
-      [V.facing(U, 1827, 3935), V.facing(U, 1850, 3898)].forEach(function (f, q) { var l = on(k, U, f), m = Math.round(l / 6), i, N = ['MATTRESS DEPOT', 'GREEN GROCER', 'PHONES FIXED', 'SHOES SHOES SHOES', 'DOUGHNUT PLANT NO. 9', 'BANJO SCHOOL']; for (i = 0; i < m; i++) V.shop(k, l * i / m + 0.1, l * (i + 1) / m - 0.1, 4.3, { c: ['red', 'green', 'white', 'black'][(i + q) % 4], name: N[(i + q * 4) % 6].replace('DOUGHNUT PLANT NO. 9', 'HOT DOUGHNUTS') }, true); });
+      [V.facing(U, 1827, 3935), V.facing(U, 1850, 3898)].forEach(function (f, q) { var l = on(k, U, f), m = Math.round(l / 6), i, N = ['MATTRESS DEPOT', 'GREEN GROCER', 'PHONES FIXED', 'SHOES SHOES SHOES', 'HOT DOUGHNUTS', 'BANJO SCHOOL']; for (i = 0; i < m; i++) V.shop(k, l * i / m + 0.1, l * (i + 1) / m - 0.1, 4.3, { c: ['red', 'green', 'white', 'black'][(i + q) % 4], name: N[(i + q * 4) % 6] }, true); });
     }] });
 
   // ---- 40 Delancey Street: three floors of glass bands along the street, a dark slab with balconies and a cream one behind it

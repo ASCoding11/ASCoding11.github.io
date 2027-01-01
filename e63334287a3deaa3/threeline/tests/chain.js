@@ -11,6 +11,7 @@ const heroes = (process.argv[2] || 'dez,marlow,pip').split(','), ROUNDS = +(proc
   for (const hero of heroes) {
     const p = await b.newPage({ viewport: { width: 320, height: 180 } }); p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await p.addInitScript(() => { let s = 1; window.__seed = n => { s = n; }; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; });
+    await p.route(/\/(stats|gameshop)\.js/, r => r.abort()); // the site's own scripts draw a random number as they load, which would move every number after it; tests/page.js has them in
     await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/threeline/?test&ch=brawl&foe=hand&st=brick&q=low&hero=${hero}`, { waitUntil: 'load' });
     await p.waitForFunction('window.TL&&TL.G&&TL.G.running&&TL.G.player', null, { timeout: 60000 });
     const r = await p.evaluate(([ROUNDS, FIRST]) => {

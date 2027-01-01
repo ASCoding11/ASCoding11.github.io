@@ -478,6 +478,15 @@ test('gift notes are filtered on the server: clean passes, rude masked, hidden-w
   const samples = ['Morgan', 'Shiitake fan', 'grapes', 'therapist', bad, 'big_' + rot('fuvg'), bad.toUpperCase() + 'face', bad2.split('').join(' '), rot('ovgpu') + 'y day',
     '5h' + rot('vg') + 'e', 'p0rn', 'nice ' + rot('cbea'), 'f' + 'uuuu' + bad.slice(1), 'hello there', 'x' + bad + 'x', 'a|b'];
   for (const t of samples) assert.equal(nameClean(t), ctx.window.NameFilter.clean(t), 'same answer for ' + rot(t));
+  // Rude words (all in ROT13 here) are hidden, phone numbers are starred, and ordinary names come back exactly as typed.
+  const both = (t) => { const a = nameClean(t); assert.equal(a, ctx.window.NameFilter.clean(t), 'same answer for ' + rot(t)); return a; };
+  for (const t of ['chgn', 'chgn123', '1chgn', 'kXchgnXk', 'ShcrePhgn', 'uvwbqrchgn', 'zvreqn', 'craqrwb99', 'pnoe\u00f3a_7', 'pb\u00f1b', 'iretn', 'MvVretn', 'phyb5', 'c\u00fagnnn', 'wbqre'].map(rot)) assert.match(both(t), /\*/, rot(t));
+  for (const t of ['c.h.g.n', 'c h g n', 'zepuvatnghznqer'].map(rot)) assert.equal(both(t), 'Player', rot(t));
+  for (const t of ['555-010-4567', '(555) 010-4567', '+34 600 01 02 03', '5550104567', '5 5 5 0 1 0 4 5 6 7', '\uff15\uff15\uff15\uff10\uff11\uff10\uff14\uff15\uff16\uff17']) assert.equal(both(t), 'Player', t);
+  assert.equal(both('Ana 555.010.4567'), 'Ana ***.***.****');
+  for (const t of ['Vergara', 'Penelope', 'Pen\u00e9lope2', 'Cabrera', 'Maricarmen', 'Conor', 'Conchita', 'Culiac\u00e1n', 'Mamadou', 'Jodie', 'Joderick', 'Puteri', 'Putnam',
+    'N\u00fa\u00f1ez', 'N\u00fa\u00f1ez'.normalize('NFD'), 'Pe\u00f1a', 'Ib\u00e1\u00f1ez', 'Jamie R Davis', 'Camp Utah', 'MacabroNico', 'J R R Smith', 'Jos\u00e9 99', 'Player 123', '1000000', '12345678',
+    '1,250,000 points', '2026-2027', 'Love, Ana \ud83c\udf82 12/25', '\u041c\u0430\u0440\u0438\u044f', '\u674e\u5c0f\u9f99']) assert.equal(both(t), t, t);
 });
 test('chest odds over 1,000,000 server rolls are within 0.2 points', async () => {
   const next = cryptoNext(), n = 1000000, c = {};

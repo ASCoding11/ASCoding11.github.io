@@ -2,10 +2,9 @@
 
 `e63334287a3deaa3/groundbreaker/` · [All notes](../../README.md)
 
-Groundbreaker (working title; **preview, admin page only**: `window.GB_PREVIEW` at the top of its `index.html` shows
-"Not available yet" to anyone without the `groundbreaker:preview` flag, which the admin page's "Groundbreaker" card
-sets; localhost always opens; `noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry
-until it opens), a single-player third-person story action game in five chapters (three.js r187 with
+Groundbreaker (**open to everyone since January 2027**: a Back Room card in the Fighting section, a phone row, the typed
+address ascoding11.com/groundbreaker and a public page, `play/groundbreaker/`; the preview gate is still at the top of its
+`index.html`, switched off with `window.GB_PREVIEW = false`), a single-player third-person story action game in five chapters (three.js r187 with
 `../autores.js`; no Firebase, no ads). Rafa Castellan, 19, gets his grandmother's strength on a bus, learns to fly
 by crashing, and finds out what the city's best-loved hero has been paying to keep it safe.
 
@@ -34,7 +33,11 @@ why) before changing it.
   scene needs an id and a recap if anything in it matters later. A scene ends where he must act: `S.hold`, `S.play()` and
   `S.end()` stop a skip. Fire goes on to the next line. A front page can be put away with the same press.
 - **Saved** in localStorage only: `groundbreaker:save` (chapter reached, save point, best times) and
-  `groundbreaker:settings`. Both are this browser's; neither is in the account's list yet.
+  `groundbreaker:settings`. Both are this browser's; neither is in the account's list yet. It is in
+  `OWN` in `../keepsave.js`, so an old tab never saves over a newer one. `../stats.js` counts play time with its board off
+  (`data-board="off"`): best times live in the browser, so they could be made up. The title screen links to `CREDITS.md`,
+  which the 100STYLE walks need (CC BY 4.0): keep the link. Behind the title stands `preview.jpg` (`#screens:has(.ttl)`
+  in `game.css`), because there is no title level yet.
 - **The place in the story** (December 2026; `placed`, `begun`, `ended` in `menu.js`, `tests/saves.js`): `cpc` and `cp` are
   where Continue goes, and only the story's own run moves them: Continue, Begin, Start again, the chapter it is in, and the
   furthest one while it is unfinished (once the story is done, whatever was played last). Begin that chapter again and it has two places, the story's (`cp`) and the furthest (`at`): "Carry on" in the Chapters list opens the story's, and "From your furthest save point" the other. Every other chapter keeps its own place in `at`, so playing an older one again takes
