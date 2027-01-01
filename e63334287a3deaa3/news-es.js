@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Groundbreaker: a superhero story you fly through": "Groundbreaker: una historia de superhéroes que se vive volando",
+    "New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.": "Juego nuevo: una historia de superhéroes en cinco capítulos. Eres Rafa, de 19 años, que llega tarde a todo y de pronto es muy fuerte.",
+    "Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.": "Vuela hacia donde miras, cae en picada desde el cielo, lanza autos y mira cómo los edificios se rompen donde los golpeas.",
+    "Get knocked down and you can get back up, a little stronger each time. Every chapter keeps your best time.": "Si te derriban, puedes levantarte, un poco más fuerte cada vez. Cada capítulo guarda tu mejor tiempo.",
+    "Groundbreaker": "Groundbreaker",
     "WWII: Frontline, a war campaign in eight missions": "WWII: Frontline, una campaña de guerra en ocho misiones",
     "WWII: Frontline": "WWII: Frontline",
     "War campaign": "Campaña de guerra",
