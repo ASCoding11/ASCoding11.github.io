@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Name filter update": "Filtro de nombres actualizado",
+    "Names and gift notes go through an updated name filter that understands Spanish as well as English and hides phone numbers.": "Los nombres y las notas de regalo pasan por un filtro actualizado que entiende tanto español como inglés y oculta los números de teléfono.",
     "Swaphop: every jump swaps the blocks": "Swaphop: cada salto cambia los bloques",
     "New game: a blocky obby where orange and blue blocks take turns being solid, and every jump flips them.": "Juego nuevo: un obby de bloques donde el naranja y el azul se turnan para ser sólidos, y cada salto los cambia.",
     "Six stages in one run, from a warm up to sliding blocks and a last climb. Green pads save your place.": "Seis etapas en una sola carrera, desde un calentamiento hasta bloques móviles y una última subida. Las plataformas verdes guardan tu lugar.",
