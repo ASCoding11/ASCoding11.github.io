@@ -1,6 +1,8 @@
 # Game addresses, kept at the top (written by .claude/scripts/gen_address_pages.mjs; do not edit by hand)
 /2048  /go/2048  200
 /2048/  /go/2048  200
+/agent-00x  /go/agent-00x  200
+/agent-00x/  /go/agent-00x  200
 /asteroid-run  /go/asteroid-run  200
 /asteroid-run/  /go/asteroid-run  200
 /back-four  /go/back-four  200
@@ -21,6 +23,8 @@
 /beatvault/  /go/beatvault  200
 /bed-battles  /go/bed-battles  200
 /bed-battles/  /go/bed-battles  200
+/blacktie  /go/blacktie  200
+/blacktie/  /go/blacktie  200
 /blackwade  /go/blackwade  200
 /blackwade/  /go/blackwade  200
 /blitzline  /go/blitzline  200

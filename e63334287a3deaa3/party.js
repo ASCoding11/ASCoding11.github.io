@@ -210,6 +210,7 @@
     { k: 's-ironveil', n: 'WWII: Frontline', d: 'ironveil', solo: 1 },
     { k: 's-longspur', n: 'Longspur', d: 'longspur', solo: 1 },
     { k: 's-warzone', n: 'WWII Frontline: Warzone', d: 'warzone', solo: 1 },
+    { k: 's-blacktie', n: 'Agent 00X', d: 'blacktie', solo: 1 },
     { k: 's-hemlock', n: 'Starving Trials', d: 'hemlock', solo: 1 },
     { k: 's-nearword', n: 'Nearword', d: 'nearword', solo: 1 },
     { k: 's-hotspot', n: 'Hotspot', d: 'hotspot', solo: 1 },

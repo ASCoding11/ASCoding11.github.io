@@ -38,6 +38,7 @@
   var OLD_NAMES = {
     'backrooms-1v1': ['Backrooms 1v1'],          // Backrooms 1v1–4v4
     'beatvault': ['Beatvault', 'Pulsebox'],      // Geometry Run
+    'blacktie': ['Riviera Protocol', 'Black Tie'],       // Agent 00X
     'bunkfall': ['Bunkfall'],                    // Bed Battles
     'coil': ['Coil'],                            // Slither Snake
     'drop-zone': ['Driftfall'],                  // Battle Royale
@@ -58,7 +59,6 @@
     'tread-duel': ['Tread Duel'],                // Tank Duel
     'windrow': ['Windrow'],                      // Leaf Sweep
     // Admin-only previews, ready for when they get a card:
-    'blacktie': ['Riviera Protocol', 'Black Tie'],          // Agent 00X
     'gearhead': ['Gearhead'],                               // Idle Garage Tycoon
     'heartwood': ['Heartwood'],                             // Idle Woodshop Tycoon
     'ironveil': ['Ironveil', 'Midnight Ops'],               // WWII: Frontline
@@ -82,6 +82,7 @@
     'drop-zone': 'battle royale br last one standing building loot storm fps guns',
     'blockstorm': 'blocky blocks fps guns pixel',
     'longhunt': 'sniper snipe sniping hunting hunt animals deer rifle scope wildlife shooting guns',
+    'blacktie': 'spy spies secret agent stealth sneak shooting guns third person missions car chase helicopter italy open world',
     'ironwing': 'ww2 wwii world war two second world war planes airplanes plane flying fly flight dogfight fighter pilot carrier navy ships bomb air combat campaign missions',
     'ironveil': 'ww2 wwii world war two army soldier soldiers shooting guns military normandy campaign missions',
     'longspur': 'western cowboy cowboys wild west horse horses riding sheriff outlaw outlaws open world gunslinger shooting guns story',
@@ -186,6 +187,7 @@
     'blockstorm': ['call of duty', 'cod', 'valorant', 'overwatch', 'krunker', 'counter strike', 'csgo', 'pixel gun'],
     'sky-duel': ['ace combat', 'war thunder'],
     'longhunt': ['thehunter', 'deer hunter', 'big buck hunter'],
+    'blacktie': ['hitman', 'uncharted'],
     'ironwing': ['war thunder', 'ace combat'],
     'ironveil': ['call of duty', 'medal of honor', 'battlefield'],
     'slipstream': ['forza', 'gran turismo', 'need for speed'],
@@ -243,7 +245,7 @@
   // A game with no line here goes by its card's chips.
   var HOW = {
     'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os',
-    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'ironwing': 's', 'ironveil': 's', 'warzone': 's', 'longspur': 's', 'hemlock': 's',
+    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's', 'ironwing': 's', 'warzone': 's', 'ironveil': 's', 'longspur': 's', 'hemlock': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's', 'threeline': 's',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',

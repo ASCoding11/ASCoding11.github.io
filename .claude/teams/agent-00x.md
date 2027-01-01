@@ -83,7 +83,7 @@ Each specialist is scored out of 100 by its own lead once its work is checked, a
 
 ## How to check it
 
-- Its own tests: `tests/` (34 files). The notes say which run with `node` alone and which need the site served.
+- Its own tests: `tests/` (35 files). The notes say which run with `node` alone and which need the site served.
 - Serve the repo (`python3 -m http.server` from the root) and open `/e63334287a3deaa3/blacktie/` at a laptop size, a phone upright and a phone sideways with touch on; no errors in the console.
 
 ## What waits for an owner

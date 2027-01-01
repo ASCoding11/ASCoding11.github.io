@@ -84,6 +84,28 @@
   ]
  },
  {
+  "slug": "agent-00x",
+  "folder": "blacktie",
+  "name": "Agent 00X",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free 3D spy action game in your browser",
+  "tag": "A spy action game on the Amalfi Coast: five story missions, then the whole town to roam.",
+  "about": "Agent 00X is a single-player, third-person spy game set in a hand-built town on the Amalfi Coast. You work for the Lantern Bureau against the Halcyon Group, a crime company with guards all over town. Five missions take you from a villa at dusk to a fight in the square, a chase on the coast road, a courier to follow through the market and an informant to bring out alive. After that there is free roam, five jobs with medals and a new assignment every day.",
+  "how": [
+   "Pick a mission and follow the marker. The map shows the guards in sight, and where you last saw the others.",
+   "Sneak up behind a guard and use the takedown, or get behind a wall and fight from cover.",
+   "Each mission saves at checkpoints, so after a fall you go on from the last one.",
+   "Finish the extra goals on a second try, or earn medals in the five jobs."
+  ],
+  "controls": "W A S D to move, mouse to look, right click to aim, left click to fire, C to sneak, Q for cover, Space to jump or climb, E to use or get in a car, R to reload, G to throw. A controller works, and touch controls appear on phones.",
+  "tips": [
+   "Guards are much slower to notice you when you sneak and stay out of the lamplight.",
+   "In the square, take cover before you shoot. Between waves, a blue mark on the map is a fresh vest.",
+   "If a mission is too hard, pick Easy in Settings."
+  ]
+ },
+ {
   "slug": "starving-trials",
   "folder": "hemlock",
   "name": "Starving Trials",
