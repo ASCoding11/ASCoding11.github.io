@@ -142,6 +142,26 @@
   ]
  },
  {
+  "slug": "wet-paint",
+  "folder": "wet-paint",
+  "name": "Wet Paint",
+  "cat": "Party",
+  "players": "1 alone, or 2 to 8 online",
+  "search": "free online museum heist game",
+  "tag": "Sketch a picture, paint your own fake and swap it for the real one before a guard works out it was you.",
+  "about": "Wet Paint is a heist in a busy museum. As the thief you look like any other visitor: sketch three pictures, colour in your copies somewhere quiet, hang each fake when nobody is looking, and walk out with the real ones. As the guard you watch the crowd for anyone who draws, paints or runs, and a third wrong arrest loses the round. Each side has four levels and a new round every day, and friends can join online as thieves against guards.",
+  "how": [
+   "As the thief, hold F at a picture to sketch it, then find a quiet corner and paint your copy. The closer your colours, the longer the fake fools people.",
+   "Swap the fake for the real picture when no guard is looking at you, then do it again. After the third, follow the arrows out of the museum.",
+   "As the guard, watch for people who draw, paint or run, listen to visitors with a speech bubble, then get close and hold F to arrest. A third wrong arrest loses the round."
+  ],
+  "controls": "WASD or arrow keys to walk, mouse to look around, Shift to run, hold F to sketch, swap or arrest, M for the map. Phones get a joystick and on-screen buttons.",
+  "tips": [
+   "Thieves: running gets you noticed. Walk with the crowd and stop at pictures the way visitors do.",
+   "Guards: a visitor's tip is a clue, not proof. Save an arrest for someone you have seen painting."
+  ]
+ },
+ {
   "slug": "lanternhold",
   "folder": "lanternhold",
   "name": "Tower Defense",

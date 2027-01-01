@@ -41,7 +41,7 @@
     'odd-one-out': ['Props vs Hunters', 'odd-one-out'], 'puffer-party': ['Puffer Party', 'puffer-party'],
     'deepword': ['Deepword', 'deepword'], 'lunge-line': ['Lokop', 'lokop'], 'sky-duel': ['Sky Duel', 'sky-duel'],
     'hush-pools': ['Dark Splash', 'blackwade'], 'keyed-up': ['Keyed Up', 'keyed-up'],
-    'drift': ['Slide Squad', 'slide-squad']
+    'drift': ['Slide Squad', 'slide-squad'], 'wet-paint': ['Wet Paint', 'wet-paint']
   };
   var SITE = 'ascoding11.com';
 

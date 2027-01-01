@@ -297,7 +297,9 @@
   function open(code) { view = N.room ? 'room' : 'door'; if (!$('netName').value) $('netName').value = saved(); error(''); job.open(card); show(); if (code) { $('netCode').value = code; enter(code); } else if (view === 'door') $('netMake').focus({ preventScroll: true }); }
 
   $('netMake').addEventListener('click', function () { WP.sound.play('tap'); enter(''); });
-  $('netForm').addEventListener('submit', function (e) { e.preventDefault(); var c = $('netCode').value.replace(/\D/g, ''); if (c.length !== 4) { error('Type the four numbers of the code.'); return; } WP.sound.play('tap'); enter(c); });
+  // four numbers, or the code of a Back Room party: p and six more (party.js types it into this form once the page has loaded)
+  function code(t) { t = String(t).trim().toLowerCase(); if (!/^p[a-z0-9]{6}$/.test(t)) t = t.replace(/\D/g, ''); return /^(\d{4}|p.{6})$/.test(t) ? t : ''; }
+  $('netForm').addEventListener('submit', function (e) { e.preventDefault(); var c = code($('netCode').value); if (!c) { error('Type the four numbers of the code.'); return; } WP.sound.play('tap'); if (N.room !== c) enter(c); });
   $('netName').addEventListener('change', function () { remember(); if (N.room) { N.set({ n: name() }); shownKey = ''; room(); } });
   [['netBeT', 't'], ['netBeG', 'g']].forEach(function (q) { $(q[0]).addEventListener('click', function () { if (side === q[1]) return; WP.sound.play('tap'); side = q[1]; N.set({ sd: side }); shownKey = ''; room(); }); });
   $('netCopy').addEventListener('click', function () { var b = this, u = location.origin + location.pathname + '#wp-' + N.room; function done() { put(b, 'Link copied'); setTimeout(function () { put(b, 'Copy invite link'); }, 1800); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { window.prompt('', u); }); else window.prompt('', u); });
@@ -305,5 +307,6 @@
   $('netBack').addEventListener('click', function () { WP.sound.play('tap'); if (view === 'room') quit(); else if (guest) location.href = '/e63334287a3deaa3/'; else { error(''); job.open(); job.list(true); } });
   document.addEventListener('backroom:lang', function () { if (!card.hidden) show(); });
   WP.online = { open: open, tally: tally, now: function () { return R; }, view: function () { return view; }, RULES: { WRONG: WRONG, LOCK: LOCK, SHUTS: SHUTS, SOON: SOON } };
-  var m = /^#wp-(\d{4})$/.exec(location.hash); if (m) open(m[1]); else if (guest) open();
+  var m = /^#wp-(\d{4}|p[a-z0-9]{6})$/.exec(location.hash); if (m) open(m[1]); else if (guest) open();
+  if (!busyNow) $('netJoin').disabled = false;          // off in the page until here: a press before this file is in would load the page again
 })();

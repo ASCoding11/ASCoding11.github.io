@@ -292,7 +292,7 @@
   // Walking on into a plinth, a pot or a stand, or into the gap between two that is too narrow, the player goes round: the shortest way, at most ROUND metres
   // of it, that gets them further on. It is looked for once and then followed to its end (`way`), or they would dither in the middle. Never along a wall, or
   // somebody who stands at a painting would drift off.
-  var ROUND = 3.2, ROPE = 1.95, G = 0.2, SIDE = 14, BACK = 3, ON = 6, way = null, sulk = 0, probe = { x: 0, z: 0 };
+  var ROUND = 4, ROPE = 1.95, G = 0.2, SIDE = 18, BACK = 3, ON = 6, way = null, sulk = 0, probe = { x: 0, z: 0 };
   function stands(x, z) { return MAP.tight(x, z, RADIUS) <= 0.02; }
   function walks(x, z, tx, tz) { for (var dx = tx - x, dz = tz - z, n = Math.ceil(Math.sqrt(dx * dx + dz * dz) / 0.04) || 1, k = 1; k <= n; k++) if (!stands(x + dx * k / n, z + dz * k / n)) return false; return true; }
   // out of a wedge, sliding along what holds them: does that work, in the short steps of a fast computer and the long ones of a slow one?

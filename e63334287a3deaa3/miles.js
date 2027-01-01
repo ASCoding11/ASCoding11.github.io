@@ -280,6 +280,7 @@
     'halfsky': { c: '#3B3F8F', e: '<path d="M2.8 8h10.4" stroke="#fff" stroke-width="1.1"/><path d="M5.6 8.6a2.2 2.2 0 0 0 4.4 0z" fill="#FFC145"/><path d="M10.4 7.4a2.2 2.2 0 0 0-4.4 0z" fill="#DCE3FF"/>' },
     'beatvault': { c: '#7E2499', e: '<path d="M6.9 10.9V5.1l4.4-1.3v5.8" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><circle cx="5.7" cy="11" r="1.4" fill="#fff"/><circle cx="10.1" cy="9.7" r="1.4" fill="#fff"/>' },
     'odd-one-out': { c: '#8E6017', e: '<rect x="3.8" y="4.3" width="3.2" height="3.2" fill="#fff"/><rect x="9" y="4.3" width="3.2" height="3.2" fill="#fff"/><circle cx="8" cy="10.4" r="2" fill="#FFD54A"/>' },
+    'wet-paint': { c: '#7A2E3A', e: '<rect x="3.9" y="4" width="8.2" height="7" fill="none" stroke="#FFD27A" stroke-width="1.5"/><path d="M5.4 9.9l1.8-2.3 1.3 1.3 1-1 1.1 2z" fill="#fff"/><path d="M10.2 11.6v1.5" stroke="#7FD0E8" stroke-width="1.3" stroke-linecap="round"/>' },
     'tumble-trials': { c: '#C93C86', e: '<path d="M4 11.2h8l.6-6.1-2.6 2L8 3.9 6 7.1 3.4 5.1z" fill="#FFE066"/>' },
     'deepword': { c: '#0F466D', e: '<path d="M3.9 7.9c1.6-2.3 4.7-2.3 6.3 0-1.6 2.3-4.7 2.3-6.3 0z" fill="#fff"/><path d="M10.1 7.9l2.3-1.7v3.4z" fill="#fff"/><circle cx="5.8" cy="7.5" r=".6" fill="#0F466D"/>' },
     'puffer-party': { c: '#BE6416', e: '<circle cx="8" cy="8" r="3.1" fill="#FFE7A8"/><path d="M8 3.3v1.6M8 11.1v1.6M3.3 8h1.6M11.1 8h1.6" stroke="#FFE7A8" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="7.4" r=".75" fill="#3A2208"/>' },

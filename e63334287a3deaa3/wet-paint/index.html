@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While WP_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'wetpaint:preview' = '1', set by the "Wet Paint (preview)" card on the
-   admin page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
-   loads. Set it to false to open the game to everyone (then add its Back Room card, phone row, typed address and
-   What's new entry; see README). Page-only gating like Hunger Trials': it is not security.
-   ONE WAY ROUND IT: an invite link (this page with #wp-1234 at the end) lets a friend without the flag into that room, and only
-   into the online part of the game (WP_GUEST; js/online.js). */
-window.WP_PREVIEW = true;
+/* PREVIEW GATE. WP_PREVIEW is false: the game is open to everyone. Set to true it is a private preview again, which opens only
+   in a browser that holds the preview flag (sessionStorage or localStorage 'wetpaint:preview' = '1', set by an admin page card), or on
+   localhost (development and tests); anyone else is sent to the Back Room before any game script loads, except by an invite
+   link (this page with #wp-1234 at the end), which lets a friend into that room and only into the online part of the game
+   (WP_GUEST; js/online.js). Page-only gating like Hunger Trials': it is not security.
+   The workshop pages (cast.html, basebody.html, museummodels.html) keep their own gate, still closed, so the link to the
+   first of them ("Change character") shows only where it opens: with the flag, or on localhost (html.backstage, wp.css). */
+window.WP_PREVIEW = false;
 (function () {
-  if (!window.WP_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   try { ok = ok || sessionStorage.getItem('wetpaint:preview') === '1' || localStorage.getItem('wetpaint:preview') === '1'; } catch (e) {}
+  if (ok) document.documentElement.classList.add('backstage');
+  if (!window.WP_PREVIEW) return;
   if (ok) { try { sessionStorage.setItem('wetpaint:preview', '1'); } catch (e) {} return; }
-  if (/^#wp-\d{4}$/.test(location.hash)) { window.WP_GUEST = true; return; }
+  if (/^#wp-(\d{4}|p[a-z0-9]{6})$/.test(location.hash)) { window.WP_GUEST = true; return; }
   window.WP_LOCKED = true;
   location.replace('/e63334287a3deaa3/');
   document.write('<style>body>*{display:none!important}</style>');
 })();
 </script>
 <!--
-  WET PAINT (working title). A museum heist: thieves hide in a crowd of visitors, guards try to tell who is who.
+  WET PAINT. A museum heist: thieves hide in a crowd of visitors, guards try to tell who is who.
   THIS PAGE: the museum. The whole building to walk around: twelve public rooms, the staff rooms behind them, the
   forecourt and the loading yard (js/map.js is the plan, js/world.js builds it, js/props.js furnishes it, js/works.js
   lists the paintings, js/art.js hangs them and draws the posters and signs, js/museum.js is the player, camera, controls and map), the crowd (js/crowd.js) and the job
@@ -54,7 +55,9 @@ window.WP_PREVIEW = true;
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the locker while it is not public (js/looks.js) -->
 <script src="/e63334287a3deaa3/gameshop.js" data-game="wet-paint" data-name="Wet Paint" data-after="#browse"></script> <!-- the shop in this game (gameshop.js) -->
 <title>Wet Paint</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/wet-paint/">
+<meta name="description" content="Wet Paint: a museum heist in a crowd of visitors. Sketch a picture, paint your own fake and swap it for the real one, or play the guard and work out who is stealing. Alone or online with friends. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ece3d2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,7 +178,7 @@ var lettersIn = document.fonts && document.fonts.load ? Promise.all(['700 20px "
     <label id="netNameRow"><span>Your name</span><input id="netName" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" data-name-filter data-noi18n></label>
     <div id="netDoor">
       <button type="button" id="netMake" class="big">Make a room</button>
-      <form id="netForm"><label for="netCode">Got a code?</label><input id="netCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" data-noi18n><button type="submit" id="netJoin">Join</button></form>
+      <form id="netForm"><label for="netCode">Got a code?</label><input id="netCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" data-noi18n><button type="submit" id="netJoin" disabled>Join</button></form>
     </div>
     <div id="netRoom">
       <div class="code"><span>Room</span><b id="netNo" data-noi18n></b><button type="button" id="netCopy">Copy invite link</button></div>
@@ -229,5 +232,7 @@ var lettersIn = document.fonts && document.fonts.load ? Promise.all(['700 20px "
   });
 })();
 </script>
+<script src="/e63334287a3deaa3/stats.js" data-game="wet-paint" data-board="off" defer></script> <!-- counts play time; no board, as the game sends no scores -->
+<script src="/analytics/tracker.js" data-site="wet-paint" defer></script>
 </body>
 </html>

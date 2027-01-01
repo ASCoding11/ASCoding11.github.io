@@ -1,4 +1,4 @@
-// Wet Paint (a preview)
+// Wet Paint
 const walk = (t, ms) => (t.touch ? t.drag(100, 500, 100, 455, ms) : t.key('w', ms));
 const act = async (t, ms) => { if (t.touch) { const [x, y] = await t.mid('#doBtn'); await t.drag(x, y, x, y, ms); } else await t.key('f', ms); };
 const levels = t => t.eval(() => JSON.parse(localStorage['wetpaint:levels']));

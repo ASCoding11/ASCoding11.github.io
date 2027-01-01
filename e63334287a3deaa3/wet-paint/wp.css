@@ -311,6 +311,8 @@ body.touch.doing #label{opacity:0}
 #jobCard.end .sum{display:grid}#jobCard.end .how,#jobCard.end .keys{display:none!important}
 #jobCard footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;margin-top:14px}
 #jobCard footer button,#jobCard footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:transparent;font-size:16px;font-weight:700;color:var(--ink-dim);text-decoration:none}#jobCard footer button:hover,#jobCard footer a:hover{background:var(--wall);color:var(--ink)}
+/* Change character opens a workshop page: only for whoever the preview gate at the top of index.html lets backstage */
+html:not(.backstage) #jobCard footer #looks{display:none}
 #jobCard #go{flex:0 0 100%;justify-content:center;max-width:340px;margin:0 calc(50% - 170px) 6px;min-height:60px;border-radius:18px;background:var(--sun);color:var(--ink);font:700 27px/1 var(--f-title);box-shadow:0 5px 0 var(--sun-deep)}#jobCard #go:hover{background:#ffd152}#jobCard #go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun-deep)}
 /* Play, and beside it Play with friends (only on the way in) */
 .two{flex:0 0 100%!important;display:flex;justify-content:center;gap:12px;margin-bottom:6px}#jobCard .two #go{margin:0;flex:0 1 340px}#jobCard .two #friends{display:none}#jobCard.list .two #go{flex:0 1 290px}
