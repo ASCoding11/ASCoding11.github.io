@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The shops inside four games are open, and playing pays for it all": "Las tiendas de cuatro juegos están abiertas, y todo se paga jugando",
+    "Asteroid Run": "Asteroid Run",
+    "Flip Rider": "Flip Rider",
+    "Spire": "Spire",
+    "Slide Squad": "Slide Squad",
+    "Asteroid Run: trade crystals for runners and trails.": "Asteroid Run: cambia cristales por corredores y estelas.",
+    "Flip Rider: spend coins on vehicles, riders and places.": "Flip Rider: gasta monedas en vehículos, pilotos y lugares.",
+    "Spire: four hats you can buy with coins.": "Spire: cuatro gorros que puedes comprar con monedas.",
+    "Slide Squad: stripes, kits, wheels and smoke for your credits.": "Slide Squad: franjas, kits, ruedas y humo por tus créditos.",
+    "Everything is paid for with what you earn by playing. No real money.": "Todo se paga con lo que ganas jugando. Sin dinero real.",
     "Smooshery: smoosh two things, make a new one": "Smooshery: junta dos cosas y haz una nueva",
     "Smooshery": "Smooshery",
     "Puzzle": "Puzle",
