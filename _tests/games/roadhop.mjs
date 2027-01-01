@@ -94,6 +94,14 @@ export default {
       await t.eval(() => { const o = JSON.parse(localStorage['roadhop:save'] || '{}'); Object.assign(o, { best: 40, lastDay: 20261219, streak: 1, day: { d: 20261219, s: 40, rp: 'x', sent: 1 } }); localStorage['roadhop:save'] = JSON.stringify(o); }); await t.load(true); await t.press('#bDaily'); await t.run(500); const sign = () => t.eval(() => /daily · best (\d+)/.exec(document.body.textContent)?.[1]);
       t.same([await sign(), (await saved(t)).streak], ['0', 2], 'today’s best on the sign in the first run of the day, and days in a row'); await hopTo(t, 3); const n = await G(t, () => __rh.G.me.best); await menu(t); const s = await saved(t); t.same([s.day.d, s.day.s, s.best], [20261220, n, 40], 'the day in the save, its best, and the best of all');
     },
+    'the ranking finds the real runs under hundreds of rows that do not play back to what they say': async t => {
+      await t.eval(() => { window.__rhNet = 1; }); await t.press('#bDaily'); await hopTo(t, 6); await menu(t); await t.run(1500); const mine = (await saved(t)).day, day = await t.eval(() => __rh.N.day()), at = 'rooms/cr-d' + day + '/players/';
+      const tapes = await t.eval(() => { const R = __rh.R, d = R.rng(5), a = []; for (let i = 0; i < 700; i++) { const q = new R.Tape(); let s = 300; for (let j = 0; j < 30; j++) q.add(d() * 4 | 0, s += 20 + d() * 60 | 0); a.push(q.s); } return a; });
+      await t.db.write(tapes.map((rp, i) => [at + 'row' + i, { n: 'Guest', c: '#fff', x: 0, z: 0, h: 0, ts: 1, ch: 0, rp, s: 60 }]), null);
+      await t.eval(() => { const N = __rh.N, R = __rh.R, d = N.day(); window.__list = null; let n = 0; const go = () => N.listDay(d, rp => { n++; return R.verify({ seed: R.hash('road-rascals-' + d), world: Math.floor(Date.UTC(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100) / 864e5) % 5, rules: d < 20261224 ? 1 : 2 }, rp); }).then(r => { window.__list = [r.list.map(e => e.s), r.all, n]; }); window.__go = go; go(); });
+      await t.needs(() => !!window.__list, 20000, 'the ranking never came'); t.same(await t.eval(() => window.__list.slice(0, 2)), [[mine.s], 1], 'rows shown, and how many played today');
+      await t.eval(() => { window.__was = window.__list[2]; window.__list = null; window.__go(); }); await t.needs(() => !!window.__list, 20000, 'the ranking never came again'); t.same(await t.eval(() => window.__list[2] - window.__was), 0, 'runs played back again when it opens a second time');
+    },
     'a save from a day that has not come yet does not stand in the way of today': async t => {
       await t.eval(() => { const o = JSON.parse(localStorage['roadhop:save'] || '{}'); o.day = { d: 20270301, s: 90, rp: 'x', sent: 0 }; localStorage['roadhop:save'] = JSON.stringify(o); }); await t.load(true); await t.press('#bDaily'); await hopTo(t, 3); const n = await G(t, () => __rh.G.me.best); await menu(t); const s = await saved(t); t.same([s.day.d, s.day.s], [20261220, n], 'the day in the save, and its best');
     },
@@ -146,6 +154,8 @@ export default {
     { name: 'leaving the daily course loses the best', file: 'game.js', find: "|| G.mode === 'daily') keepBest();", put: ') keepBest();', test: 'today’s best is kept when you leave the daily course before it ends' },
     { name: 'an old tab does not look at the save', file: 'game.js', find: 'if (TR) return; var o = load()', put: 'return; var o = load()', test: OLDTAB },
     { name: 'a run of yesterday takes today off the ranking', file: 'net.js', find: '&& +old > day && +old <= N.day()) return;', put: '&& false) return;', test: OLDTAB },
+    { name: 'the ranking gives up after 400 rows', file: 'net.js', find: 'n < 3000', put: 'n < 400', test: 'the ranking finds the real runs under hundreds of rows that do not play back to what they say' },
+    { name: 'every run is played back again each time', file: 'net.js', find: 'if (!(q in played)) ', put: '', test: 'the ranking finds the real runs under hundreds of rows that do not play back to what they say' },
     { name: 'a worse best goes over a better one on the ranking', file: 'net.js', find: 'if (v && v.s > o.s && check(', put: 'if (false && check(', test: BETTER },
     { name: 'a row that is no good any more stays', file: 'net.js', find: " && check(String(v.rp || '')) >= v.s", put: '', test: BETTER },
     { name: 'every go sends the best again', file: 'game.js', find: ' && sv.day !== posting', put: '', test: BETTER },

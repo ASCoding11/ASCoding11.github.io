@@ -192,24 +192,25 @@
     return n >= m * 0.7;
   }
   // The day's best, each checked by playing it back a little at a time (so the page never stalls). check(rp) gives its rows.
+  var played = {};                                       // rows each run really got to, so a run is played back once however often the ranking opens
   N.listDay = function (day, check) {
     return N.init().then(function () { return wait(N.db.ref('rooms/' + PRE + 'd' + day + '/players').once('value'), 10000); }).then(function (s) {
-      var a = [], out = [], bad = 0, i = 0, n = 0, from = Date.UTC(day / 10000 | 0, (day / 100 | 0) % 100 - 1, day % 100), most = (N.now() - from) / 1000 + 60;
+      var a = [], out = [], bad = 0, i = 0, n = 0, spent = 0, from = Date.UTC(day / 10000 | 0, (day / 100 | 0) % 100 - 1, day % 100), most = (N.now() - from) / 1000 + 60;
       s.forEach(function (c) { var v = c.val(); if (v && typeof v.rp === 'string' && v.rp.length < 20000 && v.s > 0 && v.s < 5000) a.push({ uid: c.key, n: name(v.n) || 'Guest', s: Math.floor(v.s), ch: num(v.ch, 0, 63, 0) | 0, ts: num(v.ts, 0, 1e14, 0), rp: v.rp, me: c.key === N.uid }); });
       a.sort(function (p, q) { return q.s - p.s; });
       function one(e) {
         var g = R.unpack(e.rp), sum = 0, j, q; if (!g) return false;
         for (j = 1; j < g.length; j += 2) g[j] = sum += g[j];
         sum *= R.STEP; if (sum > most || e.s > sum / R.GLIDE + 20) return false;      // longer than the day so far, or too many rows for its length
-        n++; if (check(e.rp) < e.s) return false;
+        q = day + e.rp; if (!(q in played)) { n++; played[q] = check(e.rp); } if (played[q] < e.s) return false;
         if (e.ts < from + sum * 1000 - 60000) e.ts = Infinity; e.g = g;
         for (j = 0; j < out.length; j++) { q = out[j]; if (same(q.g, g)) { if (!q.me && (e.me || e.ts < q.ts)) out[j] = e; return true; } }
         out.push(e); return true;
       }
       return new Promise(function (ok) {
         (function go() {
-          var t = performance.now(); while (i < a.length && out.length < 10 && n < 400 && performance.now() - t < 10) if (!one(a[i++])) bad++;
-          if (i < a.length && out.length < 10 && n < 400) setTimeout(go, 12); else ok({ list: out.sort(function (p, q) { return q.s - p.s; }), all: a.length - bad });
+          var t = performance.now(), more = function () { return i < a.length && out.length < 10 && n < 3000 && spent < 15000; }; while (more() && performance.now() - t < 10) if (!one(a[i++])) bad++;
+          spent += performance.now() - t; if (more()) setTimeout(go, 12); else ok({ list: out.sort(function (p, q) { return q.s - p.s; }), all: a.length - bad });
         })();
       });
     });
