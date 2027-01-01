@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While SW_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'slickwater:preview' = '1', set by the "Slickwater (preview)" button on
-   the admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it
-   to false to open the game to everyone. This is page-only gating, like the site's other hidden features: anyone who
-   reads the source can set the flag. It is not security. */
-window.SW_PREVIEW = true;
+/* PREVIEW GATE, off since Grand Burglary was released (January 2027): the game is open to everyone. Set SW_PREVIEW back
+   to true to make it a private preview again: then it runs only in a browser that holds the preview flag
+   ('slickwater:preview' = '1' in sessionStorage or localStorage), or on localhost, and anyone else sees "Not available
+   yet" and none of the game's scripts load. Page-only gating: it is not security. The first version, in old/, keeps its
+   own gate and stays closed. */
+window.SW_PREVIEW = false;
 (function () {
   if (!window.SW_PREVIEW) return;
   var ok = false;
@@ -22,7 +22,9 @@ window.SW_PREVIEW = true;
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grand Burglary</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/slickwater/">
+<meta name="description" content="Grand Burglary is a single-player crime caper in a full-size Manhattan. Swap between a lock picker and a driver, and pull off 16 story jobs. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,7 +149,6 @@ if (!window.SW_LOCKED) LoadScreen.open({
     <button class="btn" id="btnMissions">Jobs</button>
     <button class="btn" id="btnSettings">Settings</button>
     <button class="btn" id="btnControls">Controls</button>
-    <a class="btn" href="old/">The first version</a>
     <a class="btn" href="/e63334287a3deaa3/">Back Room</a>
   </div>
 </div></div>
@@ -302,6 +303,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   });
 })();
 </script>
+<script src="/e63334287a3deaa3/stats.js" data-game="slickwater" data-board="off" defer></script> <!-- play time for the Back Room (see README); no Leaderboards entry yet -->
 <script src="/e63334287a3deaa3/gameshop.js" data-game="slickwater" data-name="Grand Burglary" data-items="sl-outfit sl-mask sl-paint sl-livery sl-horn" data-after="#btnControls" data-locker="#pClothes" defer></script> <!-- the shop, in the title's menu; Pause opens it too (js/locker.js) -->
 </body>
 </html>
