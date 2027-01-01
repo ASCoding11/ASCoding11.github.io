@@ -7,6 +7,8 @@ For the director (the main session), when a job on Swaphop is big enough for a t
 ## The parts of this game
 
 - **Rules and structure:** `core.js`, `game.js`, `index.html`. Taken by `swaphop`, the game's own agent, with anything no other part claims.
+- **Words and Spanish:** `es.js`. Taken by a `checker` for the Spanish, the game's agent for new lines.
+- **Shop, locker and looks players pick:** inside `index.html`. Taken by a `builder`. Skills: `game-ui-ux`.
 - **Sound and music:** inside `index.html`. Taken by a `builder`. Skills: `audio-design`.
 - **Controls, screens and phones:** inside `index.html`. Taken by a `builder`. Skills: `game-ui-ux`, `input-systems`.
 - **Looks: models, textures and effects:** inside `index.html`. Taken by a `builder`, under the design lead. Skills: `game-graphics`, `game-models`.
@@ -44,7 +46,7 @@ Director (the main session)
 
 **The game** (`swaphop`, Sonnet; answers to the build lead)
 - Files: `core.js`, `game.js`, `index.html`.
-- Takes the rules and structure, and the parts without a seat of their own: sound and music; controls, screens and phones.
+- Takes the rules and structure, and the parts without a seat of their own: shop, locker and looks players pick; sound and music; controls, screens and phones.
 - Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
 
 **Looks** (`builder`, Sonnet; answers to the design lead)
@@ -58,7 +60,7 @@ Director (the main session)
 **Reviewer** (`reviewer`, Opus; answers to the quality lead)
 - Has not seen the work. Reads the finished change last, against `CLAUDE.md` and this plan, and changes nothing.
 
-**Checkers** (`checker`, Haiku; answer to the quality lead): up to ten, started only for a check that is needed. They carry out checks a lead designed and never decide whether something passed: the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
+**Checkers** (`checker`, Haiku; answer to the quality lead): up to ten, started only for a check that is needed. They carry out checks a lead designed and never decide whether something passed: every new line has its Spanish; the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
 
 **For a job of four,** keep the build lead, the quality lead, `swaphop` and the reviewer; the design lead takes the reviewer's place when looks, levels or words are the main thing.
 
@@ -71,6 +73,6 @@ Each specialist is scored out of 100 by its own lead once its work is checked, a
 
 ## What waits for an owner
 
-A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`swaphop:best`, `swaphop:mute`, `swaphop:preview`). Everything else merges once it is tested.
+A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`swaphop:best`, `swaphop:mute`, `swaphop:preview`); its stats and leaderboard rows. Everything else merges once it is tested.
 
 Only the director commits, opens the one pull request and merges. `.claude/agents/swaphop.md` has what must stay true.
