@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While SKATE_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'skate:preview' = '1', set by the "Curb Club (preview)" button on the admin
-   page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
-   Set it to false to open the game to everyone, then put its card and the rest back (../new-games-launch.md has the
-   steps). Page-only gating like Hunger Trials': it is not security. */
-window.SKATE_PREVIEW = true;
+/* PREVIEW GATE, switched off: the game opened to everyone on 1 January 2027. Set SKATE_PREVIEW to true to make it a private
+   preview again: it then opens only in a browser holding the preview flag (sessionStorage or localStorage 'skate:preview'
+   = '1'), or on localhost. Page-only gating: it is not security. */
+window.SKATE_PREVIEW = false;
+/* ONLINE SWITCH. While SKATE_ONLINE is false there is no Play online button, an invite link only opens the title, no rating
+   is read or sent and no score goes to a leaderboard. Runs, free skate, the lesson and bot battles don't need any of it.
+   On localhost ?online=1 turns it on for that page, so the online tests can still run. _docs/games/skate.md has the steps
+   for switching it on. */
+window.SKATE_ONLINE = false;
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]online=1\b/.test(location.search)) window.SKATE_ONLINE = true;
 (function () {
   if (!window.SKATE_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -24,16 +28,23 @@ window.SKATE_PREVIEW = true;
 <script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Curb Club</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="Curb Club: arcade skateboarding with two-minute runs, long combos, four levels and online score battles. Free to play in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/skate/">
+<meta name="description" content="Curb Club: skateboarding with real weight. Two-minute runs, long combos, four spots, a lesson and score battles against bots. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#15181b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap">
 <script src="/namefilter.js"></script>
-<script src="/e63334287a3deaa3/stats.js" data-game="skate" data-board-in="#title .side" defer></script>
-<script src="/e63334287a3deaa3/elo.js" data-game="skate" defer></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="skate" data-board="off" defer></script>
+<script>
+// the leaderboard and the rating load only with online play (stats.js is deferred, so it reads its settings after this)
+if (window.SKATE_ONLINE) {
+  (function (d) { delete d.board; d.boardIn = '#title .side'; })(document.querySelector('script[src$="/stats.js"]').dataset);
+  document.write('<script src="/e63334287a3deaa3/elo.js" data-game="skate" defer><\/script>');
+}
+</script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
 /* Curb Club: road-sign plain, so the picture does the talking. Pale panels and black type, one narrow face at two weights,
@@ -59,7 +70,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #title{align-items:stretch}#title .side{margin:auto 0;width:min(430px,100%);display:flex;flex-direction:column;gap:12px;color:var(--paper)}
 #logo{margin:0 0 6px -4px;font:800 clamp(84px,13vw,150px)/.78 var(--d);text-transform:uppercase;color:#fff;letter-spacing:-.025em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 #logo span{display:block}
-#title .tag{font-size:22px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.5)}#title .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}#title .btns .wide{grid-column:1/-1;min-height:62px;font:800 25px/1 var(--d)}
+#title .tag{font-size:22px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.5)}#title .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}#gOnline[hidden]~#gCrew{grid-column:1/-1}#title .btns .wide{grid-column:1/-1;min-height:62px;font:800 25px/1 var(--d)}
 #title .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:18px}#title .row a,#title .row button.l{color:var(--paper);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 /* levels */
 .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lv button{position:relative;text-align:left;padding:0;border:var(--ln);background:var(--paper);box-shadow:var(--lift);display:flex;flex-direction:column;min-height:150px}
@@ -133,6 +144,7 @@ html.preview #title .side>div:has(>#brlb-open),html.preview div:has(>#brlb-pin){
 <div id="touch" data-no-ad-refresh aria-hidden="true"><div id="stick"><div id="knob"></div></div><div class="tb" id="tO" data-a="ollie">Ollie</div><div class="tb" id="tF" data-a="flip">Flip</div><div class="tb" id="tK" data-a="grab">Grab</div><div class="tb" id="tG" data-a="grind">Grind</div><div class="tb" id="tM" data-a="manual">Balance</div><div class="tb" id="tS" data-a="special" hidden>Special</div></div>
 
 <section class="scr" id="title" hidden><div class="side"><h1 id="logo" data-noi18n><span>Curb</span><span>Club</span></h1><p class="tag">Two minutes, one board, and a combo you really don't want to drop.</p>
+  <p class="tag" id="offNote" hidden>Online play opens soon. Battle the bots while you wait.</p>
   <div class="btns"><button class="btn go wide" id="gPlay">Play</button><button class="btn" id="gBattle">Battle bots</button><button class="btn" id="gOnline">Play online</button><button class="btn" id="gLesson">Learn to skate</button><button class="btn" id="gCrew">Skater &amp; board</button></div>
   <div class="row"><b id="tGoals"></b><button class="l" id="gSet">Settings &amp; controls</button><a href="/e63334287a3deaa3/" id="home">Back Room</a><span data-lang-toggle></span><button class="btn sm" id="tUnlock" hidden></button></div></div></section>
 
@@ -162,9 +174,10 @@ html.preview #title .side>div:has(>#brlb-open),html.preview div:has(>#brlb-pin){
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
-<script src="../colyseus.js"></script>
-<script src="../netrelay.js"></script>
-<script src="../netrelay-config.js"></script>
+<script>
+// these three call the game server as soon as they load, so they come only with online play
+if (window.SKATE_ONLINE) ['colyseus', 'netrelay', 'netrelay-config'].forEach(function (f) { document.write('<script src="../' + f + '.js"><\/script>'); });
+</script>
 <script src="core.js"></script>
 <script src="levels.js"></script>
 <script src="bots.js"></script>
