@@ -339,12 +339,14 @@ talks to the database; and an invite link opens the menu with a line saying that
 
 How online play works is an owner's decision, so this waits for their go-ahead. When they give it:
 
-1. Set `SQ_ONLINE` to true in `index.html`.
-2. Add `sq` to `netrelay-config.js` and to the invite links on the home page, with `data-invite="sq"` on the card's Play button.
-3. List it with the other online games: `party.js` (a room entry in place of the solo one), `hot.js`, `playingnow.js`,
+1. Mend this first: in Do As I Say, when the friend running the room leaves, the phone that takes over doesn't know which orders have been
+   given (`S.said` is never sent, and `net.js` takes over an empty one), so an order can come twice. `tests/online.js hand` catches it by chance.
+2. Set `SQ_ONLINE` to true in `index.html`.
+3. Add `sq` to `netrelay-config.js` and to the invite links on the home page, with `data-invite="sq"` on the card's Play button.
+4. List it with the other online games: `party.js` (a room entry in place of the solo one), `hot.js`, `playingnow.js`,
    `social.js`, and `'os'` in `gamesearch.js`.
-4. Put the friends back in its words: the card, the phone row, `play/games.json`, the Spanish and the line in `README.md`.
-5. Run `tests/online.js` and the shared tester, then play it in two windows.
+5. Put the friends back in its words: the card, the phone row, `play/games.json`, the Spanish and the line in `README.md`.
+6. Run `tests/online.js` and the shared tester, then play it in two windows.
 
 ## Friends
 

@@ -148,7 +148,7 @@ hud.title = function () {
   col.appendChild(btn(t('New game'), has ? '' : 'go', (b) => { if (has && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = t('Start over? This replaces your saved game'); b.classList.add('warn'); return; } begin(true); }));
   col.appendChild(btn(t('How to play'), '', () => how('title'))); const sb = btn(t('Settings'), '', () => settings('title')); sb.dataset.act = 'settings'; col.appendChild(sb);      // (the Back Room's Shop button goes after this one: gameshop.js)
   const a = el('a', 'btn link', esc(t('Back Room'))); a.href = '/e63334287a3deaa3/'; col.appendChild(a);
-  w.appendChild(el('p', 'fine', esc(t('Preview. Saves in this browser.'))));
+  w.appendChild(el('p', 'fine', esc(t('Saves in this browser.'))));
 };
 function begin(fresh) { shut(true); H.veil.classList.add('on'); setTimeout(() => { LS.story.begin(fresh); last = {}; LS.draw(0); H.veil.classList.remove('on'); pl.lock(); LS.stat('count', fresh ? 'new_game' : 'continue'); }, 380); if (LS.audio) LS.audio.wake(); }
 function pause() {
