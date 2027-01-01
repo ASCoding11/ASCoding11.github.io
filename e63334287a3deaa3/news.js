@@ -117,6 +117,17 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.266', title: 'Groundbreaker: a superhero story you fly through', kind: 'game',
+     games: ['Groundbreaker'], img: 'm/thumbs/groundbreaker.jpg', tags: ['Groundbreaker'], items: [
+      'New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.',
+      'Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.',
+      'Get knocked down and you can get back up, a little stronger each time. Every chapter keeps your best time.']},
+    {date: '2027-01-01', version: '2.265', title: 'WWII: Frontline, a war campaign in eight missions', kind: 'game',
+     games: ['WWII: Frontline:ironveil'], img: 'm/thumbs/ironveil.jpg', tags: ['WWII: Frontline', 'War campaign'], items: [
+      'Eight missions, from a field in Normandy to a radio mast in the snowy Ardennes',
+      'A squad that fights beside you: go in quietly with the rifle butt, or go in loud',
+      'Checkpoints in every mission, a grade at the end and three difficulties',
+      'Mouse and keyboard, or touch. It shows war violence, and blood is off until you turn it on']},
     {date: '2027-01-01', version: '2.264', title: 'Longspur: saddle up for an open-world Western', kind: 'game',
      games: ['Longspur'], img: 'm/thumbs/longspur.jpg', tags: ['Longspur'], items: [
       'New game: ride out across mesas, prairie, a river and pine hills, all on one map with no loading between them.',
