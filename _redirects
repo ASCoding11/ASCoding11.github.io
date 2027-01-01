@@ -103,6 +103,8 @@
 /hush-pools/  /go/hush-pools  200
 /ironveil  /go/ironveil  200
 /ironveil/  /go/ironveil  200
+/ironwing  /go/ironwing  200
+/ironwing/  /go/ironwing  200
 /journeyman  /go/journeyman  200
 /journeyman/  /go/journeyman  200
 /kartwheel  /go/kartwheel  200
@@ -251,6 +253,8 @@
 /windrow/  /go/windrow  200
 /wwii-frontline  /go/wwii-frontline  200
 /wwii-frontline/  /go/wwii-frontline  200
+/wwii-ironwing  /go/wwii-ironwing  200
+/wwii-ironwing/  /go/wwii-ironwing  200
 /yardstick  /go/yardstick  200
 /yardstick/  /go/yardstick  200
 # End of the game addresses
