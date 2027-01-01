@@ -4,8 +4,8 @@
 const test = require('node:test'), assert = require('node:assert');
 const { src } = require('./lib.js');
 const party = src('party.js'), at = party.indexOf('var GAMES = [');
-// a game's page with its own scripts: some keep their code in files of their own
-const whole = d => { const html = src(d + '/index.html'); return [html, ...[...html.matchAll(/<script[^>]*\ssrc="(?!\.\.|https?:|\/)([^"?]+\.js)/g)].map(m => src(d + '/' + m[1]))].join('\n'); };
+// a game's page with its own scripts: some keep their code in files of their own, and some add those to the page later ('js/online.js' in a list)
+const whole = d => { const html = src(d + '/index.html'); return [html, ...[...html.matchAll(/<script[^>]*\ssrc="(?!\.\.|https?:|\/)([^"?]+\.js)|'(js\/[\w-]+\.js)'/g)].map(m => src(d + '/' + (m[1] || m[2])))].join('\n'); };
 const GAMES = new Function('return ' + party.slice(at + 12, party.indexOf('\n  ];', at) + 4))();
 
 for (const g of GAMES) if (!g.solo) test(`${g.n}: the party can join its rooms`, () => {
