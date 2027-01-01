@@ -178,7 +178,7 @@ var lettersIn = document.fonts && document.fonts.load ? Promise.all(['700 20px "
     <label id="netNameRow"><span>Your name</span><input id="netName" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" data-name-filter data-noi18n></label>
     <div id="netDoor">
       <button type="button" id="netMake" class="big">Make a room</button>
-      <form id="netForm"><label for="netCode">Got a code?</label><input id="netCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" data-noi18n><button type="submit" id="netJoin" disabled>Join</button></form>
+      <form id="netForm"><label for="netCode">Got a code?</label><input id="netCode" maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1234" data-noi18n><button type="submit" id="netJoin" disabled>Join</button></form>
     </div>
     <div id="netRoom">
       <div class="code"><span>Room</span><b id="netNo" data-noi18n></b><button type="button" id="netCopy">Copy invite link</button></div>
