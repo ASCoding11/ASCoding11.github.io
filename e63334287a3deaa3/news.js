@@ -117,6 +117,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.262', title: 'Powder Flip', kind: 'game',
+     games: ['Powder Flip:ski'], img: 'm/thumbs/ski.jpg', tags: ['Powder Flip', 'Skiing', 'Tricks', 'Daily'], items: [
+      'Ski down an endless mountain and turn every jump into spins, flips, corks and grabs.',
+      'One life. Harder tricks score more, linking them builds a multiplier, and one fall ends the run.',
+      'Seven places, from sunrise on the ridge to the northern lights.',
+      'A daily mountain that\'s the same for everyone, with its own ranking.',
+      'Finish goals to unlock skiers, outfits and skis.',
+      'Open it by typing ascoding11.com/powder-flip.']},
+    {date: '2027-01-01', version: '2.261.2', title: 'Looks take longer to earn', kind: 'fix',
+     tags: ['Asteroid Run', 'Spire', 'Flip Rider', 'Slide Squad'], items: [
+      'Trails in Asteroid Run, hats in Spire, vehicles and places in Flip Rider, and stripes, kits, wheels and smoke in Slide Squad now cost more coins.',
+      'You keep every coin you have and every look you already own.',
+      'Runners, cars and parts cost the same as before, and playing pays the same.']},
     {date: '2027-01-01', version: '2.261.1', title: 'Name filter update', kind: 'fix',
      items: [
       'Names and gift notes go through an updated name filter that understands Spanish as well as English and hides phone numbers.']},

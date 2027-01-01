@@ -218,6 +218,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/modelkit.js` [notes](_docs/site/modelkit.md): the shared 3D model maker (`window.MK`)
 - `e63334287a3deaa3/peoplekit/` [notes](_docs/site/peoplekit.md): the photo-real people for the realistic 3D games (`window.RealPeople`), used in place of `MK.human`
 - `e63334287a3deaa3/carkit.js` [notes](_docs/site/carkit.md): cars for the 3D games, loaded straight after `modelkit.js`
+- `e63334287a3deaa3/tools-gate.js` [notes](_docs/site/tools-gate.md): the lock on the owners' own tools (Motion Lab, demos, test and workshop pages)
 - `e63334287a3deaa3/tycoon-gate.js` [notes](_docs/site/tycoon-gate.md): the preview gate for the tycoon games
 - `e63334287a3deaa3/tycoon.js` [notes](_docs/site/tycoon.md): the shared numbers for the tycoon games, as `window.Tycoon`
 - `e63334287a3deaa3/tycoon-jobs.js` [notes](_docs/site/tycoon-jobs.md): today's jobs, for the three tycoon games

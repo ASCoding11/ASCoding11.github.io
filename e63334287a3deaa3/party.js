@@ -212,7 +212,9 @@
     { k: 's-forkful', n: 'Forkful', d: 'forkful', solo: 1 },
     { k: 's-mainstream', n: 'Mainstream', d: 'mainstream', solo: 1 },
     { k: 's-thereabouts', n: 'Thereabouts', d: 'thereabouts', solo: 1 },
-    { k: 's-yardstick', n: 'Yardstick', d: 'yardstick', solo: 1 }
+    { k: 's-yardstick', n: 'Yardstick', d: 'yardstick', solo: 1 },
+    { k: 's-ski', n: 'Powder Flip', d: 'ski', solo: 1 },
+    { k: 's-surf', n: 'Greenroom', d: 'surf', solo: 1 }
   ];
   // a solo game has no room limit beyond the party's own
   GAMES.forEach(function (g) { if (g.solo) g.max = MAX; });
