@@ -228,7 +228,7 @@
   let pN = -6, pT = 0, pS = 0;
   function pace(dt) {
     if (document.hidden || dt <= 0 || dt > 3 || turn || (TEST && !Q.has('pace'))) return; if (++pN <= 0) return; pT += dt; if (pT < 1 || pN < 3) return; const ms = pT / pN * 1000; pT = pN = 0; pS = ms > 60 ? pS + 1 : 0; if (pS < 2) return;
-    if (mode === 'play' && !S.over && canStep() && ms > 90) { save.slow = 2; store(); toLow(); } else if (mode === 'title' && canStep()) { save.slow = Math.min(2, (save.slow || 0) + (ms > 130 ? 2 : 1)); store(); pS = -1e9; let ok = false; try { ok = JSON.parse(localStorage.getItem(KEY)).slow === save.slow; } catch (e) {} if (ok) location.reload(); }
+    if (mode === 'play' && !S.over && canStep() && ms > 90) { save.slow = 2; store(); toLow(); } else if (mode === 'title' && scr === 'title' && canStep()) { save.slow = Math.min(2, (save.slow || 0) + (ms > 130 ? 2 : 1)); store(); pS = -1e9; let ok = false; try { ok = JSON.parse(localStorage.getItem(KEY)).slow === save.slow; } catch (e) {} if (ok) location.reload(); }
     else if (ms > 240 && V.R && V.R.getPixelRatio() > 0.3) { V.R.setPixelRatio(V.R.getPixelRatio() * 0.75); pS = 0; }
   }
   function frame(t) { if (window.__sfStop) return; requestAnimationFrame(frame); if (!last) last = t; let dt = (t - last) / 1000; last = t; pace(dt); tick(clamp(dt, 0, 0.25)); } // down to 4 frames a second the surfer still moves at full speed
