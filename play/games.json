@@ -672,6 +672,30 @@
   ]
  },
  {
+  "slug": "say-squish",
+  "folder": "say-squish",
+  "name": "Say Squish!",
+  "cat": "Party",
+  "players": "One player with five bots",
+  "search": "free funny group photo party game",
+  "tag": "Squeeze into the group photo, smile, and shove everyone else out of it.",
+  "about": "Say Squish! is an original party game about one very crowded group photo. Every few seconds the camera flashes, and you score for how much of your face is in the picture. Each round changes the rules: stand in a line for the class photo, hide from the camera in a police line-up, obey the photographer, share one scarf, or work out who made that smell. A show is up to five rounds with five bots and ends with an album of every photo. There are also 31 solo jobs to finish.",
+  "how": [
+   "Press Play and start a show, or pick a solo job.",
+   "Read the card before each round: it says what the camera wants this time.",
+   "Move to where your face will be seen, and stand still just before the flash so you smile.",
+   "Hop on somebody to squash them flat, or hop into them to knock them over.",
+   "The last round counts double. Then look through the album and put a heart on your favourite photo."
+  ],
+  "controls": "Arrow keys or WASD to move, Space to hop, Esc to pause. On a phone held upright, slide your left thumb to move and tap HOP.",
+  "tips": [
+   "A smile goes stale if you hold it too long, so stop moving just before the flash, not ages before.",
+   "Taller beans at the back, you in front: being blocked costs more than being off to one side.",
+   "A star on the floor means that spot counts double in the photo.",
+   "A secret dare in your corner of the screen is worth going for only if you still get your face in."
+  ]
+ },
+ {
   "slug": "stringwatch",
   "folder": "stringwatch",
   "name": "Stringwatch",

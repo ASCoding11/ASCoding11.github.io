@@ -2,12 +2,12 @@
 
 `e63334287a3deaa3/say-squish/` · [All notes](../../README.md)
 
-Say Squish! (working title; **preview, admin page only**: the script at the top of its `index.html` sends anyone without the
-`saysquish:preview` flag, which the admin page's "Say Squish! (preview)" card sets, back to the Back Room before
-anything loads; localhost always opens it. While it is a preview it has no Back Room card, phone row, typed address,
-shop, Spanish, sitemap or What's new entry). **One way round the gate:** an invite link, `index.html#sq-mop-123`,
-opens for anyone (`SQ_GUEST`), but only that room: no solo play, no other codes. A party game for 2 to 8 phones in
-the same room, held upright (December 2026).
+Say Squish! (Back Room, Party games; open to everyone since January 2027, typed address `/say-squish`). A party game,
+played alone with bots for now: **rooms with friends are switched off** (`window.SQ_ONLINE` at the top of its
+`index.html`; see "Opening rooms" below). It was made for 2 to 8 phones in the same room, held upright (December 2026).
+
+`window.SQ_PREVIEW` at the top of `index.html` is off since it opened. Turned on, it sends anyone without the
+`saysquish:preview` flag back to the Back Room before anything loads; nothing sets that flag any more.
 
 Everybody is a bean on a photographer's stage. A photo is taken every few seconds, and you score for how much of your
 face is in it. Left thumb moves, HOP jumps. Standing still makes you smile, but smiles go stale. Landing on somebody
@@ -204,7 +204,7 @@ there were other rounds.
   air are smaller and fly over the faces (`word` in `game.js`, the loose props in `draw.js`). Up to four players nothing is different. In
   every round with six or more, SQUISH, WAAAH, BLESS YOU! and LOOSE! about other people are held back for the last 1.2 s before the flash
   (`hush` in `game.js`; the sounds and puffs stay), because in Biggest Fan they covered the picture just as people lined up.
-- **Bad Mirror** (`mirror`, preview only like the rest): a mirror stands down the middle and people are paired. One of each pair
+- **Bad Mirror** (`mirror`): a mirror stands down the middle and people are paired. One of each pair
   is real, the other is the reflection and has to be where the real one's mirror image would be: as far from the glass, as deep, and
   in the air when they are. Roles swap every photo and pairs change (`cast`, from the seed and photo number only; with an odd number
   one real one has two copying). You can't cross the glass. **On their feet people squeeze past each other** (`MIRROR.squeeze`:
@@ -223,7 +223,7 @@ there were other rounds.
   **Don't tune this with no delay only**: making the real one's life easier (`far`, `up`, `squeeze`) lifts all three together, so
   what looks even with bots is lopsided for friends on their own phones. **Still weak**: over the internet the reflection's job is
   harder for a friend than for whoever runs the room. Eight players and their reflections are crowded to look at. Not tried with people.
-- **Who Was It?** (`who`, preview only like the rest): one player, or the dog, has a tummy ache and lets out three little
+- **Who Was It?** (`who`): one player, or the dog, has a tummy ache and lets out three little
   green puffs a photo. Only the culprit's own screen says so. A puff comes up 0.6 to 2 s after it is let out (`late`, `later`)
   and up to 1.65 away (`off`), so it is a clue and not a pointer. With two or three there is nobody else to suspect, so theirs
   comes up further off (`from`, `off`: 0.6 to 2.7 with two, 0.4 to 2.1 with three), and
@@ -331,13 +331,28 @@ Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so
 - `net.js` (`SQNet`): friends. `game.js`: the page. `scene()` gets a fresh copy of the view `V` every frame, so anything drawn that has to
   last from one frame to the next goes inside an object made with `V`, like `V.air` (the wind). `window.__sq` is there for the tests.
 
+## Opening rooms
+
+With `SQ_ONLINE` false the menu has one button, Play, and no code box; `enter()` in `game.js` does nothing, so the game never
+talks to the database; and an invite link opens the menu with a line saying that playing with friends isn't open yet.
+`window.SQ_ONLINE = true` set before the page loads turns rooms on for tests (`tests/online.js` and the shared tester do).
+
+How online play works is an owner's decision, so this waits for their go-ahead. When they give it:
+
+1. Set `SQ_ONLINE` to true in `index.html`.
+2. Add `sq` to `netrelay-config.js` and to the invite links on the home page, with `data-invite="sq"` on the card's Play button.
+3. List it with the other online games: `party.js` (a room entry in place of the solo one), `hot.js`, `playingnow.js`,
+   `social.js`, and `'os'` in `gamesearch.js`.
+4. Put the friends back in its words: the card, the phone row, `play/games.json`, the Spanish and the line in `README.md`.
+5. Run `tests/online.js` and the shared tester, then play it in two windows.
+
 ## Friends
 
 The site's usual way: Firebase anonymous sign-in, room `rooms/sq-<word>-<three digits>`, each phone writes only
 `players/<its uid>`. **Room prefix `sq`** (don't reuse it). It goes over the relay with its own test for the prefix
 passed to `NetRelay.database()`, so `netrelay-config.js` was not touched; that means taking a prefix out of the list
 there doesn't move this game back to Firebase, but blanking the relay's address does (tested, and the existing
-database rules allow it). When it opens to everyone, add `sq` to that list and to the invite links on the home page.
+database rules allow it).
 
 - One phone runs the show and says so in its `g` (settings and when it took over); the rest follow it. If it goes
   quiet for 3.5 s, or its page is put away, whoever has been there longest carries on from the last thing it heard.
