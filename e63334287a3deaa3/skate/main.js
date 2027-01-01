@@ -24,7 +24,8 @@ const goalsDone = () => CC.LEVELS.reduce((n, L) => n + PROG.g[L.id].length, 0), 
 document.documentElement.classList.toggle('preview', PREVIEW);
 const byId = (l, id) => Math.max(0, l.findIndex((x) => x.id === id)); const LOOK = Object.assign({ crew: 'nia', deck: 'plain', fit: 'own' }, store.get('look', {}));
 const look = () => ({ crew: byId(CG.CREW, LOOK.crew), deck: byId(CG.DECKS, LOOK.deck), fit: byId(CG.FITS, LOOK.fit) }); if (!open(CG.CREW[look().crew])) LOOK.crew = 'nia'; if (!open(CG.DECKS[look().deck])) LOOK.deck = 'plain'; if (!open(CG.FITS[look().fit])) LOOK.fit = 'own';
-const stat = (f, k, v) => { try { if (window.BackRoomStats) BackRoomStats[f](k, v); } catch (e) {} };
+const ONLINE = !!window.SKATE_ONLINE; // the one switch for online play and shared ranking (index.html)
+const stat = (f, k, v) => { try { if (ONLINE && window.BackRoomStats) BackRoomStats[f](k, v); } catch (e) {} };
 
 // ---------- state ----------
 const S = CG.stage($('view'), SET.gfx === 'low' || (SET.gfx === 'auto' && TOUCH) ? 'low' : 'high'), FX = CG.fx(S);
@@ -301,6 +302,7 @@ function startNet(c) { NET.lastId = c.id; NET.a = ''; const ids = [NET.uid, ...[
 function hostStart() { const c = NET.cfg, h = 1 + [...G.others.keys()].filter((k) => NET.live(k)).length; NET.cfg = Object.assign({}, c, { id: 1 + ((Math.random() * 1e9) | 0), seed: (Math.random() * 4e9) >>> 0, t: Math.round(NET.now() + 4000), nb: partyRoom() ? 0 : clamp(c.fill - h, 0, MAX - h) }); if (h + NET.cfg.nb < 2 && c.mode === 'slam' && !partyRoom()) NET.cfg.nb = 1; NET.auto = 0; store.set('cfg', { level: c.level, mode: c.mode, fill: c.fill, skill: c.skill }); NET.pub(1); startNet(NET.cfg); }
 const setMsg = (t, bad) => { $('netMsg').textContent = t ? tr(t) : ''; $('netMsg').classList.toggle('err', !!bad); };
 async function goOnline(code) {
+  if (!ONLINE) return;
   const name = cleanName($('name').value); if (!name) { setMsg('Type a name first.', 1); $('name').focus(); return; } NET.name = name; try { localStorage.setItem('skate:name', name); } catch (e) {} $('onGo').disabled = $('onQuick').disabled = true; setMsg('Connecting…');
   try { let typed = ''; await until(NET.init(), 40000, BLOCKED); if (code === '*') { let best = 'pub-1', bn = -1; for (let i = 1; i <= 4; i++) { const n = await until(NET.count(PREFIX + '-pub-' + i), 8000, BLOCKED); if (n < MAX && n > bn) { bn = n; best = 'pub-' + i; } } code = best; } else { code = String(code || '').toLowerCase().replace(/^gr-/, '').replace(/[^a-z0-9-]/g, '').slice(0, 17); typed = code; if (!code) code = String(1000 + Math.floor(Math.random() * 9000)); store.set('room', code); } await NET.join(PREFIX + '-' + code); await new Promise((r) => setTimeout(r, 700)); elect(); setMsg(''); NET.auto = isPub() ? NET.now() + 12000 : 0; if (screen === 'online') drawLobby(); if(window.NetKeep&&NetKeep.alone)NetKeep.alone(typed, () => NET.refs ? G.others.size : -1); } catch (e) { NET.leave(); setMsg(e.message || String(e), 1); } $('onGo').disabled = $('onQuick').disabled = false;
 }
@@ -331,7 +333,7 @@ function drawLevels() {
 }
 $('lvGo').onclick = () => { const L = CC.LEVELS.find((q) => q.id === sel); store.set('last', sel); if (selMode === 'vs') startLocal(L, opt.mode, opt.n, opt.skill); else begin('run', L); }; $('lvFree').onclick = () => { store.set('last', sel); begin('free', CC.LEVELS.find((q) => q.id === sel)); };
 if (PREVIEW) { $('tUnlock').hidden = false; $('tUnlock').onclick = () => { CA.fx('ui'); store.set('unlock', store.get('unlock', 0) === 1 ? 0 : 1); if (!open(CG.CREW[look().crew])) LOOK.crew = 'nia'; if (!open(CG.DECKS[look().deck])) LOOK.deck = 'plain'; if (!open(CG.FITS[look().fit])) LOOK.fit = 'own'; drawTitle(); }; }
-const toLevels = (m) => () => { selMode = m; sel = store.get('last', 'school'); show('levels', 1); }; $('gPlay').onclick = () => choose(toLevels('solo')); $('gBattle').onclick = () => choose(toLevels('vs')); $('gOnline').onclick = () => choose(() => { show('online', 1); drawLobby(); }); $('gLesson').onclick = () => begin('lesson', CC.LESSON); $('gCrew').onclick = () => show('crew', 1); $('gSet').onclick = () => show('settings', 1); for (const b of document.querySelectorAll('[data-back]')) b.onclick = goBack; $('setBack').onclick = goBack;
+const toLevels = (m) => () => { selMode = m; sel = store.get('last', 'school'); show('levels', 1); }; $('gPlay').onclick = () => choose(toLevels('solo')); $('gBattle').onclick = () => choose(toLevels('vs')); $('gOnline').hidden = !ONLINE; $('gOnline').onclick = () => choose(() => { show('online', 1); drawLobby(); }); $('gLesson').onclick = () => begin('lesson', CC.LESSON); $('gCrew').onclick = () => show('crew', 1); $('gSet').onclick = () => show('settings', 1); for (const b of document.querySelectorAll('[data-back]')) b.onclick = goBack; $('setBack').onclick = goBack;
 $('bPause').onclick = pause; $('pGo').onclick = resume; $('pRe').onclick = again; $('pSet').onclick = () => show('settings', 1); $('pQuit').onclick = quit; $('eMenu').onclick = quit; $('eBack').onclick = () => { const vs = !!G.match; quit(); selMode = vs ? 'vs' : 'solo'; sel = store.get('last', 'school'); show('levels', 1); };
 $('eAgain').onclick = () => { if (online()) { G.s = null; G.match = null; G.duel = null; clearSkaters(); hud(false); G.mode = 'menu'; show('online'); NET.auto = isPub() ? NET.now() + 10000 : 0; NET.pub(1); drawLobby(); elect(); } else if (G.match) startLocal(G.L, G.match.mode, G.match.bots.length, G.match.skill); else again(); };
 // Where skaters stand in the menus: by the start, turned so the sun lights their faces from one side, with nothing between them and the camera.
@@ -396,6 +398,6 @@ addEventListener('resize', S.size); if (window.visualViewport) visualViewport.ad
 
 // ---------- start ----------
 CA.set(Object.assign({ low: S.low }, SET)); toMenu(); show('title'); requestAnimationFrame(frame);
-{ const h = /^#gr-([a-z0-9-]{1,17})$/.exec(location.hash); if (h) { show('online', 1); drawLobby(); $('room').value = h[1]; setMsg('You were invited. Type your name and join.'); if (partyRoomCode(h[1]) && $('name').value) goOnline(h[1]); } } function partyRoomCode(c) { return /^p[a-hjkmnp-z2-9]{6}$/.test(c); }
+{ const h = /^#gr-([a-z0-9-]{1,17})$/.exec(location.hash); if (h && !ONLINE) $('offNote').hidden = false; else if (h) { show('online', 1); drawLobby(); $('room').value = h[1]; setMsg('You were invited. Type your name and join.'); if (partyRoomCode(h[1]) && $('name').value) goOnline(h[1]); } } function partyRoomCode(c) { return /^p[a-hjkmnp-z2-9]{6}$/.test(c); }
 if (LOCAL) window.__cc = { G, S, C, CC, CG, begin, startLocal, show, NET, PROG, SET, held, stepN(n, f) { for (let i = 0; i < n; i++) { if (f) f(i); step(); } }, noCard: () => { G.cardAt = 0; go(); }, info: () => S.R.info.render, camera, KB };
 })();
