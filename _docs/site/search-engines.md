@@ -22,7 +22,8 @@ ascoding11.com; the github.io list is kept so Google comes back to the old addre
 
 **A new public page** goes in `sitemap.xml`, and in `_routes.json` if it is under `play/`, because the middleware also
 adds the AdSense site code there. `node --test _tests/main-address.test.js` checks both the addresses and the `play/`
-pages, and that the list stays under Cloudflare's 100.
+pages, and that the list stays under Cloudflare's 100. The eight Explore landmark pages left the list in
+January 2027, when it reached 100: they name ascoding11.com themselves, so the middleware changed nothing in them.
 
 **Descriptions:** Google cuts a page's description at about 155 characters and its title at about 60, so the public pages'
 fit in that, with "free" and what the page does first. The home page's title and description (seven copies in `index.html`,
