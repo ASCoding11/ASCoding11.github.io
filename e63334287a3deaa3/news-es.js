@@ -7,6 +7,22 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Longspur: saddle up for an open-world Western": "Longspur: ensilla para un juego del Oeste en mundo abierto",
+    "New game: ride out across mesas, prairie, a river and pine hills, all on one map with no loading between them.": "Juego nuevo: cabalga por mesetas, praderas, un río y colinas de pinos, todo en un solo mapa sin cargas de por medio.",
+    "Five jobs for the sheriff: chase off rustlers, guard the pay coach, clear a hideout and stand against the gang at dusk.": "Cinco trabajos para la sheriff: ahuyenta a los cuatreros, escolta la diligencia de la paga, limpia un escondite y planta cara a la banda al anochecer.",
+    "When the story ends, the wanted posters don't. Track outlaws to their camps, hunt, or catch the train.": "Cuando la historia termina, los carteles de se busca siguen. Rastrea forajidos hasta sus campamentos, caza o toma el tren.",
+    "Longspur": "Longspur",
+    "Greenroom": "Greenroom",
+    "Surfing": "Surf",
+    "Tricks": "Trucos",
+    "Daily": "Diario",
+    "A brand-new surfing game: paddle in, stand up and ride each wave to its very end.": "Un juego de surf totalmente nuevo: rema, ponte de pie y surfea cada ola hasta el final.",
+    "Carve the face, launch airs off the lip, spin, flip and grab your board six different ways.": "Talla la pared de la ola, sal volando desde el labio, gira, da volteretas y agarra la tabla de seis formas.",
+    "Slow down at the right moment and the wave closes over you: that's the barrel.": "Frena en el momento justo y la ola se cierra sobre ti: eso es el tubo.",
+    "You always see what the wave does next, so every wipeout is yours to fix.": "Siempre ves lo que la ola hará después, así que cada caída tiene arreglo.",
+    "Five breaks, 39 goals, and new surfers, suits and boards to unlock by playing.": "Cinco rompientes, 39 metas y surfistas, trajes y tablas nuevos que se desbloquean jugando.",
+    "Today's swell gives everyone the same waves until midnight.": "El oleaje de hoy trae las mismas olas para todos hasta la medianoche.",
+    "Open it by typing ascoding11.com/greenroom.": "Ábrelo escribiendo ascoding11.com/greenroom.",
     "Powder Flip": "Powder Flip",
     "Skiing": "Esquí",
     "Tricks": "Trucos",
