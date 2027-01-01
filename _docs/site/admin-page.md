@@ -9,7 +9,7 @@ key in the browser with both (a wrong password shows "Wrong password"; a wrong n
 number") and keeps it only in memory; Lock or reloading forgets it. Above its tabs, each unreleased game's preview
 button is a card with a screenshot and a one-line description, so the games can be told apart: the pictures are 480
 × 300 copies in `d06440218d1813a3/thumbs/` (from each game's `preview.jpg`, or a shot of its menu for Grand
-Burglary, WWII Frontline: Warzone and Longspur, which have none yet). When a game gets a better `preview.jpg`, or a
+Burglary and WWII Frontline: Warzone, which have none yet). When a game gets a better `preview.jpg`, or a
 new preview game is added, make its thumb the same size and add its card there. It reads Firestore (chat, feedback)
 and the Realtime Database (the Stats tab's leaderboard nodes) with the same anonymous Firebase account the games use
 in that browser (no Google sign-in), so **the lock on the saved chat and feedback is the sealing, not the rules**:
