@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While BT_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'blacktie:preview' = '1', set by the "Agent 00X (preview)" button on the
-   admin page), or on localhost (development and tests). Without the flag the page shows "Not available yet" and loads
-   none of the game's scripts. Set it to false to open the game to everyone (then add its Back Room card, phone row and
-   What's new entry; see README). Page-only gating like WWII: Frontline': it is not security. */
-window.BT_PREVIEW = true;
+/* OPEN TO EVERYONE since January 2027. Set BT_PREVIEW to true to make the game a private preview again: it then runs only
+   in a browser that holds the preview flag (sessionStorage or localStorage 'blacktie:preview' = '1'), or on localhost
+   (development and tests). Without the flag the page shows "Not available yet" and loads none of the game's scripts.
+   Page-only gating, like WWII: Frontline's: it is not security. */
+window.BT_PREVIEW = false;
 (function () {
   if (!window.BT_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -24,7 +23,9 @@ window.BT_PREVIEW = true;
 <script src="js/es.js"></script> <!-- the game's Spanish -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agent 00X</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/blacktie/">
+<meta name="description" content="Agent 00X: a 3D spy action game on the Amalfi Coast. Sneak, drive and shoot through five story missions, or roam the town. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +99,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 .set label{color:rgba(246,241,231,.82)} .set select,.set input[type=range]{width:100%;min-height:36px;background:#1b2438;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
 .set input[type=range]{border:0;background:transparent;padding:0;accent-color:var(--gold)} .set input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);justify-self:start}
 .set .note{grid-column:1/-1;font-size:12.5px;line-height:1.45;color:var(--ink-dim);margin:-4px 0 4px}
+.cred{font-size:12.5px;line-height:1.5;color:var(--ink-dim);margin:18px 0 0} .cred a{color:var(--gold)}
 .set .lng{--accent:var(--gold);--accent-ink:#1d1a10;--panel:#1b2438;--ink-2:var(--ink-dim)}
 .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap} .tabs .btn{min-height:38px;padding:7px 16px;font-size:13.5px} .tabs .btn[aria-pressed=true]{background:var(--gold);color:#1d1a10;border-color:var(--gold)}
 .ctl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;font-size:14px;line-height:1.4;align-items:start} .ctl[hidden]{display:none}
@@ -499,7 +501,8 @@ if (!window.BT_LOCKED) LoadScreen.open({
     <label for="sC">Camera shake</label><input id="sC" type="checkbox" name="camShake">
     <label for="sH">Vibration</label><input id="sH" type="checkbox" name="vibrate">
     <label for="sB">Blood effects</label><input id="sB" type="checkbox" name="blood">
-  </form></div>
+  </form>
+  <p class="cred">People: Microsoft Rocketbox. Some of the moves: the 100STYLE Dataset by Ian Mason (CC BY 4.0), changed for this game. <a href="CREDITS.md" target="_blank" rel="noopener">All credits</a></p></div>
   <div class="row"><button class="btn primary" id="setBack">Done</button></div>
 </div></div>
 

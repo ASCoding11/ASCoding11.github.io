@@ -47,7 +47,7 @@
   'use strict';
   if (window.BackRoomKeep) return;
   var OWN = {
-    '2048': 'g48:', 'asteroid-run': 'asteroid-run:', beatvault: 'beatvault:', blitzline: 'blitzline:', blockstorm: 'blockstorm_', crosswind: 'crosswind:', drift: 'drift:', ebbwork: 'ebbwork:',
+    '2048': 'g48:', 'asteroid-run': 'asteroid-run:', beatvault: 'beatvault:', blacktie: 'blacktie:', blitzline: 'blitzline:', blockstorm: 'blockstorm_', crosswind: 'crosswind:', drift: 'drift:', ebbwork: 'ebbwork:',
     escapade: 'escapade:', fairwild: 'fairwild:', fastbreak: 'fastbreak:', flipline: 'flipline:', glidepuck: 'glidepuck:', gridpop: 'gridpop:', halfsky: 'halfsky:',
     'hush-pools': 'hushpools:', ironveil: 'ironveil:', 'keyed-up': 'keyedup:', ironwing: 'ironwing:', longhunt: 'longhunt:', 'melon-merge': 'melon-merge:', paddock: 'paddock:', pitchside: 'pitchside:',
     rampline: 'rampline:', rimshot: 'rimshot:', ringout: 'ringout:', roadhop: 'roadhop:', rollaway: 'rollaway:', sandspike: 'sandspike:', skate: 'skate:', ski: 'powderflip:', smooshery: 'smooshery:',
