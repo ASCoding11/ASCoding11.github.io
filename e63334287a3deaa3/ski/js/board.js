@@ -16,8 +16,9 @@
   const LIVE = !/^(localhost|127\.|0\.0\.0\.0|\[::1\])|\.localhost$/.test(location.hostname) && !navigator.webdriver; // tests never touch the real board
   const CHECK = new URL('check.js', document.currentScript.src).href, PAIR = (navigator.hardwareConcurrency || 2) > 3 ? 2 : 1; // runs ridden again at once
   PF.Board = {
-    p: null, uid: null, cache: {}, live: LIVE, q: Promise.resolve(), had: {}, seen: {}, at: new Set(), turn: 0, // had: the best of yours that's in the ranking; seen: what riding a run again said
+    p: null, uid: null, cache: {}, live: LIVE, q: Promise.resolve(), seen: {}, at: new Set(), turn: 0, // seen: what riding a run again said
     today() { const d = new Date(), z = (n) => String(n).padStart(2, '0'); return '' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()); },
+    key(day, q) { return [day, q.uid, q.s, q.m].join(); },
     seed(day) { return PF.hashStr('powder-flip ' + day); },
     name() { for (const k of ['ol:name', 'party:name']) { const n = clean(raw(k)).slice(0, 14); if (n) return n; } return 'Skier'; },
     init() { if (!LIVE) return Promise.reject(new Error('local')); if (!this.p) this.p = (async () => {
@@ -29,10 +30,10 @@
     send(day, r, col) { const go = () => this.put(day, r, col), p = this.q.then(go, go); this.q = p.catch(() => {}); return p; },
     async put(day, r, col) {
       const u = r.uid, s = Math.round(r.s), m = Math.round(r.m); if (!r.tape || !u || !(s > 0)) return; await this.init(); if (u !== this.uid) return; // (a run begun before we knew who was riding started from the wrong spot)
-      if (this.had[day] == null) { const v = (await soon(this.ref(day, u).once('value'), 15000)).val(); this.had[day] = v && v.e === PF.VER ? +v.s || 0 : 0; } if (this.had[day] >= s) return;
+      const v = (await soon(this.ref(day, u).once('value'), 15000)).val(); if (v && v.e === PF.VER && +v.s >= s) return; // (asked every time: another tab or computer of yours may have done better since)
       const who = { n: this.name(), c: col || '#ff6a2c', x: 0, z: 0, h: 0, ts: firebase.database.ServerValue.TIMESTAMP, s, m }, w = {};
       w['sj-d' + day + '/players/' + u] = Object.assign({ k: String(r.k || '').slice(0, 40), p: Math.round(r.p || 0), e: PF.VER }, who); w['sj-r' + day + '/players/' + u] = Object.assign({ t: r.tape }, who);
-      try { await soon(this.db.ref('rooms').update(w), 30000); } catch (e) { delete this.had[day]; throw e; } this.had[day] = s; this.seen[[day, u, s, m].join()] = true; delete this.cache[day];
+      await soon(this.db.ref('rooms').update(w), 30000); this.seen[this.key(day, { uid: u, s, m })] = true; delete this.cache[day];
       // runs from days nobody can be riding any more aren't needed: take yours away
       const t = new Date(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6) - 2), z = (n) => String(n).padStart(2, '0'), from = '' + t.getFullYear() + z(t.getMonth() + 1) + z(t.getDate()), old = {};
       for (const d of r.days || []) if (/^\d{8}$/.test(d) && d < from) old['sj-r' + d + '/players/' + u] = null; if (Object.keys(old).length) this.db.ref('rooms').update(old).catch(() => {});
@@ -50,16 +51,21 @@
     },
     // true or false once the run has been ridden again, undefined if it couldn't be (no answer, or the ranking was left)
     async holds(day, q, turn) {
-      const k = [day, q.uid, q.s, q.m].join(); if (k in this.seen) return this.seen[k];
-      try { const v = (await soon(this.ref(day, q.uid, 'r').once('value'), 15000)).val(), t = v && v.t; if (turn !== this.turn) return; const r = typeof t === 'string' ? await this.ride(day, q.uid, t) : null; return this.seen[k] = !!r && r.s === q.s && r.m === q.m; } catch (e) {}
+      const k = this.key(day, q); if (k in this.seen) return this.seen[k];
+      try { const v = (await soon(this.ref(day, q.uid, 'r').once('value'), 15000)).val(), t = v && v.t; if (turn !== this.turn) return; const r = typeof t === 'string' && t.length <= PF.TAPE_MAX && (v.s > q.s || (v.s === q.s && v.m === q.m)) ? await this.ride(day, q.uid, t) : null; return this.seen[k] = !!r && r.s === v.s && r.m === v.m; } catch (e) {} // (more than the line says: they beat it after this list was read)
     },
     stop() { this.turn++; for (const f of [...this.at]) f(); },
-    // the best eight that hold up, and your own line: row(line, place) is called for each as soon as it has been ridden again. Gives how many there were
+    // the best eight that hold up, and your own line: row(line, place) is called for each as soon as it has been ridden again. Gives n, how many there were, and lost: whether any couldn't be checked
     async top(day, row) {
-      this.stop(); const turn = this.turn, L = await this.rows(day), job = [], go = (i) => job[i] || (job[i] = this.holds(day, L[i], turn)), me = L.findIndex((q) => q.me); let n = 0, lost = 0, mine = false;
-      for (let i = 0; i < L.length && n < 8; i++) { for (let j = i; j < Math.min(L.length, i + PAIR); j++) go(j); const ok = await go(i); if (turn !== this.turn) return n; if (ok) { row(L[i], n++); if (i === me) mine = true; } else if (ok === undefined) lost++; }
-      if (me >= 0 && !mine) { const ok = await go(me); if (turn !== this.turn) return n; if (ok) { let up = 0; for (let i = 0; i < me; i++) if (this.seen[[day, L[i].uid, L[i].s, L[i].m].join()] !== false) up++; row(L[me], up); n++; } }
-      if (!n && lost) throw new Error('check'); return n;
+      this.stop(); const turn = this.turn, L = await this.rows(day), till = Date.now() + 120000, job = [], fresh = [], me = L.findIndex((q) => q.me); let n = 0, at = 0, bad = 0, lost = 0, mine = false;
+      const go = (i) => { if (!job[i]) { fresh[i] = !(this.key(day, L[i]) in this.seen); job[i] = this.holds(day, L[i], turn); } return job[i]; }, sure = async (i) => { const ok = await go(i); return ok === undefined && turn === this.turn ? job[i] = this.holds(day, L[i], turn) : ok; }; // (no answer: ask once more)
+      for (let i = 0; i < L.length && n < 8; i++) {
+        if (bad > 29 || lost > 3 || Date.now() > till) { lost++; break; } // junk can't keep anyone waiting for ever, and what it was is remembered, so the next look gets further down
+        for (let j = i; j < Math.min(L.length, i + PAIR); j++) go(j); const ok = await sure(i); if (turn !== this.turn) break;
+        if (ok) { row(L[i], at++); n++; if (i === me) mine = true; } else if (ok === undefined) { at++; lost++; } else if (fresh[i]) bad++; // a run that couldn't be checked keeps its place, so nobody is shown higher than they are
+      }
+      if (me >= 0 && !mine && turn === this.turn) { const ok = await sure(me); if (ok && turn === this.turn) { let up = 0; for (let i = 0; i < me; i++) if (this.seen[this.key(day, L[i])] !== false) up++; row(L[me], up); n++; } }
+      if (!n && lost && !bad) throw new Error('check'); return { n, lost };
     }
   };
 })();

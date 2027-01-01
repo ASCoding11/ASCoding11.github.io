@@ -533,7 +533,7 @@
   const VER = PF.VER = 1, ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_', IDX = {}; for (let i = 0; i < 64; i++) IDX[ABC[i]] = i;
   // where you start on a daily mountain: a little to the side, and a different spot for each player, so a run copied from someone else soon goes wrong
   PF.spot = (day, uid) => uid ? (PF.hashStr('start ' + day + ' ' + uid) / 4294967296 - 0.5) * 6 : 0;
-  PF.TAPE_STEPS = 120 * 60 * 40; PF.TAPE_MAX = 900000; // forty minutes of riding; letters
+  PF.TAPE_STEPS = 120 * 60 * 40; PF.TAPE_MAX = 300000; // forty minutes of riding; letters
   const six = (v) => { v = Math.round(clamp(+v || 0, -1, 1) * 16); return v === 0 ? 0 : v / 16; };
   // the presses as they're ridden: a stick or a thumb is read to a sixteenth, so what is written down is exactly what was ridden
   PF.tidy = (I, O) => { O.x = six(I.x); O.y = six(I.y); O.j = !!I.j; return O; };

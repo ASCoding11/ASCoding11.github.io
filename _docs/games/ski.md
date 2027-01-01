@@ -41,11 +41,15 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
   localhost never write to it.
 - **Scores are checked before they show.** A daily run writes down what was pressed (`PF.Tape`), and it goes to
   `rooms/sj-r<YYYYMMDD>/players/<uid>` as `t`, in the same write as the score. Whoever opens the ranking rides the
-  top runs again in a worker (`js/check.js`, `PF.Replay`), and a line shows only if it comes to the same score and
-  metres. Each player starts up to 3 m to the side of the others (`PF.spot`, from the day and their id), so someone
-  else's run doesn't work as your own. A daily run therefore needs the player's id before it starts: `begin` waits up
-  to 4 s for it, and a run begun without one counts only in this browser. A player's replays from more than two days ago are
-  taken away when they next send a score. What a check can't tell is whether a person or a program pressed the keys.
+  top runs again in a worker (`js/check.js`, `PF.Replay`), and a line shows only if it comes to exactly the score and
+  metres written down with it, and no less than the line says. A run that couldn't be fetched keeps its place without a
+  line, and the daily screen says places may change. The looking ends after 30 runs that don't hold up, 4 that couldn't
+  be fetched or two minutes, and no replay longer than `PF.TAPE_MAX` is ridden. Each player starts up to 3 m to the side
+  of the others (`PF.spot`, from the day and their id), so someone else's run doesn't work as your own. A daily run
+  therefore needs the player's id before it starts: `begin` waits up to 4 s for it (1.5 s with R or Ride again), and a
+  run begun without one counts only in this browser, which the end screen says. `put` reads the stored score before every
+  write, so a second tab never lowers it. A player's replays from more than two days ago are taken away when they next
+  send a score. What a check can't tell is whether a person or a program pressed the keys.
 - **Saved in this browser:** `powderflip:v1` (bests, runs, goals done, what you wear, lessons seen, settings, daily
   bests). The bests are written when a run ends and when it is left (`leave`: Menu, Start again, R, the page closed or
   put away), and a new daily best goes to the ranking at the same moments (and again at the end of the run if the first send got no
