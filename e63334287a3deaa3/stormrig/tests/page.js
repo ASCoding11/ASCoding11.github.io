@@ -10,7 +10,7 @@ const say = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(1) + 's', .
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
   const open = async save => {
-    const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, storageState: { cookies: [], origins: save ? [{ origin: ORIGIN, localStorage: [{ name: 'stormrig:save', value: JSON.stringify(save) }] }] : [] } }), p = await ctx.newPage();
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 960, height: 540 }, storageState: { cookies: [], origins: save ? [{ origin: ORIGIN, localStorage: [{ name: 'stormrig:save', value: JSON.stringify(save) }] }] : [] } }), p = await ctx.newPage();
     p.on('pageerror', e => ok(false, 'page error: ' + e.message)); await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort()); await p.goto(PAGE, { waitUntil: 'commit' }); await title(p); return p;
   };
   const title = p => p.waitForFunction('window.SR && SR.Menu && SR.Menu.at === "title" && !LoadScreen.up', null, { timeout: 90000 });

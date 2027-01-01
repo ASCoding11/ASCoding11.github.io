@@ -1,4 +1,4 @@
-// Stormrig: an admin-only preview. SR is the game, SR.G what is going on now, SR.save what is kept
+// Stormrig. SR is the game, SR.G what is going on now, SR.save what is kept
 const plays = () => SR.G.running && !SR.G.paused && !SR.Menu.at && getComputedStyle(document.querySelector('#load')).opacity === '0';
 // (the loading screen fades by the real clock, which the test clock doesn't move)
 const faded = async t => { for (let i = 0; i < 300 && !await t.eval(() => getComputedStyle(document.querySelector('#load')).opacity === '0'); i++) await new Promise(ok => setTimeout(ok, 20)); };
