@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: worked and unworked stone, modelled in code (world.js stands it where it goes and paints it; its grain,
+ * Starving Trials: worked and unworked stone, modelled in code (world.js stands it where it goes and paints it; its grain,
  * lichen and cracks are drawn by the tree material's stone shader, which goes by where a point is in the world).
  *
  * Only looks: what stops a body, a blade or an arrow is the round posts and flat tops world.js keeps. The shapes here are

@@ -8,7 +8,7 @@ and the Locker screen with its turning preview; the game's own `locker.js` says 
 The header of the file is the full contract. Load `captains.js` in the `<head>`, then the game's
 `shop/catalog/<game>.js`, `lockerkit.js` and `locker.js`. Looks are numbered from 1 in the catalogue's order (so add
 new ones at the end of the last run or saved looks change). Looks earned by playing (`earned:`) are numbered from 61
-and are not in the catalogue. Agent 00X, Hunger Trials and Grand Burglary no longer have any (December 2026): theirs
+and are not in the catalogue. Agent 00X, Starving Trials and Grand Burglary no longer have any (December 2026): theirs
 moved into the catalogue as a second row for the slot, starting at 61, so nobody's saved look changed; Frontline,
 Warzone, Ironwing, Wet Paint and the idle games did the same with their own code. One line opens a game's shop:
 `live: true` in its catalogue file (then `server-data.js`).

@@ -1,5 +1,5 @@
 /*
- * Hunger Trials' Locker: outfits, backpacks, bows and victory moves (see ../lockerkit.js for who may see it, buying
+ * Starving Trials' Locker: outfits, backpacks, bows and victory moves (see ../lockerkit.js for who may see it, buying
  * and the screen). Priced looks are in shop/catalog/hemlock.js, in the same order as DESC below.
  *
  * LOOKS ONLY. The free Your look stays as it is, all of it free. An outfit goes over its clothes and leaves the rest to be
