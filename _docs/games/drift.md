@@ -93,10 +93,10 @@ Credits are only ever earned by driving; nothing is for real money.
 - **Sheets on a short window:** the last buttons of Settings and How to drift sit in `.acts`, which sticks to the bottom
   of the sheet, so Done is always in view (its offsets are the padding of `.box`). While a sheet is open a message shows
   at the top, off those buttons.
-- **Looks with a price are hidden until January 1, 2027** (the owners' call): `LOOKS_OPEN = false` in `js/game.js`. The
-  Look tab leaves out stripes, kits, wheels and smoke a save doesn't own, and a heading with nothing left under it but
+- **Looks with a price are on sale** since January 1, 2027, for credits from play: `LOOKS_OPEN = true` in `js/game.js`.
+  Set to `false`, the Look tab leaves out stripes, kits, wheels and smoke a save doesn't own, and a heading with nothing left under it but
   the free one. Owners (`captains.js`, which arrives after the game) see and can buy them all. What a save owns stays
-  its own, and paint, wheel colours, cars and parts are not touched. Set it to `true` to sell looks to everyone again.
+  its own, and paint, wheel colours, cars and parts are not touched.
 - **Saved** in this browser: `drift:save` (credits, cars, parts, tuning, looks, bests, daily, settings,
   and `race`: last strength picked, and best time, lap and finish for each circuit, repaired by `DR.raceClean`; a save without it is fine),
   `drift:name`, `keybinds:drift`. `clean()` repairs whatever it reads. While `DRIFT_PREVIEW` was on, Settings had
