@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.266', title: 'Groundbreaker: a superhero story you fly through', kind: 'game',
+     games: ['Groundbreaker'], img: 'm/thumbs/groundbreaker.jpg', tags: ['Groundbreaker'], items: [
+      'New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.',
+      'Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.',
+      'Get knocked down and you can get back up, a little stronger each time. Every chapter keeps your best time.']},
     {date: '2027-01-01', version: '2.265', title: 'WWII: Frontline, a war campaign in eight missions', kind: 'game',
      games: ['WWII: Frontline:ironveil'], img: 'm/thumbs/ironveil.jpg', tags: ['WWII: Frontline', 'War campaign'], items: [
       'Eight missions, from a field in Normandy to a radio mast in the snowy Ardennes',

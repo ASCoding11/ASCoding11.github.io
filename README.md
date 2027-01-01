@@ -117,7 +117,7 @@ Open only from the admin page.
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
 - [Greenroom](_docs/games/surf.md) `e63334287a3deaa3/surf/`: a single-player surfing game, sister to Powder Flip
 - [Full Paddock](_docs/games/paddock.md) `e63334287a3deaa3/paddock/`: an original circuit racing game with 27 cars of every kind, from a town hatchback to a stock car and a Grand Prix single-seater, on eight circuits
-- [Curb Club](_docs/games/skate.md) `e63334287a3deaa3/skate/`: an original arcade skateboarding game
+- [Curb Club](_docs/games/skate.md) `e63334287a3deaa3/skate/`: an original, realistic skateboarding game (online play switched off for now)
 - [Idle Mine Tycoon](_docs/games/motherlode.md) `e63334287a3deaa3/motherlode/`: a single-player idle mining tycoon drawn in 2D as a bright cartoon cross-section of a mine
 - [Idle Woodshop Tycoon](_docs/games/heartwood.md) `e63334287a3deaa3/heartwood/`: a single-player 3D idle-arcade lumber game, bright and simple *(long: search it)*
 - [Idle Garage Tycoon](_docs/games/gearhead.md) `e63334287a3deaa3/gearhead/`: a bright, candy-coloured third-person 3D garage tycoon built for a fast, happy start *(long: search it)*
