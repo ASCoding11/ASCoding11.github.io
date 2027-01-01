@@ -1,6 +1,9 @@
-// WWII Frontline: Warzone (preview): the page is ironveil's, opened as this game
+// WWII Frontline: Warzone: the page is ironveil's, opened as this game. Online play is switched off for everyone (WZ_ONLINE in ironveil/index.html),
+// so this plays it as a visitor does, against the computer's soldiers; friends() switches it on for the two parts that are about playing online
 const JS = '../ironveil/js/';
-const room = async (t, code) => { if (await t.seen('#b-accept')) await t.press('#b-accept'); await t.page.fill('#mp-name', t.uid.slice(0, 8)); await t.page.fill('#mp-code', code); await t.press('#mp-go'); await t.needs(() => MO.mp.state === 'lobby', 12000, 'could not get into a room'); };
+const room = async (t, code) => { if (await t.seen('#b-accept')) await t.press('#b-accept'); await t.page.fill('#mp-name', t.uid.slice(0, 8)); if (await t.seen('#mp-code')) await t.page.fill('#mp-code', code); await t.press('#mp-go'); await t.needs(() => MO.mp.state === 'lobby', 12000, 'could not get into a room'); };
+// (the page opens again, and its clock is taken on to where it was, so two windows stay on the same time)
+const friends = async t => { const was = await t.eval(() => __clk.now); await t.page.addInitScript(() => { Object.defineProperty(window, 'WZ_ONLINE', { value: true, writable: false }); }); await t.load(true); const on = was - await t.eval(() => __clk.now); if (on > 0) await t.run(on); };
 const inMatch = () => MO.mp.state === 'match' && MO.mission.state === 'play' && MO.player.alive;
 // one against one computer soldier, who stands still in the open twelve metres off, or __far metres, facing you or with his __back to you; `more` runs in the lobby
 const duel = async (t, more) => {
@@ -13,7 +16,7 @@ const shot = async (t, up = 1.66) => { await t.eval(up => { const P = MO.player,
 const score = t => t.eval(() => [document.querySelector('#mp-score .f').textContent, document.querySelector('#mp-score .e').textContent]);
 
 export default {
-  flags: { 'ironveil:preview': '1' }, limit: 300,
+  limit: 300,
   ready: () => window.__ready === true && ['note', 'title'].includes(MO.screen),
   start: async t => { await room(t, 'shared'); await t.fits('the room'); await t.press('#mp-start'); await t.needs(inMatch, 5000, 'the match never began'); await t.eval(() => { MO.player.damage = () => {}; }); },
   playing: () => MO.mp.state === 'match' && MO.mission.state === 'play' && !MO.mp.menu && !document.querySelector('#mp-over').classList.contains('on'),
@@ -27,7 +30,7 @@ export default {
   more: t => (t.touch ? t.drag(90, 480, 90, 420, 600) : t.key('w', 600)),
   restart: async t => { await t.eval(() => { MO.mp._.sc()[MO.mp.me.tm] = MO.mp._.round().lim; }); await t.needs(() => MO.mp.state === 'over', 8000, 'your side is at the limit and the match goes on'); await t.fits('the last screen'); await t.run(400); await t.press('#mp-again'); await t.run(900); },
   fresh: () => MO.mp._.sc().join() === '0,0' && MO.mp.me.k === 0 && MO.mp.me.d === 0,
-  toSave: async t => { await (t.touch ? t.press('#t-pause') : t.key('Escape')); await t.press('#b-quit'); await t.needs(() => MO.mp.state === 'lobby', 3000, 'Quit does not lead back to the room'); await t.press('#mp-r2'); await t.press('#mp-leave'); await t.page.fill('#mp-name', 'Wren'); await t.page.fill('#mp-code', 'other'); await t.press('#mp-go'); await t.needs(() => MO.mp.state === 'lobby', 12000, 'could not get into another room'); await t.press('#mp-leave'); },
+  toSave: async t => { await (t.touch ? t.press('#t-pause') : t.key('Escape')); await t.press('#b-quit'); await t.needs(() => MO.mp.state === 'lobby', 3000, 'Quit does not lead back to the room'); await t.press('#mp-r2'); await t.press('#mp-leave'); await t.page.fill('#mp-name', 'Wren'); if (await t.seen('#mp-code')) await t.page.fill('#mp-code', 'other'); await t.press('#mp-go'); await t.needs(() => MO.mp.state === 'lobby', 12000, 'could not get into another room'); await t.press('#mp-leave'); },
   saves: ['ironveil:mpname', 'ironveil:mprifle'], saved: () => [document.querySelector('#mp-name').value, localStorage.getItem('ironveil:mprifle')],
 
   rules: {
@@ -97,14 +100,14 @@ export default {
       await t.eval(lim => { MO.mp._.sc()[MO.mp.me.tm] = lim - 2; }, lim); await t.run(1000); t.same(await t.eval(() => MO.mp.state), 'match', 'a point or two before the limit'); await t.needs(() => MO.mp.state === 'over', 14000, 'you hold a place, the limit is reached and the match goes on'); await t.run(400); t.same([await t.text('#mp-oh'), await rec()], ['Victory', [1, 1, 1, 1]], 'the last screen, and matches, wins, men down and places taken in your record');
     },
     'alone in a match without bots there are soldiers to practise on, and nothing of it counts': async t => {
-      await room(t, 'rules'); await t.press('#mp-sz1'); await t.press('#mp-bt0'); await t.press('#mp-start'); await t.needs(inMatch, 5000, 'the match never began'); await t.eval(() => { const P = MO.player; window.__hurt = P.damage; P.damage = () => {}; }); t.same(await t.eval(() => MO.enemies.list.length), 0, 'soldiers there at once'); await t.needs(() => MO.enemies.list.filter(s => s.alive).length > 2, 9000, 'nobody comes to practise on');
+      await friends(t); await room(t, 'rules'); await t.press('#mp-sz1'); await t.press('#mp-bt0'); await t.press('#mp-start'); await t.needs(inMatch, 5000, 'the match never began'); await t.eval(() => { const P = MO.player; window.__hurt = P.damage; P.damage = () => {}; }); t.same(await t.eval(() => MO.enemies.list.length), 0, 'soldiers there at once'); await t.needs(() => MO.enemies.list.filter(s => s.alive).length > 2, 9000, 'nobody comes to practise on');
       t.need(await stand(t), 'no open ground to fight on'); await t.page.mouse.move(683, 384); await t.key('2', 60); await t.run(1200); const says = () => t.text('#mp-prac'), was = await says(); t.check(await t.seen('#mp-prac') && !/\d/.test(was), 'what the screen says before anybody is down: ' + was); const got = () => t.eval(() => MO.mp.prac.k); for (let i = 0; i < 14 && !await got(); i++) await shot(t, 1.3); await t.run(200); const n = await got(); t.check(n > 0 && (await says()).endsWith(' ' + n), `men down in practice: ${n}, and the screen says: ${await says()}`);
       await t.eval(() => { MO.player.damage = __hurt; MO.player.damage(500, 0, 0); }); await t.run(200); t.same(await t.eval(() => MO.player.alive), false, 'still on your feet after a hit of 500'); await t.eval(() => { MO.player.damage = () => {}; }); await t.run(3000); t.same([await t.eval(() => [MO.player.alive, MO.mp.me.k, MO.mp.me.d]), await score(t)], [[true, 0, 0], ['You 0', '0 Them']], 'back in, men down and falls in the table, and the score');
       await t.eval(() => { const V = MO.mp._; V.round().t0 = Date.now() - (V.TV.time - 2) * 1000; }); await t.needs(() => MO.mp.state === 'over', 9000, 'the time is up and the match goes on'); await t.run(400); const o = await t.text('#mp-oh'); t.check(!/^(Victory|Defeat|Draw)$/.test(o), 'the last screen calls it a ' + o); const r = await t.eval(() => localStorage.getItem('ironveil:mprecord')); t.check(!r || !JSON.parse(r).m && !JSON.parse(r).k, 'practice went into the record: ' + r);
     },
   },
   online: {
-    join: (t, code) => room(t, code),
+    join: async (t, code) => { await friends(t); await room(t, code); },
     players: () => 1 + [...MO.mp._.others.values()].filter(o => MO.mp.net.here(o)).length,
     then: async (a, b, both) => {
       await a.press('#mp-bt0'); await b.press('#mp-swap'); await both(1200);      // (a friend starts beside you, against the computer)

@@ -84,6 +84,7 @@
     'longhunt': 'sniper snipe sniping hunting hunt animals deer rifle scope wildlife shooting guns',
     'ironveil': 'ww2 wwii world war two army soldier soldiers shooting guns military normandy campaign missions',
     'longspur': 'western cowboy cowboys wild west horse horses riding sheriff outlaw outlaws open world gunslinger shooting guns story',
+    'warzone': 'ww2 wwii world war two army soldier soldiers shooting guns military team deathmatch strongpoints bots',
     'sky-duel': 'planes airplanes jets flying dogfight air missiles 1v1',
     'updraft': 'obby climb climbing tower jump platformer parkour',
     'tumble-trials': 'knockout obstacle course beans party falling',
@@ -238,7 +239,7 @@
   // A game with no line here goes by its card's chips.
   var HOW = {
     'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os',
-    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'ironveil': 's', 'longspur': 's',
+    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'ironveil': 's', 'warzone': 's', 'longspur': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',

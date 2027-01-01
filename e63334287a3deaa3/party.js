@@ -207,6 +207,7 @@
     { k: 's-groundbreaker', n: 'Groundbreaker', d: 'groundbreaker', solo: 1 },
     { k: 's-ironveil', n: 'WWII: Frontline', d: 'ironveil', solo: 1 },
     { k: 's-longspur', n: 'Longspur', d: 'longspur', solo: 1 },
+    { k: 's-warzone', n: 'WWII Frontline: Warzone', d: 'warzone', solo: 1 },
     { k: 's-nearword', n: 'Nearword', d: 'nearword', solo: 1 },
     { k: 's-hotspot', n: 'Hotspot', d: 'hotspot', solo: 1 },
     { k: 's-sudoku', n: 'Sudoku', d: 'ninefold', solo: 1 },
