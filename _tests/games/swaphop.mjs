@@ -1,4 +1,4 @@
-// Swaphop (a preview)
+// Swaphop
 const run = async (t, ms) => { if (t.touch) { const [x, y] = await t.mid('#stick'); await t.drag(x, y, x, y - 50, ms); } else await t.key('w', ms); };
 const jump = t => (t.touch ? t.press('#jump') : t.key(' ', 100));
 // just above a pad or the finish, to come down on it
@@ -92,9 +92,28 @@ export default {
       await t.page.mouse.move(400, 400); await t.run(34); const was = await t.eval(() => SHready.yaw); await t.page.mouse.move(900, 400, { steps: 5 }); await t.run(34); const now = await t.eval(() => SHready.yaw); t.check(was - now > 0.8 && was - now < 1.6, `moving the mouse 500 to the right turned the view by ${(was - now).toFixed(2)}`); await all('looking to the right');
     },
     'with the sound off nothing plays, also after opening the game again': async t => {
-      const hops = async () => { await t.eval(() => { window.__beeps = 0; if (window.__ears) return; window.__ears = true; const make = BaseAudioContext.prototype.createOscillator; BaseAudioContext.prototype.createOscillator = function () { __beeps++; return make.call(this); }; }); await t.key(' ', 100); await t.run(900); return (await t.eval(() => __beeps)) > 0; };
+      const hops = async () => { await t.eval(() => { window.__beeps = 0; if (window.__ears) return; window.__ears = true; const make = AudioContext.prototype.createOscillator; AudioContext.prototype.createOscillator = function () { __beeps++; return make.call(this); }; }); await t.key(' ', 100); await t.run(900); return (await t.eval(() => __beeps)) > 0; };
       await t.press('#play'); t.same(await hops(), true, 'a sound when jumping'); await t.key('m'); t.same(await hops(), false, 'a sound when jumping after M'); await t.key('Escape'); const off = await t.text('#mute'); await t.load(true); t.same(await t.text('#mute'), off, 'the sound button after opening the game again'); await t.press('#play'); t.same(await hops(), false, 'a sound when jumping after opening the game again');
       await t.key('Escape'); await t.press('#mute'); t.check(await t.text('#mute') !== off, 'the sound button did not change'); await t.press('#play'); t.same(await hops(), true, 'a sound when jumping after switching it on again');
+    },
+    'in the moment after the finish Esc, R and Menu do nothing, and the true time is kept': async t => {
+      await t.press('#play'); await t.eval(() => { SH.S.going = true; SH.S.run = 50; }); await over(t, 'end'); await t.needs(() => SH.S.won, 1500, 'the finish was not reached'); const at = await t.eval(() => [SH.S.z, +SH.S.run.toFixed(2)]);
+      await t.page.keyboard.press('Escape'); await t.page.keyboard.press('r'); await t.press('#menuBtn'); t.same(await t.eval(() => [document.querySelector('#menu').hidden, SH.S.won, SH.S.z]), [true, true, at[0]], 'the menu hidden, the finish counted and the runner where they were');
+      await t.needs(() => !document.querySelector('#won').hidden, 3000, 'no finish screen'); t.same(await t.eval(() => [document.querySelector('#menu').hidden, +localStorage['swaphop:best']]), [true, at[1]], 'the menu hidden and the best time kept');
+    },
+    'Space held through the finish does not press the button on the finish screen': async t => {
+      await t.press('#play'); await t.page.keyboard.down(' '); await finish(t); await t.page.keyboard.down(' '); await t.run(300); await t.page.keyboard.up(' '); await t.run(300);
+      t.same(await t.eval(() => [document.querySelector('#won').hidden, SH.S.won]), [false, true], 'the finish screen still up after letting go of Space'); await t.key(' ', 50); await t.needs(() => document.querySelector('#won').hidden, 1000, 'a new press of Space did not start the next run');
+    },
+    'going to another tab opens the menu and stops the clock': async t => {
+      await t.press('#play'); await t.key('w', 300); await t.eval(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }); const was = await t.eval(() => SH.S.run);
+      await t.run(5000); t.same([await t.eval(() => [document.querySelector('#menu').hidden, SH.S.run]), await t.text('#play')], [[false, was], 'Keep going'], 'the menu, the clock and the button after five seconds away');
+    },
+    'in Spanish the menu, the stage and the result are Spanish, and change with the switch': async t => {
+      await t.eval(() => BackRoomLang.set('es')); await t.run(50); t.same([await t.text('h1'), await t.text('#play'), await t.text('#mute'), await t.text('#again')], ['Swaphop', 'Jugar', 'Sonido: sí', 'Empezar de cero'], 'the name and the menu');
+      await t.press('#play'); await t.run(50); t.same([await t.text('#sName'), await t.text('#sTip'), await t.text('#nums div:nth-child(2)')], ['1/6 Calentamiento', 'Llega a la meta. Cuidado con los huecos.', 'Caídas: 0'], 'the words while running');
+      await finish(t, 80); t.same(await t.text('#result'), await t.eval(() => `${SH.S.run.toFixed(1)} segundos, 0 caídas. Ese es el tiempo a vencer.`), 'the result');
+      await t.eval(() => BackRoomLang.set('en')); await t.run(50); t.same([await t.text('#replay'), await t.text('#result'), await t.text('#sName')], ['Run it again', await t.eval(() => `${SH.S.run.toFixed(1)} seconds, 0 falls. That is the time to beat.`), '1/6 Warm up'], 'the same after choosing EN');
     },
     'the stick and JUMP work together': { size: 'phone', test: async t => {
       await t.press('#play'); const [x, y] = await t.mid('#stick'), j = await t.mid('#jump'), z = await t.eval(() => SH.S.z); await t.finger('touchStart', [[x, y]]); await t.finger('touchMove', [[x, y - 50]]); await t.run(150); await t.finger('touchStart', [[x, y - 50], j]); await t.run(250);
@@ -127,7 +146,12 @@ export default {
     { name: 'left and right are the wrong way round', file: 'game.js', find: 'let r = (key.KeyD || key.ArrowRight || 0) - (key.KeyA || key.ArrowLeft || 0)', put: 'let r = (key.KeyA || key.ArrowLeft || 0) - (key.KeyD || key.ArrowRight || 0)', test: 'the keys go the way you look' },
     { name: 'the sound button silences nothing', file: 'game.js', find: 'if (!ac || mute) return;', put: 'if (!ac) return;', test: 'with the sound off nothing plays, also after opening the game again' },
     { name: 'sound off is forgotten', file: 'game.js', find: "try { localStorage.setItem('swaphop:mute', v ? '1' : '0'); } catch (e) {}", put: '', test: 'with the sound off nothing plays, also after opening the game again' },
-    { name: 'the menu does not stop the game', file: 'game.js', find: 'function pause() { if (!playing) return; playing = false;', put: 'function pause() { if (!playing) return;' },
+    { name: 'the menu does not stop the game', file: 'game.js', find: 'function pause() { if (!playing || S.won) return; playing = false;', put: 'function pause() { if (!playing || S.won) return;' },
+    { name: 'the menu opens over the finish', file: 'game.js', find: 'function pause() { if (!playing || S.won) return;', put: 'function pause() { if (!playing) return;', test: 'in the moment after the finish Esc, R and Menu do nothing, and the true time is kept' },
+    { name: 'the keys still work after the finish', file: 'game.js', find: 'if (!playing || S.won) return; key[e.code] = 1;', put: 'if (!playing) return; key[e.code] = 1;', test: 'in the moment after the finish Esc, R and Menu do nothing, and the true time is kept' },
+    { name: 'a held Space skips the finish screen', file: 'game.js', find: 'if (!e.repeat) held = playing; if (held) e.preventDefault();', put: '', test: 'Space held through the finish does not press the button on the finish screen' },
+    { name: 'the game runs on in another tab', file: 'game.js', find: 'if (document.hidden) pause();', put: '', test: 'going to another tab opens the menu and stops the clock' },
+    { name: 'the result stays in the old language', file: 'game.js', find: 'if (said) said();', put: '', test: 'in Spanish the menu, the stage and the result are Spanish, and change with the switch' },
     { name: 'the best time is not saved', file: 'game.js', find: 'if (rec) save.best = +t.toFixed(2);', put: '' },
   ],
 };
