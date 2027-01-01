@@ -919,6 +919,28 @@
   ]
  },
  {
+  "slug": "groundbreaker",
+  "folder": "groundbreaker",
+  "name": "Groundbreaker",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free superhero flying game",
+  "tag": "Fly, hit hard and bring down walls in a city that breaks piece by piece.",
+  "about": "Groundbreaker is a third-person superhero story in five chapters. Rafa Castellan is 19 and late for everything, until his grandmother's strength turns up on a bus. He learns to fly by crashing, fights his way across a city whose buildings break where they are hit, and finds out what its best-loved hero has been paying to keep it safe.",
+  "how": [
+   "Hold to fly where you look. Push for more speed, and brake before the wall, not after.",
+   "Punch to go to whoever you look at; the third one throws them. Hold and let go for a haymaker.",
+   "Pick up a car, or somebody dazed, and throw it.",
+   "Knocked down? Hold on to get back up, a little stronger each time."
+  ],
+  "controls": "WASD to move, mouse to look, Space to jump (hold for a leap), Shift to fly, C to drop or slam, click to punch, right click to pick up and throw, Q to clap, V to dodge, E to help somebody or get up. Controllers and touch screens work too.",
+  "tips": [
+   "Punch just as their blow comes, fist to fist, to stop it.",
+   "A clap knocks back a whole crowd and blows out fire.",
+   "A slam from high up hits much harder than one from a rooftop."
+  ]
+ },
+ {
   "slug": "keyed-up",
   "folder": "keyed-up",
   "name": "Keyed Up",
