@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Powder Flip: fair daily ranking",
+  "tags": [
+    "Powder Flip"
+  ],
+  "items": [
+    "Every score on the Daily mountain is now ridden again before it shows, so made-up scores stay off the ranking.",
+    "Scores sent before this update are off today's ranking. Your own bests are safe, so ride again to get back on it."
+  ],
+  "es": {
+    "Powder Flip: fair daily ranking": "Powder Flip: un ranking diario justo",
+    "Every score on the Daily mountain is now ridden again before it shows, so made-up scores stay off the ranking.": "Ahora cada puntuación de la Montaña del día se vuelve a esquiar antes de aparecer, así que las inventadas se quedan fuera del ranking.",
+    "Scores sent before this update are off today's ranking. Your own bests are safe, so ride again to get back on it.": "Las puntuaciones enviadas antes de esta actualización ya no salen en el ranking de hoy. Tus récords siguen a salvo: vuelve a esquiar para entrar de nuevo.",
+    "Powder Flip": "Powder Flip"
+  }
+}

@@ -14,6 +14,28 @@
  */
 (function (root) {
   'use strict';
+  // ---------- the same sums in every browser ----------
+  // browsers round sin, exp and the like differently in the last digit, and over a whole run that grows into another fall and another
+  // score. A daily run is ridden again in other people's browsers before its score is shown, so here these are made from + - * / and
+  // sqrt alone, which all browsers work out alike. (Everything in this file says Math and gets these.)
+  const Math = (() => {
+    const N = root.Math, fl = N.floor, sq = N.sqrt, M = {}; for (const k of ['PI', 'abs', 'floor', 'imul', 'max', 'min', 'round', 'sign', 'sqrt']) M[k] = N[k];
+    const Q1 = 1.57079632673412561417, Q2 = 6.07710050650619224932e-11, LH = 6.93147180369123816490e-1, LL = 1.90821492927058770002e-10;
+    const ks = (x) => { const z = x * x; return x + x * z * (-1.66666666666666324348e-1 + z * (8.33333333332248946124e-3 + z * (-1.98412698298579493134e-4 + z * (2.75573137070700676789e-6 + z * (-2.50507602534068634195e-8 + z * 1.58969099521155010221e-10))))); };
+    const kc = (x) => { const z = x * x; return 1 - 0.5 * z + z * z * (4.16666666666666019037e-2 + z * (-1.38888888888741095749e-3 + z * (2.48015872894767294178e-5 + z * (-2.75573143513906633035e-7 + z * (2.08757232129817482790e-9 + z * -1.13596475577881948265e-11))))); };
+    const turn = (x, o) => { const k = fl(x / (Q1 + Q2) + 0.5), y = x - k * Q1 - k * Q2, q = (((k + o) % 4) + 4) % 4, v = q % 2 ? kc(y) : ks(y); return q > 1 ? -v : v; };
+    M.sin = (x) => turn(x, 0); M.cos = (x) => turn(x, 1);
+    M.atan = (x) => {
+      const a = x < 0 ? -x : x; let b = 0, y = a; if (!(a <= 1e18)) { if (a !== a) return a; b = M.PI / 2; y = 0; } else if (a > 2.4375) { b = M.PI / 2; y = -1 / a; } else if (a > 0.4375) { b = M.PI / 4; y = (a - 1) / (a + 1); }
+      const z = y * y, s = z * (3.33333333333329318027e-1 + z * (-1.99999999998764832476e-1 + z * (1.42857142725034663711e-1 + z * (-1.11111104054623557880e-1 + z * (9.09088713343650656196e-2 + z * (-7.69187620504482999495e-2 + z * (6.66107313738753120669e-2 + z * (-5.83357013379057348645e-2 + z * (4.97687799461593236017e-2 + z * (-3.65315727442169155270e-2 + z * 1.62858201153657823623e-2)))))))))), r = b + (y - y * s); return x < 0 ? -r : r;
+    };
+    M.atan2 = (y, x) => x > 0 ? M.atan(y / x) : x < 0 ? M.atan(y / x) + (y < 0 ? -M.PI : M.PI) : y > 0 ? M.PI / 2 : y < 0 ? -M.PI / 2 : 0;
+    M.hypot = (x, y) => sq(x * x + y * y);
+    M.exp = (x) => { const k = fl(x / (LH + LL) + 0.5), h = x - k * LH, l = k * LL, r = h - l, z = r * r, c = r - z * (1.66666666666666019037e-1 + z * (-2.77777777770155933842e-3 + z * (6.61375632143793436117e-5 + z * (-1.65339022054652515390e-6 + z * 4.13813679705723846039e-8)))); let y = 1 - ((l - r * c / (2 - c)) - h); for (let i = k; i > 0 && y < 1e300; i--) y *= 2; for (let i = k; i < 0 && y > 0; i++) y *= 0.5; return y; };
+    const log = (x) => { let k = 0; while (x < 0.7071067811865476) { x *= 2; k--; } while (x > 1.4142135623730951) { x *= 0.5; k++; } const f = x - 1, s = f / (2 + f), z = s * s; return k * LH + (k * LL + 2 * s + s * z * (6.666666666666735130e-1 + z * (3.999999999940941908e-1 + z * (2.857142874366239149e-1 + z * (2.222219843214978396e-1 + z * (1.818357216161805012e-1 + z * (1.531383769920937332e-1 + z * 1.479819860511658591e-1))))))); };
+    M.pow = (x, y) => x > 0 ? M.exp(y * log(x)) : 0; // (only ever asked for 0 to 1 here)
+    return M;
+  })();
   const PF = {}, PI = Math.PI, TAU = PI * 2, DEG = 180 / PI;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -299,7 +321,7 @@
 
   // ---------- a run ----------
   PF.newRun = function (M, o) {
-    const S = { M, o: o || {}, t: 0, x: 0, d: 6, y: 0, v: 7, va: 0, h: 0, vy: 0, vx: 0, vd: 0, g: true, edge: 0, load: 0, held: false, crouch: 0, sw: 0, sq: 0, skid: 0,
+    const S = { M, o: o || {}, t: 0, x: o && o.at || 0, d: 6, y: 0, v: 7, va: 0, h: 0, vy: 0, vx: 0, vd: 0, g: true, edge: 0, load: 0, held: false, crouch: 0, sw: 0, sq: 0, skid: 0,
       air: 0, spin: 0, flip: 0, ws: 0, wf: 0, pit: 0, pit0: 0, aT: 0, hi: 0, y0: 0, grab: null, grabT: 0, grabs: {}, lastGrab: '', near: 0, ld: { t: 0, x: 0, d: 0, y: 0, p: 0 }, pk: 0, popT: 9,
       rail: null, railT: 0, railL: 0, wob: 0, over: false, why: '', score: 0, tricks: 0, mult: 1, mT: 0, hist: {}, best: { n: '', p: 0 }, dist: 0, top: 0, bells: 0, slide: 0, maxMult: 1, place: 0, lap: 0, ev: [], n: 0, clean: 0, hop: true, combo: 0, flips: 0 };
     S.y = M.surface(S.x, S.d); return S;
@@ -502,6 +524,42 @@
       const p = B.plan, rf = p.f * TAU - S.flip, rs = p.s * PI - S.spin; if (Math.abs(rf) > 1.15 && Math.sign(rf) === Math.sign(p.f)) I.y = Math.sign(rf); if (Math.abs(rs) > 1.1 && Math.sign(rs) === Math.sign(p.s)) I.x = Math.sign(rs); I.j = B.g && S.ld.t > 0.35;
     }
     return I;
+  };
+
+  // ---------- a run written down, and ridden again ----------
+  // A daily run sends what was pressed along with its score, and whoever opens the ranking rides it again on that day's mountain: the
+  // score shows only if it comes out the same (board.js, check.js). VER goes up with any change here that changes what a run does:
+  // core.test.js says when. Runs written down by another version can't be checked, so they leave the ranking.
+  const VER = PF.VER = 1, ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_', IDX = {}; for (let i = 0; i < 64; i++) IDX[ABC[i]] = i;
+  // where you start on a daily mountain: a little to the side, and a different spot for each player, so a run copied from someone else soon goes wrong
+  PF.spot = (day, uid) => uid ? (PF.hashStr('start ' + day + ' ' + uid) / 4294967296 - 0.5) * 6 : 0;
+  PF.TAPE_STEPS = 120 * 60 * 40; PF.TAPE_MAX = 900000; // forty minutes of riding; letters
+  const six = (v) => { v = Math.round(clamp(+v || 0, -1, 1) * 16); return v === 0 ? 0 : v / 16; };
+  // the presses as they're ridden: a stick or a thumb is read to a sixteenth, so what is written down is exactly what was ridden
+  PF.tidy = (I, O) => { O.x = six(I.x); O.y = six(I.y); O.j = !!I.j; return O; };
+  // each stretch of the same presses is two letters for what is held and then how many steps, five bits a letter
+  PF.Tape = class {
+    constructor() { this.s = VER + '.'; this.c = -1; this.n = 0; this.steps = 0; }
+    add(I) { const c = ((I.x * 16 + 16) * 33 + I.y * 16 + 16) * 2 + (I.j ? 1 : 0); this.steps++; if (c === this.c) { this.n++; return; } this.s = this.all(); this.c = c; this.n = 1; }
+    text() { const t = this.all(); return this.steps > PF.TAPE_STEPS || t.length > PF.TAPE_MAX ? '' : t; } // ('' for a run too long to check)
+    all() { if (!this.n) return this.s; let o = this.s + ABC[this.c >> 6] + ABC[this.c & 63], n = this.n; while (n > 31) { o += ABC[32 + (n & 31)]; n >>>= 5; } return o + ABC[n]; }
+  };
+  // rides a tape: work(n) goes n steps and is true once it's done; then r is what the run came to, or null if the tape is no good
+  PF.Replay = class {
+    constructor(seed, tape, at) { this.r = null; this.i = 0; this.left = 0; this.n = 0; this.I = { x: 0, y: 0, j: false }; this.t = typeof tape === 'string' && tape.length <= PF.TAPE_MAX && tape.startsWith(VER + '.') ? tape.slice((VER + '.').length) : ''; this.done = !this.t; if (!this.done) this.S = PF.newRun(new PF.Mountain(seed, { first: false }), { gentle: false, at }); }
+    next() {
+      const t = this.t, a = IDX[t[this.i++]], b = IDX[t[this.i++]], c = a * 64 + b; if (!(c < 2178)) return false; let n = 0, k = 1, q;
+      do { q = IDX[t[this.i++]]; if (q === undefined || k > 1e6) return false; n += (q & 31) * k; k *= 32; } while (q > 31);
+      const s = c >> 1, I = this.I; I.x = (Math.floor(s / 33) - 16) / 16; I.y = (s % 33 - 16) / 16; I.j = !!(c & 1); this.left = n; return n > 0;
+    }
+    work(n) {
+      const S = this.S; while (!this.done && n-- > 0) {
+        if (!this.left) { if (this.i >= this.t.length) { this.end(); break; } if (!this.next() || S.over || this.n + this.left > PF.TAPE_STEPS) { this.done = true; break; } } // (nothing is pressed after the fall)
+        PF.step(S, this.I); this.left--; this.n++; if (S.over && this.left) this.done = true;
+      }
+      return this.done;
+    }
+    end() { const S = this.S; this.done = true; this.r = { s: Math.round(S.score), m: Math.round(S.dist) }; }
   };
 
   root.PF = PF; if (typeof module !== 'undefined') module.exports = PF;
