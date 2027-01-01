@@ -17,6 +17,9 @@ export class FakeDb {
   // the script tag for Firebase is answered with the stand-in, holding what the database holds at that moment
   script() { return `window.__fireTree=${JSON.stringify(JSON.stringify(this.tree))};\n${PAGE}`; }
   // the window closed or lost its connection: the database does what it was told to do then
+  // No signal for longer than the server waits: what the page left for later is done, and nothing gets in or out until back().
+  async cut(page) { const l = this.pages.get(page); this.gone.set(page, true); if (l.size) { await this.write([...l], page); l.clear(); } await page.evaluate(() => window.__line(false)); }
+  async back(page, path) { this.gone.delete(page); await page.evaluate(o => { window.__fireTree = undefined; window.__fireIn(o); window.__line(true); }, [[path, this.at(path)]]); }
   async left(page) { const l = this.pages.get(page); if (!l) return; this.pages.delete(page); if (l.size) await this.write([...l], page); }
   outside(r, u) { if (!/^https:\/\/www\.gstatic\.com\/firebasejs\//.test(u)) return false; return r.fulfill({ contentType: 'text/javascript', body: /firebase-app-compat/.test(u) ? this.script() : '/* in the stand-in */' }).then(() => true); }
 }

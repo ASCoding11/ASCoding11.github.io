@@ -349,7 +349,8 @@
     if (N.amHost && G.mode === 'online' && G.bots.length) { var b = {}; G.bots.forEach(function (q) { if (O.blog[q[0].nid]) b[q[0].nid] = O.blog[q[0].nid].a.slice(-5); }); o.bt = JSON.stringify(b); } return o;
   }
   function busy(b) { ['quick', 'joinRoom', 'newRoom'].forEach(function (id) { $(id).disabled = b; }); if (b) $('netSay').textContent = 'Connecting…'; }
-  function join(code) { code = N.code(code); if (!code) { toast(T('Type a room code first')); return; } try { localStorage.setItem('roadhop:name', myName()); } catch (e) {} busy(true); O.mode = 'race'; O.bots = /^p[a-hjkmnp-z2-9]{6}$/.test(code) ? 0 : 1; O.done = ''; N.join(code, node).then(function () { busy(false); lobby(); }, function (e) { busy(false); $('netSay').textContent = e.message; }); }
+  function join(code) { code = N.code(code); if (!code) { toast(T('Type a room code first')); return; } try { localStorage.setItem('roadhop:name', myName()); } catch (e) {} busy(true); O.mode = 'race'; O.bots = /^p[a-hjkmnp-z2-9]{6}$/.test(code) ? 0 : 1; O.done = ''; try { O.done = sessionStorage.getItem('roadhop:round') || ''; } catch (e) {}      // loaded again in a round: out of it, as with the menu, not a new life at row 0
+    N.join(code, node).then(function () { busy(false); lobby(); }, function (e) { busy(false); $('netSay').textContent = e.message; }); }
   function quick() { busy(true); N.init().then(function () { return Promise.all(PUBS.map(function (c) { return N.count('cr-' + c); })); }).then(function (n) { var b = 0, i; for (i = 0; i < 4; i++) if (n[i] < N.MAX && (n[b] >= N.MAX || n[i] > n[b])) b = i; join(PUBS[b]); }, function (e) { busy(false); $('netSay').textContent = e.message; }); }
   on('bOnline', function () { show('ovNet', true); lobby(); }); on('quick', quick); on('joinRoom', function () { join($('room').value); }); on('newRoom', function () { join(String(1000 + Math.floor(Math.random() * 9000))); }); on('netLeave', function () { N.leave(); lobby(); });
   on('copyLink', function () { var u = location.origin + (window.RH_PREVIEW ? location.pathname : '/') + '#' + N.room; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast(T('Invite link copied')); }, function () { toast(u, 6000); }); });
@@ -368,6 +369,7 @@
   }
   function startNet(hs) {
     var inIt = false, all = hs.el.concat(hs.bl), X = [0, 2, -2, 4, -4, 6, -6, 1]; closeNet(); fresh({ seed: hs.seed, world: hs.w, mode: hs.mode, n: 0, finish: hs.mode === 'race' ? 60 : 0, one: hs.mode === 'race', rules: hs.v || 1, shoves: hs.mode === 'stand' });
+    try { sessionStorage.setItem('roadhop:round', hs.id); } catch (e) {}
     G.Rn.ps = []; G.mode = 'online'; G.rid = hs.id; G.t0 = hs.t0; O.rem = {}; O.log = new N.Log(); O.sv = []; O.blog = {}; O.seenS = {};
     all.forEach(function (e, i) {
       var p, bot = i >= hs.el.length; if (e[0] === N.uid) { p = R.newP({ id: i, x: X[i] }); G.me = p; inIt = true; mine(p); } else if (bot && N.amHost) { p = R.newP({ id: i, x: X[i] }); p.ev = []; O.blog[e[0]] = new N.Log(); var b = R.newBot(hs.seed + i, 0.35 + (i % 4) * 0.13); b.next = 3.1; G.bots.push([p, b]); actFor(p, e[2]); }

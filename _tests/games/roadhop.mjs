@@ -104,6 +104,14 @@ export default {
     then: async (a, b, both) => {
       await a.press('#netStart'); const on = t => t.eval(() => __rh.G.mode === 'online' && __rh.G.Rn.t >= __rh.G.go); a.need(await both(9000, async () => await on(a) && await on(b)), 'the round did not start for both'); a.same(await a.eval(() => __rh.G.Rn.C.seed), await b.eval(() => __rh.G.Rn.C.seed), 'the course'); const row = t => t.eval(() => __rh.G.Rn.ps.find(p => p.nid && p !== __rh.G.me && !p.bot).r);
       let me = 0, seen = 0; for (let i = 0; i < 10 && !(me > 0 && seen === me); i++) { await a.key('ArrowUp', 30); await both(700); me = await a.eval(() => __rh.G.me.r); seen = await row(b); } a.check(me > 0 && seen === me, `the first player is on row ${me}, the second window shows them on row ${seen}`);
+      // one of them has no signal for 12 s: the other one plays the bots, and when the signal is back both see the same race
+      const path = await a.eval(() => 'rooms/' + __rh.N.room + '/players'), st = t => t.eval(() => ({ host: __rh.N.amHost, mine: __rh.G.bots.length, on: __rh.G.mode === 'online', bots: __rh.G.Rn.ps.filter(p => p.bot).map(p => p.best) }));
+      const same = async (who, host) => { const [x, y] = [await st(a), await st(b)]; a.same([x.on, y.on, x.host, y.host, x.mine > 0, y.mine > 0], [true, true, host === a, host === b, host === a, host === b], who + ': both in the race, who is host, and who plays the bots'); a.check(x.bots.every((r, i) => Math.abs(r - y.bots[i]) < 6), `${who}: the bots are at ${x.bots} for one and ${y.bots} for the other`); };
+      await b.db.cut(b.page); await both(12000); b.same((await st(b)).host, false, 'whether who lost the signal thinks they are host'); await b.db.back(b.page, path); await both(3000); await same('the guest is back', a);
+      await a.db.cut(a.page); await both(12000); b.same((await st(b)).host, true, 'whether the other one is host by now'); await a.db.back(a.page, path); await both(3000); await same('the host is back', b);
+      // loading the page again is leaving the round: you wait for the next one
+      const now = t => t.eval(() => __clk.now); await a.load(true); await a.run(Math.max(0, await now(b) - await now(a))); await a.press('#joinRoom'); a.need(await both(9000, () => a.eval(() => __rh.N.on && !!__rh.N.hs)), 'not back in the room after a reload'); await both(1500);
+      a.same((await st(a)).on, false, 'whether you are in the same round again from row 0 after a reload');
     },
   },
   breaks: [
@@ -131,6 +139,9 @@ export default {
     { name: 'a new world pays nothing', file: 'game.js', find: 'G.bonus += 10; sv.coins += 10;', put: 'G.bonus += 10;', test: 'a mission pays once, the moment it is done, and a new world pays too' },
     { name: 'the boat floats off without you', file: 'core.js', find: 'if (p.ride >= 0) p.x = carX(l, p.ride, t) + p.off;', put: '', test: 'a boat carries you along, and beside it is the water' },
     { name: 'you can stand on the water', file: 'core.js', find: "say(p, 'log'); }\n      else { die(p, 'splash', t); return; }", put: "say(p, 'log'); }", test: 'a boat carries you along, and beside it is the water' },
+    { name: 'without signal you are host of everybody’s bots', file: 'net.js', find: 'if (N.cut) { if (N.onTick) N.onTick(false); return; }', put: '', test: 'online' },
+    { name: 'back again, and still playing the bots of the new host', file: 'game.js', find: '&& G.bots.length) handBack();', put: '&& false) handBack();', test: 'online' },
+    { name: 'a reload is a new life', file: 'game.js', find: "O.done = sessionStorage.getItem('roadhop:round') || '';", put: '', test: 'online' },
     { name: 'nobody sees your hops', file: 'net.js', find: "this.a.push([this.s].concat(e));", put: '', test: 'online' },
     { name: 'the pause does not stop the traffic', file: 'game.js', find: 'else if (!G.paused) { G.acc += dt;', put: 'else { G.acc += dt;' },
     { name: 'nothing is saved', file: 'game.js', find: "try { localStorage.setItem('roadhop:save', JSON.stringify(sv)); } catch (e) {}", put: '' },
