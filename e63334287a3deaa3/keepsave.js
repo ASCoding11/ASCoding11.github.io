@@ -51,7 +51,7 @@
     escapade: 'escapade:', fairwild: 'fairwild:', fastbreak: 'fastbreak:', flipline: 'flipline:', glidepuck: 'glidepuck:', gridpop: 'gridpop:', halfsky: 'halfsky:',
     'hush-pools': 'hushpools:', ironveil: 'ironveil:', 'keyed-up': 'keyedup:', ironwing: 'ironwing:', longhunt: 'longhunt:', 'melon-merge': 'melon-merge:', paddock: 'paddock:', pitchside: 'pitchside:',
     rampline: 'rampline:', rimshot: 'rimshot:', ringout: 'ringout:', roadhop: 'roadhop:', rollaway: 'rollaway:', sandspike: 'sandspike:', skate: 'skate:', ski: 'powderflip:', smooshery: 'smooshery:',
-    spire: 'spire:', swaphop: 'swaphop:', 'tread-duel': 'tread-duel:', 'turbo-trail': 'turbotrail:', turf: 'turf:', updraft: 'updraft:', warzone: 'ironveil:', windrow: 'windrow:',
+    spire: 'spire:', surf: 'greenroom:', swaphop: 'swaphop:', 'tread-duel': 'tread-duel:', 'turbo-trail': 'turbotrail:', turf: 'turf:', updraft: 'updraft:', warzone: 'ironveil:', windrow: 'windrow:',
     ninefold: ['ninefold:', 'daily:ninefold']
   };
   var here = (/\/([a-z0-9-]+)\/(?:index\.html)?$/.exec(location.pathname) || [])[1] || '';
