@@ -113,6 +113,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   game's own clock and exposes `window.__sr`, for the checks in `tests/`.
 * The waits use the site's `../loadscreen.js`: the first one is set up at the top of `<body>` in index.html, the ones before chapters in `wait.js` (picture,
   keys, tips). A chapter that is in memory already starts from black, and that screen only comes if it takes long.
+* **No paint is red or orange-red all over.** The chest lamp is warm, so at night such a suit reads as red and gold, which is the one look this game must never have. The Lifeboat paint was orange
+  until January 2027 and became lifeboat blue with white edges for that reason. Look at a new paint in chapter 4's light before keeping it, and retake its tile (`assets/ui/paint1.webp` was taken in
+  chapter 3, save point 2, high quality: the suit hovering at 9 m above the water off the slip, camera 4 m in front).
 * **The menu's pictures are photographs of the game**: the title's film and its first frame (`assets/ui/title.mp4`, `title.webp`), a poster for each chapter (`load1`…`load5`, `loadp`), the paint
   tiles (`paint0`…`paint4`) and the card's `preview.jpg`
   (seen small, on a card or a phone: the hero must stand clear of the giant, or at that size nobody finds them). Each poster is one moment of its chapter, with the hero between the title (lower left) and the keys (lower right). A new look for a
