@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While TL_PREVIEW is true the game is a private preview: it runs only in a browser that holds the preview
-   flag (sessionStorage or localStorage 'threeline:preview' = '1', set by the Threeline card on the admin page), or on
-   localhost. Without the flag the page says "Not available yet" and loads none of the game's scripts. Set it to false to
-   open the game to everyone. This is page-only gating, like the site's other hidden features: anyone who reads the source
-   can set the flag. It is not security. */
-window.TL_PREVIEW = true;
+/* PREVIEW GATE, off since Threeline was released (January 2027): the game is open to everyone. Set TL_PREVIEW back to true
+   to make it a private preview again: then it runs only in a browser that holds the preview flag ('threeline:preview' = '1'
+   in sessionStorage or localStorage), or on localhost, and anyone else sees "Not available yet" and loads none of the
+   game's scripts. Page-only gating: it is not security. */
+window.TL_PREVIEW = false;
 (function () {
   if (!window.TL_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -20,10 +20,14 @@ window.TL_PREVIEW = true;
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
 <title>Threeline</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/threeline/">
+<meta name="description" content="Threeline is a 3D swinging story game in five chapters. Three heroes from three versions of one city throw a line, swing, run up walls and fight. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#15171d">
 <script>if (!window.TL_LOCKED) document.write('<script src="js/es.js"><\/script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&display=swap"><link rel="stylesheet" href="game.css">');</script>
+<script src="/e63334287a3deaa3/stats.js" data-game="threeline" data-board="off" defer></script> <!-- play time for the Back Room (see README); no Leaderboards entry: best times are kept in the browser, so they could be made up -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="threeline" data-name="Threeline" data-after="#screens .ttl .foot a" data-at="before" defer></script> <!-- the shop in this game (gameshop.js) -->
 </head>
 <body>
 <div id="app" data-noi18n>

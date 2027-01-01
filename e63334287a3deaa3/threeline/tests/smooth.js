@@ -13,6 +13,7 @@ const CH = { marlow: 1, dez: 2, pip: 3 }, LIM = { most: 45, over: 3, turn: 30 },
     try {
       const p = await b.newPage({ viewport: { width: 320, height: 180 } }); p.on('pageerror', e => { bad++; console.log('[e]', String(e.stack || e).slice(0, 300)); });
       await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+      await p.route(/\/(stats|gameshop)\.js/, r => r.abort()); // the site's own scripts draw a random number as they load, which would move every number after it; tests/page.js has them in
       await p.addInitScript(sd => { let s = sd; window.AudioContext = window.webkitAudioContext = undefined; window.__seed = v => { s = v; }; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }, sd);
       await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/threeline/?test&q=low&ch=${CH[w]}&cp=0`, { waitUntil: 'load' });
       await p.waitForFunction('window.TL&&TL.G.running&&TL.G.player', null, { timeout: 90000 });
