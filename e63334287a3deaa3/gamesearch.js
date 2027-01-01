@@ -92,6 +92,7 @@
     'turbo-trail': 'obby speedrun levels timer platformer parkour jump',
     'spire': 'obby tower climb race parkour platformer jump',
     'swaphop': 'obby blocks swap switch colors colours platformer parkour levels timer jump',
+    'threeline': 'swing swinging grapple rope city rooftops climb wall run parkour story campaign chapters action fight hero free swing',
     'asteroid-run': 'space runner endless tunnel gravity running',
     'rollaway': 'ball rolling downhill endless runner neon',
     'escapade': 'escape room obby keys rooms puzzle',
@@ -242,7 +243,7 @@
   var HOW = {
     'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os',
     'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'ironwing': 's', 'ironveil': 's', 'longspur': 's', 'hemlock': 's',
-    'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's',
+    'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's', 'threeline': 's',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',
     'forkful': 'sd', 'mainstream': 'sd', 'thereabouts': 'sd', 'yardstick': 'sd',
