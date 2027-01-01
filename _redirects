@@ -93,6 +93,8 @@
 /hail-mary/  /go/hail-mary  200
 /halfsky  /go/halfsky  200
 /halfsky/  /go/halfsky  200
+/hemlock  /go/hemlock  200
+/hemlock/  /go/hemlock  200
 /hotspot  /go/hotspot  200
 /hotspot/  /go/hotspot  200
 /hunch  /go/hunch  200
@@ -203,6 +205,8 @@
 /spire/  /go/spire  200
 /stackfall  /go/stackfall  200
 /stackfall/  /go/stackfall  200
+/starving-trials  /go/starving-trials  200
+/starving-trials/  /go/starving-trials  200
 /stat-duel  /go/stat-duel  200
 /stat-duel/  /go/stat-duel  200
 /stringwatch  /go/stringwatch  200

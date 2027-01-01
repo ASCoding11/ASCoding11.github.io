@@ -7,7 +7,7 @@ site and make minor improvements. A scheduled task called "Site upkeep" starts o
 
 **Stand aside first.** Asked-for work always comes first. End the run without changing anything if another Claude session
 is working on this repo, or if a branch was pushed or a pull request updated in the last hour. Leave alone any game or page that has an open pull
-request, that somebody changed in the last two days, or that a team is working on (Hunger Trials and the next game in
+request, that somebody changed in the last two days, or that a team is working on (Starving Trials and the next game in
 `smart-bots.md`).
 
 **What to look for, in this order**

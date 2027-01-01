@@ -2,7 +2,7 @@
 
 `e63334287a3deaa3/peoplekit/people.js` · [All notes](../../README.md)
 
-The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline, WWII: Frontline, Warzone, Golf Tour, Dark Splash and Hunger Trials so far. Owner decision
+The shared people for the site's realistic 3D games (`window.RealPeople`), used by Pitchside, Fastbreak, Blitzline, WWII: Frontline, Warzone, Golf Tour, Dark Splash and Starving Trials so far. Owner decision
 (Arjun, 26 December 2026): every person in a realistic 3D game is one of these, moved over one game at a time. Blocky and
 cartoon games keep their own people. They are Longspur's people: bodies and heads cut from Microsoft Rocketbox avatars
 (MIT, `peoplekit/CREDITS.md`, which has to stay with the files). They are the one exception to "everything is built in
@@ -65,7 +65,7 @@ head's skin beside it, or a jagged edge shows under the chin.
 clothing don't look like shiny plastic", "normal maps for fabric weave and skin pores"). All of it is in the shader and made in code:
 - *The close-up pictures* (`RP.face.pores()`): one array texture, 256 dots square, five layers: 0 skin, 1 jersey knit, 2 twill, 3 rib, 4 soft
   folds. Each holds a tilt (r, g), how deep (b) and how rough (alpha), 0.5 in the middle. One array, so it costs a shader one texture
-  (Hunger Trials is short of them). `rpMicro(uv, layer)` reads one, `rpWeave(uv, layer, size, folds)` threads over folds. About 40 repeats
+  (Starving Trials is short of them). `rpMicro(uv, layer)` reads one, `rpWeave(uv, layer, size, folds)` threads over folds. About 40 repeats
   over a body's picture makes stitches of 2 to 3 mm. `rpN.xy` is stored round 0.5, so to flatten it mix towards 0.5, don't multiply.
 - *Cloth* sets `rpCloth` (0 to 1): rough, hardly any gloss, and a soft light in its fibres from the side. Cloth hangs over the chest, so
   the body's own bumps and shading are taken out there (`chest`), or a shirt looks painted on.
@@ -76,13 +76,13 @@ clothing don't look like shiny plastic", "normal maps for fabric weave and skin 
 **A game with its own material** takes the pieces it needs from `RP.face`: `vpars`, `vmain`, `vend` (vertex; needs `aMat`, and
 `moves(geometry)` for the attributes), `fpars` (`rpEyeball()`, `rpMouth()`, `rpMicro()`, `rpWeave()`, `rpFace()`), `direct` and `wet` (light, for a standard
 material), `uniforms(head)` and `life(uniforms, seed)`. Frontline uses all of them, Dark Splash the moves, eyes and neck (it
-writes colours straight to the screen, so the eye is converted; its suits are knitted and matt), Hunger Trials the eyes, pores and weave. The heads now have the inside of a
+writes colours straight to the screen, so the eye is converted; its suits are knitted and matt), Starving Trials the eyes, pores and weave. The heads now have the inside of a
 mouth in them: a material that leaves out `rpMouth` shows it as skin.
 Thunderwake (`thunderwake/js/skin.js`) uses only `fpars`, `direct`, `wet`, `pores` and `life`, on people whose files have no `_MOVE` data: it lays the pictures
 on by place on the body, and shuts the lids by turning them round the eyeball. Its mouths are its own too (`thunderwake/js/mouth.js`): a mouth built behind the lips when a person
 is loaded, moved by the recorded voice (`speech.js`).
 
-**Parts on a game's own bones** (Hunger Trials, `hemlock/js/real.js`): a game with its own skeleton, hit shapes and gear
+**Parts on a game's own bones** (Starving Trials, `hemlock/js/real.js`): a game with its own skeleton, hit shapes and gear
 cut from its body's triangles doesn't use `human()`. It loads the files with `RealPeople.load()`, retargets the vertices
 onto its bind pose and keeps its own colours, using the pictures for shading only. `people.js` works without
 `modelkit.js` for this.
@@ -138,5 +138,5 @@ tilt picture, so heads are about twice what they were before December 27. Close 
 (some 3,500 of them the shells of short hair, which is why the scalp isn't given the finer mesh), at a middle distance about
 3,600 (4,800 with loose hair), far off about 1,350, in a shadow about 1,200. With its body and half-size heads, which is
 what these games load everywhere (computers since December 28; before that some of them took the full-size heads, more than twice as
-much): Pitchside (15 heads) 2.6 MB; Fastbreak (12) 2.1; Blitzline (10) 1.8; WWII: Frontline (5) 1.0; Golf Tour (1) 0.3; Hunger
+much): Pitchside (15 heads) 2.6 MB; Fastbreak (12) 2.1; Blitzline (10) 1.8; WWII: Frontline (5) 1.0; Golf Tour (1) 0.3; Starving
 Trials (10) about 2.3. Each person seen close up in a Locker or Wardrobe adds one full-size head, 0.3 to 0.5 MB. Dark Splash loads one body and 8 heads.
