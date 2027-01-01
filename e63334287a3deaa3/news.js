@@ -117,6 +117,17 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.271', title: 'Agent 00X: a spy story on the Amalfi Coast', kind: 'game',
+     games: ['Agent 00X:blacktie'], img: 'm/thumbs/blacktie.jpg', tags: ['Agent 00X', 'Spy action'], items: [
+      'Five missions: sneak into a villa, hold a square, outrun a helicopter, follow a courier and get an informant out',
+      'Take guards down quietly from behind, or fight from cover. It\'s your call',
+      'Then roam the whole town, try five jobs for medals and pick up a new assignment every day',
+      'It\'s a shooter, with no blood unless you turn it on. Keyboard and mouse, controller or touch']},
+    {date: '2027-01-01', version: '2.270', title: 'Starving Trials: outlast everyone in the forest', kind: 'game',
+     games: ['Starving Trials'], img: 'm/thumbs/hemlock.jpg', tags: ['Starving Trials'], items: [
+      'New game: twelve start with empty hands in a huge forest. Grab a weapon, find food and be the last one standing.',
+      'Block as well as you swing: swords, axes, spears, knives and bows each fight their own way.',
+      'Watch the sky and the trees: storms, wildfire, wolves, floods and four supply crates change every match.']},
     {date: '2027-01-01', version: '2.269', title: 'Threeline: swing through three cities at once', kind: 'game',
      games: ['Threeline'], img: 'm/thumbs/threeline.jpg', tags: ['Threeline'], items: [
       'New game: a story in five chapters about Marlow, Dez and Pip, who live in three versions of one city.',
