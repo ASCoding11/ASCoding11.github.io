@@ -117,6 +117,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.261', title: 'Swaphop: every jump swaps the blocks', kind: 'game',
+     games: ['Swaphop'], img: 'm/thumbs/swaphop.jpg', tags: ['Swaphop'], items: [
+      'New game: a blocky obby where orange and blue blocks take turns being solid, and every jump flips them.',
+      'Six stages in one run, from a warm up to sliding blocks and a last climb. Green pads save your place.',
+      'A clean run takes about 45 seconds. The clock keeps your best, so go beat it.']},
+    {date: '2027-01-01', version: '2.260.1', title: 'The shops inside four games are open, and playing pays for it all', kind: 'fix',
+     tags: ['Asteroid Run', 'Flip Rider', 'Spire', 'Slide Squad'], items: [
+      'Asteroid Run: trade crystals for runners and trails.',
+      'Flip Rider: spend coins on vehicles, riders and places.',
+      'Spire: four hats you can buy with coins.',
+      'Slide Squad: stripes, kits, wheels and smoke for your credits.',
+      'Everything is paid for with what you earn by playing. No real money.']},
     {date: '2027-01-01', version: '2.260', title: 'Smooshery: smoosh two things, make a new one', kind: 'game',
      games: ['Smooshery'], img: 'm/thumbs/smooshery.jpg', tags: ['Smooshery', 'Puzzle'], items: [
       'Start with water, fire, dirt and wind, and smoosh two together to make something new.',

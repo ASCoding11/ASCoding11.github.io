@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Swaphop: every jump swaps the blocks": "Swaphop: cada salto cambia los bloques",
+    "New game: a blocky obby where orange and blue blocks take turns being solid, and every jump flips them.": "Juego nuevo: un obby de bloques donde el naranja y el azul se turnan para ser sólidos, y cada salto los cambia.",
+    "Six stages in one run, from a warm up to sliding blocks and a last climb. Green pads save your place.": "Seis etapas en una sola carrera, desde un calentamiento hasta bloques móviles y una última subida. Las plataformas verdes guardan tu lugar.",
+    "A clean run takes about 45 seconds. The clock keeps your best, so go beat it.": "Una carrera limpia dura unos 45 segundos. El reloj guarda tu mejor tiempo, así que ve a superarlo.",
+    "Swaphop": "Swaphop",
+    "The shops inside four games are open, and playing pays for it all": "Las tiendas de cuatro juegos están abiertas, y todo se paga jugando",
+    "Asteroid Run": "Asteroid Run",
+    "Flip Rider": "Flip Rider",
+    "Spire": "Spire",
+    "Slide Squad": "Slide Squad",
+    "Asteroid Run: trade crystals for runners and trails.": "Asteroid Run: cambia cristales por corredores y estelas.",
+    "Flip Rider: spend coins on vehicles, riders and places.": "Flip Rider: gasta monedas en vehículos, pilotos y lugares.",
+    "Spire: four hats you can buy with coins.": "Spire: cuatro gorros que puedes comprar con monedas.",
+    "Slide Squad: stripes, kits, wheels and smoke for your credits.": "Slide Squad: franjas, kits, ruedas y humo por tus créditos.",
+    "Everything is paid for with what you earn by playing. No real money.": "Todo se paga con lo que ganas jugando. Sin dinero real.",
     "Smooshery: smoosh two things, make a new one": "Smooshery: junta dos cosas y haz una nueva",
     "Smooshery": "Smooshery",
     "Puzzle": "Puzle",

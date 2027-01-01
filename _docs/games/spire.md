@@ -136,10 +136,10 @@ climber's own pivots (fewer draw calls than the plain climber's eleven) with pic
 so the hit box, speed and jump are the game's own; an outfit with its own headgear hides your hat while it is worn.
 Everyone else's page only adds `captains.js`, as every hidden wardrobe does.
 
-**The hat shop is closed for now** (`HAT_SHOP_OPEN = false` above `hatMsg`, the owner's call): the four coin hats
-can't be bought and only the owners see them (`hatShopShown()`, marked "Soon"; the help line about
+**The hat shop is open** since January 1, 2027 (`HAT_SHOP_OPEN = true` above `hatMsg`): the four coin hats show to
+everyone and can be bought with coins from play. Set to `false`, they can't be bought and only the owners see them (`hatShopShown()`, marked "Soon"; the help line about
 buying too), hats already in `profile.hats` stay wearable, level hats still unlock by level, and
-coins still add up; set it to `true` to open buying again.
+coins still add up.
 
 **Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
 below a dot counts.
