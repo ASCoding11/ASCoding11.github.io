@@ -7,6 +7,23 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The shops inside four games are open, and playing pays for it all": "Las tiendas de cuatro juegos están abiertas, y todo se paga jugando",
+    "Asteroid Run": "Asteroid Run",
+    "Flip Rider": "Flip Rider",
+    "Spire": "Spire",
+    "Slide Squad": "Slide Squad",
+    "Asteroid Run: trade crystals for runners and trails.": "Asteroid Run: cambia cristales por corredores y estelas.",
+    "Flip Rider: spend coins on vehicles, riders and places.": "Flip Rider: gasta monedas en vehículos, pilotos y lugares.",
+    "Spire: four hats you can buy with coins.": "Spire: cuatro gorros que puedes comprar con monedas.",
+    "Slide Squad: stripes, kits, wheels and smoke for your credits.": "Slide Squad: franjas, kits, ruedas y humo por tus créditos.",
+    "Everything is paid for with what you earn by playing. No real money.": "Todo se paga con lo que ganas jugando. Sin dinero real.",
+    "Smooshery: smoosh two things, make a new one": "Smooshery: junta dos cosas y haz una nueva",
+    "Smooshery": "Smooshery",
+    "Puzzle": "Puzle",
+    "Start with water, fire, dirt and wind, and smoosh two together to make something new.": "Empieza con agua, fuego, tierra y viento, y junta dos para hacer algo nuevo.",
+    "Find all 203 things, from mud and steam to castles, robots and dragons.": "Encuentra las 203 cosas, del barro y el vapor a castillos, robots y dragones.",
+    "Stuck? Use a hint, or aim for the thing on the wanted card.": "¿Te atascas? Usa una pista, o busca la cosa que pide la tarjeta.",
+    "Open the book to see everything you’ve made and how you made it.": "Abre el libro para ver todo lo que has hecho y cómo lo hiciste.",
     "Home page: study tools and 3D places are easier to find": "Página de inicio: las herramientas de estudio y los lugares en 3D se encuentran más fácil",
     "Home page": "Página de inicio",
     "A new Study tools button sits right beside Play games.": "Un nuevo botón, Study tools, está justo al lado de Play games.",

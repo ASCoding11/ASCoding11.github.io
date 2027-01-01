@@ -117,6 +117,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.260.1', title: 'The shops inside four games are open, and playing pays for it all', kind: 'fix',
+     tags: ['Asteroid Run', 'Flip Rider', 'Spire', 'Slide Squad'], items: [
+      'Asteroid Run: trade crystals for runners and trails.',
+      'Flip Rider: spend coins on vehicles, riders and places.',
+      'Spire: four hats you can buy with coins.',
+      'Slide Squad: stripes, kits, wheels and smoke for your credits.',
+      'Everything is paid for with what you earn by playing. No real money.']},
+    {date: '2027-01-01', version: '2.260', title: 'Smooshery: smoosh two things, make a new one', kind: 'game',
+     games: ['Smooshery'], img: 'm/thumbs/smooshery.jpg', tags: ['Smooshery', 'Puzzle'], items: [
+      'Start with water, fire, dirt and wind, and smoosh two together to make something new.',
+      'Find all 203 things, from mud and steam to castles, robots and dragons.',
+      'Stuck? Use a hint, or aim for the thing on the wanted card.',
+      'Open the book to see everything you’ve made and how you made it.']},
     {date: '2026-12-31', version: '2.259.2', title: 'Home page: study tools and 3D places are easier to find', kind: 'fix',
      tags: ['Home page'], items: [
       'A new Study tools button sits right beside Play games.',
