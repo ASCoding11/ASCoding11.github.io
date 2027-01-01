@@ -254,7 +254,7 @@
     }
 
     // ------------------------------------------------------------------ the Security Office: bars across both doors while somebody is locked in
-    var bars = null, GATES = [{ x: 21.25, z: 4.375, a: 0 }, { x: 18.125, z: 2.25, a: PI / 2 }], picking = 0, CELL = [18.75, 0.75, 24.5, 3.85];
+    var bars = null, GATES = [{ x: 21.25, z: 4.375, a: 0 }, { x: 18.125, z: 2.25, a: PI / 2 }], picking = 0, CELL = WP.CELL = [18.75, 0.75, 24.5, 3.85];
     function barsUp(on) {
       if (on && !bars) {
         var steel = WP.Figure.soft({ color: lin('#8b96a3'), gloss: 0.5 }), rod = new T.CylinderGeometry(0.026, 0.026, 1.98, 12), rail = new T.CylinderGeometry(0.032, 0.032, 1.5, 12).rotateZ(PI / 2), box = new T.BoxGeometry(0.16, 0.2, 0.09);
@@ -263,6 +263,8 @@
       if (bars) bars.forEach(function (g) { g.visible = on; });
     }
     function unlock() { job.pen = null; picking = 0; barsUp(false); }
+    // online, when an arrest turns out not to have been one: back to where you stood, as if it had not happened
+    function release(p) { if (job.state === 'nabbed') { next = null; over = 0; job.state = 'on'; job.pose = null; } else if (job.pen) unlock(); else return; fade(); if (p) o.put(p[0], p[1], p[2] || 0); hud(); if (!WP.easel.on) o.go(); }
     function putBack(w) { if (w.fake) { w.fake.free(); job.fakes.splice(job.fakes.indexOf(w.fake), 1); w.fake = null; } w.prog = 0; w.copy = null; copyOf(w); w.step = 1; }
     function lockUp() {
       fade(); if (!net) job.wanted.forEach(function (w) { if (w.step === 3) putBack(w); }); calm(); wary = true; job.state = 'on'; job.pose = null; job.by = null; o.keys.act = false; job.pen = CELL; picking = 0; barsUp(true); o.put(21.4, 2.95, 0.05); toast('Locked in. Pick the lock.', true); hud(); if (!WP.easel.on) o.go();
@@ -816,7 +818,7 @@
     };
     job.doors = doors; job.start = start; job.turn = turn; job.today = tell; job.lasting = lasting; job.dog = function () { return dog; }; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.noted = noted; job.barsUp = barsUp;
     job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught; job.hang = hang;
-    job.join = join; job.part = part; job.grabbed = grabbed; job.lockUp = lockUp; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.shown = shown; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
+    job.join = join; job.part = part; job.grabbed = grabbed; job.lockUp = lockUp; job.let = release; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.shown = shown; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
     job.near = function () { var w = side === 'thief' && !job.card && !job.pen && target(); return w ? w.p : null; };       // the work the button is about, for the label
     job.act = function () { return act; }; job.at = function () { return act === 'swap' || act === 'sketch' ? job.wanted.indexOf(target()) : act === 'paint' ? job.wanted.filter(function (w) { return w.copy && w.copy === WP.easel.now(); }).map(function (w) { return job.wanted.indexOf(w); })[0] : -1; };
     job.finish = function () { o.closeMap(); end('done', 0, null); next = null; hud(); };
