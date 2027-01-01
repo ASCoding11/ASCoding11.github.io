@@ -11,7 +11,7 @@ const until = async (p, f, name, ms, a) => { const t = Date.now(); try { await p
 (async () => {
   const b = await chromium.launch(PROXY ? { proxy: { server: PROXY, bypass: 'localhost,127.0.0.1' } } : {});
   async function phone(name, o = {}) {
-    const x = o.ctx || await b.newContext(Object.assign({ ignoreHTTPSErrors: true }, process.env.DESK ? { viewport: { width: 1200, height: 800 } } : { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }));
+    const x = o.ctx || await b.newContext(Object.assign({ ignoreHTTPSErrors: true, serviceWorkers: 'block' }, process.env.DESK ? { viewport: { width: 1200, height: 800 } } : { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }));
     if (!o.ctx) await x.addInitScript(light => {
       // __hide: the page is put away as a phone does it: no frames, a timer a second, and it is told. __cut: the line goes silent without closing; everything is delivered when it is back
       let hidden = false, cut = false; const raf = window.requestAnimationFrame.bind(window), late = [], waiting = []; Object.defineProperty(document, 'hidden', { get: () => hidden }); window.__hide = v => { hidden = v; document.dispatchEvent(new Event('visibilitychange')); if (!v) waiting.splice(0).forEach(f => raf(f)); };
