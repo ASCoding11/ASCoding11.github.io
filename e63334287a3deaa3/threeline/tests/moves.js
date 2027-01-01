@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
   await Promise.all((process.argv[2] || 'marlow,dez,pip').split(',').map(async who => {
     const p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage(); await p.addInitScript(s => { Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }, +process.env.SEED || 1); // the same luck every run, so a number that moves was moved by the code
     p.on('pageerror', e => { bad++; console.log('BAD  page error', (e.stack || e.message).slice(0, 400)); }); await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    await p.route(/\/(stats|gameshop)\.js/, r => r.abort()); // the site's own scripts draw a random number as they load, which would move every number after it; tests/page.js has them in
     await p.goto(`http://127.0.0.1:${process.env.PORT || 8000}/e63334287a3deaa3/threeline/?test&ch=brawl&foe=hand&st=brick&q=low&hero=${who}`, { waitUntil: 'load' }); await p.waitForFunction('window.TL&&TL.G.running&&TL.G.player', null, { timeout: 120000 });
     const r = await p.evaluate(() => {
       const G = TL.G, P = G.player, B = P.b, a = P.actor, dt = 1 / 60, V = THREE.Vector3, Y = 160, out = {}; if (window.AutoRes) AutoRes.off(); const draw0 = TL.R.draw; TL.R.draw = d => TL.emit('drawn', d); TL.settings.shake = false; TL.In.fake = {};

@@ -325,6 +325,28 @@
   ]
  },
  {
+  "slug": "threeline",
+  "folder": "threeline",
+  "name": "Threeline",
+  "cat": "Fighting",
+  "players": "1",
+  "search": "free swinging action game",
+  "tag": "Swing through three versions of one city in a story of five chapters.",
+  "about": "Threeline is a third-person action story in five chapters, about an hour in all. Marlow mends trams in a city of brick, Dez rides a courier bike through rain and neon, and Pip goes to school among glass towers. They have never met, but each can throw a line: a living cord that holds to walls and beams. When somebody starts sewing their three cities together, they have to learn to trust each other fast.",
+  "how": [
+   "Hold Shift in the air to throw a line to the nearest wall and swing. Jump to let go with a kick.",
+   "Keep Shift held on the ground to run, and run straight up a wall when you reach one.",
+   "In a fight, strike, pull people in with a line, and dodge when the line trembles.",
+   "Play the five chapters in order, or pick Free swing to take any of the three to any of the cities."
+  ],
+  "controls": "WASD to move, mouse to look, Shift to run and swing, Space to jump or let go, C to dive, Q to zip, click to strike, E or right click to pull, X to dodge, R for a hero's own move, 1, 2 and 3 to change hero, Esc to pause. Controllers and touch screens work too.",
+  "tips": [
+   "Let go near the top of a swing, not the bottom: you keep your speed and gain height.",
+   "A line only holds to something real. Over open ground or water, steer for a building first.",
+   "A dive turns height into speed: drop first, then throw the line."
+  ]
+ },
+ {
   "slug": "escapade",
   "folder": "escapade",
   "name": "Escapade",
