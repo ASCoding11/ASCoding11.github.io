@@ -83,7 +83,7 @@ GENRE = {
     'flipline': ['physics-tuning', 'game-feel'],
     'tidewick': ['platformer', 'level-design', 'create-game-assets'],
     'beatvault': ['audio-design', 'level-design'],
-    'gridpop': ['puzzle'], '2048': ['puzzle'], 'stackfall': ['puzzle'],
+    'gridpop': ['puzzle'], 'smooshery': ['puzzle', 'game-feel'], '2048': ['puzzle'], 'stackfall': ['puzzle'],
     'melon-merge': ['puzzle', 'physics-tuning'],
     'patchwork-tower': ['create-game-assets', 'game-feel'],
     'flickerwood': ['game-ai', 'level-design', 'create-game-assets'],
