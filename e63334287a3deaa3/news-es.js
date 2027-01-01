@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Greenroom": "Greenroom",
+    "Surfing": "Surf",
+    "Tricks": "Trucos",
+    "Daily": "Diario",
+    "A brand-new surfing game: paddle in, stand up and ride each wave to its very end.": "Un juego de surf totalmente nuevo: rema, ponte de pie y surfea cada ola hasta el final.",
+    "Carve the face, launch airs off the lip, spin, flip and grab your board six different ways.": "Talla la pared de la ola, sal volando desde el labio, gira, da volteretas y agarra la tabla de seis formas.",
+    "Slow down at the right moment and the wave closes over you: that's the barrel.": "Frena en el momento justo y la ola se cierra sobre ti: eso es el tubo.",
+    "You always see what the wave does next, so every wipeout is yours to fix.": "Siempre ves lo que la ola hará después, así que cada caída tiene arreglo.",
+    "Five breaks, 39 goals, and new surfers, suits and boards to unlock by playing.": "Cinco rompientes, 39 metas y surfistas, trajes y tablas nuevos que se desbloquean jugando.",
+    "Today's swell gives everyone the same waves until midnight.": "El oleaje de hoy trae las mismas olas para todos hasta la medianoche.",
+    "Open it by typing ascoding11.com/greenroom.": "Ábrelo escribiendo ascoding11.com/greenroom.",
     "Powder Flip": "Powder Flip",
     "Skiing": "Esquí",
     "Tricks": "Trucos",
