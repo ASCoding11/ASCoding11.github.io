@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While IW_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'ironwing:preview' = '1', set by the "WWII: Ironwing (preview)" button on the
-   admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it to
-   false to open the game to everyone (then add its card, phone row and What's new entry). This is page-only gating,
-   like WWII: Frontline': anyone who reads the source can set the flag. It is not security. */
-window.IW_PREVIEW = true;
+/* OPEN TO EVERYONE. Set IW_PREVIEW to true to take the game back to a private preview: it then runs only in a browser
+   that holds the preview flag (sessionStorage or localStorage 'ironwing:preview' = '1'). Without the flag the page shows
+   "Not available yet" and loads none of the game's scripts. While it is false the play-time counting below loads too.
+   The gate is page-only, like the site's other hidden features: anyone who reads the source can set the flag. It is not
+   security. */
+window.IW_PREVIEW = false;
 (function () {
   if (!window.IW_PREVIEW) return;
   var ok = false;
@@ -20,7 +20,9 @@ window.IW_PREVIEW = true;
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WWII: Ironwing</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/ironwing/">
+<meta name="description" content="WWII: Ironwing: Fly a carrier plane through ten missions over an invented sea, with dogfights, dive bombers and landings back on deck. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script>if (!window.IW_LOCKED) document.write('<script src="js/es.js"><\/script>');   /* the game's Spanish */
@@ -609,7 +611,7 @@ if (!window.IW_LOCKED) {
     'js/hud.js', 'js/touch.js', 'js/menus.js', 'js/main.js', '/analytics/tracker.js'];
   if (!window.IW_PREVIEW) L.unshift('/e63334287a3deaa3/stats.js');
   L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false;
-    if (/stats\.js$/.test(src)) { s.setAttribute('data-game', 'ironwing'); s.setAttribute('data-board-in', '#title .col'); }   /* (its Leaderboard button lives in the title menu, never over the stick) */
+    if (/stats\.js$/.test(src)) { s.setAttribute('data-game', 'ironwing'); s.setAttribute('data-board', 'off'); }   /* (no Leaderboard button: a score here comes from the player's own browser, so it could be faked) */
     document.body.appendChild(s); });
 })();
 </script>

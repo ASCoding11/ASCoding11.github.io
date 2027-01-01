@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: personal goals. Eight things to try that ask for a different match each (win without a bow, stay out of the middle, live through a
+ * Starving Trials: personal goals. Eight things to try that ask for a different match each (win without a bow, stay out of the middle, live through a
  * night...), listed on the menu with how far you are. Each gives a title to stand beside your own name on the menu and the end screen. Titles are earned
  * only: nothing here is sold, costs anything or makes anyone stronger. Online the others see your title in the room's list and on the end screen: only the
  * goal's id is sent, at the end of your look's line (HK.lookOf in core.js), and an id that is not in HK.TITLES there is ignored.

@@ -11,6 +11,7 @@ const battle = async (t, mode) => { await skater(t, '#gBattle'); await t.press(`
 // everybody ready, in one room, without computer skaters
 const PLAY = () => __cc.G.mode === 'battle' && __cc.G.count <= 0;
 const LESSON = 'a new player is taught to steer, jump, flip, grab and grind, once, and is then let go to the spots', GRIND = 'grind next to a rail and you ride it for more points the longer you stay on, nowhere else', BEST = 'the best combo is kept for the spot, and a battle changes neither that nor the best score and the goals', DUEL = 'online, a trick duel: what one lands the other has to copy, and who does not gets the letter in both windows';
+const WEB = 'two windows meet in a room, battle, and both see the same result', OFF = 'with online play switched off there is no button for it, no ranking, and an invite link says so';
 const ROOM = {
   join: async (t, room) => { await skater(t, '#gOnline'); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#onGo'); await t.needs(() => !document.querySelector('#onLobby').hidden, 12000, 'could not get into the room'); },
   players: () => (__cc.NET.refs ? 1 + [...__cc.G.others.keys()].filter(k => __cc.NET.live(k)).length : 0),
@@ -101,7 +102,7 @@ export default {
       await battle(t, 'score'); t.check(await big(50000) >= 50000, 'the combo in the battle did not score'); await end(t); t.same(await kept(), [one, 700, [4]], 'the same after a far bigger one in a battle'); await t.load(true); const list = async () => { await t.press('#gPlay'); await t.press('#duo [data-i="0"]'); return +/Best combo: ([\d,]+)/.exec(await t.text('#lvBest'))[1].replace(/,/g, ''); }; t.same(await list(), one, 'the best combo in the list of spots, the game opened again');
       await t.press('#lvGo'); await card(t); await t.run(300); const two = await big(20000); t.same((await kept())[0], two, 'the best combo after a bigger one in a run'); await t.load(true); t.same(await list(), two, 'that one in the list, the game opened again');
     } },
-    [DUEL]: { spec: { online: { ...ROOM, then: async (a, b, both) => {
+    [DUEL]: { spec: { query: '?online=1', online: { ...ROOM, then: async (a, b, both) => {
       await a.press('#hM [data-v="slam"]'); await a.press('#hF [data-v="0"]'); await a.press('#onStart'); a.need(await both(12000, async () => await a.eval(PLAY) && await b.eval(PLAY)), 'the host started and there is no duel in both windows'); const other = t => (t === a ? b : a);
       const turn = (t, ph) => t.eval(([ph, id]) => { const d = __cc.G.duel && __cc.G.duel.d; return !!d && d.ph === ph && d.w === id; }, [ph, who.uid]), wait = async (ph, ms, words) => a.need(await both(ms, async () => await turn(a, ph) && await turn(b, ph)), words), land = async t => { await t.eval(() => { const p = __cc.G.B.spawn; __cc.G.s.place(p.x, p.y, p.z, p.h); }); await both(300); await t.page.keyboard.down('j'); await both(100); await t.page.keyboard.up('j'); }, letters = () => Promise.all([a, b].map(t => t.eval(ids => ids.map(i => __cc.G.duel.d.L[i]), [a.uid, b.uid])));
       a.need(await both(3000, async () => await a.eval(() => !!__cc.G.duel) && await b.eval(() => !!__cc.G.duel)), 'no turn in one of the windows'); let who = await a.eval(u => __cc.G.duel.d.w === u, a.uid) ? a : b; await wait('set', 3000, 'the two windows do not agree whose turn it is');
@@ -109,13 +110,21 @@ export default {
       await land(who); await wait('copy', 6000, 'the first player landed a flip and the other window has nothing to copy'); a.same(await b.eval(() => __cc.G.duel.d.tr), await a.eval(() => __cc.G.duel.d.tr), 'the trick to copy in the two windows'); await land(other(who)); await wait('show', 6000, 'the other player landed the same flip and the round goes on'); a.same(await letters(), [[0, 0], [0, 0]], 'letters in the two windows after a copy');
       who = other(who); await wait('set', 6000, 'it is not the other player’s turn next'); await land(who); await wait('copy', 6000, 'the second player landed a flip and the first has nothing to copy'); await a.eval(() => { __cc.G.duel.d.end = __cc.NET.now() + 1500; }); await wait('show', 6000, 'the time to copy is up and the round goes on'); const want = who === a ? [0, 1] : [1, 0]; a.same(await letters(), [want, want], 'letters in the two windows after nobody copied it'); await both(400); a.same([await other(who).text('#lb .me span:last-child'), await who.text('#lb .me span:last-child')], ['S', '–'], 'their own letters on the two screens');
     } } }, test: onlineTest },
-  },
-  online: {
-    ...ROOM,
-    then: async (a, b, both) => {
-      await a.press('#hF [data-v="0"]'); await a.press('#onStart'); a.need(await both(12000, async () => await a.eval(PLAY) && await b.eval(PLAY)), 'the host started and there is no battle in both windows'); await both(1500); const p = await a.eval(() => __cc.G.s.p), q = await b.eval(() => { const o = [...__cc.G.others.values()][0]; return [o.ps.p, o.n]; });
-      const d = q[0] ? Math.hypot(p[0] - q[0][0], p[2] - q[0][2]) : 99; a.check(d < 4, `the other window sees you ${d.toFixed(1)} m from where you are`); await a.eval(() => { __cc.G.s.score = 5000; }); a.need(await both(3000, () => b.eval(() => /tester01\s*5,000/.test(document.querySelector('#lb').textContent))), 'your score never reached the other window'); for (const t of [a, b]) await t.eval(() => { __cc.G.left = .05; });
-      a.need(await both(12000, async () => await a.seen('#end') && await b.seen('#end')), 'the battle does not end in both windows'); a.same([await a.text('#eT'), await b.text('#eT')], ['You win!', 'You came 2 of 2'], 'the results in the two windows');
+    // online play is switched off for players (SKATE_ONLINE in index.html); ?online=1 on a local address switches it on for these two
+    [WEB]: { spec: { query: '?online=1', online: {
+      ...ROOM,
+      then: async (a, b, both) => {
+        await a.press('#hF [data-v="0"]'); await a.press('#onStart'); a.need(await both(12000, async () => await a.eval(PLAY) && await b.eval(PLAY)), 'the host started and there is no battle in both windows'); await both(1500); const p = await a.eval(() => __cc.G.s.p), q = await b.eval(() => { const o = [...__cc.G.others.values()][0]; return [o.ps.p, o.n]; });
+        const d = q[0] ? Math.hypot(p[0] - q[0][0], p[2] - q[0][2]) : 99; a.check(d < 4, `the other window sees you ${d.toFixed(1)} m from where you are`); await a.eval(() => { __cc.G.s.score = 5000; }); a.need(await both(3000, () => b.eval(() => /tester01\s*5,000/.test(document.querySelector('#lb').textContent))), 'your score never reached the other window'); for (const t of [a, b]) await t.eval(() => { __cc.G.left = .05; });
+        a.need(await both(12000, async () => await a.seen('#end') && await b.seen('#end')), 'the battle does not end in both windows'); a.same([await a.text('#eT'), await b.text('#eT')], ['You win!', 'You came 2 of 2'], 'the results in the two windows');
+      },
+    } }, test: onlineTest },
+    [OFF]: async t => {
+      t.same(await t.eval(() => [!!window.SKATE_ONLINE, !!document.querySelector('script[src*="elo.js"]'), [...document.querySelectorAll('button,a')].filter(e => e.offsetParent && /online|leaderboard|ranking/i.test(e.textContent)).map(e => e.textContent.trim())]), [false, false, []], 'the switch, the rating script, and buttons for online play or rankings');
+      t.check(await t.eval(() => typeof NetRelay === 'undefined' && typeof Colyseus === 'undefined'), 'the page loads the game server scripts with online play off');
+      await t.eval(() => { location.hash = '#gr-abcd'; }); await t.load(true); await t.run(500);
+      t.check(await t.seen('#title') && !await t.seen('#online'), 'an invite link opens the online page while online play is off'); t.check(await t.seen('#offNote'), 'an invite link does not say that online play is not open yet');
+      await battle(t, 'score'); t.check(await t.eval(() => !__cc.NET.room), 'a bot battle opened an online room');
     },
   },
   breaks: [
@@ -154,6 +163,9 @@ export default {
     { name: 'bad goals in the save are kept', file: 'main.js', find: ".filter((i) => Number.isInteger(i))", put: '', test: 'a damaged save still opens, and keeps the rest' },
     { name: 'a bad best score in the save is kept', file: 'main.js', find: "if (!(Number.isFinite(PROG[k][id]) && PROG[k][id] > 0)) delete", put: 'if (false) delete', test: 'a damaged save still opens, and keeps the rest' },
     { name: 'good scores are wiped with the bad save', file: 'main.js', find: "if (!(Number.isFinite(PROG[k][id]) && PROG[k][id] > 0)) delete", put: 'delete', test: 'a damaged save still opens, and keeps the rest' },
-    { name: 'scores stay in one window', file: 'main.js', find: "score: o.sc, best: o.cb", put: 'score: 0, best: 0', test: 'online' },
+    { name: 'scores stay in one window', file: 'main.js', find: "score: o.sc, best: o.cb", put: 'score: 0, best: 0', test: WEB },
+    { name: 'online play is open with the switch off', file: 'main.js', find: "$('gOnline').hidden = !ONLINE;", put: '', test: OFF },
+    { name: 'the game server is called with the switch off', file: 'index.html', find: "if (window.SKATE_ONLINE) ['colyseus'", put: "['colyseus'", test: OFF },
+    { name: 'an invite link says nothing', file: 'main.js', find: "$('offNote').hidden = false", put: "$('offNote').hidden = true", test: OFF },
   ],
 };

@@ -148,7 +148,7 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   its game's rows.
 
   **Nothing on the site loads these files, except the games that draw theirs with `lockerkit.js`** (Agent 00X's page
-  loads `blacktie.js`, Grand Burglary's `slickwater.js` and Hunger Trials's `hemlock.js`; Sloped, Geometry Run, Putt
+  loads `blacktie.js`, Grand Burglary's `slickwater.js` and Starving Trials's `hemlock.js`; Sloped, Geometry Run, Putt
   Putt, Halfsky, Glidepuck, Scribble Live, Leaf Sweep, Tank Duel, Sumo Duel, Flip Rider, Lokop, Smash Dudes,
   Rimshot, Sandspike, Fastbreak, Blitzline, Pitchside, Stringwatch, Backrooms Escape, Flood Crew, Bed Battles, Dark
   Splash, Golf Tour, Long Hunt, Mainstream, Nearword, Thereabouts, Yardstick, Poopdle, Hunch, Hotspot, Forkful,

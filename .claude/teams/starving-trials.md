@@ -1,12 +1,12 @@
-# Hunger Trials: team plan
+# Starving Trials: team plan
 
-`e63334287a3deaa3/hemlock/` · agent `hunger-trials` · notes `_docs/games/hemlock.md` · how teams run: `.claude/skills/agent-team/SKILL.md`
+`e63334287a3deaa3/hemlock/` · agent `starving-trials` · notes `_docs/games/hemlock.md` · how teams run: `.claude/skills/agent-team/SKILL.md`
 
-For the director (the main session), when a job on Hunger Trials is big enough for a team. It covers the **whole game**: rules, looks, levels, sound, online play, controls, words, and the characters the computer plays. Pick the parts the job touches and leave the other seats empty. Written by `.claude/scripts/gen_game_agents.py` from the game's files, so edits here are replaced the next time it runs: change the script, or the game.
+For the director (the main session), when a job on Starving Trials is big enough for a team. It covers the **whole game**: rules, looks, levels, sound, online play, controls, words, and the characters the computer plays. Pick the parts the job touches and leave the other seats empty. Written by `.claude/scripts/gen_game_agents.py` from the game's files, so edits here are replaced the next time it runs: change the script, or the game.
 
 ## The parts of this game
 
-- **Rules and structure:** `index.html`, `js/combat.js`, `js/core.js`, `js/entity.js`, `js/items.js`, `js/main.js`, `js/match.js`, `js/rig.js`. Taken by `hunger-trials`, the game's own agent, with anything no other part claims.
+- **Rules and structure:** `index.html`, `js/combat.js`, `js/core.js`, `js/entity.js`, `js/items.js`, `js/main.js`, `js/match.js`, `js/real.js` and 1 more. Taken by `starving-trials`, the game's own agent, with anything no other part claims.
 - **Words and Spanish:** `js/es.js`. Taken by a `checker` for the Spanish, the game's agent for new lines.
 - **Shop, locker and looks players pick:** `locker.js`. Taken by a `builder`. Skills: `game-ui-ux`.
 - **Sound and music:** `js/sfx.js`. Taken by a `builder`. Skills: `audio-design`.
@@ -18,9 +18,9 @@ For the director (the main session), when a job on Hunger Trials is big enough f
 
 ## Size
 
-- **Up to ten** when the job is a new mode or a major rebuild: Hunger Trials is 3D, which the `agent-team` skill counts as intensive. Up to ten Haiku checkers on top.
+- **Up to ten** when the job is a new mode or a major rebuild: Starving Trials is 3D, which the `agent-team` skill counts as intensive. Up to ten Haiku checkers on top.
 - **Up to four** for everything else, with up to three checkers.
-- A small fix, a text change or a question gets no team: `hunger-trials` alone.
+- A small fix, a text change or a question gets no team: `starving-trials` alone.
 
 ## The team
 
@@ -44,8 +44,8 @@ Director (the main session)
 **Design lead** (`design-lead`, Opus; answers to the director)
 - Decides the look, the feel, the levels and the words when the job changes them, and what players should notice. Sits out a job that changes none of them.
 
-**The game** (`hunger-trials`, Sonnet; answers to the build lead)
-- Files: `index.html`, `js/combat.js`, `js/core.js`, `js/entity.js`, `js/items.js`, `js/main.js`, `js/match.js`, `js/rig.js`.
+**The game** (`starving-trials`, Sonnet; answers to the build lead)
+- Files: `index.html`, `js/combat.js`, `js/core.js`, `js/entity.js`, `js/items.js`, `js/main.js`, `js/match.js`, `js/real.js` and 1 more.
 - Takes the rules and structure, and the parts without a seat of their own: shop, locker and looks players pick; controls, screens and phones.
 - Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
 
@@ -77,17 +77,17 @@ Director (the main session)
 
 **Checkers** (`checker`, Haiku; answer to the quality lead): up to ten, started only for a check that is needed. They carry out checks a lead designed and never decide whether something passed: the game's tests still pass; every new line has its Spanish; the notes and `README.md` match the change; the rules in `CLAUDE.md` are kept.
 
-**For a job of four,** keep the build lead, the quality lead, `hunger-trials` and the reviewer; the design lead takes the reviewer's place when looks, levels or words are the main thing.
+**For a job of four,** keep the build lead, the quality lead, `starving-trials` and the reviewer; the design lead takes the reviewer's place when looks, levels or words are the main thing.
 
 Each specialist is scored out of 100 by its own lead once its work is checked, and the lowest is cut at each review, as the `agent-team` skill says.
 
 ## How to check it
 
-- Its own tests: `tests/` (6 files). The notes say which run with `node` alone and which need the site served.
+- Its own tests: `tests/` (7 files). The notes say which run with `node` alone and which need the site served.
 - Serve the repo (`python3 -m http.server` from the root) and open `/e63334287a3deaa3/hemlock/` at a laptop size, a phone upright and a phone sideways with touch on; no errors in the console.
 
 ## What waits for an owner
 
-A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`hemlock:preview`). Everything else merges once it is tested.
+A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`hemlock:preview`); its stats and leaderboard rows. Everything else merges once it is tested.
 
-Only the director commits, opens the one pull request and merges. `.claude/agents/hunger-trials.md` has what must stay true.
+Only the director commits, opens the one pull request and merges. `.claude/agents/starving-trials.md` has what must stay true.
