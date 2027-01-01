@@ -42,7 +42,7 @@
   /* men down, rounds fired and rounds that hit, over the whole mission: this life's and every one before it (until December 2026 the last
      screen and the grade counted only the last life, so dying wiped out bad shooting) */
   let before = [0, 0, 0], resumed = null, sure = 0; const downs = new Set();      // sure: the men down as the last checkpoint was made. Those after it stand up again when you fall, so they are not counted twice (until 24 December 2026 they were); downs: the posts emptied since, for the few whose men stay down
-  MO.on('kill', (s) => { if (s.post) downs.add(s.post.x + ',' + s.post.z); });
+  MO.on('kill', (s) => { if (s.post) { downs.add(s.post.x + ',' + s.post.z); keepDowns(); } });
   M.tally = () => ({ k: before[0] + MO.enemies.kills, s: before[1] + MO.player.shots, h: before[2] + MO.player.hits });
   /* (re)start: from the top, or from the last checkpoint */
   M.begin = (fromCp) => {
@@ -78,11 +78,14 @@
      that mission or resetting the story clears it. saved(): it, if it is for this mission and in one piece; resume():
      take it up again (main.js then begins from it). A mission's own state `st` must stay plain numbers, words and flags */
   let mine = '', down = false;      // mine: the checkpoint in the save as this tab last wrote or took it up; down: you have fallen and are not back in yet
-  function keep() { if (MO.mp || !cp) return; const g = M.tally(); if (down) g.k = sure; MO.save.cp = { id: D().id, ids: cp.ids, pos: cp.pos, st: cp.st, time: Math.round(M.time * 10) / 10, retries: M.retries + (down ? 1 : 0), tl: Object.values(g) }; mine = JSON.stringify(MO.save.cp); MO.store(); }      // (a retry more while you are down: your own charge makes its checkpoint after you fall)
+  function keep() { if (MO.mp || !cp) return; const g = M.tally(); g.k = sure; MO.save.cp = { id: D().id, ids: cp.ids, pos: cp.pos, st: cp.st, time: Math.round(M.time * 10) / 10, retries: M.retries + (down ? 1 : 0), tl: Object.values(g) }; if (downs.size) MO.save.cp.dn = [...downs]; mine = JSON.stringify(MO.save.cp); MO.store(); }      // (a retry more while you are down: your own charge makes its checkpoint after you fall)
   /* a fall is kept at once, as Try again would keep it, so that Quit and Continue do not undo it; but another tab that has gone further meanwhile, or finished, keeps its own */
   function keepFall() { if (MO.mp || !cp) return; MO.store(); if (JSON.stringify(MO.save.cp) === mine) keep(); }
+  /* the posts emptied since the checkpoint go in the save too (`dn`), and nothing else does: a man right beside it does not stand up again, so he has to
+     count after Continue as he does after Try again. Until January 2027 closing the page lost him. A save without `dn` is from before that */
+  function keepDowns() { if (MO.mp || !cp) return; MO.store(); if (JSON.stringify(MO.save.cp) !== mine) return; MO.save.cp.dn = [...downs]; mine = JSON.stringify(MO.save.cp); MO.store(); }
   M.saved = () => { const c = MO.save.cp, n = Number.isFinite, p = c && c.pos; return !MO.mp && c && c.id === D().id && Array.isArray(c.ids) && p && n(p.x) && n(p.z) && n(p.yaw) && (p.y === undefined || n(p.y)) && c.st && typeof c.st === 'object' ? c : null; };
-  M.resume = () => { const c = M.saved(); if (!c) return false; mine = JSON.stringify(c); cp = { ids: c.ids.slice(), pos: Object.assign({}, c.pos), st: Object.assign({}, c.st) }; M.time = Math.max(0, +c.time || 0); M.retries = Math.max(0, +c.retries || 0) - 1; resumed = [0, 1, 2].map((i) => Math.max(0, Math.floor(+(Array.isArray(c.tl) ? c.tl[i] : 0)) || 0)); return true; };      // (one less: begin counts coming back in as a retry, and this is not one)
+  M.resume = () => { const c = M.saved(); if (!c) return false; mine = JSON.stringify(c); cp = { ids: c.ids.slice(), pos: Object.assign({}, c.pos), st: Object.assign({}, c.st) }; downs.clear(); for (const d of Array.isArray(c.dn) ? c.dn : []) downs.add(d); M.time = Math.max(0, +c.time || 0); M.retries = Math.max(0, +c.retries || 0) - 1; resumed = [0, 1, 2].map((i) => Math.max(0, Math.floor(+(Array.isArray(c.tl) ? c.tl[i] : 0)) || 0)); return true; };      // (one less: begin counts coming back in as a retry, and this is not one)
   /* a target is dealt with: count it, make a checkpoint, tell the mission */
   function finish(t) {
     const def = D(); t.k.blow(false); t.destroyed = true;

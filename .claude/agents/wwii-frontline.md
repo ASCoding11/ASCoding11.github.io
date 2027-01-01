@@ -8,18 +8,18 @@ You are the specialist for **WWII: Frontline** (formerly Midnight Ops), a game o
 
 ## Status
 
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it. (It was open for an hour on 7 December 2026, then went back to preview for a last play-through; the card picture, phone thumbnail and the card's Spanish are already made, see the README.)
+- **Open to everyone since January 2027** (`window.IV_PREVIEW = false` in `index.html`): a card at the end of Shooters, a phone row, typed addresses, a Games page and search engine lines. Warzone, which runs on the same page, is still a preview behind `window.WZ_PREVIEW`, and the Locker shows to captains only: a change to the campaign must not open either.
 
 ## What it is
 
-Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.GAME_NAME` in `js/core.js`) is a single-player first-person Second World War shooter, rebuilt from scratch so that every model, texture and sound is made in code when the page opens (no asset files). A campaign of eight missions, one file each in `js/maps/` (for example Night Drop: fight through trenches, a ruin and two machine-gun nests to spike three flak guns in order, then hold the rally point; Bridge at Dawn, now mission 2: cut the wires on a river bridge's demolition charges, then hold it through three counter-attacks; The Radio Mast, the last and the winter mission since December 2026, set in the Ardennes on 22 December 1944: silence a transmitter and topple a mast in a snowy compound before the artillery clock runs out). The README entry lists every file and what it does.
+WWII: Frontline (formerly Midnight Ops; folder `ironveil`, display name `MO.GAME_NAME` in `js/core.js`) is a single-player first-person Second World War shooter, rebuilt from scratch so that every model, texture and sound is made in code when the page opens (no asset files). A campaign of eight missions, one file each in `js/maps/` (for example Night Drop: fight through trenches, a ruin and two machine-gun nests to spike three flak guns in order, then hold the rally point; Bridge at Dawn, now mission 2: cut the wires on a river bridge's demolition charges, then hold it through three counter-attacks; The Radio Mast, the last and the winter mission since December 2026, set in the Ardennes on 22 December 1944: silence a transmitter and topple a mast in a snowy compound before the artillery clock runs out). The README entry lists every file and what it does.
 
 
 ## Where it lives
 
 - Folder: `e63334287a3deaa3/ironveil/`: `index.html`, `es.js`, `js/` (the whole game: `core`, `geo`, `tex`, `render`, `sky`, `ground`, `phys`, `props`, `level`, `fx`, `weather` (snow, breath, fires), `audio`, `input`, `player`, `gunmodel`, `weapon`, `ragdoll` (how a soldier falls when he dies), `gear` (the soldiers' kit, summer and winter), `enemy`, `wounds` (blood, wound marks, rounds through a man), `hud`, `title` (the loading screen and title poster), `missions`, `mission`, `main`, and `maps/` with one file per mission), `preview.jpg`. `env/core.js`, `env/post.js`, `env/texgen.js`, `env/scans/`, `CREDITS-env.md` and `assets/lib/meshopt_decoder.js` are kept only because Ironwing loads them: don't delete or change them for this game.
 - Docs: `_docs/games/ironveil.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
-- When it opens: a card at the end of Shooters on the Back Room page (`e63334287a3deaa3/index.html`) with `preview.jpg` (1920 × 1200), a row in `GROUPS` in `e63334287a3deaa3/m/index.html` with the thumbnail `e63334287a3deaa3/m/thumbs/ironveil.jpg` (560 × 350), the typed addresses in `404.html`, and a What's new entry. Both pictures are already made.
+- Where players find it: the card at the end of Shooters on the Back Room page (`e63334287a3deaa3/index.html`) with `preview.jpg` (1920 × 1200), its row in `GROUPS` in `e63334287a3deaa3/m/index.html` with the thumbnail `e63334287a3deaa3/m/thumbs/ironveil.jpg` (560 × 350), the typed addresses in `404.html`, and its Games page, made from `play/games.json`. Keep their words true when the game changes.
 - Team: `.claude/teams/wwii-frontline.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 - Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
@@ -42,7 +42,7 @@ Midnight Ops (**preview, admin page only**; folder `ironveil`, display name `MO.
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
-- This is a Back Room page: keep `<meta name="robots" content="noindex,nofollow,noarchive">`, keep it out of `sitemap.xml`, and never link to it from the public pages.
+- This is a released Back Room page: keep `<meta name="robots" content="index,follow">`, its canonical link and its line in `sitemap.xml`. The public pages link to it only through the home page (`/#play=ironveil`), never by its folder.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
 ## How to work

@@ -460,6 +460,12 @@ async function soundRun(DUR) {
           MO.player.god = false; MO.player.damage(999, 0, 0); return MO.mission.state === 'dead' && JSON.stringify(JSON.parse(localStorage.getItem(K)).cp) === want; }, other));
         await wait(1700); await click('b-retry'); await back(); await wait(1100); o.push(await ev(() => !!JSON.parse(localStorage.getItem('ironveil:save')).cp)); }
       (o.join() === 'true,true,true,true' ? pass : fail)('falling in a tab left behind does not undo what another tab has done since, and Retry there still goes on: ' + o.join()); }
+    // a man killed right beside a checkpoint does not stand up again, so he counts after the page is closed and Continue pressed; one far from it stands up again and does not
+    { await ev(() => { __mo.deploy(false); }); await back(); await toPlay();
+      const r = await ev(() => { const M = MO.mission, L = MO.enemies.list.filter((s) => s.alive && s.post), a = L[0], b = L.find((s) => Math.hypot(s.post.x - a.post.x, s.post.z - a.post.z) > 30); MO.player.god = true; M.checkpoint({ x: a.post.x + 3, z: a.post.z, yaw: 0 });
+        const k = M.tally().k; for (const s of [a, b]) s.hit(999, false, 1, 0); return { k: k, a: [a.post.x, a.post.z], b: [b.post.x, b.post.z] }; }), o = [];
+      for (let i = 0; i < 2; i++) { await reopen(); await click('b-cont'); await back(); await toPlay(); o.push(await ev((r) => { const up = (q) => MO.enemies.list.some((s) => s.alive && s.post && s.post.x === q[0] && s.post.z === q[1]); return [MO.mission.tally().k - r.k, up(r.a), up(r.b)].join(); }, r)); }
+      (o.join('|') === '1,false,true|1,false,true' ? pass : fail)('a man killed right beside a checkpoint still counts after the page is opened again, once: ' + o.join(' | ')); }
     await ev(() => localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { fov: 80 }, missions: { nightdrop: { done: true, best: 3, time: 300 } }, hintsSeen: {}, seen: {}, last: 'nightdrop' }))); await reopen();
     { const n = await ev(() => [MO.settings.fov, (MO.save.missions.nightdrop || {}).best, document.getElementById('b-cont').hidden]); (n[0] === 80 && n[1] === 3 && n[2] ? pass : fail)('a save from before checkpoints were kept still loads, without Continue: ' + JSON.stringify(n)); }
     const moErrs = await ev(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
