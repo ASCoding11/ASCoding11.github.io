@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Powder Flip: fair daily ranking": "Powder Flip: un ranking diario justo",
+    "Every score on the Daily mountain is now ridden again before it shows, so made-up scores stay off the ranking.": "Ahora cada bajada de la Montaña del día se repite y se comprueba antes de salir en el ranking, así que las puntuaciones inventadas se quedan fuera.",
+    "Scores sent before this update are off today's ranking. Your own bests are safe, so ride again to get back on it.": "Las puntuaciones enviadas antes de esta actualización ya no salen en el ranking de hoy. Tus récords siguen a salvo: haz otra bajada para volver a entrar.",
+    "Powder Flip": "Powder Flip",
     "Grand Burglary: 16 jobs in a full-size Manhattan": "Grand Burglary: 16 golpes en un Manhattan a tamaño real",
     "A whole city to rob": "Una ciudad entera por robar",
     "Grand Burglary": "Grand Burglary",
