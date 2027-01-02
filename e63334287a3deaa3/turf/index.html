@@ -2022,6 +2022,7 @@ const Net={
     await this.init();const n=await withTimeout(this.count(room),10000,NET_BLOCKED);if(n>=MAXP)throw new Error('That room is full. Try another code.');
     this.room=room;this.pub=pub;this.others.clear();this.host=false;this.hostId=null;this.H=null;this.L=null;this.path=[];this.sp=0;this.rq=0;this.seq=-1;this.rid=0;this.pred=null;this.sent={};this.fullT=0;this.elT=this.now()+(n?900:200);this.sendT=0;this.last=0;this.simT=0;this.hold=null;
     this.met.clear();this.skip.clear();this.log=[];this.gapT=this.syncT=this.inT=this.endAt=this.rowT=this.rowAt=this.foul=this.foulT=this.hostT=0;this.trust=false;
+    const bk=pub?'pub':room;this.bad=this.bads.get(bk)||new Map();this.bads.set(bk,this.bad);
     this.ref=this.db.ref('rooms/'+room+'/players/'+this.uid);this.all=this.db.ref('rooms/'+room+'/players');this.j=Math.round(this.now());if(window.NetRelay&&NetRelay.keepUp)NetRelay.keepUp(this);
     this.cfg={m:pub?'endless':setup.mode,h:pub?'round':setup.shape,f:1};
     // An arena to look at until the runner's first map arrives.
@@ -2073,7 +2074,7 @@ const Net={
   // Each page works out for itself what could have happened, from the moves it heard: how far somebody can have got, what a
   // loop fences in, who was where at a snip, how long a match lasts. What doesn't add up is left out, and a runner whose
   // match keeps not adding up is no longer followed here: the next person runs it on, from a copy that does.
-  bad:new Map(),skip:new Map(),met:new Map(),there:new Set(),log:[],gapT:0,syncT:0,inT:0,endAt:0,rowT:0,rowAt:0,foul:0,foulT:0,hostT:0,trust:false,
+  bads:new Map(),bad:new Map(),skip:new Map(),met:new Map(),there:new Set(),log:[],gapT:0,syncT:0,inT:0,endAt:0,rowT:0,rowAt:0,foul:0,foulT:0,hostT:0,trust:false,
   // When somebody joined, as far as this page can tell.
   came(uid,v){
     const now=this.now(),m=this.met.get(uid),j=+v.j||+v.ts||now;
@@ -2089,7 +2090,7 @@ const Net={
       if(c<0){o.no=(o.no||0)+1;o.noT=this.now();return false}a.t=q[0];a.x=q[1];a.y=q[2];a.c=Math.min(c,120)}
     const r=o.rec||(o.rec=[]);r.push([q[0],q[1],q[2],0,this.inn(b,q[1],q[2])]);if(r.length>3000)r.splice(0,500);return true;
   },
-  gap(){return this.now()-this.gapT<12000},                       // this page's own connection was away
+  gap(){const t=this.now();if(t-this.ok>1500)this.gapT=t;return t-this.gapT<12000},   // this page's own connection was away (or it was asleep)
   calm(){return this.gap()||this.now()-this.syncT<3000},
   // Something in the runner's match doesn't add up: 3 is certain, less could be a slow connection. True: no longer following them.
   strike(n,why){
@@ -2204,24 +2205,25 @@ const Net={
       if(team){const c=this.copy().bases[b.land];return Math.hypot(q.x-c.x,q.y-c.y)>P.BASE_R+8?3:0}
       return P.ownerAt({W,org:V.org,grid:A},q.x,q.y)===b.land?0:2;
     }
-    if(q.k==='o')return V.mode==='endless'||V.T<this.endAt-3000?3:0;
+    if(q.k==='o')return V.mode==='endless'||Math.max(V.T||0,Math.min(this.batT,this.now()+1500))<this.endAt-3000?3:0;
     if(q.k==='a'){if(V.mode!=='endless'||!b)return 3;let n=0;for(let k=0;k<N;k++)if(A[k]===b.land)n++;return n<V.total*.98?3:0}
     return 0;
   },
 
   // ---------- following the runner ----------
   fromHost(v){
-    let s;if(v.s!==this.sTxt||this.fresh){try{s=JSON.parse(v.s)}catch(e){return}this.sTxt=v.s;this.sObj=s}else s=this.sObj;
+    let s;if(v.s!==this.sTxt||this.fresh){try{s=JSON.parse(v.s)}catch(e){return}this.sTxt=v.s;this.sNew=s}else s=this.sNew;
     if(!s||!P.SHAPES[s.h]||!['endless','match','team'].includes(s.m)||!Array.isArray(s.b))return;
-    const m=this.mapOf(v),h=this.hostId;
+    const m=this.mapOf(v),h=this.hostId,first=!this.rid;
     if(s.r!==this.rid||this.fresh){
       if(!m||m.r!==s.r)return;const own=this.gap();
       if(this.pub&&(s.m!=='endless'||s.h!=='round'||s.r!==this.rid&&this.rid&&!over&&!own)&&this.strike(3,'round'))return;
-      if(s.r===this.rid&&!this.trust&&!own&&this.grew(m)>.12&&this.strike(3,'map'))return;
-      if(s.r!==this.rid&&this.rid&&!over&&!own&&this.now()-this.syncT<15000&&this.strike(1.2,'again'))return;   // a friend may start a round again, just not over and over
+      if(s.r===this.rid&&!this.trust&&!own){const n=this.grew(m);if(n>.12&&this.strike(n>.35||this.now()-this.rowAt<1500?3:1.5,'map'))return}
+      if(s.r!==this.rid&&this.rid&&!over&&!own&&this.now()-this.syncT<15000){const p=this.sObj,other=p&&(p.m!==s.m||p.h!==s.h||p.f!==s.f);if(this.strike(other?.4:1.2,'again'))return}   // a friend may start a round again or try other options, just not over and over
       if(s.r!==this.rid)this.newRound(s);this.fresh=this.trust=false;this.syncT=this.now();this.loadMap(m);this.catchUp();
     }
-    if(this.roster(s))return;V.pace=clamp(s.g|0,0,PACE);
+    if(s.h!==V.shape||s.m!==V.mode){this.strike(3,'round');return}
+    this.sObj=s;if(this.roster(s))return;V.pace=clamp(s.g|0,0,PACE);
     // Each event names its round (r), so one left over from the round before is never drawn on this one's map.
     const e=v.e||{},next=()=>{let q=null;try{q=JSON.parse(e[this.seq+1]||'null')}catch(_){}return q&&q.r===s.r?q:null};
     if(m&&m.r===s.r&&m.q>this.seq&&!next()){
@@ -2229,10 +2231,12 @@ const Net={
       this.syncT=this.now();this.loadMap(m);this.catchUp();
     }
     this.batT=parseInt(v.b)||0;
-    for(let q;(q=next());){const w=this.whole(q)?this.judge(q):3;if(w&&this.strike(w,q.k+(q.w||'')))return;this.seq++;this.event(q)}
+    for(let q;(q=next());){const w=!this.whole(q)?3:first&&'clks'.includes(q.k)?this.before(q):this.judge(q);if(w&&this.strike(w,q.k+(q.w||'')))return;this.seq++;this.event(q)}
     if(typeof v.b==='string')this.rows(v.b);if(this.hostId!==h)return;
     if(v.t&&v.t!==this.tTxt){this.tTxt=v.t;for(const part of String(v.t).split(';')){const f=part.split(':');for(const b of V.bodies.values())if(b!==me&&b.slot===+f[0]&&b.out&&(!b.hist||!b.hist.length||b.hist[0][0]>b.t0+350)){b.pre=unpackLine(f[1]);b.tr=b.pre.slice()}}}
   },
+  // What happened in the last few seconds before this page came in. Who is where is from now, and somebody who left, or left and came back, may have had another place then.
+  before(q){return q.c&&cellsOf(q.c,V.A.length).length>1500?.5:0},
   newRound(s){
     this.inT=this.now();this.endAt=this.rowT=0;for(const o of this.others.values()){o.at=null;o.rec=[]}for(const v of V.bodies.values())v.rec=[];
     this.rid=s.r;S=null;const q=P.newMatch({shape:s.h,mode:s.m,calm:CALM,seed:1});V=mkView(q);V.left=180;V.A=q.grid.slice();me=null;over=null;this.pred=null;this.L=null;this.path=[];resetFx();$('end').hidden=true;run=null;
@@ -2249,11 +2253,13 @@ const Net={
   },
   roster(s){
     const ids=new Set();
-    if(!this.host){const at=new Set();let no=s.b.length>14;for(const r of s.b){const b=V.bodies.get(r[0]);const mv=b&&(b.slot!==+r[1]||b.land!==+r[2]);if(at.has(r[1])||mv&&!this.gap())no=true;else if(mv)V.bodies.delete(r[0]);at.add(r[1])}
-      if(me&&!over&&!this.gap()&&this.now()-Math.max(this.hostT,this.inT)>8000&&!s.b.some(r=>r[0]===this.uid))no=true;if(no&&this.strike(3,'who'))return true}
+    if(!this.host){const at=new Set();let no=s.b.length>14;for(const r of s.b){const b=V.bodies.get(r[0]);const mv=b&&(b.slot!==+r[1]||b.land!==+r[2]);if(at.has(r[1])||mv&&!this.gap()&&!(this.now()-Math.max(this.hostT,this.inT)<5000&&this.now()-b.addT<20000))no=true;else if(mv)V.bodies.delete(r[0]);at.add(r[1])}
+      if(!over&&!s.o&&!this.gap()&&this.now()-Math.max(this.hostT,this.inT)>8000&&!s.b.some(r=>r[0]===this.uid)){
+        if(s.b.filter(r=>this.others.has(r[0])).length>=MAXP){menu();setMsg('That room is full. Try another code.',true);return true}no=true}   // two people took the last place at once
+      if(no&&this.strike(3,'who'))return true}
     for(const r of s.b){const [id,slot,land]=r,lk=r[4],who=this.others.get(id),bot=!!r[5]&&!who&&id!==this.uid;if(typeof id!=='string'||!(land>0&&land<64))continue;ids.add(id);let b=V.bodies.get(id);
       const name=id===this.uid?myName:who?who.name:!bot?'':BOT_NAMES.includes(r[3])?r[3]:'Scrap';
-      if(!b){b=addView({id,slot:+slot,land:+land,name:safeName(name)||'Guest',look:lk,bot:!!bot,x:0,y:0,h:0,alive:false,out:false,tr:[]});b.born=-99;b.snaps=[];b.lag=NetSmooth.lag();b.hist=[];b.sp=-1;b.t0=0;b.kt=-1;
+      if(!b){b=addView({id,slot:+slot,land:+land,name:safeName(name)||'Guest',look:lk,bot:!!bot,x:0,y:0,h:0,alive:false,out:false,tr:[]});b.born=-99;b.addT=this.now();b.snaps=[];b.lag=NetSmooth.lag();b.hist=[];b.sp=-1;b.t0=0;b.kt=-1;
         if(id===this.uid){me=b;b.lag=null}dirtyAll();miniDirty=true}
       else if(b.lk!==lk){const l=decLook(lk);b.cr=l.cr;b.rb=l.rb;if(V.mode!=='team'&&landCol[b.land]!==l.col){landCol[b.land]=l.col;dirtyAll()}}
       b.lk=lk}
@@ -2276,7 +2282,7 @@ const Net={
     else if(q.k==='k'){
       const by=q.b!=null&&V.bodies.get(q.b);if(by&&by.kt>=0)by.kt++;
       if(b===me)this.unguess();const c=[];if(V.mode!=='team'){const A=V.A;for(let k=0;k<N;k++)if(A[k]===q.o)c.push(k);this.put(c,0);if(this.pred)for(const k of c)V.grid[k]=0;P.recount(V)}
-      if(b){const at=b===me&&this.L?{x:this.L.x,y:this.L.y}:b;onEvent({k:'ko',id,by:q.b,why:q.w,x:at.x||q.x,y:at.y||q.y,land:q.o,cells:c,tr:b.tr});b.tr=[];b.pre=null;b.alive=false;b.out=false;if(b===me){this.L=null;this.path=[]}}
+      if(b&&(b.land===q.o||!(this.now()-this.inT<5000))){const at=b===me&&this.L?{x:this.L.x,y:this.L.y}:b;onEvent({k:'ko',id,by:q.b,why:q.w,x:at.x||q.x,y:at.y||q.y,land:q.o,cells:c,tr:b.tr});b.tr=[];b.pre=null;b.alive=false;b.out=false;if(b===me){this.L=null;this.path=[]}}
     }
     else if(q.k==='s'&&b){
       const o=this.others.get(id),t=this.now();if(o){o.at={n:q.n,t:t-1300,x:q.x,y:q.y,c:60};o.rec=[[t-500,q.x,q.y]]}b.rec=[[t-500,q.x,q.y]];b.at=null;b.bornT=this.calm()?0:this.rowT;
@@ -2391,7 +2397,7 @@ const Net={
   // Our node went missing or a write failed: say everything again, the match too if we run it.
   resend(){
     if(!this.ref)return;this.fullT=0;try{this.ref.onDisconnect().remove()}catch(e){}
-    const H=this.H;if(H&&H.S){H.roster='';H.mapT=0}
+    const H=this.H;if(H&&H.S){for(const e of H.evs)H.out['e/'+e[0]]=e[2];H.roster='';H.mapT=0}
   },
 
   // ---------- running the match ----------
@@ -2444,7 +2450,9 @@ const Net={
         if(b.bot)continue;const self=b.id===this.uid,o=self?null:this.others.get(b.id);
         if(!b.alive){if(S1.mode==='endless'&&(self?this.rq:o&&o.rq)===b.spawn+1&&b.spawn)P.spawn(S1,b);continue}
         if(self){for(const q of this.path)if(q[0]>H.minePt&&q[0]<=H.t0){H.minePt=q[0];if(b.spawn===this.sp)b.q.push([q[1],q[2],q[3]])}}
-        else if(o){while(o.pts.length&&o.pts[0][0]<=H.t0){const q=o.pts.shift();if(q[4]===b.spawn&&Math.hypot(q[1]-b.x,q[2]-b.y)<160)b.q.push([q[1],q[2],q[3]])}}
+        else if(o){           // after a hole in their updates they may be as far on as they could have walked since
+          if(b.qn!==b.spawn){b.qn=b.spawn;b.qT=H.t0}
+          while(o.pts.length&&o.pts[0][0]<=H.t0){const q=o.pts.shift();if(q[4]===b.spawn&&Math.hypot(q[1]-b.x,q[2]-b.y)<160+clamp(q[0]-b.qT,0,6000)*P.PACES[S1.pace|0].speed*.00106){b.qT=q[0];b.q.push([q[1],q[2],q[3]])}}}
       }
       P.step(S1);this.emit();
     }
@@ -2475,7 +2483,7 @@ const Net={
       else if(e.k==='ko')q={k:'k',i:e.id,b:e.by==null?undefined:e.by,w:e.why,x:Math.round(e.x),y:Math.round(e.y),o:e.land};
       else if(e.k==='spawn'){const b=P.bodyOf(S1,e.id);q={k:'s',i:e.id,x:Math.round(e.x*4)/4,y:Math.round(e.y*4)/4,h:Math.round(b.h*100)/100,n:b.spawn}}
       else if(e.k==='over')q={k:'o'};else if(e.k==='all')q={k:'a',i:e.id};
-      if(q){const n=++H.seq;q.r=this.rid;H.evs.push([n,now]);H.out['e/'+n]=JSON.stringify(q);H.loc.push([n,q])}}
+      if(q){const n=++H.seq;q.r=this.rid;H.evs.push([n,now,H.out['e/'+n]=JSON.stringify(q)]);H.loc.push([n,q])}}
     S1.ev.length=0;
   },
   again(){this.rq=this.sp+1;state='join';this.sendT=0;$('end').hidden=true},
@@ -2533,10 +2541,10 @@ $('mute').onclick=()=>{initAudio();setMuted(!muted)};$('pauseBtn').onclick=openP
 $('lookBtn').onclick=$('meCv').onclick=openWard;$('meCv').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openWard()}};$('wDone').onclick=closeWard;$('keysMenu').onclick=$('keysPause').onclick=()=>KB.open();$('name').addEventListener('change',saveName);
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;
 // Party chat (../gamechat.js) is off in this game until the player turns it on, on the title or in Pause (saved as turf:pchat).
-// Off, nothing anyone writes shows over the game: it waits in the Back Room's Party panel. The chat script is only loaded once it is
+// Off, nothing anyone writes shows over the game: it waits in the Back Room's Party panel (counted as read there). The chat script is only loaded once it is
 // turned on; the Back Room's Chat button asks BackRoomGameChat to open, and while it is off that leads to the switch instead.
 const partyChat=(()=>{
-  const btns=[...document.querySelectorAll('.pchat')],key='KeyT';let on=store.get('pchat',false)===true,real=null,asked=false,quiet=null,told=false;
+  const btns=[...document.querySelectorAll('.pchat')],key='KeyT';let on=store.get('pchat',false)===true,real=null,asked=false,quiet=null,told=-1e9;
   const host=()=>{try{const h=parent!==window&&parent.BackRoomChat;return h&&h.v>=1?h:null}catch(e){return null}};
   const door={open(){if(on&&real)return real.open();const m=state==='menu';if(m)btns[0].scrollIntoView({block:'center'});else{openPause();if($('pause').hidden)return false}btns[m?0:1].focus();return true},
     get active(){return on&&!!real&&real.active},get isOpen(){return on&&!!real&&real.isOpen},key};
@@ -2546,8 +2554,8 @@ const partyChat=(()=>{
   const moved=()=>{try{return JSON.stringify(JSON.parse(localStorage.getItem('keybinds:turf')).b).includes('"'+key+'"')}catch(e){return false}};
   // Turned off again after it was on: its key does nothing.
   addEventListener('keydown',e=>{if(!on&&asked&&e.code===key&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||'')&&!moved())e.stopImmediatePropagation()},true);
-  // A message while it is off: say so once, without showing what was written.
-  const hush=m=>{if(on)return false;if(!told&&state!=='menu'&&!(m&&m.mine)){told=true;const d=document.createElement('div');d.textContent=LT('Party chat is off. Turn it on in Pause.');$('feed').prepend(d);setTimeout(()=>d.remove(),6000)}return true};
+  // A message while it is off: say so, at most once a minute, without showing what was written.
+  const hush=m=>{if(on)return false;if(performance.now()-told>60000&&state!=='menu'&&!(m&&m.mine)){told=performance.now();const d=document.createElement('div');d.textContent=LT('Party chat is off. Turn it on in Pause.');$('feed').prepend(d);setTimeout(()=>d.remove(),6000)}return true};
   const look=()=>{const h=host();for(const b of btns)b.hidden=!h;if(h&&!quiet)quiet=h.listen(hush)};
   for(const b of btns)b.onclick=()=>{on=!on;store.set('pchat',on);if(on)load();paint()};
   window.BackRoomGameChat=door;if(on)load();paint();look();setInterval(look,3000);
