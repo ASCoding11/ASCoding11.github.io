@@ -170,6 +170,7 @@
   // ---------------- Settings, clock, connection ----------------
   // maxMessage: the most bytes the relay takes in one message (its own limit is 4096).
   var cfg = { url: '', getToken: null, debug: false, maxMessage: 4096 };
+  var settled = [];      // waiting to hear how a match was settled: see result()
   var client = null, conns = {}, offset = 0, timed = false, timeP = null, infoL = [], connected = false;
 
   function httpBase() { return cfg.url.replace(/^ws(s?):/, 'http$1:').replace(/\/+$/, ''); }
@@ -237,7 +238,7 @@
   // ---------------- One relay room ----------------
   function Conn(key) {
     this.key = key; this.tree = null; this.room = null; this.joinP = null; this.loaded = false;
-    this.listeners = []; this.pending = []; this.idleT = 0; this.seq = 0; this.fresh = {}; this.openP = null;
+    this.listeners = []; this.pending = []; this.idleT = 0; this.seq = 0; this.fresh = {}; this.openP = null; this.asks = [];
     this.unsent = {}; this.redo = {};   // what of our own entries never got out: field -> value, and what was to be written whole (see keep)
     this.jobs = 0; this.keepT = 0; this.gone = {};      // gone: our entries that were taken out and are to be put back
     this.flying = [];                   // ends the wait for each request that is out, when its connection is given up on
@@ -333,6 +334,7 @@
         setTimeout(function () { if (done) return; done = true; if (self.room === room) self.cutLoose(room); rej(noLine()); }, 10000);
         var hello = function (m) {
           if (self.room !== room) return;
+          self.res = !!m.res; setTimeout(function () { self.askAgain(); }, 0);      // (results sent before the line dropped: ask again)
           var mine = self.mine(), there = copy(m.tree); self.heard = Date.now(); self.fails = 0; self.retryAt = 0; self.had = true;
           self.tree = m.tree || null;
           // Joined before the clock was known (a slow line): the server's hello says the time too, near enough.
@@ -352,6 +354,7 @@
           if (!done) { done = true; res(self); }
         };
         room.onMessage('hello', hello);
+        room.onMessage('res', function (m) { if (m && m.g) settled.splice(0).forEach(function (f) { if (!f(m)) settled.push(f); }); });
         room.onMessage('x', function (op) { if (self.room !== room) return; self.heard = Date.now(); self.incoming(op); });
         room.onDrop(function () {
           if (self.room !== room) return;
@@ -359,7 +362,7 @@
           // The server keeps a dropped player's seat for 15 seconds. After that there is nothing to reconnect to: join anew.
           self.seatT = setTimeout(function () { if (self.room === room && !(room.connection && room.connection.isOpen)) self.cutLoose(room); }, 16000);
         });
-        room.onReconnect(function () { if (self.room !== room) return; clearTimeout(self.seatT); self.up = true; wire(); });
+        room.onReconnect(function () { if (self.room !== room) return; clearTimeout(self.seatT); self.up = true; wire(); self.askAgain(); });
         room.onLeave(function () {
           // The server closed the room on us (or reconnecting failed): start fresh on the next read or write.
           if (self.room !== room) return;
@@ -385,7 +388,8 @@
     if (room.reconnection) room.reconnection.enabled = false;
     this.lost(); try { room.connection.close(); } catch (e) {}
   };
-  Conn.prototype.used = function () { return hasAny(this.od) || this.listeners.length > 0 || this.waiting.length > 0; };
+  Conn.prototype.askAgain = function () { this.asks.slice().forEach(function (f) { f(); }); };
+  Conn.prototype.used = function () { return hasAny(this.od) || this.listeners.length > 0 || this.waiting.length > 0 || this.asks.length > 0; };
   Conn.prototype.lost = function () { this.room = null; this.joinP = null; this.loaded = this.up = false; wire(); if (this.endOpen) this.endOpen(); this.flying.splice(0).forEach(function (f) { f(); }); this.rejoin(); };
   // Dropped out of a room this page is still using: keep trying until it is back in.
   Conn.prototype.rejoin = function () {
@@ -631,7 +635,7 @@
     var self = this;
     clearTimeout(this.idleT);
     this.idleT = setTimeout(function () {
-      if (self.listeners.length || Object.keys(self.od).length || self.pending.length || self.flying.length || self.waiting.length || !self.room && self.joinP) return;
+      if (self.listeners.length || Object.keys(self.od).length || self.pending.length || self.flying.length || self.waiting.length || self.asks.length || !self.room && self.joinP) return;
       var r = self.room; self.room = null; self.joinP = null; self.loaded = self.up = false; self.tree = null; self.had = false; self.unsent = {}; self.redo = {};
       if (r) r.leave(true).catch(function () {});
     }, 8000);
@@ -897,6 +901,40 @@
         backAt = 0; if (t > net.ok) net.ok = t;
       };
       net.asOf = function () { return Math.min(clock(), net.ok + slack); };
+    },
+    // How a match went, as this page saw it: o = { id, o: [[uid, 1 | 0.5 | 0], ...], won, sg (the newest rating signed here) }.
+    // cb(m) comes once the server and the other players' pages agree, with m = { sg, r, d } (the new signed rating, its number
+    // and the change), or cb(null) when this room can't say: no relay, results switched off there, or nobody to agree with.
+    result: function (g, o, cb) {
+      // The room the match was in: the one its id names, or else the one this page is in. One whose line has just dropped
+      // counts too, it is asked again when it is back.
+      var c = null, best = 0, over = false, k, timer, mine, tries = 0, again, idle;
+      for (k in conns) {
+        var x = conns[k], n = !x.res || !(x.up && x.room || x.had) ? 0
+          : 1 + (x.up && x.room ? 1 : 0) + (hasAny(x.od) ? 2 : 0) + (String(o.id || '').indexOf(k.slice(k.indexOf('-') + 1)) >= 0 ? 4 : 0);
+        if (n > best) { best = n; c = x; }
+      }
+      if (!c) { setTimeout(function () { cb(null); }, 0); return false; }
+      var rest = function () { var i = c.asks.indexOf(say); if (i >= 0) { c.asks.splice(i, 1); c.touch(); } };
+      var end = function (m) { if (over) return true; over = true; clearTimeout(timer); clearTimeout(again); clearTimeout(idle); rest(); cb(m); return true; };
+      var say = function () {
+        clearTimeout(again); if (over) return;
+        if (!c.room || !c.up) return;            // its line is down: hello() asks again
+        c.room.request('res', { g: g, id: o.id, o: o.o, won: !!o.won, sg: o.sg }).then(function (r) {
+          if (!r || !r.ok) return end(null);
+          if (r.sg && o.newer) o.newer(r.sg);
+        }, function () { if (++tries < 6) again = setTimeout(say, 2000); else end(null); });
+      };
+      settled.push(mine = function (m) { if (over) return true; if (m.g !== g || (o.id && m.id !== o.id)) return false; return end(m); });
+      timer = setTimeout(function () { end(null); }, o.wait || 32 * 60000);
+      c.asks.push(say); idle = setTimeout(rest, 90000);      // the room stays open this long for the answer, even when the player has left it
+      say();
+      return true;
+    },
+    // The key results are signed with here (a promise of it, or of null when there is none).
+    key: function () {
+      if (!cfg.url) return Promise.resolve(null);
+      return fetch(httpBase() + '/key').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.key || null; });
     },
     _conns: conns
   };

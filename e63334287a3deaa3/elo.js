@@ -64,9 +64,36 @@
   var rank = { r: START, g: 0, wn: 0, pk: START, uid: null };
   try {
     var v = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (v && isFinite(+v.r)) rank = { r: clamp(+v.r, LO, HI), g: Math.max(0, v.g | 0), wn: Math.max(0, v.wn | 0), pk: clamp(+v.pk || +v.r, LO, HI), uid: typeof v.uid === 'string' ? v.uid : null, an: v.an ? 1 : 0, un: v.un ? 1 : 0 };
+    if (v && isFinite(+v.r)) rank = { r: clamp(+v.r, LO, HI), g: Math.max(0, v.g | 0), wn: Math.max(0, v.wn | 0), pk: clamp(+v.pk || +v.r, LO, HI), uid: typeof v.uid === 'string' ? v.uid : null, an: v.an ? 1 : 0, un: v.un ? 1 : 0, sg: typeof v.sg === 'string' && v.sg.length < 900 ? v.sg : undefined };
   } catch (e) {}
   function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(rank)); } catch (e) {} }
+  // sg: the rating the game server signed for this account once everyone's page agreed on the result (NetRelay.result). It is
+  // kept and published beside the rating above, and never changes it; a room without that leaves it as it was.
+  function signed(sg, uid) {               // what it says, or null when it isn't this account's in this game
+    try {
+      var p = typeof sg === 'string' && sg.length < 900 ? sg.split('.') : [];
+      var v = p.length === 3 && p[0] === 'v1' ? JSON.parse(atob(p[1].replace(/-/g, '+').replace(/_/g, '/'))) : null;
+      return v && v.u === uid && v.k === GAME && isFinite(v.g) && isFinite(v.t) ? v : null;
+    } catch (e) { return null; }
+  }
+  function newer(a, b, uid) {
+    var x = signed(a, uid), y = signed(b, uid);
+    return x && (!y || x.g > y.g || (x.g === y.g && x.t >= y.t)) ? a : y ? b : undefined;
+  }
+  var early = null;                        // signed before the account's rating could be read: kept until it has been
+  function keepSigned(sg, uid) {
+    var c = conn(); if (!c || c.uid !== uid || !signed(sg, uid)) return;
+    if (synced !== uid) { early = { uid: uid, sg: early && early.uid === uid ? newer(early.sg, sg, uid) : sg }; return; }
+    if (rank.uid !== uid || sg === rank.sg || newer(rank.sg, sg, uid) !== sg) return;
+    rank.sg = sg;
+    // Only the signed rating is written. It can come half an hour after the match, and another tab or device may have saved
+    // more matches by then.
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (v && v.uid === uid && newer(v.sg, sg, uid) === sg) { v.sg = sg; localStorage.setItem(KEY, JSON.stringify(v)); }
+    } catch (e) {}
+    try { if (rank.g) c.db.ref(PATH + uid + '/sg').transaction(function (x) { return newer(x, sg, uid) === sg ? sg : undefined; }).catch(function () {}); } catch (e) {}
+  }
 
   // The game's own Firebase app (the default one), once the game has signed in. Never signs in or makes an app itself.
   function conn() {
@@ -93,6 +120,7 @@
       var o = { n: myName(), c: '#8b95b8', x: 0, z: 0, h: 0, ts: c.F.database.ServerValue.TIMESTAMP,
         r: Math.round(rank.r), g: rank.g, wn: rank.wn, pk: Math.round(rank.pk) };
       o.u = prefRanked() ? 0 : 1;
+      if (rank.sg) o.sg = rank.sg;
       told = { uid: c.uid, u: o.u };
       c.db.ref(PATH + c.uid).set(o).catch(function () { if (told && told.uid === c.uid) told.u = -1; });
     } catch (e) {}
@@ -127,17 +155,18 @@
       told = { uid: c.uid, u: n && (n.u === 0 || n.u === 1) ? n.u : -1 };
       // This browser's rating is this player's own: earned on this account, before any account, or as a guest who has now
       // signed in. When it holds more matches than the account (one that never reached it, or the guest's), it stands.
-      var own = ownRank(c);
+      var own = ownRank(c), sg = rank.sg = newer(rank.sg, n && n.sg, c.uid);
       if (own && rank.un) {                  // played before the account's rating could be read: those matches are added to it
         var b = n && isFinite(+n.r) && (+n.g || 0) > 0 ? n : { r: START, g: 0, wn: 0 }, r = clamp(+b.r + rank.r - START, LO, HI);
-        rank = { r: r, g: (b.g | 0) + rank.g, wn: (b.wn | 0) + rank.wn, pk: clamp(Math.max(+b.pk || 0, r), LO, HI), uid: c.uid, an: c.an }; saveLocal(); push();
+        rank = { r: r, g: (b.g | 0) + rank.g, wn: (b.wn | 0) + rank.wn, pk: clamp(Math.max(+b.pk || 0, r), LO, HI), uid: c.uid, an: c.an, sg: sg }; saveLocal(); push();
       }
       else if (own && rank.g > ((n && +n.g) || 0)) { rank.uid = c.uid; rank.an = c.an; saveLocal(); push(); }
       else if (n && isFinite(+n.r) && (+n.g || 0) > 0) {
-        rank = { r: clamp(+n.r, LO, HI), g: n.g | 0, wn: n.wn | 0, pk: clamp(+n.pk || +n.r, LO, HI), uid: c.uid, an: c.an }; saveLocal();
+        rank = { r: clamp(+n.r, LO, HI), g: n.g | 0, wn: n.wn | 0, pk: clamp(+n.pk || +n.r, LO, HI), uid: c.uid, an: c.an, sg: sg }; saveLocal();
       } else if (rank.uid && rank.uid !== c.uid) {
-        rank = { r: START, g: 0, wn: 0, pk: START, uid: c.uid }; saveLocal();   // another account's rating was in this browser
+        rank = { r: START, g: 0, wn: 0, pk: START, uid: c.uid, sg: sg }; saveLocal();   // another account's rating was in this browser
       } else { rank.uid = c.uid; rank.an = c.an; saveLocal(); if (rank.g) push(); }
+      if (early && early.uid === c.uid) { var e = early.sg; early = null; keepSigned(e, c.uid); }
       tell();
       return true;
     });
@@ -335,6 +364,10 @@
         rank.r = clamp(rank.r + delta, LO, HI); rank.g++; if (o.won) rank.wn++; rank.pk = Math.max(rank.pk, rank.r);
         if (c) { rank.uid = c.uid; rank.an = c.an; }
         saveLocal(); if (!c || synced === c.uid) push();   // never over a rating that couldn't be read
+        if (c && !late) try {
+          if (id && window.NetRelay && NetRelay.result) NetRelay.result(GAME, { id: id, won: !!o.won, sg: rank.sg, newer: function (sg) { keepSigned(sg, c.uid); },
+            o: humans.map(function (x) { return [x.u, x.s]; }) }, function (m) { if (m) keepSigned(m.sg, c.uid); });
+        } catch (e) {}
         var res = { game: GAME, before: before, after: Math.round(rank.r), delta: Math.round(rank.r) - before, humans: humans.length, w: w };
         if (!rated) res.forced = true;
         show(res.before, res.after, res.delta, rated ? '' : tr('Ranked match: another player chose Ranked'));
