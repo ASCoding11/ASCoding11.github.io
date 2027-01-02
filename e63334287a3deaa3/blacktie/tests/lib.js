@@ -5,7 +5,7 @@ let bad = 0, good = 0, base = '';
 const ok = (c, what, extra) => { if (c) good++; else { bad++; console.log('FAIL', what, extra === undefined ? '' : JSON.stringify(extra)); } };
 const server = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT)) { r.writeHead(403); return r.end(); } if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 async function page(b, o = {}) {
-  const c = await b.newContext({ viewport: { width: o.w || 480, height: o.h || 300 }, hasTouch: !!o.touch, isMobile: !!o.touch }), p = await c.newPage();
+  const c = await b.newContext({ viewport: { width: o.w || 480, height: o.h || 300 }, hasTouch: !!o.touch, isMobile: !!o.touch, serviceWorkers: o.direct ? 'block' : 'allow' }), p = await c.newPage();   // (direct: without the site's offline copy, which would hand over files a part holds back)
   p.on('pageerror', e => ok(false, 'page error', e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) ok(false, 'console error', m.text().slice(0, 400)); });
   await p.route(u => !u.href.startsWith(base), r => r.abort()); if (o.init) await c.addInitScript(o.init, o.arg);
   await p.goto(base + G + '?test&q=' + (o.q || 'low') + (o.query || '')); await p.waitForFunction('window.__ready', null, { timeout: 90000 }); return p;
