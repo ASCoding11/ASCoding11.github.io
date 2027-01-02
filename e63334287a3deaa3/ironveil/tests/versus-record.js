@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: your record, rank and the day's challenges (js/record.js), on a stand-in database (fakedb.js): one player against the
+/* WWII Frontline: Crossroads: your record, rank and the day's challenges (js/record.js), on a stand-in database (fakedb.js): one player against the
    computer's soldiers. SHOTS=<folder> also takes pictures at a computer's size and a phone's both ways, in English and Spanish.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-record.js */
 const { chromium } = require('playwright');
@@ -6,15 +6,15 @@ const URL = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/w
 let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), errs = [];
-  const open = async (uid, o) => { const p = await (await browser.newContext(Object.assign({ viewport: { width: 1366, height: 768 } }, o && o.ctx))).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
-    await p.addInitScript(([uid, db, lang, rec]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (rec && !localStorage.getItem('ironveil:mprecord')) localStorage.setItem('ironveil:mprecord', rec); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
+  const open = async (uid, o) => { const p = await (await browser.newContext(Object.assign({ serviceWorkers: 'block', viewport: { width: 1366, height: 768 } }, o && o.ctx))).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
+    await p.addInitScript(require('./online.js')); await p.addInitScript(([uid, db, lang, rec]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (rec && !localStorage.getItem('ironveil:mprecord')) localStorage.setItem('ironveil:mprecord', rec); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, o && o.lang, o && o.rec]);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await p.goto(URL); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await sleep(500); return p; };
   const txt = (p, id) => p.evaluate((id) => document.getElementById(id).innerText, id), rec = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('ironveil:mprecord') || 'null'));
   const over = async (p) => { await p.evaluate(() => { MO.mp._.TV.time = 0; }); await p.waitForFunction(() => MO.mp.state === 'over', null, { timeout: 30000 }); };
   const match = async (p) => { await p.evaluate(() => { MO.mp._.TV.time = 480; document.getElementById('mp-start').click(); }); await p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 60000 }); await p.evaluate(() => { MO.mp.bots.hold = true; MO.player.god = true; }); };
-  console.log('WWII Frontline: Warzone, the record');
+  console.log('WWII Frontline: Crossroads, the record');
   const a = await open('ua');
   check(/Recruit/i.test(await txt(a, 'mp-rc')) && /300 points to Private/.test(await txt(a, 'mp-rc')) && /Finish a match to start/.test(await txt(a, 'mp-rc')) && await rec(a) === null, 'a new player: Recruit, what the next rank takes, and nothing saved yet', await txt(a, 'mp-rc'));
   // --- the challenges: three a day, the same for everyone, changing, and every one comes up

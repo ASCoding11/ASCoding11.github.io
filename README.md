@@ -78,8 +78,10 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Glidepuck](_docs/games/glidepuck.md) `e63334287a3deaa3/glidepuck/`: air hockey seen from above, for one player against a bot, two players online or two players on one computer or one touch screen
 - [Sandspike](_docs/games/sandspike.md) `e63334287a3deaa3/sandspike/`: beach volleyball in side view, two a side or one-on-one, for one player with a bot partner against bots, two players on one computer
 - [Long Hunt](_docs/games/longhunt.md) `e63334287a3deaa3/longhunt/`: a single-player long-range hunting game
+- [Stormrig](_docs/games/stormrig.md) `e63334287a3deaa3/stormrig/`: a single-player third-person story action game in five chapters and a Patrol mode
 - [Stringwatch](_docs/games/stringwatch.md) `e63334287a3deaa3/stringwatch/`: a single-player night-shift survival horror game
 - [Crosswind](_docs/games/crosswind.md) `e63334287a3deaa3/crosswind/`: a realistic single-player flight simulator with three aircraft, four airfields, lessons and challenges
+- [Thunderwake](_docs/games/thunderwake.md) `e63334287a3deaa3/thunderwake/`: a single-player third-person story action game in five chapters, from the old Norse poems
 - [WWII: Ironwing](_docs/games/ironwing.md) `e63334287a3deaa3/ironwing/`: the air entry in the WWII: Frontline war series *(long: search it)*
 - [WWII: Frontline](_docs/games/ironveil.md) `e63334287a3deaa3/ironveil/`: a single-player first-person Second World War shooter *(long: search it)*
 - [Smooshery](_docs/games/smooshery.md) `e63334287a3deaa3/smooshery/`: a single-player combining puzzle: smoosh two clay things together to find all 203
@@ -102,17 +104,15 @@ Every game on the lists, public, Back Room and daily puzzles.
 Open only from the admin page.
 
 - [Patch Attack](_docs/games/turf.md) `e63334287a3deaa3/turf/`: a land-grabbing arena sewn out of felt, our own take on the loop-and-claim genre
-- [WWII Frontline: Warzone](_docs/games/warzone.md) `e63334287a3deaa3/warzone/`: the online team game made from WWII: Frontline
+- [WWII Frontline: Crossroads](_docs/games/warzone.md) `e63334287a3deaa3/warzone/`: Second World War team matches against computer soldiers, made from WWII: Frontline
 - [Grand Burglary](_docs/games/slickwater.md) `e63334287a3deaa3/slickwater/`: a single-player open-world crime caper in a real Manhattan
 - [Longspur](_docs/games/longspur.md) `e63334287a3deaa3/longspur/`: an open-world Western
 - [Agent 00X](_docs/games/blacktie.md) `e63334287a3deaa3/blacktie/`: a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast *(long: search it)*
-- [Hunger Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing
+- [Starving Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing
 - [Groundbreaker](_docs/games/groundbreaker.md) `e63334287a3deaa3/groundbreaker/`: a single-player third-person story action game in five chapters
-- [Thunderwake](_docs/games/thunderwake.md) `e63334287a3deaa3/thunderwake/`: a single-player third-person story action game in five chapters
 - [Threeline](_docs/games/threeline.md) `e63334287a3deaa3/threeline/`: a single-player third-person story action game in five chapters
-- [Stormrig](_docs/games/stormrig.md) `e63334287a3deaa3/stormrig/`: a single-player third-person story action game in five chapters and a Patrol mode
 - [Swaphop](_docs/games/swaphop.md) `e63334287a3deaa3/swaphop/`: a short blocky obby where every jump swaps which blocks are solid
-- [Say Squish!](_docs/games/say-squish.md) `e63334287a3deaa3/say-squish/`: a party game for phones: squeeze into the group photo, for 2 to 8 by link or alone with bots
+- [Say Squish!](_docs/games/say-squish.md) `e63334287a3deaa3/say-squish/`: a party game for phones: squeeze into the group photo, alone with bots for now
 - [Wet Paint](_docs/games/wet-paint.md) `e63334287a3deaa3/wet-paint/`: a museum heist: paint fakes and swap them, or play the guard *(long: search it)*
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
 - [Greenroom](_docs/games/surf.md) `e63334287a3deaa3/surf/`: a single-player surfing game, sister to Powder Flip

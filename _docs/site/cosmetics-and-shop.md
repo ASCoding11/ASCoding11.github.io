@@ -148,7 +148,7 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   its game's rows.
 
   **Nothing on the site loads these files, except the games that draw theirs with `lockerkit.js`** (Agent 00X's page
-  loads `blacktie.js`, Grand Burglary's `slickwater.js` and Hunger Trials's `hemlock.js`; Sloped, Geometry Run, Putt
+  loads `blacktie.js`, Grand Burglary's `slickwater.js` and Starving Trials's `hemlock.js`; Sloped, Geometry Run, Putt
   Putt, Halfsky, Glidepuck, Scribble Live, Leaf Sweep, Tank Duel, Sumo Duel, Flip Rider, Lokop, Smash Dudes,
   Rimshot, Sandspike, Fastbreak, Blitzline, Pitchside, Stringwatch, Backrooms Escape, Flood Crew, Bed Battles, Dark
   Splash, Golf Tour, Long Hunt, Mainstream, Nearword, Thereabouts, Yardstick, Poopdle, Hunch, Hotspot, Forkful,
@@ -271,7 +271,7 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   item is owned). Signed in with Google, the wallet is mirrored into the player's own stats node
   `rooms/lb-all/players/<uid>` as `w {v, b (mangos), s, a (owned bitmasks by item number), e ('s12,h3'), lh (log
   hash), t, tw, aw (claimed weeks), gc (claimed gifts: sender uid to time), gs (unopened gifts sent)}`, kept under
-  950 characters so the node stays under the boards' 16,000. This is a transaction on `w` that adds this browser's
+  950 characters so the node stays under the boards’ 20,000. This is a transaction on `w` that adds this browser's
   `pend` to the node's balance, so devices add up. The mirror waits until the node exists, and it rewrites `w` when
   a stats.js publish drops it.
 - **Local mode is not cheat-proof.** In the old browser-only mode (now only the `?cosmetics=1` test switch) the

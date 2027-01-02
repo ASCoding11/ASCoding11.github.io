@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: how a bot weighs things up. Two choices that are matters of degree rather than of order, scored 0..1:
+ * Starving Trials: how a bot weighs things up. Two choices that are matters of degree rather than of order, scored 0..1:
  *
  *   Choose.foe(f)        how much this one is worth my attention: called for each foe seen or heard, the best is kept
  *   Choose.act(f, out)   given that foe: fight, flee, hide, patch (a bandage now), watch (let them wear each other

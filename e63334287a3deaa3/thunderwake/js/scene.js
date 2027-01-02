@@ -30,9 +30,14 @@
     var n = 0; for (var i = 1; i < r.length; i++) n += TW.T(r[i]).length; G.slide = { t: 0, hold: true, len: 3.5 + n * .06 }; TW.Hud.slide(r, G.slide.len); if (TW.Audio) TW.Audio.play('uiTick');
   };
   K.shot = function (pos, at, fov, o) {
-    o = o || {}; var t0 = G.time, a = pt(pos), b = o.to ? pt(o.to) : null, c = o.at ? pt(o.at) : null, p = new V3(), q = new V3(), D = o.t || 6, k = function () { var u = M.sat((G.time - t0) / D); return o.line ? u : M.smooth(u); };
+    o = o || {}; if (!o.ease && TW.Veil) TW.Veil.cut(); var t0 = G.time, a = pt(pos), b = o.to ? pt(o.to) : null, c = o.at ? pt(o.at) : null, p = new V3(), q = new V3(), D = o.t || 6, k = function () { var u = M.sat((G.time - t0) / D); return o.line ? u : M.smooth(u); };
     return TW.Cam.cine = { cut: o.ease ? 0 : 1, ease: o.ease, cutOut: o.cutOut, fov: fov || 45, roll: o.roll || 0, pos: function () { if (typeof pos === 'function') p.copy(pos()); else p.copy(a); if (b) p.lerp(b, k()); return p; }, at: function () { q.copy(typeof at === 'function' ? at() : pt(at)); if (c) q.lerp(c, k()); return q; } };
   };
+  // where somebody's face really is (they sit, stand and slump at different heights): K.head(m) to look at, K.near(m, side, metres) to look from,
+  // side being how far round from dead ahead. The look follows a moving head gently; the place it looks from stays put
+  function skull(m, q) { return (m.a || m.actor).bones.Head.getWorldPosition(q); }
+  K.head = function (m, dy) { var p = null, t = 0, q = new V3(); return function () { skull(m, q).y += dy == null ? .03 : dy; if (!p || p.distanceToSquared(q) > .6) p = q.clone(); else p.lerp(q, 1 - Math.exp(-2.5 * M.clamp(G.time - t, 0, .1))); t = G.time; return p; }; };
+  K.near = function (m, side, d, dy) { var p = null, h = new V3(), q = new V3(); return function () { skull(m, q); if (!p || h.distanceToSquared(q) > .6) { h.copy(q); var y = m.yaw + side; p = new V3(q.x + Math.sin(y) * d, q.y + (dy == null ? .06 : dy), q.z + Math.cos(y) * d); } return p; }; };
   // one press skips, the next one goes on (or time does: nobody gets stuck on a slide). G.slide.hold is the world standing still (js/main.js)
   TW.on('drawn', function (real) {
     if (G.paused || !G.running) { was = true; return; } var d = TW.In.down('jump') || TW.In.down('use'), hit = d && !was, s = G.slide; was = d; if (live) seen += real;

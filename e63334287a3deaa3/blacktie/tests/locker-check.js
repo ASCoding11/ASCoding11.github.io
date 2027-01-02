@@ -13,7 +13,7 @@ let bad = 0, good = 0, base = '';
 const ok = (c, what, extra) => { if (c) good++; else { bad++; console.log('FAIL', what, extra === undefined ? '' : JSON.stringify(extra)); } };
 const server = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT)) { r.writeHead(403); return r.end(); } if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 async function page(b, query, o = {}) {
-  const c = await b.newContext({ viewport: { width: o.w || 640, height: o.h || 400 }, hasTouch: !!o.touch }), p = await c.newPage(); p.asked = [];
+  const c = await b.newContext({ viewport: { width: o.w || 640, height: o.h || 400 }, hasTouch: !!o.touch, serviceWorkers: 'block' }), p = await c.newPage(); p.asked = [];   // (no offline copies: after a reload they would answer instead of the catalogue below)
   p.on('pageerror', e => ok(false, 'page error', e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) ok(false, 'console error', m.text().slice(0, 400)); }); p.on('request', q => p.asked.push(q.url()));
   await p.route(u => !u.href.startsWith(base), r => r.abort());
   if (o.save) await c.addInitScript(s => { if (!localStorage.getItem('blacktie:locker')) localStorage.setItem('blacktie:locker', s); }, o.save);

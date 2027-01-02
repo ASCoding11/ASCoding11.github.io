@@ -56,6 +56,6 @@ Each specialist is scored out of 100 by its own lead once its work is checked, a
 
 ## What waits for an owner
 
-A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`saysquish:`, `saysquish:mute`, `saysquish:preview`). Everything else merges once it is tested.
+A change to any of these is reviewed with `/code-review`, shown to an owner and merged only on their go-ahead, as `CLAUDE.md` says: saved data (`saysquish:`, `saysquish:mute`); opening rooms with friends (`SQ_ONLINE`). Everything else merges once it is tested.
 
 Only the director commits, opens the one pull request and merges. `.claude/agents/say-squish.md` has what must stay true.

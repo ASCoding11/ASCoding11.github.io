@@ -1,6 +1,8 @@
 # Game addresses, kept at the top (written by .claude/scripts/gen_address_pages.mjs; do not edit by hand)
 /2048  /go/2048  200
 /2048/  /go/2048  200
+/agent-00x  /go/agent-00x  200
+/agent-00x/  /go/agent-00x  200
 /asteroid-run  /go/asteroid-run  200
 /asteroid-run/  /go/asteroid-run  200
 /back-four  /go/back-four  200
@@ -21,6 +23,8 @@
 /beatvault/  /go/beatvault  200
 /bed-battles  /go/bed-battles  200
 /bed-battles/  /go/bed-battles  200
+/blacktie  /go/blacktie  200
+/blacktie/  /go/blacktie  200
 /blackwade  /go/blackwade  200
 /blackwade/  /go/blackwade  200
 /blitzline  /go/blitzline  200
@@ -41,6 +45,8 @@
 /crossbar/  /go/crossbar  200
 /crosslet  /go/crosslet  200
 /crosslet/  /go/crosslet  200
+/crossroads  /go/crossroads  200
+/crossroads/  /go/crossroads  200
 /crosswind  /go/crosswind  200
 /crosswind/  /go/crosswind  200
 /curb-club  /go/curb-club  200
@@ -79,12 +85,16 @@
 /forkful/  /go/forkful  200
 /fourcast  /go/fourcast  200
 /fourcast/  /go/fourcast  200
+/full-paddock  /go/full-paddock  200
+/full-paddock/  /go/full-paddock  200
 /geometry-run  /go/geometry-run  200
 /geometry-run/  /go/geometry-run  200
 /glidepuck  /go/glidepuck  200
 /glidepuck/  /go/glidepuck  200
 /golf-tour  /go/golf-tour  200
 /golf-tour/  /go/golf-tour  200
+/grand-burglary  /go/grand-burglary  200
+/grand-burglary/  /go/grand-burglary  200
 /greenroom  /go/greenroom  200
 /greenroom/  /go/greenroom  200
 /gridpop  /go/gridpop  200
@@ -95,6 +105,8 @@
 /hail-mary/  /go/hail-mary  200
 /halfsky  /go/halfsky  200
 /halfsky/  /go/halfsky  200
+/hemlock  /go/hemlock  200
+/hemlock/  /go/hemlock  200
 /hotspot  /go/hotspot  200
 /hotspot/  /go/hotspot  200
 /hunch  /go/hunch  200
@@ -143,6 +155,8 @@
 /overdrop/  /go/overdrop  200
 /overland  /go/overland  200
 /overland/  /go/overland  200
+/paddock  /go/paddock  200
+/paddock/  /go/paddock  200
 /patchwork-tower  /go/patchwork-tower  200
 /patchwork-tower/  /go/patchwork-tower  200
 /pitchside  /go/pitchside  200
@@ -179,6 +193,8 @@
 /rollaway/  /go/rollaway  200
 /sandspike  /go/sandspike  200
 /sandspike/  /go/sandspike  200
+/say-squish  /go/say-squish  200
+/say-squish/  /go/say-squish  200
 /scout-report  /go/scout-report  200
 /scout-report/  /go/scout-report  200
 /scribble-live  /go/scribble-live  200
@@ -197,6 +213,8 @@
 /sky-duel/  /go/sky-duel  200
 /sleight  /go/sleight  200
 /sleight/  /go/sleight  200
+/slickwater  /go/slickwater  200
+/slickwater/  /go/slickwater  200
 /slide-squad  /go/slide-squad  200
 /slide-squad/  /go/slide-squad  200
 /slipstream  /go/slipstream  200
@@ -213,8 +231,12 @@
 /spire/  /go/spire  200
 /stackfall  /go/stackfall  200
 /stackfall/  /go/stackfall  200
+/starving-trials  /go/starving-trials  200
+/starving-trials/  /go/starving-trials  200
 /stat-duel  /go/stat-duel  200
 /stat-duel/  /go/stat-duel  200
+/stormrig  /go/stormrig  200
+/stormrig/  /go/stormrig  200
 /stringwatch  /go/stringwatch  200
 /stringwatch/  /go/stringwatch  200
 /sudoku  /go/sudoku  200
@@ -233,6 +255,8 @@
 /thereabouts/  /go/thereabouts  200
 /threeline  /go/threeline  200
 /threeline/  /go/threeline  200
+/thunderwake  /go/thunderwake  200
+/thunderwake/  /go/thunderwake  200
 /tidewick  /go/tidewick  200
 /tidewick/  /go/tidewick  200
 /top-bins  /go/top-bins  200
@@ -257,6 +281,8 @@
 /windrow/  /go/windrow  200
 /wwii-frontline  /go/wwii-frontline  200
 /wwii-frontline/  /go/wwii-frontline  200
+/wwii-frontline-crossroads  /go/wwii-frontline-crossroads  200
+/wwii-frontline-crossroads/  /go/wwii-frontline-crossroads  200
 /wwii-ironwing  /go/wwii-ironwing  200
 /wwii-ironwing/  /go/wwii-ironwing  200
 /yardstick  /go/yardstick  200

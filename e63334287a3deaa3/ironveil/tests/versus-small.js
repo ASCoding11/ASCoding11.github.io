@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: the smaller faults a review named on 23 December 2026, on a stand-in database (fakedb.js): where you come back in, a player nobody
+/* WWII Frontline: Crossroads: the smaller faults a review named on 23 December 2026, on a stand-in database (fakedb.js): where you come back in, a player nobody
    meets, the last screen (the next rank's badge, a match that does not count), the room's note, what stands over what on a phone, the touch controls' list and
    the words. SHOTS=<folder> also takes pictures.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-small.js */
@@ -7,13 +7,13 @@ const HOME = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/
 let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] }), errs = [];
-  const open = async (uid, size, lang, touch, map) => { const p = await (await browser.newContext({ viewport: size, hasTouch: !!touch, isMobile: !!touch })).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
-    await p.addInitScript(([uid, db, lang]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} }));
+  const open = async (uid, size, lang, touch, map) => { const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: size, hasTouch: !!touch, isMobile: !!touch })).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
+    await p.addInitScript(require('./online.js')); await p.addInitScript(([uid, db, lang]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} }));
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, lang]);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await p.goto(HOME + (map || 'crossroads')); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); return p; };
   const until = (p, f, ms, a) => p.waitForFunction(f, a, { timeout: ms || 30000, polling: 100 }).then(() => true, () => false), go = (p, id) => p.evaluate((id) => document.getElementById(id).click(), id), shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/sm-' + n + '.png', timeout: 90000 }); };
-  console.log('WWII Frontline: Warzone, the smaller things');
+  console.log('WWII Frontline: Crossroads, the smaller things');
   const a = await open('ua', { width: 844, height: 390 }, 'es', true); await sleep(500);
   check(await a.evaluate(() => getComputedStyle(document.querySelector('#mp-join a.btn')).textDecorationLine) === 'none', 'Back looks like the other buttons');
   await a.evaluate(() => { document.getElementById('mp-name').value = 'Alder'; document.getElementById('mp-code').value = '7401'; document.getElementById('mp-go').click(); }); await until(a, () => MO.mp.state === 'lobby', 90000); await sleep(600);

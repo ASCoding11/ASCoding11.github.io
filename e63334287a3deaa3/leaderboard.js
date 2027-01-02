@@ -244,7 +244,7 @@
       'Loading the schools…': 'Cargando las escuelas…'
     });
   })(0);
-  var TOP = 25, MAX_NODES = 20000, NODE_MAX = 16000, MAX_STATS = 240, STALE = 180 * 86400000;
+  var TOP = 25, MAX_NODES = 20000, NODE_MAX = 20000, MAX_STATS = 240, STALE = 180 * 86400000;
   var EPOCH = Date.UTC(2026, 9, 21);            // the day stats.js started counting
   var WEEK_DAYS = 7, DAY_GAMES = 12, DAY_REST = '_';   // This week: the most dates (Monday to Sunday); games a day accepted (stats.js keeps 8); d's other-games key
   var NAME_MAX = 14;
@@ -807,6 +807,33 @@
   }
   // One game's stats as a node gives them (src: the game's entry under g, or under gu for unranked play; sk: its keys),
   // checked. s: the seconds played in the game and ds: in the Daily Puzzles together, for the rates.
+  // Games whose rating board only takes a rating the game server signed once the players' pages agreed on the results (elo.js
+  // sg, stats.js sg). None yet: with SIGNED empty every board works as before. SIGN_KEY is the server's public key (its /key).
+  // vouch(nodes) checks the signatures, each one once, so wait for it before parse().
+  var SIGNED = {}, SIGN_KEY = null, SEALS = new Map(), sealKey = null;
+  function sealOf(v, g) { var t = v && v.sg && typeof v.sg === 'object' ? v.sg[g] : null; return typeof t === 'string' && t.length < 900 ? t : ''; }
+  // One call at a time, so that none goes on while another is still checking the same ones.
+  var sealing = Promise.resolve();
+  function vouch(all) { return sealing = sealing.catch(function () {}).then(function () { return checkSeals(all); }); }
+  async function checkSeals(all) {
+    var todo = [];
+    for (var g in SIGNED) for (var u in all || {}) { var t = sealOf(all[u], g); if (t && !SEALS.has(t)) { SEALS.set(t, null); todo.push(t); } }
+    if (!todo.length) return;
+    try { sealKey = sealKey || await crypto.subtle.importKey('jwk', SIGN_KEY, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']); }
+    catch (e) { todo.forEach(function (t) { SEALS.delete(t); }); return; }
+    var bytes = function (b) { return Uint8Array.from(atob(b.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }); };
+    await Promise.all(todo.map(async function (t) {
+      try {
+        var p = t.split('.'); if (p.length !== 3 || p[0] !== 'v1') return;
+        if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, sealKey, bytes(p[2]), new TextEncoder().encode('v1.' + p[1]))) return;
+        SEALS.set(t, JSON.parse(new TextDecoder().decode(bytes(p[1]))));
+      } catch (e) {}
+    }));
+  }
+  function signedElo(v, uid, g) {
+    var m = SEALS.get(sealOf(v, g));
+    return m && m.u === uid && m.k === g && m.r >= 100 && m.r <= 3000 ? Math.round(m.r) : 0;
+  }
   function checkStats(meta, src, sk, s, ds) {
     var o = { s: s };
     meta.st.forEach(function (st) {
@@ -915,6 +942,7 @@
       if (!(s > 0)) s = 0;
       if (s > cap) return null;
       var o = checkStats(meta, src, sk, s, ds);
+      if (SIGNED[keys[i]]) { var se = signedElo(v, uid, keys[i]); if (se) o.elo = se; else delete o.elo; }
       // The same stats from unranked play (stats.js gu), checked the same way against the same play time. Never a rating.
       var us = ugu ? ugu[keys[i]] : null;
       if (us && typeof us === 'object' && !Array.isArray(us)) {
@@ -1444,7 +1472,7 @@
   }
 
   // For the admin page: the same checks and names, so what it shows is what the boards would show. With data-lib, that's all.
-  window.BackRoomBoards = { rows: rows, tops: tops, topsOf: topsOf, ace: ace, ACE_MIN: ACE_MIN, cracker: cracker, CRACK_MIN: CRACK_MIN, topBoards: topBoards, topName: topName, gameTops: gameTops, TITLE_CAP: TITLE_CAP, capTops: capTops, capGames: capGames, RS_PATH: RS_PATH, readResets: readResets, get resets() { return RESETS; }, showHidden: function (v) { SHOW_HIDDEN = !!v; }, parse: parse, collapse: collapse, GAMES: GAMES, BY: BY, TRACKS: TRACKS, SLIP_SEASON: SLIP_SEASON, SLIP_RESET: SLIP_RESET, trackRows: trackRows, EPOCH: EPOCH, PATH: PATH, MAX_NODES: MAX_NODES, NODE_MAX: NODE_MAX, fmt: fmt, fmtHours: fmtHours, cleanName: cleanName, mask: mask, seatOf: seatOf };
+  window.BackRoomBoards = { rows: rows, tops: tops, topsOf: topsOf, ace: ace, ACE_MIN: ACE_MIN, cracker: cracker, CRACK_MIN: CRACK_MIN, topBoards: topBoards, topName: topName, gameTops: gameTops, TITLE_CAP: TITLE_CAP, capTops: capTops, capGames: capGames, RS_PATH: RS_PATH, readResets: readResets, get resets() { return RESETS; }, showHidden: function (v) { SHOW_HIDDEN = !!v; }, parse: parse, vouch: vouch, collapse: collapse, GAMES: GAMES, BY: BY, TRACKS: TRACKS, SLIP_SEASON: SLIP_SEASON, SLIP_RESET: SLIP_RESET, trackRows: trackRows, EPOCH: EPOCH, PATH: PATH, MAX_NODES: MAX_NODES, NODE_MAX: NODE_MAX, fmt: fmt, fmtHours: fmtHours, cleanName: cleanName, mask: mask, seatOf: seatOf };
   if (me && me.hasAttribute('data-lib')) return;
 
   // ---------------- Styles ----------------
@@ -1728,6 +1756,7 @@
       myUid = b.uid;
       var mine = [myUid, ls('lbs:uid')].filter(function (u, i, a) { return typeof u === 'string' && /^[\w-]{1,128}$/.test(u) && a.indexOf(u) === i; });
       var got = (await timeout(Promise.all([nodes(b.db, mine, force), readResets(b.db)]), 15000))[0];
+      await vouch(got.v);
       take(got.v, P.now ? P.now() : Date.now());
       lastLoad = got.t;
       say('');

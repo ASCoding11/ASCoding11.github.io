@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: ground cover. Grass, wild flowers, ferns, herbs and fallen leaves, drawn only in a patch around the
+ * Starving Trials: ground cover. Grass, wild flowers, ferns, herbs and fallen leaves, drawn only in a patch around the
  * camera. All but the flowers are cards with a picture of the plant on them (flora.js).
  *
  * Each kind is one instanced mesh with a fixed number of slots laid out as a grid of cells. As the camera moves, the

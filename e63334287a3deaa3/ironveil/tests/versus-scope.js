@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: the scoped rifle, on a stand-in database (fakedb.js): choosing it in the room, what it does to a man, and what another
+/* WWII Frontline: Crossroads: the scoped rifle, on a stand-in database (fakedb.js): choosing it in the room, what it does to a man, and what another
    player's page will believe of it. SHOTS=<folder> also takes pictures of the room and through the scope.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-scope.js */
 const { chromium } = require('playwright');
@@ -6,8 +6,8 @@ const URL = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/w
 let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), errs = [];
-  const open = async (uid, o) => { o = o || {}; const p = await (await browser.newContext(Object.assign({ viewport: { width: 1366, height: 768 } }, o.ctx))).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
-    await p.addInitScript(([uid, db, lang]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low' } })); } catch (e) {}
+  const open = async (uid, o) => { o = o || {}; const p = await (await browser.newContext(Object.assign({ serviceWorkers: 'block', viewport: { width: 1366, height: 768 } }, o.ctx))).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
+    await p.addInitScript(require('./online.js')); await p.addInitScript(([uid, db, lang]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low' } })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, o.lang || '']);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await p.goto(URL); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await sleep(400);
@@ -15,7 +15,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const match = async (p) => { await p.evaluate(() => document.getElementById('mp-start').click()); await p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 90000 }); };
   const guns = (p) => p.evaluate(() => { const W = MO.weapon; return [W.name, W.other].join('|'); });
   const SHOT = (p, n) => (process.env.SHOTS ? p.screenshot({ path: process.env.SHOTS + '/sc-' + n + '.png', timeout: 90000 }) : 0);
-  console.log('WWII Frontline: Warzone, the scoped rifle');
+  console.log('WWII Frontline: Crossroads, the scoped rifle');
   const a = await open('ua');
   check(await a.evaluate(() => document.getElementById('mp-r1').getAttribute('aria-pressed')) === 'true', 'the M1 is chosen until you change it');
   await a.click('#mp-r2'); check(await a.evaluate(() => localStorage.getItem('ironveil:mprifle') === 'scope' && document.getElementById('mp-r2').classList.contains('sel') && !document.getElementById('mp-r1').classList.contains('sel')), 'a press chooses the scoped one, and it is kept'); await SHOT(a, 'room-pc');

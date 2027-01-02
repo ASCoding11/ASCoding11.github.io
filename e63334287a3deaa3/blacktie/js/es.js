@@ -22,6 +22,7 @@
       'Amalfi, fin del verano. Un hombre de confianza de Halcyon Group lava dinero en una villa frente al mar. Entra, toma el libro de cuentas y sal.',
     'Story missions': 'Misiones', 'Free roam': 'Modo libre', 'Settings': 'Ajustes', 'Controls': 'Controles', 'Back Room': 'Back Room', 'Back': 'Volver', 'Done': 'Listo',
     'Continue: {title}': 'Continuar: {title}',
+    'People: Microsoft Rocketbox. Some of the moves: the 100STYLE Dataset by Ian Mason (CC BY 4.0), changed for this game.': 'Personas: Microsoft Rocketbox. Algunos movimientos: el 100STYLE Dataset de Ian Mason (CC BY 4.0), modificados para este juego.', 'All credits': 'Todos los créditos',
 
     // ---------------- extra goals (goals.js) ----------------
     'Extra goals': 'Metas extra', 'Extra goal': 'Meta extra', 'New': 'Nueva', 'Achieved': 'Cumplida', 'Possible': 'Posible', 'Lost': 'Perdida', 'Goal earned: {g}': 'Meta cumplida: {g}', 'Goal lost: {g}': 'Meta perdida: {g}',

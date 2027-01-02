@@ -3252,7 +3252,7 @@ function finals(evs) {
         if (G.best > (+store.get('streak', 0) || 0)) store.set('streak', G.best);
         if (window.BackRoomStats) try { BackRoomStats.max('streak', G.best); } catch (x) {}
         // ranked rating (../elo.js): online duels only
-        if (G.mode === 'online' && G.net && G.net.opp && window.BackRoomElo) try { BackRoomElo.report({ won: e.a === G.statSeat, opp: [{ u: G.net.opp, s: e.a === G.statSeat ? 1 : 0 }] }); } catch (x) {}
+        if (G.mode === 'online' && G.net && G.net.opp && window.BackRoomElo) try { BackRoomElo.report({ id: G.net.id + ':' + G.net.T0, won: e.a === G.statSeat, opp: [{ u: G.net.opp, s: e.a === G.statSeat ? 1 : 0 }] }); } catch (x) {}
         if (G.mode === 'online' && e.a === G.statSeat) {
           store.set('wins', (+store.get('wins', 0) || 0) + 1);
           if (window.BackRoomStats) try { BackRoomStats.add('wins', 1); } catch (x) {}

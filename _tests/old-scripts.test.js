@@ -5,7 +5,7 @@ const { test } = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const ROOT = path.join(__dirname, '..'), SRC = fs.readFileSync(path.join(ROOT, 'offline.js'), 'utf8'), SITE = 'https://ascoding11.com';
 // Being changed elsewhere when the others were done. Take a name out once it has the line.
-const STILL_TO_DO = ['stormrig', 'say-squish'];
+const STILL_TO_DO = [];
 
 test('every game has offline.js', async () => {
   const tool = await import('../.claude/scripts/offline_tag.mjs');

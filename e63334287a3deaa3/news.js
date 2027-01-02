@@ -117,6 +117,64 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.277.1', title: 'WWII Frontline: Crossroads: the winning kill counts on the score table', kind: 'fix',
+     tags: ['WWII Frontline: Crossroads'], items: [
+      'When a computer soldier wins the match, his last kill now shows next to his name, so each side\'s kills add up to its score.']},
+    {date: '2027-01-01', version: '2.277', title: 'Full Paddock', kind: 'game',
+     games: ['Full Paddock:paddock'], img: 'm/thumbs/paddock.jpg', tags: ['Full Paddock', 'Racing'], items: [
+      '27 cars, from a town hatchback to a Grand Prix single-seater, and every one drives differently.',
+      'Eight circuits: a banked speedway, a mountain pass, harbour streets, a city under floodlights and more.',
+      'Win 17 career events and championships, and pass your tests to earn three licences.',
+      'Race the ghost of your own best lap in time trials.',
+      'Never raced before? First drive teaches you the basics, and driving help stays on until you switch it off.',
+      'Open it by typing ascoding11.com/full-paddock.']},
+    {date: '2027-01-01', version: '2.276', title: 'Say Squish!', kind: 'game',
+     games: ['Say Squish!:say-squish'], img: 'm/thumbs/say-squish.jpg', tags: ['Say Squish!', 'Party', 'Bots', 'Photos'], items: [
+      'Squeeze into the group photo, smile, and shove everyone else out of it before the flash.',
+      '20 kinds of round: hide in a police line-up, throw pies, share one scarf, find out who made that smell.',
+      'Play a show of five rounds with five bots. The last one counts double.',
+      '31 solo jobs, with three ticks to earn on each.',
+      'Every photo goes in an album at the end, ready to save.',
+      'Playing with friends online comes later.',
+      'Open it by typing ascoding11.com/say-squish.']},
+    {date: '2027-01-01', version: '2.275', title: 'Crossroads, WWII team battles against computer soldiers', kind: 'game',
+     games: ['WWII Frontline: Crossroads:warzone'], img: 'm/thumbs/warzone.jpg', tags: ['WWII Frontline: Crossroads', 'Team shooter'], items: [
+      'Pick 1v1 up to 4v4, and computer soldiers fill both sides, so a match is ready whenever you are',
+      'Two modes: race to the kill limit in Team Deathmatch, or take and hold A, B and C in Strongpoints',
+      'Two maps, a village crossroads by day and a hamlet by night, and three levels of computer soldier',
+      'Mouse and keyboard, or touch. It shows war violence, and blood is off until you turn it on']},
+    {date: '2027-01-01', version: '2.274', title: 'Thunderwake: two brothers, one hammer, one angry serpent', kind: 'game',
+     games: ['Thunderwake'], img: 'm/thumbs/thunderwake.jpg', tags: ['Thunderwake', 'Story action'], items: [
+      'Throw the hammer, bend it round corners and call it back through everyone in the way.',
+      'Five chapters from the old Norse poems: crash a giants’ wedding in a veil, race goats across the sky and face the World Serpent.',
+      'Find silver off the path and cut runes that change your hammer and your lightning.',
+      'Hold out as long as you can in The long night, a survival mode that keeps your best hour.']},
+    {date: '2027-01-01', version: '2.273.1', title: 'Powder Flip: fair daily ranking', kind: 'fix',
+     tags: ['Powder Flip'], items: [
+      'Every score on the Daily mountain is now ridden again before it shows, so made-up scores stay off the ranking.',
+      'Scores sent before this update are off today\'s ranking. Your own bests are safe, so ride again to get back on it.']},
+    {date: '2027-01-01', version: '2.273', title: 'Grand Burglary: 16 jobs in a full-size Manhattan', kind: 'game',
+     cover: 'A whole city to rob', games: ['Grand Burglary:slickwater'], img: 'm/thumbs/slickwater.jpg', tags: ['Grand Burglary'], items: [
+      'Play as Mara, who picks locks, and Jonah, who drives, and switch between them on the job',
+      'Pull off 16 story jobs, from a tow pound to an auction house, four of them big heists',
+      'Explore Manhattan from the Battery to 110th Street by car, boat, helicopter or subway']},
+    {date: '2027-01-01', version: '2.272', title: 'Stormrig, a flying suit story in five chapters', kind: 'game',
+     games: ['Stormrig:stormrig'], img: 'm/thumbs/stormrig.jpg', tags: ['Stormrig', 'Story action'], items: [
+      'Build a suit from scrap, smash out of a mine under the sea, then build one that flies.',
+      'Hover over the waves, go flat out through the storm and catch lightning to fill your suit.',
+      'Bring down giant machines. The last one is made of a harbour crane, a dredger and half a ship.',
+      'Finish chapter 3 to open Patrol: five calls for help in one night, against the clock.']},
+    {date: '2027-01-01', version: '2.271', title: 'Agent 00X: a spy story on the Amalfi Coast', kind: 'game',
+     games: ['Agent 00X:blacktie'], img: 'm/thumbs/blacktie.jpg', tags: ['Agent 00X', 'Spy action'], items: [
+      'Five missions: sneak into a villa, hold a square, outrun a helicopter, follow a courier and get an informant out',
+      'Take guards down quietly from behind, or fight from cover. It\'s your call',
+      'Then roam the whole town, try five jobs for medals and pick up a new assignment every day',
+      'It\'s a shooter, with no blood unless you turn it on. Keyboard and mouse, controller or touch']},
+    {date: '2027-01-01', version: '2.270', title: 'Starving Trials: outlast everyone in the forest', kind: 'game',
+     games: ['Starving Trials:hemlock'], img: 'm/thumbs/hemlock.jpg', tags: ['Starving Trials'], items: [
+      'New game: twelve start with empty hands in a huge forest. Grab a weapon, find food and be the last one standing.',
+      'Block as well as you swing: swords, axes, spears, knives and bows each fight their own way.',
+      'Watch the sky and the trees: storms, wildfire, wolves, floods and four supply crates change every match.']},
     {date: '2027-01-01', version: '2.269', title: 'Threeline: swing through three cities at once', kind: 'game',
      games: ['Threeline'], img: 'm/thumbs/threeline.jpg', tags: ['Threeline'], items: [
       'New game: a story in five chapters about Marlow, Dez and Pip, who live in three versions of one city.',
@@ -129,7 +187,7 @@
       'Scramble sends wave after wave at you, and there is a new daily sortie to fly every day',
       'Mouse and keyboard, or touch. It shows war violence, with no blood and no real nations or badges']},
     {date: '2027-01-01', version: '2.267', title: 'Curb Club: two minutes, one board, one long combo', kind: 'game',
-     games: ['Curb Club'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
+     games: ['Curb Club:skate'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
       'Real pushes, pops, grinds and hard falls, on a board that rolls and turns with weight',
       'Four spots to skate: a school yard, a downtown plaza, a warehouse and a park above the bay',
       'Two-minute runs with 40 goals, free skate with no clock, and battles against bots']},

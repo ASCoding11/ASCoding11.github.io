@@ -84,6 +84,72 @@
   ]
  },
  {
+  "slug": "stormrig",
+  "folder": "stormrig",
+  "name": "Stormrig",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free flying suit story game in your browser",
+  "tag": "Build a suit from scrap, smash out of a mine and take to the sky: a story in five chapters.",
+  "about": "Stormrig is a single-player action game with a story in five chapters. You are Kit, a lifeboat mechanic held in a mine under the sea and made to mend a machine that stirs up storms. Behind the guards' backs you build a walking boiler out of scrap, and break out in it. Home is a lighthouse, where you build a second suit, one that flies, and then you go and find out who has been luring ships onto the rocks. Your place is saved as you go, and after the third chapter there is a night patrol to fly as well.",
+  "how": [
+   "Start on foot: keep low, stay behind things and get past the guards without being seen.",
+   "Climb into the Kettle, a tonne and a half of boiler plate, and punch your way out.",
+   "Learn to hover and to fly in the second suit, then follow the marker to your next job.",
+   "Finish a chapter to open the next. Patrol opens after the third: five calls in one night, against the clock."
+  ],
+  "controls": "Mouse to look, W A S D to move, left click to blast, right click for a heavy blast. In the flying suit, Shift to fly, Space to rise and C to come down, Q for little rockets, F for the lamp beam, V to dive and R to catch lightning. E picks things up and works them, Esc pauses. The keys can be changed. A controller works too, and on-screen touch controls appear on phones.",
+  "tips": [
+   "Throw a bolt and the guards go to look at the noise. Then go the other way.",
+   "Space skips a scene, and a slide tells you what happened in it.",
+   "If a fight is too hard, pick Easy in Settings. Going down is never the end: you get up and go on."
+  ]
+ },
+ {
+  "slug": "agent-00x",
+  "folder": "blacktie",
+  "name": "Agent 00X",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free 3D spy action game in your browser",
+  "tag": "A spy action game on the Amalfi Coast: five story missions, then the whole town to roam.",
+  "about": "Agent 00X is a single-player, third-person spy game set in a hand-built town on the Amalfi Coast. You work for the Lantern Bureau against the Halcyon Group, a crime company with guards all over town. Five missions take you from a villa at dusk to a fight in the square, a chase on the coast road, a courier to follow through the market and an informant to bring out alive. After that there is free roam, five jobs with medals and a new assignment every day.",
+  "how": [
+   "Pick a mission and follow the marker. The map shows the guards in sight, and where you last saw the others.",
+   "Sneak up behind a guard and use the takedown, or get behind a wall and fight from cover.",
+   "Each mission saves at checkpoints, so after a fall you go on from the last one.",
+   "Finish the extra goals on a second try, or earn medals in the five jobs."
+  ],
+  "controls": "W A S D to move, mouse to look, right click to aim, left click to fire, C to sneak, Q for cover, Space to jump or climb, E to use or get in a car, R to reload, G to throw. A controller works, and touch controls appear on phones.",
+  "tips": [
+   "Guards are much slower to notice you when you sneak and stay out of the lamplight.",
+   "In the square, take cover before you shoot. Between waves, a blue mark on the map is a fresh vest.",
+   "If a mission is too hard, pick Easy in Settings."
+  ]
+ },
+ {
+  "slug": "starving-trials",
+  "folder": "hemlock",
+  "name": "Starving Trials",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free survival game in your browser",
+  "tag": "A forest survival game: start with nothing, find food and a weapon, and outlast eleven bots.",
+  "about": "Starving Trials is a single-player survival game set in one big forest. Twelve contenders begin on a ring of stones with empty hands, and eleven of them are bots. You look for a knife, sword, axe, spear or bow, live on what grows wild, climb trees, hide in bushes and sleep when you dare, while day turns to night and the fog closes in. Storms, steam vents, wildfire, wolves, a stampede and a flash flood keep everyone moving. The last one standing wins.",
+  "how": [
+   "Pick Easy, Normal or Hard, choose how you look and press Play against bots.",
+   "Decide early: run in for the weapons by the stones, or slip into the trees and search there.",
+   "Eat and rest when it is quiet. Some wild food is poisonous, and it is different food every match, so check the logbook first.",
+   "Block when a swing comes in, strike when it is spent, and stay ahead of the fog until nobody else is left."
+  ],
+  "controls": "W A S D to walk, tap W twice and hold to sprint, mouse to look, click to swing, hold Shift to block or aim the bow, E to pick up or climb a tree, and R to eat. Touch controls appear on phones.",
+  "tips": [
+   "Raise your guard just as a swing comes in and you parry it.",
+   "Hounds can't climb. A tree is a good place to wait.",
+   "The first supply crate lands within the first minute and has the backpack in it."
+  ]
+ },
+ {
   "slug": "driftfall",
   "folder": "drop-zone",
   "name": "Battle Royale",
@@ -761,6 +827,30 @@
   ]
  },
  {
+  "slug": "say-squish",
+  "folder": "say-squish",
+  "name": "Say Squish!",
+  "cat": "Party",
+  "players": "One player with five bots",
+  "search": "free funny group photo party game",
+  "tag": "Squeeze into the group photo, smile, and shove everyone else out of it.",
+  "about": "Say Squish! is an original party game about one very crowded group photo. Every few seconds the camera flashes, and you score for how much of your face is in the picture. Each round changes the rules: stand in a line for the class photo, hide from the camera in a police line-up, obey the photographer, share one scarf, or work out who made that smell. A show is five rounds with five bots and ends with an album of every photo. There are also 31 solo jobs to finish.",
+  "how": [
+   "Press Play and start a show, or pick a solo job.",
+   "Read the card before each round: it says what the camera wants this time.",
+   "Move to where your face will be seen, and stand still just before the flash so you smile.",
+   "Hop on somebody to squash them flat, or hop into them to knock them over.",
+   "The last round counts double. Then look through the album and put a heart on your favourite photo."
+  ],
+  "controls": "Arrow keys or WASD to move, Space to hop, Esc to pause. On a phone held upright, slide your left thumb to move and tap HOP.",
+  "tips": [
+   "A smile goes stale if you hold it too long, so stop moving just before the flash, not ages before.",
+   "Taller beans at the back, you in front: being blocked costs more than being off to one side.",
+   "A star on the floor means that spot counts double in the photo.",
+   "A secret dare in your corner of the screen is worth going for only if you still get your face in."
+  ]
+ },
+ {
   "slug": "stringwatch",
   "folder": "stringwatch",
   "name": "Stringwatch",
@@ -1029,6 +1119,27 @@
   ]
  },
  {
+  "slug": "grand-burglary",
+  "folder": "slickwater",
+  "name": "Grand Burglary",
+  "cat": "Racing",
+  "players": "1",
+  "search": "free open-world heist game",
+  "tag": "An open-world heist game with 16 jobs in a full-size Manhattan.",
+  "about": "Grand Burglary is a single-player crime caper that runs in your browser. Mara picks locks, Jonah drives, and you switch between them to pull off 16 story jobs, four of them big heists. The city is Manhattan at full size, from the Battery to 110th Street, with nearly 59,000 buildings where they stand in real life and about 200 rooms to walk into. Between jobs you can race, take on bounties and favors, or go for a drive with the radio on. There are guns and police chases, but blood is off unless you turn it on, and passers-by are never killed.",
+  "how": [
+   "Follow the marker on the small map to your next job, on foot or in a car.",
+   "Switch between Mara and Jonah when a job needs a lock picked or a fast getaway.",
+   "If the police chase you, get out of their sight and stay there until they give up."
+  ],
+  "controls": "WASD to move and drive, the mouse to look and aim, F to get in or out of a car. The full list is under Controls in the menu. A controller works too, and touch controls appear on phones.",
+  "tips": [
+   "Look around before you go in. Most places have a quieter way than the front door.",
+   "Sneak up behind a guard who hasn't seen you to get past without a fight.",
+   "It is a big game. A laptop or desktop on a good connection gives the smoothest drive."
+  ]
+ },
+ {
   "slug": "crosswind",
   "folder": "crosswind",
   "name": "Crosswind",
@@ -1091,6 +1202,48 @@
   ]
  },
  {
+  "slug": "full-paddock",
+  "folder": "paddock",
+  "name": "Full Paddock",
+  "cat": "Racing",
+  "players": "One player, against computer rivals or the clock",
+  "search": "free circuit racing game with 27 cars",
+  "tag": "Circuit racing with 27 cars of every kind.",
+  "about": "Full Paddock is a 3D circuit racing game built around one idea: every car should drive like a different car. There are 27 of them, from a small town hatchback to muscle cars, exotics, a stock car and a Grand Prix single-seater, and each has its own weight, grip and gears. Eight invented circuits range from a short, friendly track to a banked speedway, a mountain pass with no run-off and a city under floodlights. The career has 17 events and championships and three licences to earn, and the credits you win buy cars, tuning parts and paint. If you only want to drive, quick races and time trials let you use any car straight away. Rivals use the same cars and tyres as you, make mistakes, and are never sped up for being behind.",
+  "how": [
+   "New to this? Start with First drive, a short lesson that teaches the pedals, the braking points and the racing line.",
+   "Brake in a straight line before the corner, turn in, then feed the power back on as the road opens up.",
+   "In the career, pass licence tests and finish well to open bigger events and earn credits.",
+   "In a time trial, chase the ghost of your own best lap."
+  ],
+  "controls": "Arrow keys or WASD to drive, Space for the handbrake, E and Q to change gear, C for the camera, B to look behind and R to get back on the road. Most keys can be changed in Settings. A gamepad works too, and touch controls appear on phones.",
+  "tips": [
+   "Follow the coloured racing line at first. When it changes colour ahead of a corner, it is time to brake.",
+   "Learn a circuit in a slow car. You have time to see where the road goes, and the same line works in a fast one.",
+   "Switch driving help off one piece at a time, and keep traction control for the powerful cars until last."
+  ]
+ },
+ {
+  "slug": "thunderwake",
+  "folder": "thunderwake",
+  "name": "Thunderwake",
+  "cat": "Fighting",
+  "players": "1",
+  "tag": "A Norse story action game: two brothers, one hammer and the World Serpent.",
+  "about": "Thunderwake is an original third-person action game that runs in your browser, told from the old Norse poems in our own words. Magni and Modi, the sons of Thor, inherit one hammer between them. Magni shows off, throws it past the edge of the world and wakes the World Serpent. Five chapters follow: a feast that giants break up, a fishing village with the drowned walking in it, a giant king’s wedding with Magni under the veil, a goat chariot race across the sky, and a last fight on the Serpent’s back.",
+  "how": [
+   "Strike up close, or hold to aim and throw the hammer. It bends where you look while it flies.",
+   "Call the hammer back and it hits everyone between it and your hand on the way.",
+   "Find silver off the path and spend it on runes that change how the hammer and the lightning work."
+  ],
+  "controls": "WASD to move and the mouse to look. Left click strikes, right click throws the hammer and calls it back, C dodges, Space jumps, F calls lightning, Q whirls and V slams. Controllers work too, and touch controls appear on phones.",
+  "tips": [
+   "Dodge with C when someone lifts a weapon, then strike back while they recover.",
+   "Stand so that the enemies are between you and the hammer before you call it back.",
+   "You can skip any scene with Space: one press shows a short summary, the next carries on."
+   ]
+  },
+  {
   "slug": "wwii-frontline",
   "folder": "ironveil",
   "name": "WWII: Frontline",
@@ -1110,6 +1263,28 @@
    "Stay low and out of the light: guards take longer to see you.",
    "For the top grade, be quick, make your shots count and don't restart.",
    "If a mission is too hard, pick Recruit in Settings: they miss more and hits hurt less."
+  ]
+ },
+ {
+  "slug": "wwii-frontline-crossroads",
+  "folder": "warzone",
+  "name": "WWII Frontline: Crossroads",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 team shooter",
+  "tag": "Second World War team matches against computer soldiers, from 1v1 to 4v4.",
+  "about": "WWII Frontline: Crossroads is a first-person team shooter set in 1944, made from the same soldiers and guns as WWII: Frontline. You join one of two sides and computer soldiers fill the rest, from 1v1 up to 4v4. In Team Deathmatch the first side to the kill limit wins. In Strongpoints you take three points, A, B and C, and score for as long as you hold them. There are two maps: a village crossroads by day and a hamlet by night. Nobody else needs to be there, so a match is ready whenever you are.",
+  "how": [
+   "Choose a map, a mode and how many soldiers a side, then start the match.",
+   "Move from wall to wall: the computer soldiers see you quicker in the open.",
+   "In Strongpoints, stand inside a point to take it, then defend it while you hunt for the next.",
+   "Win by reaching the limit first, or by being ahead when time runs out."
+  ],
+  "controls": "Mouse to look, left click to fire, right click to aim, W A S D to move, C to crouch, R to reload, F for the rifle butt, G for a grenade. On-screen touch controls appear on phones.",
+  "tips": [
+   "Use the Thompson indoors and the rifle down the long streets.",
+   "Reload behind cover, never in the middle of the road.",
+   "New to it? Start on Easy with 2v2, then move up to Regular."
   ]
  },
  {

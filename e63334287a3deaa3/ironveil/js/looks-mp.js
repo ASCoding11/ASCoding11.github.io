@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: THE LOOKS EVERYONE SEES. The outfits, calling cards and emblems of its Locker, listed and drawn here, on top of
+/* WWII Frontline: Crossroads: THE LOOKS EVERYONE SEES. The outfits, calling cards and emblems of its Locker, listed and drawn here, on top of
    looks.js (which has the weapon camos, charms, sleeves and tracers of both games, the rules every look keeps, and how to
    add one). Loaded only in Warzone, straight after looks.js.
 

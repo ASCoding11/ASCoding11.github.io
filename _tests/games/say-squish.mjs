@@ -108,7 +108,8 @@ export default {
   },
   online: {
     size2: 'phone', players: () => (__sq.net.room ? __sq.net.people().length : 0),
-    join: async (t, room, seat) => { await t.page.fill('#name', seat ? 'Ben' : 'Ana'); await enter(t); },
+    // rooms are off for players for now (SQ_ONLINE in the game's index.html): the test turns them on and opens the page again
+    join: async (t, room, seat) => { await t.page.addInitScript(() => { window.SQ_ONLINE = true; }); await t.load(true); await t.page.fill('#name', seat ? 'Ben' : 'Ana'); await enter(t); },
     then: async (a, b, both) => {
       const all = async (ms, f, text) => a.need(await both(ms, async () => await a.eval(f) && await b.eval(f)), text), sums = t => t.eval(() => [...document.querySelectorAll('#chips .chip span')].map(s => +s.textContent)), run = t => t.eval(() => __sq.net.host);
       a.same([await run(a), await run(b)], [true, false], 'who runs the show'); await b.fits('the room'); await a.press('#optR button:nth-child(1)'); await a.press('#optF button:nth-child(1)'); await both(600); await a.press('#start'); await all(3000, () => __sq.page === 'intro', 'the card did not come to both'); await a.eval(() => { __sq.M.plan[0] = { kind: 'class', tw: '', dbl: false }; }); await a.press('#ready'); await both(700); a.check(await a.eval(() => __sq.M.ph === 'intro'), 'it does not wait for the other one'); await b.press('#ready'); await all(6000, () => __sq.S?.ph === 'go', 'the round did not start in both');

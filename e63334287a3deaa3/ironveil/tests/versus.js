@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII Frontline: Warzone (../warzone/, js/mp.js): the checks that stand in for three people playing. Run from the repo root with the
+/* WWII Frontline: Crossroads (../warzone/, js/mp.js): the checks that stand in for three people playing. Run from the repo root with the
    site served and a local game relay running (the game-server repo):
 
      python3 -m http.server 8765 &
@@ -27,9 +27,10 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], proxy: PROXY ? { server: PROXY, bypass: 'localhost,127.0.0.1' } : undefined });
   const pages = [];
   for (let i = 0; i < 3; i++) {
-    const ctx = await browser.newContext({ viewport: { width: 240, height: 150 } }), page = await ctx.newPage(); page.errs = [];
+    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 240, height: 150 } }), page = await ctx.newPage(); page.errs = [];
     page.on('pageerror', (e) => page.errs.push(String(e.message || e)));
     if (DB) await DB.attach(page);
+    await page.addInitScript(require('./online.js'));
     if (LIVE) await page.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {} });
     else { await page.addInitScript(([uid, db]) => { window.__uid = uid;
       try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
@@ -47,13 +48,13 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const free = (p) => p.evaluate(() => clearInterval(window.__h));
   const hurts = (p) => p.evaluate(() => { const h = window.__hurts || []; window.__hurts = []; return h; });
 
-  console.log('WWII Frontline: Warzone');
+  console.log('WWII Frontline: Crossroads');
   for (const p of pages) { await p.goto(URL + '?map=hamlet'); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate(() => { MO.R.render = () => {}; MO.mp._.TV.afk = 1e9; }); }      // (drawing off: at under a frame a second here the players would time out. And nobody touches a key, so nobody is away. versus-net.js checks that)
   check(await a.evaluate(() => document.getElementById('mp-lobby').classList.contains('on') && !document.getElementById('title').classList.contains('on')), 'the page opens on the lobby, not the campaign title');
   check((await a.evaluate(() => MO.mp._.SP.map((s) => s.length))).every((n) => n >= 8), 'each side has at least eight places to come in');
   const enter = async (p, i) => { await p.fill('#mp-name', names[i]); await p.fill('#mp-code', code); await p.click('#mp-go'); };
   const inLobby = (p) => p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 60000 });
-  check(await a.evaluate(() => document.title === 'WWII Frontline: Warzone' && location.pathname.endsWith('/warzone/')), 'it is its own game: named WWII Frontline: Warzone, at its own address');
+  check(await a.evaluate(() => document.title === 'WWII Frontline: Crossroads' && location.pathname.endsWith('/warzone/')), 'it is its own game: named WWII Frontline: Crossroads, at its own address');
   // --- match sizes: the host picks 1v1, a second player fills the room, a third is turned away; back to 4v4 and he is let in
   await enter(a, 0); await inLobby(a); await a.click('#mp-sz1'); await sleep(800);
   await enter(b, 1); await inLobby(b); await sleep(1200);

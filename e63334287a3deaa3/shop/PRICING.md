@@ -144,7 +144,7 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Halfsky (`halfsky`) | mobile auto-runners | usd | 4 | 0 | 41 | $0.29 | $2.49 |
 | Hotspot (`hotspot`) | geography guessing apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
 | Hunch (`hunch`) | Wordle-style apps | usd | 3 | 0 | 24 | $0.29 | $1.99 |
-| Hunger Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 61 | $1.49 | $12.99 |
+| Starving Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 61 | $1.49 | $12.99 |
 | Hype Cycle Exchange (`hype-cycle-exchange`) | class games | usd | 3 | 0 | 26 | $0.29 | $1.99 |
 | Idle Garage Tycoon (`gearhead`) | Roblox tycoons | robux | 3 | 0 | 13 | $0.59 | $5.99 |
 | Idle Mine Tycoon (`motherlode`) | Roblox tycoons | robux | 4 | 0 | 15 | $0.59 | $6.99 |
@@ -186,7 +186,7 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Turbo Trail (`turbo-trail`) | Roblox speedrun obbies | robux | 7 | 37 | 77 | $0.29 | $5.99 |
 | Updraft (`updraft`) | Roblox tower climbs | robux | 9 | 76 | 104 | $0.39 | $5.99 |
 | Wet Paint (`wet-paint`) | Hitman: World of Assassination | usd | 4 | 0 | 29 | $0.29 | $2.99 |
-| WWII Frontline: Warzone (`warzone`) | Call of Duty | cod | 3 | 0 | 27 | $0.59 | $9.99 |
+| WWII Frontline: Crossroads (`warzone`) | Call of Duty | cod | 3 | 0 | 27 | $0.59 | $9.99 |
 | WWII: Frontline (`ironveil`) | Call of Duty | cod | 4 | 0 | 33 | $0.59 | $6.99 |
 | WWII: Ironwing (`ironwing`) | War Thunder | eagles | 4 | 0 | 39 | $0.39 | $4.99 |
 | Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.29 | $1.99 |
