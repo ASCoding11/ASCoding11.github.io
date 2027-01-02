@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.274', title: 'Thunderwake: two brothers, one hammer, one angry serpent', kind: 'game',
+     games: ['Thunderwake'], img: 'm/thumbs/thunderwake.jpg', tags: ['Thunderwake', 'Story action'], items: [
+      'Throw the hammer, bend it round corners and call it back through everyone in the way.',
+      'Five chapters from the old Norse poems: crash a giants’ wedding in a veil, race goats across the sky and face the World Serpent.',
+      'Find silver off the path and cut runes that change your hammer and your lightning.',
+      'Hold out as long as you can in The long night, a survival mode that keeps your best hour.']},
     {date: '2027-01-01', version: '2.273.1', title: 'Powder Flip: fair daily ranking', kind: 'fix',
      tags: ['Powder Flip'], items: [
       'Every score on the Daily mountain is now ridden again before it shows, so made-up scores stay off the ranking.',
