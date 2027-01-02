@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone by its address, for a plain visitor (no preview flag anywhere): ascoding11.com/warzone opens the game
+/* WWII Frontline: Crossroads by its address, for a plain visitor (no preview flag anywhere): ascoding11.com/warzone opens the game
    from the home page, and with a map or a room's code after it goes straight to the lobby; a room's code
    lets a second player in, an invite's code comes along, play is counted under Warzone's own name, and WWII: Frontline opens too. Online play is switched on here
    (online.js); versus-solo.js is what a visitor gets while it is off. On a stand-in database (fakedb.js).
@@ -16,7 +16,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
     await p.goto(BASE + path); return p; };
   const ready = (p) => p.waitForFunction(() => window.__ready, null, { timeout: 120000 }).then(() => true, () => false), until = (p, f, a) => p.waitForFunction(f, a, { timeout: 60000, polling: 100 }).then(() => true, () => false);
   const enter = (p, name, code) => p.evaluate(([n, c]) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = c; document.getElementById('mp-go').click(); }, [name, code]), shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/address-' + n + '.png' }); };
-  console.log('WWII Frontline: Warzone, by its address');
+  console.log('WWII Frontline: Crossroads, by its address');
   const [a, b] = await Promise.all([open('ua', '/warzone/?map=crossroads', { width: 1280, height: 720 }), open('ub', '/warzone/?map=crossroads', { width: 844, height: 390 }, true)]);
   check((await Promise.all([ready(a), ready(b)])).every(Boolean), 'without the preview flag the game opens, on a computer and on a phone');
   check(await a.evaluate(() => !window.IV_LOCKED && !!document.querySelector('#mp-join:not([hidden])') && document.getElementById('mp-go').offsetWidth > 0 && document.querySelector('.mp-quick').hidden), 'it shows the lobby: a name, a room code, Enter the room, and no Quick match');

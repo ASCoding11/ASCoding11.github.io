@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: the smaller faults a review named on 23 December 2026, on a stand-in database (fakedb.js): where you come back in, a player nobody
+/* WWII Frontline: Crossroads: the smaller faults a review named on 23 December 2026, on a stand-in database (fakedb.js): where you come back in, a player nobody
    meets, the last screen (the next rank's badge, a match that does not count), the room's note, what stands over what on a phone, the touch controls' list and
    the words. SHOTS=<folder> also takes pictures.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-small.js */
@@ -13,7 +13,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await p.goto(HOME + (map || 'crossroads')); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); return p; };
   const until = (p, f, ms, a) => p.waitForFunction(f, a, { timeout: ms || 30000, polling: 100 }).then(() => true, () => false), go = (p, id) => p.evaluate((id) => document.getElementById(id).click(), id), shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/sm-' + n + '.png', timeout: 90000 }); };
-  console.log('WWII Frontline: Warzone, the smaller things');
+  console.log('WWII Frontline: Crossroads, the smaller things');
   const a = await open('ua', { width: 844, height: 390 }, 'es', true); await sleep(500);
   check(await a.evaluate(() => getComputedStyle(document.querySelector('#mp-join a.btn')).textDecorationLine) === 'none', 'Back looks like the other buttons');
   await a.evaluate(() => { document.getElementById('mp-name').value = 'Alder'; document.getElementById('mp-code').value = '7401'; document.getElementById('mp-go').click(); }); await until(a, () => MO.mp.state === 'lobby', 90000); await sleep(600);

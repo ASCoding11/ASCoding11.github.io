@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII Frontline: Warzone (../warzone/, js/mp.js): what goes on around a match. A hidden tab, a line that drops, a host who quits, the
+/* WWII Frontline: Crossroads (../warzone/, js/mp.js): what goes on around a match. A hidden tab, a line that drops, a host who quits, the
    clock, a rematch, a player alone, a player away, Quick match, and forged events. ./fakedb.js stands in for the database, so
    no relay is needed; versus.js checks the fight itself. From the repo root:
      python3 -m http.server 8765 &
@@ -25,7 +25,7 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   const enter = async (p, code) => { await p.evaluate(([n, code]) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = code; document.getElementById('mp-go').click(); }, [names[p.uid], code]); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 20000 }); };
   const go = (p, id) => p.evaluate((id) => document.getElementById(id).click(), id), inPlay = (p) => p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 30000 });
   const until = (p, fn, ms, arg) => p.waitForFunction(fn, arg, { timeout: ms || 15000, polling: 100 }).then(() => true, () => false), sc = (p) => p.evaluate(() => MO.mp._.sc().join('-')), room = () => DB.tree.rooms['mo-7001'];
-  console.log('WWII Frontline: Warzone, around the match');
+  console.log('WWII Frontline: Crossroads, around the match');
 
   // --- a hidden tab
   await enter(a, '7001'); await a.evaluate(() => { window.__hide = true; }); await sleep(15000); await enter(b, '7001'); await sleep(500);

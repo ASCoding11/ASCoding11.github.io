@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: the scoped rifle, on a stand-in database (fakedb.js): choosing it in the room, what it does to a man, and what another
+/* WWII Frontline: Crossroads: the scoped rifle, on a stand-in database (fakedb.js): choosing it in the room, what it does to a man, and what another
    player's page will believe of it. SHOTS=<folder> also takes pictures of the room and through the scope.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-scope.js */
 const { chromium } = require('playwright');
@@ -15,7 +15,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const match = async (p) => { await p.evaluate(() => document.getElementById('mp-start').click()); await p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 90000 }); };
   const guns = (p) => p.evaluate(() => { const W = MO.weapon; return [W.name, W.other].join('|'); });
   const SHOT = (p, n) => (process.env.SHOTS ? p.screenshot({ path: process.env.SHOTS + '/sc-' + n + '.png', timeout: 90000 }) : 0);
-  console.log('WWII Frontline: Warzone, the scoped rifle');
+  console.log('WWII Frontline: Crossroads, the scoped rifle');
   const a = await open('ua');
   check(await a.evaluate(() => document.getElementById('mp-r1').getAttribute('aria-pressed')) === 'true', 'the M1 is chosen until you change it');
   await a.click('#mp-r2'); check(await a.evaluate(() => localStorage.getItem('ironveil:mprifle') === 'scope' && document.getElementById('mp-r2').classList.contains('sel') && !document.getElementById('mp-r1').classList.contains('sel')), 'a press chooses the scoped one, and it is kept'); await SHOT(a, 'room-pc');

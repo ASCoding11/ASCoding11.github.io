@@ -1,8 +1,8 @@
-# WWII Frontline: Warzone
+# WWII Frontline: Crossroads
 
 `e63334287a3deaa3/warzone/` · [All notes](../../README.md)
 
-WWII Frontline: Warzone (formerly Warzone; first built as "WWII: Frontline Versus"; open to everyone since January 2027, as
+WWII Frontline: Crossroads (formerly WWII Frontline: Warzone, and "Warzone" for short in these notes and the code; first built as "WWII: Frontline Versus"; open to everyone since January 2027, as
 matches against computer soldiers, with online play off), a separate game made from WWII: Frontline's soldiers,
 guns and map: Team Deathmatch for two to eight players (Able and Baker) on Night Drop's hamlet. The host picks the
 size in the room, 1v1, 2v2, 3v3 or 4v4 (kept in the host's `players/<uid>.sz`, which the others follow, and
@@ -12,14 +12,14 @@ to two a side, the sides also come in 65 to 110 m apart instead of about 130, `N
 
 **Its folder holds one small page and no game code:** `warzone/index.html` fetches `../ironveil/index.html` and
 writes it out under its own address with a `<base>` pointing at the ironveil folder and `window.IV_WZ` set, so
-nothing is kept twice; any change to WWII: Frontline's page or files is a change to WWII Frontline: Warzone too.
-With `IV_WZ` that page sets `window.IV_MP`, names itself WWII Frontline: Warzone, and also loads `/namefilter.js`,
+nothing is kept twice; any change to WWII: Frontline's page or files is a change to WWII Frontline: Crossroads too.
+With `IV_WZ` that page sets `window.IV_MP`, names itself WWII Frontline: Crossroads, and also loads `/namefilter.js`,
 `../netsmooth.js`, `../colyseus.js`, `../netrelay.js`, `../netrelay-config.js` and `js/mp.js`, and shows a lobby
 where the campaign has its title (the campaign's menu is not reachable from it).
 
 **Who can open it:** everyone, since January 2027 (`window.WZ_PREVIEW = false` in `ironveil/index.html`; `true` takes it back
-to the admin page's preview). It has a card at the end of Shooters, a phone row, a Games page (`play/wwii-frontline-warzone/`),
-typed addresses (`/wwii-frontline-warzone` and `/warzone`) and search engine lines, and the shared page gives it its own
+to the admin page's preview). It has a card at the end of Shooters, a phone row, a Games page (`play/wwii-frontline-crossroads/`),
+typed addresses (`/wwii-frontline-crossroads`, `/crossroads` and `/warzone`) and search engine lines, and the shared page gives it its own
 canonical link and description. `/warzone/index.html` at the site's root is a real page, not a made one: it opens the game
 from the home page like every other short address, and sends an invite (`/warzone#mo-1234`) or `?map=` straight to the game.
 `preview.jpg`, its two webp sizes and the phone thumbnail are real pictures of a match on the crossroads. The Locker still
@@ -77,7 +77,7 @@ to three old arcs pointed at nobody at every return. Test: `versus-marks.js`.) A
 and the clock is red until the end (`hud()` in `js/mp.js`), and when nobody got to the limit the result card opens with
 "Time ran out." When a side has a tenth of the limit or less to go (2 or 3 kills, 18 points in Strongpoints) that is said once too, and its number in the score is underlined (`near` in `hud()`). Test for all of it: `versus-bots.js`. Practice has none of it. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
 deaths. The Difficulty setting does nothing here. The numbers are in `MO.TUNE.versus`. The hooks in the campaign's
-files are small and all test `MO.mp`, which exists only in WWII Frontline: Warzone: `main.js` (the lobby, the menu,
+files are small and all test `MO.mp`, which exists only in WWII Frontline: Crossroads: `main.js` (the lobby, the menu,
 the frame loop), `missions.js` (the map), `mission.js` (no death screen), `actions.js` (whose grenade it was) and
 `weapon.js` (where the last round went).
 

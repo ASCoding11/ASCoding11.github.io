@@ -1,10 +1,10 @@
-// WWII Frontline: Warzone: the outfits, calling cards and emblems of its Locker, drawn by ../../ironveil/js/looks-mp.js. Its weapon
+// WWII Frontline: Crossroads: the outfits, calling cards and emblems of its Locker, drawn by ../../ironveil/js/looks-mp.js. Its weapon
 // camos, charms, sleeves and tracers are Frontline's own (ironveil.js here): bought once, worn in both games.
 // The second row of each slot, from 20, was earned by playing until 24 December 2026; now every look comes only out of the drops.
 // Not on sale yet: `live: true` goes in here on the day IV_LOCKER in ironveil/index.html opens (README, Warzone, Locker).
 // Priced like Call of Duty; the price rows are in COD Points (Call of Duty).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'warzone', name: "WWII Frontline: Warzone", prefix: 'wz', like: 'Call of Duty', bench: 'cod',
+  game: 'warzone', name: "WWII Frontline: Crossroads", prefix: 'wz', like: 'Call of Duty', bench: 'cod',
   prices: {
     outfit: [600, 800, 1000, 1200, 1800],
     card: [100, 100, 200, 300, 400],

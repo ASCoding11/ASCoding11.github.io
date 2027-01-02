@@ -1179,14 +1179,14 @@
   ]
  },
  {
-  "slug": "wwii-frontline-warzone",
+  "slug": "wwii-frontline-crossroads",
   "folder": "warzone",
-  "name": "WWII Frontline: Warzone",
+  "name": "WWII Frontline: Crossroads",
   "cat": "Shooter",
   "players": "1",
   "search": "free WW2 team shooter",
   "tag": "Second World War team matches against computer soldiers, from 1v1 to 4v4.",
-  "about": "WWII Frontline: Warzone is a first-person team shooter set in 1944, made from the same soldiers and guns as WWII: Frontline. You join one of two sides and computer soldiers fill the rest, from 1v1 up to 4v4. In Team Deathmatch the first side to the kill limit wins. In Strongpoints you take three points, A, B and C, and score for as long as you hold them. There are two maps: a village crossroads by day and a hamlet by night. Nobody else needs to be there, so a match is ready whenever you are.",
+  "about": "WWII Frontline: Crossroads is a first-person team shooter set in 1944, made from the same soldiers and guns as WWII: Frontline. You join one of two sides and computer soldiers fill the rest, from 1v1 up to 4v4. In Team Deathmatch the first side to the kill limit wins. In Strongpoints you take three points, A, B and C, and score for as long as you hold them. There are two maps: a village crossroads by day and a hamlet by night. Nobody else needs to be there, so a match is ready whenever you are.",
   "how": [
    "Choose a map, a mode and how many soldiers a side, then start the match.",
    "Move from wall to wall: the computer soldiers see you quicker in the open.",

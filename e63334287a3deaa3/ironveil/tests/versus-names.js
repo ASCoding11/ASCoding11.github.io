@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII Frontline: Warzone: names and ranks in the lobby, on the table held up in a match and on the last screen are whole, at a computer's sizes, in
+/* WWII Frontline: Crossroads: names and ranks in the lobby, on the table held up in a match and on the last screen are whole, at a computer's sizes, in
    English and Spanish. Run with the site served:
 
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-names.js
@@ -20,7 +20,7 @@ const PEOPLE = [['Dogwood', 7, 0], ['Alder', 5, 0], ['Hawthorn', 6, 0], ['Junipe
     return out; }, q);
   const said = (o, n, name, all) => { check(o.rows >= n && !o.names.length, name + ': every name is whole', o); check(!o.cut.length && !o.out.length, name + ': no rank is cut off, nothing runs into anything else', [o.cut, o.out]); if (all) check(!o.gone.length, name + ': and every rank is there', o.gone); };
   const shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/names-' + n + '.png', timeout: 90000 }); };
-  console.log('WWII Frontline: Warzone, whole names and ranks');
+  console.log('WWII Frontline: Crossroads, whole names and ranks');
   for (const lang of ['', 'es']) { const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } })).newPage(), say = lang || 'en', room = lang ? '7422' : '7421'; p.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 200))); await DB.attach(p);
     await p.addInitScript(require('./online.js')); await p.addInitScript(([db, lang]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: 'ua' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };

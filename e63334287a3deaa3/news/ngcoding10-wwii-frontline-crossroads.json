@@ -1,12 +1,12 @@
 {
   "kind": "game",
-  "title": "Warzone, WWII team battles against computer soldiers",
+  "title": "Crossroads, WWII team battles against computer soldiers",
   "games": [
-    "WWII Frontline: Warzone:warzone"
+    "WWII Frontline: Crossroads:warzone"
   ],
   "img": "m/thumbs/warzone.jpg",
   "tags": [
-    "WWII Frontline: Warzone",
+    "WWII Frontline: Crossroads",
     "Team shooter"
   ],
   "items": [
@@ -16,8 +16,8 @@
     "Mouse and keyboard, or touch. It shows war violence, and blood is off until you turn it on"
   ],
   "es": {
-    "Warzone, WWII team battles against computer soldiers": "Warzone, batallas por equipos de la Segunda Guerra Mundial contra soldados de la computadora",
-    "WWII Frontline: Warzone": "WWII Frontline: Warzone",
+    "Crossroads, WWII team battles against computer soldiers": "Crossroads, batallas por equipos de la Segunda Guerra Mundial contra soldados de la computadora",
+    "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
     "Team shooter": "Juego de disparos por equipos",
     "Pick 1v1 up to 4v4, and computer soldiers fill both sides, so a match is ready whenever you are": "Elige de 1 contra 1 a 4 contra 4: los soldados de la computadora completan los dos bandos, así que siempre hay partido",
     "Two modes: race to the kill limit in Team Deathmatch, or take and hold A, B and C in Strongpoints": "Dos modos: llega primero al límite de bajas en Duelo por equipos, o toma y defiende A, B y C en Puntos fuertes",

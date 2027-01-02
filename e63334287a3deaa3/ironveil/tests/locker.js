@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII: Frontline and WWII Frontline: Warzone: the Locker's checks (js/looks.js, js/looks-mp.js, js/locker.js). Run from the repo root with the
+/* WWII: Frontline and WWII Frontline: Crossroads: the Locker's checks (js/looks.js, js/looks-mp.js, js/locker.js). Run from the repo root with the
    site served, as play.js:
 
      python3 -m http.server 8765 &

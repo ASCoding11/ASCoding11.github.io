@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone as a visitor gets it while online play is off (window.WZ_ONLINE false in ../index.html): a fresh browser, signed out, no flags set.
+/* WWII Frontline: Crossroads as a visitor gets it while online play is off (window.WZ_ONLINE false in ../index.html): a fresh browser, signed out, no flags set.
    Nothing asks for the database or the game server, no control is left over that does nothing, and whole matches run against the computer's soldiers: both modes,
    both maps, play again, change the match, leave. An invite link says friends come later. Computer size.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-solo.js      (SHOTS=<folder> also takes pictures) */
@@ -19,7 +19,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   /* a match to its end, with its clock cut short once it is under way; the picture is not drawn, which makes it quick */
   const toEnd = async (p) => { await p.evaluate(() => { MO.R.render = () => {}; __mo.step(200); for (let i = 0; i < 30; i++) __mo.step(60); }); const mid = await who(p); await p.evaluate(() => { MO.mp._.TV.time = 1; if (MO.TUNE.hold) MO.TUNE.hold.time = 1; }); let over = false;
     for (let i = 0; i < 40 && !over; i++) { over = await p.evaluate(() => { __mo.step(10); return MO.mp.state === 'over'; }); if (!over) await p.waitForTimeout(250); } return { mid, over }; };
-  console.log('WWII Frontline: Warzone, as a visitor gets it with online play off');
+  console.log('WWII Frontline: Crossroads, as a visitor gets it with online play off');
 
   const a = await open(PAGE); check(await a.evaluate(() => window.WZ_ONLINE === false && !window.IV_LOCKED), 'a signed-out visitor gets in, and online play is off');
   const notice = await a.evaluate(() => { const b = document.getElementById('b-accept'); return !!b && b.offsetWidth > 0; }); check(notice, 'the notice about what is in the game comes first'); if (notice) await a.click('#b-accept');

@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: your record, rank and the day's challenges (js/record.js), on a stand-in database (fakedb.js): one player against the
+/* WWII Frontline: Crossroads: your record, rank and the day's challenges (js/record.js), on a stand-in database (fakedb.js): one player against the
    computer's soldiers. SHOTS=<folder> also takes pictures at a computer's size and a phone's both ways, in English and Spanish.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-record.js */
 const { chromium } = require('playwright');
@@ -14,7 +14,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const txt = (p, id) => p.evaluate((id) => document.getElementById(id).innerText, id), rec = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('ironveil:mprecord') || 'null'));
   const over = async (p) => { await p.evaluate(() => { MO.mp._.TV.time = 0; }); await p.waitForFunction(() => MO.mp.state === 'over', null, { timeout: 30000 }); };
   const match = async (p) => { await p.evaluate(() => { MO.mp._.TV.time = 480; document.getElementById('mp-start').click(); }); await p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 60000 }); await p.evaluate(() => { MO.mp.bots.hold = true; MO.player.god = true; }); };
-  console.log('WWII Frontline: Warzone, the record');
+  console.log('WWII Frontline: Crossroads, the record');
   const a = await open('ua');
   check(/Recruit/i.test(await txt(a, 'mp-rc')) && /300 points to Private/.test(await txt(a, 'mp-rc')) && /Finish a match to start/.test(await txt(a, 'mp-rc')) && await rec(a) === null, 'a new player: Recruit, what the next rank takes, and nothing saved yet', await txt(a, 'mp-rc'));
   // --- the challenges: three a day, the same for everyone, changing, and every one comes up

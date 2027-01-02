@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: a rank's badge and title by a player's name (js/record.js, js/mp.js), two players and the computer's soldiers on a stand-in
+/* WWII Frontline: Crossroads: a rank's badge and title by a player's name (js/record.js, js/mp.js), two players and the computer's soldiers on a stand-in
    database (fakedb.js). SHOTS=<folder> also takes pictures.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-rank.js */
 const { chromium } = require('playwright');
@@ -15,7 +15,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
     await p.evaluate((n) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = '7301'; document.getElementById('mp-go').click(); }, name); if (refuse === 'all') return p; await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 90000 }); return p; };
   const until = async (p, f, ms) => { try { await p.waitForFunction(f, null, { timeout: ms || 30000 }); return true; } catch (e) { return false; } }, shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/rank-' + n + '.png', timeout: 90000 }); };
   const names = (p, q) => p.evaluate((q) => [...document.querySelectorAll(q + ' svg.rk')].map((e) => e.getAttribute('aria-label')), q);
-  console.log('WWII Frontline: Warzone, ranks beside names');
+  console.log('WWII Frontline: Crossroads, ranks beside names');
   const a = await open('ua', 'Alder', 3100, { width: 1366, height: 768 }), b = await open('ub', 'Birch', 41000, { width: 390, height: 844 }, 'es');
   check(await until(a, () => /Birch/.test(document.getElementById('mp-room').innerText)), 'both are in the room'); await sleep(800);
   { const l = (await names(a, '#mp-room')).sort(); check(l.join() === 'Colonel,Sergeant', 'the room shows both ranks', l); } { const l = (await names(b, '#mp-room')).sort(); check(l.join() === 'Coronel,Sargento', 'the other sees them too, in his own language', l); }

@@ -1,5 +1,5 @@
 // WWII: Frontline: the Locker's sold looks, drawn by ironveil/js/looks.js (the same names, order and rarity: its tests check).
-// Not on sale yet: no `live`. The Locker loads this file for its prices; WWII Frontline: Warzone's Locker shows these too, and a look bought in
+// Not on sale yet: no `live`. The Locker loads this file for its prices; WWII Frontline: Crossroads's Locker shows these too, and a look bought in
 // one of the two games is worn in both. Priced like Call of Duty; the price rows are in COD Points (Call of Duty).
 // The second row of each slot, from 20, was earned by playing until 24 December 2026; now every look comes only out of the drops.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({

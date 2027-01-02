@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: the computer's soldiers get away from a live grenade (js/bots.js duck). One page, on the clock of versus-odds.js: a real match
+/* WWII Frontline: Crossroads: the computer's soldiers get away from a live grenade (js/bots.js duck). One page, on the clock of versus-odds.js: a real match
    against bots, a real grenade in MO.actions.nades, and the bots' own update. You are safe and idle, and every bot but the one looked at is down.
    On the code from before it, the first two checks (both levels) and the one he hears must fail, and the rest pass. With the site served:
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-nades.js        (CHROME=/path/to/chrome) */
@@ -30,7 +30,7 @@ const still = async (cases) => { const L = []; for (const c of cases) { const b 
 
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  console.log('WWII Frontline: Warzone, getting away from a grenade');
+  console.log('WWII Frontline: Crossroads, getting away from a grenade');
   for (const [lv, name] of [[1, 'Regular'], [2, 'Hard'], [0, 'Easy']]) {
     const p = await open(browser, { size: 2, lv: lv }), r = await p.evaluate(set); if (r < 10) throw new Error('no open ground: ' + r);
     if (lv) {

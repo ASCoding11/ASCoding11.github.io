@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: how hard the computer's soldiers fight (js/bots.js TB.level), the four choices for it in the room, a player's first match, names
+/* WWII Frontline: Crossroads: how hard the computer's soldiers fight (js/bots.js TB.level), the four choices for it in the room, a player's first match, names
    that hold a phone number or an address, and the table's button by touch, on a stand-in database (fakedb.js). How the levels play out: versus-odds.js. SHOTS=<folder> also takes pictures.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-level.js */
 const { chromium } = require('playwright');
@@ -15,7 +15,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const until = async (p, f, ms) => { try { await p.waitForFunction(f, null, { timeout: ms || 30000 }); return true; } catch (e) { return false; } }, shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/lv-' + n + '.png', timeout: 90000 }); };
   const row = (p) => p.evaluate(() => [0, 1, 2, 3].map((i) => document.getElementById('mp-bt' + i)).filter((b) => b && !b.hidden).map((b) => (b.classList.contains('sel') ? '*' : '') + (b.disabled ? '-' : '') + b.textContent).join()), says = (p) => p.evaluate(() => (document.getElementById('mp-bt-l') || {}).textContent), hit = async (p, i) => { await p.evaluate((i) => { const b = document.getElementById('mp-bt' + i); if (b) b.click(); }, i); await sleep(400); };
   const whole = (p) => p.evaluate(() => { const c = document.querySelector('#mp-lobby .card').getBoundingClientRect(); return [0, 1, 2, 3].map((i) => document.getElementById('mp-bt' + i)).every((b) => { if (!b) return false; const r = b.getBoundingClientRect(); return r.width > 24 && r.left >= c.left && r.right <= c.right && r.top >= 0 && r.bottom <= innerHeight && b.scrollWidth <= b.clientWidth + 1; }); });
-  console.log('WWII Frontline: Warzone, how hard the computer fights, and the table by touch');
+  console.log('WWII Frontline: Crossroads, how hard the computer fights, and the table by touch');
   // --- names (js/mp.js private_): the player's own is refused with a reason, and one an old page sends is not shown
   const a = await open('ua', '555 123-4567', -1, { width: 844, height: 390 }, '', true, { stay: true }); await sleep(800); const say = (p) => p.evaluate(() => document.getElementById('mp-err').textContent);
   check(await a.evaluate(() => MO.mp.state === 'join') && /phone number.*nickname/.test(await say(a)), 'a phone number for a name is refused, and he is told why', await say(a)); await shot(a, 'name');

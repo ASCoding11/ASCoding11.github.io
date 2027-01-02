@@ -771,9 +771,9 @@
     "Online 1v1: make a room and send a friend the link or the code": "En línea 1 contra 1: crea una sala y mándale a un amigo el enlace o el código",
     "Two players share one keyboard (WASD against the arrows) or use two controllers, or play one-on-one online from two devices. On a phone you play the bot or online with left and right, Jump and Hit buttons, best held sideways. Your record and settings save in this browser.": "Dos jugadores comparten un teclado (WASD contra las flechas) o usan dos mandos, o juegan uno contra uno en línea desde dos dispositivos. En el celular juegas contra el bot o en línea con botones de izquierda, derecha, Saltar y Golpe, mejor con el celular de costado. Tu historial y tus ajustes se guardan en este navegador.",
     "Quick games with a joystick feel: snakes, sword duels, a rhythm runner, co-op tower defense, a garden to sweep, a flood to clear, one-on-one basketball, a tank duel, a push-out wrestling duel, air hockey, beach volleyball, a platform fighter and a Backrooms escape.": "Juegos rápidos con sensación de joystick: serpientes, duelos de espadas, un corredor al ritmo de la música, defensa de torres en equipo, un jardín que barrer, una inundación que despejar, básquet uno contra uno, un duelo de tanques, un duelo de lucha para sacar al otro del círculo, hockey de aire, vóley de playa, un juego de peleas en plataformas y un escape de los Backrooms.",
-    // WWII Frontline: Warzone
-    "Open WWII Frontline: Warzone": "Abrir WWII Frontline: Warzone",
-    "More about WWII Frontline: Warzone": "Más sobre WWII Frontline: Warzone",
+    // WWII Frontline: Crossroads
+    "Open WWII Frontline: Crossroads": "Abrir WWII Frontline: Crossroads",
+    "More about WWII Frontline: Crossroads": "Más sobre WWII Frontline: Crossroads",
     "Team shooter": "Juego de disparos por equipos",
     "1v1 to 4v4": "De 1 contra 1 a 4 contra 4",
     "Two maps": "Dos mapas",
@@ -785,7 +785,7 @@
     "Two maps: a village crossroads by day and a hamlet by night": "Dos mapas: el cruce de un pueblo de día y un caserío de noche",
     "Computer teammates and opponents on Easy, Regular or Hard": "Compañeros y rivales de la computadora en Fácil, Normal o Difícil",
     "A Thompson, an M1 or a scoped rifle, and grenades": "Una Thompson, un M1 o un rifle con mira, y granadas",
-    "WWII Frontline: Warzone in play: soldiers of both sides fight across a village crossroads in daylight, with the score of a team match at the top": "WWII Frontline: Warzone en juego: soldados de los dos bandos pelean en el cruce de un pueblo a plena luz, con el marcador del partido arriba",
+    "WWII Frontline: Crossroads in play: soldiers of both sides fight across a village crossroads in daylight, with the score of a team match at the top": "WWII Frontline: Crossroads en juego: soldados de los dos bandos pelean en el cruce de un pueblo a plena luz, con el marcador del partido arriba",
     "Team matches against computer soldiers: a crossroads by day, a hamlet by night, 1v1 up to 4v4.": "Partidos por equipos contra soldados de la computadora: un cruce de día, un caserío de noche, de 1 contra 1 a 4 contra 4.",
     // Backrooms Escape
     "Find five tapes and the exit. Don't let it see you.": "Encuentra cinco cintas y la salida. Que no te vea.",

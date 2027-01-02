@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: after a one-sided match. Three browsers in one room on a stand-in database (fakedb.js): the host is offered
+/* WWII Frontline: Crossroads: after a one-sided match. Three browsers in one room on a stand-in database (fakedb.js): the host is offered
    even sides and must press for it, Start moves the right player and tells him, a close match offers nothing; the losing side gets one
    tip, only for what happened to that player, and the winning side none.
      BASE=http://localhost:8000 node e63334287a3deaa3/ironveil/tests/versus-even.js */
@@ -22,7 +22,7 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   const enter = async (p, code) => { await p.evaluate(([n, code]) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = code; document.getElementById('mp-go').click(); }, [names[p.uid], code]); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 20000 }); };
   const go = (p, id) => p.evaluate((id) => document.getElementById(id).click(), id), inPlay = (p) => p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 30000 });
   const until = (p, fn, ms, arg) => p.waitForFunction(fn, arg, { timeout: ms || 15000, polling: 100 }).then(() => true, () => false), sc = (p) => p.evaluate(() => MO.mp._.sc().join('-')), room = () => DB.tree.rooms['mo-7001'];
-  console.log('WWII Frontline: Warzone, evening the sides, and the tip');
+  console.log('WWII Frontline: Crossroads, evening the sides, and the tip');
 
   const vis = (p, id) => p.evaluate((id) => { const e = document.getElementById(id); return !!e && e.offsetParent !== null; }, id), text = (p, id) => p.evaluate((id) => document.getElementById(id).textContent, id);
   const finish = async (s) => { for (const p of pages) await p.evaluate((s) => { const c = MO.mp._.sc(); c[0] = s[0]; c[1] = s[1]; }, s); for (const p of pages) await until(p, () => MO.mp.state === 'over', 20000); await sleep(500); };

@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: the crossroads. Three browsers in one room on a stand-in database (fakedb.js): the host changes the map, every page
+/* WWII Frontline: Crossroads: the crossroads. Three browsers in one room on a stand-in database (fakedb.js): the host changes the map, every page
    opens again on it and comes back to the same room and side with the same host; somebody with an old link lands on the right map; a match
    starts there, with places to come in at, nobody of the campaign's in it, and it can be changed back.
      (OLD_BASE: a server with the site as it was before the second map, for the check on old pages.)
@@ -24,7 +24,7 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   const enter = async (p, code) => { await p.evaluate(([n, code]) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = code; document.getElementById('mp-go').click(); }, [names[p.uid], code]); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 20000 }); };
   const go = (p, id) => p.evaluate((id) => document.getElementById(id).click(), id), inPlay = (p) => p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 30000 });
   const until = (p, fn, ms, arg) => p.waitForFunction(fn, arg, { timeout: ms || 15000, polling: 100 }).then(() => true, () => false), sc = (p) => p.evaluate(() => MO.mp._.sc().join('-')), room = () => DB.tree.rooms['mo-7001'];
-  console.log('WWII Frontline: Warzone, the second map');
+  console.log('WWII Frontline: Crossroads, the second map');
 
   const back = (p, map) => p.waitForFunction((m) => window.__ready && window.MO && MO.mp && MO.mp.state === 'lobby' && MO.mp._.map === m, map, { timeout: 200000, polling: 300 }).then(() => true, () => false);
   const seen = (p) => p.evaluate(() => [MO.mp.net.hostId(), MO.mp.me.tm, [...MO.mp._.others.keys()].sort().join('+'), MO.mp.me.name]);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII Frontline: Warzone: every click of the mouse fires its round there too, and no gun fires any faster for it. Run with the site served:
+/* WWII Frontline: Crossroads: every click of the mouse fires its round there too, and no gun fires any faster for it. Run with the site served:
 
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-clicks.js
 

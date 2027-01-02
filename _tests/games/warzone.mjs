@@ -1,4 +1,4 @@
-// WWII Frontline: Warzone: the page is ironveil's, opened as this game. Online play is switched off for everyone (WZ_ONLINE in ironveil/index.html),
+// WWII Frontline: Crossroads: the page is ironveil's, opened as this game. Online play is switched off for everyone (WZ_ONLINE in ironveil/index.html),
 // so this plays it as a visitor does, against the computer's soldiers; friends() switches it on for the two parts that are about playing online
 const JS = '../ironveil/js/';
 const room = async (t, code) => { if (await t.seen('#b-accept')) await t.press('#b-accept'); await t.page.fill('#mp-name', t.uid.slice(0, 8)); if (await t.seen('#mp-code')) await t.page.fill('#mp-code', code); await t.press('#mp-go'); await t.needs(() => MO.mp.state === 'lobby', 12000, 'could not get into a room'); };

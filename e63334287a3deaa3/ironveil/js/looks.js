@@ -1,4 +1,4 @@
-/* WWII: Frontline and WWII Frontline: Warzone: THE LOOKS. Everything a player can wear in the Locker (locker.js), listed
+/* WWII: Frontline and WWII Frontline: Crossroads: THE LOOKS. Everything a player can wear in the Locker (locker.js), listed
    and drawn here: weapon camos, charms, sleeves and tracers (seen in your own hands, in both games) and, in Warzone,
    outfits, calling cards and emblems (seen by everyone in the room).
 

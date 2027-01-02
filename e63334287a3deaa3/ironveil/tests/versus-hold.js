@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: Strongpoints (js/hold.js), on a stand-in database (fakedb.js): the host picks it and the room follows, a page from before it
+/* WWII Frontline: Crossroads: Strongpoints (js/hold.js), on a stand-in database (fakedb.js): the host picks it and the room follows, a page from before it
    is told to reload, the places are taken, shut and lost as they should be and look the same on every page, the points and the end, a judge who
    leaves, and that Team Deathmatch afterwards is what it was. SHOTS=<folder> also takes pictures.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-hold.js */
@@ -17,7 +17,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const until = (p, fn, ms, arg) => p.waitForFunction(fn, arg, { timeout: ms || 30000, polling: 100 }).then(() => true, () => false), text = (p, id) => p.evaluate((id) => document.getElementById(id).textContent, id);
   const pts = (p) => p.evaluate(() => MO.mp.hold.pts.map((q) => q.o).join()), sc = (p) => p.evaluate(() => MO.mp._.sc().join('-')), SHOT = (p, n) => (process.env.SHOTS ? p.screenshot({ path: process.env.SHOTS + '/hold-' + n + '.png', timeout: 90000 }) : 0);
   const stand = (p, i, dx) => p.evaluate(([i, dx]) => { const P = MO.player, q = i < 0 ? { x: 0, z: 70 } : MO.mp.hold.pts[i]; P.pos.x = q.x + (dx || 0); P.pos.z = q.z; P.vel.set(0, 0, 0); }, [i, dx]);
-  console.log('WWII Frontline: Warzone, Strongpoints');
+  console.log('WWII Frontline: Crossroads, Strongpoints');
   const a = await open('ua'), b = await open('ub'); await enter(a, 'Alder', '7101'); await enter(b, 'Birch', '7101');
   check(await a.evaluate(() => !document.getElementById('mp-mode').hidden) && await b.evaluate(() => document.getElementById('mp-mode').hidden) && await text(b, 'mp-mode-l') === 'Team Deathmatch', 'a room starts with Team Deathmatch, and the host alone can change the kind of match');
   await go(a, 'mp-mode'); check(await until(b, () => /^Strongpoints/.test(document.getElementById('mp-mode-l').textContent) && /First to 180/.test(document.getElementById('mp-size-l').textContent)), 'the room follows', [await text(b, 'mp-mode-l'), await text(b, 'mp-size-l')]);

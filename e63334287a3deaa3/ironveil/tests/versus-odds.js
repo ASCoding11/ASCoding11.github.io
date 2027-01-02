@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: HOW MUCH THE PLAYER MATTERS against the computer's soldiers (js/bots.js TB.level, TB.mates). Whole matches, played by a
+/* WWII Frontline: Crossroads: HOW MUCH THE PLAYER MATTERS against the computer's soldiers (js/bots.js TB.level, TB.mates). Whole matches, played by a
    CLUMSY PLAYER or by one who does nothing, on a clock of the test's own: the page's time, timers and frames are stepped 33 ms at a time as fast as
    the machine goes, so the numbers are in game time and do not depend on how fast it is. Nothing is drawn. The room is kept inside the page.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-odds.js              the check: a few matches of each kind, loose limits (about 6 minutes)
@@ -90,7 +90,7 @@ if (require.main === module) (async () => {
     const work = async () => { while (L.length) { const o = L.shift(); say(o, await run(browser, o, +opt('n', 20))); } }; await Promise.all(Array.from({ length: +opt('pages', 3) }, work)); await browser.close(); return; }
   /* THE CHECK: a few matches of each kind, with limits loose enough not to fail by chance (what 20 a kind gave is in the README). On the main of
      23 December 2026 the first three fail: doing nothing won 100% on Easy and lost only 23 to 29 on Regular, and the player had 11% of his side's kills. */
-  console.log('WWII Frontline: Warzone, how much the player matters'); let failed = 0; const check = (ok, what, more) => { console.log((ok ? '  ok   ' : '  FAIL ') + what + (ok || !more ? '' : '  ' + JSON.stringify(more))); if (!ok) failed++; };
+  console.log('WWII Frontline: Crossroads, how much the player matters'); let failed = 0; const check = (ok, what, more) => { console.log((ok ? '  ok   ' : '  FAIL ') + what + (ok || !more ? '' : '  ' + JSON.stringify(more))); if (!ok) failed++; };
   const KINDS = [[{ size: 4, who: 'idle', lv: 0 }, 4], [{ size: 4, who: 'idle', lv: 1 }, 4], [{ size: 4, who: 'clumsy', lv: 0 }, 6], [{ size: 4, who: 'clumsy', lv: 2 }, 16], [{ size: 1, who: 'clumsy', lv: 1 }, 6], [{ size: 1, who: 'clumsy', lv: 0 }, 10], [{ size: 1, who: 'clumsy', lv: 2 }, 10],
     [{ size: 4, who: 'clumsy', lv: 0, mode: 'hold', map: 'hamlet' }, 8], [{ size: 4, who: 'clumsy', lv: 2, mode: 'hold', map: 'hamlet' }, 8], [{ size: 2, who: 'clumsy', lv: 1 }, 14], [{ size: 3, who: 'clumsy', lv: 1 }, 10], [{ size: 1, who: 'clumsy', lv: 0, mode: 'hold' }, 12]], R = []; const L = KINDS.map((k, i) => [i, ...k]);
   await Promise.all([0, 1, 2].map(async () => { while (L.length) { const [i, o, n] = L.shift(); R[i] = await run(browser, o, n); say(o, R[i]); } }));

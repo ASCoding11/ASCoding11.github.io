@@ -65,7 +65,7 @@
     'ironwing': ['Ironwing'],                               // WWII: Ironwing
     'motherlode': ['Motherlode'],                           // Idle Mine Tycoon
     'slickwater': ['Slickwater'],                           // Grand Burglary
-    'warzone': ['WWII: Frontline Versus', 'Warzone']        // WWII Frontline: Warzone
+    'warzone': ['WWII: Frontline Versus', 'Warzone', 'WWII Frontline: Warzone']        // WWII Frontline: Crossroads
   };
   // Words players search for that a game's card doesn't say, by folder like OLD_NAMES. Plain words in lower case, no other
   // games' names (those go in LIKE), and what the game is first: the first words count a little more. When you add a game,

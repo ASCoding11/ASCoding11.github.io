@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII Frontline: Warzone: the letters over the three places in Strongpoints are never printed over each other, at a computer's size, on both maps; and the red
+/* WWII Frontline: Crossroads: the letters over the three places in Strongpoints are never printed over each other, at a computer's size, on both maps; and the red
    arcs that say where a hit came from don't play again when you come back.
    Run with the site served:
 
@@ -11,7 +11,7 @@ const BASE = process.env.BASE || 'http://localhost:8765', DB = require('./fakedb
 let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), errs = [];
-  console.log('WWII Frontline: Warzone, the letters over the places');
+  console.log('WWII Frontline: Crossroads, the letters over the places');
   for (const map of ['hamlet', 'crossroads']) { const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } })).newPage(); p.on('pageerror', (e) => errs.push(String(e.message || e).slice(0, 200))); await DB.attach(p);
     await p.addInitScript(require('./online.js')); await p.addInitScript(([db]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: { hold: 1 }, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: 'ua' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
