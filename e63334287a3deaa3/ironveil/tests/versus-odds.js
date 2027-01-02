@@ -1,7 +1,7 @@
 /* WWII Frontline: Crossroads: HOW MUCH THE PLAYER MATTERS against the computer's soldiers (js/bots.js TB.level, TB.mates). Whole matches, played by a
    CLUMSY PLAYER or by one who does nothing, on a clock of the test's own: the page's time, timers and frames are stepped 33 ms at a time as fast as
    the machine goes, so the numbers are in game time and do not depend on how fast it is. Nothing is drawn. The room is kept inside the page.
-     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-odds.js              the check: a few matches of each kind, loose limits (about 6 minutes)
+     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-odds.js              the check: a few matches of each kind, loose limits (about 9 minutes)
      ... versus-odds.js --measure --n 20 --lv 0,1,2 --who clumsy,idle --size 4 [--mode hold] [--map hamlet]      the numbers, no limits
      with --measure: --seed N the same dice to begin with (whole matches still drift apart, so compare many of them, not one with one); --nades the player throws his grenades at men 10 to 22 m off, and the throws, kills a throw and
      seconds the other side spend running near one are told; --who none bots against bots, you nowhere in it (for --lv, --size: the sides are even)
@@ -91,11 +91,14 @@ if (require.main === module) (async () => {
   /* THE CHECK: a few matches of each kind, with limits loose enough not to fail by chance (what 20 a kind gave is in the README). On the main of
      23 December 2026 the first three fail: doing nothing won 100% on Easy and lost only 23 to 29 on Regular, and the player had 11% of his side's kills. */
   console.log('WWII Frontline: Crossroads, how much the player matters'); let failed = 0; const check = (ok, what, more) => { console.log((ok ? '  ok   ' : '  FAIL ') + what + (ok || !more ? '' : '  ' + JSON.stringify(more))); if (!ok) failed++; };
-  const KINDS = [[{ size: 4, who: 'idle', lv: 0 }, 4], [{ size: 4, who: 'idle', lv: 1 }, 4], [{ size: 4, who: 'clumsy', lv: 0 }, 6], [{ size: 4, who: 'clumsy', lv: 2 }, 16], [{ size: 1, who: 'clumsy', lv: 1 }, 6], [{ size: 1, who: 'clumsy', lv: 0 }, 10], [{ size: 1, who: 'clumsy', lv: 2 }, 10],
+  const KINDS = [[{ size: 4, who: 'idle', lv: 0 }, 4], [{ size: 4, who: 'idle', lv: 1 }, 4], [{ size: 4, who: 'clumsy', lv: 0 }, 12], [{ size: 4, who: 'clumsy', lv: 2 }, 16], [{ size: 1, who: 'clumsy', lv: 1 }, 6], [{ size: 1, who: 'clumsy', lv: 0 }, 10], [{ size: 1, who: 'clumsy', lv: 2 }, 10],
     [{ size: 4, who: 'clumsy', lv: 0, mode: 'hold', map: 'hamlet' }, 8], [{ size: 4, who: 'clumsy', lv: 2, mode: 'hold', map: 'hamlet' }, 8], [{ size: 2, who: 'clumsy', lv: 1 }, 14], [{ size: 3, who: 'clumsy', lv: 1 }, 10], [{ size: 1, who: 'clumsy', lv: 0, mode: 'hold' }, 12]], R = []; const L = KINDS.map((k, i) => [i, ...k]);
   await Promise.all([0, 1, 2].map(async () => { while (L.length) { const [i, o, n] = L.shift(); R[i] = await run(browser, o, n); say(o, R[i]); } }));
   check(R[0].win === 0 && R[0].a < R[0].b * 0.8, 'doing nothing loses clearly on Easy: ' + R[0].all); check(R[1].win === 0 && R[1].a < R[1].b * 0.7, 'and on Regular: ' + R[1].all);
-  check(R[2].share >= 0.28 && R[3].share >= 0.28, 'a clumsy beginner has about a third or more of his side\'s kills (' + [R[2], R[3]].map((q) => Math.round(q.share * 100) + '%').join(', ') + ')');
+  /* His share is 30 to 33% on Easy (2 January 2027: 30 matches on each of four versions since 24 December), close to the limit, and a dozen matches swing by
+     3 points either way. So a short run under the limit is no answer yet: 28 more are played and ALL of them are counted. The limit stays where it was */
+  const own = []; for (const i of [2, 3]) { let k = R[i].k * R[i].n, a = R[i].a * R[i].n, n = R[i].n; if (k / a < 0.28) { const o = KINDS[i][0], m = await run(browser, o, 28); say(o, m); k += m.k * m.n; a += m.a * m.n; n += m.n; } own.push({ share: k / a, n: n }); }
+  check(own.every((q) => q.share >= 0.28), 'a clumsy beginner has about a third or more of his side\'s kills (' + own.map((q) => Math.round(q.share * 100) + '% of ' + q.n + ' matches').join(', ') + ')');
   check(R[2].win >= 0.33 && R[3].win <= 0.67 && R[2].a / R[2].b > R[3].a / R[3].b, 'he does better on Easy than on Hard: ' + R[2].all + ' / ' + R[3].all); check(R[3].a > R[3].b * 0.45, 'and Hard is no rout'); check(R[4].a > R[4].b * 0.5, 'one against one on Regular he is in the match: ' + R[4].all);
   /* the order of the levels where aim alone did not make one (23 December 2026, 20 a kind on main: one against one Easy 45%, Regular 50%, Hard 25%;
      Strongpoints Easy 67%, Regular 50%, Hard 67%), by the points and not by who won, which swings less from one short run to the next.
