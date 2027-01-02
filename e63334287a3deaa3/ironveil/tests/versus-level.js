@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: how hard the computer's soldiers fight (js/bots.js TB.level), the four choices for it in the room, a player's first match, names
+/* WWII Frontline: Crossroads: how hard the computer's soldiers fight (js/bots.js TB.level), the four choices for it in the room, a player's first match, names
    that hold a phone number or an address, and the table's button by touch, on a stand-in database (fakedb.js). How the levels play out: versus-odds.js. SHOTS=<folder> also takes pictures.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-level.js */
 const { chromium } = require('playwright');
@@ -6,8 +6,8 @@ const URL = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/w
 let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] }), errs = [];
-  const open = async (uid, name, points, size, lang, touch, o) => { o = o || {}; const p = await (await browser.newContext({ viewport: size, hasTouch: !!touch, isMobile: !!touch })).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
-    await p.addInitScript(([uid, db, points, lang]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:mprecord') && points >= 0) localStorage.setItem('ironveil:mprecord', JSON.stringify({ v: 1, m: 3, p: points }));
+  const open = async (uid, name, points, size, lang, touch, o) => { o = o || {}; const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: size, hasTouch: !!touch, isMobile: !!touch })).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
+    await p.addInitScript(require('./online.js')); await p.addInitScript(([uid, db, points, lang]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:mprecord') && points >= 0) localStorage.setItem('ironveil:mprecord', JSON.stringify({ v: 1, m: 3, p: points }));
       localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} }));
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, points, lang]);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
@@ -15,7 +15,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const until = async (p, f, ms) => { try { await p.waitForFunction(f, null, { timeout: ms || 30000 }); return true; } catch (e) { return false; } }, shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/lv-' + n + '.png', timeout: 90000 }); };
   const row = (p) => p.evaluate(() => [0, 1, 2, 3].map((i) => document.getElementById('mp-bt' + i)).filter((b) => b && !b.hidden).map((b) => (b.classList.contains('sel') ? '*' : '') + (b.disabled ? '-' : '') + b.textContent).join()), says = (p) => p.evaluate(() => (document.getElementById('mp-bt-l') || {}).textContent), hit = async (p, i) => { await p.evaluate((i) => { const b = document.getElementById('mp-bt' + i); if (b) b.click(); }, i); await sleep(400); };
   const whole = (p) => p.evaluate(() => { const c = document.querySelector('#mp-lobby .card').getBoundingClientRect(); return [0, 1, 2, 3].map((i) => document.getElementById('mp-bt' + i)).every((b) => { if (!b) return false; const r = b.getBoundingClientRect(); return r.width > 24 && r.left >= c.left && r.right <= c.right && r.top >= 0 && r.bottom <= innerHeight && b.scrollWidth <= b.clientWidth + 1; }); });
-  console.log('WWII Frontline: Warzone, how hard the computer fights, and the table by touch');
+  console.log('WWII Frontline: Crossroads, how hard the computer fights, and the table by touch');
   // --- names (js/mp.js private_): the player's own is refused with a reason, and one an old page sends is not shown
   const a = await open('ua', '555 123-4567', -1, { width: 844, height: 390 }, '', true, { stay: true }); await sleep(800); const say = (p) => p.evaluate(() => document.getElementById('mp-err').textContent);
   check(await a.evaluate(() => MO.mp.state === 'join') && /phone number.*nickname/.test(await say(a)), 'a phone number for a name is refused, and he is told why', await say(a)); await shot(a, 'name');

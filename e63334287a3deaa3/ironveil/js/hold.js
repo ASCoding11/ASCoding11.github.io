@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: STRONGPOINTS, the second kind of match (js/mp.js and js/bots.js load before this; Warzone only).
+/* WWII Frontline: Crossroads: STRONGPOINTS, the second kind of match (js/mp.js and js/bots.js load before this; Warzone only).
 
    Three places on the map, A, B and C. A side takes one by standing in its ring with nobody of the other side there, and every few seconds each
    place it holds is worth a point. First to TH.goal, or the most when time is up. Kills count in the table and not in the score. You come back at your own

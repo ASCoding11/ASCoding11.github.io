@@ -1223,6 +1223,28 @@
   ]
  },
  {
+  "slug": "wwii-frontline-crossroads",
+  "folder": "warzone",
+  "name": "WWII Frontline: Crossroads",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free WW2 team shooter",
+  "tag": "Second World War team matches against computer soldiers, from 1v1 to 4v4.",
+  "about": "WWII Frontline: Crossroads is a first-person team shooter set in 1944, made from the same soldiers and guns as WWII: Frontline. You join one of two sides and computer soldiers fill the rest, from 1v1 up to 4v4. In Team Deathmatch the first side to the kill limit wins. In Strongpoints you take three points, A, B and C, and score for as long as you hold them. There are two maps: a village crossroads by day and a hamlet by night. Nobody else needs to be there, so a match is ready whenever you are.",
+  "how": [
+   "Choose a map, a mode and how many soldiers a side, then start the match.",
+   "Move from wall to wall: the computer soldiers see you quicker in the open.",
+   "In Strongpoints, stand inside a point to take it, then defend it while you hunt for the next.",
+   "Win by reaching the limit first, or by being ahead when time runs out."
+  ],
+  "controls": "Mouse to look, left click to fire, right click to aim, W A S D to move, C to crouch, R to reload, F for the rifle butt, G for a grenade. On-screen touch controls appear on phones.",
+  "tips": [
+   "Use the Thompson indoors and the rifle down the long streets.",
+   "Reload behind cover, never in the middle of the road.",
+   "New to it? Start on Easy with 2v2, then move up to Regular."
+  ]
+ },
+ {
   "slug": "wwii-ironwing",
   "folder": "ironwing",
   "name": "WWII: Ironwing",

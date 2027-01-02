@@ -25,7 +25,8 @@ const cards = [...new Set([...read(BR + '/index.html').matchAll(/href="(?:\/e633
 const pages = cards.map(d => [d, BR + '/' + d]).concat([['boxed', ROOT + '/boxed'], ['hype-cycle-exchange', ROOT + '/hype-cycle-exchange']]);
 const TAG = {};
 for (const [d, dir] of pages) {
-  const m = /<script src="[^"]*gameshop\.js"[^\n]*/.exec(read(dir + '/index.html')) || /shop = ' data-game="[^\n]*/.exec(read(dir + '/index.html'));
+  const page = read((d === 'warzone' ? BR + '/ironveil' : dir) + '/index.html');      // (Warzone's page opens the campaign's, which writes the tag for both)
+  const m = /<script src="[^"]*gameshop\.js"[^\n]*/.exec(page) || /shop = ' data-game="[^\n]*/.exec(page);
   if (!m) { say(false, d + ' has the shop in it', 'no gameshop.js tag in its index.html'); continue; }
   TAG[d] = m[0];
 }

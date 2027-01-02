@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: HOW MUCH THE PLAYER MATTERS against the computer's soldiers (js/bots.js TB.level, TB.mates). Whole matches, played by a
+/* WWII Frontline: Crossroads: HOW MUCH THE PLAYER MATTERS against the computer's soldiers (js/bots.js TB.level, TB.mates). Whole matches, played by a
    CLUMSY PLAYER or by one who does nothing, on a clock of the test's own: the page's time, timers and frames are stepped 33 ms at a time as fast as
    the machine goes, so the numbers are in game time and do not depend on how fast it is. Nothing is drawn. The room is kept inside the page.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-odds.js              the check: a few matches of each kind, loose limits (about 6 minutes)
@@ -66,7 +66,8 @@ async function match([idle, back, seed]) {
   const sc = MO.mp._.sc(), me = MO.mp.me; return { a: sc[me.tm], b: sc[1 - me.tm], k: me.k, d: me.d, bk: me.bk, falls: falls, pile: pile, s: Math.round((V.t - t0) / 1000), longest: Math.round(longest), empty: H && H.on() ? empty.map(Math.round) : null, walk: walk.reduce((a, q) => a + q, 0) / Math.max(1, walk.length), thrown: G ? G.thrown : 0, boomed: G ? G.kills : 0, ran: G ? G.run : 0 };
 }
 const open = async (browser, o) => {
-  const p = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e.stack || e).slice(0, 300)));
+  const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 240, height: 150 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e.stack || e).slice(0, 300)));
+  await p.addInitScript(require('./online.js'));
   await p.addInitScript(clock); if (o.seed != null) await p.addInitScript(() => { let a = 1; const first = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; Math.random = () => (window.__rng || first)(); window.__V.fixed = true; });      // (before the page's scripts: some keep Math.random for themselves)
   await p.addInitScript(([db, o]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '1'); localStorage.setItem('ironveil:mpbotlv', String(o.lv)); localStorage.setItem('ironveil:mpsize', String(o.size)); localStorage.setItem('ironveil:mpmode', o.mode || 'tdm'); localStorage.setItem('ironveil:mprecord', '{"v":1,"m":9,"p":900}');
     localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: { hold: 1 }, seen: {} }));
@@ -89,7 +90,7 @@ if (require.main === module) (async () => {
     const work = async () => { while (L.length) { const o = L.shift(); say(o, await run(browser, o, +opt('n', 20))); } }; await Promise.all(Array.from({ length: +opt('pages', 3) }, work)); await browser.close(); return; }
   /* THE CHECK: a few matches of each kind, with limits loose enough not to fail by chance (what 20 a kind gave is in the README). On the main of
      23 December 2026 the first three fail: doing nothing won 100% on Easy and lost only 23 to 29 on Regular, and the player had 11% of his side's kills. */
-  console.log('WWII Frontline: Warzone, how much the player matters'); let failed = 0; const check = (ok, what, more) => { console.log((ok ? '  ok   ' : '  FAIL ') + what + (ok || !more ? '' : '  ' + JSON.stringify(more))); if (!ok) failed++; };
+  console.log('WWII Frontline: Crossroads, how much the player matters'); let failed = 0; const check = (ok, what, more) => { console.log((ok ? '  ok   ' : '  FAIL ') + what + (ok || !more ? '' : '  ' + JSON.stringify(more))); if (!ok) failed++; };
   const KINDS = [[{ size: 4, who: 'idle', lv: 0 }, 4], [{ size: 4, who: 'idle', lv: 1 }, 4], [{ size: 4, who: 'clumsy', lv: 0 }, 6], [{ size: 4, who: 'clumsy', lv: 2 }, 16], [{ size: 1, who: 'clumsy', lv: 1 }, 6], [{ size: 1, who: 'clumsy', lv: 0 }, 10], [{ size: 1, who: 'clumsy', lv: 2 }, 10],
     [{ size: 4, who: 'clumsy', lv: 0, mode: 'hold', map: 'hamlet' }, 8], [{ size: 4, who: 'clumsy', lv: 2, mode: 'hold', map: 'hamlet' }, 8], [{ size: 2, who: 'clumsy', lv: 1 }, 14], [{ size: 3, who: 'clumsy', lv: 1 }, 10], [{ size: 1, who: 'clumsy', lv: 0, mode: 'hold' }, 12]], R = []; const L = KINDS.map((k, i) => [i, ...k]);
   await Promise.all([0, 1, 2].map(async () => { while (L.length) { const [i, o, n] = L.shift(); R[i] = await run(browser, o, n); say(o, R[i]); } }));

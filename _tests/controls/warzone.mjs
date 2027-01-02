@@ -14,7 +14,7 @@ export default {
   begin: async (t, how) => {
     const go = async sel => (how === 'pad' ? padTo(t, sel) : t.press(sel));
     if (await t.seen('#b-accept')) await go('#b-accept');
-    if (!(await t.eval(lobby))) { await t.page.fill('#mp-name', 'Tester'); await t.page.fill('#mp-code', 'stick' + ++rooms); await go('#mp-go'); await t.needs(lobby, 12000, 'could not get into a room'); }
+    if (!(await t.eval(lobby))) { await t.page.fill('#mp-name', 'Tester'); if (await t.seen('#mp-code')) await t.page.fill('#mp-code', 'stick' + ++rooms); await go('#mp-go'); await t.needs(lobby, 12000, 'could not get into a room'); }
     await go('#mp-sz1'); await go('#mp-bt1'); await go('#mp-start');
     await t.needs(playing, 8000, 'the match does not start');
     await t.eval(() => { MO.mp.bots.hold = true; MO.player.god = true; window.__home = window.__home || [MO.player.pos.x, MO.player.pos.z, MO.player.yaw]; }); await t.run(900);

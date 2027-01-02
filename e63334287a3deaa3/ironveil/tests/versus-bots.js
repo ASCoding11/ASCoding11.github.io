@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII Frontline: Warzone: the computer soldiers that fill the sides (js/bots.js). Run from the repo root with the site served:
+/* WWII Frontline: Crossroads: the computer soldiers that fill the sides (js/bots.js). Run from the repo root with the site served:
 
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-bots.js
 
@@ -14,8 +14,8 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const seat = async (uid, name, hash) => {
-    const p = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e.message || e))); await DB.attach(p);
-    await p.addInitScript(([uid, db]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
+    const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 240, height: 150 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(String(e.message || e))); await DB.attach(p);
+    await p.addInitScript(require('./online.js')); await p.addInitScript(([uid, db]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
       window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script]);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
@@ -27,7 +27,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   /* stop their thinking: each stands where he is, sees nobody, and one who is down stays down */
   const still = (p) => p.evaluate(() => { MO.mp.bots.hold = true; for (const b of MO.mp.bots.list) { b.lookT = b.wait = b.pathT = b.backT = 1e9; b.foe = ''; b.path = [{ x: b.x, z: b.z }]; b.safeT = 0; } });
 
-  console.log('WWII Frontline: Warzone, the computer soldiers');
+  console.log('WWII Frontline: Crossroads, the computer soldiers');
   const a = await seat('ua', 'Alder'); await into(a); await sleep(500);
   check(await a.evaluate(() => [0, 1, 2, 3].map((i) => document.getElementById('mp-bt' + i)).filter((b) => !b.hidden && b.classList.contains('sel')).map((b) => b.textContent).join()) === 'Easy' && await a.evaluate(() => [...document.querySelectorAll('.mp-r.open')].filter((e) => e.textContent === 'Bot').length === 7), 'a new room of four against four: seven places read Bot');
   check(await a.evaluate(() => [0, 1].map((t) => [...document.querySelectorAll('#mp-t' + t + ' .mp-r.open')].map((e) => e.dataset.n || '').join('')).join() === '× 3,× 4'), 'and a small screen, which has room for one row of them a side, says how many');

@@ -1,4 +1,4 @@
-/* WWII: Frontline and WWII Frontline: Warzone: THE LOCKER. The screen where looks are tried on, worn and, once the shop is open, bought. What
+/* WWII: Frontline and WWII Frontline: Crossroads: THE LOCKER. The screen where looks are tried on, worn and, once the shop is open, bought. What
    there is to wear and how it is drawn: looks.js (and looks-mp.js in Warzone). Both load only for a player who may see
    the Locker (the end of index.html: IV_LOCKER); nobody else gets a button, a file or a storage key.
 

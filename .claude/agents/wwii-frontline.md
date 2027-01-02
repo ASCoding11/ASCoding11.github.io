@@ -8,7 +8,7 @@ You are the specialist for **WWII: Frontline** (formerly Midnight Ops), a game o
 
 ## Status
 
-- **Open to everyone since January 2027** (`window.IV_PREVIEW = false` in `index.html`): a card at the end of Shooters, a phone row, typed addresses, a Games page and search engine lines. Warzone, which runs on the same page, is still a preview behind `window.WZ_PREVIEW`, and the Locker shows to captains only: a change to the campaign must not open either.
+- **Open to everyone since January 2027** (`window.IV_PREVIEW = false` in `index.html`): a card at the end of Shooters, a phone row, typed addresses, a Games page and search engine lines. Warzone, which runs on the same page, is open too, with its online play off (`window.WZ_ONLINE`), and the Locker shows to captains only: a change to the campaign must not switch on either.
 
 ## What it is
 
