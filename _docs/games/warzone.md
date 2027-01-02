@@ -144,6 +144,13 @@ the line the leaves were waiting for, that test wasn't run, and the crowns were 
 The leaves now wait for `/* painted */`, a marker `tex.js` leaves right after the painted colour, and a line that has
 gone missing writes an error in the console (`swap()` in `js/mp.js`) instead of the look going without a word. Drawing costs about 2% more on Low in the software renderer (six views, old and new in turns); nothing was timed on a phone.
 
+**Up against a hedge (January 2027; test: `versus-hedge.js`).** You stop about a metre from the middle of a hedge, with your eyes
+among its outer leaves, and the gun half of the picture went almost black: the leaf cards hung right before the eye and the
+bank behind them is a plain dark shape. For the day map only, in `dayLeaves()`: `NEARBY` leaves out the cards within half a
+metre to a metre of the eye, and `HEART` paints four layers of leaves onto the bank when you are closer than 5 m, fading in
+from there. The hedge is as solid as before: nothing can be seen through it, by you or a bot. The leaf picture's colours are
+squared before they go on, or they glow nearly white in the sun.
+
 **Start places:** `findSpawns()` in `js/mp.js` works them out from the map once, then drops places until no start of
 one side can see a start of the other (it was about one small match in eleven). Coming back, a place no living enemy
 can see is taken whenever there is one. Since 23 December 2026 it is also near the fight: of all the places at your

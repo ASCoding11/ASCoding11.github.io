@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "WWII Frontline: Crossroads: hedges look like hedges up close",
+  "tags": ["WWII Frontline: Crossroads"],
+  "items": [
+    "Run up to a hedge on The Crossroads and you see leaves, not a black patch over half the screen.",
+    "The tip about sliding shows when you are really running, not while you push against a wall or a hedge."
+  ],
+  "es": {
+    "WWII Frontline: Crossroads: hedges look like hedges up close": "WWII Frontline: Crossroads: los setos parecen setos de cerca",
+    "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
+    "Run up to a hedge on The Crossroads and you see leaves, not a black patch over half the screen.": "Acércate corriendo a un seto en El cruce y verás hojas, no una mancha negra en media pantalla.",
+    "The tip about sliding shows when you are really running, not while you push against a wall or a hedge.": "El consejo para deslizarte aparece cuando corres de verdad, no mientras empujas contra un muro o un seto."
+  }
+}
