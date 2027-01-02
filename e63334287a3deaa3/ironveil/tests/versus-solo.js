@@ -50,7 +50,18 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   check(await q.evaluate(() => !['jobs', 'nerve', 'flank', 'drill', 'tells', 'work', 'climb', 'blast'].some((f) => document.querySelector('script[src*="js/' + f + '.js"]'))), "none of the campaign's own soldier and explosion scripts are loaded"); await q.context().close();
 
   const c = await open(PAGE + '#mo-4821', { 'ironveil:terms': '1' }); w = await words(c, '#mp-join'); check(/Playing with friends is not open yet/.test(w) && !/#/.test(c.url()), 'an old invite link says friends come later, and what you can do now', [w, c.url()]); await shot(c, 'solo-invite');
-  await c.click('#mp-go'); check(await state(c, 'lobby'), 'and you can play from there'); await c.context().close();
+  await c.click('#mp-go'); check(await state(c, 'lobby'), 'and you can play from there');
+  /* a gun with nothing left for it: the pull that clicks brings up the other one, and with both empty it says where more is; only while online play is off. Past eight pouches the furthest makes way */
+  await press(c, 'mp-start'); await state(c, 'match'); await until(c, () => !MO.R.hideWeapon);      // (the gun is out of sight, and deaf to the trigger, for the first half second)
+  const dry = await c.evaluate(() => { const W = MO.weapon, o = {}, says = [], msg = MO.hud.msg; MO.hud.msg = (t) => { if (/ammunition/i.test(t)) says.push(t); msg(t); }; MO.R.render = () => {};
+    const safe = () => { MO.player.hp = 100; }, run = (n) => { for (let i = 0; i < n; i++) { safe(); W.update(1 / 60); } }, pull = (n) => { for (let i = 0; i < n; i++) { MO.input.fire = true; run(1); MO.input.fire = false; run(1); } };
+    const empty = (k) => { W.swap(k); run(60); W.ammo = 0; W.reserve = 0; }, name = () => MO.T(W.name); __mo.step(5); run(60);
+    empty(0); o.first = name(); pull(1); run(60); o.then = name(); o.left = W.ammo; o.quiet = says.length;
+    window.WZ_ONLINE = true; empty(0); pull(1); run(60); o.online = name(); window.WZ_ONLINE = false; pull(1); run(60);
+    empty(1); empty(0); says.length = 0; pull(4); run(60); o.none = name(); o.says = says.slice(); MO.hud.msg = msg;
+    const P = MO.player.pos, add = MO.R.scene.children.length; for (let i = 0; i < 8; i++) MO.enemies.drop(P.x + 30 + i, P.z); MO.enemies.drop(P.x + 8, P.z); o.near = MO.R.scene.children.filter((m) => m.visible && Math.abs(m.position.x - P.x - 8) < 0.6 && Math.abs(m.position.z - P.z) < 0.6 && m.position.y < 0.3).length; return o; });
+  check(dry.then !== dry.first && dry.left > 0 && !dry.quiet, 'a gun with nothing left for it: the pull that clicks brings up the other one', dry); check(dry.online === dry.first, 'with online play on it only clicks, as before', dry.online);
+  check(dry.none === dry.first && dry.says.length === 1 && /fallen leave some/.test(dry.says[0]), 'nothing in either: it stays up and says where more is', dry.says); check(dry.near === 1, 'the ninth pouch lies where its man fell', dry.near); await c.context().close();
   const d = await open(PAGE, { 'ironveil:terms': '1', 'lang:v1': 'es' }); w = await words(d, '#mp-join'); check(/Preparar una partida/i.test(w) && !/Set up|computer|challenge|match/i.test(w), 'in Spanish the first screen is Spanish', w); await d.click('#mp-go'); await state(d, 'lobby'); w = await words(d, '#mp-lobby'); check(!/Start|Computer|ready|Change|Leave|rifle/i.test(w), 'and so is the match screen', w); await shot(d, 'solo-es'); await d.context().close();
 
   /* on the live site every page also counts its visitors (analytics/tracker.js and Cloudflare's own counter, both off on a local copy) */

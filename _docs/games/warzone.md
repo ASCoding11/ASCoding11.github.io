@@ -293,6 +293,14 @@ still down stops no run while no round can come from it (`able`: in a reload, em
 round gone), but a new click on an empty gun does, and reloads it. The campaign does the same. By touch (`MO.touch`) Warzone is as it was, not tried
 yet: there a held Fire goes on firing the M1 by itself. F, G and R pressed while your hands are busy are still lost here.
 
+**A gun run dry (January 2027; test: `versus-solo.js`).** You come in with full guns. Six in ten of the other side's fallen leave a
+pouch (`killed()`, `js/mp.js`): walk over it with a round short and it fills you up. In a picture-by-picture look at a first match the
+Thompson was empty after about a minute and then stood at 0 / 0 for over half a minute of a street fight, and a pull only
+clicked. Now, as in the campaign, the pull that clicks brings up the other gun if that has any rounds (an automatic gun does it with
+the trigger still held), and with nothing in either it says "Out of ammunition. The fallen leave some." Past eight pouches the one
+furthest from you makes way, so late in a match the man in front of you still leaves one. Both only while online play is off
+(`WZ_ONLINE`): with it on a dry gun only clicks and a ninth pouch is never left, as before, until an owner has tried it there.
+
 **You come in looking along the way out (25 December 2026; test: `versus-map.js`).** `wayOut()` in `js/mp.js` turns
 you to the furthest point you can see of the first 14 m of the walk to the middle. Until then it was straight at the
 middle, whatever stood between: leaves or a wall filled over half the picture at one start in eleven by day and one

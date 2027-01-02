@@ -1912,7 +1912,7 @@ way to skip the bolt; a grenade waits until the bolt is home. G with no grenades
 of these presses were lost: a man in your face in the middle of a reload could not be hit for up to two seconds, and after a round of
 the M1903 for one.
 
-**A gun with nothing left for it (25 December 2026; test: the end of `tests/hands.js`).** Not in Warzone. The pull that clicks brings up
+**A gun with nothing left for it (25 December 2026; test: the end of `tests/hands.js`).** In Warzone only while online play is off. The pull that clicks brings up
 the other gun, if that has any rounds, in it or in the bag (`W.update`, `js/weapon.js`), with keys as well as by thumb; an automatic
 gun does it with the trigger still held after its last round. With nothing in either it clicks and says "Out of ammunition. The fallen
 leave some." (every 3 s at most), and stays in your hands. Until then a gun run dry at a computer only clicked until you pressed Q, and
