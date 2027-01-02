@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.273.1', title: 'Powder Flip: fair daily ranking', kind: 'fix',
+     tags: ['Powder Flip'], items: [
+      'Every score on the Daily mountain is now ridden again before it shows, so made-up scores stay off the ranking.',
+      'Scores sent before this update are off today\'s ranking. Your own bests are safe, so ride again to get back on it.']},
     {date: '2027-01-01', version: '2.273', title: 'Grand Burglary: 16 jobs in a full-size Manhattan', kind: 'game',
      cover: 'A whole city to rob', games: ['Grand Burglary:slickwater'], img: 'm/thumbs/slickwater.jpg', tags: ['Grand Burglary'], items: [
       'Play as Mara, who picks locks, and Jonah, who drives, and switch between them on the job',
