@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.277.5', title: 'WWII Frontline: Crossroads: better trees and a real parachute at night', kind: 'fix',
+     tags: ['WWII Frontline: Crossroads'], items: [
+      'On the night map you can see the sky through the trees now. From below they were solid black blocks.',
+      'The parachute caught in the big oak looks like one, with its panels, folds and lines. It\'s in WWII: Frontline too.']},
     {date: '2027-01-01', version: '2.277.4', title: 'WWII Frontline: Crossroads: the whole name shows while it loads', kind: 'fix',
      tags: ['WWII Frontline: Crossroads'], items: [
       'The loading screen no longer cuts the last letter off the game\'s name on wide screens.']},

@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "WWII Frontline: Crossroads: better trees and a real parachute at night": "WWII Frontline: Crossroads: mejores árboles y un paracaídas de verdad de noche",
+    "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
+    "On the night map you can see the sky through the trees now. From below they were solid black blocks.": "En el mapa de noche ahora se ve el cielo entre los árboles. Desde abajo eran bloques negros.",
+    "The parachute caught in the big oak looks like one, with its panels, folds and lines. It's in WWII: Frontline too.": "El paracaídas enganchado en el roble grande por fin lo parece, con sus paños, pliegues y cuerdas. También está en WWII: Frontline.",
     "WWII Frontline: Crossroads: the whole name shows while it loads": "WWII Frontline: Crossroads: el nombre completo se ve mientras carga",
     "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
     "The loading screen no longer cuts the last letter off the game's name on wide screens.": "La pantalla de carga ya no corta la última letra del nombre del juego en pantallas anchas.",
