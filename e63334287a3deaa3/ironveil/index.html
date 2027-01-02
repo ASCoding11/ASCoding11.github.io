@@ -10,18 +10,22 @@
    false the play-time counting below loads too. The gate is page-only, like the site's other hidden features: anyone who
    reads the source can set the flag. It is not security. */
 window.IV_PREVIEW = false;
-/* The same switch for WWII Frontline: Warzone, which is this page too (window.IV_WZ, set by ../warzone/index.html): each game opens on
+/* The same switch for WWII Frontline: Crossroads, which is this page too (window.IV_WZ, set by ../warzone/index.html): each game opens on
    its own. The browser's flag is one for both ('ironveil:preview'). While it is true nothing is counted (stats.js, the tracker). */
-window.WZ_PREVIEW = true;
-/* Warzone is listed on the admin page only, but whoever has its address (ascoding11.com/warzone) gets the lobby without
-   the flag, to type a room's code or open a room. false: only the flag or an invite link opens it, as before 26 December 2026. */
+window.WZ_PREVIEW = false;
+/* Only matters while WZ_PREVIEW is true: whoever has Warzone's address (ascoding11.com/warzone) gets the lobby without the
+   flag. false: only the flag or an invite link opens it, as before 26 December 2026. */
 window.WZ_BY_ADDRESS = true;
+/* WARZONE WITH OTHER PEOPLE. false (since it opened to everyone, 1 January 2027): matches are against bots only, nothing
+   online is loaded or asked for, and the lobby shows no room codes or invite links (js/mp.js, ONLINE). true brings rooms,
+   codes and invite links back as they were. It waits for the owner's word. */
+window.WZ_ONLINE = false;
 /* THE LOCKER (looks and the shop: js/looks.js, js/locker.js). false: only the site's captains (../captains.js) can see it,
    and everything in it is free for them to try. True opens it to everyone, together with `live: true` in
    ../shop/catalog/ironveil.js or warzone.js (README, WWII: Frontline, Locker: the one step). [Frontline, Warzone] */
 window.IV_LOCKER = [false, false][window.IV_WZ === true ? 1 : 0];
-/* WARZONE (team multiplayer, a preview: js/mp.js) is this page opened by ../warzone/index.html, which writes it out
-   under its own address with window.IV_WZ set. The campaign's menu is not shown there, and the name is WWII Frontline: Warzone. An
+/* WARZONE (team matches: js/mp.js) is this page opened by ../warzone/index.html, which writes it out
+   under its own address with window.IV_WZ set. The campaign's menu is not shown there, and the name is WWII Frontline: Crossroads. An
    invite link is /warzone/#mo-<room code>. */
 window.IV_MP = window.IV_WZ === true;
 (function () {
@@ -29,21 +33,21 @@ window.IV_MP = window.IV_WZ === true;
   var ok = false;
   try { ok = sessionStorage.getItem('ironveil:preview') === '1' || localStorage.getItem('ironveil:preview') === '1'; } catch (e) {}
   if (ok) { try { sessionStorage.setItem('ironveil:preview', '1'); } catch (e) {} return; }
-  if (window.IV_MP && window.WZ_BY_ADDRESS) return;      // whoever has WWII Frontline: Warzone's address: the same, the lobby and nothing else of the game
-  if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a WWII Frontline: Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
+  if (window.IV_MP && window.WZ_BY_ADDRESS) return;      // whoever has WWII Frontline: Crossroads's address: the same, the lobby and nothing else of the game
+  if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a WWII Frontline: Crossroads room: the friend it was sent to gets the lobby, and nothing else of the game
   window.IV_LOCKED = true;
 })();
 </script>
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
-<script>if (!window.IV_LOCKED) document.write('<script src="es.js"><\/script><script src="/e63334287a3deaa3/captains.js"><\/script><script src="/e63334287a3deaa3/gameshop.js" data-game="' + (window.IV_MP ? 'warzone" data-name="WWII Frontline: Warzone" data-after="#mp-set1' : 'ironveil" data-name="WWII: Frontline" data-after="#b-settings') + '" data-at="before"><\/script>');   /* (the last one: the shop in this game) */</script>
+<script>if (!window.IV_LOCKED) document.write('<script src="es.js"><\/script><script src="/e63334287a3deaa3/captains.js"><\/script><script src="/e63334287a3deaa3/gameshop.js" data-game="' + (window.IV_MP ? 'warzone" data-name="WWII Frontline: Crossroads" data-after="#mp-set1' : 'ironveil" data-name="WWII: Frontline" data-after="#b-settings') + '" data-at="before"><\/script>');   /* (the last one: the shop in this game) */</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>WWII: Frontline</title>
-<script>if (window.IV_MP) document.title = 'WWII Frontline: Warzone';</script>
+<script>if (window.IV_MP) document.title = 'WWII Frontline: Crossroads';</script>
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/ironveil/">
 <meta name="description" content="WWII: Frontline is a Second World War shooter campaign of eight missions, from Normandy to the Ardennes, with your squad beside you. Free to play in your browser.">
-<script>/* Warzone is this page too, and it is still a preview: keep it out of search. */
-if (window.IV_MP) { document.querySelector('meta[name="robots"]').content = 'noindex,nofollow,noarchive'; document.querySelector('link[rel="canonical"]').remove(); document.querySelector('meta[name="description"]').remove(); }</script>
+<script>/* Warzone is this page too, with its own address and description (../warzone/index.html has the same ones). */
+if (window.IV_MP) { document.querySelector('link[rel="canonical"]').href = 'https://ascoding11.com/e63334287a3deaa3/warzone/'; document.querySelector('meta[name="description"]').content = 'WWII Frontline: Crossroads is a Second World War team shooter: Team Deathmatch and Strongpoints against computer soldiers, up to four a side, on a village crossroads by day and a hamlet by night. Free to play in your browser.'; }</script>
 <meta name="referrer" content="no-referrer">
 <script>if (!window.IV_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&family=Teko:wght@500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap">');</script>
 <style>
@@ -609,12 +613,13 @@ else {
   // So each visit starts two steps sharper than the last one ended; a slow computer loses them in seconds
   try { var ak = 'autores:' + location.pathname, av = parseFloat(localStorage.getItem(ak)); if (av < 1) localStorage.setItem(ak, String(Math.min(1, Math.round(av * 10 + 2) / 10))); } catch (e) {}
   var files = ['/lib/three/r187/three.min.js', '../autores.js', '../controls.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/vehicles.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/glove.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/body.js', '../peoplekit/people.js', 'js/real.js', 'js/gear.js', 'js/arms.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
-  if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'WWII Frontline: Warzone';
-    document.getElementById('n-say').textContent = 'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.'; }
-  // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
+  if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'WWII Frontline: Crossroads';
+    document.getElementById('n-say').textContent = 'WWII Frontline: Crossroads is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.'; }
+  // WWII Frontline: Crossroads: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (!window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, 'js/record.js', 'js/service.js');      // the campaign's service record
-  if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
+  if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
   else files.splice(files.indexOf('js/wounds.js'), 0, 'js/jobs.js', 'js/nerve.js', 'js/flank.js', 'js/drill.js', 'js/tells.js', 'js/work.js', 'js/climb.js'), files.splice(files.indexOf('js/weather.js'), 0, 'js/blast.js');      // the campaign's officers, grenadiers and runners; near misses and grenades; how they come for you; and what an explosion looks like
+  if (window.IV_MP && window.WZ_ONLINE === true) files.splice(files.indexOf('js/mp.js'), 0, '../colyseus.js', '../netrelay.js', '../netrelay-config.js');      // (the game relay, only while online play is on)
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
   // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)

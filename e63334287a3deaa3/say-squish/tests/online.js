@@ -11,7 +11,7 @@ const until = async (p, f, name, ms, a) => { const t = Date.now(); try { await p
 (async () => {
   const b = await chromium.launch(PROXY ? { proxy: { server: PROXY, bypass: 'localhost,127.0.0.1' } } : {});
   async function phone(name, o = {}) {
-    const x = o.ctx || await b.newContext(Object.assign({ ignoreHTTPSErrors: true }, process.env.DESK ? { viewport: { width: 1200, height: 800 } } : { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }));
+    const x = o.ctx || await b.newContext(Object.assign({ ignoreHTTPSErrors: true, serviceWorkers: 'block' }, process.env.DESK ? { viewport: { width: 1200, height: 800 } } : { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }));
     if (!o.ctx) await x.addInitScript(light => {
       // __hide: the page is put away as a phone does it: no frames, a timer a second, and it is told. __cut: the line goes silent without closing; everything is delivered when it is back
       let hidden = false, cut = false; const raf = window.requestAnimationFrame.bind(window), late = [], waiting = []; Object.defineProperty(document, 'hidden', { get: () => hidden }); window.__hide = v => { hidden = v; document.dispatchEvent(new Event('visibilitychange')); if (!v) waiting.splice(0).forEach(f => raf(f)); };
@@ -19,8 +19,8 @@ const until = async (p, f, name, ms, a) => { const t = Date.now(); try { await p
       const W = window.WebSocket, hold = f => { if (cut) late.push(f); else f(); }, on = Object.getOwnPropertyDescriptor(W.prototype, 'onmessage'); window.__cut = v => { cut = v; if (!v) late.splice(0).forEach(f => f()); };
       window.WebSocket = class extends W { send(d) { hold(() => super.send(d)); } set onmessage(f) { on.set.call(this, f && (e => hold(() => f.call(this, e)))); } get onmessage() { return on.get.call(this); } addEventListener(k, f, o) { super.addEventListener(k, k === 'message' ? e => hold(() => f.call(this, e)) : f, o); } };
     }, !!o.light);
-    // on the real site (BASE=https://ascoding11.com) the first phone has the preview flag, and its friends have nothing but the link
-    if (!/localhost|127\.0/.test(BASE) && !o.room) await x.addInitScript(() => { try { localStorage.setItem('saysquish:preview', '1'); } catch (e) {} });
+    // rooms are off for players for now (SQ_ONLINE in index.html); this test turns them on for itself
+    if (!o.ctx) await x.addInitScript(() => { window.SQ_ONLINE = true; });
     const p = await x.newPage(); p.setDefaultTimeout(20000); if (o.down) { await p.routeWebSocket(/colyseus\.cloud/, ws => ws.close()); await p.route(/colyseus\.cloud/, r => r.abort()); } if (o.off) await p.route(/netrelay-config\.js/, r => r.fulfill({ contentType: 'text/javascript', body: 'NetRelay.config({ url: "" });' })); p.on('pageerror', e => errs.push(name + ': ' + e.stack.slice(0, 300))); p.who = name; await p.goto(URL_ + (o.room ? '#sq-' + o.room : '')); await p.waitForFunction(() => window.__sq); await p.fill('#name', name); await p.evaluate(() => { __sq.sound.muted = true; });
     if (o.light) await p.evaluate(() => { SQDraw.scene = () => ({ X: x => x, Y: y => y }); }); return p;
   }

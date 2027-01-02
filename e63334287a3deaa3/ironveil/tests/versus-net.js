@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII Frontline: Warzone (../warzone/, js/mp.js): what goes on around a match. A hidden tab, a line that drops, a host who quits, the
+/* WWII Frontline: Crossroads (../warzone/, js/mp.js): what goes on around a match. A hidden tab, a line that drops, a host who quits, the
    clock, a rematch, a player alone, a player away, Quick match, and forged events. ./fakedb.js stands in for the database, so
    no relay is needed; versus.js checks the fight itself. From the repo root:
      python3 -m http.server 8765 &
@@ -12,8 +12,8 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
 (async () => {
   const DB = require('./fakedb.js')(), browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const pages = await Promise.all(['ua', 'ub', 'uc'].map(async (uid) => {
-    const page = await (await browser.newContext({ viewport: { width: 240, height: 150 } })).newPage(); page.errs = []; page.uid = uid; page.on('pageerror', (e) => page.errs.push(String(e.message || e))); await DB.attach(page);
-    await page.addInitScript(([uid, db]) => {
+    const page = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 240, height: 150 } })).newPage(); page.errs = []; page.uid = uid; page.on('pageerror', (e) => page.errs.push(String(e.message || e))); await DB.attach(page);
+    await page.addInitScript(require('./online.js')); await page.addInitScript(([uid, db]) => {
       try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
       window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) };
@@ -25,7 +25,7 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   const enter = async (p, code) => { await p.evaluate(([n, code]) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = code; document.getElementById('mp-go').click(); }, [names[p.uid], code]); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 20000 }); };
   const go = (p, id) => p.evaluate((id) => document.getElementById(id).click(), id), inPlay = (p) => p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 30000 });
   const until = (p, fn, ms, arg) => p.waitForFunction(fn, arg, { timeout: ms || 15000, polling: 100 }).then(() => true, () => false), sc = (p) => p.evaluate(() => MO.mp._.sc().join('-')), room = () => DB.tree.rooms['mo-7001'];
-  console.log('WWII Frontline: Warzone, around the match');
+  console.log('WWII Frontline: Crossroads, around the match');
 
   // --- a hidden tab
   await enter(a, '7001'); await a.evaluate(() => { window.__hide = true; }); await sleep(15000); await enter(b, '7001'); await sleep(500);
@@ -99,7 +99,7 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   await go(c, 'mp-quick'); check(await until(c, () => MO.mp.state === 'match', 8000), 'and takes a third straight into the fight');
 
   // --- a real finger on the score of a sideways phone (the touch layer lies over it)
-  { const p = await (await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true })).newPage(); await DB.attach(p); await p.addInitScript(([db]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); } catch (e) {} const auth = { currentUser: { uid: 'ut' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; } }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [DB.script]);
+  { const p = await (await browser.newContext({ serviceWorkers: 'block', viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true })).newPage(); await DB.attach(p); await p.addInitScript(require('./online.js')); await p.addInitScript(([db]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); } catch (e) {} const auth = { currentUser: { uid: 'ut' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; } }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [DB.script]);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort()); await p.goto(URL + (URL.indexOf('?') < 0 ? '?q=low' : '')); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate(() => { MO.R.render = () => {}; }); await p.tap('#mp-go'); await p.waitForFunction(() => MO.mp.state === 'lobby'); await p.tap('#mp-start'); await inPlay(p); await sleep(300);
     const at = await p.evaluate(() => { const r = document.getElementById('mp-score').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }), on = () => p.evaluate(() => document.getElementById('mp-board').classList.contains('on')); await p.touchscreen.tap(at[0], at[1]); await sleep(300); const one = await on(); await p.touchscreen.tap(at[0], at[1]); await sleep(300); check(one && !(await on()), 'a tap on the score shows the table, and another puts it away'); await p.context().close(); }
 

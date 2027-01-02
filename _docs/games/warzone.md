@@ -1,9 +1,9 @@
-# WWII Frontline: Warzone
+# WWII Frontline: Crossroads
 
 `e63334287a3deaa3/warzone/` · [All notes](../../README.md)
 
-WWII Frontline: Warzone (formerly Warzone; **preview: listed on the admin page only, open to anyone with its address, ascoding11.com/warzone**: the admin page's "WWII Frontline: Warzone
-(preview)" button; first built as "WWII: Frontline Versus"), a separate game made from WWII: Frontline's soldiers,
+WWII Frontline: Crossroads (formerly WWII Frontline: Warzone, and "Warzone" for short in these notes and the code; first built as "WWII: Frontline Versus"; open to everyone since January 2027, as
+matches against computer soldiers, with online play off), a separate game made from WWII: Frontline's soldiers,
 guns and map: Team Deathmatch for two to eight players (Able and Baker) on Night Drop's hamlet. The host picks the
 size in the room, 1v1, 2v2, 3v3 or 4v4 (kept in the host's `players/<uid>.sz`, which the others follow, and
 remembered in `localStorage` `ironveil:mpsize`); the room holds twice that many, and the first to 15, 20, 25 or 30
@@ -12,24 +12,35 @@ to two a side, the sides also come in 65 to 110 m apart instead of about 130, `N
 
 **Its folder holds one small page and no game code:** `warzone/index.html` fetches `../ironveil/index.html` and
 writes it out under its own address with a `<base>` pointing at the ironveil folder and `window.IV_WZ` set, so
-nothing is kept twice; any change to WWII: Frontline's page or files is a change to WWII Frontline: Warzone too.
-With `IV_WZ` that page sets `window.IV_MP`, names itself WWII Frontline: Warzone, and also loads `/namefilter.js`,
+nothing is kept twice; any change to WWII: Frontline's page or files is a change to WWII Frontline: Crossroads too.
+With `IV_WZ` that page sets `window.IV_MP`, names itself WWII Frontline: Crossroads, and also loads `/namefilter.js`,
 `../netsmooth.js`, `../colyseus.js`, `../netrelay.js`, `../netrelay-config.js` and `js/mp.js`, and shows a lobby
 where the campaign has its title (the campaign's menu is not reachable from it).
 
-**Who can open it (Arjun, 26 December 2026):** it is listed on the admin page and nowhere else, but anyone who has the
-address **ascoding11.com/warzone** gets in, admin or not, and types a room's code or opens a room (`WZ_BY_ADDRESS` in
-`ironveil/index.html`). `/warzone/index.html` at the site's root is a small page that sends them on, with an invite's code
-if there is one (`/warzone#mo-1234`). Such a visitor gets the lobby and the match and nothing of the campaign. Keep the
-address out of everything players see: no card, phone row, `GO` line in `404.html`, sitemap entry or What's new entry,
-and nothing is counted (`WZ_PREVIEW` stays true). Like the flag itself this is page-only gating, not security.
+**Who can open it:** everyone, since January 2027 (`window.WZ_PREVIEW = false` in `ironveil/index.html`; `true` takes it back
+to the admin page's preview). It has a card at the end of Shooters, a phone row, a Games page (`play/wwii-frontline-crossroads/`),
+typed addresses (`/wwii-frontline-crossroads`, `/crossroads` and `/warzone`) and search engine lines, and the shared page gives it its own
+canonical link and description. `/warzone/index.html` at the site's root is a real page, not a made one: it opens the game
+from the home page like every other short address, and sends an invite (`/warzone#mo-1234`) or `?map=` straight to the game.
+`preview.jpg`, its two webp sizes and the phone thumbnail are real pictures of a match on the crossroads. The Locker still
+shows to captains only.
 
-**Rooms** are on the game relay only (prefix `mo` in `netrelay-config.js`; `rooms/mo-<code>`: `players/<uid>` =
+**Online play is off (`window.WZ_ONLINE = false` in `ironveil/index.html`, January 2027, until an owner opens it).** With it
+off nothing of the relay loads (`../colyseus.js`, `../netrelay.js`, `../netrelay-config.js`) and nobody is signed in:
+`js/mp.js` keeps the room in the page itself (`localRoom()`, a stand-in for the database with the same calls), so the match,
+the bots, the clock and the record run the same code either way. Nothing that needs another person shows: no name of a room,
+code, invite, Quick match, "no bots" or host label, the address stays clean, and somebody who opens an old invite link is told
+that playing with friends is not open yet and can play against computer soldiers. There is no shared ranking (the page's stats tag says
+`data-board="off"`); the record is this device's own. To open it, set the flag to `true` and change the words that say there
+are only computer soldiers: the card, the phone row, `play/games.json`, the page's description and their Spanish. Tests of
+online play switch it on for themselves (`tests/online.js`, loaded before the page); `tests/versus-solo.js` plays as a new
+visitor with it off.
+
+**Rooms** (with online play on) are on the game relay only (prefix `mo` in `netrelay-config.js`; `rooms/mo-<code>`: `players/<uid>` =
 `{n, tm, j, sz, ts, rid, k, d, s}` plus `ck` (what he wears), `aw` (his tab is hidden) and `e` (his own last hits,
 grenades and falls, numbered); `round` = `{id, st, t0, sc, lim, mv}`, where `mv` is the player moved over when one
 side was empty at the start), signed in anonymously to the shared Firebase project like the other online games;
-nothing is written to the Firebase database, there is no card, phone row, leaderboard or What's new
-entry, and the Back Room's invite-link list does not know the prefix (the link goes straight to the game's own
+nothing is written to the Firebase database, there is no leaderboard, and the Back Room's invite-link list does not know the prefix (the link goes straight to the game's own
 page).
 
 **How it works** (the header of `js/mp.js` has it in full): the map is mission 1's, built by its own file, with none
@@ -66,7 +77,7 @@ to three old arcs pointed at nobody at every return. Test: `versus-marks.js`.) A
 and the clock is red until the end (`hud()` in `js/mp.js`), and when nobody got to the limit the result card opens with
 "Time ran out." When a side has a tenth of the limit or less to go (2 or 3 kills, 18 points in Strongpoints) that is said once too, and its number in the score is underlined (`near` in `hud()`). Test for all of it: `versus-bots.js`. Practice has none of it. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
 deaths. The Difficulty setting does nothing here. The numbers are in `MO.TUNE.versus`. The hooks in the campaign's
-files are small and all test `MO.mp`, which exists only in WWII Frontline: Warzone: `main.js` (the lobby, the menu,
+files are small and all test `MO.mp`, which exists only in WWII Frontline: Crossroads: `main.js` (the lobby, the menu,
 the frame loop), `missions.js` (the map), `mission.js` (no death screen), `actions.js` (whose grenade it was) and
 `weapon.js` (where the last round went).
 

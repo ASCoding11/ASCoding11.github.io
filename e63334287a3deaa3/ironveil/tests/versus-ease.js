@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: the small things round a match, on a stand-in database (fakedb.js): what the loading screen says, Escape and Done on the
+/* WWII Frontline: Crossroads: the small things round a match, on a stand-in database (fakedb.js): what the loading screen says, Escape and Done on the
    Controls card, the button for the other map, what the screen says when you fall, Play again, and that nothing lies over the phone's buttons.
    SHOTS=<folder> also takes pictures.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-ease.js */
@@ -7,8 +7,8 @@ const URL = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/w
 let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), errs = [];
-  const open = async (DB, uid, o) => { o = o || {}; const p = await (await browser.newContext(Object.assign({ viewport: { width: 1280, height: 720 } }, o.ctx))).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
-    await p.addInitScript(([uid, db, lang]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low' } })); } catch (e) {}
+  const open = async (DB, uid, o) => { o = o || {}; const p = await (await browser.newContext(Object.assign({ serviceWorkers: 'block', viewport: { width: 1280, height: 720 } }, o.ctx))).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
+    await p.addInitScript(require('./online.js')); await p.addInitScript(([uid, db, lang]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low' } })); } catch (e) {}
       window.__said = []; new MutationObserver(() => { const s = document.getElementById('boot-sub'), t = document.getElementById('boot-tag'); if (s) __said.push(s.textContent); if (t && t.textContent) window.__tag = t.textContent; }).observe(document, { subtree: true, childList: true, characterData: true });
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, o.lang || '']);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
@@ -22,7 +22,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const says = (p) => p.waitForFunction(() => document.getElementById('mp-dead').classList.contains('on'), null, { timeout: 40000 }).catch(async (e) => { throw new Error('no word of the fall: ' + JSON.stringify(await p.evaluate(() => [MO.mp.state, MO.mission.state, MO.screen, MO.player.alive, MO.player.hp, MO.mp._.dbg(), MO.mp._.sc()]))); }).then(() => p.evaluate(() => document.getElementById('mp-dh').textContent));
   const back = (p) => p.waitForFunction(() => MO.player.alive, null, { timeout: 60000 });
   const end = async (pages) => { for (const p of pages) await p.evaluate(() => { MO.mp._.TV.time = 1; }); for (const p of pages) await p.waitForFunction(() => MO.mp.state === 'over', null, { timeout: 60000 }); for (const p of pages) await p.evaluate(() => { MO.mp._.TV.time = 480; }); await sleep(1200); };
-  console.log('WWII Frontline: Warzone, the small things');
+  console.log('WWII Frontline: Crossroads, the small things');
   const DB = require('./fakedb.js')(), a = await open(DB, 'ua');
   const boot = await a.evaluate(() => [[...new Set(__said)], window.__tag]); check(!boot[0].some((s) => /hamlet|storm/i.test(s)) && !/M0|Warzone/.test(boot[1] || '') && /1944/.test(boot[1] || ''), 'the loading screen names the place, and speaks of no hamlet or storm on the day map', boot);
   const card = await box(a, '#mp-lobby .card'); check(card.r < 700 && card.l >= 0 && card.b <= 720, 'the first card leaves most of the picture free', card); await SHOT(a, 'start');

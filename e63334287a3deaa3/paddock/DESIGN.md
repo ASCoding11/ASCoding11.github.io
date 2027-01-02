@@ -9,12 +9,11 @@ else from you.
 most saturated thing on screen. Menus are ink on warm paper with one signal colour, like a printed race programme, and
 timing screens are the reverse. Not neon, not carbon fibre, not a toy box.
 
-**Real cars, names only.** An owner decided in December 2026 that the cars use real maker and model names. They live in
-`js/cars.js` and nowhere else, with the source of each car's figures; car ids are neutral, so a name can change without
-touching anyone's save. Each body is drawn by hand to look like the car it is named after. Still ours: circuits, drivers,
-sponsors and racing colours. Never add makers' logos or badges, real team colours or sponsors, real drivers, or words that
-suggest a maker or a series is involved; the menus say Stock car and Grand Prix. A line in Settings says the names belong
-to their owners.
+**Invented names only.** An owner decided in January 2027 that every maker and model name is invented, as the circuits,
+drivers, sponsors and racing colours already were. They live in `js/cars.js` and nowhere else; car ids are neutral, so a
+name can change without touching anyone's save. Cars are built to types a fan knows (the hot hatch, the rear-engined coupe,
+the stock car). Never add a real maker, model, logo, badge, team colour, sponsor or driver, or words that suggest a maker
+or a series is involved; the menus say Stock car and Grand Prix.
 
 **Classes (8).** Town, Hot hatch & roadster, Saloon, Nineties, Muscle, Exotic, Race car, Single-seater.
 

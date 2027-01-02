@@ -53,6 +53,7 @@
   <url><loc>https://ascoding11.github.io/play/slide-squad/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/grand-burglary/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/slipstream/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ascoding11.github.io/play/full-paddock/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/keyed-up/</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/rampline/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/overdrop/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
@@ -87,12 +88,14 @@
   <url><loc>https://ascoding11.github.io/play/thunderwake/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/wwii-ironwing/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/wwii-frontline/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ascoding11.github.io/play/wwii-frontline-crossroads/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/smooshery/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/blackwade/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/leaf-sweep/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/flood-crew/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/coil/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/powder-flip/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ascoding11.github.io/play/say-squish/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/asteroid-run/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/pulsebox/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://ascoding11.github.io/play/trivium/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
@@ -113,6 +116,7 @@
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/crosswind/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/ironwing/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/ironveil/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ascoding11.github.io/e63334287a3deaa3/warzone/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/smooshery/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/deepword/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/drift/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
@@ -160,8 +164,10 @@
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/skate/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/sketchy/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/ski/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ascoding11.github.io/e63334287a3deaa3/say-squish/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/sky-duel/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/slipstream/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ascoding11.github.io/e63334287a3deaa3/paddock/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/spire/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/stackfall/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://ascoding11.github.io/e63334287a3deaa3/stormrig/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>

@@ -45,6 +45,8 @@
 /crossbar/  /go/crossbar  200
 /crosslet  /go/crosslet  200
 /crosslet/  /go/crosslet  200
+/crossroads  /go/crossroads  200
+/crossroads/  /go/crossroads  200
 /crosswind  /go/crosswind  200
 /crosswind/  /go/crosswind  200
 /curb-club  /go/curb-club  200
@@ -83,6 +85,8 @@
 /forkful/  /go/forkful  200
 /fourcast  /go/fourcast  200
 /fourcast/  /go/fourcast  200
+/full-paddock  /go/full-paddock  200
+/full-paddock/  /go/full-paddock  200
 /geometry-run  /go/geometry-run  200
 /geometry-run/  /go/geometry-run  200
 /glidepuck  /go/glidepuck  200
@@ -151,6 +155,8 @@
 /overdrop/  /go/overdrop  200
 /overland  /go/overland  200
 /overland/  /go/overland  200
+/paddock  /go/paddock  200
+/paddock/  /go/paddock  200
 /patchwork-tower  /go/patchwork-tower  200
 /patchwork-tower/  /go/patchwork-tower  200
 /pitchside  /go/pitchside  200
@@ -183,6 +189,8 @@
 /rollaway/  /go/rollaway  200
 /sandspike  /go/sandspike  200
 /sandspike/  /go/sandspike  200
+/say-squish  /go/say-squish  200
+/say-squish/  /go/say-squish  200
 /scout-report  /go/scout-report  200
 /scout-report/  /go/scout-report  200
 /scribble-live  /go/scribble-live  200
@@ -269,6 +277,8 @@
 /windrow/  /go/windrow  200
 /wwii-frontline  /go/wwii-frontline  200
 /wwii-frontline/  /go/wwii-frontline  200
+/wwii-frontline-crossroads  /go/wwii-frontline-crossroads  200
+/wwii-frontline-crossroads/  /go/wwii-frontline-crossroads  200
 /wwii-ironwing  /go/wwii-ironwing  200
 /wwii-ironwing/  /go/wwii-ironwing  200
 /yardstick  /go/yardstick  200

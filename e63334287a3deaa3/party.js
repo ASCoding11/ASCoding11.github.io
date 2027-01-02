@@ -211,6 +211,7 @@
     { k: 's-groundbreaker', n: 'Groundbreaker', d: 'groundbreaker', solo: 1 },
     { k: 's-ironveil', n: 'WWII: Frontline', d: 'ironveil', solo: 1 },
     { k: 's-longspur', n: 'Longspur', d: 'longspur', solo: 1 },
+    { k: 's-warzone', n: 'WWII Frontline: Crossroads', d: 'warzone', solo: 1 },
     { k: 's-stormrig', n: 'Stormrig', d: 'stormrig', solo: 1 },
     { k: 's-blacktie', n: 'Agent 00X', d: 'blacktie', solo: 1 },
     { k: 's-hemlock', n: 'Starving Trials', d: 'hemlock', solo: 1 },
@@ -224,7 +225,9 @@
     { k: 's-thereabouts', n: 'Thereabouts', d: 'thereabouts', solo: 1 },
     { k: 's-yardstick', n: 'Yardstick', d: 'yardstick', solo: 1 },
     { k: 's-ski', n: 'Powder Flip', d: 'ski', solo: 1 },
-    { k: 's-surf', n: 'Greenroom', d: 'surf', solo: 1 }
+    { k: 's-surf', n: 'Greenroom', d: 'surf', solo: 1 },
+    { k: 's-say-squish', n: 'Say Squish!', d: 'say-squish', solo: 1 },
+    { k: 's-paddock', n: 'Full Paddock', d: 'paddock', solo: 1 }
   ];
   // a solo game has no room limit beyond the party's own
   GAMES.forEach(function (g) { if (g.solo) g.max = MAX; });

@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: your own RECORD: matches, wins, best run, a rank that rises with play, and three small challenges a day (Warzone only;
+/* WWII Frontline: Crossroads: your own RECORD: matches, wins, best run, a rank that rises with play, and three small challenges a day (Warzone only;
    mp.js loads before this and calls it: down, fell, start, finish, draw, results).
    FOR LOOKING AT ONLY. Nothing here makes a soldier stronger, opens anything or is sold. The others in the room are sent the number of your rank (`rk`), and nothing else of it. Nothing is lost by staying away:
    no streak of days, no countdown, and a challenge not done is just replaced.
