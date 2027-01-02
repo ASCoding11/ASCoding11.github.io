@@ -25,7 +25,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
       let t = -1.5, was = false, sh = P.shots; const play = MO.audio.play, mel = P.lunge, all0 = W.ammo + W.reserve;
       MO.audio.play = function (n, o) { if (NAME[n]) L[NAME[n]].push(+t.toFixed(2)); if (n === 'swing' && A.throwT < 0) L.f.push(+t.toFixed(2)); return play.apply(this, arguments); };
       MO.hud.msg = (m) => { L.s.push([+t.toFixed(2), m]); };
-      for (; t < secs; t += dt) { while (q.length && q[0][0] <= t) { const e = q.shift(); key(e[1], e[2]); } I.poll(dt); P.pos.copy(at); P.update(dt); if (x.mp) MO.mp = {}; W.update(dt); A.update(dt); if (x.mp) MO.mp = null; I.endFrame();
+      for (; t < secs; t += dt) { while (q.length && q[0][0] <= t) { const e = q.shift(); key(e[1], e[2]); } I.poll(dt); P.pos.copy(at); P.update(dt); if (x.mp) { MO.mp = {}; window.WZ_ONLINE = !!x.net; } W.update(dt); A.update(dt); if (x.mp) { MO.mp = null; window.WZ_ONLINE = false; } I.endFrame();
         if (P.shots > sh) { sh = P.shots; L.n.push(+t.toFixed(2)); } if (W.reloading !== was) { was = W.reloading; L[was ? 'r' : 'e'].push([+t.toFixed(2), W.ammo]); } }
       MO.audio.play = play; MO.hud.msg = say; L.gun = W.mag; for (const c of KEYS) key(c, false); I.reset(); L.ammo = W.ammo; L.lost = all0 - W.ammo - W.reserve; L.nades = W.nades; L.asked = W.asked; return L; };
     const shot = ['Enter', -1.2], R = ['KeyR', 0], F = (t) => ['KeyF', t], G = (t) => ['KeyG', t], Q = (t) => ['KeyQ', t], fire = (t) => ['Enter', t];
@@ -38,7 +38,8 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
     /* `left`: the rounds in the gun in your hands and in the bag for it, then the same for the other one */
     const clicks = [fire(0), fire(1), fire(1.6), fire(2.2)], hold = [['Enter', 0]];
     out.empty = [0, 1, 2].map((g) => ({ other: run(g, 3, clicks, { left: [[0, 0], [5, 0]] }), bag: run(g, 3, clicks.slice(0, 1), { left: [[0, 0], [0, 10]] }), own: run(g, 5, clicks.slice(0, 1), { left: [[0, 10], [5, 5]] }), none: run(g, 3, clicks, { left: [[0, 0], [0, 0]] }),
-      last: run(g, 3, [fire(0), fire(1.3)], { left: [[1, 0], [5, 0]] }), mp: run(g, 3, clicks, { left: [[0, 0], [5, 0]], mp: true }), mpNone: run(g, 3, clicks, { left: [[0, 0], [0, 0]], mp: true }) }));
+      last: run(g, 3, [fire(0), fire(1.3)], { left: [[1, 0], [5, 0]] }), mp: run(g, 3, clicks, { left: [[0, 0], [5, 0]], mp: true }), mpNone: run(g, 3, clicks, { left: [[0, 0], [0, 0]], mp: true }),
+      net: run(g, 3, clicks, { left: [[0, 0], [5, 0]], mp: true, net: true }), netNone: run(g, 3, clicks, { left: [[0, 0], [0, 0]], mp: true, net: true }) }));
     return out; });
   const near = (x, t) => x !== undefined && Math.abs(x - t) < 0.06;
   o.guns.forEach((g, i) => { const n = ['Thompson', 'M1', 'bolt rifle'][i], full = g.full.ammo;
@@ -66,6 +67,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
     check(g.bag.gun === it, 'also when the other has rounds only in the bag', g.bag.gun); check(g.own.gun === me && g.own.r.length === 1 && g.own.ammo === Math.min(me, 10), 'with rounds in the bag it reloads instead', [g.own.r, g.own.ammo]);
     check(g.last.gun === it && g.last.n.length === (i ? 1 : 2) && g.last.c.length === 1, i ? 'the last round fires, the click after it changes guns' : 'the last round fires, and the trigger still held changes guns', [g.last.n, g.last.c, g.last.gun]);
     check(g.none.gun === me && g.none.c.length === 4 && g.none.s.length === 1 && !g.none.n.length, 'nothing in either: it clicks, says so once and stays in your hands', [g.none.c, g.none.s]);
-    check(g.mp.gun === me && g.mp.c.length === 4 && !g.mp.n.length && !g.mpNone.s.length, 'Warzone: it only clicks, as before', [g.mp.c, g.mp.gun]); });
+    check(g.mp.gun === it && g.mp.c.length === 1 && near(g.mp.n[0], 1) && g.mpNone.gun === me && g.mpNone.s.length === 1, 'Warzone with online play off: the same', [g.mp.c, g.mp.n, g.mp.gun, g.mpNone.s]);
+    check(g.net.gun === me && g.net.c.length === 4 && !g.net.n.length && !g.netNone.s.length, 'Warzone with online play on: it only clicks, as before', [g.net.c, g.net.gun]); });
   check(!errs.length, 'no errors', errs); await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
 })().catch((e) => { console.log(e); process.exit(1); });

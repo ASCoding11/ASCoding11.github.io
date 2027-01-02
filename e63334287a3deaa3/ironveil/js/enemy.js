@@ -918,14 +918,14 @@
   };
   /* ammunition pouches left by the fallen, on the floor he stood on (y; Warzone gives none: the ground, and so
      does a man up at a window or in a loft you are not in yourself, whose pouch would be out of your reach). Eight at most: the ninth
-     takes the place of the one furthest from you (until 25 December 2026 there was no ninth, so past eight you had left lying
+     takes the place of the one furthest from you (in Warzone only while online play is off: WZ_ONLINE, ../index.html; until 25 December 2026 there was no ninth, so past eight you had left lying
      nobody dropped anything, and one from a man on a raised floor lay on the ground under it) */
   const drops = [];
   const pouch = () => { const b = new MO.Builder(); b.box('canvas', 0.2, 0.12, 0.13, 0, 0.07, 0, { ch: 0.03 }); b.box('leather_dark', 0.21, 0.03, 0.14, 0, 0.1, 0, { ch: 0.006 }); b.box('brass', 0.03, 0.03, 0.02, 0, 0.1, 0.07, { ch: 0.005 });
       const g = new THREE.Group(); b.build(g, { ao: false, dynamic: true }); MO.R.scene.add(g); const d = { mesh: g, on: false, x: 0, z: 0 }; g.visible = false; drops.push(d); return d; };
   EN.prime = () => { if (!drops.length) pouch(); };      // (one, unseen, behind the loading screen: its shader and shapes are ready when the first man falls)
   EN.drop = (x, z, y) => { let d = drops.find((q) => !q.on), P = MO.player.pos;
-    if (!d && drops.length >= 8) { if (MO.mp) return; for (const q of drops) if (!d || Math.hypot(q.x - P.x, q.z - P.z) > Math.hypot(d.x - P.x, d.z - P.z)) d = q; }
+    if (!d && drops.length >= 8) { if (MO.mp && window.WZ_ONLINE === true) return; for (const q of drops) if (!d || Math.hypot(q.x - P.x, q.z - P.z) > Math.hypot(d.x - P.x, d.z - P.z)) d = q; }
     if (!d) d = pouch();
     d.on = true; d.x = x + (Math.random() - 0.5); d.z = z + (Math.random() - 0.5); if (y > 0.05 && !(MO.phys.floor(d.x, y, d.z, 0.1) > y - 0.3)) { d.x = x; d.z = z; } d.y = y ? MO.phys.floor(d.x, y, d.z, 0.1) : 0; d.mesh.position.set(d.x, d.y, d.z); d.mesh.rotation.y = Math.random() * 6; d.mesh.visible = true; };
   EN.update = (dt) => {

@@ -397,8 +397,8 @@
       else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0 && S.ammo === 0) { dryT = 0.35; tap = 0; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload();
         /* not a round left for it: the pull that clicks brings up the other gun, if that has any (with keys too since 25 December 2026:
            Q in the middle of a fight, for a gun you did not know was empty, is what gets you shot). Nothing in either: say where more is.
-           Not in Warzone */
-        else if (solo && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o);
+           In Warzone only while online play is off (WZ_ONLINE, ../index.html) */
+        else if ((solo || window.WZ_ONLINE !== true) && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o);
           else if (noneT <= 0) { noneT = 3; const n = MO.hud.box ? MO.hud.box() : 0; if (n) MO.hud.msg(MO.T('Out of ammunition. There is a box {n} m away.', { n: n })); else MO.hud.msg(MO.T('Out of ammunition. The fallen leave some.')); } } } }
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
