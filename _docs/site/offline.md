@@ -57,8 +57,7 @@ load finds an old script, the player has to press Join again (the code is still 
 So don't put version numbers (`?v=12`) on a game's files; the few there are do no harm. `node .claude/scripts/offline_tag.mjs` puts the
 line on every game that lacks it (or only the ones named after it), and `_tests/old-scripts.test.js` fails when a game is
 missing it. A branch made before this, or a new game without the line, breaks nothing when it is merged: only that game
-stays as it was before, until the command is run. Still without it: Say Squish, which was being changed elsewhere
-(`node .claude/scripts/offline_tag.mjs say-squish`, then take it out of `STILL_TO_DO` in the test).
+stays as it was before, until the command is run. Every game has it now.
 Not covered: pictures, sounds and `.wasm` files.
 
 **On the study tools** the script tag has `data-note="Offline · …"`, that tool's own words for the note, and the note fades
