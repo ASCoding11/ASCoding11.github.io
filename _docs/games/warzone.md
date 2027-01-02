@@ -35,6 +35,8 @@ that playing with friends is not open yet and can play against computer soldiers
 are only computer soldiers: the card, the phone row, `play/games.json`, the page's description and their Spanish. Tests of
 online play switch it on for themselves (`tests/online.js`, loaded before the page); `tests/versus-solo.js` plays as a new
 visitor with it off.
+It also checks that a match won on kills adds up on the score table: no rows go out after the winning kill, so
+`B.scored` in `bots.js` puts a bot's kill in this page's own table at once.
 
 **Rooms** (with online play on) are on the game relay only (prefix `mo` in `netrelay-config.js`; `rooms/mo-<code>`: `players/<uid>` =
 `{n, tm, j, sz, ts, rid, k, d, s}` plus `ck` (what he wears), `aw` (his tab is hidden) and `e` (his own last hits,
