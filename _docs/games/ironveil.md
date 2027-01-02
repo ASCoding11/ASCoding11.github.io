@@ -1468,6 +1468,10 @@ heights differed slightly from Medium and High in all three missions. Each tree 
 numbers on every quality, and Low just builds fewer of the shapes (keep it that way: anything quality-dependent
 takes its numbers from a stream of its own, or takes the same count on every quality).
 
+**The parachute in the hamlet's oak (January 2027):** `PR.chute` (`props.js`) is sixteen gores of slack cloth with a scalloped
+hem, pierced at the top, and a line from every seam down to a kit bag. Before, it was a smooth pale ball with a few straight
+lines, which read as a light or a balloon. `maps/hamlet.js` hangs it; the campaign and Warzone's night map both show it.
+
 **Bare winter trees (December 2026):** on a map with snow (`PR.winter`, only The Radio Mast) every tree that is not a
 spruce stands without leaves, 68 of them. `bareCrown()` (`props.js`) builds the crown: a leader and four or five
 crooked limbs that taper, smaller branches all round each limb, and on every end a card of fine twigs (`twigcard` in
