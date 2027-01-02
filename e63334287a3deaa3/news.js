@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.276', title: 'Say Squish!', kind: 'game',
+     games: ['Say Squish!:say-squish'], img: 'm/thumbs/say-squish.jpg', tags: ['Say Squish!', 'Party', 'Bots', 'Photos'], items: [
+      'Squeeze into the group photo, smile, and shove everyone else out of it before the flash.',
+      '20 kinds of round: hide in a police line-up, throw pies, share one scarf, find out who made that smell.',
+      'Play a show of five rounds with five bots. The last one counts double.',
+      '31 solo jobs, with three ticks to earn on each.',
+      'Every photo goes in an album at the end, ready to save.',
+      'Playing with friends online comes later.',
+      'Open it by typing ascoding11.com/say-squish.']},
     {date: '2027-01-01', version: '2.275', title: 'Crossroads, WWII team battles against computer soldiers', kind: 'game',
      games: ['WWII Frontline: Crossroads:warzone'], img: 'm/thumbs/warzone.jpg', tags: ['WWII Frontline: Crossroads', 'Team shooter'], items: [
       'Pick 1v1 up to 4v4, and computer soldiers fill both sides, so a match is ready whenever you are',

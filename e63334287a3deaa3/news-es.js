@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Say Squish!": "Say Squish!",
+    "Party": "Fiesta",
+    "Bots": "Bots",
+    "Photos": "Fotos",
+    "Squeeze into the group photo, smile, and shove everyone else out of it before the flash.": "Métete en la foto de grupo, sonríe y saca a todos los demás a empujones antes del flash.",
+    "20 kinds of round: hide in a police line-up, throw pies, share one scarf, find out who made that smell.": "20 tipos de ronda: escóndete en una rueda de sospechosos, lanza tartas, comparte una bufanda, descubre quién hizo ese olor.",
+    "Play a show of five rounds with five bots. The last one counts double.": "Juega un show de cinco rondas con cinco bots. La última vale doble.",
+    "31 solo jobs, with three ticks to earn on each.": "31 trabajos para uno, con tres marcas que ganar en cada uno.",
+    "Every photo goes in an album at the end, ready to save.": "Todas las fotos van a un álbum al final, listas para guardar.",
+    "Playing with friends online comes later.": "Jugar en línea con amigos llega más adelante.",
+    "Open it by typing ascoding11.com/say-squish.": "Ábrelo escribiendo ascoding11.com/say-squish.",
     "Crossroads, WWII team battles against computer soldiers": "Crossroads, batallas por equipos de la Segunda Guerra Mundial contra soldados de la computadora",
     "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
     "Team shooter": "Juego de disparos por equipos",
