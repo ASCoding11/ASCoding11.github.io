@@ -408,9 +408,10 @@
     return { C: C, mode: o.mode || 'endless', i: 0, t: 0, ps: ps, sweep: -7, go: 0, log: [], shoves: !!o.shoves, li: 0 };
   }
   function pressRun(Rn, p, dir) {
-    if (!press(p, dir)) return;
+    if (!press(p, dir)) return false;
     if (!Rn.go) { Rn.go = 1; Rn.g0 = Rn.i; }
     if (Rn.mode === 'endless') { Rn.log.push(dir, Rn.i - Rn.li); Rn.li = Rn.i; }
+    return true;
   }
   function stepRun(Rn) {
     var i, p, q, b = 0, k;
@@ -433,17 +434,23 @@
     for (i = 0; i < Rn.ps.length; i++) {
       q = Rn.ps[i]; if (q === p || !q.alive || q.r !== tr || q.hop || Math.abs(q.x - tx) > 0.62) continue;
       if (q.remote) { if (Rn.t >= (q.ns || 0)) { q.ns = Rn.t + NOSHOVE; p.n.shove++; say(p, 'shove', q.id); if (Rn.onShove) Rn.onShove(p, q, dir); } }
-      else if (shove(Rn.C, q, dir, Rn.t)) { q.by = p.id; q.byT = Rn.t; p.n.shove++; say(p, 'shove', q.id); }
+      else if ((Rn.onPush && Rn.onPush(q, dir)), shove(Rn.C, q, dir, Rn.t)) { q.by = p.id; q.byT = Rn.t; p.n.shove++; say(p, 'shove', q.id); }
     }
   }
 
   // ---------------- Replays ----------------
   // A solo run is its seed plus every press: direction and how many steps since the last one. Playing those back gives
   // the same run to the row, which is how the daily ranking checks a score and how your ghost runs.
-  function pack(log) { var s = '', i, v; for (i = 0; i < log.length; i += 2) { v = Math.min(log[i + 1], 46655).toString(36); s += (v.length === 1 ? 'abcd' : v.length === 2 ? 'ABCD' : 'WXYZ')[log[i]] + v; } return s; }
-  function unpack(s) {
+  // 0-3 is a press. A round online also has 4-7, pushed by someone in direction 0-3, and 8, nothing (a very long wait).
+  var PK = ['abcdefghi', 'ABCDEFGHI', 'WXYZSTUVR'];
+  function pack(log) { var s = '', i, v; for (i = 0; i < log.length; i += 2) { v = Math.min(log[i + 1], 46655).toString(36); s += PK[v.length - 1][log[i]] + v; } return s; }
+  function unpack(s, all) {
     var out = [], i = 0, c, k, n, v; s = String(s || '');
-    while (i < s.length) { c = s.charAt(i); k = 'abcdABCDWXYZ'.indexOf(c); if (k < 0) return null; n = k < 4 ? 1 : k < 8 ? 2 : 3; v = parseInt(s.substr(i + 1, n), 36); if (!(v >= 0) || s.length < i + 1 + n) return null; out.push(k % 4, v); i += 1 + n; }
+    while (i < s.length) {
+      c = s.charAt(i); for (n = 1; n < 4 && (k = PK[n - 1].indexOf(c)) < 0;) n++;
+      if (n > 3 || (k > 3 && !all) || s.length < i + 1 + n || !/^[0-9a-z]+$/.test(c = s.substr(i + 1, n))) return null;
+      v = parseInt(c, 36); out.push(k, v); i += 1 + n;
+    }
     return out;
   }
   function player(o, str) {                // a run that plays itself; call step() until done
@@ -455,6 +462,39 @@
     while (P.step()) { if (!P.left() && ++idle > 120 * 30) break; if (P.run.i > 120 * 1800) break; }
     return P.run.ps[0].best;
   }
+
+  // ---------------- A round online, played back by everyone in it ----------------
+  // Your own page plays you and keeps a tape: each press and each push you took, with its step. Everyone else plays the
+  // tape back with the same rules and gets the same run, so a finishing time, the moment somebody went out and the row
+  // they reached are worked out on every page, never just read from a message.
+  function Tape() { this.s = ''; this.li = 0; }
+  Tape.prototype.add = function (k, i) { while (i - this.li > 46655) { this.s += pack([8, 46655]); this.li += 46655; } this.s += pack([k, i - this.li]); this.li = i; };
+  // o: as for newRun, x: where they start, from: the step the round opens to presses
+  function Judge(o, x, from) {
+    this.Rn = newRun({ seed: o.seed, world: o.world, mode: o.mode, finish: o.finish, one: o.one, rules: o.rules }); this.p = this.Rn.ps[0]; this.p.x = this.p.sx = x;
+    this.from = from || 0; this.s = ''; this.li = 0; this.up = 0; this.q = []; this.bad = false; this.p.ev = null;
+  }
+  // s: the tape so far, up: the step it is complete to. What was settled before can't change, and nothing is from later than now.
+  Judge.prototype.feed = function (s, up, now) {
+    if (this.bad) return false; up = Math.floor(up);
+    if (typeof s !== 'string' || !(up >= 0) || up < this.up && s.length <= this.s.length) return false;       // an old message, late
+    if (up > now + 240) return false;          // ahead of the round's clock: wait until it isn't
+    var more, i, at = this.li, q = [];
+    if (s.length > 24000 || s.slice(0, this.s.length) !== this.s || !(more = unpack(s.slice(this.s.length), true))) { this.bad = true; return false; }
+    for (i = 0; i < more.length; i += 2) { at += more[i + 1]; if (more[i] < 8) { if (at < this.up || at < this.from || at > up || (more[i] > 3 && this.Rn.mode !== 'stand')) { this.bad = true; return false; } q.push([more[i], at]); } }
+    this.q = this.q.concat(q); this.li = at; this.s = s; this.up = Math.max(this.up, up); return true;
+  };
+  // Play on to step i, or as far as the tape goes; at most `most` steps in one go. True once it is there.
+  Judge.prototype.to = function (i, most) {
+    var Rn = this.Rn, p = this.p, e, n = most || 1e9; i = Math.min(i, this.up);
+    while (Rn.i < i && n-- > 0) {
+      while (this.q.length && this.q[0][1] <= Rn.i) { e = this.q.shift(); if (e[0] < 4) { if (press(p, e[0])) Rn.go = 1; } else shove(Rn.C, p, e[0] - 4, Rn.t); }
+      if (p.fin || (Rn.mode === 'stand' && !p.alive)) { Rn.i = i; Rn.t = i * STEP; this.q.length = 0; break; }        // finished or out: nothing after that counts
+      stepRun(Rn);
+    }
+    return Rn.i >= i;
+  };
+  Judge.prototype.out = function () { return this.Rn.mode === 'stand' && !this.p.alive ? this.p.dt : null; };
 
   // ---------------- Finding a way through (the bots, and the test that no course is impossible) ----------------
   function Heap() { this.a = []; }
@@ -517,5 +557,5 @@
 
   root.RHCore = { W: W, COLS: COLS, STEP: STEP, HOP: HOP, GLIDE: GLIDE, FLY: FLY, WLEN: WLEN, WORLDS: WORLDS, LEN: LEN, DX: DX, DR: DR, LAG: LAG, PACE: PACE, RULES: RULES, rng: rng, hash: hash, mod: mod, clamp: clamp, diff: diff,
     Course: Course, run: run, carX: carX, lightAt: lightAt, trainAt: trainAt, floatAt: floatAt, posX: posX, posZ: posZ, newP: newP, stepP: stepP, start: start, press: press, shove: shove, respawn: respawn,
-    sweepClock: sweepClock, newRun: newRun, pressRun: pressRun, stepRun: stepRun, pack: pack, unpack: unpack, player: player, verify: verify, plan: plan, newBot: newBot, stepBot: stepBot };
+    sweepClock: sweepClock, newRun: newRun, pressRun: pressRun, stepRun: stepRun, pack: pack, unpack: unpack, player: player, verify: verify, Tape: Tape, Judge: Judge, plan: plan, newBot: newBot, stepBot: stepBot };
 })(typeof window !== 'undefined' ? window : globalThis);

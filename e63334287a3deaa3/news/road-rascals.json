@@ -1,0 +1,33 @@
+{
+  "kind": "game",
+  "title": "Road Rascals: hop across roads, canals and rails",
+  "cover": "Hop. Dodge. Don’t dawdle.",
+  "games": [
+    "Road Rascals:roadhop"
+  ],
+  "img": "m/thumbs/roadhop.jpg",
+  "tags": [
+    "Road Rascals",
+    "Arcade",
+    "Online"
+  ],
+  "items": [
+    "Hop row by row through five worlds, from canal boats on Maple Row to launch pads on Orbit Nine, with a street sweeper right behind you.",
+    "Race up to seven other players online on the same course, or shove them in Last one standing. Bots fill the gaps.",
+    "Everyone gets the same daily course, with one ranking and a ghost to chase.",
+    "Unlock 32 characters with coins you pick up. Some change the whole course: the panda turns the traffic into lunch.",
+    "Two of you can play on one keyboard."
+  ],
+  "es": {
+    "Road Rascals: hop across roads, canals and rails": "Road Rascals: cruza calles, canales y vías a saltos",
+    "Hop. Dodge. Don’t dawdle.": "Salta. Esquiva. No te entretengas.",
+    "Road Rascals": "Road Rascals",
+    "Arcade": "Arcade",
+    "Online": "En línea",
+    "Hop row by row through five worlds, from canal boats on Maple Row to launch pads on Orbit Nine, with a street sweeper right behind you.": "Salta fila a fila por cinco mundos, desde los barcos de Paseo del Arce hasta las plataformas de despegue de Órbita Nueve, con una barredora pisándote los talones.",
+    "Race up to seven other players online on the same course, or shove them in Last one standing. Bots fill the gaps.": "Corre en línea contra hasta siete personas en el mismo recorrido, o empújalas en El último en pie. Los bots completan los huecos.",
+    "Everyone gets the same daily course, with one ranking and a ghost to chase.": "Todos tienen el mismo recorrido del día, con un solo ranking y un fantasma que perseguir.",
+    "Unlock 32 characters with coins you pick up. Some change the whole course: the panda turns the traffic into lunch.": "Desbloquea 32 personajes con las monedas que recoges. Algunos cambian todo el recorrido: el panda convierte el tráfico en almuerzo.",
+    "Two of you can play on one keyboard.": "Dos personas pueden jugar en un teclado."
+  }
+}

@@ -2,11 +2,9 @@
 
 `e63334287a3deaa3/roadhop/` · [All notes](../../README.md)
 
-Road Rascals (**preview, admin page only**: `window.RH_PREVIEW` at the top of its `index.html` sends anyone without
-the `roadhop:preview` flag, which the admin page's "Road Rascals (preview)" button sets, back to the Back Room
-before the game loads; localhost always opens it. While it is a preview it has no Back Room card, phone row, typed
-address or What's new entry, and loads no stats.js, elo.js or gamechat.js; `roadhop-launch.md` beside its folder has
-everything ready to paste for opening day), a road-crossing hopper for one player, two on one keyboard, or up to 8
+Road Rascals (open to everyone: a Back Room card in Arcade, a phone row, the typed address `/road-rascals`, a
+[Public Games page](../site/play.md) at `/play/road-rascals/` and a [Leaderboards](../site/stats.md) entry. The preview
+gate at the top of its `index.html` is still there with `window.RH_PREVIEW = false`, so it does nothing), a road-crossing hopper for one player, two on one keyboard, or up to 8
 online (three.js r187 with its r128 layer, `../autores.js`, `../netsmooth.js`, `../elo.js`). It is our own take on
 the genre: the name, the 32 characters, the five worlds, models, sounds, words and numbers are all ours, and nothing
 copies another crossing game; the main character is Basil, a capybara with an orange on its head, and the first
@@ -47,27 +45,47 @@ round wins, row 250). Coins can't be bought and there is no random draw: keep it
 world; `fx` changes the look or the traffic's models only (night, rain, snow, mono, bloom, disco, snack, bath,
 wobble, float, spooky, sparkle, honk), never the rules, so daily scores stay fair.
 
-**Online**: rooms `rooms/cr-<code>` (invites `#cr-<code>`, on the game's own address while it is a preview, so
-friends need the flag too), Quick match uses `cr-pub-1` to `cr-pub-4`, up to 8 people, bots (Normal) fill in except
+**Online**: rooms `rooms/cr-<code>` (invite links are `ascoding11.com/#cr-<code>`), Quick match uses `cr-pub-1` to `cr-pub-4`, up to 8 people, bots (Normal) fill in except
 in party rooms. Each browser writes only its own node `players/<uid>`: `n`, `c`, `x`, `z`, `h`, `ts` for the shared
 rules, plus `ch` (character), `j` (joined), `k` (its last 7 hops with times), `v` (the newest rules it knows), `sv`
-(a shove request), `b` (best row) and, from the host, `hs` (the round: mode, seed, start time, bots, order) and `bt`
-(the bots' hops). Others are shown by replaying whole hops a moment late (`../netsmooth.js` picks how late), not by
-moving to a position. Each player's own browser decides their fate; a shove (Last one standing) is a request the
-pushed player's browser carries out. The host is whoever has been in the room longest; if they leave, the next one
+(a shove request), `b` (best row), `hv` (who they take as host), `rp` (their tape, see below) and, from
+the host, `hs` (the round: mode, seed, start time, bots, order) and `bt` (the bots' hops). Others are shown by replaying
+whole hops a moment late (`../netsmooth.js` picks how late), not by moving to a position; a hop that couldn't happen (too
+far, too soon, before the start) is left out (`fair` in `net.js`). Each player's own browser plays their own rascal; a
+shove (Last one standing) is a request the pushed player's browser carries out, if the pusher was beside them.
+
+**Results are worked out on every page.** Each player's browser keeps a tape (`R.Tape`): every press and every push they
+took, with its step. It goes out as `rp` every 1.4 s, and after their run ends until the round closes. Every other page
+plays it back with the same rules (`R.Judge`), so finishing times, who went out when and the order at the end are the
+same everywhere and are never read from a message (`places()` in `game.js`). So anything that moves or stops a player
+must go through a press or a push that is taped; anything else makes the other pages see a different run. A tape can
+only grow, can't run ahead of the clock and is at most 24,000 characters. Rating and wins count only for a run that
+plays back. The host is whoever has been in the room longest; if they leave, the next one
 takes over the bots (`adopt()`). A bot that is pushed drops the hops it had planned (`stepBot`, when `p.ns` changes)
 and thinks again from its new tile. Rounds with another person in them are rated (`../elo.js`).
 
+**Losing signal, reloading, leaving** (`net.js` joins through [`../netkeep.js`](../site/netkeep.md)): a player whose
+connection drops keeps playing on their own screen, stays in the round for the others until the room forgets them
+(9 s, `FRESH`), and is put back in the same round at the row they reached when the signal returns. While cut off, a
+browser decides nothing for the room (`N.cut`): it doesn't take over as host, run the bots, end
+the round or start the next one. Somebody who loaded the page again waits in the lobby and is out of the running round
+for everyone else (`hostEnd`: their entry no longer names it), and a round that nobody is in any more ends at once. A host
+who comes back gets the room back, or carries on as a guest if someone took over and a new round began
+(`handBack()`). Reloading in the middle of a round leaves that round (`sessionStorage['roadhop:round']` remembers
+it, so the player can't start it again from row 0) and waits in the room for the next one. Leaving with Back and
+returning with Forward opens the menu (`pageshow` in `game.js`).
+
 **Daily course**: the seed is the UTC date. The ranking is one node each in `rooms/cr-d<YYYYMMDD>/players/<uid>`
 with `s` (rows), `ch` and `rp` (the whole run as seed and presses); every score shown is checked by playing the run
-back, and the best one can be chased as a ghost. Yesterday's own node is removed the next time that browser posts.
+back, and the best one can be chased as a ghost. The ranking looks through up to 3,000 rows, a few at a time so
+the page stays smooth, and plays each run back once per visit. Yesterday's own node is removed the next time that browser posts.
 
 **Coming back**: a new world on a solo run pays 10 coins (`G.bonus`); the results say how close you were to your
 best or the next world (`nearLine()`) and show the mission nearest to done (`misLine()`). Online, a race ends 2.5 s
 after the last person is home, whatever the bots are doing, and the host's "Next round" takes the whole room
 straight into the next one.
 
-**Testing**: while `RH_PREVIEW` is true, Characters has an "Unlock everything" switch (`TR` in `game.js`, saved as
+**Testing**: only while `RH_PREVIEW` is true (a preview; off now), Characters has an "Unlock everything" switch (`TR` in `game.js`, saved as
 `roadhop:tester`): every character, and which world runs, bot rounds and 2 players start in. Nothing is saved or
 ranked while it is on; it goes when the game opens.
 

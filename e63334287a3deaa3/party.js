@@ -169,6 +169,7 @@
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', max: 12, nk: 'pufferparty:name' },
     { k: 'ku', n: 'Keyed Up', d: 'keyed-up', max: 8, nk: 'keyedup:name' },
     { k: 'df', n: 'Slide Squad', d: 'drift', max: 8, nk: 'drift:name', ids: { name: 'name', room: 'room', join: 'nRoomB' } },
+    { k: 'cr', n: 'Road Rascals', d: 'roadhop', max: 8, nk: 'roadhop:name' },
     { k: 'qg', n: 'Putt Putt', d: 'putterby', max: 8, nk: 'putterby:name' },
     { k: 'kf', n: 'Smash Dudes', d: 'kerfuffle', max: 4, nk: 'kerfuffle:name' },
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', max: 2, nk: 'glidepuck:name' },

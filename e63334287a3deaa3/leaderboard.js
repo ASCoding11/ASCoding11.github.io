@@ -152,6 +152,7 @@
       'Most waves held': 'Más oleadas aguantadas', 'Wins against bots': 'Victorias contra bots', 'Bot wins': 'Victorias vs. bots',
       'Dunks against bots (all time)': 'Volcadas contra bots (histórico)', 'Dunks': 'Volcadas', 'Most shots in a row (practice)': 'Más tiros seguidos (práctica)',
       'Practice streak': 'Racha de práctica', 'Most wins in a row against bots (Normal or harder)': 'Más victorias seguidas contra bots (Normal o más)', 'Win streak': 'Racha de victorias', 'Tanks knocked out against bots (all time)': 'Tanques eliminados contra bots (histórico)', 'Knockouts': 'Eliminaciones', 'Toughest bot beaten (1 Easy to 4 Expert)': 'Bot más difícil vencido (1 Fácil a 4 Experto)', 'Daily puzzles finished': 'Puzles diarios terminados', 'Best daily streak (any puzzle)': 'Mejor racha diaria (cualquier puzle)',
+      'Best run': 'Mejor partida', 'Best daily course run': 'Mejor recorrido del día', 'Daily best': 'Récord del día', 'Online rounds won (all time)': 'Rondas en línea ganadas (histórico)', 'Rounds won against bots (all time)': 'Rondas ganadas contra bots (histórico)',
       'Bouts won against bots (all time)': 'Asaltos ganados contra bots (histórico)', 'Bouts won': 'Asaltos ganados', 'Most wins in a row (Normal or harder)': 'Más victorias seguidas (Normal o más difícil)',
       'Goals against bots (all time)': 'Goles contra bots (histórico)', 'Goals': 'Goles', 'Most wins in a row against bots': 'Más victorias seguidas contra bots',
       'Spike winners against bots (all time)': 'Remates ganadores contra bots (histórico)', 'Spike winners': 'Remates ganadores',
@@ -431,6 +432,15 @@
       { k: 'wins', l: 'Online wins', f: 'n', u: 'win', rate: 1 / 45 },
       { k: 'answers', l: 'Answers given (all time)', chip: 'Answers', f: 'n', u: 'answer', rate: 1 / 2 },
       { k: 'streak', l: 'Longest answer streak', chip: 'Best streak', f: 'n', u: 'answer', hi: 1000, le: 'answers' }] },
+    // Road Rascals: best and daily are rows hopped in one run (a hop takes an eighth of a second, and the courses get hard long
+    // before the limit here); wins are online rounds with another person in them, botwins rounds against Normal or Hard bots.
+    // The quickest round takes over 15 seconds.
+    { d: 'roadhop', n: 'Road Rascals', st: [
+      { k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
+      { k: 'best', l: 'Best run', chip: 'Best run', f: 'n', u: 'row', hi: 5000 },
+      { k: 'daily', l: 'Best daily course run', chip: 'Daily best', f: 'n', u: 'row', hi: 5000 },
+      { k: 'wins', l: 'Online rounds won (all time)', chip: 'Online wins', f: 'n', u: 'win', rate: 1 / 15 },
+      { k: 'botwins', l: 'Rounds won against bots (all time)', chip: 'Bot wins', f: 'n', u: 'win', rate: 1 / 15 }] },
     { d: 'keyed-up', n: 'Keyed Up', st: [{ k: 'wpm', l: 'Fastest typing (words per minute)', chip: 'Fastest', f: 'n', lo: 1, hi: 260 },
       { k: 'elo', l: 'Elo', f: 'elo', lo: 100, hi: 3000 },
       { k: 'wins', l: 'Online wins', f: 'n', u: 'win', rate: 1 / 15 },
@@ -723,7 +733,7 @@
     win: ['victoria', 'victorias'], pt: ['pt', 'pts'], kill: ['baja', 'bajas'], guess: ['intento', 'intentos'], level: ['nivel', 'niveles'],
     knockout: ['eliminación', 'eliminaciones'], 'final knockout': ['eliminación final', 'eliminaciones finales'], goal: ['gol', 'goles'],
     death: ['muerte', 'muertes'], wreck: ['choque', 'choques'], star: ['estrella', 'estrellas'], run: ['carrera', 'carreras'], race: ['carrera', 'carreras'],
-    round: ['ronda', 'rondas'], puzzle: ['puzle', 'puzles'], day: ['día', 'días'], touch: ['toque', 'toques'], prop: ['objeto', 'objetos'],
+    round: ['ronda', 'rondas'], row: ['fila', 'filas'], puzzle: ['puzle', 'puzles'], day: ['día', 'días'], touch: ['toque', 'toques'], prop: ['objeto', 'objetos'],
     night: ['noche', 'noches'], medal: ['medalla', 'medallas'], line: ['línea', 'líneas'], hider: ['escondido', 'escondidos'],
     escape: ['escape', 'escapes'], dunk: ['volcada', 'volcadas'], crown: ['corona', 'coronas'], clue: ['pista', 'pistas'],
     clear: ['superado', 'superados'], answer: ['respuesta', 'respuestas'], wave: ['oleada', 'oleadas'], watermelon: ['sandía', 'sandías'],
@@ -1258,11 +1268,11 @@
   var TOP_MODES = { stackfall: ['classic', 'sand'] };
   // The daily puzzles rank by their best daily streak (winning every day in a row), not by wins (days played) or fewest
   // guesses (ties at the minimum); the rest pick the board that says "best", not a count that only grows with play.
-  var TOP_PICK = { blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak', rimshot: 'streak', 'tread-duel': 'streak', ringout: 'streak', glidepuck: 'streak', sandspike: 'streak' };
+  var TOP_PICK = { roadhop: 'best', blockstorm: 'mkills', beatvault: 'keys', halfsky: 'endless', 'stat-duel': 'streak', rimshot: 'streak', 'tread-duel': 'streak', ringout: 'streak', glidepuck: 'streak', sandspike: 'streak' };
   ['daily', 'hunch', 'fourcast', 'quartets', 'crosslet', 'sleight', 'nearword', 'warmer', 'hotspot', 'outline', 'unfurl', 'overland', 'ninefold', 'poopdle', 'forkful',
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
-  var TOP_MIN = { blockstorm: 5, coil: 300, ski: 3000, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
+  var TOP_MIN = { roadhop: 50, blockstorm: 5, coil: 300, ski: 3000, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
     rampline: 5, flipline: 200, tidewick: 1000, longhunt: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
     'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putt Putt card at most 36 strokes,

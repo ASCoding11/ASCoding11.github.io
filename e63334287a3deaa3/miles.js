@@ -165,6 +165,7 @@
     'melon-merge': { score: { div: 10, cap: 1500 }, melons: [50, 1500] },
     'puffer-party': { wins: [20, 2000], answers: [1, 1000] },
     'keyed-up': { wins: [20, 2000], races: [5, 1000] },
+    'roadhop': { best: { div: 0.5, cap: 1000 }, daily: { div: 1, cap: 300 }, wins: [20, 2000], botwins: [5, 750] },
     'longhunt': { stars: [25, 1500], open: { div: 10, cap: 1500 } },
     'ski': { score: { div: 50, cap: 2000 }, dist: { div: 5, cap: 1000 }, goals: [25, 1000] },
     'daily': { done: [5, 2000], streak: [10, 1000] }   // every daily puzzle at once, through the Daily Puzzles page's counts
@@ -286,6 +287,7 @@
     'puffer-party': { c: '#BE6416', e: '<circle cx="8" cy="8" r="3.1" fill="#FFE7A8"/><path d="M8 3.3v1.6M8 11.1v1.6M3.3 8h1.6M11.1 8h1.6" stroke="#FFE7A8" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="7.4" r=".75" fill="#3A2208"/>' },
     'keyed-up': { c: '#1F4A3D', e: '<rect x="3.8" y="4.1" width="8.4" height="6.6" rx="1.5" fill="#EFE7D6"/><rect x="5.1" y="4.9" width="5.8" height="4.2" rx="1" fill="#E8552D"/><circle cx="5.7" cy="11.4" r="1.2" fill="#fff"/><circle cx="10.3" cy="11.4" r="1.2" fill="#fff"/>' },
     'paddock': { c: '#1F6F5C', e: '<path d="M4.6 3.6h8v6h-8z" fill="#fff"/><g fill="#22262E"><path d="M4.6 3.6h2v2h-2z"/><path d="M8.6 3.6h2v2h-2z"/><path d="M6.6 5.6h2v2h-2z"/><path d="M10.6 5.6h2v2h-2z"/><path d="M4.6 7.6h2v2h-2z"/><path d="M8.6 7.6h2v2h-2z"/></g><path d="M4 3v10.4" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>' },
+    'roadhop': { c: '#0D6B52', e: '<path d="M2.6 12.6h10.8" stroke="#fff" stroke-width="1.3" stroke-dasharray="2.4 1.5"/><path d="M4 10.2C5 4.6 11 4.6 12 10.2" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="1.2 1.2"/><rect x="5.6" y="4.6" width="4.8" height="4.8" rx="1.2" fill="#C98B52"/><circle cx="8" cy="4" r="1.5" fill="#FF9A2E"/>' },
     'drift': { c: '#B8431A', e: '<path d="M3.2 9.3l1-2.1 1.7-.5 1.3-1.6h3l1.4 1.8 1.4.6v1.8z" fill="#fff" transform="rotate(-8 8 7)"/><circle cx="5.6" cy="9.7" r="1.2" fill="#22262E"/><circle cx="10.7" cy="9" r="1.2" fill="#22262E"/><path d="M3.6 12.4c2.6.4 5.6 0 8.6-1.6" fill="none" stroke="#FFC9A8" stroke-width="1.1" stroke-linecap="round"/>' },
     'gridpop': { c: '#C93556', e: '<rect x="4.3" y="4.2" width="3.3" height="3.3" rx=".5" fill="#fff"/><rect x="8.4" y="4.2" width="3.3" height="3.3" rx=".5" fill="#fff"/><rect x="4.3" y="8.3" width="3.3" height="3.3" rx=".5" fill="#fff"/><rect x="8.4" y="8.3" width="3.3" height="3.3" rx=".5" fill="#FFB8C8"/>' },
     '2048': { c: '#B5761F', e: '<rect x="4" y="4" width="8" height="7.8" rx="1.2" fill="#FFF3D6"/><path d="M6.5 6.6a1.5 1.4 0 1 1 2.6 1L6.5 10.2h3" fill="none" stroke="#6B4410" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>' },

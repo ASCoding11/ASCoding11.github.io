@@ -26,7 +26,8 @@
     forEach: f => { if (isObj(v)) for (const k of only || Object.keys(v).sort(order)) if (f(snap(p + '/' + k, v[k])) === true) return true; return false; } });
   // the part of a list a query asks for
   const pick = (v, q) => { if (!q || !isObj(v)) return v; const by = k => (q.by ? (isObj(v[k]) ? split(q.by).reduce((o, x) => (isObj(o) ? o[x] : undefined), v[k]) ?? null : null) : q.value ? v[k] : k), cmp = (a, b) => (typeof a === 'string' && typeof b === 'string' ? order(a, b) : a === b ? 0 : a === null ? -1 : b === null ? 1 : a < b ? -1 : 1); let l = Object.keys(v).sort((a, b) => cmp(by(a), by(b)) || order(a, b)); if ('from' in q) l = l.filter(k => cmp(by(k), q.from) >= 0); if ('to' in q) l = l.filter(k => cmp(by(k), q.to) <= 0); if (q.first) l = l.slice(0, q.first); if (q.last) l = l.slice(-q.last); const o = {}; l.forEach(k => { o[k] = v[k]; }); Object.defineProperty(o, '__l', { value: l }); return l.length ? o : null; };
-  const info = p => { const s = split(p); return s[0] === '.info' ? (s[1] === 'connected' ? true : 0) : undefined; };
+  let linked = true;      // .info/connected: __line(false) is a page that lost its signal
+  const info = p => { const s = split(p); return s[0] === '.info' ? (s[1] === 'connected' ? linked : 0) : undefined; };
   const look = l => { const i = info(l.p); return i !== undefined ? i : pick(at(l.p), l.q); };
   const fire = l => {
     if (!l.on) return; const v = look(l), s = JSON.stringify(v), was = l.was;
@@ -38,6 +39,7 @@
   const near = (a, b) => a === b || a.startsWith(b + '/') || b.startsWith(a + '/') || !a || !b;
   const news = ops => { for (const [p, v] of ops) put(p, v); for (const l of listeners.slice()) if (l.started && ops.some(([p]) => near(p, l.p))) { try { fire(l); } catch (e) { reportError(e); } } };
   window.__fireIn = news;
+  window.__line = up => { linked = up; for (const l of listeners.slice()) if (l.started && l.p === '.info/connected') fire(l); };
   const write = ops => { ops = ops.map(([p, v]) => [split(p).join('/'), clean(v, p, at(p))]); news(copy(ops)); const done = window.__clk ? __clk.expect() : () => {}; return window.__fireOut(ops).finally(done).then(() => {}); };
   let keyN = 0; const newKey = () => '-T' + Date.now().toString(36) + (keyN++).toString(36).padStart(4, '0') + Math.floor(Math.random() * 1e6).toString(36);
   const ref = (p, q) => {

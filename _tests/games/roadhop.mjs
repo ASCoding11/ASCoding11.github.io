@@ -94,8 +94,40 @@ export default {
       await t.eval(() => { const o = JSON.parse(localStorage['roadhop:save'] || '{}'); Object.assign(o, { best: 40, lastDay: 20261219, streak: 1, day: { d: 20261219, s: 40, rp: 'x', sent: 1 } }); localStorage['roadhop:save'] = JSON.stringify(o); }); await t.load(true); await t.press('#bDaily'); await t.run(500); const sign = () => t.eval(() => /daily · best (\d+)/.exec(document.body.textContent)?.[1]);
       t.same([await sign(), (await saved(t)).streak], ['0', 2], 'today’s best on the sign in the first run of the day, and days in a row'); await hopTo(t, 3); const n = await G(t, () => __rh.G.me.best); await menu(t); const s = await saved(t); t.same([s.day.d, s.day.s, s.best], [20261220, n, 40], 'the day in the save, its best, and the best of all');
     },
+    'the ranking finds the real runs under hundreds of rows that do not play back to what they say': async t => {
+      await t.eval(() => { window.__rhNet = 1; }); await t.press('#bDaily'); await hopTo(t, 6); await menu(t); await t.run(1500); const mine = (await saved(t)).day, day = await t.eval(() => __rh.N.day()), at = 'rooms/cr-d' + day + '/players/';
+      const tapes = await t.eval(() => { const R = __rh.R, d = R.rng(5), a = []; for (let i = 0; i < 700; i++) { const q = new R.Tape(); let s = 300; for (let j = 0; j < 30; j++) q.add(d() * 4 | 0, s += 20 + d() * 60 | 0); a.push(q.s); } return a; });
+      await t.db.write(tapes.map((rp, i) => [at + 'row' + i, { n: 'Guest', c: '#fff', x: 0, z: 0, h: 0, ts: 1, ch: 0, rp, s: 60 }]), null);
+      await t.eval(() => { const N = __rh.N, R = __rh.R, d = N.day(); window.__list = null; let n = 0; const go = () => N.listDay(d, rp => { n++; return R.verify({ seed: R.hash('road-rascals-' + d), world: Math.floor(Date.UTC(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100) / 864e5) % 5, rules: d < 20261224 ? 1 : 2 }, rp); }).then(r => { window.__list = [r.list.map(e => e.s), r.all, n]; }); window.__go = go; go(); });
+      await t.needs(() => !!window.__list, 20000, 'the ranking never came'); t.same(await t.eval(() => window.__list.slice(0, 2)), [[mine.s], 1], 'rows shown, and how many played today');
+      await t.eval(() => { window.__was = window.__list[2]; window.__list = null; window.__go(); }); await t.needs(() => !!window.__list, 20000, 'the ranking never came again'); t.same(await t.eval(() => window.__list[2] - window.__was), 0, 'runs played back again when it opens a second time');
+    },
     'a save from a day that has not come yet does not stand in the way of today': async t => {
       await t.eval(() => { const o = JSON.parse(localStorage['roadhop:save'] || '{}'); o.day = { d: 20270301, s: 90, rp: 'x', sent: 0 }; localStorage['roadhop:save'] = JSON.stringify(o); }); await t.load(true); await t.press('#bDaily'); await hopTo(t, 3); const n = await G(t, () => __rh.G.me.best); await menu(t); const s = await saved(t); t.same([s.day.d, s.day.s], [20261220, n], 'the day in the save, and its best');
+    },
+    'a round played back from its presses ends the same, and a changed one does not count': async t => {
+      const r = await t.eval(() => {
+        const R = __rh.R, out = [];
+        for (let seed = 1; seed <= 6; seed++) for (const mode of ['race', 'stand']) {
+          const o = { seed: seed * 7919, world: seed % 4, mode, finish: mode === 'race' ? 60 : 0, one: mode === 'race', rules: 1 }, Rn = R.newRun(o), p = Rn.ps[0], b = R.newBot(seed, 0.5), tape = new R.Tape(), dice = R.rng(seed), done = () => p.fin || (mode === 'stand' && !p.alive); let end = null, shoved = 0; p.ev = null; b.next = 3;
+          for (let i = 0; i < 9600 && end === null; i++) {
+            if (Rn.t >= 3) { const n = p.q.length; R.stepBot(Rn, p, b); if (p.q.length > n) tape.add(p.q[p.q.length - 1], Rn.i); if (mode === 'stand' && dice() < 0.01) { const d = dice() * 4 | 0; tape.add(4 + d, Rn.i); if (R.shove(Rn.C, p, d, Rn.t)) shoved++; } }
+            R.stepRun(Rn); if (done()) end = Rn.i;
+          }
+          const up = end === null ? Rn.i : end, judge = (s, u, now) => { const J = new R.Judge(o, 0, 360); J.feed(s, u, now === undefined ? u : now); J.to(J.up); return J; }, J = judge(tape.s, up), same = J => !J.bad && (J.p.fin || null) === (p.fin || null) && J.p.best === p.best && J.out() === (mode === 'stand' && !p.alive ? p.dt : null);
+          const early = new R.Tape(); early.add(0, 20); const pushed = new R.Tape(); pushed.add(4, 400); const late = new R.Judge(o, 0, 360); late.feed('', 1200, 1200); late.feed(tape.s, up, up); const other = new R.Judge(o, 0, 360); other.feed(tape.s, up, up); const two = new R.Tape(); two.s = (tape.s[0] === 'A' ? 'B' : 'A') + tape.s.slice(1); two.li = tape.li; two.add(0, up + 50); other.feed(two.s, up + 300, up + 300);
+          out.push([same(J), judge(tape.s, up, up - 600).up === 0, judge(early.s, 600).bad, judge(pushed.s, 600).bad === (mode === 'race'), late.bad, other.bad, mode === 'race' || shoved > 0].map(Number).join(''));
+        }
+        return out;
+      });
+      t.same(r.filter(x => x !== '1111111').length, 0, 'rounds where something was off (same end, ahead of the clock, before the start, pushes, filled in later, changed): ' + r.join(' '));
+    },
+    'a hop online goes one row at a time, after the start and no faster than legs allow': async t => {
+      const r = await t.eval(() => {
+        const C = __rh.R.newRun({ seed: 7919, world: 0, mode: 'race', finish: 60, one: true }).C, m = new __rh.N.Remote(0, 0), ok = e => m.fair(C, e, 10), hop = (n, at, r0, r1) => [n, at, 'h', 0, r0, 0, r1, 0, 0.125, -1, 0, 0];
+        const a = [ok(hop(1, 3.5, 30, 31)), ok(hop(1, 3.5, 0, 2)), ok(hop(1, 1, 0, 1)), ok(hop(1, 3.5, 0, 1))]; m.p.r = 1; return a.concat([ok(hop(2, 3.52, 1, 2)), ok(hop(2, 4, 'x', 2))]).map(Number).join('');
+      });
+      t.same(r, '000100', 'from 30 rows ahead, two rows, before the start, a good one, too soon, no row');
     },
   },
   online: {
@@ -104,6 +136,17 @@ export default {
     then: async (a, b, both) => {
       await a.press('#netStart'); const on = t => t.eval(() => __rh.G.mode === 'online' && __rh.G.Rn.t >= __rh.G.go); a.need(await both(9000, async () => await on(a) && await on(b)), 'the round did not start for both'); a.same(await a.eval(() => __rh.G.Rn.C.seed), await b.eval(() => __rh.G.Rn.C.seed), 'the course'); const row = t => t.eval(() => __rh.G.Rn.ps.find(p => p.nid && p !== __rh.G.me && !p.bot).r);
       let me = 0, seen = 0; for (let i = 0; i < 10 && !(me > 0 && seen === me); i++) { await a.key('ArrowUp', 30); await both(700); me = await a.eval(() => __rh.G.me.r); seen = await row(b); } a.check(me > 0 && seen === me, `the first player is on row ${me}, the second window shows them on row ${seen}`);
+      // one of them has no signal for 12 s: the other one plays the bots, and when the signal is back both see the same race
+      const path = await a.eval(() => 'rooms/' + __rh.N.room + '/players'), st = t => t.eval(() => ({ host: __rh.N.amHost, mine: __rh.G.bots.length, on: __rh.G.mode === 'online', bots: __rh.G.Rn.ps.filter(p => p.bot).map(p => p.best) }));
+      const same = async (who, host) => { const [x, y] = [await st(a), await st(b)]; a.same([x.on, y.on, x.host, y.host, x.mine > 0, y.mine > 0], [true, true, host === a, host === b, host === a, host === b], who + ': both in the race, who is host, and who plays the bots'); a.check(x.bots.every((r, i) => Math.abs(r - y.bots[i]) < 6), `${who}: the bots are at ${x.bots} for one and ${y.bots} for the other`); };
+      await b.db.cut(b.page); await both(12000); b.same((await st(b)).host, false, 'whether who lost the signal thinks they are host'); await b.db.back(b.page, path); await both(3000); await same('the guest is back', a);
+      await a.db.cut(a.page); await both(12000); b.same((await st(b)).host, true, 'whether the other one is host by now'); await a.db.back(a.page, path); await both(3000); await same('the host is back', b);
+      // loading the page again is leaving the round: you wait for the next one
+      const now = t => t.eval(() => __clk.now); await a.load(true); await a.run(Math.max(0, await now(b) - await now(a))); await a.press('#joinRoom'); a.need(await both(9000, () => a.eval(() => __rh.N.on && !!__rh.N.hs)), 'not back in the room after a reload'); await both(1500);
+      a.same((await st(a)).on, false, 'whether you are in the same round again from row 0 after a reload');
+      // ... and for the others you are out of it. When the last one in the round goes too, it is over: nobody waits for it
+      await b.eval(() => { __rh.G.Rn.ps.forEach(p => { p.gone = 0; }); }); await both(1000); b.same(await b.eval(() => __rh.G.Rn.ps.some(p => p.nid && !p.bot && p !== __rh.G.me && p.gone > 0)), true, 'whether somebody who loaded the page again is out of the round');
+      await b.db.cut(b.page); a.need(await both(20000, () => a.eval(() => __rh.N.amHost && __rh.N.hs.ph !== 'run')), 'a round that nobody is in any more goes on');
     },
   },
   breaks: [
@@ -111,6 +154,8 @@ export default {
     { name: 'leaving the daily course loses the best', file: 'game.js', find: "|| G.mode === 'daily') keepBest();", put: ') keepBest();', test: 'today’s best is kept when you leave the daily course before it ends' },
     { name: 'an old tab does not look at the save', file: 'game.js', find: 'if (TR) return; var o = load()', put: 'return; var o = load()', test: OLDTAB },
     { name: 'a run of yesterday takes today off the ranking', file: 'net.js', find: '&& +old > day && +old <= N.day()) return;', put: '&& false) return;', test: OLDTAB },
+    { name: 'the ranking gives up after 400 rows', file: 'net.js', find: 'n < 3000', put: 'n < 400', test: 'the ranking finds the real runs under hundreds of rows that do not play back to what they say' },
+    { name: 'every run is played back again each time', file: 'net.js', find: 'if (!(q in played)) ', put: '', test: 'the ranking finds the real runs under hundreds of rows that do not play back to what they say' },
     { name: 'a worse best goes over a better one on the ranking', file: 'net.js', find: 'if (v && v.s > o.s && check(', put: 'if (false && check(', test: BETTER },
     { name: 'a row that is no good any more stays', file: 'net.js', find: " && check(String(v.rp || '')) >= v.s", put: '', test: BETTER },
     { name: 'every go sends the best again', file: 'game.js', find: ' && sv.day !== posting', put: '', test: BETTER },
@@ -131,6 +176,16 @@ export default {
     { name: 'a new world pays nothing', file: 'game.js', find: 'G.bonus += 10; sv.coins += 10;', put: 'G.bonus += 10;', test: 'a mission pays once, the moment it is done, and a new world pays too' },
     { name: 'the boat floats off without you', file: 'core.js', find: 'if (p.ride >= 0) p.x = carX(l, p.ride, t) + p.off;', put: '', test: 'a boat carries you along, and beside it is the water' },
     { name: 'you can stand on the water', file: 'core.js', find: "say(p, 'log'); }\n      else { die(p, 'splash', t); return; }", put: "say(p, 'log'); }", test: 'a boat carries you along, and beside it is the water' },
+    { name: 'without signal you are host of everybody’s bots', file: 'net.js', find: 'if (N.cut) { if (N.onTick) N.onTick(false); return; }', put: '', test: 'online' },
+    { name: 'back again, and still playing the bots of the new host', file: 'game.js', find: '&& G.bots.length) handBack();', put: '&& false) handBack();', test: 'online' },
+    { name: 'a reload is a new life', file: 'game.js', find: "O.done = sessionStorage.getItem('roadhop:round') || '';", put: '', test: 'online' },
+    { name: 'a tape can be changed afterwards', file: 'core.js', find: 's.slice(0, this.s.length) !== this.s || ', put: '', test: 'a round played back from its presses ends the same, and a changed one does not count' },
+    { name: 'a press counts before the start', file: 'core.js', find: ' || at < this.from', put: '', test: 'a round played back from its presses ends the same, and a changed one does not count' },
+    { name: 'a push is left out of a round played back', file: 'core.js', find: ' else shove(Rn.C, p, e[0] - 4, Rn.t); }', put: ' }', test: 'a round played back from its presses ends the same, and a changed one does not count' },
+    { name: 'a hop can start far ahead', file: 'net.js', find: ' || e[4] - r0 > reach) return false;', put: ') return false;', test: 'a hop online goes one row at a time, after the start and no faster than legs allow' },
+    { name: 'a hop counts before the start', file: 'net.js', find: " || t < 2.9) return false;", put: ') return false;', test: 'a hop online goes one row at a time, after the start and no faster than legs allow' },
+    { name: 'who loads the page again still counts as racing', file: 'game.js', find: ' && (o.rd === h.id || t < 8) && t - J.up * R.STEP < 9', put: '', test: 'online' },
+    { name: 'a round that nobody is in goes on', file: 'game.js', find: '(!N.cut && now > h.t0 + 8000 && ', put: '(false && ', test: 'online' },
     { name: 'nobody sees your hops', file: 'net.js', find: "this.a.push([this.s].concat(e));", put: '', test: 'online' },
     { name: 'the pause does not stop the traffic', file: 'game.js', find: 'else if (!G.paused) { G.acc += dt;', put: 'else { G.acc += dt;' },
     { name: 'nothing is saved', file: 'game.js', find: "try { localStorage.setItem('roadhop:save', JSON.stringify(sv)); } catch (e) {}", put: '' },
