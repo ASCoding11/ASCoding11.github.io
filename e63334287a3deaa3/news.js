@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.277.1', title: 'WWII Frontline: Crossroads: the winning kill counts on the score table', kind: 'fix',
+     tags: ['WWII Frontline: Crossroads'], items: [
+      'When a computer soldier wins the match, his last kill now shows next to his name, so each side\'s kills add up to its score.']},
     {date: '2027-01-01', version: '2.277', title: 'Full Paddock', kind: 'game',
      games: ['Full Paddock:paddock'], img: 'm/thumbs/paddock.jpg', tags: ['Full Paddock', 'Racing'], items: [
       '27 cars, from a town hatchback to a Grand Prix single-seater, and every one drives differently.',

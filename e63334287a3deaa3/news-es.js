@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "WWII Frontline: Crossroads: the winning kill counts on the score table": "WWII Frontline: Crossroads: la baja decisiva cuenta en el marcador",
+    "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
+    "When a computer soldier wins the match, his last kill now shows next to his name, so each side's kills add up to its score.": "Cuando un soldado del ordenador gana la partida, su última baja ya aparece junto a su nombre, así que las bajas de cada bando suman su puntuación.",
     "Full Paddock": "Full Paddock",
     "Racing": "Carreras",
     "27 cars, from a town hatchback to a Grand Prix single-seater, and every one drives differently.": "27 autos, desde uno pequeño de ciudad hasta un monoplaza de Gran Premio, y cada uno se maneja distinto.",
