@@ -48,7 +48,7 @@
   var GAMES = [
     ['site', 'The website, not a game'],
     ['rumble-karts', 'Rumble Karts'], ['shell-crackers', 'Shell Crackers'], ['backrooms-1v1', 'Backrooms 1v1–4v4'],
-    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Slither Snake'], ['ski', 'Powder Flip'], ['trivium', 'Trivium'],
+    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Slither Snake'], ['turf', 'Patch Attack'], ['ski', 'Powder Flip'], ['trivium', 'Trivium'],
     ['showdown', 'Showdown'], ['chromaflage', 'Chromaflage'], ['spire', 'Spire'], ['turbo-trail', 'Turbo Trail'],
     ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Props vs Hunters'], ['tumble-trials', 'Tumble Trials'],
     ['puffer-party', 'Puffer Party'], ['keyed-up', 'Keyed Up'], ['drift', 'Slide Squad'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Tower Defense'], ['bunkfall', 'Bed Battles'], ['hush-pools', 'Dark Splash'], ['sky-duel', 'Sky Duel'], ['threeline', 'Threeline'], ['stormrig', 'Stormrig'], ['longspur', 'Longspur'], ['groundbreaker', 'Groundbreaker'], ['hemlock', 'Starving Trials'], ['ironveil', 'WWII: Frontline'], ['putterby', 'Putt Putt'], ['kerfuffle', 'Smash Dudes'], ['fairwild', 'Golf Tour'], ['surf', 'Greenroom'], ['skate', 'Curb Club'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['pitchside', 'Pitchside'], ['ironwing', 'WWII: Ironwing'], ['slickwater', 'Grand Burglary'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']

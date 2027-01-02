@@ -43,7 +43,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   // pause
   'Paused': 'En pausa', "The arena keeps going while you're here.": 'La arena sigue mientras estás aquí.', 'The arena is waiting for you.': 'La arena te espera.',
   'You run this room. Changes start a new round.': 'Tú manejas esta sala. Los cambios empiezan una ronda nueva.', 'Bots on': 'Con bots', 'No bots': 'Sin bots',
-  'Keep playing': 'Seguir jugando', 'Copy invite link': 'Copiar invitación', 'Invite link copied.': 'Invitación copiada.', 'Controls': 'Controles', 'Screen shake: on': 'Temblor de pantalla: sí', 'Screen shake: off': 'Temblor de pantalla: no', 'Leave': 'Salir',
+  'Keep playing': 'Seguir jugando', 'Copy invite link': 'Copiar invitación', 'Invite link copied.': 'Invitación copiada.', 'Controls': 'Controles', 'Screen shake: on': 'Temblor de pantalla: sí', 'Screen shake: off': 'Temblor de pantalla: no', 'Party chat: on': 'Chat del grupo: sí', 'Party chat: off': 'Chat del grupo: no', 'Party chat is off. Turn it on in Pause.': 'El chat del grupo está apagado. Enciéndelo en Pausa.', 'Leave': 'Salir',
   'Up': 'Arriba', 'Left': 'Izquierda', 'Down': 'Abajo', 'Right': 'Derecha', 'Sound on / off': 'Sonido sí / no',
   // online
   'Connecting…': 'Conectando…', 'Finding an arena…': 'Buscando una arena…', 'Still signing in…': 'Todavía conectando…', 'That room is full. Try another code.': 'Esa sala está llena. Prueba otro código.',

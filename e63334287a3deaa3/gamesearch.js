@@ -112,6 +112,7 @@
     'gridpop': 'blocks grid lines block puzzle',
     'smooshery': 'merge combine mix craft create elements discover collect clay alchemy puzzle relaxing',
     'coil': 'snake worm slither grow io',
+    'turf': 'land grab territory claim area io loop ribbon felt sewing teams',
     'lunge-line': 'sword swords fencing duel pixel fighting 1v1',
     'kerfuffle': 'fighting fighter platform fighter brawl brawler knockback',
     'beatvault': 'rhythm music beat jump one button geometry cube',
@@ -256,7 +257,7 @@
     'stackfall': 's', 'melon-merge': 's', '2048': 's', 'gridpop': 's', 'smooshery': 's',
     'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o', 'ski': 's', 'surf': 's', 'skate': 's',
     'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2', 'groundbreaker': 's',
-    'coil': 'o', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
+    'coil': 'o', 'turf': 'os', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
     'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's', 'crosswind': 's',
     'hype-cycle-exchange': 's', 'boxed': 'sd'
   };
@@ -286,8 +287,8 @@
       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
       'Basketball, soccer, football, volleyball, air hockey, golf big and mini, skiing, surfing and skateboarding.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire, golf grande y mini, esquí, surf y skate.',
       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
-      'Quick games with a joystick feel: a snake arena, two one-button runners, tower defense, a garden to sweep and a flood to clear.':
-        'Juegos rápidos con sensación de joystick: una arena de serpientes, dos juegos de correr con un botón, defensa de torres, un jardín que barrer y una inundación que despejar.',
+      'Quick games with a joystick feel: a snake arena, a land grab, two one-button runners, tower defense, a garden to sweep and a flood to clear.':
+        'Juegos rápidos con sensación de joystick: una arena de serpientes, una pelea por la tierra, dos juegos de correr con un botón, defensa de torres, un jardín que barrer y una inundación que despejar.',
       'Snakes, runners, tower defense and more.': 'Serpientes, carreras, defensa de torres y más.',
       'On the court, the field and the green': 'En la cancha, el campo y el green', 'Duels, brawls and battles': 'Duelos, peleas y batallas', 'Snakes, runners and more': 'Serpientes, carreras y más',
       'A stock market game: trade the rumors, beat the index.': 'Un juego de bolsa: opera con los rumores y supera al índice.',
