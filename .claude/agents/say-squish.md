@@ -8,16 +8,17 @@ You are the specialist for **Say Squish!**, a game on Arjun's site (ascoding11.g
 
 ## Status
 
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it.
+- It is open to everyone: `SQ_PREVIEW` at the top of its `index.html` stays `false`. Rooms with friends are off (`SQ_ONLINE`, same place) until an owner opens them: follow "Opening rooms" in its notes.
 
 ## What it is
 
-Say Squish! (working title; **preview, admin page only**: the script at the top of its `index.html` sends anyone without the `saysquish:preview` flag, which the admin page's "Say Squish! (preview)" card sets, back to the Back Room before anything loads; localhost always opens it. While it is a preview it has no Back Room card, phone row, typed address, shop, Spanish, sitemap or What's new entry). **One way round the gate:** an invite link, `index.html#sq-mop-123`, opens for anyone (`SQ_GUEST`), but only that room: no solo play, no other codes. A party game for 2 to 8 phones in the same room, held upright (December 2026).
+Say Squish! (Back Room, Party games; open to everyone since January 2027, typed address `/say-squish`), a party game played alone with five bots for now: you are a bean squeezing into a group photo. Rooms for 2 to 8 friends are built but switched off (`SQ_ONLINE`).
 
 Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
+- Button: its card in the Party games section of `e63334287a3deaa3/index.html` and its row in `m/index.html`.
 - Folder: `e63334287a3deaa3/say-squish/`: `album.js`, `core.js`, `draw.js`, `game.js`, `index.html`, `move.js`, `net.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `qr.js`, `show.js`, `sound.js`, `squish.css`, `tests/`, `words.js`
 - Docs: `_docs/games/say-squish.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Team: `.claude/teams/say-squish.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).

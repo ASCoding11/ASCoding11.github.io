@@ -9,7 +9,7 @@
   'use strict';
   var SQ = window.SQ, Sh = window.SQShow, D = window.SQDraw, Mv = window.SQMove, W = window.SQWords, Snd = window.SQSound, Al = window.SQAlbum, Net = window.SQNet, C = D.C, $ = function (id) { return document.getElementById(id); }, cv = $('view'), c = cv.getContext('2d'), clamp = SQ.clamp;
   var mode = '', M = null, V = null, me = 0, job = null, one = '', tapped = false, asked = false, away = false, view = { x: 0, U: 60, U0: 60, zoom: 1, W: 1, H: 1, y: 1, dpr: 1 }, now = 0, pageAt = 0, last = 0, acc = 0, fx = [], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, shake = 0, page = '', used = {}, over = false;
-  var BOTS = ['Mop', 'Fig', 'Gus', 'Dot', 'Tuna', 'Wanda', 'Biscuit', 'Kev', 'Olive', 'Bongo', 'Pudding', 'Nell'], GUEST = window.SQ_GUEST, HASH = location.hash.slice(1);
+  var BOTS = ['Mop', 'Fig', 'Gus', 'Dot', 'Tuna', 'Wanda', 'Biscuit', 'Kev', 'Olive', 'Bongo', 'Pudding', 'Nell'], GUEST = window.SQ_GUEST, ONLINE = !!window.SQ_ONLINE, HASH = location.hash.slice(1);
   var store = { get: function (k) { try { return localStorage.getItem('saysquish:' + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem('saysquish:' + k, v); } catch (e) {} } };
   var look = parseInt(store.get('look'), 10), name = store.get('name') || ''; if (!(look >= 0 && look < 8)) look = Math.floor(Math.random() * 8);
   function put(e, t) { if (e.__t !== t) { e.__t = t; e.textContent = t; } }
@@ -71,9 +71,11 @@
   var busy = false;
   // r: a code, or '' for a new room
   async function enter(r) {
-    if (busy) return; busy = true; $('name').onchange(); msg('Opening the room…'); ['goFriends', 'goSolo', 'goCode'].forEach(function (i) { $(i).disabled = true; });
+    if (!ONLINE || busy) return; busy = true; $('name').onchange(); msg('Opening the room…'); ['goFriends', 'goSolo', 'goCode'].forEach(function (i) { $(i).disabled = true; });
     try { await (r ? Net.join(r) : Net.create()); r = Net.room; $('goFriends').textContent = 'Play with friends'; $('goFriends').onclick = friends; mode = 'net'; M = null; store.set('room', r); try { history.replaceState(null, '', '#sq-' + r); } catch (e) {} msg(''); lobby(); } catch (e) { Net.leave(); mode = ''; go('menu'); msg(e && e.message || 'That did not work.', true); } finally { busy = false; ['goFriends', 'goSolo', 'goCode'].forEach(function (i) { $(i).disabled = false; }); if (GUEST) guestMenu(); }
   }
+  // rooms are off (SQ_ONLINE in index.html): one Play button, and nothing that leads to a room
+  function alone() { ['goFriends', 'goCode', 'codeRow'].forEach(function (i) { $(i).hidden = true; }); $('goSolo').textContent = 'Play'; $('goSolo').className = 'go'; $('menu').classList.add('alone'); }
   function guestMenu() { ['goSolo', 'goCode', 'codeRow'].forEach(function (i) { $(i).hidden = true; }); $('goFriends').textContent = 'Join the room'; $('goFriends').onclick = function () { enter(HASH.replace(/^sq-/, '')); }; }
   function link() { return location.origin + location.pathname.replace(/index\.html$/, '') + '#sq-' + Net.room; }
   function lobby() { over = false; if (V && V.kind !== 'crowd') V = null; Al.stop(); M = null; me = -1; seen = ''; pickOpen(false); $('lobCode').textContent = Net.room.replace('-', ' '); window.SQQr.draw($('qr'), link(), C.ink, '#fffdf7'); go('lobby'); people(); Snd.music(''); }
@@ -182,7 +184,7 @@
   $('again').onclick = function () { Snd.play('card'); Al.stop(); if (mode === 'net') { if (Net.host) { M = null; Net.sendT = 0; } lobby(); return; } if (job != null) { var i = saved()[job] && job + 1 < Sh.JOBS.length ? job + 1 : job; doJob(i); } else if (one) solo1(one); else $('quick').onclick(); };
   $('endMenu').onclick = function () { Snd.play('card'); quit(); }; $('save').onclick = function () { put($('save'), 'Wait…'); Al.save(M, function (t) { put($('save'), t || 'Save the album'); setTimeout(function () { put($('save'), 'Save the album'); }, 2500); }); };
   function quit() { var n = mode === 'net'; if (n) { Net.leave(); if (!GUEST) try { history.replaceState(null, '', location.pathname); } catch (e) {} } if (!n && (job != null || one)) { mode = ''; M = null; job = null; one = ''; crowd([{ look: look }]); solo(); Snd.music(''); } else menu(true); }
-  function pause() { $('pzT').textContent = mode === 'net' ? 'Menu' : 'Paused'; put($('mute'), Snd.muted ? 'Sound is off' : 'Sound is on'); $('resume').textContent = mode === 'net' ? 'Back' : 'Carry on'; $('leave').textContent = mode === 'net' ? 'Leave the room' : 'Give up'; back = page; go('pause'); Snd.play('tap'); }
+  function pause() { $('pzT').textContent = mode === 'net' ? 'Menu' : 'Paused'; put($('mute'), Snd.muted ? 'Sound is off' : 'Sound is on'); $('resume').textContent = mode === 'net' ? 'Back' : 'Carry on'; $('leave').textContent = mode === 'net' ? 'Leave the room' : 'Give up'; if (!matchMedia('(any-pointer:coarse)').matches) $('keys').textContent = 'Arrow keys or WASD to move. Space hops: from close you knock people over, from further away you land on their head. Hold still and you smile.'; back = page; go('pause'); Snd.play('tap'); }
   var back = ''; function resume() { go(M && M.ph === 'play' ? '' : back); if (mode === 'net') { seen = page === 'lobby' ? '' : seen; } last = performance.now(); }
   $('menuBtn').onclick = pause; $('resume').onclick = function () { Snd.play('tap'); resume(); }; $('leave').onclick = function () { Snd.play('card'); quit(); }; $('mute').onclick = function () { Snd.muted = !Snd.muted; put($('mute'), Snd.muted ? 'Sound is off' : 'Sound is on'); Snd.play('tap'); }; $('rejoin').onclick = function () { enter(HASH.replace(/^sq-/, '')); };
 
@@ -505,7 +507,7 @@
     get fav() { return M && M.favs && mode === 'net' ? M.id % 1e6 + ':' + (M.favs[Net.uid] || '') : ''; },
     voted: function (u, t) { var a = String(t || '').split(':'); if (!M || +a[0] !== M.id % 1e6 || a.length !== 2) return; var f = M.favs = M.favs || {}, k = /^\d\.\d$/.test(a[1]) ? a[1] : ''; if ((f[u] || '') === k) return; if (k) f[u] = k; else delete f[u]; if (page === 'end') { Snd.play('join', 0.6); liked(''); } }, swap: function (still) { swap(); Snd.quiet = !!still; }, freeLook: freeLook,
     follow: function (m) { if (!m) { if (page !== 'end' && (M || page !== 'lobby')) lobby(); return; } if (page === 'end' && M && M.id === m.id || over && !M && m.ph === 'end') return; if (!M || M.id !== m.id) { if (m.ph === 'end') return; begin(m); } else { var was = me; M = m; me = M.seats.findIndex(function (s) { return s.uid === Net.uid; }); if (V && V.S) { V.names = M.seats.map(function (s) { return s.name; }); if (M.S) { V.S = M.S; if (me !== was) seated(); } } } } });
-  Net.set.r = 5; size(); menu(); if (/^sq-[a-z]{3,8}-\d{3}$/.test(HASH)) { if (GUEST) guestMenu(); else { $('goFriends').textContent = 'Join ' + HASH.slice(3).replace('-', ' '); $('goFriends').onclick = function () { enter(HASH.slice(3)); }; } go('menu'); }
+  Net.set.r = 5; if (!ONLINE) alone(); size(); menu(); if (/^sq-[a-z]{3,8}-\d{3}$/.test(HASH)) { if (!ONLINE) { msg('Playing with friends isn\'t open yet. Bots are.'); try { history.replaceState(null, '', location.pathname); } catch (e) {} } else if (GUEST) guestMenu(); else { $('goFriends').textContent = 'Join ' + HASH.slice(3).replace('-', ' '); $('goFriends').onclick = function () { enter(HASH.slice(3)); }; } go('menu'); }
   requestAnimationFrame(frame);
   window.__sq = { get M() { return M; }, get S() { return M && M.S; }, get V() { return V; }, get me() { return me; }, get page() { return page; }, get mode() { return mode; }, view: view, input: input, stick: stick, hop: hopNow, net: Net, sound: Snd, begin: function (o) { mode = 'solo'; job = null; begin(Sh.make(o)); }, cast: cast };
 })();

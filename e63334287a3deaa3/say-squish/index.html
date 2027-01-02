@@ -2,13 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While SQ_PREVIEW is true the game opens only in a browser that holds the preview flag ('saysquish:preview' = '1',
-   set by the "Say Squish! (preview)" card on the admin page), or on localhost. Anyone else is sent to the Back Room before
-   anything loads. ONE WAY ROUND IT, the same as Wet Paint's: an invite link (this page with #sq-word-123 at the end) lets a friend without the
-   flag into that room, and only into that room (SQ_GUEST in game.js). To open the game to everyone, set this to false and do the rest of
-   the checklist in .claude/skills/new-game/SKILL.md. Page-only gating: it is not security. */
-window.SQ_PREVIEW = true;
+/* PREVIEW GATE, off since January 2027: the game is open to everyone. While SQ_PREVIEW is true the game opens only in a browser that
+   holds the preview flag ('saysquish:preview' = '1'), or on localhost, and anyone else is sent to the Back Room before anything loads.
+   ONE WAY ROUND IT: an invite link (this page with #sq-word-123 at the end) lets a friend without the flag into that room, and only into
+   that room (SQ_GUEST in game.js). Page-only gating: it is not security. */
+window.SQ_PREVIEW = false;
+/* ROOMS WITH FRIENDS, off for now. While SQ_ONLINE is false the menu has one Play button (bots and the solo jobs), nothing opens or joins a
+   room, and an old invite link opens the plain menu. To open rooms, set it to true and follow "Opening rooms" in _docs/games/say-squish.md.
+   The tests set it before the page loads. */
+if (window.SQ_ONLINE === undefined) window.SQ_ONLINE = false;
 (function () {
   if (!window.SQ_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -19,9 +23,13 @@ window.SQ_PREVIEW = true;
 })();
 </script>
 <script src="/namefilter.js"></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="say-squish" data-name="Say Squish!" data-after="#goSolo" data-class="alt" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/keepsave.js"></script> <!-- an old tab never saves over a newer one -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Say Squish!</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/say-squish/">
+<meta name="description" content="Say Squish!: a party game about one group photo. Shove, hop and squash your way to the front before the flash. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#efe1c4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
