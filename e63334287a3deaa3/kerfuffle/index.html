@@ -129,6 +129,10 @@ select.text option{background:#151933;color:#f3f5ff}
 .pickinfo{margin:8px 0 0;font:500 13px/1.45 var(--f-u);color:var(--ink-2);min-height:4.4em}
 .pickinfo b{color:var(--ink);font:400 18px var(--f-d);letter-spacing:.03em;text-transform:uppercase;margin-right:4px}
 .pickinfo em{font-style:normal;color:var(--gold)}
+/* Fight! stays at the bottom of the screen until you have scrolled down to its own place */
+.go{position:sticky;bottom:0;z-index:2;margin:0 -8px;padding:14px 8px max(16px,env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(11,13,26,0),rgba(11,13,26,.99) 24%);pointer-events:none}
+.go .cta{pointer-events:auto}
+.go+.group{margin-top:0}
 .group{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .row+.row{margin-top:10px}
@@ -247,8 +251,8 @@ body.touch .keys .tt{order:-1}
           <div class="seg" role="radiogroup" data-set="stocks"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="5">5</button></div>
           <select class="text" data-sel="stage" aria-label="Stage"></select>
         </div>
-        <div class="row"><button id="practice" class="cta" type="button">Fight!</button></div>
       </div>
+      <div class="go"><button id="practice" class="cta" type="button">Fight!</button></div>
 
       <div class="group">
         <span class="label">Online</span>

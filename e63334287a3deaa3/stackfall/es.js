@@ -16,6 +16,7 @@
     'Lines': 'Líneas', 'Level': 'Nivel', 'Grains cleared': 'Granos borrados', 'New best!': '¡Nuevo récord!', 'Game over': 'Fin del juego',
     'Biggest chain ×{a} · {b} clears · {c} colours': 'Cadena más larga ×{a} · {b} borrados · {c} colores',
     '{a} quads · {b} T-spin clears · best combo {c}': '{a} cuádruples · {b} T-spins · mejor combo {c}',
+    'Move piece': 'Mover', 'Hold piece': 'Reservar', 'Turn': 'Girar',
     'Move (hold to slide)': 'Mover (mantén para deslizar)', 'Hold (Classic)': 'Reservar (Clásico)', 'SPACE': 'ESPACIO', 'C / SHIFT': 'C / SHIFT',
     'On a touch screen, use the buttons: arrows to move, the chevron to soft drop, the round arrows to turn, and Drop to slam the piece down.': 'En una pantalla táctil, usa los botones: flechas para mover, el ángulo para bajar, las flechas redondas para girar y Soltar para dejar caer la pieza de golpe.',
     'Got it': 'Entendido', 'Change keys': 'Cambiar teclas',

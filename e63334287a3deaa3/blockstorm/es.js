@@ -101,7 +101,7 @@
     // ---- HUD ----
     'Fire': 'Disparar', 'FIRE': 'TIRO', 'JUMP': 'SALTO', 'AIM': 'MIRA', 'RELOAD': 'CARGA', 'SWAP': 'ARMA', 'SHOVE': 'EMPUJE', 'Pause': 'Pausa',
     'SPAWN SHIELD ACTIVE': 'ESCUDO DE APARICIÓN ACTIVO', 'LOW HEALTH': 'POCA VIDA', 'SHIELD': 'ESCUDO', 'HEALTH': 'VIDA',
-    'WASD move · SPACE jump · SHIFT aim · F shove · R reload · 1-4 swap · TAB scores': 'WASD moverse · ESPACIO saltar · SHIFT apuntar · F empujar · R recargar · 1-4 arma · TAB tabla',
+    'WASD move · CLICK fire · SPACE jump · SHIFT aim · F shove · R reload · 1-4 swap · TAB scores': 'WASD moverse · CLIC disparar · ESPACIO saltar · SHIFT apuntar · F empujar · R recargar · 1-4 arma · TAB tabla',
     'ELIMINATED': 'ELIMINADO', 'SCOREBOARD': 'TABLA', 'JOINING': 'ENTRANDO', 'Dropping you onto a tower…': 'Te dejamos en una torre…', 'No weapon': 'Sin arma',
     'Knocked off the tower by': 'Te tiró de la torre', 'Taken down by': 'Te eliminó', 'You fell off the tower': 'Te caíste de la torre', 'Eliminated': 'Eliminado',
     'DOUBLE KILL': 'DOBLE BAJA', 'TRIPLE KILL': 'TRIPLE BAJA', 'RAMPAGE': 'ARRASANDO', 'UNSTOPPABLE': 'IMPARABLE', 'STORM GOD': 'DIOS DE LA TORMENTA',

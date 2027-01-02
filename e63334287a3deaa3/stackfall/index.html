@@ -122,6 +122,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 .is-touch .touchnote{display:block}
 /* phones and tablets: the buttons on the screen instead of the list of keys */
 .keys.tkeys{display:none}
+#keysNow{position:absolute;margin:0;gap:7px 10px;align-items:center;pointer-events:none}
+#keysNow[hidden]{display:none}
 .tkeys dt{display:flex;gap:4px;padding:5px 7px;justify-self:stretch;justify-content:center}
 .tkeys dt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .tkeys dd{align-self:center}
@@ -178,6 +180,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
 
   <button class="tb" id="pauseBtn" type="button" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   <button class="tb" id="muteBtn" type="button" aria-label="Sound on / off"><svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9l5 6M22 9l-5 6"/></svg></button>
+
+  <!-- the keys beside the well, in a first game on a computer -->
+  <dl class="keys" id="keysNow" hidden>
+    <dt data-kb="left right" data-kb-short data-kb-sep=" " data-kb-case="upper">&larr; &rarr;</dt><dd>Move piece</dd>
+    <dt data-kb="cw" data-kb-short data-kb-case="upper">&uarr;</dt><dd>Turn</dd>
+    <dt data-kb="soft" data-kb-short data-kb-case="upper">&darr;</dt><dd>Soft drop</dd>
+    <dt data-kb="hard" data-kb-short data-kb-case="upper">SPACE</dt><dd>Drop</dd>
+    <dt class="kn-hold" data-kb="hold" data-kb-short data-kb-case="upper">C</dt><dd class="kn-hold">Hold piece</dd>
+  </dl>
 
   <div id="touch" hidden>
     <div class="tg tl">
@@ -758,7 +769,17 @@ function computeLayout(){
   L.rowH=Math.min((L.stats.h-0.4*cell)/4,1.8*cell);L.valH=Math.min(L.rowH*0.56,L.stats.w*0.19);
   return L;
 }
+// The keys, under the score, until there is a best score in either mode. Not on a touch screen, and not where there is no room.
+function placeKeys(){
+  const k=$('keysNow');k.hidden=true;
+  if(isTouch||screen!=='game'||!LY||LY.narrow||Object.values(BEST_KEY).some(b=>readNum(b)))return;
+  for(const e of k.querySelectorAll('.kn-hold'))e.hidden=mode==='sand';
+  const s=LY.stats,y=s.y+s.h+0.5*LY.cell;
+  Object.assign(k.style,{left:s.x+'px',top:y+'px',width:s.w+'px'});k.hidden=false;
+  if(k.scrollWidth>s.w+1||y+k.offsetHeight>LY.by+LY.bh)k.hidden=true;
+}
 function placeTouch(){
+  placeKeys();
   const t=$('touch'),tl=t.querySelector('.tl'),tr=t.querySelector('.tr');
   t.hidden=!(isTouch&&screen==='game');
   t.classList.toggle('nohold',mode==='sand');
