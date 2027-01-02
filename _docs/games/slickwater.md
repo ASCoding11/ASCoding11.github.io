@@ -4,13 +4,15 @@
 
 **Where the rebuild stands, what is half done and what is left: [slickwater-handoff.md](slickwater-handoff.md).**
 
-Grand Burglary (formerly Slickwater; **preview, admin page only**: `window.SW_PREVIEW` at the top of its
-`index.html` gates it on the `slickwater:preview` flag that the admin page's "Grand Burglary (preview)" button sets,
-like WWII: Frontline; while it is a preview it is `noindex` and has no Back Room card, phone row, typed address or
-What's new entry), a single-player open-world crime caper in a real Manhattan, rebuilt from scratch in December 2026.
+Grand Burglary (formerly Slickwater; Back Room, open to everyone since January 2027), a single-player open-world crime caper in a real Manhattan, rebuilt from scratch in December 2026.
 You play Mara and Jonah, half-siblings who inherit a garage, a debt and one unfinished job, and switch between them.
 Three.js r187 with the r128 compatibility layer, plain scripts under one namespace `RP` (the engine came from Agent
 00X; our copies are ours to change), Web Audio; no Firebase, nothing online.
+
+Its card is in the Back Room's Cars section, its own addresses are ascoding11.com/grand-burglary and
+ascoding11.com/slickwater, and its public page is `play/grand-burglary/`. The preview gate is still at the top of
+`index.html`, switched off: setting `window.SW_PREVIEW` to true closes the game again to anyone without the
+`slickwater:preview` flag. The first version in `old/` stays closed and `noindex`, and no menu links to it any more.
 
 **Before touching it read `DESIGN.md`** (what every part does, who calls whom, what is easy to get wrong, how to
 check your work) **and `MANHATTAN.md`** (the plan for the map and how true each area has to be).

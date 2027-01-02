@@ -3,7 +3,8 @@
 'use strict';
 const { test } = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const { ROOT } = require('./lib.js');
-const routes = JSON.parse(fs.readFileSync(path.join(ROOT, '_routes.json'), 'utf8')).include;
+const { include, exclude = [] } = JSON.parse(fs.readFileSync(path.join(ROOT, '_routes.json'), 'utf8')), routes = include.concat(exclude);
+const covers = (rule, p) => rule.endsWith('/*') ? p === rule.slice(0, -2) || p.startsWith(rule.slice(0, -1)) : p === rule;
 const pages = [];
 (function look(dir, depth) {
   for (const d of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -30,12 +31,21 @@ test('every page Google may list says ascoding11.com is its main address', () =>
 });
 
 test('ascoding11.com runs its Function on every Games page, which adds the AdSense site code', () => {
-  const missed = pages.filter(p => p.startsWith('/play/') && !/noindex/.test(headOf(p)) && !routes.includes(p));
-  assert.deepEqual(missed, [], 'add these to _routes.json: ' + missed.join(', '));
+  const missed = pages.filter(p => p.startsWith('/play/') && !/noindex/.test(headOf(p)) && !(include.some(r => covers(r, p)) && !exclude.some(r => covers(r, p))));
+  assert.deepEqual(missed, [], '_routes.json leaves these out (one "/play/*" line covers every Games page): ' + missed.join(', '));
 });
 
 test('_routes.json stays inside what Cloudflare allows', () => {
   assert.ok(routes.length <= 100, routes.length + ' rules (100 at most)');
   assert.equal(new Set(routes).size, routes.length, 'an address is listed twice');
   for (const r of routes) assert.ok(r.startsWith('/') && r.length <= 100, r);
+});
+
+// Cloudflare turns down the whole deploy if one line already covers another, so a new game's own /play/<name>/ line must
+// not come back next to "/play/*".
+test('no line in _routes.json is already covered by another', () => {
+  for (const list of [include, exclude]) {
+    const twice = list.filter(r => list.some(o => o !== r && o.endsWith('/*') && covers(o, r)));
+    assert.deepEqual(twice, [], 'take these out of _routes.json, a wider line already covers them: ' + twice.join(', '));
+  }
 });

@@ -7,7 +7,7 @@ folder), play/img/<slug>.webp (the same picture at half the download, which the 
 (a copy of its preview-1280.webp, for the big picture on a computer). The .webp needs Pillow (pip install pillow), and only
 when a thumbnail has changed or a game is new. Each game's Play button goes to /#play=<word>, where 404.html sends the game's typed address, so the
 home page opens the game without a "not found" answer on the way. Rerun after editing games.json:  python3 .claude/scripts/gen_play_pages.py
-Then make sure every /play/ address is in sitemap.xml and _routes.json (the script prints the list).
+Then make sure every /play/ address is in sitemap.xml (the script prints the list). _routes.json needs nothing: /play/* covers them.
 
 The hub's search box and tabs are play/find.js. Each card carries what the search needs: data-also (the game's other
 names: today's Back Room name and its old ones) and data-words (its search words and how it's played), both read from
