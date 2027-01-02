@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Crossroads, WWII team battles against computer soldiers": "Crossroads, batallas por equipos de la Segunda Guerra Mundial contra soldados de la computadora",
+    "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
+    "Team shooter": "Juego de disparos por equipos",
+    "Pick 1v1 up to 4v4, and computer soldiers fill both sides, so a match is ready whenever you are": "Elige de 1 contra 1 a 4 contra 4: los soldados de la computadora completan los dos bandos, así que siempre hay partido",
+    "Two modes: race to the kill limit in Team Deathmatch, or take and hold A, B and C in Strongpoints": "Dos modos: llega primero al límite de bajas en Duelo por equipos, o toma y defiende A, B y C en Puntos fuertes",
+    "Two maps, a village crossroads by day and a hamlet by night, and three levels of computer soldier": "Dos mapas, el cruce de un pueblo de día y un caserío de noche, y tres niveles de soldados de la computadora",
+    "Mouse and keyboard, or touch. It shows war violence, and blood is off until you turn it on": "Mouse y teclado, o pantalla táctil. Muestra violencia de guerra, y la sangre está apagada hasta que la actives",
     "Thunderwake: two brothers, one hammer, one angry serpent": "Thunderwake: dos hermanos, un martillo y una serpiente furiosa",
     "Thunderwake": "Thunderwake",
     "Story action": "Acción con historia",
