@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: core. One namespace (window.HK), one tuning table, and the small maths every other file uses.
+ * Starving Trials: core. One namespace (window.HK), one tuning table, and the small maths every other file uses.
  * Every "feel" number lives in HK.TUNING with its unit, so balance changes are one-line edits here.
  * Nothing in this file touches the page or three.js scene; it only needs THREE for vectors and the one small noise
  * texture the shaders share (HK.noise3), and adds the closing fog to three.js's own fog (HK.zoneFog).

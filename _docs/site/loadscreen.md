@@ -3,7 +3,7 @@
 `e63334287a3deaa3/loadscreen.js` · [All notes](../../README.md)
 
 the shared loading screen for the big games (`LoadScreen.open({...})` at the very start of `<body>`, before
-three.js; how to use it is at the top of the file). Used by Hunger Trials, Ironwing, Agent 00X, Grand Burglary, Wet
+three.js; how to use it is at the top of the file). Used by Starving Trials, Ironwing, Agent 00X, Grand Burglary, Wet
 Paint, Blockstorm, Stormrig and Longspur. Each game gives it its own picture (`load.webp`, made with
 `python3 .github/scripts/loadart.py picture.png <game>/load.webp`, which also prints the tiny stand-in for the
 page), name, colours, type, controls and tips, so it looks like that game.

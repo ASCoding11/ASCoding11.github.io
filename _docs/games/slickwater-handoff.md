@@ -16,7 +16,7 @@ page says only what is half done, what is left and how the pieces were put toget
 - All 21 part branches are merged into the lead branch (24 December, evening): nothing of theirs is waiting. The other
   `claude/gb-*` branches (fairer, fill-gaps, fists, foot, hot-jobs, landmarks-2, low-models, lunch, medals, music, pay-hot, small)
   change files of the first version that no longer exist: left out for good.
-- Nothing is live for players. The preview opens only from the admin page.
+- The rebuild is open to everyone since 1 January 2027. The first version in `old/` is not.
 
 ## Houston Street over the FDR Drive
 

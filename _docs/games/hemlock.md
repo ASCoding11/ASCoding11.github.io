@@ -1,11 +1,12 @@
-# Hunger Trials
+# Starving Trials
 
 `e63334287a3deaa3/hemlock/` · [All notes](../../README.md)
 
-Hunger Trials (formerly Hemlock; **preview, admin page only**: `window.HL_PREVIEW` at the top of its `index.html`
-sends anyone without the `hemlock:preview` flag, which the admin page's "Hunger Trials (preview)" button sets, back to
-the Back Room before the game loads; localhost always opens it. While it is a preview it has no Back Room card, phone
-row, typed address or What's new entry). An original last-one-standing survival game for up to 12 players: contenders
+Starving Trials (formerly Hemlock, then Hunger Trials; Back Room, open to everyone since January 2027, **against bots
+only**: rooms are switched off, see "Opening rooms" below). Its card is in the Shooters section, its own address is
+ascoding11.com/starving-trials and its public page is `play/starving-trials/`. The preview gate is still at the top of
+`index.html`, switched off: setting `window.HL_PREVIEW` to true closes the game again to anyone without the
+`hemlock:preview` flag. An original last-one-standing survival game for up to 12 players: contenders
 start with nothing in a large forest, loot weapons (fists, knife, sword, axe, spear, bow), forage (some foods are
 poisonous, different ones each match; the logbook lists which), climb trees, hide in thick bushes, swim, sleep through
 day and night, and survive each other and the forest's eight dangers (lightning storm, steam vents, wildfire, crows, a
@@ -61,10 +62,34 @@ drawn first (`nearFirst` in `js/world.js`), so what they hide costs nothing: kee
 makes the leafy forest affordable without a real graphics card. Trees, rocks, bushes, hit shapes and where
 everything stands come from `js/world.js` and `Rig.ANIMALS` as before: change how something looks without touching
 those, or players in one room would see different forests. Animals are kept about as bright as they first were by
-day and night, so nobody loses sight of a wolfIn English and Spanish: the Back Room's `lang.js` loads in its
+day and night, so nobody loses sight of a wolf.
+
+**In English and Spanish:** the Back Room's `lang.js` loads in its
 `<head>`, then the game's words in `js/es.js`; the EN | ES switch is on its menu and pause screen (as are the
 settings), and text the game builds goes through `HK.t()`. The display name is written once, in `index.html`'s
 `<title>`; everything else in the game reads it from there.
+
+**The name, the look and the story are our own, and must stay clear of other people's (January 2027).** The old name sat
+too close to a well-known book and film series, so it went before the game opened; it stays only as a search word and an
+old address (`OLD_NAMES` in `gamesearch.js`, `OLD` in `404.html`). Keep that series' names, arena, symbols, costumes and
+story out of the game, its pictures and every word written about it, `LIKE` in `gamesearch.js` included. The loading
+picture, `load.webp`, is a scene from the game itself, a sword against an axe by a stone pillar, and the card's
+`preview.jpg` a duel in a meadow: when either is taken again, no lone dark-haired archer with a braid.
+
+**Opening rooms (off since the game opened, January 2027).** One flag, `window.HK_ONLINE` near the top of `index.html`,
+false: the menu then has no name, code or friends box, its main button reads "Play against bots", an old invite link
+(`#hk-<code>`) says rooms aren't open yet, and `Net.join` in `js/net.js` turns every join down. Nothing is ranked, on or
+off: the page's `stats.js` line has `data-board="off"`. Tests that need rooms set the flag true before the page loads.
+Turning it on changes how online play works, so it waits for an owner's go-ahead, and the owner wants the site's game
+server work done first. Then:
+
+1. Set the flag to true.
+2. Add the prefix `hk` to the room lists in `netrelay-config.js` and the home page's invite links, with
+   `data-invite="hk"` on the card's Play button.
+3. List it with the online games: a room entry in `party.js` in place of its solo one, `hot.js`, `playingnow.js`,
+   `social.js`, and `'os'` for it in `HOW` in `gamesearch.js`.
+4. Put friends back into the words: card, phone row, `play/games.json`, their Spanish, and the line in `README.md`.
+5. Run `node _tests/run.mjs hemlock --only=online`, every part of `tests/handover-check.js`, and two windows in one room.
 
 **Storage:** online matches use the site's Firebase Realtime Database under `rooms/hk-<code>` (two-letter prefix
 `hk`); it keeps no saved progress or ratings, only its settings in this browser (`localStorage` `hemlock:settings`,

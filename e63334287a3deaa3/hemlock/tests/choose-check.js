@@ -1,5 +1,5 @@
 /*
- * Checks how Hunger Trials' bots weigh things up (../js/choose.js), in plain node: no browser, no server.
+ * Checks how Starving Trials' bots weigh things up (../js/choose.js), in plain node: no browser, no server.
  *   node e63334287a3deaa3/hemlock/tests/choose-check.js [foe|act|order|sweep|steady|memory|today ...]     (no name: all of them)
  * Ends with 1 if anything failed.
  *

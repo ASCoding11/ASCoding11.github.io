@@ -9,4 +9,4 @@ the admin page) or on localhost, and sends anyone else to the Back Room.
 
 **To open the tycoons:** set `PREVIEW = false` together with `wallet.js` `PAYMENTS.enabled`, then add each game's
 Back Room card, phone row, `404.html` GO entry and What's new file, all written out in
-`e63334287a3deaa3/tycoon-launch.md`. Page-only gating like Hunger Trials's; not security.
+`e63334287a3deaa3/tycoon-launch.md`. Page-only gating; not security.

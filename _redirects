@@ -1,6 +1,8 @@
 # Game addresses, kept at the top (written by .claude/scripts/gen_address_pages.mjs; do not edit by hand)
 /2048  /go/2048  200
 /2048/  /go/2048  200
+/agent-00x  /go/agent-00x  200
+/agent-00x/  /go/agent-00x  200
 /asteroid-run  /go/asteroid-run  200
 /asteroid-run/  /go/asteroid-run  200
 /back-four  /go/back-four  200
@@ -21,6 +23,8 @@
 /beatvault/  /go/beatvault  200
 /bed-battles  /go/bed-battles  200
 /bed-battles/  /go/bed-battles  200
+/blacktie  /go/blacktie  200
+/blacktie/  /go/blacktie  200
 /blackwade  /go/blackwade  200
 /blackwade/  /go/blackwade  200
 /blitzline  /go/blitzline  200
@@ -87,6 +91,8 @@
 /glidepuck/  /go/glidepuck  200
 /golf-tour  /go/golf-tour  200
 /golf-tour/  /go/golf-tour  200
+/grand-burglary  /go/grand-burglary  200
+/grand-burglary/  /go/grand-burglary  200
 /greenroom  /go/greenroom  200
 /greenroom/  /go/greenroom  200
 /gridpop  /go/gridpop  200
@@ -97,6 +103,8 @@
 /hail-mary/  /go/hail-mary  200
 /halfsky  /go/halfsky  200
 /halfsky/  /go/halfsky  200
+/hemlock  /go/hemlock  200
+/hemlock/  /go/hemlock  200
 /hotspot  /go/hotspot  200
 /hotspot/  /go/hotspot  200
 /hunch  /go/hunch  200
@@ -197,6 +205,8 @@
 /sky-duel/  /go/sky-duel  200
 /sleight  /go/sleight  200
 /sleight/  /go/sleight  200
+/slickwater  /go/slickwater  200
+/slickwater/  /go/slickwater  200
 /slide-squad  /go/slide-squad  200
 /slide-squad/  /go/slide-squad  200
 /slipstream  /go/slipstream  200
@@ -213,8 +223,12 @@
 /spire/  /go/spire  200
 /stackfall  /go/stackfall  200
 /stackfall/  /go/stackfall  200
+/starving-trials  /go/starving-trials  200
+/starving-trials/  /go/starving-trials  200
 /stat-duel  /go/stat-duel  200
 /stat-duel/  /go/stat-duel  200
+/stormrig  /go/stormrig  200
+/stormrig/  /go/stormrig  200
 /stringwatch  /go/stringwatch  200
 /stringwatch/  /go/stringwatch  200
 /sudoku  /go/sudoku  200

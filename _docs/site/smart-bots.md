@@ -3,19 +3,19 @@
 `e63334287a3deaa3/` · [All notes](../../README.md)
 
 Arjun's plan (December 2026) to give every game with computer-controlled characters bots that decide well: a behavior
-tree outside, utility scoring inside (the `ai-behavior-trees-utility-ai` skill), as Hunger Trials gets first. Each game
+tree outside, utility scoring inside (the `ai-behavior-trees-utility-ai` skill), as Starving Trials gets first. Each game
 is its own project with its own team (the `agent-team` skill, which says how big) and its own pull request.
 
 **What every game's bots should do:** pick sensible targets, know only what a player in their place could know, choose
 between the few things that make sense in that game (press or hold back, attack or defend, risk or safety) and stay
 beatable. Easy must not get harder. What bots look like, what is saved and what is sent between players stay as they
-are. A sport or a racer needs different choices from a shooter: copy the method, not Hunger Trials' numbers.
+are. A sport or a racer needs different choices from a shooter: copy the method, not Starving Trials' numbers.
 
 **Order.** One game at a time, or two where the machine allows it, since each needs whole matches played before and
-after. Hunger Trials goes first and must pass before the next one starts, because the others build on what it teaches.
+after. Starving Trials goes first and must pass before the next one starts, because the others build on what it teaches.
 Mark each line when it is merged.
 
-1. **First:** Hunger Trials (done, #1605).
+1. **First:** Starving Trials (done, #1605).
 2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm (done, #1965), Battle Royale (done, #2013; Solo and Zone Wars), Bed Battles (done, #1707), Sky Duel (done, #1977), Backrooms 1v1–4v4 (done, #2017; practice),
    Smash Dudes (done, #2018), Lokop (done, #2020), WWII: Frontline (done, #2025), WWII: Ironwing (done, #2316), WWII Frontline: Warzone (done, #2026).
 3. **Sports and duels:** Boostball, Rimshot, Glidepuck and Tank Duel (studied, left as they are: see below), Sandspike (done, #2028), Sumo Duel (done, #2303), Blitzline (studied, left as it is: see below), Fastbreak (done, #2027),
@@ -275,7 +275,7 @@ looks ten seconds ahead and climbs in time, and one who sees a slope too late sc
 25%), and the four missions with no island fly exactly as they did. An earlier, bigger rewrite of the pilots was dropped: it made the fights harder and
 took more of your wingmen. The `homing` check in `tests/play.js` fails now and then on the old game too (28 of 100 matched starts on both).
 
-**Grand Burglary** (30 December 2026, in the game through Nico's #1191; the game itself is still an admin-only preview):
+**Grand Burglary** (30 December 2026, in the game through Nico's #1191; open to everyone since January 2027):
 when guards lost the player they all walked to the same spot, then picked cover without checking what the others had
 picked, so in 41% of moments two were looking in the same place (3 guards, 12 places). Our fix in `search()` in
 `js/ai.js` sent one to where you were last seen and the others each to a place of their own. Nico's side took it with one

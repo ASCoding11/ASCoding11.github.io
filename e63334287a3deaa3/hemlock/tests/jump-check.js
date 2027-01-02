@@ -1,4 +1,4 @@
-/* Hunger Trials: no hand, foot, elbow or knee is somewhere else from one frame to the next. Three matches are played for forty
+/* Starving Trials: no hand, foot, elbow or knee is somewhere else from one frame to the next. Three matches are played for forty
  * seconds each, the bots and one contender with a hand on the keys at random, nothing drawn. Seen from the body and seen from
  * the ground: only what jumps in both counts. From the repo root:
  *   NODE_PATH=$(npm root -g) node e63334287a3deaa3/hemlock/tests/jump-check.js [seed ...]     (about a minute; what it finds is printed, worst first)
