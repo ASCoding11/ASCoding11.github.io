@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.275', title: 'Crossroads, WWII team battles against computer soldiers', kind: 'game',
+     games: ['WWII Frontline: Crossroads:warzone'], img: 'm/thumbs/warzone.jpg', tags: ['WWII Frontline: Crossroads', 'Team shooter'], items: [
+      'Pick 1v1 up to 4v4, and computer soldiers fill both sides, so a match is ready whenever you are',
+      'Two modes: race to the kill limit in Team Deathmatch, or take and hold A, B and C in Strongpoints',
+      'Two maps, a village crossroads by day and a hamlet by night, and three levels of computer soldier',
+      'Mouse and keyboard, or touch. It shows war violence, and blood is off until you turn it on']},
     {date: '2027-01-01', version: '2.274', title: 'Thunderwake: two brothers, one hammer, one angry serpent', kind: 'game',
      games: ['Thunderwake'], img: 'm/thumbs/thunderwake.jpg', tags: ['Thunderwake', 'Story action'], items: [
       'Throw the hammer, bend it round corners and call it back through everyone in the way.',
