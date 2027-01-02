@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.277', title: 'Full Paddock', kind: 'game',
+     games: ['Full Paddock:paddock'], img: 'm/thumbs/paddock.jpg', tags: ['Full Paddock', 'Racing'], items: [
+      '27 cars, from a town hatchback to a Grand Prix single-seater, and every one drives differently.',
+      'Eight circuits: a banked speedway, a mountain pass, harbour streets, a city under floodlights and more.',
+      'Win 17 career events and championships, and pass your tests to earn three licences.',
+      'Race the ghost of your own best lap in time trials.',
+      'Never raced before? First drive teaches you the basics, and driving help stays on until you switch it off.',
+      'Open it by typing ascoding11.com/full-paddock.']},
     {date: '2027-01-01', version: '2.276', title: 'Say Squish!', kind: 'game',
      games: ['Say Squish!:say-squish'], img: 'm/thumbs/say-squish.jpg', tags: ['Say Squish!', 'Party', 'Bots', 'Photos'], items: [
       'Squeeze into the group photo, smile, and shove everyone else out of it before the flash.',
