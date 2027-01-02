@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "WWII Frontline: Crossroads: the whole name shows while it loads": "WWII Frontline: Crossroads: el nombre completo se ve mientras carga",
+    "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
+    "The loading screen no longer cuts the last letter off the game's name on wide screens.": "La pantalla de carga ya no corta la última letra del nombre del juego en pantallas anchas.",
     "WWII Frontline: Crossroads: hedges look like hedges up close": "WWII Frontline: Crossroads: los setos parecen setos de cerca",
     "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
     "Run up to a hedge on The Crossroads and you see leaves, not a black patch over half the screen.": "Acércate corriendo a un seto en El cruce y verás hojas, no una mancha negra en media pantalla.",

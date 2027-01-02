@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.277.4', title: 'WWII Frontline: Crossroads: the whole name shows while it loads', kind: 'fix',
+     tags: ['WWII Frontline: Crossroads'], items: [
+      'The loading screen no longer cuts the last letter off the game\'s name on wide screens.']},
     {date: '2027-01-01', version: '2.277.3', title: 'WWII Frontline: Crossroads: hedges look like hedges up close', kind: 'fix',
      tags: ['WWII Frontline: Crossroads'], items: [
       'Run up to a hedge on The Crossroads and you see leaves, not a black patch over half the screen.',
