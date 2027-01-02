@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.277.3', title: 'WWII Frontline: Crossroads: hedges look like hedges up close', kind: 'fix',
+     tags: ['WWII Frontline: Crossroads'], items: [
+      'Run up to a hedge on The Crossroads and you see leaves, not a black patch over half the screen.',
+      'The tip about sliding shows when you are really running, not while you push against a wall or a hedge.']},
     {date: '2027-01-01', version: '2.277.2', title: 'WWII Frontline: Crossroads: an empty gun swaps itself', kind: 'fix',
      tags: ['WWII Frontline: Crossroads'], items: [
       'Fire a gun with no rounds left and you pull out your other one. If both are empty, the game tells you to look for a pouch on the fallen.']},

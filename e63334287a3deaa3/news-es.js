@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "WWII Frontline: Crossroads: hedges look like hedges up close": "WWII Frontline: Crossroads: los setos parecen setos de cerca",
+    "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
+    "Run up to a hedge on The Crossroads and you see leaves, not a black patch over half the screen.": "Acércate corriendo a un seto en El cruce y verás hojas, no una mancha negra en media pantalla.",
+    "The tip about sliding shows when you are really running, not while you push against a wall or a hedge.": "El consejo para deslizarte aparece cuando corres de verdad, no mientras empujas contra un muro o un seto.",
     "WWII Frontline: Crossroads: an empty gun swaps itself": "WWII Frontline: Crossroads: un arma vacía se cambia sola",
     "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
     "Fire a gun with no rounds left and you pull out your other one. If both are empty, the game tells you to look for a pouch on the fallen.": "Si disparas un arma sin munición, sacas la otra. Si las dos están vacías, el juego te dice que busques una bolsa de munición junto a los caídos.",
