@@ -129,6 +129,10 @@ reloaded. How far a throw goes is the same on average (17 m). The practice soldi
 aim as the campaign's do now (`lob()` in `js/enemy.js`): with the old aim the new flight cost a man standing still 60 of his
 100 instead of 27. `tests/versus.js` checks it at 60, 144 and 30 pictures a second.
 
+**The name on the loading screen (January 2027):** "CROSSROADS" is wider than the column it sits in on screens from about 1280 px
+across, and the title's worn-paint mask hides whatever is outside its box, so it read "CROSSROAD". `.boot-mark` in Frontline's
+`index.html` now takes at least the width of its longest word; `versus-solo.js` measures it at 1728 and 1280.
+
 **Leaves by day (December 2026):** the campaign's leaves are painted for the night, nearly black inside a crown. On
 a map with the `day` mood `dayLeaves()` in `js/mp.js` makes them lighter and lets some light through, and takes most
 of their wet glint away (towards the sun it turned every leaf white), in the three leaf materials' shaders on this
