@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/offline.js" data-game async></script> <!-- never a new page with an old script, and offline play (offline.js) -->
 <script>
-/* PREVIEW GATE. While SR_PREVIEW is true the game is a private preview: it runs only in a browser that holds the preview
-   flag (sessionStorage or localStorage 'stormrig:preview' = '1', set by the Stormrig card on the admin page), or on
-   localhost. Without the flag the page says "Not available yet" and loads none of the game's scripts. Set it to false to
-   open the game to everyone. This is page-only gating, like the site's other hidden features: anyone who reads the source
-   can set the flag. It is not security. */
-window.SR_PREVIEW = true;
+/* OPEN TO EVERYONE. Set SR_PREVIEW to true to take the game back to a private preview: it then runs only in a browser that
+   holds the preview flag (sessionStorage or localStorage 'stormrig:preview' = '1') or on localhost. Without the flag the page
+   says "Not available yet" and loads none of the game's scripts. The gate is page-only, like the site's other hidden
+   features: anyone who reads the source can set the flag. It is not security. */
+window.SR_PREVIEW = false;
 (function () {
   if (!window.SR_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -17,10 +17,13 @@ window.SR_PREVIEW = true;
   window.SR_LOCKED = true;
 })();
 </script>
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- a tap on a button before the scripts are in is kept (earlytap.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
-<title>Stormrig</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Stormrig: a flying suit story in five chapters</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/stormrig/">
+<meta name="description" content="Stormrig is a story action game: build a suit from scrap to break out of a tin mine, then build a better one and fly it into the storm. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a1013">
 <script>if (!window.SR_LOCKED) document.write('<script src="js/es.js"><\/script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap"><link rel="stylesheet" href="game.css">');</script>
@@ -61,5 +64,7 @@ else {
   ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 }
 </script>
+<script src="/e63334287a3deaa3/stats.js" data-game="stormrig" data-board="off" defer></script> <!-- play time and the save guard; no leaderboard in this game -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="stormrig" data-name="Stormrig" defer></script> <!-- the shop in this game (gameshop.js): shows nobody anything until the site's shop opens -->
 </body>
 </html>

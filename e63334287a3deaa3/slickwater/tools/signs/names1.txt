@@ -71,8 +71,8 @@ diner|*|Bottomless Cup Luncheonette|SODA FOUNTAIN|l|n|maroon/cream/yellow
 burger|*|Golden Taxi Burgers|HEY! I'M EATIN' HERE|s|c|yellow/black/red
 burger|*|Shorty Stack|BURGERS & FRIES|c|c|black/lime/white
 burger|*|Patty Wagon|SMASHED TO ORDER|u|n|red/white/yellow
-burger|*|McGuffin's|BURGERS · FRIES · SHAKES|c|c|red/yellow/yellow
-burger|*|McGuffin's|BURGERS · FRIES · SHAKES|c|c|black/yellow/yellow
+burger|*|McGuffin's|BURGERS · FRIES · SHAKES|c|c|teal/cream/orange
+burger|*|McGuffin's|BURGERS · FRIES · SHAKES|c|c|black/cream/orange
 chicken|*|Cluck Street Fried Chicken|WINGS · BISCUITS|a|b|red/white/yellow
 chicken|*|Major Cluck's Chicken|HALAL|a|b|red/white/white
 chicken|*|Winging It|WINGS · BEER|k|c|black/orange/white

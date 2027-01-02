@@ -7,7 +7,7 @@ Work stopped on 28 December. On 30 December an owner asked for the four things u
 
 ## Where it stands
 - The rebuild goes into `main` on 30 December with an owner's yes, by pull requests #1191 and #980. Start new work from `main`, on a new branch.
-- It stays an admin-only preview: noindex, no Back Room card, not in the sitemap. The preview shows the rebuild; the old game is *The first version* in its menu.
+- It was an admin-only preview until 1 January 2027, when an owner opened it to everyone (see slickwater.md). The old game in `old/` stays closed.
 - `main` was merged into the branch on 30 December, three times (last `a4b952ed9`), and the site's tests ran again after each.
 - Size on 30 December: `main` about 548 MB, the site with this branch in it about 869 MB (the rooms were packed again that day, 45 MB less with nothing lost: `tools/rooms/packs.py`), and this game 323 MB of it (rooms 88, voices 50, people 37, sound 35, city 34). GitHub Pages' limit is about 1 GB.
 

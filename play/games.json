@@ -84,6 +84,28 @@
   ]
  },
  {
+  "slug": "stormrig",
+  "folder": "stormrig",
+  "name": "Stormrig",
+  "cat": "Shooter",
+  "players": "1",
+  "search": "free flying suit story game in your browser",
+  "tag": "Build a suit from scrap, smash out of a mine and take to the sky: a story in five chapters.",
+  "about": "Stormrig is a single-player action game with a story in five chapters. You are Kit, a lifeboat mechanic held in a mine under the sea and made to mend a machine that stirs up storms. Behind the guards' backs you build a walking boiler out of scrap, and break out in it. Home is a lighthouse, where you build a second suit, one that flies, and then you go and find out who has been luring ships onto the rocks. Your place is saved as you go, and after the third chapter there is a night patrol to fly as well.",
+  "how": [
+   "Start on foot: keep low, stay behind things and get past the guards without being seen.",
+   "Climb into the Kettle, a tonne and a half of boiler plate, and punch your way out.",
+   "Learn to hover and to fly in the second suit, then follow the marker to your next job.",
+   "Finish a chapter to open the next. Patrol opens after the third: five calls in one night, against the clock."
+  ],
+  "controls": "Mouse to look, W A S D to move, left click to blast, right click for a heavy blast. In the flying suit, Shift to fly, Space to rise and C to come down, Q for little rockets, F for the lamp beam, V to dive and R to catch lightning. E picks things up and works them, Esc pauses. The keys can be changed. A controller works too, and on-screen touch controls appear on phones.",
+  "tips": [
+   "Throw a bolt and the guards go to look at the noise. Then go the other way.",
+   "Space skips a scene, and a slide tells you what happened in it.",
+   "If a fight is too hard, pick Easy in Settings. Going down is never the end: you get up and go on."
+  ]
+ },
+ {
   "slug": "agent-00x",
   "folder": "blacktie",
   "name": "Agent 00X",
@@ -1070,6 +1092,27 @@
    "Sitting right behind another car also fills your boost.",
    "Steering help starts at 80%. Turn it down in Settings as you get better.",
    "The frozen lake is the slipperiest place: brake early and steer gently."
+  ]
+ },
+ {
+  "slug": "grand-burglary",
+  "folder": "slickwater",
+  "name": "Grand Burglary",
+  "cat": "Racing",
+  "players": "1",
+  "search": "free open-world heist game",
+  "tag": "An open-world heist game with 16 jobs in a full-size Manhattan.",
+  "about": "Grand Burglary is a single-player crime caper that runs in your browser. Mara picks locks, Jonah drives, and you switch between them to pull off 16 story jobs, four of them big heists. The city is Manhattan at full size, from the Battery to 110th Street, with nearly 59,000 buildings where they stand in real life and about 200 rooms to walk into. Between jobs you can race, take on bounties and favors, or go for a drive with the radio on. There are guns and police chases, but blood is off unless you turn it on, and passers-by are never killed.",
+  "how": [
+   "Follow the marker on the small map to your next job, on foot or in a car.",
+   "Switch between Mara and Jonah when a job needs a lock picked or a fast getaway.",
+   "If the police chase you, get out of their sight and stay there until they give up."
+  ],
+  "controls": "WASD to move and drive, the mouse to look and aim, F to get in or out of a car. The full list is under Controls in the menu. A controller works too, and touch controls appear on phones.",
+  "tips": [
+   "Look around before you go in. Most places have a quieter way than the front door.",
+   "Sneak up behind a guard who hasn't seen you to get past without a fight.",
+   "It is a big game. A laptop or desktop on a good connection gives the smoothest drive."
   ]
  },
  {

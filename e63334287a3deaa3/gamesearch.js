@@ -71,6 +71,7 @@
   // games' names (those go in LIKE), and what the game is first: the first words count a little more. When you add a game,
   // add a line here.
   var KEYWORDS = {
+    'slickwater': 'open world heist crime city driving police chase stealth robbery new york manhattan missions story cars',
     'drift': 'drifting racing cars slide sideways tuning garage driving',
     'slipstream': 'racing formula open wheel grand prix track circuit f1 driving sports',
     'boostball': 'rocket soccer football sports ball driving jump flying',
@@ -86,6 +87,7 @@
     'ironwing': 'ww2 wwii world war two second world war planes airplanes plane flying fly flight dogfight fighter pilot carrier navy ships bomb air combat campaign missions',
     'ironveil': 'ww2 wwii world war two army soldier soldiers shooting guns military normandy campaign missions',
     'longspur': 'western cowboy cowboys wild west horse horses riding sheriff outlaw outlaws open world gunslinger shooting guns story',
+    'stormrig': 'flying suit fly flight armour armor robot mech machine story campaign adventure action shooter hero storm sea lighthouse',
     'hemlock': 'survival survive forest woods wilderness battle royale last one standing sword axe spear bow archery fighting bots hide climb',
     'sky-duel': 'planes airplanes jets flying dogfight air missiles 1v1',
     'updraft': 'obby climb climbing tower jump platformer parkour',
@@ -189,7 +191,9 @@
     'blacktie': ['hitman', 'uncharted'],
     'ironwing': ['war thunder', 'ace combat'],
     'ironveil': ['call of duty', 'medal of honor', 'battlefield'],
+    'stormrig': ['anthem', 'titanfall', 'armored core'],
     'slipstream': ['forza', 'gran turismo', 'need for speed'],
+    'slickwater': ['gta', 'grand theft auto', 'payday'],
     'rumble-karts': ['mario kart', 'smash karts'],
     'kartwheel': ['mario kart'],
     'boostball': ['rocket league'],
@@ -243,8 +247,8 @@
   // one computer, c co-op, d a daily puzzle. For the All tab's buttons and for searches like "2 player" or "co-op".
   // A game with no line here goes by its card's chips.
   var HOW = {
-    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os',
-    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's', 'ironwing': 's', 'ironveil': 's', 'longspur': 's', 'hemlock': 's',
+    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os', 'slickwater': 's',
+    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's', 'ironwing': 's', 'ironveil': 's', 'longspur': 's', 'stormrig': 's', 'hemlock': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's', 'threeline': 's',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',

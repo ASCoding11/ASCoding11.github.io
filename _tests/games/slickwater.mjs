@@ -1,4 +1,4 @@
-// Grand Burglary (the folder is slickwater): an admin-only preview. The game's own checks (slickwater/tests/) go much deeper; these are the site's.
+// Grand Burglary (the folder is slickwater): open to everyone since January 2027. The game's own checks (slickwater/tests/) go much deeper; these are the site's.
 const flags = o => ({ 'slickwater:preview': '1', 'slickwater:note': '2', 'slickwater:settings': '{"quality":"low"}', ...o });
 const save = o => ({ 'slickwater:save': JSON.stringify({ v: 1, done: {}, cash: 0, ...o }) });
 const free = () => RP.G.running && !RP.G.paused && !RP.G.over && !RP.G.loading && !document.querySelector('.screen:not([hidden])');
