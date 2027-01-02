@@ -1,4 +1,5 @@
 // Shell Crackers
+import { onlineTest } from '../lib/online.mjs';
 // the bots stay out of it: all but the first `keep` are cracked for good, those have a gun that is never loaded
 const quiet = (t, keep = 0) => t.eval(n => { __sc.ents.filter(e => e.isBot).forEach((b, i) => { if (i < n) { b.reloadT = 9999; b.spawnShield = 0; b.meleeCD = 9999; } else { b.alive = false; b.respawnT = 9999; } }); }, keep);
 // open ground with a clear line across it: where you stand, where the other egg stands, and which way you look
@@ -25,6 +26,14 @@ const hit = async (t, y, dist = 8) => {
   await t.page.mouse.down(); await t.run(50); await t.page.mouse.up(); await t.page.mouse.up({ button: 'right' }); await t.run(50); return t.eval(() => (__b.alive ? +(100 - __b.hp).toFixed(1) : 'cracked'));
 };
 const hatched = t => t.needs(() => __sc.ents.every(e => e.alive), 6000, 'not everybody hatched');
+
+// Quick match with nobody there: bots until a second window comes in by the same button. Nothing about them reaches the database
+const FILL = 'alone in Quick match bots play until a real player comes, then they go and the score is the real one', FILLFLAG = 'alone in Capture the flag bots fill both teams, and their flags are gone when a real player comes';
+const bots = t => t.eval(() => __sc.ents.filter(e => e.isBot).length), mine = (a, u) => (a.db.at('rooms') && Object.values(a.db.at('rooms')).map(r => r.players && r.players[u]).find(Boolean)) || {};
+const quick = (mode, alone, met) => ({ join: async (t, room, seat, both) => {
+  if (mode) await t.press(`[data-m=${mode}]`); await t.press('#quick'); await both(12000, () => t.eval(() => __sc.mode === 'online' && __sc.state === 'playing')); if (seat) return;
+  t.need(await both(8000, async () => await bots(t) > 0), 'alone in the room, no bots came'); await alone(t, both);
+}, players: () => __sc.ents.filter(e => e.remote && e.active).length + 1, then: met });
 
 export default {
   ready: () => window.__sc && document.querySelector('#menu') && !document.querySelector('#menu').hidden,
@@ -121,6 +130,28 @@ export default {
       const d = await t.eval(() => { const d = window.__d = __sc.range.dummies[0], [x, , z] = [d.pos.x, 0, d.pos.z]; window.__pin = setInterval(() => { if (d.alive) { d.pos.set(x, __sc.GROUND_Y, z); d.vel.set(0, 0, 0); } }, 16); return [x, __sc.GROUND_Y + 1.2, z]; }); await shot(...d); t.same(await says(), ['2/3', '67%', '1', '1'], 'hits, accuracy, headshots and cracks after a shot at the head of a dummy'); t.same(await t.eval(() => __d.alive), false, 'the dummy after that'); await t.needs(() => __d.alive, 4000, 'the dummy never comes back');
       await t.page.mouse.up({ button: 'right' }); const bombs = await t.eval(() => __sc.player.grenades); await t.key('g'); t.same(await t.eval(() => __sc.player.grenades), bombs - 1, 'yolk bombs after throwing one'); await t.run(3500); t.same(await t.eval(() => __sc.player.grenades), bombs, 'yolk bombs a few seconds later'); await t.key('t'); await t.run(50); t.same((await says()).map(x => parseInt(x) || 0), [0, 0, 0, 0], 'the four numbers after T'); t.check(!(await t.store())['shellcr-rank'], 'the range moved the rating');
     },
+    [FILL]: { spec: { online: quick('', async (a, both) => {
+      a.same(await bots(a), 3, 'bots in the small arena'); a.check(/bots/i.test(await a.text('#netline')), 'the line at the top does not say these are bots: ' + await a.text('#netline'));
+      await a.eval(() => { const b = window.__b = __sc.ents.find(e => e.isBot); b.spawnShield = 0; if (!b.alive) __sc.respawn(b); b.spawnShield = 0; __sc.damage(b, 500, __sc.player, false, 'ar'); }); await both(300); a.same(await a.eval(() => __sc.player.kills), 1, 'cracks on your own board after cracking a bot');
+      await a.eval(() => { const p = __sc.player; p.spawnShield = 0; __sc.damage(p, 500, __sc.ents.find(e => e.isBot), false, 'ar'); }); await both(300); a.same(await a.eval(() => [__sc.player.alive, __sc.player.deaths]), [false, 1], 'cracked by a bot'); await both(4500); a.check(await a.eval(() => __sc.player.alive), 'you did not hatch again');
+      const m = mine(a, a.uid); a.same([m.k, m.dt], [0, 0], 'the score the database is given'); a.check(!/"by":|"b[0-9]"/.test(JSON.stringify(Object.values(a.db.at('rooms'))[0].events || {})), 'something about the bots was sent to the room');
+    }, async (a, b, both) => {
+      await both(3000); a.same([await bots(a), await bots(b)], [0, 0], 'bots left once two people are in the room'); a.same(await a.eval(() => [__sc.player.kills, __sc.player.deaths]), [0, 0], 'your score once a real player is here');
+      const at = await open(a, 6); a.need(at, 'no open ground'); await a.eval(at => { const p = __sc.player; p.pos.set(...at.me); p.vel.set(0, 0, 0); p.yaw = at.yaw; p.pitch = -0.05; }, at); await b.eval(at => { const p = __sc.player; p.pos.set(...at.it); p.vel.set(0, 0, 0); p.spawnShield = 0; }, at); await both(800);
+      await a.page.mouse.down(); await both(4000, () => b.eval(() => !__sc.player.alive)); await a.page.mouse.up(); await both(500); a.same([await a.eval(() => __sc.player.kills), await b.eval(() => __sc.player.deaths)], [1, 1], 'a real crack, in both windows');
+      // nobody heard because this window's own connection has stalled isn't being alone
+      await a.eval(() => { const m = __sc.Net.refs.me; window.__set = m.set; m.set = () => new Promise(() => {}); }); await both(6000); await b.eval(() => { __sc.toMenu(); }); await both(4000); a.same(await bots(a), 0, 'bots while the connection has stalled');
+      await a.eval(() => { __sc.Net.refs.me.set = window.__set; }); a.need(await both(25000, async () => await bots(a) > 0), 'the other player left and no bots came back'); a.same(mine(a, a.uid).k, 1, 'the real crack is still what the room is shown');
+      // the match against the bots is over and its results are up: whoever comes now gets a game at once
+      await a.eval(() => { __sc.player.kills = 99; }); a.need(await both(3000, () => a.eval(() => __sc.state === 'end')), 'enough cracks to win and the match goes on'); await b.press('#quick'); a.need(await both(12000, () => a.eval(() => __sc.remotes.size > 0)), 'the other player did not get back in');
+      a.need(await both(2000, () => a.eval(() => __sc.state === 'playing')), 'a real player waits for the results of a match against bots'); await both(1500); a.same([await bots(a), await a.eval(() => __sc.Net.matchId) === await b.eval(() => __sc.Net.matchId)], [0, true], 'bots left, and both windows in one match');
+    }) }, test: onlineTest },
+    [FILLFLAG]: { spec: { online: quick('ctf', async (a, both) => {
+      a.same(await a.eval(() => [0, 1].map(k => __sc.ents.filter(e => e.team === k).length)), [3, 3], 'eggs on the two teams'); await a.eval(() => { __sc.ctf.S.s[__sc.player.team] = 2; });
+      await a.eval(() => { const t = __sc.player.team, f = [{ st: 0 }, { st: 0 }]; f[1 - t] = { st: 1, by: __sc.Net.uid }; __sc.Net.refs.round.update({ ctf: { s: [0, 0], f } }); }); /* as if a flag was being carried when the bots came */ await both(1500); a.same(await a.eval(() => __sc.ctf.S.s[__sc.player.team]), 2, 'the score against bots');
+    }, async (a, b, both) => {
+      await both(3000); a.same([await bots(a), await bots(b)], [0, 0], 'bots left once two people are in the room'); a.same(await a.eval(() => __sc.ctf.S.s), [0, 0], 'captures against bots once a real player is here'); a.same(await b.eval(() => __sc.ctf.S.s), [0, 0], 'captures in the other window'); for (const t of [a, b]) a.same(await t.eval(() => __sc.ctf.S.f.map(f => f.st)), [0, 0], 'the flag carried when the bots came is home again'); a.check(await a.eval(() => __sc.player.team) !== await b.eval(() => __sc.player.team), 'both on one team');
+    }) }, test: onlineTest },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __sc.mode === 'online' && __sc.state === 'playing', 12000, 'could not get into the room'); },
@@ -133,6 +164,11 @@ export default {
     },
   },
   breaks: [
+    { name: 'no bots come when you are alone', find: 'FILL_WAIT=2', put: 'FILL_WAIT=1e9', test: FILL },
+    { name: 'a stalled connection brings bots', find: 'if(!filling&&performance.now()-Net.heard>5000){fillT=0;return}', put: '', test: FILL },
+    { name: 'a real player waits for the results of a bot match', find: "if(state==='end'&&endTimer>-5)endTimer=-5;", put: '', test: FILL },
+    { name: 'the bots stay when a real player comes', find: 'clearBots();for(const n of nades)scene.remove(n.m)', put: 'for(const n of nades)scene.remove(n.m)', test: FILL },
+    { name: 'the flag from before the bots is back in your hands', find: "{n.f[k]={st:0};ctfDo({a:'lost',k,by:player.id})}", put: ';', test: FILLFLAG },
     { name: 'the pause does not stop the clock', find: 'if(paused&&!online&&wallT)soloOff+=w-wallT;', put: '', test: 'the match clock stands still while practice is paused' },
     { name: 'the rating is never saved', find: "function saveRank(){store.set('rank',JSON.stringify(rank));", put: 'function saveRank(){', test: 'shooting an egg cracks it, and the twentieth crack wins and moves the rating' },
     { name: 'your cracks are not counted', find: 'else creditKill(att&&att!==t?att:null,t,head,wkey);', put: '', test: 'shooting an egg cracks it, and the twentieth crack wins and moves the rating' },

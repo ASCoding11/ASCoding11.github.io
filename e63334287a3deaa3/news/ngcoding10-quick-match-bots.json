@@ -1,0 +1,17 @@
+{
+  "kind": "feature",
+  "title": "Quick match: no more empty rooms",
+  "tags": [
+    "Quick match"
+  ],
+  "items": [
+    "Nobody else online? Bots jump in after 2 seconds in Shell Crackers, Props vs Hunters and Chromaflage.",
+    "Your room stays open the whole time. When a real player arrives, the bots leave and you play each other."
+  ],
+  "es": {
+    "Quick match: no more empty rooms": "Partida rápida: se acabaron las salas vacías",
+    "Quick match": "Partida rápida",
+    "Nobody else online? Bots jump in after 2 seconds in Shell Crackers, Props vs Hunters and Chromaflage.": "¿No hay nadie más conectado? A los 2 segundos entran bots en Shell Crackers, Props vs Hunters y Chromaflage.",
+    "Your room stays open the whole time. When a real player arrives, the bots leave and you play each other.": "Tu sala sigue abierta todo el tiempo. Cuando llega un jugador de verdad, los bots se van y jugáis entre vosotros."
+  }
+}

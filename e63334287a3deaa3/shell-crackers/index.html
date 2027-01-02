@@ -2174,7 +2174,7 @@ function explode(n){
   const att=entById(n.owner)||{id:n.owner,pos:p,name:'?'};
   const o=p.clone();o.y+=.4;
   for(const t of ents){
-    if(!t.active||!t.alive)continue;if(online&&t!==player)continue;
+    if(!t.active||!t.alive)continue;if(online&&!filling&&t!==player)continue;
     const c=centerOf(t),d=c.distanceTo(p);if(d>R_BLAST)continue;if(!los(o,c,false))continue;
     if(mapCtf&&t.id!==n.owner&&att.team===t.team)continue;   // a yolk bomb spares team-mates (not whoever threw it)
     let dmg=115*Math.pow(1-d/R_BLAST,.8);if(t.id===n.owner)dmg*=.5;
@@ -2296,8 +2296,8 @@ function die(t,att,head,wkey){
   deathFx(t,att&&att!==t?att:null);
   if(t===player){killerRef=att&&att!==player?att:null;deathPos.copy(camera.position);deadAt=clock;deathRise=Math.max(0,Math.min(2.2,rayWorld(deathPos,new V3(0,1,0),2.6)-.35));$('deadBy').textContent=killerRef?TX('by {n} · {w}',{n:killerRef.name,w:weaponLabel(wkey)}):wkey==='nade'?TX('by your own yolk bomb'):wkey==='rocket'?TX('by your own Yolk Launcher'):'';hudDirty=true}
   // Gun Game: whacked eggs go back a rung (online each browser does this for its own egg; the whacker steps up in creditKill)
-  if(RULES.ladder&&wkey==='melee'&&att&&att!==t&&(!online||t===player)){const g0=t.gg;ggSet(t,g0-1);if(t===player&&t.gg<g0)$('deadBy').textContent+=' · '+TX('back to the {w}',{w:WEAPONS[mainGun(t)].name})}
-  if(online){if(t===player){Net.send({type:'died',kb:killerId,w:wkey||'',hd:head?1:0});addFeed(att&&att!==t&&att.name?att:null,t,head,wkey)}}
+  if(RULES.ladder&&wkey==='melee'&&att&&att!==t&&(!online||filling||t===player)){const g0=t.gg;ggSet(t,g0-1);if(t===player&&t.gg<g0)$('deadBy').textContent+=' · '+TX('back to the {w}',{w:WEAPONS[mainGun(t)].name})}
+  if(online&&!filling){if(t===player){Net.send({type:'died',kb:killerId,w:wkey||'',hd:head?1:0});addFeed(att&&att!==t&&att.name?att:null,t,head,wkey)}}
   else creditKill(att&&att!==t?att:null,t,head,wkey);
 }
 // ---------- Gun Game ----------
@@ -2832,7 +2832,7 @@ function rocketBurst(r){
   const dp=camera.position.distanceTo(p);shake=Math.max(shake,clamp(1-dp/26,0,1)*.8);
   const att=entById(r.owner)||{id:r.owner,pos:p,name:'Someone'};
   for(const t of ents){
-    if(!t.active||!t.alive||t.dummy)continue;if(online&&t!==player)continue;   // online, each browser hurts only its own egg
+    if(!t.active||!t.alive||t.dummy)continue;if(online&&!filling&&t!==player)continue;   // online, each browser hurts only its own egg
     const c=centerOf(t),d=c.distanceTo(p);if(d>KS_ROCKET_R)continue;if(!los(p,c,false))continue;
     if(mapCtf&&t.id!==r.owner&&att.team===t.team)continue;
     let dmg=KS_ROCKET_DMG*Math.pow(1-d/KS_ROCKET_R,.8);if(t.id===r.owner)dmg*=KS_ROCKET_SELF;if(att.isBot)dmg*=DIFF[diffKey].dmg;
@@ -2879,7 +2879,7 @@ function updateFry(dt){
     const att=entById(F.oid)||{id:F.oid,name:F.name,team:F.team,pos:null};
     for(const t of ents.slice()){
       if(!t.active||!t.alive||t.id===F.oid||mapCtf&&t.team===F.team)continue;
-      if(t.dummy||online&&t!==player)continue;   // online, each browser cracks only its own egg
+      if(t.dummy||online&&!filling&&t!==player)continue;   // online, each browser cracks only its own egg
       t.spawnShield=0;damage(t,9999,att,false,'fry');
     }
   }
@@ -2952,7 +2952,7 @@ function ctfReduce(S,a){
 // back through the node's listener (takeRound -> ctfSync); the same move isn't sent again for 0.7 s.
 const ctfBusy={};
 function ctfDo(a){
-  if(!online){const n=ctfReduce(ctfS,a);if(n)ctfSync(n);return}
+  if(!online||filling){const n=ctfReduce(ctfS,a);if(n)ctfSync(n);return}
   const key=a.a+a.k+(a.by||''),t=performance.now();if(ctfBusy[key]>t||!Net.refs||Net.matchId==null)return;ctfBusy[key]=t+700;
   const id=Net.matchId;
   Net.refs.round.transaction(c=>{if(!c||c.id!==id)return;const n=ctfReduce(ctfNorm(c.ctf),a);return n?Object.assign({},c,{ctf:n}):undefined},undefined,false).catch(()=>{});
@@ -3395,6 +3395,35 @@ function* botWork(n,teams){
     const b=makeEntity({id:'b'+i,name:names[i],color:teams?TEAM[tm].c:pick(SHELLS).c,bot:true,loadout:RULES.ladder?RULES.ladder[0]:RULES.guns||pick(PRIMARIES)});ents.push(b);setEggGun(b.model,b.wkey);b.respawnT=.2+i*.15;b.kills=0;b.deaths=0;
     b.team=tm;b.role=teams&&seen[tm]++===0?'def':'att';b.nerve=rand(-.1,.1);b.prefK=rand(.85,1.2);yield}
 }
+// Quick match with nobody else in the room: bots stand in until a real player turns up. Only this browser knows about them.
+// Nothing about them is written to the room, so the database, the rules and older copies of the game never see a bot; and
+// what's scored against them stays off the score everyone else is shown. While `filling` is set the room has no other
+// player, so hits, deaths and flags are settled here, as in practice. filling: the player's own score before the bots came.
+const FILL_WAIT=2;   // seconds alone before they join, so real players already in the room get to show up first
+let filling=null,fillT=0;
+function fillTick(dt){
+  if(!online||!Net.isPublic||Net.matchId==null||state!=='playing'){fillT=0;return}
+  if(remotes.size){fillT=0;if(filling)fillEnd();return}
+  if(!filling&&performance.now()-Net.heard>5000){fillT=0;return}   // nobody heard because this connection has stalled isn't being alone
+  if(filling||(fillT+=dt)<FILL_WAIT)return;
+  filling={k:player.kills,d:player.deaths,g:player.gg,t0:clock};
+  if(mapCtf){const a=player.team,b=1-a;addBots(CTF_BOTS,[a,b,b,a,b]);ctfCarry()}
+  else addBots(mapSm?3:5);   // the small arena is made for four
+  hudDirty=true;
+}
+function fillEnd(){
+  const f=filling;filling=null;fillT=0;
+  clearBots();for(const n of nades)scene.remove(n.m);nades.length=0;ksReset();
+  player.kills=f.k;player.deaths=f.d;player.streak=0;if(RULES.ladder)ggSet(player,f.g);if(player.alive)player.hp=100;
+  matchJoinClock+=clock-f.t0;   // time against bots isn't time in a match that counts
+  if(mapCtf){   // the flags as the room has them, but one this player was carrying when the bots came goes home for everyone
+    const n=ctfNorm(Net.cur&&Net.cur.ctf);
+    for(let k=0;k<2;k++){if(n.f[k].st===1&&n.f[k].by===player.id){n.f[k]={st:0};ctfDo({a:'lost',k,by:player.id})}ctfGone[k]=0;ctfSeen[k]=false}
+    ctfSync(n,true);
+  }
+  if(state==='end'&&endTimer>-5)endTimer=-5;   // the bots' match is over here but not for them: the next one starts now
+  hudDirty=true;if(state==='playing')infoFeed(TX('A real player is here · The bots have left'));
+}
 function resetFx(){
   for(const n of nades)scene.remove(n.m);nades.length=0;
   for(let i=0;i<SHARDS;i++){shards[i].life=0;shardMesh.setMatrixAt(i,ZERO_M)}shardMesh.instanceMatrix.needsUpdate=true;
@@ -3809,7 +3838,7 @@ function updateHud(dt){
   updateDmgDirs(dt);
   // network line
   let nl='';
-  if(online){const others=ents.filter(e=>e.remote&&e.active).length;if(Net.matchId==null&&Net.roundErr)nl=TX('The database wouldn\'t start this room\'s match ({e})',{e:Net.roundErr.code||Net.roundErr.message});else if(!others)nl=TX(Net.isPublic?'No one else is here yet · To play bots, open the menu (Esc), leave and pick Practice vs bots':'Waiting for friends · Esc for the invite link')}
+  if(online){const others=ents.filter(e=>e.remote&&e.active).length;if(Net.matchId==null&&Net.roundErr)nl=TX('The database wouldn\'t start this room\'s match ({e})',{e:Net.roundErr.code||Net.roundErr.message});else if(!others)nl=TX(Net.isPublic?(filling?'Playing bots until someone joins':'Looking for players…'):'Waiting for friends · Esc for the invite link')}
   if(mapCtf&&!nl&&player.carry!=null)nl=TX(ctfS.f[player.team].st===0?'You have the flag: run it home':'You have the flag, but yours must be home to score');
   setT('netline',nl);
   setHid('lockHint',!!document.pointerLockElement||paused||PAD.on);
@@ -4056,11 +4085,11 @@ const Net={
   stateOf(){
     const p=player;
     const s={n:myName,c:myColor,x:r2(p.pos.x),y:r2(p.pos.y),z:r2(p.pos.z),h:r3(p.yaw),p:r3(p.pitch),hp:Math.max(0,Math.round(p.hp)),d:p.alive?0:1,
-      w:WKEYS.indexOf(p.wkey),sc:p.shotCount,k:p.kills,dt:p.deaths,r:Math.round(rank.r),sp:p.spawnShield>0?1:0,m:this.wm(),mp:mapIdx,ar:mapSm,mc:MAPS.length,jt:Math.round(this.joinT),ts:Math.round(this.now())};
+      w:WKEYS.indexOf(p.wkey),sc:p.shotCount,k:filling?filling.k:p.kills,dt:filling?filling.d:p.deaths,r:Math.round(rank.r),sp:p.spawnShield>0?1:0,m:this.wm(),mp:mapIdx,ar:mapSm,mc:MAPS.length,jt:Math.round(this.joinT),ts:Math.round(this.now())};
     if(this.ctfRoom)s.tm=p.team;   // capture the flag: this egg's team
     if(rankPref())s.rk=1;          // your own Ranked | Unranked choice (see "Ranked wins" by choseUnranked)
     if(KIT){const ck=KIT.wire();if(ck)s.ck=ck}   // what this egg wears from the Locker (kit.js); nothing at all for everyone else
-    if(RULES.ladder)s.gg=p.gg;   // Gun Game: this egg's rung of the ladder
+    if(RULES.ladder)s.gg=filling?filling.g:p.gg;   // Gun Game: this egg's rung of the ladder
     return s;
   },
   async count(room){
@@ -4099,11 +4128,11 @@ const Net={
     clearInterval(this.pubTimer);
     // About 12 updates a second while something changes (position, aim, health, shots); when nothing has, a
     // heartbeat a second keeps the node fresh (others drop an egg they haven't heard from for 9 s).
-    this.lastKey='';this.lastSent=0;this.settle=0;
+    this.lastKey='';this.lastSent=0;this.settle=0;this.heard=performance.now();   // heard: when the database last took one of ours
     this.pubTimer=setInterval(()=>{
       if(!online||!this.refs)return;
       const s=this.stateOf(),key=JSON.stringify(s,(k,v)=>k==='ts'?undefined:v);
-      if(this.wantSend(key,performance.now()))this.refs.me.set(s).catch(()=>{});
+      if(this.wantSend(key,performance.now()))this.refs.me.set(s).then(()=>{this.heard=performance.now()},()=>{});
       this.check();
     },80);
     clearInterval(this.pruneTimer);
@@ -4137,7 +4166,7 @@ const Net={
     // a finished match that our own join is about to replace: wait for the new one rather than building the old map
     if(this.joining&&this.now()>=roundEnd(v)+20000)return;
     if(this.isNewRound(v))onMatch(v);
-    else if(mapCtf&&v.id===this.matchId)ctfSync(ctfNorm(v.ctf));   // the flags or the score changed
+    else if(mapCtf&&v.id===this.matchId&&!filling)ctfSync(ctfNorm(v.ctf));   // the flags or the score changed
     if(v.id===this.matchId)renderRulesUI();
   },
   // Run with every send (about 12 times a second). The map built here must always be the one in cur; if anything ever
@@ -4174,7 +4203,7 @@ const Net={
   // A round to switch to: a new match, or the same match on a map other than the one built here.
   isNewRound(v){return !!v&&typeof v.id==='number'&&(v.id!==this.matchId||mapOf(v)!==mapIdx||smOf(v)!==mapSm)},
   send(e){
-    if(!online||!this.refs)return;
+    if(!online||!this.refs||filling&&e.type!=='vote')return;   // (cracks against stand-in bots are nobody else's business)
     const ref=this.refs.events.push();this.seen.add(ref.key);
     const data=JSON.parse(JSON.stringify(e));data.by=this.uid;data.m=this.wm();data.at=Math.round(this.now());data.t=firebase.database.ServerValue.TIMESTAMP;
     ref.set(data).catch(()=>{});
@@ -4200,6 +4229,7 @@ const Net={
   leave(){
     clearInterval(this.pubTimer);clearInterval(this.pruneTimer);
     if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.round.off();r.me.onDisconnect().cancel();r.me.remove();this.dropRound(r)}catch(e){}}
+    filling=null;fillT=0;
     this.refs=null;this.room=null;this.ctfRoom=false;this.gm=0;this.matchId=null;this.cur=null;this.joining=false;clearTimeout(this.waitT);online=false;player.id='me';
     clearRemotes();rankSync();
   }
@@ -4236,6 +4266,7 @@ function onRemoteState(uid,v){
     const color=/^#[0-9a-f]{6}$/i.test(v.c)?v.c:'#fbf6ea';
     e=makeEntity({id:uid,name:cleanName(v.n),color,remote:true});e.alive=!v.d;e.pos.set(v.x,v.y,v.z);e.lastSc=+v.sc||0;
     remotes.set(uid,e);ents.push(e);if(state==='playing')infoFeed(TX('{n} joined',{n:e.name}));
+    if(filling)fillEnd();   // a real player: the stand-in bots go
   }
   // Gun Game: say when another egg reaches the last gun
   if(RULES.ladder&&!mapCtf&&e.net&&inMyMatch(v)&&+e.net.m===+v.m){const N=RULES.ladder.length;if((+v.gg|0)===N-1&&(+e.net.gg|0)<N-1)ggLastFeed(e)}
@@ -4322,7 +4353,7 @@ function handleEvent(ev){
 const HERE='shellcrackers:here';let kept='';
 function keepHere(left){
   const v=Net.cur;if(state!=='playing'||!v||v.id!==Net.matchId)return;
-  const a=[Net.room,v.id,v.ends,player.kills,player.deaths,player.gg];if(left!==undefined)a.push(Math.round(clock-matchJoinClock),left);
+  const f=filling,a=[Net.room,v.id,v.ends,f?f.k:player.kills,f?f.d:player.deaths,f?f.g:player.gg];if(left!==undefined)a.push(Math.round((f?f.t0:clock)-matchJoinClock),left);
   const s=JSON.stringify(a);
   if(s!==kept){kept=s;try{sessionStorage.setItem(HERE,s)}catch(e){}}
 }
@@ -4334,6 +4365,7 @@ function carryOn(v){
 }
 function onMatch(v){
   const first=Net.matchId==null;
+  if(filling){clearBots();filling=null}fillT=first?0:FILL_WAIT;   // stand-in bots start each match afresh, and at once if they were already here
   Net.matchId=v.id;matchEnds=roundEnd(v);ctfOn=Net.ctfRoom;Net.gm=gmOf(v);setRules(Net.gm);
   const mi=mapOf(v),sm=smOf(v);
   const sameMap=mi===mapIdx&&sm===mapSm&&mapCtf===ctfOn&&mapPads===mapCtf;const wasIn=state==='playing'&&player.alive;
@@ -4491,6 +4523,7 @@ function step(dt){
   if(!frozen){
     const n=simSteps(dt);for(let i=0;i<n;i++)simulate(dt/n);
     if(online)updateRemotes(dt);
+    fillTick(dt);
     if(mapCtf&&state==='playing')ctfTick(dt);
     // match end (the training range has none): the crack target or the clock; in capture the flag, the captures or the clock
     if(state==='playing'&&mode!=='training'){
