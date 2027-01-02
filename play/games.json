@@ -1157,6 +1157,26 @@
   ]
  },
  {
+  "slug": "thunderwake",
+  "folder": "thunderwake",
+  "name": "Thunderwake",
+  "cat": "Fighting",
+  "players": "1",
+  "tag": "A Norse story action game: two brothers, one hammer and the World Serpent.",
+  "about": "Thunderwake is an original third-person action game that runs in your browser, told from the old Norse poems in our own words. Magni and Modi, the sons of Thor, inherit one hammer between them. Magni shows off, throws it past the edge of the world and wakes the World Serpent. Five chapters follow: a feast that giants break up, a fishing village with the drowned walking in it, a giant king’s wedding with Magni under the veil, a goat chariot race across the sky, and a last fight on the Serpent’s back.",
+  "how": [
+   "Strike up close, or hold to aim and throw the hammer. It bends where you look while it flies.",
+   "Call the hammer back and it hits everyone between it and your hand on the way.",
+   "Find silver off the path and spend it on runes that change how the hammer and the lightning work."
+  ],
+  "controls": "WASD to move and the mouse to look. Left click strikes, right click throws the hammer and calls it back, C dodges, Space jumps, F calls lightning, Q whirls and V slams. Controllers work too, and touch controls appear on phones.",
+  "tips": [
+   "Dodge with C when someone lifts a weapon, then strike back while they recover.",
+   "Stand so that the enemies are between you and the hammer before you call it back.",
+   "You can skip any scene with Space: one press shows a short summary, the next carries on."
+   ]
+  },
+  {
   "slug": "wwii-frontline",
   "folder": "ironveil",
   "name": "WWII: Frontline",

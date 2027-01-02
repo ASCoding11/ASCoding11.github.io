@@ -23,6 +23,12 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
   only follows the safe line has to survive every mountain (the last two arguments are the half to run and the first
   seed, so several can run side by side); `… 1 5000 tricks` shows what trick skiers score. Changing the generator
   changes that day's daily mountain for everyone, so ranked scores from before and after aren't comparable that day.
+
+  **The same presses must always give the same run**, in every browser, because the daily ranking rides each run
+  again. So `core.js` does its own sine, cosine, square root and so on (the `Math` at its top), and uses no clock and
+  no random numbers but its own. `tests/runs.json` holds three written-down runs and `core.test.js` rides them again:
+  if that check fails, the rules changed, so add one to `VER` in `core.js` and run `node
+  e63334287a3deaa3/ski/tests/core.test.js write`. A new `VER` hides the runs already on that day's ranking.
 - **Looks** (`js/look.js`, `js/world.js`, `js/skier.js`). The style brief is the comment at the top of `index.html`;
   the light of each place is `LIGHT` in `look.js`. The materials do their own light, fog and tone, so Low looks
   right with no post-processing; High adds bloom and softer edges. The mountain is built in 48 m pieces, a few
@@ -31,8 +37,19 @@ grab. Keys are rebindable (keybinds.js, id `ski`).
   or skis. Add goals only at the end and never change an id. Nothing is sold in it.
 - **Daily mountain** (`js/board.js`): the seed is the date, and the ranking is `rooms/sj-d<YYYYMMDD>/players/<uid>`,
   where each player writes only their own node: the shared rules' `n c x z h ts` plus `s` score, `m` metres, `k`
-  best trick, `p` its points. `sj` has no invite links. The score is worked out in the player's browser, so a
-  cheater could send a false one. Automated browsers and localhost never write to it.
+  best trick, `p` its points, `e` the rules' version (`VER`). `sj` has no invite links. Automated browsers and
+  localhost never write to it.
+- **Scores are checked before they show.** A daily run writes down what was pressed (`PF.Tape`), and it goes to
+  `rooms/sj-r<YYYYMMDD>/players/<uid>` as `t`, in the same write as the score. Whoever opens the ranking rides the
+  top runs again in a worker (`js/check.js`, `PF.Replay`), and a line shows only if it comes to exactly the score and
+  metres written down with it, and no less than the line says. A run that couldn't be fetched keeps its place without a
+  line, and the daily screen says places may change. The looking ends after 30 runs that don't hold up, 4 that couldn't
+  be fetched or two minutes, and no replay longer than `PF.TAPE_MAX` is ridden. Each player starts up to 3 m to the side
+  of the others (`PF.spot`, from the day and their id), so someone else's run doesn't work as your own. A daily run
+  therefore needs the player's id before it starts: `begin` waits up to 4 s for it (1.5 s with R or Ride again), and a
+  run begun without one counts only in this browser, which the end screen says. `put` reads the stored score before every
+  write, so a second tab never lowers it. A player's replays from more than two days ago are taken away when they next
+  send a score. What a check can't tell is whether a person or a program pressed the keys.
 - **Saved in this browser:** `powderflip:v1` (bests, runs, goals done, what you wear, lessons seen, settings, daily
   bests). The bests are written when a run ends and when it is left (`leave`: Menu, Start again, R, the page closed or
   put away), and a new daily best goes to the ranking at the same moments (and again at the end of the run if the first send got no

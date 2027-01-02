@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Thunderwake: two brothers, one hammer, one angry serpent": "Thunderwake: dos hermanos, un martillo y una serpiente furiosa",
+    "Thunderwake": "Thunderwake",
+    "Story action": "Acción con historia",
+    "Throw the hammer, bend it round corners and call it back through everyone in the way.": "Lanza el martillo, cúrvalo en las esquinas y llámalo de vuelta a través de todos los que estén en medio.",
+    "Five chapters from the old Norse poems: crash a giants’ wedding in a veil, race goats across the sky and face the World Serpent.": "Cinco capítulos sacados de los viejos poemas nórdicos: cuélate con velo en una boda de gigantes, corre con cabras por el cielo y enfréntate a la Serpiente del Mundo.",
+    "Find silver off the path and cut runes that change your hammer and your lightning.": "Encuentra plata fuera del camino y talla runas que cambian tu martillo y tus rayos.",
+    "Hold out as long as you can in The long night, a survival mode that keeps your best hour.": "Aguanta todo lo que puedas en La noche larga, un modo de supervivencia que guarda tu mejor hora.",
+    "Powder Flip: fair daily ranking": "Powder Flip: un ranking diario justo",
+    "Every score on the Daily mountain is now ridden again before it shows, so made-up scores stay off the ranking.": "Ahora cada bajada de la Montaña del día se repite y se comprueba antes de salir en el ranking, así que las puntuaciones inventadas se quedan fuera.",
+    "Scores sent before this update are off today's ranking. Your own bests are safe, so ride again to get back on it.": "Las puntuaciones enviadas antes de esta actualización ya no salen en el ranking de hoy. Tus récords siguen a salvo: haz otra bajada para volver a entrar.",
+    "Powder Flip": "Powder Flip",
     "Grand Burglary: 16 jobs in a full-size Manhattan": "Grand Burglary: 16 golpes en un Manhattan a tamaño real",
     "A whole city to rob": "Una ciudad entera por robar",
     "Grand Burglary": "Grand Burglary",

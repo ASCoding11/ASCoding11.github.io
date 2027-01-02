@@ -1,4 +1,4 @@
-// Thunderwake: an admin-only preview. TW is the game, TW.G what is going on now, TW.save what is kept
+// Thunderwake. TW is the game, TW.G what is going on now, TW.save what is kept
 const plays = () => TW.G.running && !TW.G.paused && !TW.Menu.at && getComputedStyle(document.querySelector('#load')).opacity === '0';
 // (the loading screen fades by the real clock, which the test clock doesn't move)
 const faded = async t => { for (let i = 0; i < 300 && !await t.eval(() => getComputedStyle(document.querySelector('#load')).opacity === '0'); i++) await new Promise(ok => setTimeout(ok, 20)); };
@@ -35,7 +35,7 @@ const PLACE = 'another chapter, replayed or begun again, leaves the story’s pl
 
 export default {
   limit: 300,
-  flags: { 'thunderwake:preview': '1', 'thunderwake:settings': '{"quality":"low"}' },
+  flags: { 'thunderwake:settings': '{"quality":"low"}' },
   ready: () => window.TW && TW.Menu.at === 'title' && getComputedStyle(document.querySelector('#load')).opacity === '0',
   start: async t => {
     await t.press('.list .go'); await opens(t, 'Chapter 1'); const over = () => !TW.G.cine && !TW.G.player.frozen;
@@ -174,7 +174,7 @@ export default {
     [BELT]: async t => {
       await tap(t, 'Practice yard'); await opens(t, 'the practice yard'); await t.needs(() => TW.Foes.alive('w') > 0, 15000, 'nobody came to practise on'); await t.eval(() => { const f = window.__f = TW.G.foes.find(f => f.alive && f.tag === 'w'); setInterval(() => TW.G.foes.forEach(g => { g.stag = 1e6; g.att = null; }), 30); f.hp = f.hpMax = 1e6; });
       const st = () => t.eval(() => { const P = TW.G.player; return [P.belt, P.beltT > 0, P.hp]; }), bolt = async () => { const was = await t.eval(() => { const P = TW.G.player, f = __f; P.god = true; P.hammer.n = 2; P.place(f.pos.x, null, f.pos.z - 9, 0); TW.Cam.snap(0, -0.2); return f.hp; }); await t.run(300); await t.key('f'); await t.needs(h => __f.hp < h, 1500, 'the lightning does not reach the one he looks at', was); await t.run(600); return was - await t.eval(() => __f.hp); };
-      await t.page.mouse.move(683, 384); await t.eval(() => { TW.G.player.belt = 0; }); const plain = await bolt(), [some] = await st(); t.check(some > 0 && some < .5, `one bolt fills ${some.toFixed(2)} of the belt`); await t.key('r'); await t.run(300); t.same((await st())[1], false, 'whether the belt works before it is full');
+      await t.page.mouse.move(683, 384); await t.run(200); await t.eval(() => { TW.G.player.belt = 0; }); const plain = await bolt(), [some] = await st(); t.check(some > 0 && some < .5, `one bolt fills ${some.toFixed(2)} of the belt`); await t.key('r'); await t.run(300); t.same((await st())[1], false, 'whether the belt works before it is full');
       await t.eval(() => { TW.G.player.belt = .99; }); await bolt(); t.same((await st())[0], 1, 'the belt once it is full'); await t.eval(() => { const P = TW.G.player; P.hp = 30; P.hurtT = 0; }); await t.key('r'); await t.run(300); const [, on, hp] = await st(); t.same([on, hp], [true, 70], 'whether the full belt works, and his health with it (30 before)');
       const strong = await bolt(); t.check(strong > plain * 1.6, `a bolt takes ${plain.toFixed(0)}, and ${strong.toFixed(0)} with the belt`); await t.run(9000); t.same((await st()).slice(0, 2), [0, false], 'the belt and whether it works, a while later'); const after = await bolt(); t.check(after < plain * 1.3, `a bolt takes ${after.toFixed(0)} when the belt has run out, ${plain.toFixed(0)} before`);
     },

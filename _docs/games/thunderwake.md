@@ -2,11 +2,10 @@
 
 `e63334287a3deaa3/thunderwake/` · [All notes](../../README.md)
 
-Thunderwake (working title; **preview, admin page only**: `window.TW_PREVIEW` at the top of its `index.html` shows
-"Not available yet" to anyone without the `thunderwake:preview` flag, which the admin page's "Thunderwake" card
-sets; localhost always opens; `noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry
-until it opens), a single-player third-person story action game in five chapters (three.js r187 with
-`../autores.js`; no Firebase, no ads). Two brothers, Magni and Modi, inherit one hammer. Magni throws it past the
+Thunderwake (a Back Room game with a card in **Fighting** since January 2027; before that a preview on the admin page.
+`window.TW_PREVIEW = true` at the top of its `index.html` would shut it again for everyone without the
+`thunderwake:preview` flag), a single-player third-person story action game in five chapters (three.js r187 with
+`../autores.js`; no Firebase, no ads, no online play; `stats.js` counts plays and playing time, with no leaderboard). Two brothers, Magni and Modi, inherit one hammer. Magni throws it past the
 edge of the world and wakes what is asleep there; he loses it and his strength, washes up in a fishing village, gets
 it back in a wedding veil, and has to learn to throw it *to* somebody.
 
@@ -64,6 +63,7 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   stand on dark plates (`#hud.pale` in `game.css`). A new look with a white sky needs its name in that line of `hud.js`.
 - **Saved** in localStorage only: `thunderwake:save` (chapter reached, save point, best times, silver, runes, finds,
   best night) and `thunderwake:settings`. Both are this browser's; neither is in the account's list yet.
+  It is in `OWN` in `keepsave.js`, so an old tab never saves over a newer one. What is in the save did not change.
 - **Where one is** (`placed` / `begun` / `ended` / `Menu.pick` in `js/menu.js`, the same way as Groundbreaker; rules in `_tests/games/thunderwake.mjs`). Every chapter keeps its own place (`at: {chapter: save point}`, `tm: {chapter: seconds}`), and the story has one more (`cpc`, `cp`, `ct`), which is where Continue goes and which only the story's own run moves: an older chapter played again never takes it. A run is the story's when it was opened by Continue, Begin or Start again, when it is the chapter the story stands in, when it is the furthest chapter and not yet finished, or once chapter 5 is finished. Nothing is written before a run's first save point. Picking a chapter one is part of the way through (Chapters, or Next chapter) asks: Carry on, From your furthest save point (when the story was begun again and stands before it), or From the start. The time goes on from where it stood at the save point, so a chapter's time counts what was played before the game was closed, up to that save point; Restart from the last save point keeps the time too (before the first save point the clock starts again). A place kept by an older version has no time: finishing from it shows no time and keeps no new best. **Saves from before this** (no `at`) get their place put in `at`, and Continue goes where it did then (the furthest chapter, at its save point only if that was the chapter in hand). An older copy of the game that writes the save drops `at`, `tm` and `ct`.
 - **Scenes are short and can be skipped** (owner's wish, December 2026: less story, and one key to skip it). One press of jump (Space)
   in a scene stops the world and puts one slide up: a title and two lines from `recaps.js`, by the id in `K.scene(true, 'c1a')`.
@@ -92,3 +92,15 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
 - **Thrym's tablecloth is lifted 1.2 cm when chapter 3 loads** (`cloth()` in `ch3.js`): it was cut level with the planks and flickered.
   `tools/world/mound.py` has the fix too, and `cloth()` does nothing once the level is made again. `shade()` keeps the bride's
   near-white dress from burning out by candlelight, only while seated.
+- **Camera beside giants** (January 2027; `cam.js`): next to anyone with `.bulk` the view over the shoulder tucks in and
+  lifts (`tuck`, `room`, `giant`), so it never sits inside a giant or on top of one's head.
+- **Cloth and cuts** (January 2027; `veil.js`, `scene.js`): `K.shot` calls `TW.Veil.cut()` on a hard cut, which carries
+  every headcloth and cape to where its wearer now stands. Without it the cloth flew up for a second after each cut. A new
+  way of moving someone at once has to do the same. Shots of a face aim with `K.head` and `K.near`, never at a fixed height.
+- **The braid goes with the head** when he leaps back (`braid.js`), with the hammer in hand or not.
+- **Its pictures are real play:** `preview.jpg` and the phone page's thumbnail are one frame of chapter 5's fight with
+  the Serpent at high quality. Make new ones the same way, never as a drawing.
+- **The title links to `CREDITS.md`.** Keep the link: 100STYLE (CC BY 4.0) has to be credited where players can see it.
+- **Nothing is for sale in it.** The shop script is on the page because every game with a card needs it; payments are off.
+- **Testing what he aims at:** move the mouse, wait a moment, then `TW.Cam.snap`. A mouse move still on its way turns the
+  view after the snap, and how far depended on where the menu's button was.
