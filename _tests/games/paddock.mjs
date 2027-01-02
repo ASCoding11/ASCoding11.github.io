@@ -121,9 +121,14 @@ export default {
       await go(t, 'Quick race'); const first = await chosen(), [i, id] = await t.eval(() => { const i = FP.TRACKS.findIndex(q => !q.oval && q.id !== Game.save.last.track && q.id !== 'larkfield'); return [i, FP.TRACKS[i].id]; }); await t.press(`.trk:nth-child(${i + 1})`); for (const b of ['2', '5', 'Same car', 'Night', 'Rain']) await go(t, b); const mine = await chosen(); t.check(mine.filter((c, i) => c !== first[i]).length === 6, `you changed six things: from ${first} to ${mine}`);
       const want = [id, 2, 6, 1, true]; t.same(await drive(), want, 'the circuit, laps, cars, kinds of car and is it slippery'); await last(t, 60, [160]); await gas(t, 2500); await results(t); t.same((await res(t)).me, '1', 'your place at the end of the second lap'); await t.load(true); await go(t, 'Quick race'); t.same(await chosen(), mine, 'what is chosen when the game is opened again'); t.same(await drive(), want, 'the race you get then');
     },
+    'online play is off: no way into it, and a room link opens the game as usual': async t => {
+      const rows = () => t.eval(() => [window.PADDOCK_ONLINE, document.querySelector('.menu, #menu').textContent.includes('Race online'), !!document.querySelector('#nCode'), !!Net.refs]);
+      const off = [false, false, false, false]; t.same(await rows(), off, 'online, its row in the menu, its page and a room'); await t.page.evaluate(() => { location.hash = '#fp-test1'; }); await t.load(true); await t.page.waitForTimeout(1500);
+      t.same(await t.eval(() => location.hash), '#fp-test1', 'the room link is still in the address'); t.same(await rows(), off, 'the same with a room link'); await quick(t); t.check(await t.eval(() => !!Game.g && !Game.g.cfg.net), 'a race against the game still starts');
+    },
   },
   online: {
-    join: async (t, room) => { await go(t, 'Race online'); await t.page.fill('#nName', t.uid.slice(0, 8)); await t.page.fill('#nCode', room); await go(t, 'Open the room'); await t.needs(() => document.querySelector('#room') && Net.refs, 12000, 'could not get into the room'); },
+    join: async (t, room) => { await t.page.addInitScript(() => { window.__paddockOnline = true; }); await t.load(true); await go(t, 'Race online'); await t.page.fill('#nName', t.uid.slice(0, 8)); await t.page.fill('#nCode', room); await go(t, 'Open the room'); await t.needs(() => document.querySelector('#room') && Net.refs, 12000, 'could not get into the room'); },
     players: () => (Net.refs ? Net.people().length : 0),
     then: async (a, b, both) => {
       await go(a, 'Start the race'); const on = () => !!Game.g && !!Game.g.cfg.net && Game.g.on && Game.g.r.go; a.need(await both(40000, async () => await a.eval(on) && await b.eval(on)), 'the host started the race and it never begins'); const d0 = await a.eval(() => Game.g.me.dist); await a.page.keyboard.down('ArrowUp'); await both(3000); const p = await a.eval(() => { const c = Game.g.me; return [c.x, c.z, c.dist]; }), q = await b.eval(() => { const G = Game.g, i = G.cfg.grid.findIndex(g => g.s == null && g.u !== Net.uid), c = G.r.cars[i]; return [c.x, c.z, G.cfg.grid[i].n, G.r.cars.length]; }); await a.page.keyboard.up('ArrowUp');
@@ -131,6 +136,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'a room link opens online play while it is off', file: 'js/online.js', find: 'const m = window.PADDOCK_ONLINE && ', put: 'const m = ', test: 'online play is off: no way into it, and a room link opens the game as usual' },
+    { name: 'the online row is back while it is off', file: 'js/menus.js', find: 'window.PADDOCK_ONLINE && item(', put: 'item(', test: 'online play is off: no way into it, and a room link opens the game as usual' },
     { name: 'the chase camera sits low again', file: 'js/view.js', find: '(kind ? 2.20 : 1.58) + view.hi', put: '(kind ? 2.20 : 1.30) + view.hi', test: 'the chase camera sees the road close in front of every car' },
     { name: 'a pass is called at once', file: 'js/game.js', find: 'const PLACE = 0.8;', put: 'const PLACE = 0;', test: 'you are told who you pass and who passes you' },
     { name: 'the wrong name is called', file: 'js/game.js', find: '.find((q) => G.ord.indexOf(q) > was)', put: '.find((q) => q === c) || c', test: 'you are told who you pass and who passes you' },

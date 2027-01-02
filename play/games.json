@@ -1181,6 +1181,28 @@
   ]
  },
  {
+  "slug": "full-paddock",
+  "folder": "paddock",
+  "name": "Full Paddock",
+  "cat": "Racing",
+  "players": "One player, against computer rivals or the clock",
+  "search": "free circuit racing game with 27 cars",
+  "tag": "Circuit racing with 27 cars of every kind.",
+  "about": "Full Paddock is a 3D circuit racing game built around one idea: every car should drive like a different car. There are 27 of them, from a small town hatchback to muscle cars, exotics, a stock car and a Grand Prix single-seater, and each has its own weight, grip and gears. Eight invented circuits range from a short, friendly track to a banked speedway, a mountain pass with no run-off and a city under floodlights. The career has 17 events and championships and three licences to earn, and the credits you win buy cars, tuning parts and paint. If you only want to drive, quick races and time trials let you use any car straight away. Rivals use the same cars and tyres as you, make mistakes, and are never sped up for being behind.",
+  "how": [
+   "New to this? Start with First drive, a short lesson that teaches the pedals, the braking points and the racing line.",
+   "Brake in a straight line before the corner, turn in, then feed the power back on as the road opens up.",
+   "In the career, pass licence tests and finish well to open bigger events and earn credits.",
+   "In a time trial, chase the ghost of your own best lap."
+  ],
+  "controls": "Arrow keys or WASD to drive, Space for the handbrake, E and Q to change gear, C for the camera, B to look behind and R to get back on the road. Most keys can be changed in Settings. A gamepad works too, and touch controls appear on phones.",
+  "tips": [
+   "Follow the coloured racing line at first. When it changes colour ahead of a corner, it is time to brake.",
+   "Learn a circuit in a slow car. You have time to see where the road goes, and the same line works in a fast one.",
+   "Switch driving help off one piece at a time, and keep traction control for the powerful cars until last."
+  ]
+ },
+ {
   "slug": "thunderwake",
   "folder": "thunderwake",
   "name": "Thunderwake",

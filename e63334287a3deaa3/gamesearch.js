@@ -74,6 +74,7 @@
     'slickwater': 'open world heist crime city driving police chase stealth robbery new york manhattan missions story cars',
     'drift': 'drifting racing cars slide sideways tuning garage driving',
     'slipstream': 'racing formula open wheel grand prix track circuit f1 driving sports',
+    'paddock': 'racing cars circuit track driving simulator time trial ghost',
     'boostball': 'rocket soccer football sports ball driving jump flying',
     'rampline': 'stunt jumps ramps racing track builder editor time trial driving',
     'flipline': 'bike motorbike motorcycle flip tricks stunts one button',
@@ -251,7 +252,7 @@
   // one computer, c co-op, d a daily puzzle. For the All tab's buttons and for searches like "2 player" or "co-op".
   // A game with no line here goes by its card's chips.
   var HOW = {
-    'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os', 'slickwater': 's',
+    'slipstream': 'o', 'paddock': 's', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os', 'slickwater': 's',
     'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's', 'ironwing': 's', 'warzone': 's', 'ironveil': 's', 'longspur': 's', 'stormrig': 's', 'hemlock': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's', 'threeline': 's',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o', 'say-squish': 's',
