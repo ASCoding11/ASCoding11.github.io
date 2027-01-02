@@ -163,7 +163,8 @@
     // what the player already does: each retires its hint for good
     if (P.sprintK > 0.7) d.sprint = 1; if (P.slideT > 0) d.slide = 1; if (P.aimK > 0.7) d.aim = 1; if (W.reloading) d.reload = 1; if (P.crouchK > 0.5) d.low = 1;
     if (Math.abs(I.mx) + Math.abs(I.my) > 0.3 && (c.mvT = (c.mvT || 0) + dt) > 0.8) d.move = 1; if (I.meleeP) d.melee = 1; if (I.nadeP) d.nade = 1; if (I.mapP) d.map = 1; if (I.swapP || I.slotP) d.swap = 1;
-    c.t += dt; c.runT = P.sprintK > 0.8 ? c.runT + dt : 0;
+    c.t += dt; const gone = Math.hypot(P.pos.x - (c.px || 0), P.pos.z - (c.pz || 0)); c.px = P.pos.x; c.pz = P.pos.z;
+    c.runT = P.sprintK > 0.8 && gone > 2 * dt ? c.runT + dt : 0;      // (really running: pushed up against a hedge you were told you could slide)
     let tick = false;
     if ((hs.chk -= dt) <= 0) { hs.chk = 0.25; tick = true;      // the slower checks, four times a second
       let fight = false, aw = 0, near = false;

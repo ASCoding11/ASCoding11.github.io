@@ -1672,7 +1672,7 @@ the moment it matters and in order of urgency: badly hurt (under half health: ge
 of the magazine or less, with rounds left), melee (a soldier within the butt stroke's 2.3 m, in front; computers
 only, since touch screens have no melee button), aim and fire (the first fight), crouch and prone (a soldier
 starting to see you, no fight yet), grenades (12 s into the fighting), sprint (6 s in, on the ground, no fight),
-slide (after 1.2 s of sprinting), the map (45 s in) and switching weapons (80 s in). Each shows once, for 6.5 s (8
+slide (after 1.2 s of sprinting that gets you somewhere: pushing at a wall doesn't count), the map (45 s in) and switching weapons (80 s in). Each shows once, for 6.5 s (8
 with a line of text), and goes a second after the player does what it teaches; `hintsSeen` in the save retires it
 for good after 2.5 s on screen, or as soon as the player does it, so someone who already sprints never sees the
 sprint hint. The first (`move`, 22 December 2026) says how to move and look, to anyone who hasn't yet moved 1.5 s

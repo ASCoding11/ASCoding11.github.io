@@ -122,8 +122,18 @@
      tree with gaps, so the sky and the leaves behind show through from below (25 December 2026). A hedge has no gaps: nobody sees through one, as before. */
   const LEAFY = `{ float q1 = vn3(vWP * 4.3), q2 = vn3(vWP * 11.0 + 5.0), qh = q1 * 0.5 + q2 * 0.5; HOLES float qk = 1.0 - smoothstep(GAP - 0.3, GAP, qh);
     diffuseColor.rgb *= (0.3 + 1.15 * qk) * mix(vec3(1.0), vec3(1.18, 1.02, 0.7), q2 * q2); }`;
+  /* against a hedge (January 2027). You stop with your eye among its leaves, half a metre from its heart: a leaf that near filled a quarter
+     of the screen, and past them the heart was a black wall. So within arm's length the leaf cards go (all of them
+     within 0.5 m, none past 0.95), and the heart wears four layers of the same small leaves, which fade out by 5 m, where the cards in front of it do that work.
+     It stays solid: you see no more through a hedge than a bot does */
+  const NEARBY = `{ float qd = distance(vWP, cameraPosition); if (qd < 0.5 + 0.45 * vn3(vWP * 9.0)) discard; }`;
+  const HEART = `{ float qd = distance(vWP, cameraPosition), qn = 1.0 - smoothstep(2.5, 5.0, qd); vec3 qg = abs(cross(dFdx(vWP), dFdy(vWP)));
+    vec2 qp = qg.y > max(qg.x, qg.z) ? vWP.xz : qg.x > qg.z ? vWP.zy : vWP.xy, qx = dFdx(qp), qy = dFdy(qp);
+    if (qn > 0.0) for (int i = 0; i < 4; i++) { float f = float(i), c = cos(f * 1.3 + 0.4), s = sin(f * 1.3 + 0.4); mat2 m = mat2(c, s, -s, c) * (1.9 - f * 0.25);
+      vec4 l = textureGrad(uLeaf, m * qp + f * vec2(0.37, 0.19), m * qx, m * qy); diffuseColor.rgb = mix(diffuseColor.rgb, l.rgb * l.rgb * (0.35 + 0.35 * f) * (0.6 + 0.8 * vn3(vWP * 5.0 + f * 9.0)), qn * step(0.5, l.a)); } }`;
   function dayLeaves() { for (const [n, k, thru, gap] of [['leaves', 5, 1, 0.56], ['hedge', 2, 0.5, 0.66], ['leafcard', 1.4, 0.7, 0]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
-    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = swap(sh.fragmentShader, '/* painted */', '\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : ''));
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = swap(sh.fragmentShader, '/* painted */', '\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : NEARBY) + (n === 'hedge' ? HEART : ''));
+      if (n === 'hedge') { sh.uniforms.uLeaf = { value: MO.mat('leafcard').map }; sh.fragmentShader = 'uniform sampler2D uLeaf;\n' + sh.fragmentShader; }
       sh.fragmentShader = swap(sh.fragmentShader, 'vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.75;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
   /* GRASS BY DAY. The campaign's grass is one dark green, right for the night; under a day's sky it was a lawn. Here it is a grazed field: big patches greener and
      drier, straw showing through, bare trodden spots, and at your feet the light and dark of the blades (fading out with distance, where they are finer than a pixel). */
