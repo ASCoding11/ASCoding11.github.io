@@ -31,7 +31,13 @@
   // cine: { pos, at (Vector3s or functions), fov, roll, ease } takes the camera over until C.cine = null
   var want = new V3(), at = new V3(), tmp = new V3(), q = new T.Quaternion(), camQ = new T.Quaternion(), m4 = new T.Matrix4(), UP = new V3(0, 1, 0), cinK = 0, cinP = new V3(), cinQ = new T.Quaternion(), pivS = new V3(), pv = new V3(), velS = new V3();
   // the camera never ends up inside a big machine either (f.bulk: tells which of its parts are in the way)
-  function clear(o, d, t) { for (var i = 0, L = TW.G.foes; i < L.length; i++) { var f = L[i]; if (!f.bulk) continue; var h = f.trace(o, d, t, .35, f.bulk); if (h && h.t < t) t = h.t; } return t; }
+  // (stood right against a shin, the shoulder is already within the .35 m kept clear of it: then only the leg itself counts, or the
+  // camera gave up and sat on the hero's head)
+  // e: how near it may then come. Out to the shoulder keeps more than the way back does, or the way back would begin on the surface and end there
+  var tuck = 0; function giant() { for (var i = 0, L = TW.G.foes; i < L.length; i++) if (L[i].bulk) return true; return false; }
+  // how far back a giant's body lets the camera go from a place s metres out at the shoulder
+  function room(s, t) { pv.copy(at).addScaledVector(C.right, s).addScaledVector(UP, cur.up); return clear(pv, tmp, t, .03); }
+  function clear(o, d, t, e) { for (var i = 0, L = TW.G.foes; i < L.length; i++) { var f = L[i]; if (!f.bulk) continue; var h = f.trace(o, d, t, f.ghost ? e : .35, f.bulk); if (h && h.t < 1) h = f.trace(o, d, t, e, f.bulk); if (h && h.t < t) t = h.t; } return t; }
   // roofs are pictures, not boxes: C.roofs has each as [x, z, yaw, length, width, eaves, ridge, overhang, how far the walls curve in] (the maps' own)
   function roofed(x, y, z) {
     if (C.lid && y > C.lid(x, z) - .25) return true; var L = C.roofs; if (!L) return false;
@@ -48,8 +54,10 @@
     C.piv.copy(pivS); C.piv.y += cur.h - (P.mid || .95);   // cpos is the body's middle, h is measured from the feet
     tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv); var ll = tmp.length(); if (ll > .02) { tmp.divideScalar(ll); var hl = TW.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, ll + .3); if (hl) ll = Math.max(0, hl.t - .3); at.addScaledVector(tmp, ll); }
     // out to the shoulder first, then back: neither goes through a wall
-    var side = cur.side * (C.sideK == null ? 1 : C.sideK); want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, cur.up); tmp.subVectors(want, at); var sl = tmp.length(); if (sl > .01) { tmp.divideScalar(sl); var h0 = TW.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, sl + .25); if (h0) sl = Math.max(0, h0.t - .25); var s1 = clear(at, tmp, sl); if (h0 || s1 < sl) want.copy(at).addScaledVector(tmp, Math.max(0, s1)); }
-    var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = TW.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3), nearest = M.lerp(1.3, .4, M.sat(want.distanceTo(at) / .7)); if (h1) d = h1.t - .36; d = clear(want, tmp, Math.min(d, back)); if (C.lid || C.roofs) { for (var lk = 0; lk <= 12; lk++) { var lt = d * lk / 12; if (roofed(want.x + tmp.x * lt, want.y + tmp.y * lt, want.z + tmp.z * lt)) { d = Math.min(d, Math.max(.6, lt - d / 12)); dNow = Math.min(dNow, d + .1); h1 = h1 || { t: d + .36 }; break; } } }
+    // a kneeling giant's arm or leg can stand right behind the shoulder while there is room straight behind the back: step in from the shoulder then
+    var sideAll = cur.side * (C.sideK == null ? 1 : C.sideK), side = sideAll * (1 - tuck); want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, cur.up); tmp.subVectors(want, at); var sl = tmp.length(); if (sl > .01) { tmp.divideScalar(sl); var h0 = TW.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, sl + .25); if (h0) sl = Math.max(0, h0.t - .25); var s1 = clear(at, tmp, sl, .14); if (h0 || s1 < sl) want.copy(at).addScaledVector(tmp, Math.max(0, s1)); }
+    var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = TW.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3), nearest = M.lerp(1.3, .4, M.sat(want.distanceTo(at) / .7)); if (h1) d = h1.t - .36; if (giant()) { var full = room(sideAll, back), none = full < 1.6 ? room(0, back) : 0; tuck = M.damp(tuck, none > full + .4 ? 1 : 0, 9, dt); } else tuck = M.damp(tuck, 0, 9, dt);
+    d = clear(want, tmp, Math.min(d, back), .03); if (C.lid || C.roofs) { for (var lk = 0; lk <= 12; lk++) { var lt = d * lk / 12; if (roofed(want.x + tmp.x * lt, want.y + tmp.y * lt, want.z + tmp.z * lt)) { d = Math.min(d, Math.max(.6, lt - d / 12)); dNow = Math.min(dNow, d + .1); h1 = h1 || { t: d + .36 }; break; } } }
     if (d < nearest) d = h1 ? Math.min(nearest, Math.max(d, h1.t - .2)) : nearest;
     dNow = hold ? d : d < dNow ? M.damp(dNow, d, 28, dt) : M.damp(dNow, d, 5, dt); if (h1) dNow = Math.min(dNow, Math.max(.1, h1.t - .22)); C.dist = dNow;   // it eases in, but never through a wall
     C.pos.copy(want).addScaledVector(tmp, dNow);
