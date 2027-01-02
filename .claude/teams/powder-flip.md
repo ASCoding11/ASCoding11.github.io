@@ -6,7 +6,7 @@ For the director (the main session), when a job on Powder Flip is big enough for
 
 ## The parts of this game
 
-- **Rules and structure:** `index.html`, `js/board.js`, `js/core.js`, `js/game.js`, `js/skier.js`. Taken by `powder-flip`, the game's own agent, with anything no other part claims.
+- **Rules and structure:** `index.html`, `js/board.js`, `js/check.js`, `js/core.js`, `js/game.js`, `js/skier.js`. Taken by `powder-flip`, the game's own agent, with anything no other part claims.
 - **Words and Spanish:** `es.js`. Taken by a `checker` for the Spanish, the game's agent for new lines.
 - **Shop, locker and looks players pick:** spread through the files above. Taken by a `builder`. Skills: `game-ui-ux`.
 - **Sound and music:** `js/audio.js`. Taken by a `builder`. Skills: `audio-design`.
@@ -45,7 +45,7 @@ Director (the main session)
 - Decides the look, the feel, the levels and the words when the job changes them, and what players should notice. Sits out a job that changes none of them.
 
 **The game** (`powder-flip`, Sonnet; answers to the build lead)
-- Files: `index.html`, `js/board.js`, `js/core.js`, `js/game.js`, `js/skier.js`.
+- Files: `index.html`, `js/board.js`, `js/check.js`, `js/core.js`, `js/game.js`, `js/skier.js`.
 - Takes the rules and structure, and the parts without a seat of their own: shop, locker and looks players pick; controls, screens and phones.
 - Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
 

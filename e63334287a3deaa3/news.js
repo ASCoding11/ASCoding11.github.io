@@ -151,7 +151,7 @@
       'Scramble sends wave after wave at you, and there is a new daily sortie to fly every day',
       'Mouse and keyboard, or touch. It shows war violence, with no blood and no real nations or badges']},
     {date: '2027-01-01', version: '2.267', title: 'Curb Club: two minutes, one board, one long combo', kind: 'game',
-     games: ['Curb Club'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
+     games: ['Curb Club:skate'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
       'Real pushes, pops, grinds and hard falls, on a board that rolls and turns with weight',
       'Four spots to skate: a school yard, a downtown plaza, a warehouse and a park above the bay',
       'Two-minute runs with 40 goals, free skate with no clock, and battles against bots']},
