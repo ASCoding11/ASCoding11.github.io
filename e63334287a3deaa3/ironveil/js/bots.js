@@ -175,7 +175,8 @@
     const m = men().find((q) => q.uid === by); if (m && !b.foe) { b.seenX = m.x; b.seenZ = m.z; b.seenT = MO.time; b.path = null; b.lookT = Math.min(b.lookT, 0.1); }
     if (b.hp > 0) return false; b.hp = 0; b.up = false; b.sp = 0; b.d++; b.backT = X.TV.respawn; b.path = null; b.foe = ''; publish(true); X.down(b, by, how); return true;
   };
-  B.scored = (uid) => { const b = B.list.find((q) => q.uid === uid); if (b) b.k++; };
+  /* his row on this page's score table too, at once: the kill that wins the match is the last thing that happens in it, and no rows go out after that */
+  B.scored = (uid) => { const b = B.list.find((q) => q.uid === uid); if (!b) return; b.k++; const o = X.bots.get(uid); if (o) o.k = b.k; };
   /* a grenade went off: it hurts the bots of the other side from its thrower, as hard as it does a player */
   B.boom = (by, x, y, z) => { if (!B.list.length || !Net.judge()) return; const t = X.teamOf(by); for (const b of B.list.slice()) { if (!b.up || b.tm === t) continue; const d = Math.hypot(b.x - x, b.z - z); if (d < 6 && MO.phys.los(x, y + 0.3, z, b.x, b.y + 0.9, b.z)) B.hurt(b.uid, 95 * (1 - d / 6) * X.TV.blast, by, 'grenade'); } };
   /* the rows: number, side, kills, deaths, then what a player's own `s` holds */
