@@ -1,5 +1,5 @@
 /*
- * Checks Hunger Trials' Locker (../locker.js) in a real browser: node + Playwright, nothing real reached.
+ * Checks Starving Trials' Locker (../locker.js) in a real browser: node + Playwright, nothing real reached.
  *   python3 -m http.server 8962        (from the repo root, in another terminal)
  *   node e63334287a3deaa3/hemlock/tests/locker-check.js [looks|contrast|page|buy|play|wire|room|same|cost ...]     (no name: all of them)
  * PORT or BASE choose the address; SHOTS a folder to put pictures in. Ends with 1 if anything failed.
@@ -46,6 +46,7 @@ async function context(o) {
     r.fulfill({ contentType: 'text/html', body: now });
   });
   if (o.live) await c.route('**/shop/catalog/hemlock.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(DIR + '../shop/catalog/hemlock.js', 'utf8').replace("game: 'hemlock',", "game: 'hemlock', live: true,") }));
+  await c.addInitScript(() => { window.HK_ONLINE = true; });      // (rooms are off for players: see "Opening rooms" in the game's notes)
   if (o.init) await c.addInitScript(o.init);
   return c;
 }

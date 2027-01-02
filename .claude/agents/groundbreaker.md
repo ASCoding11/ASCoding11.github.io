@@ -6,20 +6,17 @@ model: sonnet
 
 You are the specialist for **Groundbreaker**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.
 
-## Status
-
-- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, What's new entry or leaderboard. Keep it that way until Arjun opens it.
-
 ## What it is
 
-Groundbreaker (working title; **preview, admin page only**: `window.GB_PREVIEW` at the top of its `index.html` shows "Not available yet" to anyone without the `groundbreaker:preview` flag, which the admin page's "Groundbreaker" card sets; localhost always opens; `noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry until it opens), a single-player third-person story action game in five chapters (three.js r187 with `../autores.js`; no Firebase, no ads). Rafa Castellan, 19, gets his grandmother's strength on a bus, learns to fly by crashing, and finds out what the city's best-loved hero has been paying to keep it safe.
+Groundbreaker (**open to everyone since January 2027**: a Back Room card in the Fighting section, a phone row, the typed address ascoding11.com/groundbreaker and a public page, `play/groundbreaker/`; the preview gate is still at the top of its `index.html`, switched off with `window.GB_PREVIEW = false`), a single-player third-person story action game in five chapters (three.js r187 with `../autores.js`; no Firebase, no ads). Rafa Castellan, 19, gets his grandmother's strength on a bus, learns to fly by crashing, and finds out what the city's best-loved hero has been paying to keep it safe.
 
 Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/groundbreaker/`: `CREDITS.md`, `DESIGN.md`, `assets/`, `game.css`, `index.html`, `js/`, `tests/`, `tools/`
+- Folder: `e63334287a3deaa3/groundbreaker/`: `CREDITS.md`, `DESIGN.md`, `assets/`, `game.css`, `index.html`, `js/`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `tests/`, `tools/`
 - Docs: `_docs/games/groundbreaker.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/groundbreaker.jpg`.
 - Team: `.claude/teams/groundbreaker.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 - Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
@@ -27,13 +24,14 @@ Its notes have more detailed points on single areas; read them before touching t
 
 - three.js r187, the site's own copy in `/lib/three/r187/` (one global `THREE`, not ES modules)
 - `../autores.js` loaded straight after three.min.js (automatic resolution)
+- `../stats.js` for play time / Leaderboards
 
 ## Must stay true
 
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
-- This is a Back Room page: keep `<meta name="robots" content="noindex,nofollow,noarchive">`, keep it out of `sitemap.xml`, and never link to it from the public pages.
+- This is a released Back Room game, so search engines may list it: keep `<meta name="robots" content="index,follow">`, its canonical link to its ascoding11.com address and its entry in `sitemap.xml`. Public pages open it through the home page (`/#play=<word>`), never by linking to its folder.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
 ## How to work

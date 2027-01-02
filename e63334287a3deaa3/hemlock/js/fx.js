@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: effects. Hits, sparks, spray and wood chips are small instanced particles. There is no blood: a blow
+ * Starving Trials: effects. Hits, sparks, spray and wood chips are small instanced particles. There is no blood: a blow
  * that lands is a quick fan of pale streaks the way it was going and a puff of dust, so it reads at a glance and looks
  * nothing like a block, whose sparks fly every way and cool from white-hot to orange.
  * Also the fog wall, a bank of mist round the ring the arena is closing to, and the closing fog's colour and place

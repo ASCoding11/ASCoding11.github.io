@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: everything on the page that isn't the 3D view: the HUD (bars, belt, compass, fog-wall line, feed),
+ * Starving Trials: everything on the page that isn't the 3D view: the HUD (bars, belt, compass, fog-wall line, feed),
  * the logbook, the backpack panel, the menus, and the touch controls.
  * The game tells this file what happened through HK.on(...) events; this file never changes the simulation except
  * through the same calls a key press makes (select a slot, drop, eat).
@@ -748,6 +748,11 @@
       if (UI.screen === 'lobby' && UI.lobbyArgs) { UI.lobby.apply(UI, UI.lobbyArgs); UI.lobbyWarn(UI.lobbyMsg); }
       if (UI.screen === 'end' && HK.Game.endInfo) UI.end(HK.Game.endInfo[0](), HK.Game.endInfo[1](), !$('btnWatch').hidden);
     });
+    // online play switched off (HK_ONLINE in index.html): nothing about rooms on the menu, and an old invite link says so once
+    if (!window.HK_ONLINE) {
+      $('onlineBox').hidden = true; $('lookNote').textContent = 'Drag to turn round.'; $('btnSolo').textContent = 'Play against bots';
+      if (/^#hk-/.test(location.hash)) { $('menuErr').textContent = L('Playing with friends isn\'t open yet. Bots are.'); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    }
     if (HK.params.get('room')) $('room').value = HK.params.get('room');
     else if (/^#hk-/.test(location.hash)) $('room').value = location.hash.slice(4);
     else $('room').value = ['ASH', 'ELM', 'OAK', 'FIR', 'YEW'][Math.floor(Math.random() * 5)] + Math.floor(10 + Math.random() * 90);

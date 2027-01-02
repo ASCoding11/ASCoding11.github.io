@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: a very small behaviour tree (ai.js builds the bots' one out of it).
+ * Starving Trials: a very small behaviour tree (ai.js builds the bots' one out of it).
  *
  * A tree is built once, when the page loads, and shared by every bot. So a node keeps nothing about a bot in itself:
  * each tick is given a blackboard `b` (the facts, and `b.ai`, that bot's own memory), and which branch was running is

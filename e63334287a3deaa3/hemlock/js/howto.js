@@ -1,5 +1,5 @@
 /*
- * Hunger Trials: the controls card. Every match begins with it, and the pause screen and the lobby open it again.
+ * Starving Trials: the controls card. Every match begins with it, and the pause screen and the lobby open it again.
  *   Solo: you stand on your stone with the match held still behind it, until you press Start (or any key).
  *   Online: the match waits for nobody, so it lies over the countdown and goes by itself two seconds before the end
  *   (or as soon as you press anything).

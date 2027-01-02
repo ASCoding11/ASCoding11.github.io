@@ -1,4 +1,4 @@
-// Agent 00X (the folder is blacktie): an admin-only preview
+// Agent 00X (the folder is blacktie)
 const menu = async t => { if (await t.seen('#noteOk')) await t.press('#noteOk'); };
 // past a film, if one runs: one press goes to a slide with what matters, the next one goes on
 const film = async t => { if (!await t.until(() => RP.Cine.on, 1200)) return; for (let n = 0; n < 4 && await t.eval(() => RP.Cine.on); n++) { await t.press('#fSkip'); await t.until(() => !RP.Cine.on, 1000); } await t.needs(() => !RP.Cine.on, 100, 'the film could not be skipped'); };
@@ -50,7 +50,7 @@ const watch = async (t, id) => {
 
 export default {
   limit: 600, // (without a graphics card its first picture takes half a minute, more on a busy machine)
-  flags: { 'blacktie:preview': '1', 'blacktie:settings': '{"quality":"low"}' },
+  flags: { 'blacktie:settings': '{"quality":"low"}' },
   ready: () => window.__ready && !document.querySelector('#ls'),
   start: t => open(t, 'villa'),
   playing: () => RP.G.running && !RP.G.paused && !RP.G.over && !RP.Cine.on && !document.querySelector('.screen:not([hidden])'),
@@ -139,7 +139,7 @@ export default {
       await t.eval(() => { const v = RP.Vehicles.list.find(v => v.ty.water && !v.dead), x = v.pos.x + 2.2, z = v.pos.z; RP.G.player.pos.set(x, RP.W.ground(x, z, 3).y, z); }); await t.run(400); await t.key('e'); await ends(t); t.same(await t.eval(title), 'Job done', 'the title after leaving on the launch'); const best = await t.eval(() => RP.save.done['job-cases'].best); t.check(best >= a, `the time of the job is ${best} s, and ${a.toFixed(1)} had gone at the fall`);
     },
     // (a day whose assignment is the first road run, for a silver medal or better: js/day.js)
-    [DAY]: { spec: { date: '2026-12-24T15:00:00-05:00', flags: { 'blacktie:preview': '1', 'blacktie:settings': '{"quality":"low"}', 'blacktie:save': JSON.stringify({ v: 1, done: {}, day: { last: '2026-12-23', row: 2, n: 5 } }) } }, test: async t => {
+    [DAY]: { spec: { date: '2026-12-24T15:00:00-05:00', flags: { 'blacktie:settings': '{"quality":"low"}', 'blacktie:save': JSON.stringify({ v: 1, done: {}, day: { last: '2026-12-23', row: 2, n: 5 } }) } }, test: async t => {
       const card = async () => { await menu(t); await t.press('#btnPlay'); return t.eval(() => { const c = document.querySelector('#missionList .mcard'), l = c.querySelector('.mdone, .mgoal'); return [c.dataset.m, l.className, (l.textContent.match(/\d+/) || ['0'])[0]]; }); }, kept = () => t.eval(() => { const d = JSON.parse(localStorage['blacktie:save']).day; return [d.last, d.row, d.n]; });
       // the run itself, so many seconds slower than it was
       const run = async late => { await t.key('e'); await t.needs(() => RP.G.mission.step === 1, 4000, 'E by the door did not get you in'); await t.eval(late => { RP.G.mission.t0 -= late; }, late); const n = await t.eval(() => RP.G.mission.gates.length); for (let i = 0; i < n; i++) { await t.eval(i => { const g = RP.G.mission.gates[i]; RP.G.player.vehicle.pos.set(g.x, g.y, g.z); }, i); await t.run(100); } await ends(t); return t.eval(() => document.querySelector('#resDay .goal').classList.contains('on')); };

@@ -58,7 +58,7 @@ run({
     ok(r.heli, 'the helicopter is heard'); ok(r.feet >= 6 && r.feet <= 12, 'one step for each foot that comes down', r.feet); ok(r.runs && r.paused && r.quit[0] === 0 && r.quit[1], 'the sound clock runs while you play, and stands still when paused and at the title', [r.runs, r.paused, r.quit]);
   },
   async without(b) {
-    const got = [], p = await page(b, { init: () => localStorage.setItem('blacktie:settings', JSON.stringify({ volume: 0 })) }); p.on('request', q => { if (/assets\/sfx/.test(q.url())) got.push(q.url()); });
+    const got = [], p = await page(b, { direct: true, init: () => localStorage.setItem('blacktie:settings', JSON.stringify({ volume: 0 })) }); p.on('request', q => { if (/assets\/sfx/.test(q.url())) got.push(q.url()); });
     await p.evaluate(async () => { RP.Audio.init(); __RP__.start('piazza'); __RP__.step(5); await new Promise(f => setTimeout(f, 300)); }); ok(got.length === 0, 'at volume 0 nothing is fetched', got);
     let on = false; await p.route(/assets\/sfx/, r => on ? r.continue() : r.abort());
     const r = await p.evaluate(async () => { const A = RP.Audio; RP.settings.volume = 0.8; A.setVolume(0.8); await A.load(); A.shot('rifle', null, { own: true }); __RP__.step(30); return [!!A.ready, RP.G.running]; }); ok(!r[0] && r[1], 'without its sounds the game goes on', r);

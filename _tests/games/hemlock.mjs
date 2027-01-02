@@ -1,4 +1,4 @@
-// Hunger Trials (preview)
+// Starving Trials
 const begin = async t => { await t.run(300); await t.press('#howGo'); };      // (the page with the controls ignores a click in its first quarter of a second)
 const go = async t => { await t.press('#btnSolo'); await begin(t); await t.needs(() => HK.Match.phase === 'play', 10000, 'the match never began'); };
 // the match without its dangers: bots and animals stand where they are, you are on flat open ground, and only `keep` bots are left
@@ -14,7 +14,7 @@ const aim = async t => { let x = 683, y = 384; for (let i = 0; i < 5; i++) { con
 const me = (t, k) => t.eval(k => HK.Match.me[k], k);
 
 export default {
-  flags: { 'hemlock:preview': '1' }, limit: 300,
+  limit: 300,
   ready: () => window.HK && HK.Match && HK.Match.phase === 'menu' && !document.querySelector('#menu').hidden && !LoadScreen.up,
   start: go,
   playing: () => HK.Match.phase === 'play' && HK.Match.me.alive && !HK.Game.paused && ['pause', 'end', 'howto'].every(id => document.getElementById(id).hidden),
@@ -31,6 +31,12 @@ export default {
   saves: ['hemlock:settings', 'hemlock:record'], saved: () => [document.querySelector('#name').value, document.querySelector('#sDiff').value, document.querySelector('#rec').textContent],
 
   rules: {
+    'rooms are closed: the menu has no code box, and an old invite link says so and joins nothing': async t => {
+      t.same(await t.eval(() => [window.HK_ONLINE, document.querySelector('#onlineBox').offsetParent === null, document.querySelector('#btnSolo').textContent]), [false, true, 'Play against bots'], 'the switch, the hidden box and the button');
+      await t.page.evaluate(() => { location.hash = 'hk-oak12'; }); await t.load(true);
+      t.same([await t.text('#menuErr'), await t.eval(() => location.hash), await t.seen('#menu')], ['Playing with friends isn\'t open yet. Bots are.', '', true], 'the line, the address and the menu after an old invite link');
+      t.same(await t.eval(() => HK.Net.join('oak12', { n: 'Wren' }).then(() => 'joined', e => e.message)), 'Playing with friends isn\'t open yet. Bots are.', 'asking the game itself for a room');
+    },
     'a sword wounds whoever it passes through, and the last one standing wins': async t => {
       await go(t); t.need(await calm(t, 1), 'no open ground to fight on'); await t.eval(() => HK.Match.me.give('sword')); await t.page.mouse.move(683, 384); await t.run(200); await foe(t); await t.run(200); t.same(await t.eval(() => [HK.Match.aliveCount(), HK.Match.phase, __b.hp]), [2, 'play', 100], 'two left, one of them unhurt');
       const swing = async () => { await t.page.mouse.down(); await t.run(50); await t.page.mouse.up(); await t.run(900); }; await swing(); const hp = await t.eval(() => __b.hp); t.check(hp < 100 && hp > 0, 'one swing at a step and a half took the other from 100 to ' + hp);
@@ -117,7 +123,8 @@ export default {
     },
   },
   online: {
-    join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#btnJoin'); await t.needs(() => !document.querySelector('#lobby').hidden, 12000, 'could not get into the room'); },
+    // (rooms are off for players: see "Opening rooms" in the game's notes)
+    join: async (t, room) => { await t.page.addInitScript(() => { window.HK_ONLINE = true; }); await t.load(true); await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#btnJoin'); await t.needs(() => !document.querySelector('#lobby').hidden, 12000, 'could not get into the room'); },
     players: () => (document.querySelector('#lobby').hidden ? HK.Match.chars.filter(c => !c.isBot && c.present).length : document.querySelectorAll('#plist li').length),
     then: async (a, b, both) => {
       await a.press('#sBots'); await a.press('#btnStart'); a.need(await both(20000, async () => await a.eval(() => HK.Match.phase === 'play') && await b.eval(() => HK.Match.phase === 'play')), 'the match never began in both windows'); a.same(await a.eval(() => HK.Match.seed), await b.eval(() => HK.Match.seed), 'the forest in the two windows'); await both(1000);

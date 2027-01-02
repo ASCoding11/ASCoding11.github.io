@@ -117,6 +117,82 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.273', title: 'Grand Burglary: 16 jobs in a full-size Manhattan', kind: 'game',
+     cover: 'A whole city to rob', games: ['Grand Burglary:slickwater'], img: 'm/thumbs/slickwater.jpg', tags: ['Grand Burglary'], items: [
+      'Play as Mara, who picks locks, and Jonah, who drives, and switch between them on the job',
+      'Pull off 16 story jobs, from a tow pound to an auction house, four of them big heists',
+      'Explore Manhattan from the Battery to 110th Street by car, boat, helicopter or subway']},
+    {date: '2027-01-01', version: '2.272', title: 'Stormrig, a flying suit story in five chapters', kind: 'game',
+     games: ['Stormrig:stormrig'], img: 'm/thumbs/stormrig.jpg', tags: ['Stormrig', 'Story action'], items: [
+      'Build a suit from scrap, smash out of a mine under the sea, then build one that flies.',
+      'Hover over the waves, go flat out through the storm and catch lightning to fill your suit.',
+      'Bring down giant machines. The last one is made of a harbour crane, a dredger and half a ship.',
+      'Finish chapter 3 to open Patrol: five calls for help in one night, against the clock.']},
+    {date: '2027-01-01', version: '2.271', title: 'Agent 00X: a spy story on the Amalfi Coast', kind: 'game',
+     games: ['Agent 00X:blacktie'], img: 'm/thumbs/blacktie.jpg', tags: ['Agent 00X', 'Spy action'], items: [
+      'Five missions: sneak into a villa, hold a square, outrun a helicopter, follow a courier and get an informant out',
+      'Take guards down quietly from behind, or fight from cover. It\'s your call',
+      'Then roam the whole town, try five jobs for medals and pick up a new assignment every day',
+      'It\'s a shooter, with no blood unless you turn it on. Keyboard and mouse, controller or touch']},
+    {date: '2027-01-01', version: '2.270', title: 'Starving Trials: outlast everyone in the forest', kind: 'game',
+     games: ['Starving Trials:hemlock'], img: 'm/thumbs/hemlock.jpg', tags: ['Starving Trials'], items: [
+      'New game: twelve start with empty hands in a huge forest. Grab a weapon, find food and be the last one standing.',
+      'Block as well as you swing: swords, axes, spears, knives and bows each fight their own way.',
+      'Watch the sky and the trees: storms, wildfire, wolves, floods and four supply crates change every match.']},
+    {date: '2027-01-01', version: '2.269', title: 'Threeline: swing through three cities at once', kind: 'game',
+     games: ['Threeline'], img: 'm/thumbs/threeline.jpg', tags: ['Threeline'], items: [
+      'New game: a story in five chapters about Marlow, Dez and Pip, who live in three versions of one city.',
+      'Throw a line to swing, run up walls, dive, and let go with a kick. In fights, pull people off their feet or tie them up.',
+      'In Free swing, take any of the three to any of the cities. Every chapter keeps your best time.']},
+    {date: '2027-01-01', version: '2.268', title: 'WWII: Ironwing, a carrier fighter campaign in ten missions', kind: 'game',
+     games: ['WWII: Ironwing:ironwing'], img: 'm/thumbs/ironwing.jpg', tags: ['WWII: Ironwing', 'Air combat'], items: [
+      'Ten missions over the Kalder Sea, from your first carrier launch to a hunt for the enemy carrier before dark',
+      'Dogfight, drop bombs, fire rockets and land on a moving deck, or hold one key and let the aircraft land itself',
+      'Scramble sends wave after wave at you, and there is a new daily sortie to fly every day',
+      'Mouse and keyboard, or touch. It shows war violence, with no blood and no real nations or badges']},
+    {date: '2027-01-01', version: '2.267', title: 'Curb Club: two minutes, one board, one long combo', kind: 'game',
+     games: ['Curb Club'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
+      'Real pushes, pops, grinds and hard falls, on a board that rolls and turns with weight',
+      'Four spots to skate: a school yard, a downtown plaza, a warehouse and a park above the bay',
+      'Two-minute runs with 40 goals, free skate with no clock, and battles against bots']},
+    {date: '2027-01-01', version: '2.266', title: 'Groundbreaker: a superhero story you fly through', kind: 'game',
+     games: ['Groundbreaker'], img: 'm/thumbs/groundbreaker.jpg', tags: ['Groundbreaker'], items: [
+      'New game: a superhero story in five chapters. You are Rafa, 19, late for everything, and suddenly very strong.',
+      'Fly where you look, slam down from the sky, throw cars, and watch buildings break where you hit them.',
+      'Get knocked down and you can get back up, a little stronger each time. Every chapter keeps your best time.']},
+    {date: '2027-01-01', version: '2.265', title: 'WWII: Frontline, a war campaign in eight missions', kind: 'game',
+     games: ['WWII: Frontline:ironveil'], img: 'm/thumbs/ironveil.jpg', tags: ['WWII: Frontline', 'War campaign'], items: [
+      'Eight missions, from a field in Normandy to a radio mast in the snowy Ardennes',
+      'A squad that fights beside you: go in quietly with the rifle butt, or go in loud',
+      'Checkpoints in every mission, a grade at the end and three difficulties',
+      'Mouse and keyboard, or touch. It shows war violence, and blood is off until you turn it on']},
+    {date: '2027-01-01', version: '2.264', title: 'Longspur: saddle up for an open-world Western', kind: 'game',
+     games: ['Longspur'], img: 'm/thumbs/longspur.jpg', tags: ['Longspur'], items: [
+      'New game: ride out across mesas, prairie, a river and pine hills, all on one map with no loading between them.',
+      'Five jobs for the sheriff: chase off rustlers, guard the pay coach, clear a hideout and stand against the gang at dusk.',
+      'When the story ends, the wanted posters don\'t. Track outlaws to their camps, hunt, or catch the train.']},
+    {date: '2027-01-01', version: '2.263', title: 'Greenroom', kind: 'game',
+     games: ['Greenroom:surf'], img: 'm/thumbs/surf.jpg', tags: ['Greenroom', 'Surfing', 'Tricks', 'Daily'], items: [
+      'A brand-new surfing game: paddle in, stand up and ride each wave to its very end.',
+      'Carve the face, launch airs off the lip, spin, flip and grab your board six different ways.',
+      'Slow down at the right moment and the wave closes over you: that\'s the barrel.',
+      'You always see what the wave does next, so every wipeout is yours to fix.',
+      'Five breaks, 39 goals, and new surfers, suits and boards to unlock by playing.',
+      'Today\'s swell gives everyone the same waves until midnight.',
+      'Open it by typing ascoding11.com/greenroom.']},
+    {date: '2027-01-01', version: '2.262', title: 'Powder Flip', kind: 'game',
+     games: ['Powder Flip:ski'], img: 'm/thumbs/ski.jpg', tags: ['Powder Flip', 'Skiing', 'Tricks', 'Daily'], items: [
+      'Ski down an endless mountain and turn every jump into spins, flips, corks and grabs.',
+      'One life. Harder tricks score more, linking them builds a multiplier, and one fall ends the run.',
+      'Seven places, from sunrise on the ridge to the northern lights.',
+      'A daily mountain that\'s the same for everyone, with its own ranking.',
+      'Finish goals to unlock skiers, outfits and skis.',
+      'Open it by typing ascoding11.com/powder-flip.']},
+    {date: '2027-01-01', version: '2.261.2', title: 'Looks take longer to earn', kind: 'fix',
+     tags: ['Asteroid Run', 'Spire', 'Flip Rider', 'Slide Squad'], items: [
+      'Trails in Asteroid Run, hats in Spire, vehicles and places in Flip Rider, and stripes, kits, wheels and smoke in Slide Squad now cost more coins.',
+      'You keep every coin you have and every look you already own.',
+      'Runners, cars and parts cost the same as before, and playing pays the same.']},
     {date: '2027-01-01', version: '2.261.1', title: 'Name filter update', kind: 'fix',
      items: [
       'Names and gift notes go through an updated name filter that understands Spanish as well as English and hides phone numbers.']},

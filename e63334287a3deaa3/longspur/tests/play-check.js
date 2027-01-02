@@ -16,10 +16,11 @@
  */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://127.0.0.1:8977', want = process.argv.slice(2), all = !want.length;
+// With o.block the site's service worker (/sw.js) is off too: it fetches for the page, where p.route can't stop it.
 const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'];
 let failed = 0; const ok = (what, pass, got) => { if (!pass) failed++; console.log((pass ? 'ok   ' : 'FAIL ') + what + (pass ? '' : '   got ' + JSON.stringify(got))); };
 async function open(b, o) {
-  const ctx = await b.newContext({ viewport: { width: o.w || 640, height: o.h || 360 }, hasTouch: !!o.touch, isMobile: !!o.touch }), p = await ctx.newPage(); p.errs = []; if (o.block) await p.route(o.block, (r) => r.abort());
+  const ctx = await b.newContext({ viewport: { width: o.w || 640, height: o.h || 360 }, hasTouch: !!o.touch, isMobile: !!o.touch, serviceWorkers: o.block ? 'block' : 'allow' }), p = await ctx.newPage(); p.errs = []; if (o.block) await p.route(o.block, (r) => r.abort());
   p.on('pageerror', (e) => p.errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/GPU stall|favicon/.test(m.text())) p.errs.push(m.text()); });
   await p.addInitScript((stop) => { try { localStorage.setItem('longspur:preview', '1'); localStorage.removeItem('longspur:v1'); } catch (e) {} window.__lsStop = stop; window.__gameshopOpen = true; window.__lsSaid = []; new MutationObserver(() => { const e = document.querySelector('#ls .ls-say span'), w = e && e.textContent; if (w && window.__lsSaid[window.__lsSaid.length - 1] !== w) window.__lsSaid.push(w); }).observe(document, { subtree: true, childList: true, characterData: true }); }, !o.loop);
   await p.goto(BASE + '/e63334287a3deaa3/longspur/'); await p.waitForFunction('window.__lsReady', null, { timeout: 240000 }); p.ctx = ctx; return p;

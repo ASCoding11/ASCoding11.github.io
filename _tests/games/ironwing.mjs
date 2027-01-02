@@ -1,5 +1,5 @@
-// WWII: Ironwing (preview)
-const flags = more => ({ 'ironwing:preview': '1', 'ironwing:terms': '1', 'ironwing:save': JSON.stringify({ v: 2, diff: 0, missions: { school: { done: true } }, settings: {}, cp: null, seen: { school: 1, dawnstrike: 1 }, last: null, ...more }) });
+// WWII: Ironwing, as a visitor: nobody here holds the old preview key
+const flags = more => ({ 'ironwing:terms': '1', 'ironwing:save': JSON.stringify({ v: 2, diff: 0, missions: { school: { done: true } }, settings: {}, cp: null, seen: { school: 1, dawnstrike: 1 }, last: null, ...more }) });
 const flying = () => IW.state() === 'play' && !IW.touchUI.blocked;
 // Dawn Strike, in the air: nothing can hurt you and no fighters are about
 const strike = async t => {
@@ -21,7 +21,7 @@ const goals = t => t.eval(() => [...document.querySelectorAll('#rCrit li')].map(
 const lost = async (t, what) => t.needs(() => !document.querySelector('#failed').hidden, 9000, what + ', and the mission goes on');
 
 export default {
-  flags: { 'ironwing:preview': '1' }, limit: 300, plain: true,
+  limit: 300, plain: true,
   ready: () => window.IW && IW.state && IW.state() === 'menu' && IW.booted && !LoadScreen.up,
   start: async t => {
     if (await t.seen('#gateOk')) await t.press('#gateOk'); await t.press('#mContinue'); await t.press('#bGo'); await t.needs(() => IW.state() === 'film', 15000, 'the film before the first mission never began'); await t.run(700); await t.press('#cSkip'); await t.run(200); if (await t.seen('#cSkip')) await t.press('#cSkip'); await t.run(300);
