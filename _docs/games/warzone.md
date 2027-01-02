@@ -257,7 +257,8 @@ twentieth more on the other side's aim takes about 20 points off the share of wi
 still swing by 8 points either way, so change a number only with a long run.
 His share of his side's kills on Easy, four a side, sits at 30 to 33% (2 January 2027: 30 matches on each of four
 versions since 24 December), close to the check's limit of 28%, and a dozen matches swing by 3 points: so when a short
-run lands under the limit the check plays 28 more and counts them all before it fails.
+run lands under the limit the check plays 28 more and counts them all before it fails. Three a side on Regular works the
+same way, with 30 more: about 22 to 23 over 40 matches, but 19.0 to 23.8 once over ten.
 
 **What a level changes besides aim (`B.ways`; the other side's bots only, all the people on one side):** on Easy
 they wait a moment longer (`slow`), stop to look round (`gaze`) and never go to one strongpoint in twos (`alone`);
