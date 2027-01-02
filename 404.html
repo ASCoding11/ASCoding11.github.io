@@ -21,7 +21,7 @@
     'glidepuck gridpop groundbreaker halfsky hemlock hotspot hunch hush-pools kerfuffle keyed-up lanternhold leaf-sweep lokop long-hunt longhunt longspur lunge-line mainstream melon-merge nearword ' +
     'ninefold sudoku odd-one-out overdrop pitchside poopdle puffer-party pulsebox putterby rampline rimshot ringout rollaway rumble-karts ' +
     'sandspike shell-crackers showdown skate curb-club sketchy sky-duel slide-squad slipstream smash-dudes smooshery spire stackfall stormrig starving-trials stringwatch swaphop thereabouts threeline thunderwake tread-duel trivium tumble-trials turbo-trail ' +
-    'updraft windrow yardstick crosswind wwii-ironwing ironwing wwii-frontline ironveil ' +
+    'updraft windrow yardstick crosswind wwii-ironwing ironwing wwii-frontline ironveil wwii-frontline-crossroads warzone ' +
     'scribble-live dark-splash slither-snake geometry-run grand-burglary slickwater tower-defense bed-battles tank-duel sumo-duel golf-tour props-vs-hunters putt-putt sloped battle-royale flip-rider powder-flip ski greenroom surf full-paddock paddock ' +
     'abyssal back-four crossbar crosslet deadline-day flickerwood fourcast hail-mary journeyman kartwheel outline overland patchwork-tower ' +
     'quarry quartets scout-report sleight starhop stat-duel teamsheet tidewick top-bins unfurl warmer').split(' ');
@@ -29,7 +29,7 @@
   // Old names of renamed games go to their folder, so typed addresses people already know keep working. An old name that
   // is the folder itself (kerfuffle, coil, sketchy…) is in GO already; the rest go here. Keep in step with OLD_NAMES in
   // e63334287a3deaa3/gamesearch.js (the Back Room search), leaving out admin-only previews.
-  var OLD = { blackwade: 'hush-pools', pulsebox: 'beatvault', overdrop: 'rollaway', driftfall: 'drop-zone', chromeline: 'flipline', 'black-tie': 'blacktie', 'midnight-ops': 'ironveil', 'hunger-trials': 'hemlock' };
+  var OLD = { blackwade: 'hush-pools', pulsebox: 'beatvault', overdrop: 'rollaway', driftfall: 'drop-zone', chromeline: 'flipline', 'black-tie': 'blacktie', 'midnight-ops': 'ironveil', crossroads: 'warzone', 'wwii-frontline-warzone': 'warzone', 'hunger-trials': 'hemlock' };
   if (w && OLD[w]) w = OLD[w];
   // Motion Lab, the owners' animation playground, has no card for the home page to open, so it goes straight there, settings and all.
   if (w === 'motion-lab') { document.documentElement.style.visibility = 'hidden'; location.replace('/e63334287a3deaa3/motion-lab/' + location.search + location.hash); return; }

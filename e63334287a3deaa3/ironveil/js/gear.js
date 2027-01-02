@@ -163,7 +163,7 @@
   };
   /* which loadout the next figure of this kind wears: see the top of this file */
   const order = {};
-  /* G.next: WWII Frontline: Warzone: the next figure made wears this kit (an outfit from the Locker, looks-mp.js: its number + 100) */
+  /* G.next: WWII Frontline: Crossroads: the next figure made wears this kit (an outfit from the Locker, looks-mp.js: its number + 100) */
   G.next = 0;
   G.pick = (kind) => {
     if (G.next) { const n = G.next; G.next = 0; if (G.outfit(kind, n)) return n; }

@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: Strongpoints (js/hold.js), on a stand-in database (fakedb.js): the host picks it and the room follows, a page from before it
+/* WWII Frontline: Crossroads: Strongpoints (js/hold.js), on a stand-in database (fakedb.js): the host picks it and the room follows, a page from before it
    is told to reload, the places are taken, shut and lost as they should be and look the same on every page, the points and the end, a judge who
    leaves, and that Team Deathmatch afterwards is what it was. SHOTS=<folder> also takes pictures.
      BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-hold.js */
@@ -7,8 +7,8 @@ const HOME = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/
 let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), errs = [];
-  const open = async (uid, o) => { o = o || {}; const p = await (await browser.newContext(Object.assign({ viewport: { width: 420, height: 260 } }, o.ctx))).newPage(); p.on('pageerror', (e) => errs.push(uid + ' ' + String(e.stack || e).slice(0, 300))); await DB.attach(p);
-    await p.addInitScript(([uid, db, lang]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low' } })); } catch (e) {}
+  const open = async (uid, o) => { o = o || {}; const p = await (await browser.newContext(Object.assign({ serviceWorkers: 'block', viewport: { width: 420, height: 260 } }, o.ctx))).newPage(); p.on('pageerror', (e) => errs.push(uid + ' ' + String(e.stack || e).slice(0, 300))); await DB.attach(p);
+    await p.addInitScript(require('./online.js')); await p.addInitScript(([uid, db, lang]) => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:save')) localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low' } })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, o.lang || '']);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await p.goto(HOME + (o.map || 'crossroads')); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await sleep(400); return p; };
@@ -17,7 +17,7 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   const until = (p, fn, ms, arg) => p.waitForFunction(fn, arg, { timeout: ms || 30000, polling: 100 }).then(() => true, () => false), text = (p, id) => p.evaluate((id) => document.getElementById(id).textContent, id);
   const pts = (p) => p.evaluate(() => MO.mp.hold.pts.map((q) => q.o).join()), sc = (p) => p.evaluate(() => MO.mp._.sc().join('-')), SHOT = (p, n) => (process.env.SHOTS ? p.screenshot({ path: process.env.SHOTS + '/hold-' + n + '.png', timeout: 90000 }) : 0);
   const stand = (p, i, dx) => p.evaluate(([i, dx]) => { const P = MO.player, q = i < 0 ? { x: 0, z: 70 } : MO.mp.hold.pts[i]; P.pos.x = q.x + (dx || 0); P.pos.z = q.z; P.vel.set(0, 0, 0); }, [i, dx]);
-  console.log('WWII Frontline: Warzone, Strongpoints');
+  console.log('WWII Frontline: Crossroads, Strongpoints');
   const a = await open('ua'), b = await open('ub'); await enter(a, 'Alder', '7101'); await enter(b, 'Birch', '7101');
   check(await a.evaluate(() => !document.getElementById('mp-mode').hidden) && await b.evaluate(() => document.getElementById('mp-mode').hidden) && await text(b, 'mp-mode-l') === 'Team Deathmatch', 'a room starts with Team Deathmatch, and the host alone can change the kind of match');
   await go(a, 'mp-mode'); check(await until(b, () => /^Strongpoints/.test(document.getElementById('mp-mode-l').textContent) && /First to 180/.test(document.getElementById('mp-size-l').textContent)), 'the room follows', [await text(b, 'mp-mode-l'), await text(b, 'mp-size-l')]);

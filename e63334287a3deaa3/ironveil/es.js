@@ -397,8 +397,8 @@
     'NORMANDY': 'NORMANDÍA',
     'BELGIUM': 'BÉLGICA',
     'THE ARDENNES': 'LAS ARDENAS',
-    // ---- WWII Frontline: Warzone (js/mp.js)
-    'WWII Frontline: Warzone': 'WWII Frontline: Warzone', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
+    // ---- WWII Frontline: Crossroads (js/mp.js)
+    'WWII Frontline: Crossroads': 'WWII Frontline: Crossroads', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
     'Bot': 'Bot', 'Your rifle': 'Tu fusil', 'Scoped': 'Con mira', 'Bots': 'Bots', 'Bots: {l}': 'Bots: {l}', 'Bots: all the same, with people on both sides': 'Bots: todos iguales, hay gente en los dos bandos', 'Off': 'No', 'On': 'Sí', 'Easy': 'Fácil', 'Hard': 'Difícil', 'There are people on both sides, so all bots fight the same. Easy and Hard are for when you are all on one side.': 'Hay personas en los dos bandos, así que todos los bots luchan igual. Fácil y Difícil son para cuando están todos en el mismo bando.', 'That looks like a phone number. To keep you safe, pick a nickname with fewer than 7 digits.': 'Eso parece un número de teléfono. Para que estés a salvo, elige un apodo con menos de 7 cifras.', 'That looks like an e-mail or web address. To keep you safe, pick a nickname instead.': 'Eso parece un correo o una página web. Para que estés a salvo, elige un apodo.', 'Table': 'Tabla', 'Grenade! Get away': '¡Granada! ¡Aléjate!', 'Incoming! Get away': '¡Bomba! ¡Aléjate!', 'Incoming': 'Bomba', 'You were hurt badly, so you cannot get all your health back this time. Next time you come in it is full again.': 'Te hirieron mucho, así que esta vez no puedes recuperar toda tu salud. Cuando vuelvas a entrar estará completa.', 'You were hurt badly, so you cannot get all your health back for now. The next checkpoint makes it full again.': 'Te hirieron mucho, así que por ahora no puedes recuperar toda tu salud. El próximo punto de control la llena de nuevo.', 'In. The command post is at the west end of the trench line. They know we are here, so keep moving.': 'Dentro. El puesto de mando está en el extremo oeste de la línea de trincheras. Saben que estamos aquí, así que sigue adelante.', 'Bots fill the empty places, so you can start now. Send the link to bring friends in.': 'Los bots ocupan los puestos vacíos, así que ya puedes empezar. Envía el enlace para traer a tus amigos.',
     'You are all on one side: you will fight the bots together.': 'Estáis todos en el mismo bando: lucharéis juntos contra los bots.',
     'The hamlet, night': 'La aldea, de noche', 'The crossroads, day': 'El cruce, de día',
@@ -409,7 +409,11 @@
     'Change to: {m}': 'Cambiar a: {m}', 'Loading the map...': 'Cargando el mapa...',
     '{n} has an older copy of this page and can\'t come to this map. Ask them to reload it.': '{n} tiene una copia antigua de esta página y no puede venir a este mapa. Pídele que la recargue.',
     'This match needs the newest version. Reload the page.': 'Esta partida necesita la versión más nueva. Recarga la página.',
-    'Team Deathmatch or Strongpoints, from one against one to four against four. Play against computer soldiers, with friends, or both. A preview.': 'Duelo por equipos o Posiciones, desde uno contra uno hasta cuatro contra cuatro. Juega contra soldados del ordenador, con amigos o las dos cosas. Es una versión de prueba.',
+    'Team Deathmatch or Strongpoints, from one against one to four against four. Play against computer soldiers, with friends, or both.': 'Duelo por equipos o Posiciones, desde uno contra uno hasta cuatro contra cuatro. Juega contra soldados del ordenador, con amigos o las dos cosas.',
+    // (bots only, while WZ_ONLINE is off)
+    'Team Deathmatch or Strongpoints, from one against one to four against four. You and your squad against computer soldiers.': 'Duelo por equipos o Posiciones, desde uno contra uno hasta cuatro contra cuatro. Tú y tu escuadra contra soldados del ordenador.',
+    'Set up a match': 'Preparar una partida', 'Change the match': 'Cambiar la partida', 'Computer soldiers fill both teams. Start when you are ready.': 'Los soldados del ordenador completan los dos equipos. Empieza cuando quieras.',
+    'Playing with friends is not open yet. You can play against computer soldiers now.': 'Jugar con amigos aún no está abierto. Ya puedes jugar contra soldados del ordenador.',
     '{n} against {n}. First to {k}.': '{n} contra {n}. Gana quien llegue a {k}.',
     'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Blank for a new room': 'Vacío para una sala nueva', 'Enter the room': 'Entrar en la sala', 'Join the room': 'Unirse a la sala',
     'Room': 'Sala', 'Copy invite link': 'Copiar enlace de invitación', 'Copied': 'Copiado', 'Copy failed': 'No se pudo copiar',
@@ -442,7 +446,7 @@
     'This browser is already in a room. Use that tab, or close it and try again in a few seconds.': 'Este navegador ya está en una sala. Usa esa pestaña, o ciérrala y prueba otra vez en unos segundos.',
     'Could not reach the game server. A school or work network may be blocking it: try another network.': 'No se pudo conectar con el servidor del juego. Puede que la red del colegio o del trabajo lo bloquee: prueba con otra red.',
     'Signing in timed out. Check your connection.': 'El inicio de sesión tardó demasiado. Comprueba tu conexión.', 'Menu': 'Menú', 'Rifle butt: kills at once from behind': 'Culatazo: por la espalda mata al instante',
-    'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.': 'WWII Frontline: Warzone es un juego de guerra ambientado en 1944. Muestra soldados disparándose. La sangre está desactivada salvo que la actives aquí o más tarde en Ajustes.',
+    'WWII Frontline: Crossroads is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.': 'WWII Frontline: Crossroads es un juego de guerra ambientado en 1944. Muestra soldados disparándose. La sangre está desactivada salvo que la actives aquí o más tarde en Ajustes.',
     'The fight goes on while this menu is open.': 'El combate sigue mientras este menú está abierto.',
     // ---- Warzone's record (js/record.js)
     'Recruit': 'Recluta', 'Private': 'Soldado', 'Private First Class': 'Soldado de primera', 'Corporal': 'Cabo', 'Sergeant': 'Sargento', 'Staff Sergeant': 'Sargento primero', 'Master Sergeant': 'Sargento mayor',

@@ -45,6 +45,8 @@
 /crossbar/  /go/crossbar  200
 /crosslet  /go/crosslet  200
 /crosslet/  /go/crosslet  200
+/crossroads  /go/crossroads  200
+/crossroads/  /go/crossroads  200
 /crosswind  /go/crosswind  200
 /crosswind/  /go/crosswind  200
 /curb-club  /go/curb-club  200
@@ -273,6 +275,8 @@
 /windrow/  /go/windrow  200
 /wwii-frontline  /go/wwii-frontline  200
 /wwii-frontline/  /go/wwii-frontline  200
+/wwii-frontline-crossroads  /go/wwii-frontline-crossroads  200
+/wwii-frontline-crossroads/  /go/wwii-frontline-crossroads  200
 /wwii-ironwing  /go/wwii-ironwing  200
 /wwii-ironwing/  /go/wwii-ironwing  200
 /yardstick  /go/yardstick  200
