@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2027-01-01', version: '2.277.2', title: 'WWII Frontline: Crossroads: an empty gun swaps itself', kind: 'fix',
+     tags: ['WWII Frontline: Crossroads'], items: [
+      'Fire a gun with no rounds left and you pull out your other one. If both are empty, the game tells you to look for a pouch on the fallen.']},
     {date: '2027-01-01', version: '2.277.1', title: 'WWII Frontline: Crossroads: the winning kill counts on the score table', kind: 'fix',
      tags: ['WWII Frontline: Crossroads'], items: [
       'When a computer soldier wins the match, his last kill now shows next to his name, so each side\'s kills add up to its score.']},

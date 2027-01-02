@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "WWII Frontline: Crossroads: an empty gun swaps itself": "WWII Frontline: Crossroads: un arma vacía se cambia sola",
+    "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
+    "Fire a gun with no rounds left and you pull out your other one. If both are empty, the game tells you to look for a pouch on the fallen.": "Si disparas un arma sin munición, sacas la otra. Si las dos están vacías, el juego te dice que busques una bolsa de munición junto a los caídos.",
     "WWII Frontline: Crossroads: the winning kill counts on the score table": "WWII Frontline: Crossroads: la baja decisiva cuenta en el marcador",
     "WWII Frontline: Crossroads": "WWII Frontline: Crossroads",
     "When a computer soldier wins the match, his last kill now shows next to his name, so each side's kills add up to its score.": "Cuando un soldado del ordenador gana la partida, su última baja ya aparece junto a su nombre, así que las bajas de cada bando suman su puntuación.",
