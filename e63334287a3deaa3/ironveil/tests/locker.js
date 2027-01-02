@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* WWII: Frontline and WWII Frontline: Warzone: the Locker's checks (js/looks.js, js/looks-mp.js, js/locker.js). Run from the repo root with the
+/* WWII: Frontline and WWII Frontline: Crossroads: the Locker's checks (js/looks.js, js/looks-mp.js, js/locker.js). Run from the repo root with the
    site served, as play.js:
 
      python3 -m http.server 8765 &
@@ -22,7 +22,7 @@ const SHOP = path.join(DIR, '..', 'shop', 'catalog'), read = (f) => fs.readFileS
 function catalog(game) { const w = { BACKROOM_CATALOG: [] }; w.window = w; vm.runInNewContext(read(path.join(SHOP, game + '.js')), w); const d = w.BACKROOM_CATALOG[0], R = { c: 'common', u: 'uncommon', r: 'rare', e: 'epic', l: 'legendary' }, out = [];
   d.slots.forEach((s) => { let no = s[3] || 1; s[2].split('|').forEach((run) => { const m = /^\s*([curel]):(.*)$/.exec(run); m[2].split(',').forEach((x) => out.push([s[0], no++, x.replace(/\s*#[0-9A-Fa-f]{6}/g, '').trim(), R[m[1]]].join('|'))); }); }); return { live: !!d.live, items: out, slots: [...new Set(d.slots.map((s) => s[0]))].sort(), prices: Object.keys(d.prices).sort() }; }
 
-async function open(b, o) { const c = await b.newContext({ viewport: o.vp || { width: 640, height: 360 } }); await c.addInitScript((ls) => { try { sessionStorage.setItem('ironveil:preview', '1'); for (const k in ls) if (!sessionStorage.getItem('t:' + k)) { sessionStorage.setItem('t:' + k, 1); localStorage.setItem(k, ls[k]); } } catch (e) {} }, Object.assign({ 'ironveil:terms': '1' }, o.ls));
+async function open(b, o) { const c = await b.newContext({ serviceWorkers: 'block', viewport: o.vp || { width: 640, height: 360 } }); await c.addInitScript((ls) => { try { sessionStorage.setItem('ironveil:preview', '1'); for (const k in ls) if (!sessionStorage.getItem('t:' + k)) { sessionStorage.setItem('t:' + k, 1); localStorage.setItem(k, ls[k]); } } catch (e) {} }, Object.assign({ 'ironveil:terms': '1' }, o.ls));
   if (o.shop) await c.addInitScript(() => { window.__gameshopOpen = true; });      // as if payments were open (../../gameshop.js)
   const p = await c.newPage(); p.errs = []; p.asked = []; p.on('pageerror', (e) => p.errs.push(String(e))); p.on('request', (r) => p.asked.push(r.url())); await p.route(/fonts\.(googleapis|gstatic)|gstatic\.com|firebase/, (r) => r.abort());
   for (const [re, fn] of o.routes || []) await p.route(re, fn);
@@ -94,7 +94,7 @@ const PARTS = {
     const [p, r] = await see({ ls: { 'ironveil:mptally': '{"m":60,"w":60,"k":10,"h":0,"a":1,"b":59}', 'ironveil:locker': '{"v":1,"wear":{"emblem":"wz-emblem-fifty-wins"}}', 'lang:v1': 'es' } });
     ok(r.kept === 'wz-card-crossroads,wz-card-long-night,wz-emblem-fifty-wins,wz-outfit-hamlet-guard' && r.fifty === 1 && !r.earn, 'an old save keeps what it had earned, and Fifty Wins is shown to it', r); ok(await p.evaluate(() => MO.locker.wearing().emblem.name) === 'Fifty Wins', 'and still worn'); ok(!p.errs.length, 'no page errors', p.errs); await p.context().close();
     const [q, s] = await see({}); ok(s.kept === '' && !s.fifty && !s.earn, 'a captain who had not earned it does not see it', s); await q.context().close(); },
-  async warzone(b) { const DB = require('./fakedb.js')(), seat = async (uid, locker, ls) => { const c = await b.newContext({ viewport: { width: 640, height: 360 } }), p = await c.newPage(); p.errs = []; p.asked = []; p.on('pageerror', (e) => p.errs.push(String(e))); p.on('request', (r) => p.asked.push(r.url())); await DB.attach(p);
+  async warzone(b) { const DB = require('./fakedb.js')(), seat = async (uid, locker, ls) => { const c = await b.newContext({ serviceWorkers: 'block', viewport: { width: 640, height: 360 } }), p = await c.newPage(); p.errs = []; p.asked = []; p.on('pageerror', (e) => p.errs.push(String(e))); p.on('request', (r) => p.asked.push(r.url())); await DB.attach(p); await p.addInitScript(require('./online.js'));
       await p.addInitScript(([uid, db, ls]) => { try { localStorage.setItem('ironveil:terms', '1'); for (const k in ls) localStorage.setItem(k, ls[k]); } catch (e) {} const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; } }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, ls]);
       await p.route(/fonts\.(googleapis|gstatic)|gstatic\.com|firebase/, (r) => r.abort()); await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' }));
       await p.goto(BASE + '/e63334287a3deaa3/warzone/?q=low' + (locker ? '&locker=1' : '') + '#mo-7731'); await p.waitForFunction('window.__ready === true', null, { timeout: 200000 }); if (locker) await p.waitForFunction('window.MO.locker', null, { timeout: 60000 }); return p; };

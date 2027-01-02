@@ -103,7 +103,7 @@ Every game on the lists, public, Back Room and daily puzzles.
 Open only from the admin page.
 
 - [Patch Attack](_docs/games/turf.md) `e63334287a3deaa3/turf/`: a land-grabbing arena sewn out of felt, our own take on the loop-and-claim genre
-- [WWII Frontline: Warzone](_docs/games/warzone.md) `e63334287a3deaa3/warzone/`: the online team game made from WWII: Frontline
+- [WWII Frontline: Crossroads](_docs/games/warzone.md) `e63334287a3deaa3/warzone/`: Second World War team matches against computer soldiers, made from WWII: Frontline
 - [Grand Burglary](_docs/games/slickwater.md) `e63334287a3deaa3/slickwater/`: a single-player open-world crime caper in a real Manhattan
 - [Longspur](_docs/games/longspur.md) `e63334287a3deaa3/longspur/`: an open-world Western
 - [Agent 00X](_docs/games/blacktie.md) `e63334287a3deaa3/blacktie/`: a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast *(long: search it)*

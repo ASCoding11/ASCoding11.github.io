@@ -1,12 +1,12 @@
-# WWII Frontline: Warzone: team plan
+# WWII Frontline: Crossroads: team plan
 
-`e63334287a3deaa3/warzone/` · agent `wwii-frontline-warzone` · notes `_docs/games/warzone.md` · how teams run: `.claude/skills/agent-team/SKILL.md`
+`e63334287a3deaa3/warzone/` · agent `wwii-frontline-crossroads` · notes `_docs/games/warzone.md` · how teams run: `.claude/skills/agent-team/SKILL.md`
 
-For the director (the main session), when a job on WWII Frontline: Warzone is big enough for a team. It covers the **whole game**: rules, looks, levels, sound, online play, controls, words, and the characters the computer plays. Pick the parts the job touches and leave the other seats empty. Written by `.claude/scripts/gen_game_agents.py` from the game's files, so edits here are replaced the next time it runs: change the script, or the game.
+For the director (the main session), when a job on WWII Frontline: Crossroads is big enough for a team. It covers the **whole game**: rules, looks, levels, sound, online play, controls, words, and the characters the computer plays. Pick the parts the job touches and leave the other seats empty. Written by `.claude/scripts/gen_game_agents.py` from the game's files, so edits here are replaced the next time it runs: change the script, or the game.
 
 ## The parts of this game
 
-- **Rules and structure:** `index.html`. Taken by `wwii-frontline-warzone`, the game's own agent, with anything no other part claims.
+- **Rules and structure:** `index.html`. Taken by `wwii-frontline-crossroads`, the game's own agent, with anything no other part claims.
 - **Computer-controlled characters:** inside `index.html`. Taken by a `builder`. On the smart bots plan, `_docs/site/smart-bots.md`. Skills: `game-ai`, `ai-behavior-trees-utility-ai`.
 - **Controls, screens and phones:** inside `index.html`. Taken by a `builder`. Skills: `game-ui-ux`, `input-systems`.
 - **Looks: drawing, layout and effects:** inside `index.html`. Taken by a `builder`, under the design lead. Skills: `game-graphics`, `game-models`.
@@ -16,7 +16,7 @@ Nearly all of it is one file, so two agents can't edit at once: the build lead g
 ## Size
 
 - **Up to four**, with up to three Haiku checkers. It is neither 3D nor played live online, so it only counts as intensive when an owner says so.
-- A small fix, a text change or a question gets no team: `wwii-frontline-warzone` alone.
+- A small fix, a text change or a question gets no team: `wwii-frontline-crossroads` alone.
 
 ## The team
 
@@ -36,7 +36,7 @@ Director (the main session)
 - Decides what proves the job, measures the game before anything changes, and says whether it passes.
 - The game has no tests yet, so the first thing it writes is one.
 
-**The game** (`wwii-frontline-warzone`, Sonnet; answers to the build lead)
+**The game** (`wwii-frontline-crossroads`, Sonnet; answers to the build lead)
 - Files: `index.html`.
 - Takes the rules and structure, and the parts without a seat of their own: computer-controlled characters; controls, screens and phones; looks.
 - Done means: the job works, and every storage path, room prefix and saved-data format is as it was.
@@ -59,4 +59,4 @@ Each specialist is scored out of 100 by its own lead once its work is checked, a
 
 Nothing in this game is shared between players or saved in a way the script could see, so a tested change merges. If the job adds online play, sign-in or saved progress, that part waits for an owner.
 
-Only the director commits, opens the one pull request and merges. `.claude/agents/wwii-frontline-warzone.md` has what must stay true.
+Only the director commits, opens the one pull request and merges. `.claude/agents/wwii-frontline-crossroads.md` has what must stay true.

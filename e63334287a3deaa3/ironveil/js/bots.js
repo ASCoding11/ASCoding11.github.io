@@ -1,4 +1,4 @@
-/* WWII Frontline: Warzone: computer soldiers that fill the sides (js/mp.js loads before this; Warzone only).
+/* WWII Frontline: Crossroads: computer soldiers that fill the sides (js/mp.js loads before this; Warzone only).
 
    The room's host turns them on ("Computer soldiers", on his node as `bt`); a match keeps how many a side in `round.bt`, and each side has
    that many less its players: one leaves when a player comes in and is back when he goes. They count like anybody: score, table, feed.

@@ -65,7 +65,7 @@
     'ironwing': ['Ironwing'],                               // WWII: Ironwing
     'motherlode': ['Motherlode'],                           // Idle Mine Tycoon
     'slickwater': ['Slickwater'],                           // Grand Burglary
-    'warzone': ['WWII: Frontline Versus', 'Warzone']        // WWII Frontline: Warzone
+    'warzone': ['WWII: Frontline Versus', 'Warzone', 'WWII Frontline: Warzone']        // WWII Frontline: Crossroads
   };
   // Words players search for that a game's card doesn't say, by folder like OLD_NAMES. Plain words in lower case, no other
   // games' names (those go in LIKE), and what the game is first: the first words count a little more. When you add a game,
@@ -87,6 +87,7 @@
     'ironwing': 'ww2 wwii world war two second world war planes airplanes plane flying fly flight dogfight fighter pilot carrier navy ships bomb air combat campaign missions',
     'ironveil': 'ww2 wwii world war two army soldier soldiers shooting guns military normandy campaign missions',
     'longspur': 'western cowboy cowboys wild west horse horses riding sheriff outlaw outlaws open world gunslinger shooting guns story',
+    'warzone': 'ww2 wwii world war two army soldier soldiers shooting guns military team deathmatch strongpoints bots',
     'stormrig': 'flying suit fly flight armour armor robot mech machine story campaign adventure action shooter hero storm sea lighthouse',
     'hemlock': 'survival survive forest woods wilderness battle royale last one standing sword axe spear bow archery fighting bots hide climb',
     'sky-duel': 'planes airplanes jets flying dogfight air missiles 1v1',
@@ -250,7 +251,7 @@
   // A game with no line here goes by its card's chips.
   var HOW = {
     'slipstream': 'o', 'boostball': 'o', 'rampline': 's', 'flipline': 's', 'rumble-karts': 'o', 'keyed-up': 'os', 'drift': 'os', 'slickwater': 's',
-    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's', 'ironwing': 's', 'ironveil': 's', 'longspur': 's', 'stormrig': 's', 'hemlock': 's',
+    'shell-crackers': 'o', 'backrooms-1v1': 'o', 'drop-zone': 'o', 'blockstorm': 'o', 'sky-duel': 'o', 'longhunt': 's', 'blacktie': 's', 'ironwing': 's', 'warzone': 's', 'ironveil': 's', 'longspur': 's', 'stormrig': 's', 'hemlock': 's',
     'updraft': 'os', 'tumble-trials': 'o', 'turbo-trail': 'os', 'spire': 'os', 'asteroid-run': 's', 'rollaway': 's', 'escapade': 'os', 'swaphop': 's', 'threeline': 's',
     'chromaflage': 'o', 'odd-one-out': 'o', 'showdown': 'o', 'puffer-party': 'o', 'putterby': 'o', 'sketchy': 'o',
     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',
