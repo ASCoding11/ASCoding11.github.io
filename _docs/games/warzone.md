@@ -244,6 +244,9 @@ with about 30 to 37% of the side's kills his own; one against one 80%, 45% and 1
 The Crossroads and 78%, 43% and 13% at The Hamlet. (Aimed at: about 70 to 75, 45 to 50 and 20 to 25.) It is steep: a
 twentieth more on the other side's aim takes about 20 points off the share of wins at four a side, and 40 matches
 still swing by 8 points either way, so change a number only with a long run.
+His share of his side's kills on Easy, four a side, sits at 30 to 33% (2 January 2027: 30 matches on each of four
+versions since 24 December), close to the check's limit of 28%, and a dozen matches swing by 3 points: so when a short
+run lands under the limit the check plays 28 more and counts them all before it fails.
 
 **What a level changes besides aim (`B.ways`; the other side's bots only, all the people on one side):** on Easy
 they wait a moment longer (`slow`), stop to look round (`gaze`) and never go to one strongpoint in twos (`alone`);
