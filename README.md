@@ -81,6 +81,7 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Stormrig](_docs/games/stormrig.md) `e63334287a3deaa3/stormrig/`: a single-player third-person story action game in five chapters and a Patrol mode
 - [Stringwatch](_docs/games/stringwatch.md) `e63334287a3deaa3/stringwatch/`: a single-player night-shift survival horror game
 - [Crosswind](_docs/games/crosswind.md) `e63334287a3deaa3/crosswind/`: a realistic single-player flight simulator with three aircraft, four airfields, lessons and challenges
+- [Thunderwake](_docs/games/thunderwake.md) `e63334287a3deaa3/thunderwake/`: a single-player third-person story action game in five chapters, from the old Norse poems
 - [WWII: Ironwing](_docs/games/ironwing.md) `e63334287a3deaa3/ironwing/`: the air entry in the WWII: Frontline war series *(long: search it)*
 - [WWII: Frontline](_docs/games/ironveil.md) `e63334287a3deaa3/ironveil/`: a single-player first-person Second World War shooter *(long: search it)*
 - [Smooshery](_docs/games/smooshery.md) `e63334287a3deaa3/smooshery/`: a single-player combining puzzle: smoosh two clay things together to find all 203
@@ -108,7 +109,6 @@ Open only from the admin page.
 - [Agent 00X](_docs/games/blacktie.md) `e63334287a3deaa3/blacktie/`: a single-player third-person spy action game in the manner of an open-world crime game, set on a hand-built Amalfi Coast *(long: search it)*
 - [Starving Trials](_docs/games/hemlock.md) `e63334287a3deaa3/hemlock/`: a forest survival arena, last one standing
 - [Groundbreaker](_docs/games/groundbreaker.md) `e63334287a3deaa3/groundbreaker/`: a single-player third-person story action game in five chapters
-- [Thunderwake](_docs/games/thunderwake.md) `e63334287a3deaa3/thunderwake/`: a single-player third-person story action game in five chapters
 - [Threeline](_docs/games/threeline.md) `e63334287a3deaa3/threeline/`: a single-player third-person story action game in five chapters
 - [Swaphop](_docs/games/swaphop.md) `e63334287a3deaa3/swaphop/`: a short blocky obby where every jump swaps which blocks are solid
 - [Say Squish!](_docs/games/say-squish.md) `e63334287a3deaa3/say-squish/`: a party game for phones: squeeze into the group photo, alone with bots for now
