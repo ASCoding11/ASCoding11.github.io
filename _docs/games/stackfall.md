@@ -68,5 +68,7 @@ someone with a keyboard attached. A computer keeps the list of keys and the Cont
 
 **Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the board doesn't shake on a hard drop; the line-clear flash on the pieces and all timing stay the same (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.
 
+**The keys in a first game (January 2027):** on a computer `placeKeys` shows them under the score (`#keysNow`, in the words of the player's own keys) until there is a best score in either mode; never on a touch screen, in the narrow layout or where they don't fit.
+
 **Keys that never stick.** A Mac doesn't send the `keyup` of a letter or arrow pressed while Cmd is down, so letting go of Cmd lets go of
 every held key too (`letGo` in `index.html`), the same as leaving the window does.

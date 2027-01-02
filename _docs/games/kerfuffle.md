@@ -192,3 +192,6 @@ which plays a match between computer players as fast as it can and returns who w
 (useful when changing a move's numbers), and `tin`, the touch input, which tests can set.
 
 **The notch:** the menu's `.inner` keeps at least the phone's own left margin (`safe-area-inset-left`), as the touch buttons do.
+
+**Fight! is always in sight (January 2027):** its row (`.go`) is a direct child of the menu's `.inner` and `position:sticky`, so it waits at the
+bottom of the screen until you have scrolled to its own place under the match settings. Inside a `.group` it would not stick.

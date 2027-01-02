@@ -1,0 +1,23 @@
+{
+  "kind": "fix",
+  "title": "Starting is easier in Smash Dudes, Stackfall and Blockstorm",
+  "tags": [
+    "Smash Dudes",
+    "Stackfall",
+    "Blockstorm"
+  ],
+  "items": [
+    "Smash Dudes: the Fight! button is in sight as soon as the game opens. No more scrolling to find it.",
+    "Stackfall: in your first game on a computer, the keys are listed right beside the well.",
+    "Blockstorm: the controls tip now also says how to fire."
+  ],
+  "es": {
+    "Starting is easier in Smash Dudes, Stackfall and Blockstorm": "Empezar es más fácil en Smash Dudes, Stackfall y Blockstorm",
+    "Smash Dudes: the Fight! button is in sight as soon as the game opens. No more scrolling to find it.": "Smash Dudes: el botón ¡A pelear! está a la vista en cuanto abres el juego. Ya no hay que bajar para encontrarlo.",
+    "Stackfall: in your first game on a computer, the keys are listed right beside the well.": "Stackfall: en tu primera partida en computadora, las teclas aparecen justo al lado del pozo.",
+    "Blockstorm: the controls tip now also says how to fire.": "Blockstorm: la ayuda de controles ahora también dice cómo disparar.",
+    "Smash Dudes": "Smash Dudes",
+    "Stackfall": "Stackfall",
+    "Blockstorm": "Blockstorm"
+  }
+}
