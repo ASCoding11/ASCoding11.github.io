@@ -22,6 +22,10 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   console.log('WWII Frontline: Crossroads, as a visitor gets it with online play off');
 
   const a = await open(PAGE); check(await a.evaluate(() => window.WZ_ONLINE === false && !window.IV_LOCKED), 'a signed-out visitor gets in, and online play is off');
+  /* the name on the loading screen wears a speckled mask, which cuts off whatever is outside the title's own box
+     (the screen may have finished and gone by now, so it is put back while it is measured) */
+  const title = []; for (const width of [1728, 1280]) { await a.setViewportSize({ width, height: 720 }); title.push(await a.evaluate(() => { const b = document.querySelector('#boot'), e = b.querySelector('.boot-mark'), was = b.style.cssText; b.style.setProperty('display', 'block', 'important'); const r = [e.scrollWidth, e.clientWidth]; b.style.cssText = was; return r; })); }
+  check(title.every(([need, has]) => has > 0 && need <= has), 'the whole name shows on the loading screen: the longest word needs ' + title.map(([need, has]) => need + ' and has ' + has).join(', '));
   const notice = await a.evaluate(() => { const b = document.getElementById('b-accept'); return !!b && b.offsetWidth > 0; }); check(notice, 'the notice about what is in the game comes first'); if (notice) await a.click('#b-accept');
   check(await until(a, () => document.getElementById('mp-go').offsetWidth > 0), 'then the first screen'); await shot(a, 'solo-first');
   let w = await words(a, '#mp-join'); check(!/room|code|online|friend|connect/i.test(w), 'it says nothing of rooms, codes or friends', w); check((await buttons(a, '#mp-join')).includes('mp-go') && !(await buttons(a, '#mp-join')).some((b) => /quick|code|copy/.test(b)), 'and has no button for them', await buttons(a, '#mp-join'));
