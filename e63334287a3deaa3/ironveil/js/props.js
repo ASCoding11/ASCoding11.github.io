@@ -726,13 +726,22 @@
     wing(12, 2.6, 5.2, 1.6, 2.2, -0.22, 0.15, -4.2, 6); wing(8, 2.5, -3.6, 0.7, 2.6, 0.16, -0.3, -4, 2.4);
     const f = new THREE.Vector3(0.4, 0.9, -1.3).applyMatrix4(b.base);
     b.at(); PR.blaze(b, f.x, f.y, f.z, 1.7); };      // (December 2026: the wrecks' fire, with its column of smoke; it was the small flames of fx.js)
-  /* a parachute caught in a tree at x, z: the canopy hangs off the branches, lines down to a kit bag */
+  /* a parachute caught in a tree at x, z: one side is held up on the branches, the other has slid down in folds, and the lines
+     run from the hem to a kit bag. (January 2027: it has its sixteen gores, with the cloth slack between the seams, a scalloped
+     hem and a line from every seam. It was a smooth half ball with seven lines, and from underneath at night that is all it was.) */
   PR.chute = (b, x, z) => {
-    const g = new THREE.SphereGeometry(2.6, 14, 8, 0, PI * 2, 0, PI * 0.55), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), k = 1 + 0.12 * Math.sin(a * 8) * (1 - py / 2.6);
-      p.setXYZ(i, px * k, py - 0.9 * MO.fbm(px * 0.6 + 3, pz * 0.6, 3) - (px > 0 ? px * 0.55 : 0), pz * k); }
-    g.computeVertexNormals(); b.add(g, 'silk', xf(x + 1.2, 4.4, z + 0.4, 0.25, 0, 0.3), 1);
-    for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2; PR.wire(b, x + 1.2 + Math.cos(a) * 2.3, 4.2 - (Math.cos(a) > 0 ? 1.4 : 0), z + 0.4 + Math.sin(a) * 2.3, x + 2.6, 1.0, z + 1.2, 0.3); }
+    const G = 16, U = G * 6, V = 12, R = 2.9, P = [], C = [], I = [], hem = [], o = new THREE.Vector3(), m = xf(x + 1.2, 4.75, z + 0.4, 0.12, 0, 0.14);
+    for (let j = 0; j <= V; j++) for (let i = 0; i < U; i++) {
+      const t = 0.03 + 0.97 * j / V, a = i / U * PI * 2, g = i % 6 / 6, seam = Math.sin(g * PI), low = Math.pow(0.5 + 0.5 * Math.cos(a + 0.5), 1.5), n = MO.fbm(Math.cos(a) * 1.7 * t + 5, Math.sin(a) * 1.7 * t + 2, 3) - 0.45;
+      const fold = Math.sin(a * 9 + n * 5) * 0.12 * low * t, r = R * Math.sin(t * 1.5) * (1 - 0.3 * low * t) * (1 + 0.1 * t * (seam - 0.5) + fold);
+      const y = R * 0.62 * Math.cos(t * 1.5) - 1.5 * low * t * t - 0.55 * n * t + 0.2 * seam * Math.pow(t, 6) + 0.1 * seam * (1 - t);
+      P.push(Math.cos(a) * r, y, Math.sin(a) * r);
+      const gore = 0.86 + 0.26 * ((i / 6 | 0) * 7 % 5) / 4, c = (i % 6 === 0 || j === V ? 0.5 : 1) * gore * (1.15 - 0.25 * low * t); C.push(c, c * 0.99, c * 0.94);
+      if (j === V && i % 6 === 0) hem.push(o.set(Math.cos(a) * r, y, Math.sin(a) * r).clone().applyMatrix4(m));
+      if (j < V) { const q = j * U + i, k = j * U + (i + 1) % U; I.push(q, q + U, k, k, q + U, k + U); } }
+    const s = new THREE.BufferGeometry(); s.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); s.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); s.setIndex(I); s.computeVertexNormals();
+    b.add(s, 'silk', m, 1.25);
+    hem.forEach((h, i) => PR.wire(b, h.x, h.y, h.z, x + 2.6 + (i % 4 - 1.5) * 0.05, 1.05, z + 1.2, 0.12 + 0.5 * (h.y < 3.6)));
     b.box('canvas', 0.5, 0.75, 0.32, x + 2.6, 0.75, z + 1.2, { ch: 0.1, rz: 0.2 });
   };
   /* dark shapes far off so the horizon is never a clean line: tree lines, a hill, roofs */

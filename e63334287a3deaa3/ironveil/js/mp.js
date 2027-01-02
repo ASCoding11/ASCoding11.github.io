@@ -135,6 +135,9 @@
     m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = swap(sh.fragmentShader, '/* painted */', '\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : NEARBY) + (n === 'hedge' ? HEART : ''));
       if (n === 'hedge') { sh.uniforms.uLeaf = { value: MO.mat('leafcard').map }; sh.fragmentShader = 'uniform sampler2D uLeaf;\n' + sh.fragmentShader; }
       sh.fragmentShader = swap(sh.fragmentShader, 'vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.75;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
+  /* and by night the same gaps, in the trees only and no lighter: the sky shows through a crown from below, where its heart was a few flat black blocks (January 2027) */
+  function nightLeaves() { const m = MO.mat('leaves'), was = m.onBeforeCompile, key = m.customProgramCacheKey;
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = swap(sh.fragmentShader, '/* painted */', '\n' + LEAFY.replace('HOLES', 'if (qh > GAP) discard;').replace(/GAP/g, '0.54')); }; m.customProgramCacheKey = () => key() + '-night-leaves'; }
   /* GRASS BY DAY. The campaign's grass is one dark green, right for the night; under a day's sky it was a lawn. Here it is a grazed field: big patches greener and
      drier, straw showing through, bare trodden spots, and at your feet the light and dark of the blades (fading out with distance, where they are finer than a pixel). */
   const LIE = 'float a2 = vn3(vec3(g * 0.21, 3.0)), a3 = vn3(vec3(g * 0.9, 7.0)); alb *= 0.78 + 0.44 * (a2 * 0.6 + a3 * 0.4);';      // (the ground's own two noises, kept to be used again)
@@ -153,7 +156,7 @@
   MP.def = () => {
     if (def) return def; const base = MO.missions.byId[MAPS[MAP].base];
     def = Object.assign({}, base, { id: 'versus', num: 0, title: 'WWII Frontline: Crossroads', line: 'Team Deathmatch.', exitHold: true, mood: MAPS[MAP].mood || base.mood,
-      build: (b, L, rnd) => { if (MAPS[MAP].mood === 'day') { dayLeaves(); dayGround(); } base.build(b, L, rnd); L.posts = []; L.gates = []; if (MAP === 'crossroads') L.targets = []; },      // the hamlet's guns and nests stay as cover; no soldiers, and no tanks at the crossroads
+      build: (b, L, rnd) => { if (MAPS[MAP].mood === 'day') { dayLeaves(); dayGround(); } else nightLeaves(); base.build(b, L, rnd); L.posts = []; L.gates = []; if (MAP === 'crossroads') L.targets = []; },      // the hamlet's guns and nests stay as cover; no soldiers, and no tanks at the crossroads
       objective: () => ({ title: round && round.md ? 'Strongpoints' : 'Team Deathmatch' }), marks: () => [], update: null, onBegin: null, onBlow: null, intro: null });
     return def;
   };

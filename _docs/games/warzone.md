@@ -136,7 +136,7 @@ across, and the title's worn-paint mask hides whatever is outside its box, so it
 **Leaves by day (December 2026):** the campaign's leaves are painted for the night, nearly black inside a crown. On
 a map with the `day` mood `dayLeaves()` in `js/mp.js` makes them lighter and lets some light through, and takes most
 of their wet glint away (towards the sun it turned every leaf white), in the three leaf materials' shaders on this
-page only; Frontline and the night map are unchanged.
+page only; Frontline is unchanged, and the night map has gaps of its own ("The trees by night", below).
 Since 25 December 2026 the masses inside a crown are also broken into clumps of leaves with gaps (`LEAFY`: they were
 smooth balls from below); a hedge gets the shading but no gaps, because bots can't see through one and a player must
 not either. In the same place, for the day map only: `dayGround()` makes the grass a grazed field, greener and drier in
@@ -147,6 +147,11 @@ take: **run it after any change to `patchStd` in `js/tex.js`**. On 28 December 2
 the line the leaves were waiting for, that test wasn't run, and the crowns were black balls again until the next fix.
 The leaves now wait for `/* painted */`, a marker `tex.js` leaves right after the painted colour, and a line that has
 gone missing writes an error in the console (`swap()` in `js/mp.js`) instead of the look going without a word. Drawing costs about 2% more on Low in the software renderer (six views, old and new in turns); nothing was timed on a phone.
+
+**The trees by night (January 2027):** `nightLeaves()` in `js/mp.js` gives the crowns on the night map the same gaps, no lighter: from
+below, a crown's inside was a few flat black blocks against the sky. Hedges keep their solid shape, for the same reason as by day,
+and Frontline's own trees are unchanged. `versus-map.js` checks it. The parachute in the oak at -8, 61 (`PR.chute`, in both
+games) has sixteen gores, slack cloth between the seams, a scalloped hem and a line from every seam; it was a smooth half ball.
 
 **Up against a hedge (January 2027; test: `versus-hedge.js`).** You stop about a metre from the middle of a hedge, with your eyes
 among its outer leaves, and the gun half of the picture went almost black: the leaf cards hung right before the eye and the
